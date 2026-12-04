@@ -21,6 +21,7 @@ last_updated: 2026-12-04
 - [线程模型](thread-model.md) — 单线程状态、postRunnable 回投与网络线程 I/O
 - [确定性与跨平台一致性](determinism-and-platforms.md) — 无定点数、浮点风险与平台支持矩阵
 - [功能完成度](feature-completeness.md) — 核心已实现、录像/重连/存档未实现、战役框架可用
+- [帧同步的活性与卡死风险](lockstep-liveness.md) — 悲观锁 barrier、无超时/踢人、永久卡死风险
 - [架构决策记录](decisions/README.md) — ADR
 
 ## See also
