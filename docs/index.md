@@ -29,6 +29,7 @@ last_updated: 2026-12-04
 ### 理解设计
 
 - [explanation 索引](explanation/README.md) — 架构、虚拟文件系统、渲染、JASS、UI、网络
+- [帧同步实现](explanation/lockstep-simulation.md) — 回合 barrier、订单调度、可靠 UDP
 - [架构决策记录](explanation/decisions/README.md) — 为什么做这些技术选择
 
 ### 参与开发

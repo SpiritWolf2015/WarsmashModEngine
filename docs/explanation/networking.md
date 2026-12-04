@@ -25,6 +25,8 @@ status: complete
 
 多人游戏同步走 `WarsmashServer` 的回合 / 心跳机制。客户端 ini 的 `[GamingNetwork] Server` 指向大厅服务器地址（如 `warsmash.net`）。
 
+服务器不运行模拟，只收集指令并控制回合推进；客户端按固定 20Hz 步长独立模拟。完整机制见 [帧同步实现](lockstep-simulation.md)，消息格式见 [网络消息协议](../reference/network-protocol.md)。
+
 ## 依赖
 
 - `shared` 无外部依赖

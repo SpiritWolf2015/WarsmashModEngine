@@ -49,7 +49,7 @@ Server=warsmash.net
 
 ## 同步机制
 
-多人游戏同步走 `WarsmashServer` 的回合 / 心跳机制。底层 UDP/TCP/NIO 通道与大厅消息类型由 `shared` 模块提供。详见 [网络架构](../explanation/networking.md)。
+多人游戏同步走 `WarsmashServer` 的回合 / 心跳机制。底层 UDP/TCP/NIO 通道与大厅消息类型由 `shared` 模块提供。详见 [帧同步实现](../explanation/lockstep-simulation.md) 与 [网络架构](../explanation/networking.md)。
 
 ## See also
 
@@ -57,3 +57,4 @@ Server=warsmash.net
 - How-to → [构建发布版镜像](build-release.md)
 - Reference → [模块职责](../reference/modules.md)
 - Explanation → [网络架构](../explanation/networking.md)
+- Reference → [网络消息协议](../reference/network-protocol.md)

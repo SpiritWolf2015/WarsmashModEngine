@@ -11,7 +11,8 @@ last_updated: 2026-12-04
 - [ini 字段大全](ini-reference.md) — `[DataSources]` / `[Emulator]` 配置参考
 - [模块职责](modules.md) — 6 个 Gradle 模块的职责与依赖
 - [版本支持矩阵](supported-versions.md) — 各补丁的 `MaxPlayers` / 数据源 / 格式
-- [JASS API](jass-api.md) — JASS 运行时可用接口（待生成）
+- [JASS API](jass-api.md) — JASS 运行时可用接口
+- [网络消息协议](network-protocol.md) — 帧同步的消息类型与字节布局
 
 ## See also
 
