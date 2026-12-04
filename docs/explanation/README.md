@@ -18,6 +18,7 @@ last_updated: 2026-12-04
 - [自研网络栈 vs Netty](network-vs-netty.md) — 与通用网络框架的区别、优缺点、选择原因
 - [游戏业务逻辑架构](game-logic-architecture.md) — Java 内核、JASS VM、地图数据三层分工
 - [资源加载管线](asset-pipeline.md) — MPQ/CASC 直接读取与内存解析
+- [线程模型](thread-model.md) — 单线程状态、postRunnable 回投与网络线程 I/O
 - [架构决策记录](decisions/README.md) — ADR
 
 ## See also
