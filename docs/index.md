@@ -37,6 +37,7 @@ last_updated: 2026-12-04
 - [确定性与跨平台一致性](explanation/determinism-and-platforms.md) — 无定点数、浮点风险与平台支持矩阵
 - [功能完成度](explanation/feature-completeness.md) — 核心已实现、录像/重连/存档未实现、战役框架可用
 - [帧同步的活性与卡死风险](explanation/lockstep-liveness.md) — 悲观锁 barrier、无超时/踢人、永久卡死风险
+- [碰撞检测](explanation/collision-detection.md) — 四叉树 AABB、PathingGrid 九宫格与投射物 tick 采样
 - [架构决策记录](explanation/decisions/README.md) — 为什么做这些技术选择
 
 ### 参与开发
