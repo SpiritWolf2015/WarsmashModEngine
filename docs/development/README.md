@@ -13,6 +13,7 @@ last_updated: 2026-12-04
 - [ANTLR 工作流](antlr-workflow.md) — 修改语法与重新生成
 - [JDK 25 迁移与虚拟线程评估](jdk25-migration.md) — 构建链障碍、难度评级与分阶段路径
 - [开源许可与 Fork 限制](licensing.md) — AGPL-3.0 与 MIT/GPL 的区别、分发与网络服务义务
+- [版本里程碑规划](roadmap.md) — Phase 0 基础设施、乐观帧同步改造与功能补全路线图
 - [如何撰写文档](writing-docs.md) — front matter、四向页脚、命名与治理规则
 
 ## See also

@@ -49,6 +49,7 @@ last_updated: 2026-12-04
 - [development 索引](development/README.md) — 贡献流程、构建测试、代码风格、ANTLR 工作流
 - [JDK 25 迁移与虚拟线程评估](development/jdk25-migration.md) — 构建链障碍、难度评级与分阶段路径
 - [开源许可与 Fork 限制](development/licensing.md) — AGPL-3.0 与 MIT/GPL 的区别、分发与网络服务义务
+- [版本里程碑规划](development/roadmap.md) — Phase 0 基础设施、乐观帧同步改造与功能补全路线图
 
 ## 其他语言
 
