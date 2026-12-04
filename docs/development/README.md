@@ -12,6 +12,7 @@ last_updated: 2026-12-04
 - [代码风格](code-style.md) — Java 8 语法、版权头
 - [ANTLR 工作流](antlr-workflow.md) — 修改语法与重新生成
 - [JDK 25 迁移与虚拟线程评估](jdk25-migration.md) — 构建链障碍、难度评级与分阶段路径
+- [开源许可与 Fork 限制](licensing.md) — AGPL-3.0 与 MIT/GPL 的区别、分发与网络服务义务
 - [如何撰写文档](writing-docs.md) — front matter、四向页脚、命名与治理规则
 
 ## See also

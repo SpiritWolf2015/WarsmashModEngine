@@ -1,0 +1,79 @@
+---
+title: 开源许可与 Fork 限制
+last_updated: 2026-12-04
+status: complete
+---
+
+# 开源许可与 Fork 限制
+
+> 说明：以下为条款与源码事实梳理，**非法律建议**（README 的「Legal Stuff」章节也做了同样声明）。如有商用或公开发布计划，请逐文件核查版权头并咨询法律专业人士。
+
+项目使用 **AGPL-3.0**（GNU Affero General Public License v3），这是比 GPL-3.0 更严格的强 copyleft 协议，与 MIT 的宽松模式完全不同。
+
+## 一、项目许可与变更原因
+
+根目录 `LICENSE`（35KB）是完整的 AGPL-3.0 文本。项目早期是 MIT，改为 AGPL 的原因记录在 README「Legal Stuff」与 [ADR 0001](../explanation/decisions/0001-agpl-license.md)：
+
+- 项目包含 **GPL 许可的依赖**，GPL 要求整个项目采用 GPL 兼容许可
+- `desktop/src/io/nayuki/flac/README.md:5` 明确警告：该 FLAC 库"may be subject to copyright/copyleft of the GPL"
+- 作者不希望第三方拿 Warsmash 代码并入闭源产品而不开源
+
+## 二、与常见协议的对比
+
+| 协议 | 类型 | 核心要求 |
+|---|---|---|
+| MIT | 宽松（permissive） | 保留版权声明即可，可闭源商用 |
+| GPL-2.0 | 强 copyleft | 分发衍生作品须开源，但不覆盖"仅通过网络提供服务" |
+| GPL-3.0 | 强 copyleft | GPL-2 + 专利授权、反 tivoization |
+| **AGPL-3.0** | **最强 copyleft** | GPL-3 全部条款 **+ 第 13 条：网络交互也须提供源码** |
+
+**第 13 条（`LICENSE:540-551`）是 AGPL 与 GPL 的关键区别**：
+
+> 若你修改程序，且你的版本支持用户通过网络远程交互，你必须显著地向这些用户提供修改版的"对应源码"（Corresponding Source），通过网络服务器免费提供。
+
+这对本项目尤其相关——项目包含 uberserver 大厅服务器与 `WarsmashServer` 对局服务器，见 [网络架构](../explanation/networking.md)。fork 后若运营公开服务器并改了代码，就触发这条义务。
+
+## 三、Fork 后修改的具体限制
+
+### 不触发义务的情形
+
+- 纯内部使用、学习、研究，不分发也不对外开放服务 → 无开源义务
+
+### 分发修改版（二进制或源码）时必须
+
+1. 整个衍生作品保持 **AGPL-3.0** 许可，不能改为 MIT/Apache/闭源
+2. 提供**完整对应源码**（含你的修改与构建脚本），不能只给二进制
+3. **保留所有原版权声明与许可声明**——项目有约 52 个文件带第三方版权头
+4. **显著标明你做了修改**（AGPL 第 5 条要求标注变更与日期）
+5. 若通过网络提供服务 → 第 13 条要求向远程用户提供源码
+6. 不能把 AGPL 代码与专有代码混合后闭源分发
+7. 不能移除原文件中的版权头
+
+### 第三方版权尤其要注意
+
+- Google（Guava）、JSON.org、Slick 2D、Project Nayuki（FLAC）等都有独立版权声明
+- 大量代码转写自 mdx-m3-viewer、HiveWE、wc3data、blp-iio-plugin，以及 OgerLord 的 TGA 解析器、PitzerMike 的 Object Editor 解析器
+- `desktop/src/io/nayuki/flac/README.md:5` 明确警告：修改该 FLAC 代码并发布，可能要求发布修改版源码
+
+详见 [架构决策记录](../explanation/decisions/README.md) 与 [代码风格](code-style.md)。
+
+## 四、常见意图对应
+
+| 你想做的事 | 可行性 |
+|---|---|
+| Fork 后自己玩、内部测试 | 可以，无义务 |
+| 发布修改后的 Warsmash 给他人 | 可以，但必须 AGPL + 提供源码 + 保留版权头 |
+| 把 Warsmash 代码集成进自己的闭源游戏 | 不行，AGPL 强 copyleft |
+| 运营公开的修改版服务器 | 可以，但必须向远程用户提供修改版源码 |
+| 只取某几个工具类到 MIT 项目 | 高风险，AGPL 具有传染性，需逐文件核查许可 |
+
+## 五、文档许可的区分
+
+`docs/LICENSE` 声明的是 `docs/` 目录文档的 **CC BY 4.0** 授权，**只适用于文档**，不影响项目代码的 AGPL-3.0。权威代码许可始终是根目录的 `LICENSE`。
+
+## See also
+
+- Tutorial → [快速开始](../getting-started/quickstart.md)
+- How-to → [构建发布版镜像](../how-to/build-release.md)
+- Reference → [模块职责](../reference/modules.md)
+- Development → [贡献指南](contributing.md)
