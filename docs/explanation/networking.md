@@ -1,24 +1,37 @@
 ---
 title: 网络架构
 last_updated: 2026-12-04
-status: stub
+status: complete
 ---
 
 # 网络架构
 
-> 占位文档。以下内容为写作提纲。
+## 三层分布
 
-## 要覆盖的要点
+| 层 | 模块 | 内容 |
+|---|---|---|
+| 底层通道 | `shared` | UDP/TCP/NIO 通道、`net.warsmash.uberserver` 大厅消息类型 |
+| 服务器 | `server` | 大厅、账号、会话管理（`GamingNetworkServerMain`） |
+| 客户端 | `core/.../networking/uberserver` | 客户端侧大厅协议实现 |
 
-- `shared` 模块：UDP/TCP/NIO 通道、`net.warsmash.uberserver` 大厅消息类型
-- `server` 模块：大厅服务器、会话管理、用户管理
-- `core/.../networking/uberserver`：客户端侧网络代码
-- 多人同步：回合 / 心跳机制
-- 两套服务器：旧式 `WarsmashServer`（`shared`）与 uberserver（`server`）
+## 两套服务器
 
-## 写作注意
+1. **旧式局域网服务器** — `com.etheller.warsmash.networking.WarsmashServer`，源码在 `shared` 模块，`server:run` 任务启动的就是它。
+2. **uberserver 大厅服务器** — `com.etheller.warsmash.networking.uberserver.GamingNetworkServerMain`，在 `server` 模块，负责大厅、账号与会话。
 
-- 操作见 [运行联机服务器](../how-to/run-server.md)
+不要混淆二者：前者管对局，后者管大厅。
+
+## 对局同步
+
+多人游戏同步走 `WarsmashServer` 的回合 / 心跳机制。客户端 ini 的 `[GamingNetwork] Server` 指向大厅服务器地址（如 `warsmash.net`）。
+
+## 依赖
+
+- `shared` 无外部依赖
+- `server` 依赖 `shared`，并引入 XStream 与 commons-codec
+- `core` 依赖 `shared`
+
+模块依赖全景见 [模块职责](../reference/modules.md)。
 
 ## See also
 

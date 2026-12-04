@@ -1,25 +1,62 @@
 ---
 title: 渲染管线
 last_updated: 2026-12-04
-status: stub
+status: complete
 ---
 
 # 渲染管线
 
-> 占位文档。以下内容为写作提纲。
+## 来源与定位
 
-## 要覆盖的要点
+`core/src/com/etheller/warsmash/viewer5/` 是 [mdx-m3-viewer](https://github.com/flowtsohg/mdx-m3-viewer) 的 Java 转写，只保留了加载 MDX 模型、W3X 地图数据并显示它们的必要部分。地形渲染转写自 [HiveWE](https://github.com/stijnherfst/HiveWE)，另吸收了 [wc3data](https://github.com/d07RiV/wc3data) fork 的图形增强（水面波浪、地图边缘阴影、建筑下阴影与 UberSplat、单位小阴影等）。
 
-- `core/src/com/etheller/warsmash/viewer5` 是 mdx-m3-viewer 的 Java 转写
-- `ModelViewer` / `Model` / `Scene` / `RenderBatch` 职责
-- `viewer5/handlers` 下地形、MDX 模型、BLP/TGA/DDS 纹理处理器
-- `War3MapViewer.java` 作为地图场景总装配点：地形、光照、阴影、单位、特效、寻路网格
-- GLSL 版本差异的历史原因（转写自多项目）
-- OpenGL 3.3 与扩展依赖（`DesktopLauncher.loadExtensions()`）
+转写代码的版权声明保留在各源文件头部。
 
-## 写作注意
+## 核心对象
 
-- 引用来源项目的版权声明需保留
+| 类 | 职责 |
+|---|---|
+| `ModelViewer` | 渲染入口，管理场景、相机、资源 |
+| `Model` | 单个模型实例 |
+| `Scene` | 场景图，容纳模型与光源 |
+| `RenderBatch` | 批量绘制单元 |
+
+## 资源处理器
+
+`viewer5/handlers/` 下按资源类型组织：
+
+- 地形（HiveWE 转写）
+- MDX 模型
+- 纹理：BLP、TGA、DDS
+
+BLP 解析使用 [blp-iio-plugin](https://github.com/DrSuperGood/blp-iio-plugin)（通过 `jars/` 引入），未移植查看器自带的 BLP 解析器。TGA 解析器来自 ReteraModelStudio（OgerLord 的实现）。1.32+ 起纹理改为 DDS，由 `net.nikr:dds` 依赖处理。
+
+## 地图场景总装配
+
+`viewer5/handlers/w3x/War3MapViewer.java` 是地图场景的装配点，串起：
+
+- 地形与地砖
+- 光照（含昼夜循环与点光源）
+- 阴影
+- 单位与特效
+- 寻路网格
+
+README 提到 Light 系统存在内存泄漏，会在较慢的计算机上造成逐渐增加的卡顿——这是已知问题。
+
+## OpenGL 扩展绑定
+
+渲染依赖 OpenGL 3.3 与若干扩展，在 `DesktopLauncher.loadExtensions()` 中绑定到 LWJGL：
+
+- 实例化绘制（`ANGLEInstancedArrays` → `GL31.glDrawElementsInstanced` 等）
+- 动态阴影（`DynamicShadowExtension` → `GL32.glFramebufferTexture`）
+- 线框（`WireframeExtension` → `GL11.glPolygonMode`）
+- 音频扩展（基于 OpenAL）
+
+无对应扩展的显卡/驱动无法运行。
+
+## 着色器
+
+GLSL 代码最初几乎原样复制自上述项目，只做必要修改，因此同一项目内不同功能的 GLSL 版本存在差异。这是历史遗留，不是有意设计。
 
 ## See also
 

@@ -1,23 +1,64 @@
 ---
 title: JASS 运行时
 last_updated: 2026-12-04
-status: stub
+status: complete
 ---
 
 # JASS 运行时
 
-> 占位文档。以下内容为写作提纲。
+## 两个模块的分工
 
-## 要覆盖的要点
+- `jassparser` — ANTLR 语法 `antlr-src/Jass.g4` 生成的解析器；`com.etheller.interpreter.ast` 下是解释器 AST
+- `core/.../parsers/jass/Jass2.java` — 接入点，把解释器绑定到游戏对象
 
-- `jassparser` 模块：`antlr-src/Jass.g4` 生成的解析器；`com.etheller.interpreter.ast` 下作用域、函数、触发器、执行指令
-- `core/.../parsers/jass/Jass2.java` 作为接入点
-- 触发器如何注册到 `CSimulation`
-- 执行模型：指令、作用域、闭包/函数
+`Jass2.java` 约 10530 行，是项目中最大的单文件之一。
 
-## 写作注意
+## AST 结构
 
-- 接口清单见 [JASS API](../reference/jass-api.md)
+`jassparser/src/com/etheller/interpreter/ast/` 下按职责分：
+
+| 包 | 职责 |
+|---|---|
+| `scope/` | 作用域与符号表 |
+| `function/` | 函数定义、`JassNativeManager` |
+| `type/` | 类型系统 |
+| `value/` | 值表示 |
+| `expression/` | 表达式 |
+| `statement/` | 语句 |
+| `struct/` | 结构体 |
+| `definition/` | 参数与定义 |
+| `execution/` | 执行指令 |
+| `debug/` | 调试支持 |
+
+ANTLR 生成配置使用 `-visitor -no-listener`，生成代码在 `build/generated-src`，不要直接编辑。详见 [ANTLR 工作流](../development/antlr-workflow.md)。
+
+## 环境入口
+
+`Jass2` 提供三个重载：
+
+- `loadCommon(...)` — 通用游戏脚本环境
+- `loadConfig(...)` — 配置脚本环境
+- `loadJUI(...)` — UI 脚本环境（额外注册 framehandle 等 UI 类型）
+
+每个加载流程结束时调用 `checkUnregisteredNatives()`（目前是空实现 TODO）。
+
+## Native 注册机制
+
+`JassNativeManager` 维护 `nameToNativeCode` 映射：
+
+1. `createNative(name, code)` — Java 侧绑定实现
+2. `registerNativeCode(...)` — 脚本声明签名，解析为 `NativeJassFunction` 并通过 `Scope.defineFunction()` 放入全局作用域
+
+当前 `Jass2.java` 中有约 1096 个 `createNative` 调用。完整 API 见 [JASS API](../reference/jass-api.md)。
+
+## 触发器与 CSimulation
+
+JASS 触发器在运行时操作 `CSimulation` 中的对象（`CUnit`、`CPlayer`、`CWidget` 等）。handle 类型通过 `Scope.registerHandleType()` 注册，与 Java 对象建立映射。详见 [游戏逻辑层](simulation.md)。
+
+## 已知事项
+
+- `checkUnregisteredNatives()` 目前为空实现，未注册的 native 不会在加载时报错。
+- `REPORT_SYNTAX_ERRORS = true`。
 
 ## See also
 

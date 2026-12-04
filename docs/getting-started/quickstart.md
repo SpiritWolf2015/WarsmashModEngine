@@ -1,32 +1,97 @@
 ---
 title: 快速开始
 last_updated: 2026-12-04
-status: stub
+status: complete
 ---
 
 # 快速开始
 
-**目标**：让第一次接触项目的开发者在本地编译并启动 Warsmash。
+本文带你从零编译并启动 Warsmash。仓库**不包含**《魔兽争霸 III》资源，因此"能跑起来"的前提是自行准备正版资产并配好 ini。
 
-> 占位文档。以下内容为写作提纲。
+## 1. 前置条件
 
-## 要覆盖的要点
+- **JDK 17**（推荐 Eclipse Temurin JDK 17）。部分 Linux 发行版的 OpenJDK 17 被报告会导致崩溃。
+- Git
+- Gradle 7.3.3 wrapper（仓库自带，无需单独安装）
+- 正版《魔兽争霸 III》资产
 
-- 前置条件：JDK 17（推荐 Temurin）、Git、Gradle wrapper（7.3.3）
-- 克隆仓库；`jars/` 目录缺失会导致编译失败
-- 执行 `./gradlew desktop:runGame`（Windows 用 `gradlew.bat`）
-- 首次启动必须修改 `core/assets/warsmash.ini` 指向正版 War3 资产
-- 窗口模式：`.w3x` 地图加载
-- 常见问题：黑屏 / 找不到资产 / OpenGL 扩展不支持
+项目仅使用 Java 8 语法，但编译目标为 Java 17（`sourceCompatibility = 1.17`）。
 
-## 写作注意
+## 2. 获取源码
 
-- 只讲"跑起来"的最短路径；ini 细节链接到 [准备游戏资产与 ini](setup-assets.md)
-- 命令与路径必须可复制粘贴，Windows / Linux 差异明确标注
+```bash
+git clone https://github.com/Retera/WarsmashModEngine.git
+cd WarsmashModEngine
+```
+
+确认仓库根目录存在 `jars/` 目录。根 `build.gradle` 通过 `api files(fileTree(dir:'../jars', includes: ['*.jar']))` 引入本地 jar，缺少 `jars/` 会导致编译失败。
+
+## 3. 配置 ini
+
+Gradle 的 `runGame` 任务把工作目录设为 `core/assets`，默认读取该目录下的 `warsmash.ini`。编辑它，把 `[DataSources]` 的路径指向你的 War3 安装。
+
+最小可用配置（1.29 MPQ 示例）：
+
+```ini
+[DataSources]
+Count=5
+Type00=MPQ
+Path00="C:/Games/Warcraft III/war3.mpq"
+Type01=MPQ
+Path01="C:/Games/Warcraft III/War3x.mpq"
+Type02=MPQ
+Path02="C:/Games/Warcraft III/War3xlocal.mpq"
+Type03=Folder
+Path03="../../resources"
+Type04=Folder
+Path04="."
+
+[GamingNetwork]
+Server=warsmash.net
+
+[Emulator]
+MaxPlayers=28
+GameVersion=1
+```
+
+要点：
+
+- 路径必须使用正斜杠 `/`，即使在 Windows 上也是如此。
+- 必须包含 `../../resources`（相对工作目录 `core/assets`），它提供补丁无关的必需资产。
+- 1.22–1.28 用 `MaxPlayers=16`，1.29+ 用 `28`。
+
+完整说明见 [准备游戏资产与 ini](setup-assets.md)。
+
+## 4. 启动
+
+```bash
+./gradlew desktop:runGame          # Linux / macOS
+gradlew.bat desktop:runGame        # Windows
+```
+
+默认全屏。窗口模式：
+
+```bash
+./gradlew desktop:runGame -Pargs="-window"
+```
+
+## 5. 验证与下一步
+
+- 出现菜单屏幕 → 启动成功
+- 加载地图测试 → [加载测试地图](run-a-map.md)
+- 黑屏 / 找不到资源 → [排查资产缺失](../how-to/troubleshoot-assets.md)
+
+## 常见问题
+
+**编译失败，提示找不到 jar** — 检查根目录的 `jars/` 是否存在。
+
+**启动即崩溃，日志中有 OpenGL 错误** — 渲染需要 OpenGL 3.3 与实例化绘制、动态阴影、线框扩展，绑定代码在 `DesktopLauncher.loadExtensions()`。
+
+**看不到输出** — 首次启动会在工作目录创建 `Logs/` 并把 stdout/stderr 重定向到时间戳日志；用 `-nolog` 关闭重定向以直接查看控制台。
 
 ## See also
 
 - Tutorial → [准备游戏资产与 ini](setup-assets.md)
-- How-to → [构建发布版](../how-to/build-release.md)
+- How-to → [构建发布版镜像](../how-to/build-release.md)
 - Reference → [CLI 参数](../reference/cli-arguments.md)
 - Explanation → [架构总览](../explanation/architecture.md)

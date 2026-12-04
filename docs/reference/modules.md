@@ -1,31 +1,57 @@
 ---
 title: 模块职责
 last_updated: 2026-12-04
-status: stub
+status: complete
 ---
 
 # 模块职责
 
-`settings.gradle` 中 6 个模块的职责与依赖关系。
-
-> 占位文档。以下内容为写作提纲。
+`settings.gradle` 中声明了 6 个模块：`desktop`、`core`、`server`、`shared`、`fdfparser`、`jassparser`。
 
 ## 模块清单
 
-| 模块 | 职责 |
-|---|---|
-| `desktop` | 平台入口与桌面工具；`DesktopLauncher`、MDX 编辑器、FLAC→WAV 解码器 |
-| `core` | 游戏本体：屏幕/UI、数据源、解析器、viewer5、JASS 运行时、单位数据 |
-| `shared` | 平台无关网络栈、大厅协议、`WarsmashServer` |
-| `server` | uberserver 大厅/账号服务器，依赖 `shared` |
-| `fdfparser` | ANTLR `FDF.g4` 生成的 FDF UI 解析器 |
-| `jassparser` | ANTLR `Jass.g4` 生成的 JASS 解析器与 AST |
+| 模块 | 职责 | 关键入口 |
+|---|---|---|
+| `desktop` | 平台入口与桌面工具 | `DesktopLauncher`、`MdxEditorMain`、`WorldEditorMain`、`io/nayuki/flac` |
+| `core` | 游戏本体与绝大部分逻辑 | 屏幕/UI、数据源、解析器、`viewer5`、`Jass2`、单位数据 |
+| `shared` | 平台无关网络栈 | UDP/TCP/NIO 通道、`net.warsmash.uberserver` 协议、`WarsmashServer` |
+| `server` | uberserver 大厅/账号服务器 | `GamingNetworkServerMain`、会话管理、用户管理 |
+| `fdfparser` | ANTLR `FDF.g4` 生成的 FDF UI 解析器 | `com.etheller.warsmash.parsers.fdf.datamodel` |
+| `jassparser` | ANTLR `Jass.g4` 生成的 JASS 解析器与 AST | `com.etheller.interpreter.ast` |
 
-## 要覆盖的要点
+## 依赖关系
 
-- 依赖方向：`desktop` → `core` → `shared` / `fdfparser` / `jassparser`；`server` → `shared`
-- 各模块的关键入口类
-- 生成的解析代码位于 `build/generated-src`
+```
+desktop ──→ core ──→ shared
+                 ├──→ fdfparser
+                 └──→ jassparser ──→ shared
+server ──→ shared
+```
+
+- `core` 依赖 `shared`、`fdfparser`、`jassparser`
+- `desktop` 依赖 `core`
+- `server` 依赖 `shared`
+- `jassparser` 依赖 `shared`
+
+## 源码布局
+
+各模块使用自定义 `sourceSets.main.java.srcDirs = ["src/"]`，不是 Gradle 默认的 `src/main/java`：
+
+```
+core/src/...
+desktop/src/...
+```
+
+`fdfparser` 与 `jassparser` 额外把 `build/generated-src` 加入主源码集。两个 parser 模块的语法文件在各自的 `antlr-src/` 下。
+
+## 第三方依赖
+
+- `core`：LibGDX（gdx / box2d / freetype）、Guava、commons-compress、dds、以及 `jars/` 下的本地 jar
+- `desktop`：gdx 后端（lwjgl）、natives、Guava、commons-compress、dds
+- `server`：XStream、commons-codec
+- 构建工具：Gradle 7.3.3 wrapper，Java 17（Java 8 语法）
+
+详见 [ANTLR 工作流](../development/antlr-workflow.md) 与 [代码风格](../development/code-style.md)。
 
 ## See also
 

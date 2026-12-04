@@ -1,24 +1,61 @@
 ---
 title: 游戏逻辑层
 last_updated: 2026-12-04
-status: stub
+status: complete
 ---
 
 # 游戏逻辑层
 
-> 占位文档。以下内容为写作提纲。
+## 位置
 
-## 要覆盖的要点
+`core/src/com/etheller/warsmash/viewer5/handlers/w3x/simulation/` 是游戏状态层，`rendersim/` 是对应的可视对象层。
 
-- `viewer5/handlers/w3x/simulation`：`CSimulation`、`CUnit`、`CWidget` 等状态层
-- `rendersim`：`RenderUnit`、`RenderWidget` 等可视对象层
-- 技能与行为：`simulation/abilities`、`simulation/behaviors`
-- 战斗、投射物、寻路、配置数据子包
-- 状态层与可视层的同步关系
+## 状态层核心类
 
-## 写作注意
+| 类 | 职责 |
+|---|---|
+| `CSimulation` | 全局模拟状态：玩家、单位、时间、事件 |
+| `CUnit` | 单位状态 |
+| `CWidget` | 可交互对象的公共基类（单位、物品、可破坏物） |
+| `CItem` | 物品 |
+| `CDestructable` | 可破坏物 |
+| `CPlayerStateListener` / `CUnitStateListener` | 状态变化通知 |
+| `CWorldCollision` | 世界碰撞与寻路 |
+| `CGameplayConstants` |  gameplay 常量 |
+| `HandleIdAllocator` | JASS handle id 分配 |
 
-- 讲清"状态"与"可视对象"分离的设计意图
+类型定义（`CUnitType`、`CItemType`、`CUpgradeType` 等）与 `CDestructableType` 等同目录。
+
+## 行为与技能
+
+按类别拆分：
+
+- `simulation/abilities/` — 技能
+- `simulation/behaviors/` — 单位行为
+- `abilitybuilder/`、`abilities/types/` — 技能类型定义与实现
+
+战斗、投射物、寻路、配置数据各有子包。
+
+## 可视对象层
+
+`rendersim/` 下的 `RenderUnit`、`RenderWidget` 等是状态对象的可视化对应物。它们订阅状态层的变化（如 `CUnitStateListener`），驱动 `viewer5` 中的模型更新。
+
+这种**状态 / 可视分离**让逻辑可以独立于渲染推进，也让 JASS 触发器能直接操作状态对象。
+
+## 数据加载
+
+单位数据来自多路：
+
+- `StandardObjectData` / `ObjectData` — SLK / INI 单位数据与地图 Object Editor 变更集
+- `units/custom/` — changeset、WTS 字符串表
+- `units/manager/MutableObjectData` — 可变单位数据与变更通知
+- `DataTable` / `Element` — 通用表数据结构
+
+README 提到项目有两套 SLK 解析器和两套 INI 解析器（一套来自 ReteraModelStudio，一套转写自查看器），主要使用前者。
+
+## 与 JASS 的连接
+
+JASS 触发器通过 `Jass2` 接入 `CSimulation`，native 函数直接操作状态对象。详见 [JASS 运行时](jass-runtime.md) 与 [JASS API](../reference/jass-api.md)。
 
 ## See also
 

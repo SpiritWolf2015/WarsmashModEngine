@@ -22,7 +22,7 @@ last_updated: 2026-12-04
 
 ## 硬性规则
 
-1. **front matter**：每篇必须包含 `title` 与 `last_updated`；占位文档加 `status: stub`。
+1. **front matter**：每篇必须包含 `title` 与 `last_updated`；未完成的条目可加 `status: draft`。
 2. **四向页脚**：每篇结尾放 `## See also`，列出 Tutorial / How-to / Reference / Explanation 各一条链接；链接必须真实存在，失效条目直接删掉。
 3. **单一职责**：一篇只做一件事；超过 7 个并列条目就拆成子目录。
 4. **导航层级 ≤2**：`docs/index.md` 只链接到各分区 README，不堆砌深层链接。

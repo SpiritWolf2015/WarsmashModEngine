@@ -1,30 +1,57 @@
 ---
 title: CLI 参数
 last_updated: 2026-12-04
-status: stub
+status: complete
 ---
 
 # CLI 参数
 
-`DesktopLauncher` 支持的参数全集。
-
-> 占位文档。以下内容为写作提纲。
+`DesktopLauncher` 支持的参数全集，解析逻辑在 `desktop/src/com/etheller/warsmash/desktop/DesktopLauncher.java` 的 `main()` 中。
 
 ## 参数表
 
-| 参数 | 作用 |
+| 参数 | 作用 | 实现位置 |
+|---|---|---|
+| `-window` | 窗口模式（默认 `config.fullscreen = true`） | `DesktopLauncher.java:69` |
+| `-nolog` | 不把 stdout/stderr 重定向到 `Logs/` | `DesktopLauncher.java:72` |
+| `-loadfile <路径>` | 启动时加载的地图或 `.toc` 测试文件 | `DesktopLauncher.java:75` |
+| `-ini <路径>` | 指定 ini 文件（默认 `warsmash.ini`） | `DesktopLauncher.java:79` |
+
+## 传入方式
+
+参数通过 Gradle 的 `-Pargs` 属性传入，由 `desktop/build.gradle` 的 `args cmdargs.split()` 转给 Java 进程：
+
+```bash
+./gradlew desktop:runGame -Pargs="-loadfile WorldEditTestMap.w3x -window -ini my.ini"
+```
+
+Windows 根目录的 `welaunch.bat` 等价于：
+
+```bat
+gradlew.bat desktop:runGame -Pargs="%*"
+```
+
+## 默认行为
+
+- 未指定 `-ini` 时，读取工作目录下的 `warsmash.ini`（`loadWarsmashIni()`）。
+- 未指定 `-loadfile` 时，进入菜单屏幕等待用户操作。
+- 未指定 `-nolog` 时，创建 `Logs/` 并生成 `<时间戳>.out.log` 与 `<时间戳>.err.log`。
+- 渲染目标为 OpenGL 3.3，默认全屏、分辨率等于桌面显示模式。
+
+## `-loadfile` 的分流
+
+`DesktopLauncher` 按扩展名决定进入哪个屏幕：
+
+- `.toc` → `WarsmashGdxFDFTestRenderScreen`（FDF UI 测试）
+- 其他 → `WarsmashGdxMenuScreen`，随后调用 `startMap()` 加载地图
+
+## 其他运行任务
+
+| 任务 | 入口类 |
 |---|---|
-| `-window` | 窗口模式（默认全屏） |
-| `-nolog` | 不把 stdout/stderr 重定向到 `Logs/` |
-| `-loadfile <路径>` | 加载 `.w3x` 地图或 `.toc` FDF 测试文件 |
-| `-ini <路径>` | 指定 ini 配置文件 |
-
-## 要覆盖的要点
-
-- 参数通过 Gradle `-Pargs="..."` 传入
-- Windows `welaunch.bat` 的等价形式
-- 各参数的实现位置（`DesktopLauncher`）
-- 参数组合示例
+| `desktop:runGame` | `com.etheller.warsmash.desktop.DesktopLauncher` |
+| `desktop:runViewer` | `com.etheller.warsmash.desktop.editor.mdx.MdxEditorMain` |
+| `desktop:debug` | `DesktopLauncher`（调试模式，`debug = true`） |
 
 ## See also
 
