@@ -1,4 +1,7 @@
 # Warsmash: Mod Engine
+
+> 中文文档：[README.zh-CN.md](README.zh-CN.md)
+
 This is a Warcraft III emulator made using LibGDX game engine. For obvious reasons, the Warsmash project does not include Warcraft III assets. Instead, in order to run the Warcraft III emulator you need to purchase a valid copy of Warcraft III from Activision Blizzard and then configure Warsmash to use those assets.
 
 ### In the News
