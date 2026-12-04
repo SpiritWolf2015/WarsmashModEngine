@@ -19,6 +19,7 @@ last_updated: 2026-12-04
 - [游戏业务逻辑架构](game-logic-architecture.md) — Java 内核、JASS VM、地图数据三层分工
 - [资源加载管线](asset-pipeline.md) — MPQ/CASC 直接读取与内存解析
 - [线程模型](thread-model.md) — 单线程状态、postRunnable 回投与网络线程 I/O
+- [确定性与跨平台一致性](determinism-and-platforms.md) — 无定点数、浮点风险与平台支持矩阵
 - [架构决策记录](decisions/README.md) — ADR
 
 ## See also
