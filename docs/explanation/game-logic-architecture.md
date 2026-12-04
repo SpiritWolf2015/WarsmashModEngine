@@ -46,6 +46,34 @@ status: complete
 
 地图作者写的"当单位施放技能时做 X"这类逻辑，是 JASS 驱动的。详见 [JASS 运行时](jass-runtime.md) 与 [JASS API](../reference/jass-api.md)。
 
+### Lua 支持现状
+
+**项目不支持 Lua**。War3 从 1.31 起在地图编辑器中加入 Lua 脚本（`war3map.lua`），但 Warsmash 没有实现、也没有嵌入任何 Lua 虚拟机。
+
+源码证据：
+
+| 检查项 | 结果 |
+|---|---|
+| `.lua` 文件 | 0 个 |
+| Lua 依赖（LuaJ / JNLua / lua5x 等） | 无；`jars/` 仅有 `blp-iio-plugin.jar` 与 `gson-2.10.jar` |
+| 词边界 `Lua` 代码引用 | 0 处 |
+| 脚本加载清单 | `WarsmashConstants.java:60` 固定为 `common.j` / `Blizzard.j` / `war3map.j` |
+| 脚本解析器 | `Jass2.readJassFile()` 用 `SmashJassParser`（ANTLR `Jass.g4` 生成），只认 JASS 语法 |
+
+`Jass2.loadCommon()` 只按上述清单读取并 `scanAndParse()`，没有按 `.lua` 扩展名分流的逻辑。Lua 地图的 `war3map.lua` 根本不会被读取。
+
+唯一的 "Lua" 痕迹在 `core/src/com/etheller/warsmash/parsers/w3x/w3i/War3MapW3i.java:49`：
+
+```java
+private final short[] unknown2ProbablyLua = new short[4];
+```
+
+`version > 27` 时读取（`:116-118`）、写出时原样回写（`:241-243`）。这对应 1.31 的 W3i 格式（version 28 引入 Lua 脚本模式标志），但项目只是把 4 字节原样跳过/保存，没有据此切换脚本加载器——字段名中的 "ProbablyLua" 只是作者的猜测命名，不构成支持。
+
+**常见误解**：项目支持 1.32.10 的 CASC 资产，但那是**资产层**（纹理、模型、音频），与**脚本层**独立。即使使用 1.32.10 资产启动，Lua 地图仍无法运行；1.32+ 的 JASS 地图也未必完整可用（Reforged 常用 `BlzCreateUnitWithSkin` 等新 native，而 `Jass2` 围绕旧版 JASS 编写）。
+
+要支持 Lua 至少需要：嵌入 Lua 运行时并解决锁步确定性（GC、浮点、表遍历顺序都可能导致 desync）、识别 W3i 脚本模式标志、把约 1096 个 JASS native 的语义在 Lua 侧重新暴露、处理 1.31+ 格式差异与 1.33+ 模型格式（后者项目已明确放弃）。
+
 ### 3. 地图数据 — 数值定义来自 Object Editor
 
 单位/技能/物品的**数值**不是写死在 Java 或 JASS 里，而是从地图文件读取：
