@@ -35,6 +35,7 @@ last_updated: 2026-12-04
 - [资源加载管线](explanation/asset-pipeline.md) — MPQ/CASC 直接读取与内存解析，无导出中间文件
 - [线程模型](explanation/thread-model.md) — 单线程状态、postRunnable 回投与网络线程 I/O
 - [确定性与跨平台一致性](explanation/determinism-and-platforms.md) — 无定点数、浮点风险与平台支持矩阵
+- [功能完成度](explanation/feature-completeness.md) — 核心已实现、录像/重连/存档未实现、战役框架可用
 - [架构决策记录](explanation/decisions/README.md) — 为什么做这些技术选择
 
 ### 参与开发
