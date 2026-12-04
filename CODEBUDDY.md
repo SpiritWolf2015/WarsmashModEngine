@@ -1,0 +1,99 @@
+# CODEBUDDY.md
+
+This file provides guidance to CodeBuddy Code when working with code in this repository.
+
+## 项目概述
+
+Warsmash Mod Engine 是用 Java + LibGDX 实现的《魔兽争霸 III》模拟器。仓库**不包含游戏资源**，运行必须自行准备正版 War3 资产，并通过 `core/assets/warsmash.ini` 的 `[DataSources]` 与 `[Emulator]` 配置指向这些资产。项目采用 AGPL 许可；大量代码转写自 mdx-m3-viewer、HiveWE 等开源项目，改动时留意各文件自身的版权声明。
+
+技术栈：Java 17（但仅使用 Java 8 语法）、Gradle 7.3.3（wrapper）、LibGDX 1.12.1、ANTLR 4.7、LWJGL/OpenAL。
+
+## 常用命令
+
+所有命令在项目根目录执行。Windows 下使用 `gradlew.bat`，Linux/macOS 使用 `./gradlew`。
+
+```bash
+# 运行游戏（默认全屏，工作目录为 core/assets，读取 warsmash.ini）
+./gradlew desktop:runGame
+
+# 运行游戏并传参：窗口模式、自动加载指定地图、指定 ini
+./gradlew desktop:runGame -Pargs="-loadfile WorldEditTestMap.w3x -window -ini my.ini"
+
+# 运行 MDX 模型查看器 / 编辑器
+./gradlew desktop:runViewer
+
+# 带调试器启动游戏
+./gradlew desktop:debug
+
+# 构建完整可发布镜像（输出在 desktop/build/image，需自行放入资产与 ini）
+./gradlew desktop:runtime
+
+# 打包为单个可执行 jar（桌面版）
+./gradlew desktop:dist
+
+# 运行联网服务器（WarsmashServer，来自 shared 模块）
+./gradlew server:run
+
+# 全项目编译
+./gradlew build
+```
+
+Windows 根目录的 `welaunch.bat` 等价于 `gradlew.bat desktop:runGame -Pargs="%*"`，便于直接双击带参数启动。
+
+`DesktopLauncher` 支持的命令行参数：`-window`（窗口模式）、`-nolog`（不把 stdout/stderr 重定向到 `Logs/`）、`-loadfile <路径>`（`.w3x` 地图或 `.toc` FDF 测试文件）、`-ini <路径>`。
+
+测试：`core/test/com/etheller/warsmash/util/QuadtreeTest.java` 是唯一的 JUnit 5 测试。当前全项目既没有 `testImplementation` 依赖，也没有配置 `sourceSets.test`；而该测试位于 `core/test/`，不是 Gradle 默认的 `src/test/java`，所以仅添加依赖仍不会编译和运行它。要运行它，先在 `core/build.gradle` 末尾加入：
+
+```gradle
+sourceSets.test.java.srcDirs = ["test/"]
+dependencies {
+    testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
+}
+test { useJUnitPlatform() }
+```
+
+再执行 `./gradlew core:test --tests com.etheller.warsmash.util.QuadtreeTest`（运行单个测试）。
+
+## 模块结构（settings.gradle）
+
+- `desktop` — 平台入口与桌面工具。`DesktopLauncher.java` 是游戏主入口；`com.etheller.warsmash.desktop.editor` 下是 MDX 模型编辑器和 W3M 地图编辑器；`io/nayuki/flac` 是第三方 FLAC→WAV 解码器。
+- `core` — 游戏本体与绝大部分逻辑：屏幕/UI、数据源、解析器、viewer5 渲染引擎、JASS 运行时、单位数据。运行时依赖 `jars/*.jar`（BLP 图像插件、Gson）。
+- `shared` — 与平台无关的底层网络栈（UDP/TCP 通道、`net.warsmash.uberserver` 大厅协议）以及 `WarsmashServer`（旧式局域网服务器主类）。
+- `server` — uberserver 大厅/账号服务器实现（`GamingNetworkServerMain`、会话管理、用户管理），依赖 `shared`。
+- `fdfparser` — ANTLR 语法 `antlr-src/FDF.g4`，生成 FDF  UI 定义解析器，数据模型在 `com.etheller.warsmash.parsers.fdf.datamodel`。
+- `jassparser` — ANTLR 语法 `antlr-src/Jass.g4`，生成 JASS 解析器；`com.etheller.interpreter.ast` 下是 JASS 解释器 AST（作用域、函数、触发器、执行指令等）。
+
+两个 parser 模块的生成源码位于各自的 `build/generated-src`，Gradle 配置了 `-visitor -no-listener`。Eclipse 中 ANTLR 插件的设置不会持久保存，需按 README 手动切换为 visitor 模式；IntelliJ/Gradle 构建则自动处理。
+
+## 核心架构
+
+**启动与屏幕切换**：`DesktopLauncher` 加载 `warsmash.ini` → `WarsmashConstants` → 构造 `WarsmashGdxMultiScreenGame`（LibGDX `Game`）→ 切换到 `WarsmashGdxMenuScreen` → 加载地图后进入 `WarsmashGdxMapScreen`。`.toc` 文件则进入 `WarsmashGdxFDFTestRenderScreen`。`WarsmashGdxMapScreen` 负责把 `War3MapViewer`、FDF 的 `GameUI`、`Jass2` 运行时和 LibGDX 的渲染循环粘合起来。
+
+**虚拟文件系统**：`core/src/com/etheller/warsmash/datasources` 中的 `DataSource` / `DataSourceDescriptor` 及其实现（`MpqDataSource`、`CascDataSource`、`FolderDataSource`、`SubdirDataSource`、`CompoundDataSource`）构成按优先级叠加的虚拟文件系统，由 ini 的 `[DataSources]` 段装配。游戏资产路径、CASC 前缀（`w3mod`）都在这里解析。
+
+**渲染引擎**：`core/src/com/etheller/warsmash/viewer5` 是 mdx-m3-viewer 的 Java 转写，包含 `ModelViewer`/`Model`/`Scene`/`RenderBatch` 等。地形、MDX 模型、BLP/TGA/DDS 纹理的处理器在 `viewer5/handlers` 下；`viewer5/handlers/w3x/War3MapViewer.java` 是地图场景的总装配点（地形、光照、阴影、单位、特效、寻路网格）。
+
+**游戏逻辑**：`viewer5/handlers/w3x/simulation` 是游戏状态层（`CSimulation`、`CUnit`、`CWidget` 等），`rendersim` 是对应的可视对象层（`RenderUnit`、`RenderWidget` 等）。技能与行为按类别拆分在 `simulation/abilities` 与 `simulation/behaviors` 下；战斗、投射物、寻路、配置数据各有子包。JASS 触发器通过 `core/.../parsers/jass/Jass2.java` 与 `jassparser` 的解释器接入 `CSimulation`。
+
+**数据加载**：`core/.../units` 下的 `DataTable`/`Element` 是通用的表数据结构；`StandardObjectData` 和 `ObjectData` 负责 SLK/INI 单位数据与地图 Object Editor 变更集；`units/custom` 处理 changeset、WTS 字符串表，`units/manager/MutableObjectData` 提供可变单位数据与变更通知。
+
+**UI**：FDF 文件经 `fdfparser` 解析为 `FrameDefinition`，由 `core/.../parsers/fdf/GameUI.java` 构建并渲染帧层次；`core/assets/UI` 与根目录 `resources/UI`、`resources/Scripts` 存放界面定义与脚本资源。
+
+**网络**：`shared` 提供底层 UDP/TCP/NIO 通道与大厅消息类型；`server` 实现大厅服务器逻辑；`core/.../networking/uberserver` 是客户端侧网络代码。多人游戏同步走 `WarsmashServer` 的回合/心跳机制。
+
+## 资产与版本约束
+
+以下约束来自 README，直接决定能否加载资产/地图；排查"资源缺失"类问题前先核对：
+
+- 每个 `[DataSources]` 配置都必须包含仓库根目录的 `resources` 文件夹——它提供补丁无关的必需自定义资产。
+- `[Emulator] MaxPlayers`：1.22–1.28 填 `16`，1.29 及以后填 `28`。
+- 支持 TFT 1.22–1.32.10；CASC 数据源仅在 1.32.10+ 可用（1.30/1.31 需手动解包为文件夹）；1.33+ 的模型格式不受支持，无法解析。
+- 1.32+ 纹理为 DDS（不再是 BLP），音频为 FLAC（运行时转 WAV，有损、声音可能发闷）；1.32+ 的音效数据表未完整支持，单位语音可能不加载。
+
+## 注意事项
+
+- Java 17 必须（Temurin JDK 17 为 README 推荐版本；部分 Linux 发行版的 OpenJDK 17 被报告会导致崩溃）。ini 中的文件路径必须使用正斜杠 `/`。
+- 本地 jar 由根 `build.gradle` 引入：`buildscript.repositories` 中声明 `flatDir`，`project(":core")` 的依赖块中使用 `api files(fileTree(dir:'../jars', includes: ['*.jar']))`；缺少 `jars/` 会导致编译失败（`core/build.gradle` 本身没有这段配置）。
+- 修改 `antlr-src/*.g4` 后 Gradle 会自动重新生成解析代码；不要直接编辑 `build/generated-src` 下的文件。
+- 渲染依赖 OpenGL 3.3 与若干扩展（实例化绘制、动态阴影、线框），在 `DesktopLauncher.loadExtensions()` 中绑定到 LWJGL；无对应扩展的显卡/驱动可能无法运行。
+- 首次启动会在工作目录创建 `Logs/` 并将 stdout/stderr 重定向到时间戳日志文件；调试时可用 `-nolog` 关闭。
