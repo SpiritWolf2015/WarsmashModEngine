@@ -1,0 +1,67 @@
+# Spec Delta
+
+## Purpose
+
+Describes the JDK and Gradle versions required to build and run the project, which build tasks are available for producing runnable artifacts, and the runtime compatibility guarantees developers can rely on across the supported desktop platforms.
+
+## ADDED Requirements
+
+### Requirement: JDK 25 toolchain
+
+The project SHALL require JDK 25 as the compile and runtime JDK, while source code MUST remain Java 8 syntax compatible.
+
+#### Scenario: Full build with JDK 25
+- **WHEN** a developer runs `./gradlew build` (or `gradlew.bat build` on Windows) with JDK 25 installed
+- **THEN** all six modules compile successfully and the build completes without errors
+
+#### Scenario: Java 8 syntax preserved
+- **WHEN** source files are compiled with the JDK 25 toolchain
+- **THEN** no Java 9+ language features (var, records, text blocks, switch expressions) are present in the compiled source set
+
+### Requirement: Gradle 9.x wrapper
+
+The project SHALL use a Gradle 9.x wrapper so that the build is compatible with JDK 25.
+
+#### Scenario: Wrapper distribution
+- **WHEN** the Gradle wrapper is invoked
+- **THEN** it downloads and runs a Gradle 9.x distribution (9.3 or newer)
+
+#### Scenario: Existing developer commands unchanged
+- **WHEN** a developer uses the documented commands (`desktop:runGame`, `desktop:runViewer`, `desktop:debug`, `server:run`)
+- **THEN** the commands execute with the same semantics as before the upgrade
+
+### Requirement: Runnable game task
+
+The project SHALL provide a task that starts the game with the working directory set to `core/assets` and the `warsmash.ini` configuration loaded.
+
+#### Scenario: Game starts with a test map
+- **WHEN** `./gradlew desktop:runGame -Pargs="-loadfile <map> -window"` is executed with valid War3 assets configured
+- **THEN** the game launches in windowed mode and loads the specified map
+
+### Requirement: ANTLR generated parsers compile
+
+The generated parser sources for FDF and JASS SHALL compile and execute correctly under JDK 25.
+
+#### Scenario: Parser sources compile from grammar
+- **WHEN** a clean build runs the ANTLR generation tasks
+- **THEN** generated sources in `build/generated-src` compile without errors and the parser modules load successfully
+
+### Requirement: Third-party runtime compatibility
+
+The project SHALL run its third-party dependencies (LibGDX/LWJGL native, XStream, Gson, ANTLR runtime) on JDK 25, applying JVM flags where strong encapsulation requires them.
+
+#### Scenario: Native libraries load
+- **WHEN** the game starts on a supported desktop platform (Windows or Linux, x86-64 or ARM)
+- **THEN** LWJGL native libraries load and OpenGL 3.3 context creation succeeds
+
+#### Scenario: XStream reflection access
+- **WHEN** the server serializes or deserializes user data with XStream on JDK 25
+- **THEN** no `InaccessibleObjectException` is thrown and data round-trips correctly
+
+### Requirement: Build task set documentation
+
+The project documentation SHALL describe the available build tasks and the required JDK version.
+
+#### Scenario: Documentation reflects toolchain
+- **WHEN** a developer consults `docs/development/build-and-test.md`
+- **THEN** the documented JDK requirement and build task list match the actual Gradle configuration
