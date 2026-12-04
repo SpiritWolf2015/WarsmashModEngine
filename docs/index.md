@@ -41,6 +41,7 @@ last_updated: 2026-12-04
 - [寻路与多单位移动](explanation/pathfinding.md) — 逐单位 A*、时间分片、动态避让与无编队队形
 - [快捷键系统](explanation/hotkeys.md) — 原生热键与 QWER 网格双模式、无自定义绑定 UI
 - [自定义 RPG 地图支持](explanation/custom-maps.md) — Dota/3C 类地图的格式支持、JASS 兼容性限制与版本约束
+- [参考 RTS 项目的帧同步实现](explanation/reference-rts-sync.md) — ConcordRTS 悲观 barrier 与 vera20k 乐观 MaxAhead 对比
 - [架构决策记录](explanation/decisions/README.md) — 为什么做这些技术选择
 
 ### 参与开发
