@@ -37,6 +37,7 @@ last_updated: 2026-12-04
 ### 参与开发
 
 - [development 索引](development/README.md) — 贡献流程、构建测试、代码风格、ANTLR 工作流
+- [JDK 25 迁移与虚拟线程评估](development/jdk25-migration.md) — 构建链障碍、难度评级与分阶段路径
 
 ## 其他语言
 

@@ -11,6 +11,7 @@ last_updated: 2026-12-04
 - [构建与测试](build-and-test.md) — 编译、运行、JUnit 配置
 - [代码风格](code-style.md) — Java 8 语法、版权头
 - [ANTLR 工作流](antlr-workflow.md) — 修改语法与重新生成
+- [JDK 25 迁移与虚拟线程评估](jdk25-migration.md) — 构建链障碍、难度评级与分阶段路径
 - [如何撰写文档](writing-docs.md) — front matter、四向页脚、命名与治理规则
 
 ## See also
