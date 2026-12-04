@@ -1,0 +1,51 @@
+---
+title: Warsmash Mod Engine 文档
+last_updated: 2026-12-04
+---
+
+# Warsmash Mod Engine 文档
+
+本目录是项目的知识库，采用 [Diátaxis](https://diataxis.fr/) 四象限组织，并结合 Linux 内核的"按读者角色导航"入口设计。根目录 `README.md` 负责 30 秒快速上手，这里负责深度内容。
+
+> 说明：当前所有文档均为占位骨架（`status: stub`），内容将逐步补齐。
+
+## 我要……
+
+### 第一次运行
+
+- [快速开始](getting-started/quickstart.md) — 编译并启动游戏
+- [准备游戏资产与 ini](getting-started/setup-assets.md) — 本项目最大的门槛
+- [选择 War3 版本](getting-started/choosing-a-version.md) — 1.22–1.32.10 的取舍
+- [加载测试地图](getting-started/run-a-map.md) — 窗口模式自动加载 `.w3x`
+
+### 完成某个具体任务
+
+- [how-to 索引](how-to/README.md) — 配置数据源、运行模型查看器、联机、构建发布版、排障
+
+### 查一个事实
+
+- [reference 索引](reference/README.md) — CLI 参数、ini 字段、版本支持矩阵、模块职责
+
+### 理解设计
+
+- [explanation 索引](explanation/README.md) — 架构、虚拟文件系统、渲染、JASS、UI、网络
+- [架构决策记录](explanation/decisions/README.md) — 为什么做这些技术选择
+
+### 参与开发
+
+- [development 索引](development/README.md) — 贡献流程、构建测试、代码风格、ANTLR 工作流
+
+## 其他语言
+
+- [中文 (zh-CN)](translations/zh-CN/README.md)
+
+## 文档规约
+
+- [如何撰写文档](development/writing-docs.md) — front matter、四向页脚、命名与治理规则
+
+## See also
+
+- Tutorial → [快速开始](getting-started/quickstart.md)
+- How-to → [排查资产缺失](how-to/troubleshoot-assets.md)
+- Reference → [版本支持矩阵](reference/supported-versions.md)
+- Explanation → [架构总览](explanation/architecture.md)

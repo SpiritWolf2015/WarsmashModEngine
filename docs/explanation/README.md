@@ -1,0 +1,24 @@
+---
+title: 设计原理
+last_updated: 2026-12-04
+---
+
+# 设计原理（Explanation）
+
+面向"理解为什么"的读者。不教步骤，只讲设计、权衡与内部机制。
+
+- [架构总览](architecture.md) — 启动流程、屏幕切换、各层如何粘合
+- [虚拟文件系统](virtual-filesystem.md) — `DataSource` 叠加设计
+- [渲染管线](rendering-pipeline.md) — viewer5 渲染引擎
+- [游戏逻辑层](simulation.md) — `CSimulation` / `CUnit` / `rendersim`
+- [JASS 运行时](jass-runtime.md) — 解释器与触发器
+- [FDF UI 系统](ui-fdf.md) — 帧定义与渲染
+- [网络架构](networking.md) — 底层通道与大厅协议
+- [架构决策记录](decisions/README.md) — ADR
+
+## See also
+
+- Tutorial → [快速开始](../getting-started/quickstart.md)
+- How-to → [how-to 索引](../how-to/README.md)
+- Reference → [reference 索引](../reference/README.md)
+- Development → [development 索引](../development/README.md)
