@@ -39,6 +39,7 @@ last_updated: 2026-12-04
 - [帧同步的活性与卡死风险](explanation/lockstep-liveness.md) — 悲观锁 barrier、无超时/踢人、永久卡死风险
 - [碰撞检测](explanation/collision-detection.md) — 四叉树 AABB、PathingGrid 九宫格与投射物 tick 采样
 - [寻路与多单位移动](explanation/pathfinding.md) — 逐单位 A*、时间分片、动态避让与无编队队形
+- [快捷键系统](explanation/hotkeys.md) — 原生热键与 QWER 网格双模式、无自定义绑定 UI
 - [架构决策记录](explanation/decisions/README.md) — 为什么做这些技术选择
 
 ### 参与开发
