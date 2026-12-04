@@ -32,6 +32,7 @@ last_updated: 2026-12-04
 - [帧同步实现](explanation/lockstep-simulation.md) — 回合 barrier、订单调度、可靠 UDP
 - [自研网络栈 vs Netty](explanation/network-vs-netty.md) — 区别、优缺点与选择原因
 - [游戏业务逻辑架构](explanation/game-logic-architecture.md) — Java 内核、JASS VM、地图数据三层分工
+- [资源加载管线](explanation/asset-pipeline.md) — MPQ/CASC 直接读取与内存解析，无导出中间文件
 - [架构决策记录](explanation/decisions/README.md) — 为什么做这些技术选择
 
 ### 参与开发
