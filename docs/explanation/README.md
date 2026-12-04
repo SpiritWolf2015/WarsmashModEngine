@@ -16,6 +16,7 @@ last_updated: 2026-12-04
 - [网络架构](networking.md) — 底层通道与大厅协议
 - [帧同步实现](lockstep-simulation.md) — 回合 barrier、订单调度、可靠 UDP
 - [自研网络栈 vs Netty](network-vs-netty.md) — 与通用网络框架的区别、优缺点、选择原因
+- [游戏业务逻辑架构](game-logic-architecture.md) — Java 内核、JASS VM、地图数据三层分工
 - [架构决策记录](decisions/README.md) — ADR
 
 ## See also
