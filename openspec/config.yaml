@@ -1,0 +1,41 @@
+schema: spec-driven
+
+# Project context — constraints that guide OpenSpec artifacts and workflows.
+# Keep concise: only facts an agent cannot reliably infer by reading the code.
+context: |
+  Warsmash Mod Engine is a Warcraft III emulator written in Java + LibGDX.
+  - Compile with Java 17, but source must stay Java 8 syntax (no var, records, text blocks).
+  - Build with Gradle 7.3.3 wrapper; Windows uses gradlew.bat.
+  - The project is AGPL-3.0. Much code is transcribed from mdx-m3-viewer, HiveWE,
+    and other open-source projects: preserve per-file copyright headers when editing.
+  - Multiplayer uses deterministic lockstep at 20 Hz. Any change touching CSimulation,
+    abilities, pathfinding, or JASS must preserve determinism: never use unseeded RNG,
+    wall-clock time, or thread scheduling in simulation logic. Use simulation.getSeededRandom().
+  - All game state is accessed on the render thread; network threads hand work back via
+    Gdx.app.postRunnable(). Do not move simulation state onto network threads.
+  - Asset paths in ini files must use forward slashes '/'.
+  - Repository documentation lives under docs/ and is written in Chinese. Follow
+    docs/development/writing-docs.md (front matter, four-way See also, Diátaxis categories).
+
+rules:
+  proposal:
+    - State clearly whether the change touches simulation logic or lockstep determinism.
+    - State whether it affects supported War3 asset versions (1.22-1.32.10; no 1.33+ models, no Lua).
+  design:
+    - For simulation changes, explain how determinism and the 20 Hz fixed step are preserved.
+    - For UI changes, explain which thread performs the state change.
+    - Prefer minimal dependencies; the project avoids heavy frameworks (e.g. no Netty).
+  tasks:
+    - Break work into small steps verifiable with `./gradlew build`.
+    - Include a step that updates the matching docs/ page when behavior changes.
+
+operations:
+  apply:
+    guidance:
+      - Run `./gradlew build` after implementation; report the actual result.
+      - Preserve existing copyright headers in transcribed files.
+      - Update the relevant Chinese docs/ page and keep links valid.
+  archive:
+    guidance:
+      - Summarize what changed and which docs/ page was updated.
+      - Confirm specs/ reflect the final behavior before archiving.

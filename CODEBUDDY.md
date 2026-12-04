@@ -8,6 +8,21 @@ Warsmash Mod Engine 是用 Java + LibGDX 实现的《魔兽争霸 III》模拟�
 
 技术栈：Java 17（但仅使用 Java 8 语法）、Gradle 7.3.3（wrapper）、LibGDX 1.12.1、ANTLR 4.7、LWJGL/OpenAL。
 
+## 开发工作流：OpenSpec
+
+本项目采用 **OpenSpec 2.x**（spec-driven development）作为开发工作流：写代码前先就"要建什么"达成一致，规格与变更计划存放在仓库的 `openspec/` 目录（`specs/` 是事实来源，`changes/` 是进行中的变更）。
+
+- 项目已用 `openspec init --scope project --tools codebuddy` 初始化；6 个 workflow skills 安装在 `.agents/skills/` 与 `.codebuddy/skills/`，随仓库提交。
+- 项目专属约束写在 `openspec/config.yaml`（Java 8 语法、锁步确定性、渲染线程状态、AGPL 版权头、中文 docs 等）。
+- 常用流程（通过 skill 调用）：
+  - `/openspec-explore` — 先想清楚方案（无风险思考）
+  - `/openspec-propose <想法>` — 生成 proposal/specs/design/tasks（**只规划，不改代码**）
+  - `/openspec-apply-change` — 按 tasks.md 实现
+  - `/openspec-sync-specs` / `/openspec-archive-change` — 同步规格并归档完成的变更
+- 更多工作流（new / continue / ff / verify / bulk-archive / onboard）可用 `openspec config profile` 开启后 `openspec update` 安装。
+- 升级 CLI 后需在仓库执行 `openspec update` 刷新 skills（skills 不会自动更新）。
+- 若通过 slash command 调用 skill 无反应，重启 IDE/CLI 以加载新 skills。
+
 ## 常用命令
 
 所有命令在项目根目录执行。Windows 下使用 `gradlew.bat`，Linux/macOS 使用 `./gradlew`。
