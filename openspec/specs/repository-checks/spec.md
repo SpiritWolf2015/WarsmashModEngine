@@ -8,7 +8,7 @@ Establishes automated static checks for repository content and their execution o
 
 ### Requirement: Local repository check suite
 
-The repository SHALL provide a locally runnable check entry point covering ini configuration, protocol definitions, documentation links, and source copyright headers. Each check MUST report its result and the suite MUST exit non-zero on any failure.
+The repository SHALL provide a locally runnable check entry point covering ini configuration, protocol definitions, documentation links, source copyright headers, encoding baseline, check script conventions, commit messages, and OpenSpec artifact validation. Each check MUST report PASS, FAIL, or SKIP with English diagnostics, and the suite MUST exit non-zero on any failure.
 
 #### Scenario: Clean repository
 - **WHEN** a maintainer runs the check entry point on a clean checkout
@@ -17,6 +17,18 @@ The repository SHALL provide a locally runnable check entry point covering ini c
 #### Scenario: Injected defect
 - **WHEN** a broken documentation link, malformed ini entry, or missing copyright header is introduced
 - **THEN** the corresponding check fails and the suite exits non-zero
+
+#### Scenario: New convention defect
+- **WHEN** a tracked text file gains a BOM or a check script prints a Chinese diagnostic
+- **THEN** the corresponding convention check fails and names the file
+
+#### Scenario: Conditional check skipped
+- **WHEN** a check has no applicable input, such as no `.proto` files or no commit base
+- **THEN** it reports SKIP and the suite does not fail
+
+#### Scenario: Custom root
+- **WHEN** the entry point runs with an explicit repository root argument
+- **THEN** it evaluates that root and produces the same result as running from the default root
 
 ### Requirement: Protobuf definition check
 
@@ -32,7 +44,7 @@ The check suite SHALL validate `.proto` definitions and their references when su
 
 ### Requirement: Pull request validation
 
-A CI workflow SHALL run the check suite and the full build on every pull request, and SHALL fail the check when either step fails.
+A CI workflow SHALL run the check suite and the full build on every pull request and on pushes to the main branch, and SHALL fail the check when either step fails. The check suite MUST run in a dedicated conventions job that does not require the JDK or Gradle, with read-only permissions, a full checkout history, and pinned tool versions.
 
 #### Scenario: Pull request opened
 - **WHEN** a pull request is opened or updated
@@ -41,6 +53,18 @@ A CI workflow SHALL run the check suite and the full build on every pull request
 #### Scenario: Non-compliant change
 - **WHEN** a pull request introduces a defect detected by the check suite or breaks the build
 - **THEN** the workflow reports failure and the change cannot pass validation
+
+#### Scenario: Conventions job fails fast
+- **WHEN** a pull request violates an encoding, script, commit message, or OpenSpec artifact convention
+- **THEN** the conventions job fails and reports that result independently of the build job
+
+#### Scenario: Cross-platform verification
+- **WHEN** a pull request is validated on both a Linux runner and a Windows runner
+- **THEN** the check suite produces the same result on both platforms
+
+#### Scenario: Push to main
+- **WHEN** a commit is pushed to the main branch
+- **THEN** the workflow triggers and runs the same conventions and build jobs
 
 ### Requirement: Check documentation
 
