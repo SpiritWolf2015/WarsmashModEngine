@@ -84,8 +84,8 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 	private WarsmashUI meleeUI;
 
 	private Music currentMusic;
-	private final WarsmashGdxMultiScreenGame screenManager;
-	private final WarsmashGdxMenuScreen menuScreen;
+	final WarsmashGdxMultiScreenGame screenManager;
+	final WarsmashGdxMenuScreen menuScreen;
 	private final CPlayerUnitOrderListener uiOrderListener;
 	private CommonEnvironment commonEnv;
 
@@ -195,13 +195,7 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 					public void onCreate(final GameUI rootFrame) {
 						WarsmashGdxMapScreen.this.viewer.setGameUI(rootFrame);
 					}
-				}, this.uiOrderListener, new Runnable() {
-					@Override
-					public void run() {
-						WarsmashGdxMapScreen.this.menuScreen.onReturnFromGame();
-						WarsmashGdxMapScreen.this.screenManager.setScreen(WarsmashGdxMapScreen.this.menuScreen);
-					}
-				});
+				}, this.uiOrderListener, new WarsmashGdxMapScreenRunnable1(this));
 		final MeleeToggleUI toggleUI = new MeleeToggleUI(baseMeleeUI, Arrays.asList(baseMeleeUI));
 		this.meleeUI = toggleUI;
 		this.viewer.getCommandErrorListener().setDelegate(this.meleeUI);

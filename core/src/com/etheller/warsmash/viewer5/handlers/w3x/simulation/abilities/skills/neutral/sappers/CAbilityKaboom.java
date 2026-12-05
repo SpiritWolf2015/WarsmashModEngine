@@ -19,12 +19,12 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityTargetC
 
 public class CAbilityKaboom extends CAbilityUnitOrPointTargetSpellBase implements CAutocastAbility {
 
-	private float fullDamageRadius;
-	private float fullDamageAmount;
-	private float partialDamageAmount;
+	float fullDamageRadius;
+	float fullDamageAmount;
+	float partialDamageAmount;
 	private float partialDamageRadius;
 	private boolean explodesOnDeath;
-	private float buildingDamageFactor;
+	float buildingDamageFactor;
 	private boolean exploding = false;
 	private boolean autoCastOn = false;
 
@@ -89,23 +89,7 @@ public class CAbilityKaboom extends CAbilityUnitOrPointTargetSpellBase implement
 
 	private void explode(final CSimulation simulation, final CUnit caster) {
 		final float radius = StrictMath.max(partialDamageRadius, fullDamageRadius);
-		simulation.getWorldCollision().enumUnitsInRange(caster.getX(), caster.getY(), radius, (enumUnit) -> {
-			if (enumUnit.canBeTargetedBy(simulation, caster, getTargetsAllowed())) {
-				float damageAmount;
-				if (caster.canReach(enumUnit, fullDamageRadius)) {
-					damageAmount = fullDamageAmount;
-				}
-				else {
-					damageAmount = partialDamageAmount;
-				}
-				if (enumUnit.isBuilding()) {
-					damageAmount *= buildingDamageFactor;
-				}
-				enumUnit.damage(simulation, caster, false, true, CAttackType.SPELLS, CDamageType.DEMOLITION,
-						CWeaponSoundTypeJass.WHOKNOWS.name(), damageAmount);
-			}
-			return false;
-		});
+		simulation.getWorldCollision().enumUnitsInRange(caster.getX(), caster.getY(), radius, new CAbilityKaboomEnum(this, simulation, caster));
 	}
 
 	@Override

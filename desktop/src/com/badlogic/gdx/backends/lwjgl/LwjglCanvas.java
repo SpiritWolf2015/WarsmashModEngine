@@ -343,32 +343,7 @@ public class LwjglCanvas implements Application {
 	}
 
 	public void stop() {
-		EventQueue.invokeLater(new Runnable() {
-			@Override
-			public void run() {
-				if (!LwjglCanvas.this.running) {
-					return;
-				}
-				LwjglCanvas.this.running = false;
-				final Array<LifecycleListener> listeners = LwjglCanvas.this.lifecycleListeners;
-				synchronized (listeners) {
-					for (final LifecycleListener listener : listeners) {
-						listener.pause();
-						listener.dispose();
-					}
-				}
-				LwjglCanvas.this.listener.pause();
-				LwjglCanvas.this.listener.dispose();
-				try {
-					Display.destroy();
-					if (LwjglCanvas.this.audio != null) {
-						LwjglCanvas.this.audio.dispose();
-					}
-				}
-				catch (final Throwable ignored) {
-				}
-			}
-		});
+		EventQueue.invokeLater(new LwjglCanvasRunnable2(this));
 	}
 
 	@Override
@@ -472,17 +447,7 @@ public class LwjglCanvas implements Application {
 
 	@Override
 	public void exit() {
-		postRunnable(new Runnable() {
-			@Override
-			public void run() {
-				LwjglCanvas.this.listener.pause();
-				LwjglCanvas.this.listener.dispose();
-				if (LwjglCanvas.this.audio != null) {
-					LwjglCanvas.this.audio.dispose();
-				}
-				System.exit(-1);
-			}
-		});
+		postRunnable(new LwjglCanvasRunnable1(this));
 	}
 
 	/** @param cursor May be null. */

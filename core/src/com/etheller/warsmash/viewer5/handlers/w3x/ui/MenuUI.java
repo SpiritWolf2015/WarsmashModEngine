@@ -124,12 +124,12 @@ public class MenuUI {
 
 	private final DataSource dataSource;
 	private final Scene uiScene;
-	private final Viewport uiViewport;
+	final Viewport uiViewport;
 	private final MdxViewer viewer;
 	private final RootFrameListener rootFrameListener;
 	private final float widthRatioCorrection;
 	private final float heightRatioCorrection;
-	private GameUI rootFrame;
+	GameUI rootFrame;
 	private SpriteFrame cursorFrame;
 
 	private ClickableFrame mouseDownUIFrame;
@@ -138,9 +138,9 @@ public class MenuUI {
 
 	private UIFrame mainMenuFrame;
 
-	private SpriteFrame glueSpriteLayerTopRight;
+	SpriteFrame glueSpriteLayerTopRight;
 
-	private SpriteFrame glueSpriteLayerTopLeft;
+	SpriteFrame glueSpriteLayerTopLeft;
 	private SpriteFrame glueSpriteLayerCenter;
 
 	private WorldEditStrings worldEditStrings;
@@ -159,21 +159,21 @@ public class MenuUI {
 
 	private final boolean quitting = false;
 
-	private MenuState menuState;
+	MenuState menuState;
 
-	private UIFrame singlePlayerMenu;
+	UIFrame singlePlayerMenu;
 	private UIFrame singlePlayerMainPanel;
 
 	// single player skirmish menu ("Custom Game")
-	private UIFrame skirmish;
+	UIFrame skirmish;
 	private UIFrame mapInfoPanel;
 	private UIFrame advancedOptionsPanel;
 	private GlueTextButtonFrame mapInfoButton;
 	private GlueTextButtonFrame advancedOptionsButton;
 	private UIFrame skirmishAdvancedOptionsPane;
 
-	private UIFrame profilePanel;
-	private EditBoxFrame newProfileEditBox;
+	UIFrame profilePanel;
+	EditBoxFrame newProfileEditBox;
 
 	private GlueButtonFrame profileButton;
 	private GlueTextButtonFrame campaignButton;
@@ -194,13 +194,13 @@ public class MenuUI {
 
 	private SpriteFrame warcraftIIILogo;
 	// Campaign
-	private UIFrame campaignMenu;
-	private SpriteFrame campaignFade;
-	private GlueTextButtonFrame campaignBackButton;
-	private UIFrame missionSelectFrame;
-	private UIFrame campaignSelectFrame;
+	UIFrame campaignMenu;
+	SpriteFrame campaignFade;
+	GlueTextButtonFrame campaignBackButton;
+	UIFrame missionSelectFrame;
+	UIFrame campaignSelectFrame;
 	private DataTable campaignStrings;
-	private SpriteFrame campaignWarcraftIIILogo;
+	SpriteFrame campaignWarcraftIIILogo;
 	private final SingleModelScreen menuScreen;
 
 	private CampaignMenuData currentCampaign;
@@ -211,14 +211,14 @@ public class MenuUI {
 	private BattleNetUI battleNetUI;
 
 	private UnitSound mainMenuGlueScreenLoop;
-	private GlueTextButtonFrame addProfileButton;
+	GlueTextButtonFrame addProfileButton;
 	private GlueTextButtonFrame deleteProfileButton;
 	private GlueTextButtonFrame selectProfileButton;
-	private final PlayerProfileManager profileManager;
+	final PlayerProfileManager profileManager;
 	private StringFrame profileNameText;
 	private UIFrame confirmDialog;
-	private CampaignMenuUI campaignRootMenuUI;
-	private CampaignMenuUI currentMissionSelectMenuUI;
+	CampaignMenuUI campaignRootMenuUI;
+	CampaignMenuUI currentMissionSelectMenuUI;
 	private UIFrame loadingFrame;
 	private UIFrame loadingCustomPanel;
 	private UIFrame loadingMeleePanel;
@@ -226,18 +226,18 @@ public class MenuUI {
 	private StringFrame loadingSubtitleText;
 	private StringFrame loadingText;
 	private SpriteFrame loadingBar;
-	private BeginGameInformation beginGameInformation;
+	BeginGameInformation beginGameInformation;
 	private LoadingMap loadingMap;
 	private SpriteFrame loadingBackground;
 	private boolean unifiedCampaignInfo = false;
 	private MapInfoPane skirmishMapInfoPane;
-	private War3MapConfig currentMapConfig;
+	War3MapConfig currentMapConfig;
 	private final DataTable musicSLK;
 	private Music[] currentMusics;
 	private int currentMusicIndex;
 	private boolean currentMusicRandomizeIndex;
-	private final GamingNetworkConnection gamingNetworkConnection;
-	private UIFrame battleNetConnectDialog;
+	final GamingNetworkConnection gamingNetworkConnection;
+	UIFrame battleNetConnectDialog;
 	private StringFrame battleNetConnectInfoText;
 	private GlueTextButtonFrame battleNetConnectCancelButton;
 	private DialogWar3 dialog;
@@ -924,14 +924,7 @@ public class MenuUI {
 		this.battleNetConnectDialog.addAnchor(new AnchorDefinition(FramePoint.CENTER, 0, 0));
 		this.battleNetConnectInfoText = (StringFrame) this.rootFrame.getFrameByName("ConnectInfoText", 0);
 		this.battleNetConnectCancelButton = (GlueTextButtonFrame) this.rootFrame.getFrameByName("ConnectButton", 0);
-		this.battleNetConnectCancelButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				MenuUI.this.gamingNetworkConnection.userRequestDisconnect();
-				MenuUI.this.battleNetConnectDialog.setVisible(false);
-				setMainMenuButtonsEnabled(true);
-			}
-		});
+		this.battleNetConnectCancelButton.setOnClick(new MenuUIRunnable11(this));
 
 		// Main Menu interactivity
 		this.singlePlayerButton = (GlueTextButtonFrame) this.rootFrame.getFrameByName("SinglePlayerButton", 0);
@@ -960,25 +953,9 @@ public class MenuUI {
 		this.optionsButton.setEnabled(false);
 		this.creditsButton.setEnabled(false);
 
-		this.exitButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("MainMenu Death");
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("MainMenu Death");
-				setMainMenuVisible(false);
-				MenuUI.this.menuState = MenuState.QUITTING;
-			}
-		});
+		this.exitButton.setOnClick(new MenuUIRunnable10(this));
 
-		this.singlePlayerButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("MainMenu Death");
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("MainMenu Death");
-				setMainMenuVisible(false);
-				MenuUI.this.menuState = MenuState.GOING_TO_SINGLE_PLAYER;
-			}
-		});
+		this.singlePlayerButton.setOnClick(new MenuUIRunnable9(this));
 
 		this.battleNetButton.setOnClick(new Runnable() {
 			@Override
@@ -1003,12 +980,7 @@ public class MenuUI {
 				}
 			}
 		});
-		this.realmButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				MenuUI.this.battleNetConnectDialog.setVisible(true);
-			}
-		});
+		this.realmButton.setOnClick(new MenuUIRunnable8(this));
 
 		// Create single player
 		this.singlePlayerMenu = this.rootFrame.createFrame("SinglePlayerMenu", this.rootFrame, 0, 0);
@@ -1018,13 +990,7 @@ public class MenuUI {
 		this.profilePanel.setVisible(false);
 
 		this.newProfileEditBox = (EditBoxFrame) this.rootFrame.getFrameByName("NewProfileEditBox", 0);
-		this.newProfileEditBox.setOnChange(new Runnable() {
-			@Override
-			public void run() {
-				MenuUI.this.addProfileButton
-						.setEnabled(!MenuUI.this.profileManager.hasProfile(MenuUI.this.newProfileEditBox.getText()));
-			}
-		});
+		this.newProfileEditBox.setOnChange(new MenuUIRunnable7(this));
 		final StringFrame profileListText = (StringFrame) this.rootFrame.getFrameByName("ProfileListText", 0);
 		final SimpleFrame profileListContainer = (SimpleFrame) this.rootFrame.getFrameByName("ProfileListContainer", 0);
 		final ListBoxFrame profileListBox = (ListBoxFrame) this.rootFrame.createFrameByType("LISTBOX", "ListBoxWar3",
@@ -1041,59 +1007,9 @@ public class MenuUI {
 		this.selectProfileButton = (GlueTextButtonFrame) this.rootFrame.getFrameByName("SelectProfileButton", 0);
 		this.selectProfileButton.setEnabled(false);
 		this.deleteProfileButton.setEnabled(false);
-		this.addProfileButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				final String newProfileName = MenuUI.this.newProfileEditBox.getText();
-				if (!newProfileName.isEmpty() && !MenuUI.this.profileManager.hasProfile(newProfileName)) {
-					MenuUI.this.profileManager.addProfile(newProfileName);
-					profileListBox.addItem(newProfileName, MenuUI.this.rootFrame, MenuUI.this.uiViewport);
-					MenuUI.this.addProfileButton.setEnabled(false);
-				}
-			}
-		});
-		this.deleteProfileButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				final int selectedIndex = profileListBox.getSelectedIndex();
-				final boolean validSelect = (selectedIndex >= 0)
-						&& (selectedIndex < MenuUI.this.profileManager.getProfiles().size());
-				if (validSelect) {
-					if (MenuUI.this.profileManager.getProfiles().size() > 1) {
-						final PlayerProfile profileToRemove = MenuUI.this.profileManager.getProfiles()
-								.get(selectedIndex);
-						final String removeProfileName = profileToRemove.getName();
-						final boolean deletingCurrentProfile = removeProfileName
-								.equals(MenuUI.this.profileManager.getCurrentProfile());
-						MenuUI.this.profileManager.removeProfile(profileToRemove);
-						profileListBox.removeItem(selectedIndex, MenuUI.this.rootFrame, MenuUI.this.uiViewport);
-						if (deletingCurrentProfile) {
-							setCurrentProfile(MenuUI.this.profileManager.getProfiles().get(0).getName());
-						}
-					}
-				}
-			}
-		});
-		this.selectProfileButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				final int selectedIndex = profileListBox.getSelectedIndex();
-				final boolean validSelect = (selectedIndex >= 0)
-						&& (selectedIndex < MenuUI.this.profileManager.getProfiles().size());
-				if (validSelect) {
-					final PlayerProfile profileToSelect = MenuUI.this.profileManager.getProfiles().get(selectedIndex);
-					final String selectedProfileName = profileToSelect.getName();
-					setCurrentProfile(selectedProfileName);
-
-					MenuUI.this.glueSpriteLayerTopLeft.setSequence("RealmSelection Death");
-					MenuUI.this.profilePanel.setVisible(false);
-					MenuUI.this.menuState = MenuState.SINGLE_PLAYER;
-					setSinglePlayerButtonsEnabled(false);
-				}
-
-			}
-
-		});
+		this.addProfileButton.setOnClick(new MenuUIRunnable104(this, profileListBox));
+		this.deleteProfileButton.setOnClick(new MenuUIRunnable103(this, profileListBox));
+		this.selectProfileButton.setOnClick(new MenuUIRunnable102(this, profileListBox));
 		profileListBox.setSelectionListener(new ListBoxSelelectionListener() {
 			@Override
 			public void onSelectionChanged(final int newSelectedIndex, final String newSelectedItem) {
@@ -1120,52 +1036,13 @@ public class MenuUI {
 
 		setSinglePlayerButtonsEnabled(true);
 
-		this.profileButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("RealmSelection Birth");
-				setSinglePlayerButtonsEnabled(false);
-				MenuUI.this.menuState = MenuState.SINGLE_PLAYER_PROFILE;
-			}
-		});
+		this.profileButton.setOnClick(new MenuUIRunnable6(this));
 
-		this.campaignButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("SinglePlayer Death");
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("SinglePlayer Death");
-				MenuUI.this.singlePlayerMenu.setVisible(false);
-				MenuUI.this.profilePanel.setVisible(false);
-				MenuUI.this.menuState = MenuState.GOING_TO_CAMPAIGN;
-			}
-		});
+		this.campaignButton.setOnClick(new MenuUIRunnable5(this));
 
-		this.skirmishButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("SinglePlayer Death");
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("SinglePlayer Death");
-				MenuUI.this.singlePlayerMenu.setVisible(false);
-				MenuUI.this.profilePanel.setVisible(false);
-				MenuUI.this.menuState = MenuState.GOING_TO_SINGLE_PLAYER_SKIRMISH;
-			}
-		});
+		this.skirmishButton.setOnClick(new MenuUIRunnable4(this));
 
-		this.singlePlayerCancelButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				if (MenuUI.this.menuState == MenuState.SINGLE_PLAYER_PROFILE) {
-					MenuUI.this.glueSpriteLayerTopLeft.setSequence("RealmSelection Death");
-					MenuUI.this.profilePanel.setVisible(false);
-				}
-				else {
-					MenuUI.this.glueSpriteLayerTopLeft.setSequence("SinglePlayer Death");
-				}
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("SinglePlayer Death");
-				MenuUI.this.singlePlayerMenu.setVisible(false);
-				MenuUI.this.menuState = MenuState.GOING_TO_MAIN_MENU;
-			}
-		});
+		this.singlePlayerCancelButton.setOnClick(new MenuUIRunnable3(this));
 
 		// Create skirmish UI
 		this.skirmish = this.rootFrame.createFrame("Skirmish", this.rootFrame, 0, 0);
@@ -1259,50 +1136,10 @@ public class MenuUI {
 				}
 			}
 		});
-		playGameButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				final String selectedItem = mapListContainer.getSelectedItem();
-				if (selectedItem != null) {
-					MenuUI.this.campaignMenu.setVisible(false);
-					MenuUI.this.campaignBackButton.setVisible(false);
-					MenuUI.this.missionSelectFrame.setVisible(false);
-					MenuUI.this.campaignSelectFrame.setVisible(false);
-					MenuUI.this.campaignWarcraftIIILogo.setVisible(false);
-					MenuUI.this.campaignRootMenuUI.setVisible(false);
-					MenuUI.this.currentMissionSelectMenuUI.setVisible(false);
-					MenuUI.this.skirmish.setVisible(false);
-					MenuUI.this.glueSpriteLayerTopLeft.setSequence("Death");
-					MenuUI.this.glueSpriteLayerTopRight.setSequence("Death");
-					MenuUI.this.beginGameInformation = new BeginGameInformation();
-					MenuUI.this.beginGameInformation.gameMapLookup = new CurrentNetGameMapLookupPath(selectedItem);
-					int localPlayerIndex = -1;
-					for (int i = 0; i < WarsmashConstants.MAX_PLAYERS; i++) {
-						final CBasePlayer configPlayer = MenuUI.this.currentMapConfig.getPlayer(i);
-						if ((configPlayer.getSlotState() == CPlayerSlotState.PLAYING)
-								&& (configPlayer.getController() == CMapControl.USER)) {
-							localPlayerIndex = i;
-							break;
-						}
-					}
-					MenuUI.this.beginGameInformation.localPlayerIndex = localPlayerIndex;
-					MenuUI.this.menuState = MenuState.GOING_TO_MAP;
-				}
-
-			}
-		});
+		playGameButton.setOnClick(new MenuUIRunnable101(this, mapListContainer));
 
 		this.skirmishCancelButton = (GlueTextButtonFrame) this.rootFrame.getFrameByName("CancelButton", 0);
-		this.skirmishCancelButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("SinglePlayerSkirmish Death");
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("SinglePlayerSkirmish Death");
-				MenuUI.this.skirmish.setVisible(false);
-				MenuUI.this.menuState = MenuState.GOING_TO_SINGLE_PLAYER;
-
-			}
-		});
+		this.skirmishCancelButton.setOnClick(new MenuUIRunnable2(this));
 
 		// Create Campaign UI
 
@@ -1334,26 +1171,7 @@ public class MenuUI {
 		this.campaignRootMenuUI.setHeight(GameUI.convertY(this.uiViewport, 0.42f));
 		this.rootFrame.add(this.campaignRootMenuUI);
 
-		this.campaignBackButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				if (MenuUI.this.menuState == MenuState.MISSION_SELECT) {
-					MenuUI.this.currentMissionSelectMenuUI.setVisible(false);
-					MenuUI.this.missionSelectFrame.setVisible(false);
-					MenuUI.this.menuState = MenuState.CAMPAIGN;
-				}
-				else {
-					MenuUI.this.campaignMenu.setVisible(false);
-					MenuUI.this.campaignBackButton.setVisible(false);
-					MenuUI.this.missionSelectFrame.setVisible(false);
-					MenuUI.this.campaignSelectFrame.setVisible(false);
-					MenuUI.this.campaignWarcraftIIILogo.setVisible(false);
-					MenuUI.this.campaignRootMenuUI.setVisible(false);
-					MenuUI.this.campaignFade.setSequence("Birth");
-					MenuUI.this.menuState = MenuState.LEAVING_CAMPAIGN;
-				}
-			}
-		});
+		this.campaignBackButton.setOnClick(new MenuUIRunnable1(this));
 		final Element campaignIndex = this.campaignStrings.get("Index");
 		if (campaignIndex != null) {
 			this.campaignList = campaignIndex.getField("CampaignList").split(",");
@@ -1841,7 +1659,7 @@ public class MenuUI {
 		MenuUI.this.currentMapConfig = war3MapConfig;
 	}
 
-	private void setCurrentProfile(final String selectedProfileName) {
+	void setCurrentProfile(final String selectedProfileName) {
 		this.profileManager.setCurrentProfile(selectedProfileName);
 		this.rootFrame.setText(MenuUI.this.profileNameText, selectedProfileName);
 	}
@@ -1858,7 +1676,7 @@ public class MenuUI {
 		this.singlePlayerCancelButton.setEnabled(b);
 	}
 
-	private void setMainMenuButtonsEnabled(final boolean b) {
+	void setMainMenuButtonsEnabled(final boolean b) {
 		this.singlePlayerButton.setEnabled(b);
 		this.battleNetButton.setEnabled(b);
 		this.realmButton.setEnabled(b);
@@ -1871,7 +1689,7 @@ public class MenuUI {
 		}
 	}
 
-	private void setMainMenuVisible(final boolean visible) {
+	void setMainMenuVisible(final boolean visible) {
 		this.mainMenuFrame.setVisible(visible);
 		this.warcraftIIILogo.setVisible(visible);
 	}
@@ -2594,7 +2412,7 @@ public class MenuUI {
 		}
 	}
 
-	private static enum MenuState {
+	static enum MenuState {
 		GOING_TO_MAIN_MENU,
 		MAIN_MENU,
 		GOING_TO_BATTLE_NET_LOGIN,

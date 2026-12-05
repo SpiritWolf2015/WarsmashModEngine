@@ -335,7 +335,7 @@ public class CAbilityAbilityBuilderActivePairing extends CAbilityAbilityBuilderG
 	}
 
 	// Method to search out partner unit
-	private boolean canPairWith(CSimulation game, CUnit caster, CUnit target) {
+	boolean canPairWith(CSimulation game, CUnit caster, CUnit target) {
 		if (caster.isPaused() || target.isPaused() || caster.getPlayerIndex() != target.getPlayerIndex()) {
 //			System.err.println(
 //					caster.getUnitType().getName() + " Couldn't pair: unit is owned by different player, or is paused");
@@ -365,12 +365,7 @@ public class CAbilityAbilityBuilderActivePairing extends CAbilityAbilityBuilderG
 			final Set<CUnit> retSet = new HashSet<>();
 			if (this.maxPartners(game, caster) != 1) {
 				game.getWorldCollision().enumUnitsInRange(caster.getX(), caster.getY(),
-						this.getPairSearchRadius(game, caster), (enumUnit) -> {
-							if ((enumUnit != caster) && canPairWith(game, caster, enumUnit)) {
-								retSet.add(enumUnit);
-							}
-							return maxPartners(game, caster) != 0 && retSet.size() >= maxPartners(game, caster);
-						});
+						this.getPairSearchRadius(game, caster), new CAbilityAbilityBuilderActivePairingEnum(this, game, caster, retSet));
 			} else {
 				final UnitAndRange ur = new UnitAndRange();
 				Rectangle rect = new Rectangle();

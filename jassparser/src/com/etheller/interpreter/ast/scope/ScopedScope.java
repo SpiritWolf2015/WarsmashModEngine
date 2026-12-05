@@ -72,16 +72,14 @@ public class ScopedScope implements Scope {
 
 	@Override
 	public GlobalScopeAssignable getAssignableGlobal(final String identifier) {
-		return this.libraryScopeTree.forEachPossibleResolvedIdentifier(identifier, (possibleIdentifier) -> {
-			return this.globalScope.getAssignableGlobal(possibleIdentifier);
-		});
+		return this.libraryScopeTree.forEachPossibleResolvedIdentifier(identifier,
+				new ScopedScopeAssignableGlobalLookup(this.globalScope));
 	}
 
 	@Override
 	public UserJassFunction getFunctionDefinitionByName(final String functionName) {
-		return this.libraryScopeTree.forEachPossibleResolvedIdentifier(functionName, (possibleIdentifier) -> {
-			return this.globalScope.getFunctionDefinitionByName(possibleIdentifier);
-		});
+		return this.libraryScopeTree.forEachPossibleResolvedIdentifier(functionName,
+				new ScopedScopeFunctionDefinitionLookup(this.globalScope));
 	}
 
 	@Override
@@ -91,9 +89,8 @@ public class ScopedScope implements Scope {
 
 	@Override
 	public Integer getUserFunctionInstructionPtr(final String functionName) {
-		return this.libraryScopeTree.forEachPossibleResolvedIdentifier(functionName, (possibleIdentifier) -> {
-			return this.globalScope.getUserFunctionInstructionPtr(possibleIdentifier);
-		});
+		return this.libraryScopeTree.forEachPossibleResolvedIdentifier(functionName,
+				new ScopedScopeInstructionPtrLookup(this.globalScope));
 	}
 
 	@Override

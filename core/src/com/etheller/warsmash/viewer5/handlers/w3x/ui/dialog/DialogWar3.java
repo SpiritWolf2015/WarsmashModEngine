@@ -16,7 +16,7 @@ public class DialogWar3 {
 
 	private final GameUI rootFrame;
 	private final Viewport uiViewport;
-	private final UIFrame dialogWar3;
+	final UIFrame dialogWar3;
 	private final StringFrame dialogWar3Text;
 	private final GlueTextButtonFrame dialogWar3ButtonOk;
 	private final GlueTextButtonFrame dialogWar3ButtonNo;
@@ -64,15 +64,7 @@ public class DialogWar3 {
 		this.dialogWar3ButtonOkBackdrop.setVisible(true);
 		this.dialogWar3ButtonNoBackdrop.setVisible(false);
 		this.dialogWar3ButtonYesBackdrop.setVisible(false);
-		this.dialogWar3ButtonOk.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				if (runnable != null) {
-					runnable.run();
-				}
-				DialogWar3.this.dialogWar3.setVisible(false);
-			}
-		});
+		this.dialogWar3ButtonOk.setOnClick(new DialogWar3Runnable101(this, runnable));
 		this.dialogWar3.setHeight(this.dialogWar3Text.getPredictedViewportHeight() + (this.defaultHeight * .75f));
 		this.dialogWar3.positionBounds(this.rootFrame, this.uiViewport);
 		this.dialogWar3.setVisible(true);

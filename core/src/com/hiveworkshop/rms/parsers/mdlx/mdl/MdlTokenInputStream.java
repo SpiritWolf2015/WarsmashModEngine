@@ -150,26 +150,7 @@ public class MdlTokenInputStream {
 
 	public Iterable<String> readBlock() {
 		read(); // {
-		return () -> new Iterator<String>() {
-			String current;
-			private boolean hasLoaded = false;
-
-			@Override
-			public String next() {
-				if (!this.hasLoaded) {
-					hasNext();
-				}
-				this.hasLoaded = false;
-				return this.current;
-			}
-
-			@Override
-			public boolean hasNext() {
-				this.current = read();
-				this.hasLoaded = true;
-				return (this.current != null) && !this.current.equals("}");
-			}
-		};
+		return new MdlTokenInputStreamBlockIterable(this);
 	}
 
 	public int[] readUInt16Array(final int[] values) {

@@ -272,14 +272,7 @@ public class JassNative935_GroupEnumUnitsInRect implements JassFunction {
 							final TriggerBooleanExpression filter = nullable(arguments, 2,
 									ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
 							// TODO: maybe change so that calling corpse function here as well is not needed
-							outer.simulation.getWorldCollision().enumUnitsInRect(rect, (unit) -> {
-								if ((filter == null) || filter.evaluate(globalScope,
-										CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-									// TODO the trigger scope for evaluation here might need to be a clean one?
-									group.add(unit);
-								}
-								return false;
-							});
+							outer.simulation.getWorldCollision().enumUnitsInRect(rect, new JassGroupEnumUnitFilter(group, filter, globalScope, triggerScope));
 						}
 						return null;
 					

@@ -1,4 +1,5 @@
 package com.etheller.warsmash;
+import com.etheller.warsmash.viewer5.SuffixPathSolver;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -248,22 +249,12 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 
 	private void makeDruidSquare(final Scene scene) {
 		final MdxModel model2 = (MdxModel) this.viewer.load("units\\nightelf\\druidoftheclaw\\druidoftheclaw.mdx",
-				new PathSolver() {
-					@Override
-					public SolvedPath solve(final String src, final Object solverParams) {
-						return new SolvedPath(src, src.substring(src.lastIndexOf('.')), true);
-					}
-				}, null);
+				new SuffixPathSolver(), null);
 		makePerfectSquare(scene, model2, 15);
 	}
 
 	private void singleAcolyteScene(final Scene scene) {
-		final MdxModel model2 = (MdxModel) this.viewer.load("units\\undead\\acolyte\\acolyte.mdx", new PathSolver() {
-			@Override
-			public SolvedPath solve(final String src, final Object solverParams) {
-				return new SolvedPath(src, src.substring(src.lastIndexOf('.')), true);
-			}
-		}, null);
+		final MdxModel model2 = (MdxModel) this.viewer.load("units\\undead\\acolyte\\acolyte.mdx", new SuffixPathSolver(), null);
 
 		final MdxComplexInstance instance3 = (MdxComplexInstance) model2.addInstance(0);
 
@@ -281,12 +272,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 	}
 
 	private void singleModelScene(final Scene scene, final String path, final String animName) {
-		final MdxModel model2 = War3MapViewer.loadModelMdx(this.viewer.dataSource, this.viewer, path, new PathSolver() {
-			@Override
-			public SolvedPath solve(final String src, final Object solverParams) {
-				return new SolvedPath(src, src.substring(src.lastIndexOf('.')), true);
-			}
-		}, null);
+		final MdxModel model2 = War3MapViewer.loadModelMdx(this.viewer.dataSource, this.viewer, path, new SuffixPathSolver(), null);
 
 		final MdxComplexInstance instance3 = (MdxComplexInstance) model2.addInstance(0);
 
@@ -346,19 +332,9 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 	private void acolytesHarvestingScene(final Scene scene) {
 
 		final MdxModel acolyteModel = (MdxModel) this.viewer.load("units\\undead\\acolyte\\acolyte.mdx",
-				new PathSolver() {
-					@Override
-					public SolvedPath solve(final String src, final Object solverParams) {
-						return new SolvedPath(src, src.substring(src.lastIndexOf('.')), true);
-					}
-				}, null);
+				new SuffixPathSolver(), null);
 		final MdxModel mineEffectModel = (MdxModel) this.viewer
-				.load("abilities\\spells\\undead\\undeadmine\\undeadminecircle.mdx", new PathSolver() {
-					@Override
-					public SolvedPath solve(final String src, final Object solverParams) {
-						return new SolvedPath(src, src.substring(src.lastIndexOf('.')), true);
-					}
-				}, null);
+				.load("abilities\\spells\\undead\\undeadmine\\undeadminecircle.mdx", new SuffixPathSolver(), null);
 		for (int i = 0; i < 5; i++) {
 			final MdxComplexInstance acolyteInstance = (MdxComplexInstance) acolyteModel.addInstance(0);
 
@@ -392,12 +368,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 
 		}
 		final MdxModel mineModel = (MdxModel) this.viewer.load("buildings\\undead\\hauntedmine\\hauntedmine.mdx",
-				new PathSolver() {
-					@Override
-					public SolvedPath solve(final String src, final Object solverParams) {
-						return new SolvedPath(src, src.substring(src.lastIndexOf('.')), true);
-					}
-				}, null);
+				new SuffixPathSolver(), null);
 		final MdxComplexInstance mineInstance = (MdxComplexInstance) mineModel.addInstance(0);
 
 		mineInstance.setScene(scene);
@@ -410,19 +381,9 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 	private void acolytesHarvestingSceneJoke2(final Scene scene) {
 
 		final MdxModel acolyteModel = (MdxModel) this.viewer.load("units\\undead\\acolyte\\acolyte.mdx",
-				new PathSolver() {
-					@Override
-					public SolvedPath solve(final String src, final Object solverParams) {
-						return new SolvedPath(src, src.substring(src.lastIndexOf('.')), true);
-					}
-				}, null);
+				new SuffixPathSolver(), null);
 		final MdxModel mineEffectModel = (MdxModel) this.viewer
-				.load("abilities\\spells\\undead\\undeadmine\\undeadminecircle.mdx", new PathSolver() {
-					@Override
-					public SolvedPath solve(final String src, final Object solverParams) {
-						return new SolvedPath(src, src.substring(src.lastIndexOf('.')), true);
-					}
-				}, null);
+				.load("abilities\\spells\\undead\\undeadmine\\undeadminecircle.mdx", new SuffixPathSolver(), null);
 		for (int i = 0; i < 5; i++) {
 			final MdxComplexInstance acolyteInstance = (MdxComplexInstance) acolyteModel.addInstance(0);
 
@@ -456,12 +417,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 
 		}
 		final MdxModel mineModel = (MdxModel) this.viewer.load("units\\orc\\spiritwolf\\spiritwolf.mdx",
-				new PathSolver() {
-					@Override
-					public SolvedPath solve(final String src, final Object solverParams) {
-						return new SolvedPath(src, src.substring(src.lastIndexOf('.')), true);
-					}
-				}, null);
+				new SuffixPathSolver(), null);
 		final MdxComplexInstance mineInstance = (MdxComplexInstance) mineModel.addInstance(0);
 
 		mineInstance.setScene(scene);
@@ -473,12 +429,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 
 		mineInstance.setSequenceLoopMode(SequenceLoopMode.ALWAYS_LOOP);
 		final MdxModel mineModel2 = (MdxModel) this.viewer
-				.load("abilities\\spells\\undead\\unsummon\\unsummontarget.mdx", new PathSolver() {
-					@Override
-					public SolvedPath solve(final String src, final Object solverParams) {
-						return new SolvedPath(src, src.substring(src.lastIndexOf('.')), true);
-					}
-				}, null);
+				.load("abilities\\spells\\undead\\unsummon\\unsummontarget.mdx", new SuffixPathSolver(), null);
 		final MdxComplexInstance mineInstance2 = (MdxComplexInstance) mineModel2.addInstance(0);
 
 		mineInstance2.setScene(scene);

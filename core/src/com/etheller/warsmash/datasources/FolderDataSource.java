@@ -22,7 +22,7 @@ public class FolderDataSource implements DataSource {
 		this.folderPath = folderPath;
 		this.listfile = new HashSet<>();
 		try {
-			Files.walk(folderPath).filter(Files::isRegularFile).forEach(new Consumer<Path>() {
+			Files.walk(folderPath).filter(new RegularFileFilter()).forEach(new Consumer<Path>() {
 				@Override
 				public void accept(final Path t) {
 					FolderDataSource.this.listfile.add(folderPath.relativize(t).toString());

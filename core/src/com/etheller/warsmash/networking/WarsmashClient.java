@@ -23,7 +23,7 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 	private static final Logger LOGGER = LogManager.getLogger(WarsmashClient.class);
 
 	private final OrderedUdpClient udpClient;
-	private final War3MapViewer game;
+	final War3MapViewer game;
 	private final Map<Integer, CPlayerUnitOrderExecutor> indexToExecutor = new HashMap<>();
 	private int latestCompletedTurn = -1;
 	private int latestLocallyRequestedTurn = -1;
@@ -285,12 +285,7 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 
 	@Override
 	public void startGame() {
-		Gdx.app.postRunnable(new Runnable() {
-			@Override
-			public void run() {
-				WarsmashClient.this.game.setGameTurnManager(WarsmashClient.this);
-			}
-		});
+		Gdx.app.postRunnable(new WarsmashClientRunnable1(this));
 	}
 
 	@Override

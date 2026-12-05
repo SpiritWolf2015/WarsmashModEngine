@@ -195,35 +195,17 @@ public class CWorldCollision {
 		// then entered the function again to apply xp gain in an area iterated
 		// around the killed units before finishing the other iteration...
 		// and so a recycled allocation did not work
-		final Set<CUnit> intersectedUnits = new HashSet<>();
-		this.anyUnitEnumerableCollision.intersect(rect, (unit) -> {
-			if (unit.isHidden() || !intersectedUnits.add(unit)) {
-				return false;
-			}
-			return callback.call(unit);
-		});
+		this.anyUnitEnumerableCollision.intersect(rect, new CWorldCollisionUniqueUnitIntersector(callback));
 	}
 
 	public void enumCorpsesInRect(final Rectangle rect, final CUnitEnumFunction callback) {
 		// NOTE: allocation here seems quite wasteful, see note on enumUnitsInRect
-		final Set<CUnit> intersectedUnits = new HashSet<>();
-		this.deadUnitCollision.intersect(rect, (unit) -> {
-			if (unit.isHidden() || !intersectedUnits.add(unit)) {
-				return false;
-			}
-			return callback.call(unit);
-		});
+		this.deadUnitCollision.intersect(rect, new CWorldCollisionUniqueUnitIntersector(callback));
 	}
 	
 	public void enumUnitsOrCorpsesInRect(final Rectangle rect, final CUnitEnumFunction callback) {
 		// NOTE: allocation here seems quite wasteful, see note on enumUnitsInRect
-		final Set<CUnit> intersectedUnits = new HashSet<>();
-		final QuadtreeIntersector<CUnit> intersectorFxn = (unit) -> {
-			if (unit.isHidden() || !intersectedUnits.add(unit)) {
-				return false;
-			}
-			return callback.call(unit);
-		};
+		final QuadtreeIntersector<CUnit> intersectorFxn = new CWorldCollisionUniqueUnitIntersector(callback);
 		if (!this.anyUnitEnumerableCollision.intersect(rect, intersectorFxn)) {
 			this.deadUnitCollision.intersect(rect, intersectorFxn);
 		}
@@ -231,30 +213,15 @@ public class CWorldCollision {
 	}
 
 	public void enumCorpsesInRange(final float x, final float y, final float radius, final CUnitEnumFunction callback) {
-		enumCorpsesInRect(new Rectangle(x - radius, y - radius, radius * 2, radius * 2), (enumUnit) -> {
-			if (enumUnit.canReach(x, y, radius)) {
-				return callback.call(enumUnit);
-			}
-			return false;
-		});
+		enumCorpsesInRect(new Rectangle(x - radius, y - radius, radius * 2, radius * 2), new CWorldCollisionUnitRangeEnumFunction(x, y, radius, callback));
 	}
 
 	public void enumUnitsInRange(final float x, final float y, final float radius, final CUnitEnumFunction callback) {
-		enumUnitsInRect(new Rectangle(x - radius, y - radius, radius * 2, radius * 2), (enumUnit) -> {
-			if (enumUnit.canReach(x, y, radius)) {
-				return callback.call(enumUnit);
-			}
-			return false;
-		});
+		enumUnitsInRect(new Rectangle(x - radius, y - radius, radius * 2, radius * 2), new CWorldCollisionUnitRangeEnumFunction(x, y, radius, callback));
 	}
 
 	public void enumUnitsOrCorpsesInRange(final float x, final float y, final float radius, final CUnitEnumFunction callback) {
-		enumUnitsOrCorpsesInRect(new Rectangle(x - radius, y - radius, radius * 2, radius * 2), (enumUnit) -> {
-			if (enumUnit.canReach(x, y, radius)) {
-				return callback.call(enumUnit);
-			}
-			return false;
-		});
+		enumUnitsOrCorpsesInRect(new Rectangle(x - radius, y - radius, radius * 2, radius * 2), new CWorldCollisionUnitRangeEnumFunction(x, y, radius, callback));
 	}
 
 	public void enumBuildingsInRect(final Rectangle rect, final QuadtreeIntersector<CUnit> callback) {
@@ -275,12 +242,7 @@ public class CWorldCollision {
 
 	public void enumDestructablesInRange(final float x, final float y, final float radius,
 			final CDestructableEnumFunction callback) {
-		enumDestructablesInRect(new Rectangle(x - radius, y - radius, radius * 2, radius * 2), (enumUnit) -> {
-			if (enumUnit.distance(x, y) <= radius) {
-				return callback.call(enumUnit);
-			}
-			return false;
-		});
+		enumDestructablesInRect(new Rectangle(x - radius, y - radius, radius * 2, radius * 2), new CWorldCollisionDestructableRangeEnumFunction(x, y, radius, callback));
 	}
 
 	public boolean intersectsAnythingOtherThan(final Rectangle newPossibleRectangle, final CUnit sourceUnitToIgnore,

@@ -149,15 +149,8 @@ public class JassAIEnvironment {
 		Jass2.registerRandomNatives(jassProgramVisitor, simulation);
 
 		jassProgramVisitor.getJassNativeManager().createNative("StartThread",
-				(arguments, globalScope, triggerScope) -> {
-					final CodeJassValue threadFunc = arguments.get(0).visit(CodeJassValueVisitor.getInstance());
-					return null;
-				});
-		jassProgramVisitor.getJassNativeManager().createNative("Sleep", (arguments, globalScope, triggerScope) -> {
-			final float lowBound = arguments.get(0).visit(RealJassValueVisitor.getInstance()).floatValue();
-			final float highBound = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-			return null;
-		});
+				new JassAI_StartThread());
+		jassProgramVisitor.getJassNativeManager().createNative("Sleep", new JassAI_Sleep());
 	}
 
 	public void main() {

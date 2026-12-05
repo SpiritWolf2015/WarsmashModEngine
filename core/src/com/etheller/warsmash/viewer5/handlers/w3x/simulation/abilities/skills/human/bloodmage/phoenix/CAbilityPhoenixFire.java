@@ -24,9 +24,9 @@ public class CAbilityPhoenixFire extends AbstractGenericNoIconAbility {
 	private float areaOfEffect;
 	private float cooldown;
 	private float duration;
-	private EnumSet<CTargetType> targetsAllowed;
+	EnumSet<CTargetType> targetsAllowed;
 
-	private int lastAttackTurnTick;
+	int lastAttackTurnTick;
 
 	public CAbilityPhoenixFire(final int handleId, final War3ID code, final War3ID alias, final float initialDamage,
 			final float damagePerSecond, final float areaOfEffect, final float cooldown, final float duration,
@@ -54,16 +54,7 @@ public class CAbilityPhoenixFire extends AbstractGenericNoIconAbility {
 		final int gameTurnTick = game.getGameTurnTick();
 		if (gameTurnTick > (this.lastAttackTurnTick + cooldownTicks)) {
 			game.getWorldCollision().enumUnitsInRect(new Rectangle(unit.getX() - this.areaOfEffect,
-					unit.getY() - this.areaOfEffect, this.areaOfEffect * 2, this.areaOfEffect * 2), enumUnit -> {
-						if (unit.canReach(enumUnit, this.areaOfEffect)
-								&& enumUnit.canBeTargetedBy(game, unit, this.targetsAllowed)) {
-							unit.getCurrentAttacks().get(0).launch(game, unit, enumUnit, this.initialDamage,
-									CUnitAttackListener.DO_NOTHING);
-							this.lastAttackTurnTick = gameTurnTick;
-//							return true;
-						}
-						return false;
-					});
+					unit.getY() - this.areaOfEffect, this.areaOfEffect * 2, this.areaOfEffect * 2), new CAbilityPhoenixFireEnum(this, game, unit, gameTurnTick));
 		}
 	}
 

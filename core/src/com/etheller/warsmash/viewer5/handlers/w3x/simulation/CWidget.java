@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation;
+import com.etheller.warsmash.parsers.jass.scope.WidgetTriggerScopeBuilder;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -110,7 +111,7 @@ public abstract class CWidget extends CExtensibleHandleAbstract implements Abili
 	public abstract boolean isInvulnerable();
 
 	public void fireDeathEvents(final CSimulation simulation) {
-		fireEvents(CommonTriggerExecutionScope::widgetTriggerScope, JassGameEventsWar3.EVENT_WIDGET_DEATH);
+		fireEvents(new WidgetTriggerScopeBuilder(), JassGameEventsWar3.EVENT_WIDGET_DEATH);
 	}
 
 	private List<CWidgetEvent> getOrCreateEventList(final JassGameEventsWar3 eventType) {

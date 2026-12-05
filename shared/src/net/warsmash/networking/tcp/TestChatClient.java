@@ -40,14 +40,7 @@ public class TestChatClient {
 					}
 				}, ExceptionListener.THROW_RUNTIME, 8 * 1024 * 1024, ByteOrder.BIG_ENDIAN);
 
-		new Thread(new Runnable() {
-			@Override
-			public void run() {
-				while (true) {
-					selectableChannelOpener.select(0);
-				}
-			}
-		}).start();
+		new Thread(new TestChatClientRunnable101(selectableChannelOpener)).start();
 		try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
 			String line;
 			while ((line = reader.readLine()) != null) {

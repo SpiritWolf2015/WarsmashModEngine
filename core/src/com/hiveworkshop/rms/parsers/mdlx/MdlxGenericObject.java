@@ -65,7 +65,7 @@ public abstract class MdlxGenericObject extends MdlxAnimatedObject {
 
 	protected final Iterable<String> readMdlGeneric(final MdlTokenInputStream stream) {
 		this.name = stream.read();
-		return () -> new WrappedMdlTokenIterator(this.readAnimatedBlock(stream), MdlxGenericObject.this, stream);
+		return new MdlxGenericObjectIterable(this, stream);
 	}
 
 	public void writeGenericHeader(final MdlTokenOutputStream stream) {
@@ -169,7 +169,7 @@ public abstract class MdlxGenericObject extends MdlxAnimatedObject {
 		this.flags = flags;
 	}
 
-	private static final class WrappedMdlTokenIterator implements Iterator<String> {
+	static final class WrappedMdlTokenIterator implements Iterator<String> {
 		private final Iterator<String> delegate;
 		private final MdlxGenericObject updatingObject;
 		private final MdlTokenInputStream stream;

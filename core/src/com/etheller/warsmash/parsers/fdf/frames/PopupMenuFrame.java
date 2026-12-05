@@ -9,19 +9,12 @@ import com.etheller.warsmash.parsers.fdf.frames.MenuFrame.MenuClickListener;
 
 public class PopupMenuFrame extends GlueTextButtonFrame {
 	private UIFrame popupArrowFrame;
-	private UIFrame popupMenuFrame;
+	UIFrame popupMenuFrame;
 	private MenuClickListener menuClickListener;
 
 	public PopupMenuFrame(final String name, final UIFrame parent) {
 		super(name, parent);
-		setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				if (PopupMenuFrame.this.popupMenuFrame != null) {
-					PopupMenuFrame.this.popupMenuFrame.setVisible(!PopupMenuFrame.this.popupMenuFrame.isVisible());
-				}
-			}
-		});
+		setOnClick(new PopupMenuFrameRunnable1(this));
 	}
 
 	public UIFrame getPopupTitleFrame() {

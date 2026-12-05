@@ -149,20 +149,30 @@ public class Storage implements AutoCloseable {
 			bucketList.add(fileMeta);
 		}
 
-		Comparator<IndexFileNameMeta> bucketOrder = (left, right) -> {
-			return (int) (left.version - right.version);
-		};
-		if (!useOld) {
-			bucketOrder = Collections.reverseOrder(bucketOrder);
-		}
-
+		
 		for (int index = 0; index < indicies.length; index += 1) {
 			final ArrayList<IndexFileNameMeta> bucketList = metaMap.get(index);
 			if (bucketList == null) {
 				throw new MalformedCASCStructureException("storage index file missing");
 			}
 
-			Collections.sort(bucketList, bucketOrder);
+			for (int i = 1; i < bucketList.size(); i += 1) {
+					final IndexFileNameMeta fileMeta = bucketList.get(i);
+					int j = i - 1;
+					while (j >= 0) {
+						final IndexFileNameMeta otherMeta = bucketList.get(j);
+						int versionDiff = (int) (otherMeta.version - fileMeta.version);
+						if (!useOld) {
+							versionDiff = -versionDiff;
+						}
+						if (versionDiff <= 0) {
+							break;
+						}
+						bucketList.set(j + 1, otherMeta);
+						j -= 1;
+					}
+					bucketList.set(j + 1, fileMeta);
+				}
 
 			final IndexFileNameMeta fileMeta = bucketList.get(0);
 			idxVersions[index] = fileMeta.version;

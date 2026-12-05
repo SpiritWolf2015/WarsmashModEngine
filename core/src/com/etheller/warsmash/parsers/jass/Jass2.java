@@ -1221,13 +1221,7 @@ public class Jass2 {
 			jassProgramVisitor.getJassNativeManager().createNative("SetResourceAmount",
 					new JassNative717_SetResourceAmount());
 			jassProgramVisitor.getJassNativeManager().createNative("AddResourceAmount",
-					(final List<JassValue> arguments, final GlobalScope globalScope,
-							final TriggerExecutionScope triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int resourceAmount = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						whichUnit.setGold(whichUnit.getGold() + resourceAmount);
-						return null;
-					});
+					new JassNative_AddResourceAmount());
 			jassProgramVisitor.getJassNativeManager().createNative("GetResourceAmount",
 					new JassNative716_GetResourceAmount());
 			jassProgramVisitor.getJassNativeManager().createNative("WaygateGetDestinationX",
@@ -3301,10 +3295,7 @@ public class Jass2 {
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertFogState",
 				new JassNative34_ConvertFogState(fogstateType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertEffectType",
-				(arguments, globalScope, triggerType) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(effecttypeType, CEffectType.VALUES[i]);
-				});
+				new JassNative_ConvertEffectType(effecttypeType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertVersion",
 				new JassNative33_ConvertVersion(versionType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertItemType",

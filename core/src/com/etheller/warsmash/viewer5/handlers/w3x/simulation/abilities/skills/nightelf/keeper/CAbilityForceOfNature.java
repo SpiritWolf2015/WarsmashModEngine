@@ -68,12 +68,7 @@ public class CAbilityForceOfNature extends CAbilityPointTargetSpellBase {
 	public boolean doEffect(final CSimulation simulation, final CUnit caster, final AbilityTarget target) {
 		final List<CDestructable> trees = new ArrayList<>();
 		simulation.getWorldCollision().enumDestructablesInRange(target.getX(), target.getY(), this.areaOfEffect,
-				(enumDest) -> {
-					if (enumDest.canBeTargetedBy(simulation, caster, getTargetsAllowed())) {
-						trees.add(enumDest);
-					}
-					return false;
-				});
+				new CAbilityForceOfNatureEnum(this, simulation, caster, trees));
 		int summonedUnitCount = 0;
 		for (final CDestructable tree : trees) {
 			tree.setLife(simulation, 0);

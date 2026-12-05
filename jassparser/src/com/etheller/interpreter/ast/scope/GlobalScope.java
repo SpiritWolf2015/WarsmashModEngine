@@ -344,10 +344,7 @@ public final class GlobalScope {
 		for (final JassImplementModuleDefinition implementModuleDefinition : implementModuleDefinitions) {
 			final String moduleName = implementModuleDefinition.getModuleName();
 			if (modulesImplementedByStruct.add(moduleName)) {
-				final JassModuleDefinitionBlock module = scope.forEachPossibleResolvedIdentifier(moduleName,
-						(identifier) -> {
-							return this.modules.get(identifier);
-						});
+				final JassModuleDefinitionBlock module = scope.forEachPossibleResolvedIdentifier(moduleName, new GlobalScopeModuleLookup(this));
 				if (module != null) {
 					implementModules(modulesImplementedByStruct, module.getImplementModuleDefinitions(), memberTypes,
 							implementedMethodDefinitions, scope, structName);
@@ -418,10 +415,20 @@ public final class GlobalScope {
 		}
 	}
 
+	JassModuleDefinitionBlock lookupModule(final String identifier) {
+		return this.modules.get(identifier);
+	}
+
+	JassType lookupType(final String identifier) {
+		return this.types.get(identifier);
+	}
+
+	boolean containsType(final String identifier) {
+		return this.types.containsKey(identifier);
+	}
+
 	public JassType parseType(final String text, final LibraryScopeTree libraryScopeTree) {
-		final JassType typeFound = libraryScopeTree.forEachPossibleResolvedIdentifier(text, (possibleId) -> {
-			return this.types.get(possibleId);
-		});
+		final JassType typeFound = libraryScopeTree.forEachPossibleResolvedIdentifier(text, new GlobalScopeTypeLookup(this));
 		if (typeFound == null) {
 			throw new RuntimeException("Unknown type: " + text);
 		}
@@ -440,12 +447,7 @@ public final class GlobalScope {
 
 	public JassType parseArrayType(final String primitiveTypeName, final LibraryScopeTree libraryScopeTree) {
 		final String qualifiedPrimitiveType = libraryScopeTree.forEachPossibleResolvedIdentifier(primitiveTypeName,
-				(possibleId) -> {
-					if (this.types.containsKey(possibleId)) {
-						return possibleId;
-					}
-					return null;
-				});
+				new GlobalScopeQualifiedPrimitiveType(this));
 		if (qualifiedPrimitiveType == null) {
 			throw new RuntimeException("Unknown type for array: " + primitiveTypeName);
 		}

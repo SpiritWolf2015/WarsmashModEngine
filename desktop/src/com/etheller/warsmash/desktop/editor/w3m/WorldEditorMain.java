@@ -23,12 +23,6 @@ public class WorldEditorMain {
 
 		final DataTable warsmashIni = DesktopLauncher.loadWarsmashIni();
 
-		SwingUtilities.invokeLater(new Runnable() {
-			@Override
-			public void run() {
-				final WorldEditorFrame frame = new WorldEditorFrame(warsmashIni);
-				frame.setVisible(true);
-			}
-		});
+		SwingUtilities.invokeLater(new WorldEditorMainRunnable101(warsmashIni));
 	}
 }

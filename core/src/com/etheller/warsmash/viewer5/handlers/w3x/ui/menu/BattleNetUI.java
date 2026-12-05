@@ -56,7 +56,7 @@ import net.warsmash.uberserver.LobbyGameSpeed;
 import net.warsmash.uberserver.LobbyPlayerType;
 
 public class BattleNetUI {
-	private static final Logger LOGGER = LogManager.getLogger(BattleNetUI.class);
+	static final Logger LOGGER = LogManager.getLogger(BattleNetUI.class);
 
 	private final GameUI rootFrame;
 	private final Viewport uiViewport;
@@ -68,19 +68,19 @@ public class BattleNetUI {
 	private final UIFrame battleNetChangeEmailPanel;
 	private final UIFrame battleNetPasswordRecoveryPanel;
 	private final UIFrame battleNetEmailBindPanel;
-	private final UIFrame battleNetTOSPanel;
+	final UIFrame battleNetTOSPanel;
 	private final UIFrame battleNetNewAccountPanel;
-	private final UIFrame battleNetCancelBackdrop;
+	final UIFrame battleNetCancelBackdrop;
 	private final GlueButtonFrame cancelButton;
 	private final UIFrame battleNetOKBackdrop;
-	private final UIFrame battleNetLoginPanel;
+	final UIFrame battleNetLoginPanel;
 	private final SpriteFrame battleNetDoors;
 
 	private final EditBoxFrame accountNameEditBox;
 	private final EditBoxFrame passwordEditBox;
 	private final GlueButtonFrame passwordRecoveryButton;
 
-	private final BattleNetUIActionListener actionListener;
+	final BattleNetUIActionListener actionListener;
 	private final StringFrame selectedRealmValue;
 	private final GlueButtonFrame changeEmailButton;
 	private final GlueButtonFrame changePasswordButton;
@@ -134,8 +134,8 @@ public class BattleNetUI {
 	private final GlueButtonFrame customCreatePanelBackButton;
 	private final ScrollBarFrame createGameSpeedSlider;
 	private final StringFrame createGameSpeedValue;
-	private final CheckBoxFrame publicGameRadio;
-	private final CheckBoxFrame privateGameRadio;
+	final CheckBoxFrame publicGameRadio;
+	final CheckBoxFrame privateGameRadio;
 	private final GlueButtonFrame customCreatePanelCreateButton;
 	private String customCreatePanelCurrentSelectedMapPath;
 	private final MapInfoPane customCreateMapInfoPane;
@@ -257,33 +257,9 @@ public class BattleNetUI {
 			}
 		});
 		this.tosButton = (GlueButtonFrame) rootFrame.getFrameByName("TOSButton", 0);
-		this.tosButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				boolean success = false;
-				if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
-					try {
-						Desktop.getDesktop().browse(new URI("https://www.youtube.com/watch?v=dQw4w9WgXcQ"));
-						success = true;
-					}
-					catch (final Exception e) {
-						LOGGER.catching(e);
-					}
-				}
-				if (!success) {
-					BattleNetUI.this.battleNetLoginPanel.setVisible(false);
-					BattleNetUI.this.battleNetCancelBackdrop.setVisible(false);
-					BattleNetUI.this.battleNetTOSPanel.setVisible(true);
-				}
-			}
-		});
+		this.tosButton.setOnClick(new BattleNetUIRunnable4(this));
 
-		this.exitLoginRunnable = new Runnable() {
-			@Override
-			public void run() {
-				BattleNetUI.this.actionListener.cancelLoginPrompt();
-			}
-		};
+		this.exitLoginRunnable = new BattleNetUIRunnable3(this);
 
 		this.logonButton = (GlueButtonFrame) rootFrame.getFrameByName("LogonButton", 0);
 		this.logonButton.setOnClick(logonRunnable);
@@ -568,23 +544,8 @@ public class BattleNetUI {
 		this.publicGameRadio = (CheckBoxFrame) this.rootFrame.getFrameByName("PublicGameRadio", 0);
 		this.privateGameRadio = (CheckBoxFrame) this.rootFrame.getFrameByName("PrivateGameRadio", 0);
 
-		this.publicGameRadio.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				if (BattleNetUI.this.privateGameRadio.isEnabled()) {
-					BattleNetUI.this.privateGameRadio.setChecked(!BattleNetUI.this.publicGameRadio.isChecked());
-				}
-				else {
-					BattleNetUI.this.publicGameRadio.setChecked(true);
-				}
-			}
-		});
-		this.privateGameRadio.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				BattleNetUI.this.publicGameRadio.setChecked(!BattleNetUI.this.privateGameRadio.isChecked());
-			}
-		});
+		this.publicGameRadio.setOnClick(new BattleNetUIRunnable2(this));
+		this.privateGameRadio.setOnClick(new BattleNetUIRunnable1(this));
 		this.publicGameRadio.setChecked(true);
 //		this.privateGameRadio.setEnabled(false);
 

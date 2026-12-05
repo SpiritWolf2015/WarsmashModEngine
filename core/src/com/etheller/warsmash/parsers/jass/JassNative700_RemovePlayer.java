@@ -1,4 +1,5 @@
 package com.etheller.warsmash.parsers.jass;
+import com.etheller.warsmash.parsers.jass.scope.TriggerPlayerScopeBuilder;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -269,7 +270,7 @@ public class JassNative700_RemovePlayer implements JassFunction {
 						if ((player.getSlotState() == CPlayerSlotState.PLAYING)
 								&& (player.getId() != war3MapViewer.getLocalPlayerIndex())) {
 							player.setSlotState(CPlayerSlotState.LEFT);
-							player.firePlayerEvents(CommonTriggerExecutionScope::triggerPlayerScope,
+							player.firePlayerEvents(new TriggerPlayerScopeBuilder(),
 									JassGameEventsWar3.EVENT_PLAYER_LEAVE);
 						}
 						return null;

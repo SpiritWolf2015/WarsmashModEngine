@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.players;
+import com.etheller.warsmash.parsers.jass.scope.PlayerHeroRevivableScopeBuilder;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -311,7 +312,7 @@ public class CPlayer extends CBasePlayer {
 
 	public void onHeroDeath(final CUnit hero) {
 		this.stateNotifier.heroDeath();
-		firePlayerUnitEvents(hero, CommonTriggerExecutionScope::playerHeroRevivableScope,
+		firePlayerUnitEvents(hero, new PlayerHeroRevivableScopeBuilder(),
 				JassGameEventsWar3.EVENT_PLAYER_HERO_REVIVABLE);
 	}
 
@@ -357,7 +358,7 @@ public class CPlayer extends CBasePlayer {
 	}
 
 	public void fireHeroLevelEvents(final CUnit hero) {
-		firePlayerUnitEvents(hero, CommonTriggerExecutionScope::playerHeroRevivableScope,
+		firePlayerUnitEvents(hero, new PlayerHeroRevivableScopeBuilder(),
 				JassGameEventsWar3.EVENT_PLAYER_HERO_LEVEL);
 	}
 

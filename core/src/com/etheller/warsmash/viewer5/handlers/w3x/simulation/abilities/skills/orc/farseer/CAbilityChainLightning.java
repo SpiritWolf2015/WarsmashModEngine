@@ -121,13 +121,7 @@ public class CAbilityChainLightning extends CAbilityTargetSpellBase {
 			if ((gameTurnTick >= jumpDelayEndTick) && (remainingJumps > 0)) {
 				final List<CUnit> possibleJumpTargets = new ArrayList<>();
 				game.getWorldCollision().enumUnitsInRange(targetUnit.getX(), targetUnit.getY(), jumpRadius,
-						(enumUnit) -> {
-							if (enumUnit.canBeTargetedBy(game, caster, jumpTargetsAllowed)
-									&& !previousTargets.contains(enumUnit)) {
-								possibleJumpTargets.add(enumUnit);
-							}
-							return false;
-						});
+						new CAbilityChainLightningJumpTargetFinder(game, caster, jumpTargetsAllowed, previousTargets, possibleJumpTargets));
 				if (!possibleJumpTargets.isEmpty()) {
 					final CUnit nextJumpTarget = possibleJumpTargets
 							.get(game.getSeededRandom().nextInt(possibleJumpTargets.size()));

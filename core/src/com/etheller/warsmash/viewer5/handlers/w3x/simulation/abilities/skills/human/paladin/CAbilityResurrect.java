@@ -15,7 +15,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.enumtypes.C
 
 public class CAbilityResurrect extends CAbilityNoTargetSpellBase {
 	private float areaOfEffect;
-	private int numberOfCorpsesRaised;
+	int numberOfCorpsesRaised;
 
 	public CAbilityResurrect(final int handleId, final War3ID alias) {
 		super(handleId, alias);
@@ -36,17 +36,7 @@ public class CAbilityResurrect extends CAbilityNoTargetSpellBase {
 	public boolean doEffect(final CSimulation simulation, final CUnit caster, final AbilityTarget target) {
 		final List<CUnit> unitsToResurrect = new ArrayList<>(numberOfCorpsesRaised);
 		simulation.getWorldCollision().enumCorpsesInRange(caster.getX(), caster.getY(), this.areaOfEffect,
-				(enumUnit) -> {
-					if (unitsToResurrect.size() < numberOfCorpsesRaised) {
-						if (enumUnit.canBeTargetedBy(simulation, caster, getTargetsAllowed())) {
-							unitsToResurrect.add(enumUnit);
-						}
-						return false;
-					}
-					else {
-						return true;
-					}
-				});
+				new CAbilityResurrectEnum(this, simulation, caster, unitsToResurrect));
 		for (final CUnit unit : unitsToResurrect) {
 			unit.resurrect(simulation);
 			simulation.createTemporarySpellEffectOnUnit(unit, getAlias(), CEffectType.TARGET);

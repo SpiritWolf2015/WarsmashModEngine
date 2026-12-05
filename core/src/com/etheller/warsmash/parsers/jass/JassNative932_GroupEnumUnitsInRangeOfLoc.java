@@ -276,16 +276,7 @@ public class JassNative932_GroupEnumUnitsInRangeOfLoc implements JassFunction {
 								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
 
 						outer.simulation.getWorldCollision().enumUnitsOrCorpsesInRange(x, y, radius,
-								(unit) -> {
-									if (unit.distance(x, y) <= radius) {
-										if ((filter == null) || filter.evaluate(globalScope,
-												CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-											// TODO the trigger scope for evaluation here might need to be a clean one?
-											group.add(unit);
-										}
-									}
-									return false;
-								});
+								new JassGroupEnumUnitDistanceFilter(group, filter, globalScope, triggerScope, x, y, radius));
 						return null;
 					
 	}

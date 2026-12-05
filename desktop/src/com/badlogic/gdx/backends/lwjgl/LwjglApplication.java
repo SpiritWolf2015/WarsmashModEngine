@@ -463,12 +463,7 @@ public class LwjglApplication implements Application {
 
 	@Override
 	public void exit() {
-		postRunnable(new Runnable() {
-			@Override
-			public void run() {
-				LwjglApplication.this.running = false;
-			}
-		});
+		postRunnable(new LwjglApplicationRunnable1(this));
 	}
 
 	@Override

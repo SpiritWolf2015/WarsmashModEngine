@@ -29,13 +29,7 @@ public class MdxEditorMain {
 
 		final DataTable warsmashIni = DesktopLauncher.loadWarsmashIni(iniPath);
 
-		SwingUtilities.invokeLater(new Runnable() {
-			@Override
-			public void run() {
-				final YseraFrame frame = new YseraFrame(warsmashIni);
-				frame.setVisible(true);
-			}
-		});
+		SwingUtilities.invokeLater(new MdxEditorMainRunnable101(warsmashIni));
 	}
 
 }

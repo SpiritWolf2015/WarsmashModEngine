@@ -44,33 +44,7 @@ public abstract class CAbilityAuraBase extends CAbilityPassiveSpellBase {
 	public void onTick(final CSimulation game, final CUnit source) {
 		final int gameTurnTick = game.getGameTurnTick();
 		if (gameTurnTick >= nextAreaCheck) {
-			game.getWorldCollision().enumUnitsInRange(source.getX(), source.getY(), getAreaOfEffect(), (enumUnit) -> {
-				if (enumUnit.canBeTargetedBy(game, source, getTargetsAllowed())) {
-					// TODO: the below system of adding an ability instead leveling it should maybe
-					// be standardized
-					final CLevelingAbility existingBuff = enumUnit
-							.getAbility(GetAbilityByRawcodeVisitor.getInstance().reset(getBuffId()));
-					boolean addNewBuff = false;
-					final int level = getLevel();
-					if (existingBuff == null) {
-						addNewBuff = true;
-					}
-					else {
-						if (existingBuff.getLevel() < level) {
-							enumUnit.remove(game, existingBuff);
-							addNewBuff = true;
-						}
-					}
-					if (addNewBuff) {
-						final CBuffAuraBase buff = createBuff(game.getHandleIdAllocator().createId(), source, enumUnit);
-						buff.setAuraSourceUnit(source);
-						buff.setAuraSourceAbility(this);
-						buff.setLevel(game, source, level);
-						enumUnit.add(game, buff);
-					}
-				}
-				return false;
-			});
+			game.getWorldCollision().enumUnitsInRange(source.getX(), source.getY(), getAreaOfEffect(), new CAbilityAuraBaseEnum(this, game, source));
 			nextAreaCheck = gameTurnTick + AURA_PERIODIC_CHECK_TIME_TICKS;
 		}
 	}

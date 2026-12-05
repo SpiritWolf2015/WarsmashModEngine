@@ -97,23 +97,7 @@ public class DesktopLauncher {
 		final WarsmashGdxMultiScreenGame warsmashGdxMultiScreenGame = new WarsmashGdxMultiScreenGame();
 		new LwjglApplication(warsmashGdxMultiScreenGame, config);
 		final String finalFileToLoad = fileToLoad;
-		Gdx.app.postRunnable(new Runnable() {
-			@Override
-			public void run() {
-				if ((finalFileToLoad != null) && finalFileToLoad.toLowerCase().endsWith(".toc")) {
-					warsmashGdxMultiScreenGame.setScreen(new WarsmashGdxFDFTestRenderScreen(warsmashIni,
-							warsmashGdxMultiScreenGame, finalFileToLoad));
-				}
-				else {
-					final WarsmashGdxMenuScreen menuScreen = new WarsmashGdxMenuScreen(warsmashIni,
-							warsmashGdxMultiScreenGame);
-					warsmashGdxMultiScreenGame.setScreen(menuScreen);
-					if (finalFileToLoad != null) {
-						menuScreen.startMap(finalFileToLoad);
-					}
-				}
-			}
-		});
+		Gdx.app.postRunnable(new DesktopLauncherRunnable101(finalFileToLoad, warsmashGdxMultiScreenGame, warsmashIni));
 	}
 
 	public static DataTable loadWarsmashIni(final String iniPath) {

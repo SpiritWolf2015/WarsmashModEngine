@@ -18,7 +18,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.SimulationRend
 
 public class CAbilityMassTeleport extends CAbilityTargetSpellBase {
 
-	private int numberOfUnitsTeleported;
+	int numberOfUnitsTeleported;
 	private boolean useTeleportClustering;
 	private float castingDelay;
 	private float areaOfEffect;
@@ -69,12 +69,7 @@ public class CAbilityMassTeleport extends CAbilityTargetSpellBase {
 			final float casterY = caster.getY();
 			final float targetX = target.getX();
 			final float targetY = target.getY();
-			simulation.getWorldCollision().enumUnitsInRange(casterX, casterY, areaOfEffect, (enumUnit) -> {
-				if ((enumUnit != caster) && enumUnit.canBeTargetedBy(simulation, caster, getTargetsAllowed())) {
-					teleportingUnits.add(enumUnit);
-				}
-				return (teleportingUnits.size() + 1) >= numberOfUnitsTeleported;
-			});
+			simulation.getWorldCollision().enumUnitsInRange(casterX, casterY, areaOfEffect, new CAbilityMassTeleportEnum(this, simulation, caster, teleportingUnits));
 			for (final CUnit teleportingUnit : teleportingUnits) {
 				simulation.spawnSpellEffectOnPoint(teleportingUnit.getX(), teleportingUnit.getY(), 0, getAlias(),
 						CEffectType.SPECIAL, 0).remove();

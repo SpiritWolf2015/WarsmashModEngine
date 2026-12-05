@@ -269,14 +269,7 @@ public class JassNative779_EnumItemsInRect implements JassFunction {
 						final TriggerBooleanExpression filter = nullable(arguments, 1,
 								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
 						final CodeJassValue actionFunc = nullable(arguments, 2, CodeJassValueVisitor.getInstance());
-						outer.simulation.getWorldCollision().enumItemsInRect(rect, (unit) -> {
-							if ((filter == null) || filter.evaluate(globalScope,
-									CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-								globalScope.runThreadUntilCompletion(globalScope.createThread(actionFunc,
-										CommonTriggerExecutionScope.enumScope(triggerScope, unit)));
-							}
-							return false;
-						});
+						outer.simulation.getWorldCollision().enumItemsInRect(rect, new JassEnumItemAction(actionFunc, filter, globalScope, triggerScope));
 						return null;
 					
 	}

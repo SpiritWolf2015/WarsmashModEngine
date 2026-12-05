@@ -21,10 +21,10 @@ import net.warsmash.uberserver.LobbyPlayerType;
 import net.warsmash.uberserver.TCPGamingNetworkServerToClientParser;
 
 public class GamingNetworkConnectionImpl implements GamingNetworkConnection {
-	private static final Logger LOGGER = LogManager.getLogger(GamingNetworkConnectionImpl.class);
+	static final Logger LOGGER = LogManager.getLogger(GamingNetworkConnectionImpl.class);
 
 	private WritableOutput tcpChannel = null;
-	private final SelectableChannelOpener selectableChannelOpener;
+	final SelectableChannelOpener selectableChannelOpener;
 	private Thread networkThread;
 	private final GamingNetworkServerToClientNotifier notifier;
 	private GamingNetworkClientToServerWriter gamingNetworkClientToServerWriter;
@@ -57,21 +57,7 @@ public class GamingNetworkConnectionImpl implements GamingNetworkConnection {
 				new TCPGamingNetworkServerToClientParser(this.notifier), ExceptionListener.THROW_RUNTIME,
 				8 * 1024 * 1024, ByteOrder.LITTLE_ENDIAN);
 		this.gamingNetworkClientToServerWriter = new GamingNetworkClientToServerWriter(this.tcpChannel);
-		this.networkThread = new Thread(new Runnable() {
-			@Override
-			public void run() {
-				try {
-					while (true) {
-						GamingNetworkConnectionImpl.this.selectableChannelOpener.select(100);
-					}
-				}
-				catch (final Exception exc) {
-					LOGGER.error("GamingNetworkConnectionImpl network thread terminating due to exception:");
-					LOGGER.catching(exc);
-					stop();
-				}
-			}
-		});
+		this.networkThread = new Thread(new GamingNetworkConnectionImplRunnable1(this));
 		this.networkThread.start();
 	}
 

@@ -380,8 +380,8 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 	private SimpleButtonFrame menuButton;
 	private SimpleButtonFrame alliesButton;
 	private SimpleButtonFrame chatButton;
-	private final Runnable exitGameRunnable;
-	private SimpleFrame smashEscMenu;
+	final Runnable exitGameRunnable;
+	SimpleFrame smashEscMenu;
 	private RenderWidget mouseOverUnit;
 	private RenderWidget currentHoverTipUnit;
 	private final Vector3 lastMouseDragStart = new Vector3();
@@ -650,70 +650,14 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		escMenuInnerHelpPanel.setVisible(false);
 		escMenuInnerTipsPanel.setVisible(false);
 
-		this.menuButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				escMenuBackdrop.setVisible(true);
-				escMenuMainPanel.setVisible(true);
-				MeleeUI.this.smashEscMenu.setVisible(true);
-				escMenuInnerMainPanel.setVisible(true);
-				updateEscMenuCurrentPanel(escMenuBackdrop, escMenuMainPanel, escMenuInnerMainPanel);
-			}
-		});
-		returnButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				escMenuBackdrop.setVisible(false);
-				escMenuMainPanel.setVisible(false);
-				MeleeUI.this.smashEscMenu.setVisible(false);
-				escMenuInnerMainPanel.setVisible(false);
-			}
-		});
-		endGameButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				escMenuInnerMainPanel.setVisible(false);
-				escMenuInnerEndGamePanel.setVisible(true);
-				updateEscMenuCurrentPanel(escMenuBackdrop, escMenuMainPanel, escMenuInnerEndGamePanel);
-			}
-		});
-		endGamePreviousButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				escMenuInnerEndGamePanel.setVisible(false);
-				escMenuInnerMainPanel.setVisible(true);
-				updateEscMenuCurrentPanel(escMenuBackdrop, escMenuMainPanel, escMenuInnerMainPanel);
-			}
-		});
-		endGameQuitButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				escMenuInnerEndGamePanel.setVisible(false);
-				MeleeUI.this.exitGameRunnable.run();
-			}
-		});
-		endGameExitButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				escMenuInnerEndGamePanel.setVisible(false);
-				escMenuInnerConfirmQuitPanel.setVisible(true);
-				updateEscMenuCurrentPanel(escMenuBackdrop, escMenuMainPanel, escMenuInnerConfirmQuitPanel);
-			}
-		});
-		confirmQuitCancelButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				escMenuInnerEndGamePanel.setVisible(true);
-				escMenuInnerConfirmQuitPanel.setVisible(false);
-				updateEscMenuCurrentPanel(escMenuBackdrop, escMenuMainPanel, escMenuInnerEndGamePanel);
-			}
-		});
-		confirmQuitQuitButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				Gdx.app.exit();
-			}
-		});
+		this.menuButton.setOnClick(new MeleeUIRunnable107(this, escMenuBackdrop, escMenuInnerMainPanel, escMenuMainPanel));
+		returnButton.setOnClick(new MeleeUIRunnable106(this, escMenuBackdrop, escMenuInnerMainPanel, escMenuMainPanel));
+		endGameButton.setOnClick(new MeleeUIRunnable105(this, escMenuBackdrop, escMenuInnerEndGamePanel, escMenuInnerMainPanel, escMenuMainPanel));
+		endGamePreviousButton.setOnClick(new MeleeUIRunnable104(this, escMenuBackdrop, escMenuInnerEndGamePanel, escMenuInnerMainPanel, escMenuMainPanel));
+		endGameQuitButton.setOnClick(new MeleeUIRunnable103(this, escMenuInnerEndGamePanel));
+		endGameExitButton.setOnClick(new MeleeUIRunnable102(this, escMenuBackdrop, escMenuInnerConfirmQuitPanel, escMenuInnerEndGamePanel, escMenuMainPanel));
+		confirmQuitCancelButton.setOnClick(new MeleeUIRunnable101(this, escMenuBackdrop, escMenuInnerConfirmQuitPanel, escMenuInnerEndGamePanel, escMenuMainPanel));
+		confirmQuitQuitButton.setOnClick(new MeleeUIRunnable1(this));
 
 		// Create the Time Indicator (clock)
 		this.timeIndicator = (SpriteFrame) this.rootFrame.createFrame("TimeOfDayIndicator", this.rootFrame, 0, 0);
@@ -1358,7 +1302,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		this.meleeUIMinimap = createMinimap(this.war3MapViewer);
 
 		this.meleeUIAbilityActivationReceiver = new MeleeUIAbilityActivationReceiver(
-				this.war3MapViewer.getLocalPlayerIndex(), this::getUiSoundForError);
+				this.war3MapViewer.getLocalPlayerIndex(), new MeleeUIUiSoundLookup(this));
 
 		final MdxModel rallyModel = this.war3MapViewer.loadModelMdx(this.rootFrame.getSkinField("RallyIndicatorDst"));
 		this.rallyPointInstance = (MdxComplexInstance) rallyModel.addInstance();
@@ -1375,7 +1319,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 
 	}
 
-	private void updateEscMenuCurrentPanel(final UIFrame escMenuBackdrop, final UIFrame escMenuMainPanel,
+	void updateEscMenuCurrentPanel(final UIFrame escMenuBackdrop, final UIFrame escMenuMainPanel,
 			final UIFrame escMenuInnerMainPanel) {
 		this.smashEscMenu.setWidth(escMenuInnerMainPanel.getAssignedWidth());
 		this.smashEscMenu.setHeight(escMenuInnerMainPanel.getAssignedHeight());
@@ -1490,7 +1434,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		}
 	}
 
-	private UnitSound getUiSoundForError(final String externStringKey) {
+	UnitSound getUiSoundForError(final String externStringKey) {
 		String sound = "InterfaceError";
 		final String soundKey = externStringKey + "Sound";
 		if (this.rootFrame.hasSkinField(soundKey)) {

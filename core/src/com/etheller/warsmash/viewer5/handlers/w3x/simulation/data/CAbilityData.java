@@ -190,7 +190,7 @@ public class CAbilityData {
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Aent"), new CAbilityTypeDefinitionSpellBase(
 				new CAbilityDataFactory_CAbilityEntangleGoldMine()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Aegm"), new CAbilityTypeDefinitionSpellBase(
-				(handleId, alias) -> new CAbilityEntangledMine(handleId, alias, alias)));
+				new CAbilityDataFactory_CAbilityEntangledMine()));
 
 		// Ancients:
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Aeat"),
@@ -209,7 +209,7 @@ public class CAbilityData {
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANcs"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityClusterRockets()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANfy"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityFactory(handleId, alias, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityFactory()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANsy"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityPocketFactory()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Asds"),
@@ -275,7 +275,7 @@ public class CAbilityData {
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Aloa"), new CAbilityTypeDefinitionLoad());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Adro"), new CAbilityTypeDefinitionDrop());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Adri"), new CAbilityTypeDefinitionSpellBase(
-				(handleId, alias) -> new CAbilityDropInstant(handleId, alias, alias)));
+				new CAbilityDataFactory_CAbilityDropInstant()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Aroo"), new CAbilityTypeDefinitionRoot());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ARal"), new CAbilityTypeDefinitionRally());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Awrp"),
@@ -288,21 +288,8 @@ public class CAbilityData {
 		LOGGER.error("========================================================================");
 
 		if (true) {
-			AbilityBuilderParserUtil.loadAbilityBuilderFiles(behavior -> {
-				if (behavior.getType().equals(AbilityBuilderType.TEMPLATE)) {
-					for (final AbilityBuilderDupe dupe : behavior.getIds()) {
-						this.codeToAbilityTypeDefinition.put(War3ID.fromString(dupe.getId()),
-								new CAbilityTypeDefinitionAbilityTemplateBuilder(behavior));
-					}
-				}
-				else {
-					for (final AbilityBuilderDupe dupe : behavior.getIds()) {
-						final AbilityBuilderConfiguration config = new AbilityBuilderConfiguration(behavior, dupe);
-						this.codeToAbilityTypeDefinition.put(War3ID.fromString(config.getId()),
-								config.createDefinition());
-					}
-				}
-			});
+			AbilityBuilderParserUtil
+					.loadAbilityBuilderFiles(new CAbilityDataAbilityBuilderFileListener(this));
 		}
 
 		LOGGER.error("========================================================================");
@@ -317,6 +304,11 @@ public class CAbilityData {
 
 	public void registerAbilityBuilderType(final War3ID war3id, final AbilityBuilderConfiguration configuration) {
 		this.codeToAbilityTypeDefinition.put(war3id, configuration.createDefinition());
+	}
+
+	public void registerAbilityBuilderDefinition(final War3ID war3id,
+			final CAbilityTypeDefinition definition) {
+		this.codeToAbilityTypeDefinition.put(war3id, definition);
 	}
 
 	public CAbilityType<?> getAbilityType(final War3ID alias) {

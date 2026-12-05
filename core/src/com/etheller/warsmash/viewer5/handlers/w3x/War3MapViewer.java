@@ -2407,13 +2407,67 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 
 		private War3MapWpm terrainPathing;
 
-		private MapLoader(final War3Map war3Map, final War3MapW3i w3iFile, final int localPlayerIndex) {
-			final PathSolver wc3PathSolver = War3MapViewer.this.wc3PathSolver;
+		private final War3Map war3Map;
+		private final War3MapW3i w3iFile;
+		private final int localPlayerIndex;
+		private final PathSolver wc3PathSolver;
 
-			this.loadMapTasks.add(() -> {
+		private MapLoader(final War3Map war3Map, final War3MapW3i w3iFile, final int localPlayerIndex) {
+			this.war3Map = war3Map;
+			this.w3iFile = w3iFile;
+			this.localPlayerIndex = localPlayerIndex;
+			final PathSolver wc3PathSolver = War3MapViewer.this.wc3PathSolver;
+			this.wc3PathSolver = wc3PathSolver;
+
+			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 1));
+
+			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 2));
+			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 3));
+			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 4));
+
+			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 5));
+
+			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 6));
+
+			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 7));
+
+			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 8));
+
+			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 9));
+
+			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 10));
+
+			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 11));
+			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 12));
+
+			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 13));
+
+			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 14));
+
+			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 15));
+
+			this.startingTaskCount = this.loadMapTasks.size();
+		}
+
+		public boolean process() throws IOException {
+			final LoadMapTask nextTask = this.loadMapTasks.pollFirst();
+			nextTask.run();
+			return this.loadMapTasks.isEmpty();
+		}
+
+		public void addLoadTask(final LoadMapTask task) {
+			this.loadMapTasks.add(task);
+		}
+
+		public float getCompletionRatio() {
+			return 1.0f - (this.loadMapTasks.size() / (float) this.startingTaskCount);
+		}
+	
+	void runTask1() throws IOException {
+
 				this.tileset = 'A';
-				this.tileset = w3iFile.getTileset();
-				int gameDataSet = w3iFile.getGameDataSet();
+				this.tileset = this.w3iFile.getTileset();
+				int gameDataSet = this.w3iFile.getGameDataSet();
 
 				try {
 					// Slightly complex. Here's the theory:
@@ -2421,7 +2475,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 					// 2.) Setup a Data Source that will read assets
 					// from either the map or the game, giving the map priority.
 					SeekableByteChannel sbc;
-					final DataSource compoundDataSource = war3Map.getCompoundDataSource();
+					final DataSource compoundDataSource = this.war3Map.getCompoundDataSource();
 					final List<DataSource> dataSources = new ArrayList<>();
 					dataSources.add(compoundDataSource);
 					if (WarsmashConstants.FIX_FLAT_FILES_TILESET_LOADING) {
@@ -2449,7 +2503,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 						}
 					}
 					if (gameDataSet <= 0) {
-						gameDataSet = w3iFile.hasFlag(War3MapW3iFlags.MELEE_MAP) ? 2 : 1;
+						gameDataSet = this.w3iFile.hasFlag(War3MapW3iFlags.MELEE_MAP) ? 2 : 1;
 					}
 					if (gameDataSet == 1) {
 						// Custom data
@@ -2466,38 +2520,48 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 				catch (final MPQException e) {
 					throw new RuntimeException(e);
 				}
-			});
+				}
 
-			this.loadMapTasks.add(() -> {
+	void runTask2() throws IOException {
+
 				setDataSource(this.tilesetSource);
 				War3MapViewer.this.mapMpq.setDataSource(this.tilesetSource);
-			});
-			this.loadMapTasks.add(() -> {
+				}
+
+	void runTask3() throws IOException {
+
 				War3MapViewer.this.worldEditStrings = new WorldEditStrings(War3MapViewer.this.dataSource);
-			});
-			this.loadMapTasks.add(() -> {
+				}
+
+	void runTask4() throws IOException {
+
 				loadSLKs(War3MapViewer.this.worldEditStrings);
-			});
+				}
 
-			this.loadMapTasks.add(() -> {
+	void runTask5() throws IOException {
+
 				War3MapViewer.this.solverParams.tileset = Character.toLowerCase(this.tileset);
-			});
+				}
 
-			this.loadMapTasks.add(() -> {
+	void runTask6() throws IOException {
+
 				this.terrainData = War3MapViewer.this.mapMpq.readEnvironment();
-			});
+				}
 
-			this.loadMapTasks.add(() -> {
+	void runTask7() throws IOException {
+
 				this.terrainPathing = War3MapViewer.this.mapMpq.readPathing();
-			});
+				}
 
-			this.loadMapTasks.add(() -> {
-				War3MapViewer.this.terrain = new Terrain(this.terrainData, this.terrainPathing, w3iFile,
+	void runTask8() throws IOException {
+
+				War3MapViewer.this.terrain = new Terrain(this.terrainData, this.terrainPathing, this.w3iFile,
 						War3MapViewer.this.webGL, War3MapViewer.this.dataSource, War3MapViewer.this.worldEditStrings,
 						War3MapViewer.this, War3MapViewer.this.worldEditData);
-			});
+				}
 
-			this.loadMapTasks.add(() -> {
+	void runTask9() throws IOException {
+
 				final float[] centerOffset = this.terrainData.getCenterOffset();
 				final int[] mapSize = this.terrainData.getMapSize();
 
@@ -2508,9 +2572,10 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 				// Override the grid based on the map.
 				War3MapViewer.this.worldScene.grid = new Grid(centerOffset[0], centerOffset[1],
 						(mapSize[0] * 128) - 128, (mapSize[1] * 128) - 128, 16 * 128, 16 * 128);
-			});
+				}
 
-			this.loadMapTasks.add(() -> {
+	void runTask10() throws IOException {
+
 				final MdxModel confirmation = (MdxModel) load("UI\\Feedback\\Confirmation\\Confirmation.mdx",
 						PathSolver.DEFAULT, null);
 				War3MapViewer.this.confirmationInstance = (MdxComplexInstance) confirmation.addInstance();
@@ -2518,9 +2583,10 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 						.setSequenceLoopMode(SequenceLoopMode.NEVER_LOOP_AND_HIDE_WHEN_DONE);
 				War3MapViewer.this.confirmationInstance.setSequence(0);
 				War3MapViewer.this.confirmationInstance.setScene(War3MapViewer.this.worldScene);
-			});
+				}
 
-			this.loadMapTasks.add(() -> {
+	void runTask11() throws IOException {
+
 				if (War3MapViewer.this.preloadedWTS != null) {
 					War3MapViewer.this.allObjectData = War3MapViewer.this.mapMpq
 							.readModifications(War3MapViewer.this.preloadedWTS);
@@ -2528,9 +2594,11 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 				else {
 					War3MapViewer.this.allObjectData = War3MapViewer.this.mapMpq.readModifications();
 				}
-			});
-			this.loadMapTasks.add(() -> {
-				War3MapViewer.this.simulation = new CSimulation(War3MapViewer.this.mapConfig, w3iFile.getVersion(),
+				}
+
+	void runTask12() throws IOException {
+
+				War3MapViewer.this.simulation = new CSimulation(War3MapViewer.this.mapConfig, this.w3iFile.getVersion(),
 						War3MapViewer.this.miscData, War3MapViewer.this.allObjectData.getUnits(),
 						War3MapViewer.this.allObjectData.getItems(),
 						War3MapViewer.this.allObjectData.getDestructibles(),
@@ -3400,7 +3468,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 							@Override
 							public void spawnUIUnitGetItemSound(final CUnit cUnit, final CItem item) {
 								final RenderUnit renderPeer = War3MapViewer.this.unitToRenderPeer.get(cUnit);
-								if (localPlayerIndex == renderPeer.getSimulationUnit().getPlayerIndex()) {
+								if (MapLoader.this.localPlayerIndex == renderPeer.getSimulationUnit().getPlayerIndex()) {
 									War3MapViewer.this.uiSounds.getSound("ItemGet").play(
 											War3MapViewer.this.worldScene.audioContext, renderPeer.getX(),
 											renderPeer.getY(), renderPeer.getZ());
@@ -3410,7 +3478,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 							@Override
 							public void spawnUIUnitDropItemSound(final CUnit cUnit, final CItem item) {
 								final RenderUnit renderPeer = War3MapViewer.this.unitToRenderPeer.get(cUnit);
-								if (localPlayerIndex == renderPeer.getSimulationUnit().getPlayerIndex()) {
+								if (MapLoader.this.localPlayerIndex == renderPeer.getSimulationUnit().getPlayerIndex()) {
 									War3MapViewer.this.uiSounds.getSound("ItemDrop").play(
 											War3MapViewer.this.worldScene.audioContext, renderPeer.getX(),
 											renderPeer.getY(), renderPeer.getZ());
@@ -3519,46 +3587,33 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 							}
 						}, War3MapViewer.this.terrain.pathingGrid, War3MapViewer.this.terrain.getEntireMap(),
 						War3MapViewer.this.seededRandom, War3MapViewer.this.commandErrorListener);
-			});
+				}
 
-			this.loadMapTasks.add(() -> {
+	void runTask13() throws IOException {
+
 				War3MapViewer.this.walkableObjectsTree = new Quadtree<>(War3MapViewer.this.terrain.getEntireMap());
 				if (War3MapViewer.this.doodadsAndDestructiblesLoaded) {
-					loadDoodadsAndDestructibles(War3MapViewer.this.allObjectData, w3iFile);
+					loadDoodadsAndDestructibles(War3MapViewer.this.allObjectData, this.w3iFile);
 				}
 				else {
 					throw new IllegalStateException(
 							"transcription of JS has not loaded a map and has no JS async promises");
 				}
-			});
+				}
 
-			this.loadMapTasks.add(() -> {
+	void runTask14() throws IOException {
+
 				loadSounds();
-			});
+				}
 
-			this.loadMapTasks.add(() -> {
+	void runTask15() throws IOException {
+
 				War3MapViewer.this.terrain.createWaves();
-			});
+				}
 
-			this.startingTaskCount = this.loadMapTasks.size();
-		}
-
-		public boolean process() throws IOException {
-			final LoadMapTask nextTask = this.loadMapTasks.pollFirst();
-			nextTask.run();
-			return this.loadMapTasks.isEmpty();
-		}
-
-		public void addLoadTask(final LoadMapTask task) {
-			this.loadMapTasks.add(task);
-		}
-
-		public float getCompletionRatio() {
-			return 1.0f - (this.loadMapTasks.size() / (float) this.startingTaskCount);
-		}
 	}
 
-	public static interface LoadMapTask {
+public static interface LoadMapTask {
 		void run() throws IOException;
 	}
 
