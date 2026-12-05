@@ -190,31 +190,9 @@ public class CPathfindingProcessor {
 
 		int getY(PathingGrid grid, float worldY);
 
-		public static final GridMapping CELLS = new GridMapping() {
-			@Override
-			public int getX(final PathingGrid grid, final float worldX) {
-				return grid.getCellX(worldX);
-			}
+		public static final GridMapping CELLS = new CPathfindingProcessorAnon702();
 
-			@Override
-			public int getY(final PathingGrid grid, final float worldY) {
-				return grid.getCellY(worldY);
-			}
-
-		};
-
-		public static final GridMapping CORNERS = new GridMapping() {
-			@Override
-			public int getX(final PathingGrid grid, final float worldX) {
-				return grid.getCornerX(worldX);
-			}
-
-			@Override
-			public int getY(final PathingGrid grid, final float worldY) {
-				return grid.getCornerY(worldY);
-			}
-
-		};
+		public static final GridMapping CORNERS = new CPathfindingProcessorAnon701();
 	}
 
 	public void update(final CSimulation simulation) {
@@ -277,12 +255,7 @@ public class CPathfindingProcessor {
 				}
 				final int startGridY = job.gridMapping.getY(this.pathingGrid, job.startY);
 				final int startGridX = job.gridMapping.getX(this.pathingGrid, job.startX);
-				job.openSet = new PriorityQueue<>(new Comparator<Node>() {
-					@Override
-					public int compare(final Node a, final Node b) {
-						return Double.compare(f(a), f(b));
-					}
-				});
+				job.openSet = new PriorityQueue<>(new CPathfindingProcessorAnon901(CPathfindingProcessor.this));
 
 				job.start = job.searchGraph[startGridY][startGridX];
 				job.start.touch(this.pathfindJobId);

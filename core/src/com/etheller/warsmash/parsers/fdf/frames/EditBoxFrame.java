@@ -17,7 +17,7 @@ public class EditBoxFrame extends AbstractRenderableFrame implements FocusableFr
 	private UIFrame controlBackdrop;
 	private final float editBorderSize;
 	private final Color editCursorColor;
-	private StringFrame editTextFrame;
+	StringFrame editTextFrame;
 	private boolean focused = false;
 	private int cursorIndex;
 
@@ -229,30 +229,14 @@ public class EditBoxFrame extends AbstractRenderableFrame implements FocusableFr
 	}
 
 	public void setFilterAllowAny() {
-		this.filter = new CharacterFilter() {
-			@Override
-			public boolean allow(final char character) {
-				return EditBoxFrame.this.editTextFrame.getFrameFont().getData().hasGlyph(character)
-						&& (character >= 32);
-			}
-		};
+		this.filter = new EditBoxFrameAnon203(this);
 	}
 
 	public static interface CharacterFilter {
 		boolean allow(char character);
 
-		CharacterFilter DEFAULT = new CharacterFilter() {
-			@Override
-			public boolean allow(final char character) {
-				return Character.isAlphabetic(character) || Character.isDigit(character) || (character == ' ');
-			}
-		};
+		CharacterFilter DEFAULT = new EditBoxFrameAnon202();
 
-		CharacterFilter ACCOUNT = new CharacterFilter() {
-			@Override
-			public boolean allow(final char character) {
-				return Character.isAlphabetic(character) || Character.isDigit(character);
-			}
-		};
+		CharacterFilter ACCOUNT = new EditBoxFrameAnon201();
 	}
 }

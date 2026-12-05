@@ -14,7 +14,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.JassGameEve
 public class CScriptDialogButton {
 	private final GlueTextButtonFrame buttonFrame;
 	private final StringFrame buttonText;
-	private final List<Trigger> eventTriggers = new ArrayList<>();
+	final List<Trigger> eventTriggers = new ArrayList<>();
 
 	public CScriptDialogButton(final GlueTextButtonFrame buttonFrame, final StringFrame buttonText) {
 		this.buttonFrame = buttonFrame;
@@ -30,26 +30,11 @@ public class CScriptDialogButton {
 	}
 
 	public void setupEvents(final CScriptDialog dialog) {
-		this.buttonFrame.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				for (final Trigger trigger : CScriptDialogButton.this.eventTriggers) {
-					final CommonTriggerExecutionScope scope = CommonTriggerExecutionScope.triggerDialogScope(
-							JassGameEventsWar3.EVENT_DIALOG_BUTTON_CLICK, trigger, dialog, CScriptDialogButton.this);
-					dialog.getGlobalScope().queueTrigger(null, null, trigger, scope, scope);
-				}
-				dialog.onButtonClick(CScriptDialogButton.this);
-			}
-		});
+		this.buttonFrame.setOnClick(new CScriptDialogButtonAnon901(this, dialog));
 	}
 
 	public RemovableTriggerEvent addEvent(final Trigger trigger) {
 		this.eventTriggers.add(trigger);
-		return new RemovableTriggerEvent(trigger) {
-			@Override
-			public void remove() {
-				CScriptDialogButton.this.eventTriggers.remove(trigger);
-			}
-		};
+		return new CScriptDialogButtonAnon1301(this, trigger);
 	}
 }

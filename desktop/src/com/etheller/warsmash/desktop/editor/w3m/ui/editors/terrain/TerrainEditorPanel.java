@@ -41,12 +41,12 @@ import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer.MapLoader;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.config.War3MapConfig;
 
 public class TerrainEditorPanel extends AbstractWorldEditorPanel {
-	private static final Logger LOGGER = LogManager.getLogger(TerrainEditorPanel.class);
+	static final Logger LOGGER = LogManager.getLogger(TerrainEditorPanel.class);
 
-	private final JFileChooser userFileChooser = new JFileChooser();
-	private final WarsmashGdxTerrainEditor warsmashGdxTerrainEditor;
-	private final DataSource dataSource;
-	private final LwjglCanvas lwjglCanvas;
+	final JFileChooser userFileChooser = new JFileChooser();
+	final WarsmashGdxTerrainEditor warsmashGdxTerrainEditor;
+	final DataSource dataSource;
+	final LwjglCanvas lwjglCanvas;
 
 	public TerrainEditorPanel(final DataTable warsmashIni) {
 		final Element emulatorConstants = warsmashIni.get("Emulator");
@@ -86,72 +86,7 @@ public class TerrainEditorPanel extends AbstractWorldEditorPanel {
 
 		final JMenu fileMenu = new JMenu("File");
 		final JMenuItem openItem = new JMenuItem("Open");
-		openItem.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(final ActionEvent e) {
-				try {
-					final int userResult = TerrainEditorPanel.this.userFileChooser.showOpenDialog(frame);
-					if (userResult == JFileChooser.APPROVE_OPTION) {
-						final File selectedFile = TerrainEditorPanel.this.userFileChooser.getSelectedFile();
-						if (selectedFile != null) {
-							LOGGER.info("selected file: " + selectedFile);
-
-							final GameTurnManager turnManager = GameTurnManager.PAUSED;
-							Gdx.app.postRunnable(new Runnable() {
-								@Override
-								public void run() {
-									try {
-										final War3MapViewer viewer = new War3MapViewer(
-												TerrainEditorPanel.this.dataSource, new CanvasProvider() {
-													@Override
-													public float getWidth() {
-														return TerrainEditorPanel.this.lwjglCanvas.getCanvas()
-																.getWidth();
-													}
-
-													@Override
-													public float getHeight() {
-														return TerrainEditorPanel.this.lwjglCanvas.getCanvas()
-																.getHeight();
-													}
-												}, new War3MapConfig(WarsmashConstants.MAX_PLAYERS), turnManager);
-										final War3Map map = War3MapViewer.beginLoadingMap(
-												TerrainEditorPanel.this.dataSource, selectedFile.toString());
-										final DataTable worldEditData = viewer.loadWorldEditData(map);
-										final War3MapW3i mapInfo = map.readMapInformation();
-										final MapLoader mapLoader = viewer.createMapLoader(map, mapInfo, 0);
-										while (!mapLoader.process()) {
-											LOGGER.info(mapLoader.getCompletionRatio());
-										}
-										final Element unitLights = worldEditData.get("UnitLights");
-										final Element terrainLights = worldEditData.get("TerrainLights");
-										final String tilesetString = String.valueOf(mapInfo.getTileset());
-										final String unitLightString = unitLights.getField(tilesetString);
-										final String terrainLightString = unitLights.getField(tilesetString);
-										viewer.setDayNightModels(terrainLightString, unitLightString);
-										LOGGER.info("map loader finished");
-										TerrainEditorPanel.this.warsmashGdxTerrainEditor.loadViewer(viewer);
-									}
-									catch (final IOException exc) {
-										LOGGER.catching(exc);
-										SwingUtilities.invokeLater(new Runnable() {
-											@Override
-											public void run() {
-												ExceptionPopup.display(exc);
-											}
-										});
-									}
-								}
-							});
-						}
-					}
-				}
-				catch (final Exception exc) {
-					LOGGER.catching(exc);
-					ExceptionPopup.display(exc);
-				}
-			}
-		});
+		openItem.addActionListener(new TerrainEditorPanelAnon1101(this, frame));
 		fileMenu.add(openItem);
 		jMenuBar.add(fileMenu);
 

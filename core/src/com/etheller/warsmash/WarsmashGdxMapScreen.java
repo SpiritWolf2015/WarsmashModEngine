@@ -65,7 +65,7 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 	private static final Logger LOGGER = LogManager.getLogger(WarsmashGdxMapScreen.class);
 
 	public static final boolean ENABLE_AUDIO = true;
-	private final War3MapViewer viewer;
+	final War3MapViewer viewer;
 	private final Rectangle tempRect = new Rectangle();
 
 	// libGDX stuff
@@ -190,12 +190,7 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 				cameraRatesElement.getFieldFloatValue("Distance"), cameraRatesElement.getFieldFloatValue("Forward"),
 				cameraRatesElement.getFieldFloatValue("Strafe"));
 		final MeleeUI baseMeleeUI = new MeleeUI(this.viewer.mapMpq, this.uiViewport, this.uiScene, portraitScene,
-				cameraPresets, cameraRates, this.viewer, new RootFrameListener() {
-					@Override
-					public void onCreate(final GameUI rootFrame) {
-						WarsmashGdxMapScreen.this.viewer.setGameUI(rootFrame);
-					}
-				}, this.uiOrderListener, new WarsmashGdxMapScreenRunnable1(this));
+				cameraPresets, cameraRates, this.viewer, new WarsmashGdxMapScreenAnon201(this), this.uiOrderListener, new WarsmashGdxMapScreenRunnable1(this));
 		final MeleeToggleUI toggleUI = new MeleeToggleUI(baseMeleeUI, Arrays.asList(baseMeleeUI));
 		this.meleeUI = toggleUI;
 		this.viewer.getCommandErrorListener().setDelegate(this.meleeUI);

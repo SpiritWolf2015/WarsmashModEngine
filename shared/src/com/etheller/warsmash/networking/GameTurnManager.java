@@ -12,35 +12,8 @@ public interface GameTurnManager {
 
 	void framesSkipped(float skippedCount);
 
-	GameTurnManager PAUSED = new GameTurnManager() {
-		@Override
-		public int getLatestCompletedTurn() {
-			return Integer.MIN_VALUE;
-		}
+	GameTurnManager PAUSED = new GameTurnManagerAnon702();
 
-		@Override
-		public void turnCompleted(final int gameTurnTick) {
-			LOGGER.error("got turnCompleted(" + gameTurnTick + ") while paused !!");
-		}
-
-		@Override
-		public void framesSkipped(final float skippedCount) {
-		}
-	};
-
-	GameTurnManager LOCAL = new GameTurnManager() {
-		@Override
-		public int getLatestCompletedTurn() {
-			return Integer.MAX_VALUE;
-		}
-
-		@Override
-		public void turnCompleted(final int gameTurnTick) {
-		}
-
-		@Override
-		public void framesSkipped(final float skippedCount) {
-		}
-	};
+	GameTurnManager LOCAL = new GameTurnManagerAnon701();
 
 }

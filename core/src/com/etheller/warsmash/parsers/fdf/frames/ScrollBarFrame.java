@@ -14,11 +14,11 @@ public class ScrollBarFrame extends AbstractRenderableFrame implements Clickable
 	private UIFrame incButtonFrame;
 	private UIFrame decButtonFrame;
 	private UIFrame thumbButtonFrame;
-	private int scrollValuePercent = 50;
+	int scrollValuePercent = 50;
 	private ScrollBarChangeListener changeListener = ScrollBarChangeListener.DO_NOTHING;
 	private int minValue = 0;
 	private int maxValue = 100;
-	private int stepSize = 10;
+	int stepSize = 10;
 
 	public ScrollBarFrame(final String name, final UIFrame parent, final boolean vertical) {
 		super(name, parent);
@@ -31,42 +31,12 @@ public class ScrollBarFrame extends AbstractRenderableFrame implements Clickable
 
 	public void setIncButtonFrame(final UIFrame incButtonFrame) {
 		this.incButtonFrame = incButtonFrame;
-		((GlueButtonFrame) incButtonFrame).setButtonListener(new GlueButtonFrame.ButtonListener() {
-			@Override
-			public void mouseDown(final GameUI gameUI, final Viewport uiViewport) {
-
-			}
-
-			@Override
-			public void mouseUp(final GameUI gameUI, final Viewport uiViewport) {
-				setValue(gameUI, uiViewport, ScrollBarFrame.this.scrollValuePercent + ScrollBarFrame.this.stepSize);
-			}
-
-			@Override
-			public void mouseDragged(final GameUI rootFrame, final Viewport uiViewport, final float x, final float y) {
-
-			}
-		});
+		((GlueButtonFrame) incButtonFrame).setButtonListener(new ScrollBarFrameAnon703(this));
 	}
 
 	public void setDecButtonFrame(final UIFrame decButtonFrame) {
 		this.decButtonFrame = decButtonFrame;
-		((GlueButtonFrame) decButtonFrame).setButtonListener(new GlueButtonFrame.ButtonListener() {
-			@Override
-			public void mouseDown(final GameUI gameUI, final Viewport uiViewport) {
-
-			}
-
-			@Override
-			public void mouseUp(final GameUI gameUI, final Viewport uiViewport) {
-				setValue(gameUI, uiViewport, ScrollBarFrame.this.scrollValuePercent - ScrollBarFrame.this.stepSize);
-			}
-
-			@Override
-			public void mouseDragged(final GameUI rootFrame, final Viewport uiViewport, final float x, final float y) {
-
-			}
-		});
+		((GlueButtonFrame) decButtonFrame).setButtonListener(new ScrollBarFrameAnon702(this));
 	}
 
 	public void setThumbButtonFrame(final UIFrame thumbButtonFrame) {
@@ -76,21 +46,7 @@ public class ScrollBarFrame extends AbstractRenderableFrame implements Clickable
 		this.thumbButtonFrame = thumbButtonFrame;
 		if (thumbButtonFrame instanceof GlueButtonFrame) {
 			final GlueButtonFrame frame = (GlueButtonFrame) thumbButtonFrame;
-			frame.setButtonListener(new GlueButtonFrame.ButtonListener() {
-				@Override
-				public void mouseDown(final GameUI gameUI, final Viewport uiViewport) {
-				}
-
-				@Override
-				public void mouseUp(final GameUI gameUI, final Viewport uiViewport) {
-				}
-
-				@Override
-				public void mouseDragged(final GameUI rootFrame, final Viewport uiViewport, final float x,
-						final float y) {
-					ScrollBarFrame.this.mouseDragged(rootFrame, uiViewport, x, y);
-				}
-			});
+			frame.setButtonListener(new ScrollBarFrameAnon701(ScrollBarFrame.this));
 		}
 	}
 
@@ -334,12 +290,7 @@ public class ScrollBarFrame extends AbstractRenderableFrame implements Clickable
 	public interface ScrollBarChangeListener {
 		void onChange(GameUI gameUI, Viewport uiViewport, int newValue);
 
-		ScrollBarChangeListener DO_NOTHING = new ScrollBarChangeListener() {
-			@Override
-			public void onChange(final GameUI gameUI, final Viewport uiViewport, final int newValue) {
-
-			}
-		};
+		ScrollBarChangeListener DO_NOTHING = new ScrollBarFrameAnon201();
 	}
 
 	@Override

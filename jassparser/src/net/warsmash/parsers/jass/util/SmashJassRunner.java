@@ -28,7 +28,7 @@ import com.etheller.interpreter.ast.value.visitor.StringJassValueVisitor;
 import net.warsmash.parsers.jass.SmashJassParser;
 
 public class SmashJassRunner {
-	private static final Logger LOGGER = LogManager.getLogger(SmashJassRunner.class);
+	static final Logger LOGGER = LogManager.getLogger(SmashJassRunner.class);
 
 	public static final boolean REPORT_SYNTAX_ERRORS = true;
 
@@ -52,79 +52,15 @@ public class SmashJassRunner {
 		final GlobalScope globals = jassProgram.globalScope;
 		final JassNativeManager jassNativeManager = jassProgram.jassNativeManager;
 		final HandleJassType unit = globals.registerHandleType("unit");
-		jassNativeManager.createNative("GetTriggerUnit", new JassFunction() {
-			@Override
-			public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
-					final TriggerExecutionScope triggerScope) {
-				return new HandleJassValue(unit, "Some Test Unit");
-			}
-		});
-		jassNativeManager.createNative("GetUnitName", new JassFunction() {
-			@Override
-			public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
-					final TriggerExecutionScope triggerScope) {
-				final String unitValue = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-				return new StringJassValue(unitValue);
-			}
-		});
-		jassNativeManager.createNative("BJDebugMsg", new JassFunction() {
-			@Override
-			public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
-					final TriggerExecutionScope triggerScope) {
-				for (final JassValue argument : arguments) {
-					LOGGER.info(argument.visit(StringJassValueVisitor.getInstance()));
-				}
-				return null;
-			}
-		});
-		jassNativeManager.createNative("PrintString", new JassFunction() {
-			@Override
-			public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
-					final TriggerExecutionScope triggerScope) {
-				for (final JassValue argument : arguments) {
-					LOGGER.info(argument.visit(StringJassValueVisitor.getInstance()));
-				}
-				return null;
-			}
-		});
-		jassNativeManager.createNative("I2S", new JassFunction() {
-			@Override
-			public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
-					final TriggerExecutionScope triggerScope) {
-				final Integer x = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-				return new StringJassValue(x.toString());
-			}
-		});
-		jassNativeManager.createNative("R2S", new JassFunction() {
-			@Override
-			public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
-					final TriggerExecutionScope triggerScope) {
-				final Double x = arguments.get(0).visit(RealJassValueVisitor.getInstance());
-				return new StringJassValue(x.toString());
-			}
-		});
-		jassNativeManager.createNative("StartThread", new JassFunction() {
-			@Override
-			public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
-					final TriggerExecutionScope triggerScope) {
-				final CodeJassValue threadFunction = arguments.get(0).visit(CodeJassValueVisitor.getInstance());
-				globalScope.queueThread(globalScope.createThread(threadFunction));
-				return null;
-			}
-		});
+		jassNativeManager.createNative("GetTriggerUnit", new SmashJassRunnerAnon208(unit));
+		jassNativeManager.createNative("GetUnitName", new SmashJassRunnerAnon207());
+		jassNativeManager.createNative("BJDebugMsg", new SmashJassRunnerAnon206());
+		jassNativeManager.createNative("PrintString", new SmashJassRunnerAnon205());
+		jassNativeManager.createNative("I2S", new SmashJassRunnerAnon204());
+		jassNativeManager.createNative("R2S", new SmashJassRunnerAnon203());
+		jassNativeManager.createNative("StartThread", new SmashJassRunnerAnon202());
 		final List<SleepingData> sleepingThreadData = new ArrayList<>();
-		jassNativeManager.createNative("Sleep", new JassFunction() {
-			@Override
-			public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
-					final TriggerExecutionScope triggerScope) {
-				final Double sleepTime = arguments.get(0).visit(RealJassValueVisitor.getInstance());
-				final JassThread currentThread = globalScope.getCurrentThread();
-				currentThread.setSleeping(true);
-				sleepingThreadData
-						.add(new SleepingData(currentThread, System.currentTimeMillis() + (long) (sleepTime * 1000.0)));
-				return null;
-			}
-		});
+		jassNativeManager.createNative("Sleep", new SmashJassRunnerAnon201(sleepingThreadData));
 		for (final String arg : args) {
 			try {
 				try (FileReader reader = new FileReader(arg)) {

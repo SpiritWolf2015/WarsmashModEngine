@@ -34,13 +34,13 @@ public class CAbilityOrderButtonJass extends COrderButton implements CHandle {
 	private Integer useIdxVtable;
 	private Integer onCancelFromQueueIdxVtable;
 	private Integer checkTargetIdxVtable;
-	private Integer checkTargetUnitIdxVtable;
-	private Integer checkTargetItemIdxVtable;
-	private Integer checkTargetDestructableIdxVtable;
+	Integer checkTargetUnitIdxVtable;
+	Integer checkTargetItemIdxVtable;
+	Integer checkTargetDestructableIdxVtable;
 	private Integer beginIdxVtable;
-	private Integer beginUnitIdxVtable;
-	private Integer beginItemIdxVtable;
-	private Integer beginDestructableIdxVtable;
+	Integer beginUnitIdxVtable;
+	Integer beginItemIdxVtable;
+	Integer beginDestructableIdxVtable;
 	private AbilityTargetCheckReceiver targetReceiver;
 	private AbilityActivationReceiver usableReceiver;
 
@@ -85,28 +85,7 @@ public class CAbilityOrderButtonJass extends COrderButton implements CHandle {
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("unit"), unit));
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("ability"),
 				jassAbilityBasicScope.getSpellAbility()));
-		final Integer instructionPtr = target.visit(new CWidgetVisitor<Integer>() {
-			@Override
-			public Integer accept(final CUnit target) {
-				arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("unit"), target));
-				return structValue.getType().getMethodTable()
-						.get(CAbilityOrderButtonJass.this.checkTargetUnitIdxVtable);
-			}
-
-			@Override
-			public Integer accept(final CDestructable target) {
-				arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("destructable"), target));
-				return structValue.getType().getMethodTable()
-						.get(CAbilityOrderButtonJass.this.checkTargetDestructableIdxVtable);
-			}
-
-			@Override
-			public Integer accept(final CItem target) {
-				arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("item"), target));
-				return structValue.getType().getMethodTable()
-						.get(CAbilityOrderButtonJass.this.checkTargetItemIdxVtable);
-			}
-		});
+		final Integer instructionPtr = target.visit(new CAbilityOrderButtonJassAnon702(this, arguments, globalScope, structValue));
 		globalScope
 				.runThreadUntilCompletion(globalScope.createThread(instructionPtr, arguments, jassAbilityBasicScope));
 		this.targetReceiver = null;
@@ -206,26 +185,7 @@ public class CAbilityOrderButtonJass extends COrderButton implements CHandle {
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("ability"),
 				jassAbilityBasicScope.getSpellAbility()));
 
-		final Integer instructionPtr = target.visit(new CWidgetVisitor<Integer>() {
-			@Override
-			public Integer accept(final CUnit target) {
-				arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("unit"), target));
-				return structValue.getType().getMethodTable().get(CAbilityOrderButtonJass.this.beginUnitIdxVtable);
-			}
-
-			@Override
-			public Integer accept(final CDestructable target) {
-				arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("destructable"), target));
-				return structValue.getType().getMethodTable()
-						.get(CAbilityOrderButtonJass.this.beginDestructableIdxVtable);
-			}
-
-			@Override
-			public Integer accept(final CItem target) {
-				arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("item"), target));
-				return structValue.getType().getMethodTable().get(CAbilityOrderButtonJass.this.beginItemIdxVtable);
-			}
-		});
+		final Integer instructionPtr = target.visit(new CAbilityOrderButtonJassAnon701(this, arguments, globalScope, structValue));
 
 		final JassThread thread = globalScope.createThreadCapturingReturnValue(instructionPtr, arguments,
 				jassAbilityBasicScope);

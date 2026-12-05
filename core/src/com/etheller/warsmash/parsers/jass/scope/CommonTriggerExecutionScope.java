@@ -73,9 +73,9 @@ public class CommonTriggerExecutionScope extends TriggerExecutionScope {
 	private float orderPointX;
 	private float orderPointY;
 	private CWidget orderTarget;
-	private CDestructable orderTargetDestructable;
-	private CItem orderTargetItem;
-	private CUnit orderTargetUnit;
+	CDestructable orderTargetDestructable;
+	CItem orderTargetItem;
+	CUnit orderTargetUnit;
 	private CWidget triggerWidget;
 	private CScriptDialog clickedDialog;
 	private CScriptDialogButton clickedButton;
@@ -645,25 +645,7 @@ public class CommonTriggerExecutionScope extends TriggerExecutionScope {
 		scope.triggerEventId = triggerEventId;
 		scope.issuedOrderId = issuedOrderId;
 		scope.orderTarget = target;
-		target.visit(new CWidgetVisitor<Void>() {
-			@Override
-			public Void accept(final CUnit target) {
-				scope.orderTargetUnit = target;
-				return null;
-			}
-
-			@Override
-			public Void accept(final CDestructable target) {
-				scope.orderTargetDestructable = target;
-				return null;
-			}
-
-			@Override
-			public Void accept(final CItem target) {
-				scope.orderTargetItem = target;
-				return null;
-			}
-		});
+		target.visit(new CommonTriggerExecutionScopeAnon701(scope));
 		return scope;
 	}
 

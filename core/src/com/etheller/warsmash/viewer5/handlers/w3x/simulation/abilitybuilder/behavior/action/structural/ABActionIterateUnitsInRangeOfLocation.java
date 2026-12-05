@@ -23,7 +23,7 @@ public class ABActionIterateUnitsInRangeOfLocation implements ABAction {
 
 	private ABLocationCallback location;
 	private ABFloatCallback range;
-	private List<ABAction> iterationActions;
+	List<ABAction> iterationActions;
 
 	@Override
 	public void runAction(final CSimulation game, final CUnit caster, final Map<String, Object> localStore,
@@ -32,41 +32,15 @@ public class ABActionIterateUnitsInRangeOfLocation implements ABAction {
 		final Float rangeVal = this.range.callback(game, caster, localStore, castId);
 
 		recycleRect.set(target.getX() - rangeVal, target.getY() - rangeVal, rangeVal * 2, rangeVal * 2);
-		game.getWorldCollision().enumUnitsInRect(recycleRect, new CUnitEnumFunction() {
-			@Override
-			public boolean call(final CUnit enumUnit) {
-				if (enumUnit.canReach(target, rangeVal)) {
-					localStore.put(ABLocalStoreKeys.ENUMUNIT + castId, enumUnit);
-					for (final ABAction iterationAction : ABActionIterateUnitsInRangeOfLocation.this.iterationActions) {
-						iterationAction.runAction(game, caster, localStore, castId);
-					}
-				}
-				return false;
-			}
-		});
+		game.getWorldCollision().enumUnitsInRect(recycleRect, new ABActionIterateUnitsInRangeOfLocationAnon203(this, castId, caster, game, localStore, rangeVal, target));
 		localStore.remove(ABLocalStoreKeys.ENUMUNIT + castId);
 	}
 
 	@Override
 	public void generateJassEquivalent(int indent, JassTextGenerator jassTextGenerator) {
 		final List<JassTextGeneratorStmt> modifiedActionList = new ArrayList<>(this.iterationActions);
-		modifiedActionList.add(0, new JassTextGeneratorCallStmt() {
-			@Override
-			public String generateJassEquivalent(final JassTextGenerator jassTextGenerator) {
-				return "SetLocalStoreUnitHandle(" + jassTextGenerator.getTriggerLocalStore()
-						+ ", AB_LOCAL_STORE_KEY_ENUMUNIT + I2S(" + jassTextGenerator.getCastId() + "), "
-						+ "GetFilterUnit()" + ") // filter unit used intentionally as enum";
-			}
-		});
-		modifiedActionList.add(new JassTextGeneratorStmt() {
-			@Override
-			public void generateJassEquivalent(int indent, JassTextGenerator jassTextGenerator) {
-				final StringBuilder sb = new StringBuilder();
-				JassTextGenerator.Util.indent(indent, sb);
-				sb.append("return false");
-				jassTextGenerator.println(sb.toString());
-			}
-		});
+		modifiedActionList.add(0, new ABActionIterateUnitsInRangeOfLocationAnon202(this));
+		modifiedActionList.add(new ABActionIterateUnitsInRangeOfLocationAnon201(this));
 		final String iterationActionsName = jassTextGenerator.createAnonymousFunction(modifiedActionList,
 				"UnitsInRangeOfLocEnumActions");
 

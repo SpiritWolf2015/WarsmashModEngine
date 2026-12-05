@@ -269,12 +269,7 @@ public class JassNative324_TriggerRegisterOnTick implements JassFunction {
 
 						final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						outer.simulation.registerOnTickEvent(trigger);
-						return new HandleJassValue(eventType, new RemovableTriggerEvent(trigger) {
-							@Override
-							public void remove() {
-								outer.simulation.unregisterOnTickEvent(trigger);
-							}
-						});
+						return new HandleJassValue(eventType, new JassNative324_TriggerRegisterOnTickAnon1301(outer, trigger));
 					
 	}
 }

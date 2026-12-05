@@ -29,13 +29,13 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxModel;
 
 public class YseraPanel extends JPanel {
 	private static final Quaternion IDENTITY = new Quaternion();
-	private final WarsmashPreviewApplication warsmashPreviewApplication;
-	private final JFileChooser userFileChooser = new JFileChooser();
-	private final YseraGUIListener.YseraGUINotifier notifier = new YseraGUIListener.YseraGUINotifier();
+	final WarsmashPreviewApplication warsmashPreviewApplication;
+	final JFileChooser userFileChooser = new JFileChooser();
+	final YseraGUIListener.YseraGUINotifier notifier = new YseraGUIListener.YseraGUINotifier();
 
-	private MdlxModel model;
+	MdlxModel model;
 
-	private AnimationControllerFrame animationControllerFrame;
+	AnimationControllerFrame animationControllerFrame;
 
 	public YseraPanel(final WarsmashPreviewApplication warsmashPreviewApplication) {
 		this.warsmashPreviewApplication = warsmashPreviewApplication;
@@ -60,25 +60,7 @@ public class YseraPanel extends JPanel {
 
 		final JMenu fileMenu = new JMenu("File");
 		final JMenuItem openItem = new JMenuItem("Open");
-		openItem.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(final ActionEvent e) {
-				try {
-					final int userResult = YseraPanel.this.userFileChooser.showOpenDialog(frame);
-					if (userResult == JFileChooser.APPROVE_OPTION) {
-						final File selectedFile = YseraPanel.this.userFileChooser.getSelectedFile();
-						if (selectedFile != null) {
-							YseraPanel.this.model = YseraPanel.this.warsmashPreviewApplication
-									.loadCustomModel(selectedFile.getPath());
-							YseraPanel.this.notifier.openModel(YseraPanel.this.model);
-						}
-					}
-				}
-				catch (final Exception exc) {
-					ExceptionPopup.display(exc);
-				}
-			}
-		});
+		openItem.addActionListener(new YseraPanelAnon902(this, frame));
 		fileMenu.add(openItem);
 		jMenuBar.add(fileMenu);
 		jMenuBar.add(new JMenu("Recent Files"));
@@ -89,19 +71,7 @@ public class YseraPanel extends JPanel {
 		final JMenuItem modelEditorItem = new JMenuItem("Model Editor");
 		windowMenu.add(modelEditorItem);
 		final JMenuItem animationControllerItem = new JMenuItem("Animation Controller");
-		animationControllerItem.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(final ActionEvent e) {
-				if (YseraPanel.this.animationControllerFrame == null) {
-					YseraPanel.this.animationControllerFrame = new AnimationControllerFrame(
-							YseraPanel.this.warsmashPreviewApplication);
-					YseraPanel.this.notifier.subscribe(YseraPanel.this.animationControllerFrame);
-					YseraPanel.this.animationControllerFrame.setLocationRelativeTo(frame);
-				}
-				YseraPanel.this.animationControllerFrame.setVisible(true);
-				YseraPanel.this.animationControllerFrame.toFront();
-			}
-		});
+		animationControllerItem.addActionListener(new YseraPanelAnon901(this, frame));
 		windowMenu.add(animationControllerItem);
 		jMenuBar.add(windowMenu);
 		jMenuBar.add(new JMenu("Extras"));

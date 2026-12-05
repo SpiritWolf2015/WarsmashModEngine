@@ -27,15 +27,7 @@ public class ABCallbackCountUnitsInRangeOfLocation extends ABIntegerCallback {
 				rangeVal * 2);
 		count = 0; 
 		
-		game.getWorldCollision().enumUnitsInRect(recycleRect, new CUnitEnumFunction() {
-			@Override
-			public boolean call(final CUnit enumUnit) {
-				if (enumUnit.canReach(origin, rangeVal)) {
-					count++;
-				}
-				return false;
-			}
-		});
+		game.getWorldCollision().enumUnitsInRect(recycleRect, new ABCallbackCountUnitsInRangeOfLocationAnon201(this, count, origin, rangeVal));
 		return count;
 	}
 

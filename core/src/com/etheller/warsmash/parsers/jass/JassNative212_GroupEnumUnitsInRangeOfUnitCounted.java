@@ -277,26 +277,7 @@ public class JassNative212_GroupEnumUnitsInRangeOfUnitCounted implements JassFun
 						final Integer countLimit = arguments.get(4).visit(IntegerJassValueVisitor.getInstance());
 
 						outer.simulation.getWorldCollision().enumUnitsOrCorpsesInRect(
-								tempRect.set(x - radius, y - radius, radius * 2, radius * 2), new CUnitEnumFunction() {
-									int count = 0;
-
-									@Override
-									public boolean call(final CUnit unit) {
-										if (whichUnit.canReach(unit, radius)) {
-											if ((filter == null) || filter.evaluate(globalScope,
-													CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-												// TODO the trigger scope for evaluation here might need to be a clean
-												// one?
-												group.add(unit);
-												this.count++;
-												if (this.count >= countLimit) {
-													return true;
-												}
-											}
-										}
-										return false;
-									}
-								});
+								tempRect.set(x - radius, y - radius, radius * 2, radius * 2), new JassNative212_GroupEnumUnitsInRangeOfUnitCountedAnon701(this, filter, globalScope, group, radius, triggerScope, whichUnit, countLimit));
 						return null;
 					
 	}

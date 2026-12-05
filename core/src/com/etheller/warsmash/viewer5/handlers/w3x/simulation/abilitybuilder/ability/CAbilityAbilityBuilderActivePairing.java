@@ -372,21 +372,7 @@ public class CAbilityAbilityBuilderActivePairing extends CAbilityAbilityBuilderG
 				float rangeVal = this.getPairSearchRadius(game, caster);
 
 				rect.set(caster.getX() - rangeVal, caster.getY() - rangeVal, rangeVal * 2, rangeVal * 2);
-				game.getWorldCollision().enumUnitsInRect(rect, new CUnitEnumFunction() {
-					@Override
-					public boolean call(final CUnit enumUnit) {
-						if (caster.canReach(enumUnit, rangeVal)) {
-							double dist = caster.distance(enumUnit);
-							if (ur.getUnit() == null || ur.getRange() > dist) {
-								if ((enumUnit != caster) && canPairWith(game, caster, enumUnit)) {
-									ur.setRange(dist);
-									ur.setUnit(enumUnit);
-								}
-							}
-						}
-						return false;
-					}
-				});
+				game.getWorldCollision().enumUnitsInRect(rect, new CAbilityAbilityBuilderActivePairingAnon201(CAbilityAbilityBuilderActivePairing.this, caster, game, rangeVal, ur));
 				if (ur.getUnit() != null) {
 					retSet.add(ur.getUnit());
 				}

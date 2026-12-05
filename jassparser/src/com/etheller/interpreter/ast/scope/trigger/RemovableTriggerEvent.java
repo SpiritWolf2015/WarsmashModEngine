@@ -14,10 +14,6 @@ public abstract class RemovableTriggerEvent {
 //	};
 
 	public static RemovableTriggerEvent doNothing(final Trigger trigger) {
-		return new RemovableTriggerEvent(trigger) {
-			@Override
-			public void remove() {
-			}
-		};
+		return new RemovableTriggerEventAnon1301(trigger);
 	}
 }

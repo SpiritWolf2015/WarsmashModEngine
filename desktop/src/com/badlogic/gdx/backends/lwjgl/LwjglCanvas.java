@@ -87,65 +87,11 @@ public class LwjglCanvas implements Application {
 	private void initialize(final ApplicationListener listener, final LwjglApplicationConfiguration config) {
 		LwjglNativesLoader.load();
 		setApplicationLogger(new LwjglApplicationLogger());
-		this.canvas = new Canvas() {
-			private final Dimension minSize = new Dimension(1, 1);
-
-			@Override
-			public final void addNotify() {
-				super.addNotify();
-				if (SharedLibraryLoader.isMac) {
-					EventQueue.invokeLater(new Runnable() {
-						@Override
-						public void run() {
-							create();
-						}
-					});
-				}
-				else {
-					create();
-				}
-			}
-
-			@Override
-			public final void removeNotify() {
-				stop();
-				super.removeNotify();
-			}
-
-			@Override
-			public Dimension getMinimumSize() {
-				return this.minSize;
-			}
-		};
+		this.canvas = new LwjglCanvasAnon1101(this);
 		this.canvas.setSize(1, 1);
 		this.canvas.setIgnoreRepaint(true);
 
-		this.graphics = new LwjglGraphics(this.canvas, config) {
-			@Override
-			public void setTitle(final String title) {
-				super.setTitle(title);
-				LwjglCanvas.this.setTitle(title);
-			}
-
-			public boolean setWindowedMode(final int width, final int height, final boolean fullscreen) {
-				if (!super.setWindowedMode(width, height)) {
-					return false;
-				}
-				if (!fullscreen) {
-					LwjglCanvas.this.setDisplayMode(width, height);
-				}
-				return true;
-			}
-
-			@Override
-			public boolean setFullscreenMode(final DisplayMode displayMode) {
-				if (!super.setFullscreenMode(displayMode)) {
-					return false;
-				}
-				LwjglCanvas.this.setDisplayMode(displayMode.width, displayMode.height);
-				return true;
-			}
-		};
+		this.graphics = new LwjglCanvasGraphics(this, this.canvas, config);
 		this.graphics.setVSync(config.vSyncEnabled);
 		if (!LwjglApplicationConfiguration.disableAudio) {
 			this.audio = new OpenALAudio();
@@ -228,67 +174,7 @@ public class LwjglCanvas implements Application {
 			return;
 		}
 
-		EventQueue.invokeLater(new Runnable() {
-			int lastWidth = Math.max(1, LwjglCanvas.this.graphics.getWidth());
-			int lastHeight = Math.max(1, LwjglCanvas.this.graphics.getHeight());
-
-			@Override
-			public void run() {
-				if (!LwjglCanvas.this.running || Display.isCloseRequested()) {
-					LwjglCanvas.this.running = false;
-					stopped();
-					return;
-				}
-				try {
-					Display.processMessages();
-					if ((LwjglCanvas.this.cursor != null) || !isWindows) {
-						LwjglCanvas.this.canvas.setCursor(LwjglCanvas.this.cursor);
-					}
-
-					boolean shouldRender = false;
-
-					final int width = Math.max(1, LwjglCanvas.this.graphics.getWidth());
-					final int height = Math.max(1, LwjglCanvas.this.graphics.getHeight());
-					if ((this.lastWidth != width) || (this.lastHeight != height)) {
-						this.lastWidth = width;
-						this.lastHeight = height;
-						Gdx.gl.glViewport(0, 0, this.lastWidth, this.lastHeight);
-						resize(width, height);
-						LwjglCanvas.this.listener.resize(width, height);
-						shouldRender = true;
-					}
-
-					if (executeRunnables()) {
-						shouldRender = true;
-					}
-
-					// If one of the runnables set running to false, for example after an exit().
-					if (!LwjglCanvas.this.running) {
-						return;
-					}
-
-					LwjglCanvas.this.input.update();
-					shouldRender |= LwjglCanvas.this.graphics.shouldRender();
-					LwjglCanvas.this.input.processEvents();
-					if (LwjglCanvas.this.audio != null) {
-						LwjglCanvas.this.audio.update();
-					}
-
-					if (shouldRender) {
-						LwjglCanvas.this.graphics.updateTime();
-						LwjglCanvas.this.graphics.frameId++;
-						LwjglCanvas.this.listener.render();
-						Display.update(false);
-					}
-
-					Display.sync(getFrameRate());
-				}
-				catch (final Throwable ex) {
-					exception(ex);
-				}
-				EventQueue.invokeLater(this);
-			}
-		});
+		EventQueue.invokeLater(new LwjglCanvasAnon901(this, isWindows));
 	}
 
 	public boolean executeRunnables() {

@@ -23,21 +23,15 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.pars
 import com.google.gson.Gson;
 
 public class AbilityBuilderSmashJassBrainstorm {
-	private static final Logger LOGGER = LogManager.getLogger(AbilityBuilderSmashJassBrainstorm.class);
+	static final Logger LOGGER = LogManager.getLogger(AbilityBuilderSmashJassBrainstorm.class);
 
 
 	public static void main(final String[] args) {
 		final Gson gson = AbilityBuilderGsonBuilder.create();
-		AbilityBuilderParserUtil.loadAbilityBuilderFiles(new AbilityBuilderFileListener() {
-			@Override
-			public void callback(final AbilityBuilderParser behavior) {
-				LOGGER.info(behavior);
-				convertTheThing(behavior);
-			}
-		});
+		AbilityBuilderParserUtil.loadAbilityBuilderFiles(new AbilityBuilderSmashJassBrainstormAnon201());
 	}
 
-	private static void convertTheThing(final AbilityBuilderParser behavior) {
+	static void convertTheThing(final AbilityBuilderParser behavior) {
 		if (behavior.getType() == AbilityBuilderType.TEMPLATE) {
 			for (final AbilityBuilderDupe dupe : behavior.getIds()) {
 				LOGGER.info("//template: " + dupe.getId());

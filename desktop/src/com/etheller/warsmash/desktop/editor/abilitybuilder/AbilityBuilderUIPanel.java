@@ -53,17 +53,7 @@ public class AbilityBuilderUIPanel extends JPanel {
 		abilityBuilderConfigTree = AbilityBuilderConfigTree.create();
 
 		idsList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-		idsList.addListSelectionListener(new ListSelectionListener() {
-			@Override
-			public void valueChanged(ListSelectionEvent e) {
-				if (!e.getValueIsAdjusting()) {
-					AbilityBuilderConfiguration selectedValue = idsList.getSelectedValue();
-					if (selectedValue != null) {
-						abilityBuilderConfigTree.setConfig(selectedValue);
-					}
-				}
-			}
-		});
+		idsList.addListSelectionListener(new AbilityBuilderUIPanelAnon902(this, abilityBuilderConfigTree, idsList));
 
 		setLayout(new BorderLayout());
 		add(new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, new JScrollPane(idsList),
@@ -76,12 +66,7 @@ public class AbilityBuilderUIPanel extends JPanel {
 		menuBar.add(fileMenu);
 
 		JMenuItem openItem = new JMenuItem("Open");
-		openItem.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				fileOpenClicked();
-			}
-		});
+		openItem.addActionListener(new AbilityBuilderUIPanelAnon901(this));
 		fileMenu.add(openItem);
 		return menuBar;
 	}

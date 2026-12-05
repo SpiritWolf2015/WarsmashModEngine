@@ -33,7 +33,7 @@ public class CAbilityClusterRockets extends CAbilityPointTargetSpellBase {
 	private int missileCount;
 	private float damageInterval;
 	private float effectDuration;
-	private float areaOfEffect;
+	float areaOfEffect;
 	private int currentWave;
 	private int nextWaveTick;
 	private int nextMissileTick;
@@ -125,16 +125,7 @@ public class CAbilityClusterRockets extends CAbilityPointTargetSpellBase {
 			simulation.getWorldCollision()
 					.enumUnitsInRect(this.recycleRect.set(target.getX() - this.areaOfEffect,
 							target.getY() - this.areaOfEffect, this.areaOfEffect * 2, this.areaOfEffect * 2),
-							new CUnitEnumFunction() {
-								@Override
-								public boolean call(final CUnit possibleTarget) {
-									if (possibleTarget.canReach(target, CAbilityClusterRockets.this.areaOfEffect)
-											&& possibleTarget.canBeTargetedBy(simulation, unit, getTargetsAllowed())) {
-										damageTargets.add(possibleTarget);
-									}
-									return false;
-								}
-							});
+							new CAbilityClusterRocketsAnon201(CAbilityClusterRockets.this, damageTargets, simulation, target, unit));
 			if (currentWave == 1) {
 				// stun
 				for (final CUnit damageTarget : damageTargets) {

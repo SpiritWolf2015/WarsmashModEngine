@@ -2649,47 +2649,7 @@ public class CUnit extends CWidget {
 					}
 				}
 				else {
-					final boolean targetable = target.visit(new AbilityTargetVisitor<Boolean>() {
-						@Override
-						public Boolean accept(final AbilityPointTarget target) {
-							final BooleanAbilityTargetCheckReceiver<AbilityPointTarget> booleanTargetReceiver = BooleanAbilityTargetCheckReceiver
-									.<AbilityPointTarget>getInstance().reset();
-							ability.checkCanTarget(simulation, CUnit.this, orderId, target, booleanTargetReceiver);
-							final boolean pointTargetable = booleanTargetReceiver.isTargetable();
-							if (pointTargetable) {
-								order(simulation, new COrderTargetPoint(ability.getHandleId(), orderId, target, false),
-										false);
-							}
-							return pointTargetable;
-						}
-
-						public Boolean acceptWidget(final CWidget target) {
-							final BooleanAbilityTargetCheckReceiver<CWidget> booleanTargetReceiver = BooleanAbilityTargetCheckReceiver
-									.<CWidget>getInstance().reset();
-							ability.checkCanTarget(simulation, CUnit.this, orderId, target, booleanTargetReceiver);
-							final boolean widgetTargetable = booleanTargetReceiver.isTargetable();
-							if (widgetTargetable) {
-								order(simulation, new COrderTargetWidget(ability.getHandleId(), orderId,
-										target.getHandleId(), false), false);
-							}
-							return widgetTargetable;
-						}
-
-						@Override
-						public Boolean accept(final CUnit target) {
-							return acceptWidget(target);
-						}
-
-						@Override
-						public Boolean accept(final CDestructable target) {
-							return acceptWidget(target);
-						}
-
-						@Override
-						public Boolean accept(final CItem target) {
-							return acceptWidget(target);
-						}
-					});
+					final boolean targetable = target.visit(new CUnitOrderTargetVisitor(this, ability, simulation, orderId));
 					if (targetable) {
 						return true;
 					}
@@ -3204,17 +3164,7 @@ public class CUnit extends CWidget {
 					final List<CUnit> xpReceivingHeroes = new ArrayList<>();
 					final int heroExpRange = gameplayConstants.getHeroExpRange();
 					simulation.getWorldCollision().enumUnitsInRect(new Rectangle(getX() - heroExpRange,
-							getY() - heroExpRange, heroExpRange * 2, heroExpRange * 2), new CUnitEnumFunction() {
-								@Override
-								public boolean call(final CUnit unit) {
-									if ((unit.distance(killedUnit) <= heroExpRange)
-											&& sourcePlayer.hasAlliance(unit.getPlayerIndex(), CAllianceType.SHARED_XP)
-											&& unit.isHero() && !unit.isDead()) {
-										xpReceivingHeroes.add(unit);
-									}
-									return false;
-								}
-							});
+							getY() - heroExpRange, heroExpRange * 2, heroExpRange * 2), new CUnitExperienceEnumFunction(this, sourcePlayer, killedUnit, heroExpRange, xpReceivingHeroes));
 					if (xpReceivingHeroes.isEmpty()) {
 						if (gameplayConstants.isGlobalExperience()) {
 							for (int i = 0; i < WarsmashConstants.MAX_PLAYERS; i++) {
@@ -5329,33 +5279,7 @@ public class CUnit extends CWidget {
 			fireSpellEventsNoTarget(game, eventId, ability);
 		}
 		else {
-			target.visit(new AbilityTargetVisitor<Object>() {
-
-				@Override
-				public Object accept(final AbilityPointTarget target) {
-					fireSpellEventsPointTarget(game, eventId, ability, target);
-					return null;
-				}
-
-				@Override
-				public Object accept(final CUnit target) {
-					fireSpellEventsUnitTarget(game, eventId, ability, target);
-					return null;
-				}
-
-				@Override
-				public Object accept(final CDestructable target) {
-					fireSpellEventsDestructableTarget(game, eventId, ability, target);
-					return null;
-				}
-
-				@Override
-				public Object accept(final CItem target) {
-					fireSpellEventsItemTarget(game, eventId, ability, target);
-					return null;
-				}
-
-			});
+			target.visit(new CUnitAnon701(CUnit.this, ability, eventId, game));
 		}
 	}
 

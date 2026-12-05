@@ -16,7 +16,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.projectile.C
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIds;
 
 public class CAbilityPocketFactory extends CAbilityPointTargetSpellBase {
-	private War3ID factoryUnitId;
+	War3ID factoryUnitId;
 	private War3ID factoryUnitBuffId;
 	private float projectileSpeed;
 	private War3ID spawnUnitId;
@@ -52,34 +52,7 @@ public class CAbilityPocketFactory extends CAbilityPointTargetSpellBase {
 	@Override
 	public boolean doEffect(final CSimulation simulation, final CUnit caster, final AbilityTarget target) {
 		simulation.createProjectile(caster, getAlias(), caster.getX(), caster.getY(), (float) caster.angleTo(target),
-				projectileSpeed, false, target, new CAbilityProjectileListener() {
-					@Override
-					public void onLaunch(final CSimulation game, CProjectile projectile, final AbilityTarget target) {
-
-					}
-
-					@Override
-					public void onHit(final CSimulation game, CProjectile projectile, final AbilityTarget target) {
-						final CUnit factoryUnit = simulation.createUnitSimple(CAbilityPocketFactory.this.factoryUnitId,
-								caster.getPlayerIndex(), target.getX(), target.getY(),
-								game.getGameplayConstants().getBuildingAngle());
-						factoryUnit.addClassification(CUnitClassification.SUMMONED);
-						factoryUnit.add(game, new CBuffTimedLife(game.getHandleIdAllocator().createId(),
-								factoryUnitBuffId, getDuration(), false));
-						final CAbilityFactory factory = new CAbilityFactory(game.getHandleIdAllocator().createId(),
-								War3ID.fromString("ANfy"), War3ID.fromString("ANfy"));
-						factory.setLeashRange(leashRange);
-						factory.setSpawnUnitId(spawnUnitId);
-						factory.setSpawnInterval(spawnInterval);
-						factory.setBuffId(spawnUnitBuffId);
-						factory.setDuration(spawnUnitDuration);
-						factory.setAreaOfEffect(spawnUnitOffset);
-						factory.setIconShowing(false);
-						factoryUnit.add(game, factory);
-
-						factoryUnit.add(game, new CAbilityRally(game.getHandleIdAllocator().createId()));
-					}
-				});
+				projectileSpeed, false, target, new CAbilityPocketFactoryAnon701(this, caster, factoryUnitBuffId, leashRange, simulation, spawnInterval, spawnUnitBuffId, spawnUnitDuration, spawnUnitId, spawnUnitOffset));
 		return false;
 	}
 }

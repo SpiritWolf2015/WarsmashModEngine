@@ -188,19 +188,7 @@ public class GlueButtonFrame extends AbstractRenderableFrame implements Clickabl
 
 		void mouseDragged(GameUI rootFrame, Viewport uiViewport, float x, float y);
 
-		ButtonListener DO_NOTHING = new ButtonListener() {
-			@Override
-			public void mouseDown(final GameUI gameUI, final Viewport uiViewport) {
-			}
-
-			@Override
-			public void mouseUp(final GameUI gameUI, final Viewport uiViewport) {
-			}
-
-			@Override
-			public void mouseDragged(final GameUI rootFrame, final Viewport uiViewport, final float x, final float y) {
-			}
-		};
+		ButtonListener DO_NOTHING = new GlueButtonFrameAnon701();
 
 	}
 

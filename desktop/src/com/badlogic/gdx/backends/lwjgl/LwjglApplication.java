@@ -130,27 +130,7 @@ public class LwjglApplication implements Application {
 	}
 
 	private void initialize() {
-		this.mainLoopThread = new Thread("LWJGL Application") {
-			@Override
-			public void run() {
-				LwjglApplication.this.graphics.setVSync(LwjglApplication.this.graphics.config.vSyncEnabled);
-				try {
-					LwjglApplication.this.mainLoop();
-				}
-				catch (final Throwable t) {
-					if (LwjglApplication.this.audio != null) {
-						LwjglApplication.this.audio.dispose();
-					}
-					Gdx.input.setCursorCatched(false);
-					if (t instanceof RuntimeException) {
-						throw (RuntimeException) t;
-					}
-					else {
-						throw new GdxRuntimeException(t);
-					}
-				}
-			}
-		};
+		this.mainLoopThread = new LwjglApplicationThread(this);
 		this.mainLoopThread.start();
 	}
 

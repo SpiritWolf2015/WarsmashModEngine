@@ -19,7 +19,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.core
 public class ABActionIterateUnitsInRangeOfUnit implements ABAction {
 
 	private static final Rectangle recycleRect = new Rectangle();
-	private List<ABAction> iterationActions;
+	List<ABAction> iterationActions;
 
 	private ABUnitCallback originUnit;
 	private ABFloatCallback range;
@@ -32,41 +32,15 @@ public class ABActionIterateUnitsInRangeOfUnit implements ABAction {
 
 		recycleRect.set(originUnitTarget.getX() - rangeVal, originUnitTarget.getY() - rangeVal, rangeVal * 2,
 				rangeVal * 2);
-		game.getWorldCollision().enumUnitsInRect(recycleRect, new CUnitEnumFunction() {
-			@Override
-			public boolean call(final CUnit enumUnit) {
-				if (originUnitTarget.canReach(enumUnit, rangeVal)) {
-					localStore.put(ABLocalStoreKeys.ENUMUNIT + castId, enumUnit);
-					for (final ABAction iterationAction : ABActionIterateUnitsInRangeOfUnit.this.iterationActions) {
-						iterationAction.runAction(game, caster, localStore, castId);
-					}
-				}
-				return false;
-			}
-		});
+		game.getWorldCollision().enumUnitsInRect(recycleRect, new ABActionIterateUnitsInRangeOfUnitAnon203(this, castId, caster, game, localStore, originUnitTarget, rangeVal));
 		localStore.remove(ABLocalStoreKeys.ENUMUNIT + castId);
 	}
 
 	@Override
 	public void generateJassEquivalent(int indent, JassTextGenerator jassTextGenerator) {
 		final List<JassTextGeneratorStmt> modifiedActionList = new ArrayList<>(this.iterationActions);
-		modifiedActionList.add(0, new JassTextGeneratorCallStmt() {
-			@Override
-			public String generateJassEquivalent(final JassTextGenerator jassTextGenerator) {
-				return "SetLocalStoreUnitHandle(" + jassTextGenerator.getTriggerLocalStore()
-						+ ", AB_LOCAL_STORE_KEY_ENUMUNIT + I2S(" + jassTextGenerator.getCastId() + "), "
-						+ "GetFilterUnit()" + ") // filter unit used intentionally as enum";
-			}
-		});
-		modifiedActionList.add(new JassTextGeneratorStmt() {
-			@Override
-			public void generateJassEquivalent(int indent, JassTextGenerator jassTextGenerator) {
-				final StringBuilder sb = new StringBuilder();
-				JassTextGenerator.Util.indent(indent, sb);
-				sb.append("return false");
-				jassTextGenerator.println(sb.toString());
-			}
-		});
+		modifiedActionList.add(0, new ABActionIterateUnitsInRangeOfUnitAnon202(this));
+		modifiedActionList.add(new ABActionIterateUnitsInRangeOfUnitAnon201(this));
 		final String iterationActionsName = jassTextGenerator.createAnonymousFunction(modifiedActionList,
 				"UnitsInRangeOfUnitEnumActions");
 

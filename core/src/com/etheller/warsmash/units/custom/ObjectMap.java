@@ -78,12 +78,7 @@ public final class ObjectMap implements Iterable<Map.Entry<War3ID, ObjectDataCha
 	@Override
 	public ObjectMap clone() {
 		final ObjectMap clone = new ObjectMap();
-		forEach(new BiConsumer<War3ID, ObjectDataChangeEntry>() {
-			@Override
-			public void accept(final War3ID key, final ObjectDataChangeEntry value) {
-				clone.put(key, value);
-			}
-		});
+		forEach(new ObjectMapAnon901(this, clone));
 		return clone;
 	}
 }

@@ -20,15 +20,15 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CPlayerUnit
 import net.warsmash.networking.udp.OrderedUdpClient;
 
 public class WarsmashClient implements ServerToClientListener, GameTurnManager {
-	private static final Logger LOGGER = LogManager.getLogger(WarsmashClient.class);
+	static final Logger LOGGER = LogManager.getLogger(WarsmashClient.class);
 
 	private final OrderedUdpClient udpClient;
 	final War3MapViewer game;
 	private final Map<Integer, CPlayerUnitOrderExecutor> indexToExecutor = new HashMap<>();
-	private int latestCompletedTurn = -1;
-	private int latestLocallyRequestedTurn = -1;
+	int latestCompletedTurn = -1;
+	int latestLocallyRequestedTurn = -1;
 	private final WarsmashClientWriter writer;
-	private final Queue<QueuedMessage> queuedMessages = new ArrayDeque<>();
+	final Queue<QueuedMessage> queuedMessages = new ArrayDeque<>();
 	private final IntIntMap serverSlotToMapSlot;
 
 	public WarsmashClient(final InetAddress serverAddress, final int udpPort, final War3MapViewer game,
@@ -63,55 +63,14 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 	public void issueTargetOrder(final int playerIndex, final int unitHandleId, final int abilityHandleId,
 			final int orderId, final int targetHandleId, final boolean queue) {
 		final CPlayerUnitOrderExecutor executor = getExecutor(playerIndex);
-		Gdx.app.postRunnable(new Runnable() {
-			@Override
-			public void run() {
-				final int currentServerTurnInProgress = WarsmashClient.this.latestCompletedTurn + 1;
-				if (currentServerTurnInProgress > WarsmashClient.this.latestLocallyRequestedTurn) {
-					WarsmashClient.this.queuedMessages.add(new QueuedMessage(currentServerTurnInProgress) {
-						@Override
-						public void run() {
-							executor.issueTargetOrder(unitHandleId, abilityHandleId, orderId, targetHandleId, queue);
-						}
-					});
-				}
-				else if (currentServerTurnInProgress == WarsmashClient.this.latestLocallyRequestedTurn) {
-					executor.issueTargetOrder(unitHandleId, abilityHandleId, orderId, targetHandleId, queue);
-				}
-				else {
-					LOGGER.error("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
-							+ WarsmashClient.this.latestLocallyRequestedTurn);
-				}
-			}
-		});
+		Gdx.app.postRunnable(new WarsmashClientAnon1507(this, abilityHandleId, executor, orderId, queue, targetHandleId, unitHandleId));
 	}
 
 	@Override
 	public void issuePointOrder(final int playerIndex, final int unitHandleId, final int abilityHandleId,
 			final int orderId, final float x, final float y, final boolean queue) {
 		final CPlayerUnitOrderExecutor executor = getExecutor(playerIndex);
-		Gdx.app.postRunnable(new Runnable() {
-			@Override
-			public void run() {
-				final int currentServerTurnInProgress = WarsmashClient.this.latestCompletedTurn + 1;
-				if (currentServerTurnInProgress > WarsmashClient.this.latestLocallyRequestedTurn) {
-					WarsmashClient.this.queuedMessages.add(new QueuedMessage(currentServerTurnInProgress) {
-						@Override
-						public void run() {
-							executor.issuePointOrder(unitHandleId, abilityHandleId, orderId, x, y, queue);
-						}
-					});
-				}
-				else if (currentServerTurnInProgress == WarsmashClient.this.latestLocallyRequestedTurn) {
-					executor.issuePointOrder(unitHandleId, abilityHandleId, orderId, x, y, queue);
-					;
-				}
-				else {
-					LOGGER.error("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
-							+ WarsmashClient.this.latestLocallyRequestedTurn);
-				}
-			}
-		});
+		Gdx.app.postRunnable(new WarsmashClientAnon1506(this, abilityHandleId, executor, orderId, queue, unitHandleId, x, y));
 
 	}
 
@@ -119,137 +78,33 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 	public void issueDropItemAtPointOrder(final int playerIndex, final int unitHandleId, final int abilityHandleId,
 			final int orderId, final int targetHandleId, final float x, final float y, final boolean queue) {
 		final CPlayerUnitOrderExecutor executor = getExecutor(playerIndex);
-		Gdx.app.postRunnable(new Runnable() {
-			@Override
-			public void run() {
-				final int currentServerTurnInProgress = WarsmashClient.this.latestCompletedTurn + 1;
-				if (currentServerTurnInProgress > WarsmashClient.this.latestLocallyRequestedTurn) {
-					WarsmashClient.this.queuedMessages.add(new QueuedMessage(currentServerTurnInProgress) {
-						@Override
-						public void run() {
-							executor.issueDropItemAtPointOrder(unitHandleId, abilityHandleId, orderId, targetHandleId,
-									x, y, queue);
-						}
-					});
-				}
-				else if (currentServerTurnInProgress == WarsmashClient.this.latestLocallyRequestedTurn) {
-					executor.issueDropItemAtPointOrder(unitHandleId, abilityHandleId, orderId, targetHandleId, x, y,
-							queue);
-				}
-				else {
-					LOGGER.error("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
-							+ WarsmashClient.this.latestLocallyRequestedTurn);
-				}
-			}
-		});
+		Gdx.app.postRunnable(new WarsmashClientAnon1505(this, abilityHandleId, executor, orderId, queue, targetHandleId, unitHandleId, x, y));
 	}
 
 	@Override
 	public void issueDropItemAtTargetOrder(final int playerIndex, final int unitHandleId, final int abilityHandleId,
 			final int orderId, final int targetHandleId, final int targetHeroHandleId, final boolean queue) {
 		final CPlayerUnitOrderExecutor executor = getExecutor(playerIndex);
-		Gdx.app.postRunnable(new Runnable() {
-			@Override
-			public void run() {
-				final int currentServerTurnInProgress = WarsmashClient.this.latestCompletedTurn + 1;
-				if (currentServerTurnInProgress > WarsmashClient.this.latestLocallyRequestedTurn) {
-					WarsmashClient.this.queuedMessages.add(new QueuedMessage(currentServerTurnInProgress) {
-						@Override
-						public void run() {
-							executor.issueDropItemAtTargetOrder(unitHandleId, abilityHandleId, orderId, targetHandleId,
-									targetHeroHandleId, queue);
-						}
-					});
-				}
-				else if (currentServerTurnInProgress == WarsmashClient.this.latestLocallyRequestedTurn) {
-					executor.issueDropItemAtTargetOrder(unitHandleId, abilityHandleId, orderId, targetHandleId,
-							targetHeroHandleId, queue);
-				}
-				else {
-					LOGGER.error("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
-							+ WarsmashClient.this.latestLocallyRequestedTurn);
-				}
-			}
-		});
+		Gdx.app.postRunnable(new WarsmashClientAnon1504(this, abilityHandleId, executor, orderId, queue, targetHandleId, targetHeroHandleId, unitHandleId));
 	}
 
 	@Override
 	public void issueImmediateOrder(final int playerIndex, final int unitHandleId, final int abilityHandleId,
 			final int orderId, final boolean queue) {
 		final CPlayerUnitOrderExecutor executor = getExecutor(playerIndex);
-		Gdx.app.postRunnable(new Runnable() {
-			@Override
-			public void run() {
-				final int currentServerTurnInProgress = WarsmashClient.this.latestCompletedTurn + 1;
-				if (currentServerTurnInProgress > WarsmashClient.this.latestLocallyRequestedTurn) {
-					WarsmashClient.this.queuedMessages.add(new QueuedMessage(currentServerTurnInProgress) {
-						@Override
-						public void run() {
-							executor.issueImmediateOrder(unitHandleId, abilityHandleId, orderId, queue);
-						}
-					});
-				}
-				else if (currentServerTurnInProgress == WarsmashClient.this.latestLocallyRequestedTurn) {
-					executor.issueImmediateOrder(unitHandleId, abilityHandleId, orderId, queue);
-				}
-				else {
-					LOGGER.error("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
-							+ WarsmashClient.this.latestLocallyRequestedTurn);
-				}
-			}
-		});
+		Gdx.app.postRunnable(new WarsmashClientAnon1503(this, abilityHandleId, executor, orderId, queue, unitHandleId));
 	}
 
 	@Override
 	public void unitCancelTrainingItem(final int playerIndex, final int unitHandleId, final int cancelIndex) {
 		final CPlayerUnitOrderExecutor executor = getExecutor(playerIndex);
-		Gdx.app.postRunnable(new Runnable() {
-			@Override
-			public void run() {
-				final int currentServerTurnInProgress = WarsmashClient.this.latestCompletedTurn + 1;
-				if (currentServerTurnInProgress > WarsmashClient.this.latestLocallyRequestedTurn) {
-					WarsmashClient.this.queuedMessages.add(new QueuedMessage(currentServerTurnInProgress) {
-						@Override
-						public void run() {
-							executor.unitCancelTrainingItem(unitHandleId, cancelIndex);
-						}
-					});
-				}
-				else if (currentServerTurnInProgress == WarsmashClient.this.latestLocallyRequestedTurn) {
-					executor.unitCancelTrainingItem(unitHandleId, cancelIndex);
-				}
-				else {
-					LOGGER.error("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
-							+ WarsmashClient.this.latestLocallyRequestedTurn);
-				}
-			}
-		});
+		Gdx.app.postRunnable(new WarsmashClientAnon1502(this, cancelIndex, executor, unitHandleId));
 	}
 
 	@Override
 	public void issueGuiPlayerEvent(final int playerIndex, final int eventId) {
 		final CPlayerUnitOrderExecutor executor = getExecutor(playerIndex);
-		Gdx.app.postRunnable(new Runnable() {
-			@Override
-			public void run() {
-				final int currentServerTurnInProgress = WarsmashClient.this.latestCompletedTurn + 1;
-				if (currentServerTurnInProgress > WarsmashClient.this.latestLocallyRequestedTurn) {
-					WarsmashClient.this.queuedMessages.add(new QueuedMessage(currentServerTurnInProgress) {
-						@Override
-						public void run() {
-							executor.issueGuiPlayerEvent(eventId);
-						}
-					});
-				}
-				else if (currentServerTurnInProgress == WarsmashClient.this.latestLocallyRequestedTurn) {
-					executor.issueGuiPlayerEvent(eventId);
-				}
-				else {
-					LOGGER.error("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
-							+ WarsmashClient.this.latestLocallyRequestedTurn);
-				}
-			}
-		});
+		Gdx.app.postRunnable(new WarsmashClientAnon1501(this, eventId, executor));
 	}
 
 	@Override
@@ -257,12 +112,7 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 		if (WarsmashConstants.VERBOSE_LOGGING) {
 			LOGGER.info("finishedTurn " + gameTurnTick);
 		}
-		Gdx.app.postRunnable(new Runnable() {
-			@Override
-			public void run() {
-				WarsmashClient.this.latestCompletedTurn = gameTurnTick;
-			}
-		});
+		Gdx.app.postRunnable(new WarsmashClientAnon901(this, gameTurnTick));
 	}
 
 	@Override
@@ -313,7 +163,7 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 		return this.writer;
 	}
 
-	private static abstract class QueuedMessage implements Runnable {
+	static abstract class QueuedMessage implements Runnable {
 		private final int messageTurnTick;
 
 		public QueuedMessage(final int messageTurnTick) {

@@ -160,14 +160,7 @@ public class CAbilityEntangleGoldMine extends CAbilityTargetSpellBase {
 				this.mineDeathTrigger.reset();
 				this.mineDeathEvent = this.entangledMine.addDeathEvent(simulation.getGlobalScope(),
 						this.mineDeathTrigger);
-				this.mineDeathTrigger.addAction(new JassFunction() {
-					@Override
-					public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
-							final TriggerExecutionScope triggerScope) {
-						unentangle(simulation);
-						return null;
-					}
-				});
+				this.mineDeathTrigger.addAction(new CAbilityEntangleGoldMineAnon201(CAbilityEntangleGoldMine.this, simulation));
 			}
 
 		}

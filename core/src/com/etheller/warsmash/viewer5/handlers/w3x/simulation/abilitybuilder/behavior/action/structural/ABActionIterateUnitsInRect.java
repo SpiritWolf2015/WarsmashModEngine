@@ -21,45 +21,21 @@ public class ABActionIterateUnitsInRect implements ABAction {
 	private Integer x2;
 	private Integer y1;
 	private Integer y2;
-	private List<ABAction> iterationActions;
+	List<ABAction> iterationActions;
 
 	@Override
 	public void runAction(final CSimulation game, final CUnit caster, final Map<String, Object> localStore,
 			final int castId) {
 		recycleRect.set(this.x1, this.y1, this.x2 - this.x1, this.y2 - this.y1);
-		game.getWorldCollision().enumUnitsInRect(recycleRect, new CUnitEnumFunction() {
-			@Override
-			public boolean call(final CUnit enumUnit) {
-				localStore.put(ABLocalStoreKeys.ENUMUNIT + castId, enumUnit);
-				for (final ABAction iterationAction : ABActionIterateUnitsInRect.this.iterationActions) {
-					iterationAction.runAction(game, caster, localStore, castId);
-				}
-				return false;
-			}
-		});
+		game.getWorldCollision().enumUnitsInRect(recycleRect, new ABActionIterateUnitsInRectAnon203(this, castId, caster, game, localStore));
 		localStore.remove(ABLocalStoreKeys.ENUMUNIT + castId);
 	}
 
 	@Override
 	public void generateJassEquivalent(int indent, JassTextGenerator jassTextGenerator) {
 		final List<JassTextGeneratorStmt> modifiedActionList = new ArrayList<>(this.iterationActions);
-		modifiedActionList.add(0, new JassTextGeneratorCallStmt() {
-			@Override
-			public String generateJassEquivalent(final JassTextGenerator jassTextGenerator) {
-				return "SetLocalStoreUnitHandle(" + jassTextGenerator.getTriggerLocalStore()
-						+ ", AB_LOCAL_STORE_KEY_ENUMUNIT + I2S(" + jassTextGenerator.getCastId() + "), "
-						+ "GetFilterUnit()" + ") // filter unit used intentionally as enum";
-			}
-		});
-		modifiedActionList.add(new JassTextGeneratorStmt() {
-			@Override
-			public void generateJassEquivalent(int indent, JassTextGenerator jassTextGenerator) {
-				final StringBuilder sb = new StringBuilder();
-				JassTextGenerator.Util.indent(indent, sb);
-				sb.append("return false");
-				jassTextGenerator.println(sb.toString());
-			}
-		});
+		modifiedActionList.add(0, new ABActionIterateUnitsInRectAnon202(this));
+		modifiedActionList.add(new ABActionIterateUnitsInRectAnon201(this));
 		final String iterationActionsName = jassTextGenerator.createAnonymousFunction(modifiedActionList,
 				"UnitsInRectEnumActions");
 

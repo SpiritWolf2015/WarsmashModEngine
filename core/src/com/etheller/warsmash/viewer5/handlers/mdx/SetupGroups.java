@@ -152,21 +152,7 @@ public class SetupGroups {
 		sorted.addAll(translucentBatches);
 		sorted.addAll(model.particleEmitters2);
 		sorted.addAll(model.ribbonEmitters);
-		Collections.sort(sorted, new Comparator<Object>() {
-			@Override
-			public int compare(final Object o1, final Object o2) {
-				final int priorityDifference = getPrio(o1) - getPrio(o2);
-				if (priorityDifference == 0) {
-					final int backupPriorityDifference = getBackupPrio(o1) - getBackupPrio(o2);
-					if (backupPriorityDifference == 0) {
-						final int backup2 = Float.compare(getBackup2Prio(o1), getBackup2Prio(o2));
-						return backup2;
-					}
-					return backupPriorityDifference;
-				}
-				return priorityDifference;
-			}
-		});
+		Collections.sort(sorted, new SetupGroupsAnon901());
 
 		// Event objects have no priority planes, so they might as well always be
 		// first/last.

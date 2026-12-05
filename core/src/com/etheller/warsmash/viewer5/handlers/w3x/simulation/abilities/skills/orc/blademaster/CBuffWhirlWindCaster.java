@@ -21,7 +21,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityActivat
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityTargetCheckReceiver;
 
 public class CBuffWhirlWindCaster extends CBuffTimed {
-	private final CAbilityWhirlWind abilityImmolation;
+	final CAbilityWhirlWind abilityImmolation;
 	private int nextDamageTick;
 	private final Rectangle recycleRect = new Rectangle();
 	private StateModBuff disableAttack;
@@ -60,18 +60,7 @@ public class CBuffWhirlWindCaster extends CBuffTimed {
 			this.nextDamageTick = currentTick + delayTicks;
 			this.recycleRect.set(caster.getX() - areaOfEffect, caster.getY() - areaOfEffect, areaOfEffect * 2,
 					areaOfEffect * 2);
-			game.getWorldCollision().enumUnitsInRect(this.recycleRect, new CUnitEnumFunction() {
-				@Override
-				public boolean call(final CUnit enumUnit) {
-					if (caster.canReach(enumUnit, areaOfEffect) && enumUnit.canBeTargetedBy(game, caster,
-							CBuffWhirlWindCaster.this.abilityImmolation.getTargetsAllowed())) {
-						enumUnit.damage(game, caster, false, true, CAttackType.SPELLS, CDamageType.NORMAL,
-								CWeaponSoundTypeJass.WHOKNOWS.name(),
-								CBuffWhirlWindCaster.this.abilityImmolation.getDamagePerSecond());
-					}
-					return false;
-				}
-			});
+			game.getWorldCollision().enumUnitsInRect(this.recycleRect, new CBuffWhirlWindCasterAnon201(CBuffWhirlWindCaster.this, areaOfEffect, caster, game));
 		}
 	}
 

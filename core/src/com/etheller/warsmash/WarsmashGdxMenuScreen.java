@@ -200,12 +200,7 @@ public class WarsmashGdxMenuScreen implements InputProcessor, Screen, SingleMode
 				mapDownloadDir = MAPS_DOWNLOAD_DEFAULT;
 			}
 			this.menuUI = new MenuUI(this.viewer.dataSource, this.uiViewport, this.uiScene, this.viewer, this.game,
-					this, this.warsmashIni, new RootFrameListener() {
-						@Override
-						public void onCreate(final GameUI rootFrame) {
-//						WarsmashGdxMapGame.this.viewer.setGameUI(rootFrame);
-						}
-					}, new GamingNetworkConnectionImpl(server), mapDownloadDir);
+					this, this.warsmashIni, new WarsmashGdxMenuScreenRootFrameListener(this), new GamingNetworkConnectionImpl(server), mapDownloadDir);
 
 			final ModelInstance libgdxContentInstance = new LibGDXContentLayerModel(null, this.viewer, "",
 					PathSolver.DEFAULT, "").addInstance();

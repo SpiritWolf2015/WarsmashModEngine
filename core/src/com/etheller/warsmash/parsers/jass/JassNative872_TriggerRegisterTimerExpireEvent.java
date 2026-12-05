@@ -268,12 +268,7 @@ public class JassNative872_TriggerRegisterTimerExpireEvent implements JassFuncti
 						final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						final CTimerJassBase timer = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						timer.addEvent(trigger);
-						return new HandleJassValue(eventType, new RemovableTriggerEvent(trigger) {
-							@Override
-							public void remove() {
-								timer.removeEvent(trigger);
-							}
-						});
+						return new HandleJassValue(eventType, new JassNative872_TriggerRegisterTimerExpireEventAnon1301(this, trigger, timer));
 					
 	}
 }

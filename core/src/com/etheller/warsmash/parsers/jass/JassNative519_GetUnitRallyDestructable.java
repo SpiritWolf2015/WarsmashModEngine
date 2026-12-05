@@ -270,27 +270,7 @@ public class JassNative519_GetUnitRallyDestructable implements JassFunction {
 						if (whichUnit != null) {
 							final AbilityTarget rallyPoint = whichUnit.getRallyPoint();
 							if (rallyPoint != null) {
-								rallyDest = rallyPoint.visit(new AbilityTargetVisitor<HandleJassValue>() {
-									@Override
-									public HandleJassValue accept(final AbilityPointTarget target) {
-										return destructableType.getNullValue();
-									}
-
-									@Override
-									public HandleJassValue accept(final CUnit target) {
-										return destructableType.getNullValue();
-									}
-
-									@Override
-									public HandleJassValue accept(final CDestructable target) {
-										return new HandleJassValue(destructableType, target);
-									}
-
-									@Override
-									public HandleJassValue accept(final CItem target) {
-										return destructableType.getNullValue();
-									}
-								});
+								rallyDest = rallyPoint.visit(new JassNative519_GetUnitRallyDestructableAnon701(JassNative519_GetUnitRallyDestructable.this, destructableType));
 							}
 							else {
 								rallyDest = destructableType.getNullValue();

@@ -13,7 +13,7 @@ import net.warsmash.nio.channels.tcp.TCPClientParser;
 import net.warsmash.nio.util.ExceptionListener;
 
 public class TCPTestClient {
-	private static final Logger LOGGER = LogManager.getLogger(TCPTestClient.class);
+	static final Logger LOGGER = LogManager.getLogger(TCPTestClient.class);
 
 	private static final int PORT = 8989;
 
@@ -22,26 +22,7 @@ public class TCPTestClient {
 
 		final ByteBuffer writeBuffer = ByteBuffer.allocate(8 * 1024 * 1024).order(ByteOrder.BIG_ENDIAN);
 		final WritableOutput clientChannel = selectableChannelOpener
-				.openTCPClientChannel(new InetSocketAddress("localhost", PORT), new TCPClientParser() {
-					@Override
-					public void parse(final ByteBuffer data) {
-						LOGGER.info("Got " + data.remaining() + " bytes from server!");
-						if (data.hasRemaining()) {
-							LOGGER.info("[");
-							LOGGER.info(data.get());
-							while (data.hasRemaining()) {
-								LOGGER.info(", ");
-								LOGGER.info(data.get());
-							}
-							LOGGER.info("]");
-						}
-					}
-
-					@Override
-					public void disconnected() {
-						LOGGER.info("TCP disconnected!");
-					}
-				}, ExceptionListener.THROW_RUNTIME, 8 * 1024 * 1024, ByteOrder.BIG_ENDIAN);
+				.openTCPClientChannel(new InetSocketAddress("localhost", PORT), new TCPTestClientAnon701(), ExceptionListener.THROW_RUNTIME, 8 * 1024 * 1024, ByteOrder.BIG_ENDIAN);
 
 		writeBuffer.clear();
 		for (int i = 0; i < 4; i++) {

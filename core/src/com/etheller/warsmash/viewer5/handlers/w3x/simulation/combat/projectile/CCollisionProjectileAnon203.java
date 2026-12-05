@@ -1,0 +1,47 @@
+package com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.projectile;
+
+import java.util.concurrent.atomic.AtomicInteger;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.utils.IntMap;
+import com.etheller.warsmash.util.WarsmashConstants;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CDestructable;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CDestructableEnumFunction;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnitEnumFunction;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CWidget;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting.AbilityPointTarget;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting.AbilityTarget;
+
+public class CCollisionProjectileAnon203 implements CUnitEnumFunction {
+	private final CCollisionProjectile outer;
+	private final float collisionRadius;
+	private final IntMap<Integer> collisions;
+	private final CSimulation game;
+	private final int hits;
+	private final AbilityPointTarget loc;
+	private final int maxHits;
+	private final int maxHitsPerTarget;
+	private final AtomicInteger unitCount;
+
+	public CCollisionProjectileAnon203(final CCollisionProjectile outer, final float collisionRadius, final IntMap<Integer> collisions, final CSimulation game, final int hits, final AbilityPointTarget loc, final int maxHits, final int maxHitsPerTarget, final AtomicInteger unitCount) {
+		this.outer = outer;
+		this.collisionRadius = collisionRadius;
+		this.collisions = collisions;
+		this.game = game;
+		this.hits = hits;
+		this.loc = loc;
+		this.maxHits = maxHits;
+		this.maxHitsPerTarget = maxHitsPerTarget;
+		this.unitCount = unitCount;
+	}
+
+	@Override
+	public boolean call(final CUnit enumUnit) {
+						if (this.hits < this.maxHits && this.collisions.get(enumUnit.getHandleId(), 0) < this.maxHitsPerTarget
+								&& enumUnit.canReach(this.loc, this.collisionRadius) && this.outer.canHitTarget(this.game, enumUnit)) {
+							unitCount.incrementAndGet();
+						}
+						return false;
+						}
+}

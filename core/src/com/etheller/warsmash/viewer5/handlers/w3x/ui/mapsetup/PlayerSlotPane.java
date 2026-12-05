@@ -34,8 +34,8 @@ public class PlayerSlotPane {
 	private final GlueButtonFrame teamButtonFrame;
 	private final GlueButtonFrame colorButtonFrame;
 	private final BackdropFrame colorButtonValueFrame;
-	private final int index;
-	private final PlayerSlotPaneListener playerSlotPaneListener;
+	final int index;
+	final PlayerSlotPaneListener playerSlotPaneListener;
 
 	public PlayerSlotPane(final GameUI rootFrame, final Viewport uiViewport, final SimpleFrame container,
 			final int index, PlayerSlotPaneListener playerSlotPaneListener) {
@@ -74,58 +74,9 @@ public class PlayerSlotPane {
 				+ ReplaceableIds.getPathString(1) + ReplaceableIds.getIdString(player.getColor()) + ".blp"));
 
 		((MenuFrame) this.nameMenu.getPopupMenuFrame()).setItems(uiViewport, nameMenuItems);
-		this.nameMenu.setMenuClickListener(new MenuClickListener() {
-			@Override
-			public void onClick(final int button, final int menuItemIndex) {
-								{
-					final Object _sw129 = menuItemIndex;
-						if ((((Number) _sw129).intValue() == 0)) {
+		this.nameMenu.setMenuClickListener(new PlayerSlotPaneAnon202(this));
 
-												// open
-												PlayerSlotPane.this.playerSlotPaneListener.setPlayerSlot(PlayerSlotPane.this.index,
-														LobbyPlayerType.OPEN);
-
-
-						}
-						else if ((((Number) _sw129).intValue() == 1)) {
-
-												// close
-												PlayerSlotPane.this.playerSlotPaneListener.setPlayerSlot(PlayerSlotPane.this.index,
-														LobbyPlayerType.CLOSED);
-
-
-						}
-						else if ((((Number) _sw129).intValue() == 2)) {
-
-												PlayerSlotPane.this.playerSlotPaneListener.setPlayerSlot(PlayerSlotPane.this.index,
-														LobbyPlayerType.COMPUTER_NEWBIE);
-
-
-						}
-						else if ((((Number) _sw129).intValue() == 3)) {
-
-												PlayerSlotPane.this.playerSlotPaneListener.setPlayerSlot(PlayerSlotPane.this.index,
-														LobbyPlayerType.COMPUTER_NORMAL);
-
-
-						}
-						else if ((((Number) _sw129).intValue() == 4)) {
-
-												PlayerSlotPane.this.playerSlotPaneListener.setPlayerSlot(PlayerSlotPane.this.index,
-														LobbyPlayerType.COMPUTER_INSANE);
-
-
-						}
-				}
-			}
-		});
-
-		this.raceMenu.setMenuClickListener(new MenuClickListener() {
-			@Override
-			public void onClick(final int button, final int menuItemIndex) {
-				PlayerSlotPane.this.playerSlotPaneListener.setPlayerRace(PlayerSlotPane.this.index, menuItemIndex);
-			}
-		});
+		this.raceMenu.setMenuClickListener(new PlayerSlotPaneAnon201(this));
 		this.raceMenu.setEnabled(player.isRaceSelectable());
 		this.teamButtonFrame.setEnabled(player.isRaceSelectable());
 		this.colorButtonFrame.setEnabled(player.isRaceSelectable());

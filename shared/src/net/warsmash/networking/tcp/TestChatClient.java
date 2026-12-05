@@ -16,7 +16,7 @@ import net.warsmash.nio.channels.tcp.TCPClientParser;
 import net.warsmash.nio.util.ExceptionListener;
 
 public class TestChatClient {
-	private static final Logger LOGGER = LogManager.getLogger(TestChatClient.class);
+	static final Logger LOGGER = LogManager.getLogger(TestChatClient.class);
 
 	private static final int PORT = 8989;
 
@@ -25,20 +25,7 @@ public class TestChatClient {
 
 		final ByteBuffer writeBuffer = ByteBuffer.allocate(8 * 1024 * 1024).order(ByteOrder.BIG_ENDIAN);
 		final WritableOutput clientChannel = selectableChannelOpener
-				.openTCPClientChannel(new InetSocketAddress("localhost", PORT), new TCPClientParser() {
-					@Override
-					public void parse(final ByteBuffer data) {
-						final byte[] bs = new byte[data.remaining()];
-						data.get(bs);
-						final String message = new String(bs);
-						LOGGER.info(message);
-					}
-
-					@Override
-					public void disconnected() {
-						LOGGER.info("TCP disconnected!");
-					}
-				}, ExceptionListener.THROW_RUNTIME, 8 * 1024 * 1024, ByteOrder.BIG_ENDIAN);
+				.openTCPClientChannel(new InetSocketAddress("localhost", PORT), new TestChatClientAnon701(), ExceptionListener.THROW_RUNTIME, 8 * 1024 * 1024, ByteOrder.BIG_ENDIAN);
 
 		new Thread(new TestChatClientRunnable101(selectableChannelOpener)).start();
 		try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {

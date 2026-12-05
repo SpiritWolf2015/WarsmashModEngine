@@ -127,7 +127,7 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 	private final LinkedList<Trigger> onTickTriggers = new LinkedList<>();
 	private transient CommandErrorListener commandErrorListener;
 	private final CRegionManager regionManager;
-	private final List<TimeOfDayEvent> timeOfDayVariableEvents = new ArrayList<>();
+	final List<TimeOfDayEvent> timeOfDayVariableEvents = new ArrayList<>();
 	private final EnumMap<JassGameEventsWar3, List<CGlobalEvent>> eventTypeToEvents = new EnumMap<>(
 			JassGameEventsWar3.class);
 	private boolean timeOfDaySuspended;
@@ -227,12 +227,7 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 
 		this.commandErrorListener = commandErrorListener;
 
-		final CTimer fogUpdateTimer = new CTimer() {
-			@Override
-			public void onFire(final CSimulation simulation) {
-				updateFogOfWar();
-			}
-		};
+		final CTimer fogUpdateTimer = new CSimulationAnon201(this);
 		fogUpdateTimer.setRepeats(true);
 		fogUpdateTimer.setTimeoutTime(1.0f);
 		fogUpdateTimer.start(this);
@@ -908,22 +903,13 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 		final TimeOfDayVariableEvent timeOfDayVariableEvent = new TimeOfDayVariableEvent(trigger, opcode, doubleValue,
 				globalScope);
 		this.timeOfDayVariableEvents.add(timeOfDayVariableEvent);
-		return new RemovableTriggerEvent(trigger) {
-			@Override
-			public void remove() {
-				CSimulation.this.timeOfDayVariableEvents.remove(timeOfDayVariableEvent);
-			}
-		};
+		return new CSimulationAnon1302(this, trigger, timeOfDayVariableEvent);
 	}
 
 	public RemovableTriggerEvent registerGameEvent(final GlobalScope globalScope, final Trigger trigger,
 			final JassGameEventsWar3 gameEvent) {
 		LOGGER.error("Game event not yet implemented: " + gameEvent);
-		return new RemovableTriggerEvent(trigger) {
-			@Override
-			public void remove() {
-			}
-		};
+		return new CSimulationAnon1301(this, trigger);
 	}
 
 	private List<CGlobalEvent> getOrCreateEventList(final JassGameEventsWar3 eventType) {
@@ -1066,7 +1052,7 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 		public boolean isMatching(double timeOfDayBefore);
 	}
 
-	private static final class TimeOfDayVariableEvent extends VariableEvent implements TimeOfDayEvent {
+	static final class TimeOfDayVariableEvent extends VariableEvent implements TimeOfDayEvent {
 		private final GlobalScope globalScope;
 
 		public TimeOfDayVariableEvent(final Trigger trigger, final CLimitOp limitOp, final double doubleValue,
@@ -1269,16 +1255,7 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 	}
 
 	public void fireRequirementUpdateForAbilities(CPlayer player, boolean disable) {
-		this.postUpdateCallbacks.add(new Runnable() {
-			@Override
-			public void run() {
-				for (final CUnit unit : getUnits()) {
-					if (unit.getPlayerIndex() == player.getId()) {
-						unit.checkDisabledAbilities(CSimulation.this, disable);
-					}
-				}
-			}
-		});
+		this.postUpdateCallbacks.add(new CSimulationAnon901(this, disable, player));
 	}
 
 }

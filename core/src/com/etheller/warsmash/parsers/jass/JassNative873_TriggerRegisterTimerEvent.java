@@ -274,12 +274,7 @@ public class JassNative873_TriggerRegisterTimerEvent implements JassFunction {
 						timer.setRepeats(periodic.booleanValue());
 						timer.setTimeoutTime(timeout.floatValue());
 						timer.start(outer.simulation);
-						return new HandleJassValue(eventType, new RemovableTriggerEvent(trigger) {
-							@Override
-							public void remove() {
-								outer.simulation.unregisterTimer(timer);
-							}
-						});
+						return new HandleJassValue(eventType, new JassNative873_TriggerRegisterTimerEventAnon1301(outer, trigger, timer));
 					
 	}
 }

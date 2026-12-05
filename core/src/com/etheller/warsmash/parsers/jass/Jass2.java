@@ -678,15 +678,7 @@ public class Jass2 {
 			// ============================================================================
 			// Group API
 			//
-			jassProgramVisitor.getJassNativeManager().createNative("CreateGroup", new JassFunction() {
-				int stupidGroupHandleId = 0x100000;
-
-				@Override
-				public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
-						final TriggerExecutionScope triggerScope) {
-					return new HandleJassValue(groupType, new UnitGroup(this.stupidGroupHandleId++));
-				}
-			});
+			jassProgramVisitor.getJassNativeManager().createNative("CreateGroup", new Jass2Anon703(groupType));
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyGroup",
 					new JassNative953_DestroyGroup());
 			jassProgramVisitor.getJassNativeManager().createNative("GroupAddUnit",
@@ -801,32 +793,8 @@ public class Jass2 {
 					new JassNative904_MoveRectTo());
 			jassProgramVisitor.getJassNativeManager().createNative("MoveRectToLoc",
 					new JassNative903_MoveRectToLoc());
-			jassProgramVisitor.getJassNativeManager().createNative("GetRectCenterX", new JassFunction() {
-				Vector2 centerHeap = new Vector2();
-
-				@Override
-				public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
-						final TriggerExecutionScope triggerScope) {
-					final Rectangle rect = nullable(arguments, 0, ObjectJassValueVisitor.<Rectangle>getInstance());
-					if (rect == null) {
-						return RealJassValue.ZERO;
-					}
-					return RealJassValue.of(rect.getCenter(this.centerHeap).x);
-				}
-			});
-			jassProgramVisitor.getJassNativeManager().createNative("GetRectCenterY", new JassFunction() {
-				Vector2 centerHeap = new Vector2();
-
-				@Override
-				public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
-						final TriggerExecutionScope triggerScope) {
-					final Rectangle rect = nullable(arguments, 0, ObjectJassValueVisitor.<Rectangle>getInstance());
-					if (rect == null) {
-						return RealJassValue.ZERO;
-					}
-					return RealJassValue.of(rect.getCenter(this.centerHeap).y);
-				}
-			});
+			jassProgramVisitor.getJassNativeManager().createNative("GetRectCenterX", new Jass2Anon702());
+			jassProgramVisitor.getJassNativeManager().createNative("GetRectCenterY", new Jass2Anon701());
 			jassProgramVisitor.getJassNativeManager().createNative("GetRectMinX",
 					new JassNative902_GetRectMinX());
 			jassProgramVisitor.getJassNativeManager().createNative("GetRectMinY",
@@ -1351,32 +1319,8 @@ public class Jass2 {
 					new JassNative654_TriggerExecute());
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerExecuteWait",
 					new JassNative653_TriggerExecuteWait());
-			jassProgramVisitor.getJassNativeManager().createNative("Preload", new JassFunction() {
-				@Override
-				public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
-						final TriggerExecutionScope triggerScope) {
-					final String filename = nullable(arguments, 0, StringJassValueVisitor.getInstance());
-					if (filename != null) {
-						try {
-							war3MapViewer.load(filename.trim(), war3MapViewer.mapPathSolver,
-									war3MapViewer.solverParams);
-						}
-						catch (final Exception exc) {
-							LOGGER.error("Preload(\"" + filename + "\") failed!");
-							LOGGER.catching(exc);
-						}
-					}
-					return null;
-				}
-			});
-			jassProgramVisitor.getJassNativeManager().createNative("PreloadEnd", new JassFunction() {
-				@Override
-				public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
-						final TriggerExecutionScope triggerScope) {
-					final float timeout = arguments.get(0).visit(RealJassValueVisitor.getInstance()).floatValue();
-					return null;
-				}
-			});
+			jassProgramVisitor.getJassNativeManager().createNative("Preload", new Jass2Anon202(war3MapViewer));
+			jassProgramVisitor.getJassNativeManager().createNative("PreloadEnd", new Jass2Anon201());
 			jassProgramVisitor.getJassNativeManager().createNative("Preloader",
 					new JassNative652_Preloader(dataSource, jassProgramVisitor, meleeUI, originalFiles, uiScene, uiViewport, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateTimerDialog",

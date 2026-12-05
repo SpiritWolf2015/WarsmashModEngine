@@ -69,15 +69,15 @@ public class BattleNetUI {
 	private final UIFrame battleNetPasswordRecoveryPanel;
 	private final UIFrame battleNetEmailBindPanel;
 	final UIFrame battleNetTOSPanel;
-	private final UIFrame battleNetNewAccountPanel;
+	final UIFrame battleNetNewAccountPanel;
 	final UIFrame battleNetCancelBackdrop;
-	private final GlueButtonFrame cancelButton;
-	private final UIFrame battleNetOKBackdrop;
+	final GlueButtonFrame cancelButton;
+	final UIFrame battleNetOKBackdrop;
 	final UIFrame battleNetLoginPanel;
 	private final SpriteFrame battleNetDoors;
 
-	private final EditBoxFrame accountNameEditBox;
-	private final EditBoxFrame passwordEditBox;
+	final EditBoxFrame accountNameEditBox;
+	final EditBoxFrame passwordEditBox;
 	private final GlueButtonFrame passwordRecoveryButton;
 
 	final BattleNetUIActionListener actionListener;
@@ -113,44 +113,44 @@ public class BattleNetUI {
 	private final SimpleFrame chatQuitBattleNetButtonContainer;
 	private long gamingNetworkSessionToken;
 	private String gamingNetworkMessageOfTheDay;
-	private final EditBoxFrame naAccountName;
-	private final EditBoxFrame naPassword;
-	private final EditBoxFrame naRepeatPassword;
-	private final GlueButtonFrame okButton;
+	final EditBoxFrame naAccountName;
+	final EditBoxFrame naPassword;
+	final EditBoxFrame naRepeatPassword;
+	final GlueButtonFrame okButton;
 	private final StringFrame chatChannelNameLabel;
 	private final TextAreaFrame chatTextArea;
 	private final GlueTextButtonFrame chatChannelButton;
 	private final GlueButtonFrame channelPanelBackButton;
-	private final EditBoxFrame channelNameField;
+	final EditBoxFrame channelNameField;
 	private final GlueButtonFrame channelPanelJoinChannelButton;
 	private final UIFrame battleNetCustomJoinPanel;
 	private final GlueButtonFrame customJoinPanelBackButton;
 	private String currentChannel;
-	private final EditBoxFrame joinGameEditBox;
+	final EditBoxFrame joinGameEditBox;
 	private final GlueButtonFrame joinGameButton;
 	private final GlueButtonFrame customJoinPanelCreateGameButton;
 	private final GlueButtonFrame customJoinPanelLoadGameButton;
 	private final UIFrame battleNetCustomCreatePanel;
 	private final GlueButtonFrame customCreatePanelBackButton;
-	private final ScrollBarFrame createGameSpeedSlider;
-	private final StringFrame createGameSpeedValue;
+	final ScrollBarFrame createGameSpeedSlider;
+	final StringFrame createGameSpeedValue;
 	final CheckBoxFrame publicGameRadio;
 	final CheckBoxFrame privateGameRadio;
 	private final GlueButtonFrame customCreatePanelCreateButton;
-	private String customCreatePanelCurrentSelectedMapPath;
-	private final MapInfoPane customCreateMapInfoPane;
-	private War3MapConfig customCreateCurrentMapConfig;
-	private War3MapW3i customCreateCurrentMapInfo;
-	private War3Map customCreateCurrentMap;
+	String customCreatePanelCurrentSelectedMapPath;
+	final MapInfoPane customCreateMapInfoPane;
+	War3MapConfig customCreateCurrentMapConfig;
+	War3MapW3i customCreateCurrentMapInfo;
+	War3Map customCreateCurrentMap;
 	private UIFrame battleNetGameChatroom;
 	private IntIntMap gameChatroomServerSlotToMapSlot;
-	private IntIntMap gameChatroomMapSlotToServerSlot;
+	IntIntMap gameChatroomMapSlotToServerSlot;
 	private final MapInfoPane gameChatroomMapInfoPane;
 	private StringFrame gameChatroomGameNameValue;
 	private GlueButtonFrame gameChatroomStartGameButton;
 	private GlueButtonFrame gameChatroomCancelButton;
 	private TextAreaFrame gameChatroomChatTextArea;
-	private EditBoxFrame gameChatroomChatEditBox;
+	EditBoxFrame gameChatroomChatEditBox;
 	private ListBoxFrame joinGameListBox;
 	private TeamSetupPane gameChatroomTeamSetupPane;
 	private War3MapConfig gameChatroomMapConfig;
@@ -213,49 +213,18 @@ public class BattleNetUI {
 		this.battleNetLoginPanel.setVisible(false);
 
 		this.accountNameEditBox = (EditBoxFrame) rootFrame.getFrameByName("AccountName", 0);
-		final Runnable logonRunnable = new Runnable() {
-			@Override
-			public void run() {
-				actionListener.logon(BattleNetUI.this.accountNameEditBox.getText(),
-						BattleNetUI.this.passwordEditBox.getText());
-			}
-		};
+		final Runnable logonRunnable = new BattleNetUIAnon919(this, actionListener);
 		this.accountNameEditBox.setOnEnter(logonRunnable);
 		this.passwordEditBox = (EditBoxFrame) rootFrame.getFrameByName("Password", 0);
 		this.passwordEditBox.setOnEnter(logonRunnable);
 		this.passwordRecoveryButton = (GlueButtonFrame) rootFrame.getFrameByName("PasswordRecoveryButton", 0);
-		this.passwordRecoveryButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				actionListener.recoverPassword(BattleNetUI.this.accountNameEditBox.getText());
-			}
-		});
+		this.passwordRecoveryButton.setOnClick(new BattleNetUIAnon918(this, actionListener));
 		this.selectedRealmValue = (StringFrame) rootFrame.getFrameByName("SelectedRealmValue", 0);
 		this.changeEmailButton = (GlueButtonFrame) rootFrame.getFrameByName("ChangeEmailButton", 0);
 		this.changeEmailButton.setEnabled(false);
 		this.changePasswordButton = (GlueButtonFrame) rootFrame.getFrameByName("ChangePasswordButton", 0);
 		this.newAccountButton = (GlueButtonFrame) rootFrame.getFrameByName("NewAccountButton", 0);
-		this.newAccountButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				BattleNetUI.this.battleNetLoginPanel.setVisible(false);
-				BattleNetUI.this.battleNetNewAccountPanel.setVisible(true);
-				BattleNetUI.this.battleNetOKBackdrop.setVisible(true);
-				BattleNetUI.this.okButton.setOnClick(new Runnable() {
-					@Override
-					public void run() {
-						actionListener.createAccount(BattleNetUI.this.naAccountName.getText(),
-								BattleNetUI.this.naPassword.getText(), BattleNetUI.this.naRepeatPassword.getText());
-					}
-				});
-				BattleNetUI.this.cancelButton.setOnClick(new Runnable() {
-					@Override
-					public void run() {
-						leaveNewAccountPanel();
-					}
-				});
-			}
-		});
+		this.newAccountButton.setOnClick(new BattleNetUIAnon1101(this, actionListener));
 		this.tosButton = (GlueButtonFrame) rootFrame.getFrameByName("TOSButton", 0);
 		this.tosButton.setOnClick(new BattleNetUIRunnable4(this));
 
@@ -284,12 +253,7 @@ public class BattleNetUI {
 		this.standardTeamGameButton.setEnabled(false);
 		this.battleNetChatTopButtons.add(this.standardTeamGameButton);
 		this.customGameButton = (GlueButtonFrame) rootFrame.getFrameByName("CustomGameButton", 0);
-		this.customGameButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				actionListener.openCustomGameMenu();
-			}
-		});
+		this.customGameButton.setOnClick(new BattleNetUIAnon915(this, actionListener));
 		this.battleNetChatTopButtons.add(this.customGameButton);
 		this.tournamentButton = (GlueButtonFrame) rootFrame.getFrameByName("TournamentButton", 0);
 		this.tournamentButton.setEnabled(false);
@@ -304,22 +268,11 @@ public class BattleNetUI {
 		this.chatPanel.setVisible(false);
 		this.chatChannelNameLabel = (StringFrame) rootFrame.getFrameByName("ChatChannelNameLabel", 0);
 		this.chatChannelButton = (GlueTextButtonFrame) rootFrame.getFrameByName("ChatChannelButton", 0);
-		this.chatChannelButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				actionListener.showChannelChooserPanel();
-			}
-		});
+		this.chatChannelButton.setOnClick(new BattleNetUIAnon914(this, actionListener));
 		this.chatTextArea = (TextAreaFrame) rootFrame.getFrameByName("ChatTextArea", 0);
 		final EditBoxFrame chatEditBox = (EditBoxFrame) rootFrame.getFrameByName("BattleNetChatEditBox", 0);
 		chatEditBox.setFilterAllowAny();
-		chatEditBox.setOnEnter(new Runnable() {
-			@Override
-			public void run() {
-				actionListener.submitChatText(chatEditBox.getText());
-				chatEditBox.setText("", rootFrame, uiViewport);
-			}
-		});
+		chatEditBox.setOnEnter(new BattleNetUIAnon913(this, actionListener, chatEditBox, rootFrame, uiViewport));
 		this.chatQuitBattleNetButtonContainer = (SimpleFrame) rootFrame
 				.getFrameByName("ChatQuitBattleNetButtonContainer", 0);
 
@@ -330,20 +283,10 @@ public class BattleNetUI {
 		this.channelPanel.setVisible(false);
 
 		this.channelPanelBackButton = (GlueButtonFrame) rootFrame.getFrameByName("BackButton", 0);
-		this.channelPanelBackButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				actionListener.returnToChat();
-			}
-		});
+		this.channelPanelBackButton.setOnClick(new BattleNetUIAnon912(this, actionListener));
 		this.channelNameField = (EditBoxFrame) rootFrame.getFrameByName("ChannelNameField", 0);
 		this.channelPanelJoinChannelButton = (GlueButtonFrame) rootFrame.getFrameByName("JoinChannelButton", 0);
-		final Runnable onJoinChannelClick = new Runnable() {
-			@Override
-			public void run() {
-				actionListener.requestJoinChannel(BattleNetUI.this.channelNameField.getText());
-			}
-		};
+		final Runnable onJoinChannelClick = new BattleNetUIAnon911(this, actionListener);
 		this.channelNameField.setOnEnter(onJoinChannelClick);
 		this.channelPanelJoinChannelButton.setOnClick(onJoinChannelClick);
 
@@ -359,12 +302,7 @@ public class BattleNetUI {
 		this.welcomeUpcomingTournamentPanel = rootFrame.getFrameByName("UpcomingTournamentPanel", 0);
 		this.welcomeUpcomingTournamentPanel.setVisible(false);
 		this.welcomeEnterChatButton = (GlueButtonFrame) rootFrame.getFrameByName("EnterChatButton", 0);
-		this.welcomeEnterChatButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				actionListener.enterDefaultChat();
-			}
-		});
+		this.welcomeEnterChatButton.setOnClick(new BattleNetUIAnon910(this, actionListener));
 		this.welcomeQuitBattleNetButtonContainer = (SimpleFrame) rootFrame
 				.getFrameByName("WelcomeQuitBattleNetButtonContainer", 0);
 
@@ -372,12 +310,7 @@ public class BattleNetUI {
 		// * The quit button
 		// ********************************
 		this.quitBattleNetButton = (GlueButtonFrame) rootFrame.getFrameByName("QuitBattleNetButton", 0);
-		this.quitBattleNetButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				actionListener.quitBattleNet();
-			}
-		});
+		this.quitBattleNetButton.setOnClick(new BattleNetUIAnon909(this, actionListener));
 
 		// *******************************************
 		// *
@@ -399,26 +332,10 @@ public class BattleNetUI {
 		this.battleNetCustomJoinPanel.setVisible(false);
 
 		this.customJoinPanelBackButton = (GlueButtonFrame) rootFrame.getFrameByName("CancelButton", 0);
-		this.customJoinPanelBackButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				actionListener.returnToChat();
-			}
-		});
+		this.customJoinPanelBackButton.setOnClick(new BattleNetUIAnon908(this, actionListener));
 
 		this.customJoinPanelCreateGameButton = (GlueButtonFrame) rootFrame.getFrameByName("CreateGameButton", 0);
-		this.customJoinPanelCreateGameButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-
-				// clear these out when leaving a screen
-				BattleNetUI.this.customCreateCurrentMapConfig = null;
-				BattleNetUI.this.customCreateCurrentMapInfo = null;
-				BattleNetUI.this.customCreateCurrentMap = null;
-				BattleNetUI.this.customCreatePanelCurrentSelectedMapPath = null;
-				actionListener.showCreateGameMenu();
-			}
-		});
+		this.customJoinPanelCreateGameButton.setOnClick(new BattleNetUIAnon907(this, actionListener));
 
 		this.customJoinPanelLoadGameButton = (GlueButtonFrame) rootFrame.getFrameByName("LoadGameButton", 0);
 		this.customJoinPanelLoadGameButton.setEnabled(false);
@@ -433,29 +350,10 @@ public class BattleNetUI {
 
 		this.joinGameEditBox = (EditBoxFrame) this.rootFrame.getFrameByName("JoinGameNameEditBox", 0);
 
-		this.joinGameListBox.setSelectionListener(new ListBoxSelelectionListener() {
-			@Override
-			public void onSelectionChanged(final int newSelectedIndex, final String newSelectedItem) {
-				if (newSelectedItem != null) {
-					BattleNetUI.this.joinGameEditBox.setText(newSelectedItem, rootFrame, uiViewport);
-				}
-			}
-		});
+		this.joinGameListBox.setSelectionListener(new BattleNetUIAnon202(this, rootFrame, uiViewport));
 		joinGameListContainer.add(this.joinGameListBox);
 		this.joinGameButton = (GlueButtonFrame) this.rootFrame.getFrameByName("JoinGameButton", 0);
-		this.joinGameButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				final String text = BattleNetUI.this.joinGameEditBox.getText();
-				if (text.isEmpty()) {
-					actionListener.showError("NETERROR_NOGAMESPECIFIED");
-				}
-				else {
-					actionListener.requestJoinGame(text);
-				}
-
-			}
-		});
+		this.joinGameButton.setOnClick(new BattleNetUIAnon906(this, actionListener));
 
 		// *******************************************
 		// *
@@ -469,76 +367,19 @@ public class BattleNetUI {
 				.getFrameByName("CreateGameNameEditBox", 0);
 
 		this.customCreatePanelBackButton = (GlueButtonFrame) rootFrame.getFrameByName("CancelButton", 0);
-		this.customCreatePanelBackButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				actionListener.openCustomGameMenu();
-			}
-		});
+		this.customCreatePanelBackButton.setOnClick(new BattleNetUIAnon905(this, actionListener));
 
 		this.customCreatePanelCreateButton = (GlueButtonFrame) rootFrame.getFrameByName("CreateGameButton", 0);
 
 		final StringFrame mapListLabel = (StringFrame) this.rootFrame.getFrameByName("MapListLabel", 0);
 		final MapListContainer mapListContainer = new MapListContainer(this.rootFrame, this.uiViewport,
 				"MapListContainer", dataSource, mapListLabel.getFrameFont());
-		mapListContainer.addSelectionListener(new ListBoxSelelectionListener() {
-			String prevSelectedItem = "";
-
-			@Override
-			public void onSelectionChanged(final int newSelectedIndex, final String newSelectedItem) {
-				if (newSelectedItem != null) {
-					if (newSelectedItem.compareTo(this.prevSelectedItem) == 0) {
-						return;
-					}
-					this.prevSelectedItem = newSelectedItem;
-
-					BattleNetUI.this.customCreateCurrentMapConfig = null;
-					BattleNetUI.this.customCreateCurrentMapInfo = null;
-
-					BattleNetUI.this.customCreatePanelCurrentSelectedMapPath = newSelectedItem;
-
-					try {
-						final War3Map map = War3MapViewer.beginLoadingMap(dataSource, newSelectedItem);
-
-						final War3MapW3i mapInfo = map.readMapInformation();
-						final WTS wtsFile = Warcraft3MapObjectData.loadWTS(map);
-						rootFrame.setMapStrings(wtsFile);
-						final War3MapConfig war3MapConfig = new War3MapConfig(WarsmashConstants.MAX_PLAYERS);
-						for (int i = 0; (i < WarsmashConstants.MAX_PLAYERS) && (i < mapInfo.getPlayers().size()); i++) {
-							final CBasePlayer player = war3MapConfig.getPlayer(i);
-							player.setName(rootFrame.getTrigStr(mapInfo.getPlayers().get(i).getName()));
-						}
-						war3MapConfig.setMapName(rootFrame.getTrigStr(mapInfo.getName()));
-						war3MapConfig.setMapDescription(rootFrame.getTrigStr(mapInfo.getDescription()));
-						BattleNetUI.this.customCreateMapInfoPane.setMap(rootFrame, uiViewport, map, mapInfo,
-								war3MapConfig);
-						BattleNetUI.this.customCreateCurrentMapConfig = war3MapConfig;
-						BattleNetUI.this.customCreateCurrentMapInfo = mapInfo;
-						BattleNetUI.this.customCreateCurrentMap = map;
-					}
-					catch (final Exception exc) {
-						LOGGER.catching(exc);
-						actionListener.showError("NETERROR_MAPLOADERROR");
-					}
-				}
-				else {
-					BattleNetUI.this.customCreatePanelCurrentSelectedMapPath = null;
-				}
-			}
-		});
+		mapListContainer.addSelectionListener(new BattleNetUIAnon702(this, actionListener, dataSource, rootFrame, uiViewport));
 
 		this.createGameSpeedValue = (StringFrame) this.rootFrame.getFrameByName("CreateGameSpeedValue", 0);
 
 		this.createGameSpeedSlider = (ScrollBarFrame) this.rootFrame.getFrameByName("CreateGameSpeedSlider", 0);
-		this.createGameSpeedSlider.setChangeListener(new ScrollBarChangeListener() {
-			@Override
-			public void onChange(final GameUI gameUI, final Viewport uiViewport, final int newValue) {
-				if ((newValue >= 0) && (newValue < LobbyGameSpeed.VALUES.length)) {
-					gameUI.setDecoratedText(BattleNetUI.this.createGameSpeedValue,
-							LobbyGameSpeed.VALUES[newValue].name());
-				}
-			}
-		});
+		this.createGameSpeedSlider.setChangeListener(new BattleNetUIAnon201(this));
 		this.createGameSpeedSlider.setValue(rootFrame, uiViewport, LobbyGameSpeed.NORMAL.ordinal());
 
 		this.publicGameRadio = (CheckBoxFrame) this.rootFrame.getFrameByName("PublicGameRadio", 0);
@@ -555,64 +396,7 @@ public class BattleNetUI {
 			this.customCreateMapInfoPane = new MapInfoPane(this.rootFrame, this.uiViewport, mapInfoPaneContainer);
 		}
 
-		this.customCreatePanelCreateButton.setOnClick(new Runnable() {
-			private final CRC32C mapChecksumCalculator = new CRC32C();
-
-			@Override
-			public void run() {
-				if (BattleNetUI.this.customCreateCurrentMapInfo == null) {
-					actionListener.showError("NETERROR_NOMAPSELECTED");
-					return;
-				}
-				final String gameName = customCreatePanelNameEditBox.getText();
-				if ((gameName == null) || gameName.isEmpty()) {
-					actionListener.showError("NETERROR_NOGAMENAMESPECIFIED");
-					return;
-				}
-				boolean nonSpace = false;
-				for (int i = 0; i < gameName.length(); i++) {
-					if (gameName.charAt(i) != ' ') {
-						nonSpace = true;
-					}
-				}
-				if (!nonSpace) {
-					actionListener.showError("NETERROR_EMPTYGAMENAMESPECIFIED");
-					return;
-				}
-				final int speedSliderValue = BattleNetUI.this.createGameSpeedSlider.getValue();
-
-				LobbyGameSpeed gameSpeed;
-				if ((speedSliderValue >= 0) && (speedSliderValue < LobbyGameSpeed.VALUES.length)) {
-					gameSpeed = LobbyGameSpeed.VALUES[speedSliderValue];
-				}
-				else {
-					actionListener.showError("NETERROR_DEFAULTERROR");
-					return;
-				}
-				final HostedGameVisibility hostedGameVisibility = BattleNetUI.this.publicGameRadio.isChecked()
-						? HostedGameVisibility.PUBLIC
-						: HostedGameVisibility.PRIVATE;
-				Jass2.loadConfig(BattleNetUI.this.customCreateCurrentMap, uiViewport, uiScene, rootFrame,
-						BattleNetUI.this.customCreateCurrentMapConfig, WarsmashConstants.JASS_FILE_LIST).config();
-				int mapPlayerSlots = 0;
-				for (int i = 0; (i < (WarsmashConstants.MAX_PLAYERS - 4))
-						&& (mapPlayerSlots < BattleNetUI.this.customCreateCurrentMapConfig.getPlayerCount()); i++) {
-					if (BattleNetUI.this.customCreateCurrentMapConfig.getPlayer(i)
-							.getController() == CMapControl.USER) {
-						mapPlayerSlots++;
-					}
-				}
-
-				final long mapChecksum = BattleNetUI.this.customCreateCurrentMap
-						.computeChecksum(this.mapChecksumCalculator);
-
-				String mapName = BattleNetUI.this.customCreatePanelCurrentSelectedMapPath;
-				mapName = mapName.substring(Math.max(mapName.lastIndexOf('/'), mapName.lastIndexOf('\\')) + 1);
-
-				actionListener.createGame(gameName, mapName, mapPlayerSlots, gameSpeed, hostedGameVisibility,
-						mapChecksum, BattleNetUI.this.customCreateCurrentMap);
-			}
-		});
+		this.customCreatePanelCreateButton.setOnClick(new BattleNetUIAnon904(this, actionListener, customCreatePanelNameEditBox, rootFrame, uiScene, uiViewport));
 
 		// *******************************************
 		// *
@@ -637,31 +421,15 @@ public class BattleNetUI {
 
 		this.gameChatroomStartGameButton = (GlueButtonFrame) rootFrame.getFrameByName("StartGameButton", 0);
 
-		this.gameChatroomStartGameButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				actionListener.startGame();
-			}
-		});
+		this.gameChatroomStartGameButton.setOnClick(new BattleNetUIAnon903(this, actionListener));
 
 		this.gameChatroomCancelButton = (GlueButtonFrame) rootFrame.getFrameByName("CancelButton", 0);
-		this.gameChatroomCancelButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				actionListener.leaveCustomGame();
-			}
-		});
+		this.gameChatroomCancelButton.setOnClick(new BattleNetUIAnon902(this, actionListener));
 
 		this.gameChatroomChatTextArea = (TextAreaFrame) rootFrame.getFrameByName("ChatTextArea", 0);
 		this.gameChatroomChatEditBox = (EditBoxFrame) rootFrame.getFrameByName("ChatEditBox", 0);
 		this.gameChatroomChatEditBox.setFilterAllowAny();
-		this.gameChatroomChatEditBox.setOnEnter(new Runnable() {
-			@Override
-			public void run() {
-				actionListener.submitChatText(BattleNetUI.this.gameChatroomChatEditBox.getText());
-				BattleNetUI.this.gameChatroomChatEditBox.setText("", rootFrame, uiViewport);
-			}
-		});
+		this.gameChatroomChatEditBox.setOnEnter(new BattleNetUIAnon901(this, actionListener, rootFrame, uiViewport));
 	}
 
 	public void setTopButtonsVisible(final boolean flag) {
@@ -753,7 +521,7 @@ public class BattleNetUI {
 		leaveNewAccountPanel();
 	}
 
-	private void leaveNewAccountPanel() {
+	void leaveNewAccountPanel() {
 		BattleNetUI.this.battleNetLoginPanel.setVisible(true);
 		BattleNetUI.this.battleNetNewAccountPanel.setVisible(false);
 		BattleNetUI.this.battleNetOKBackdrop.setVisible(false);
@@ -911,20 +679,7 @@ public class BattleNetUI {
 		this.gameChatroomMapSlotToServerSlot = mapSlotToServerSlot;
 		this.gameChatroomMapInfoPane.setMap(this.rootFrame, this.uiViewport, map, mapInfo, war3MapConfig);
 		this.gameChatroomTeamSetupPane.setMap(this.rootFrame, this.uiViewport, war3MapConfig,
-				mapInfo.getPlayers().size(), mapInfo, new PlayerSlotPaneListener() {
-
-					@Override
-					public void setPlayerSlot(final int index, final LobbyPlayerType lobbyPlayerType) {
-						final int serverSlot = BattleNetUI.this.gameChatroomMapSlotToServerSlot.get(index, -1);
-						BattleNetUI.this.actionListener.gameLobbySetPlayerSlot(serverSlot, lobbyPlayerType);
-					}
-
-					@Override
-					public void setPlayerRace(final int index, final int raceItemIndex) {
-						final int serverSlot = BattleNetUI.this.gameChatroomMapSlotToServerSlot.get(index, -1);
-						BattleNetUI.this.actionListener.gameLobbySetPlayerRace(serverSlot, raceItemIndex);
-					}
-				});
+				mapInfo.getPlayers().size(), mapInfo, new BattleNetUIAnon701(this));
 
 	}
 

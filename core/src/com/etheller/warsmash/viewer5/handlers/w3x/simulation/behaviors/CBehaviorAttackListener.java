@@ -13,23 +13,5 @@ public interface CBehaviorAttackListener extends CUnitAttackListener {
 
 	CBehavior onFinish(CSimulation game, final CUnit finishingUnit);
 
-	CBehaviorAttackListener DO_NOTHING = new CBehaviorAttackListener() {
-		@Override
-		public void onHit(final AbilityTarget target, final float damage) {
-		}
-
-		@Override
-		public void onLaunch() {
-		}
-
-		@Override
-		public CBehavior onFirstUpdateAfterBackswing(final CBehaviorAttack currentAttackBehavior) {
-			return currentAttackBehavior;
-		}
-
-		@Override
-		public CBehavior onFinish(final CSimulation game, final CUnit finishingUnit) {
-			return finishingUnit.pollNextOrderBehavior(game);
-		}
-	};
+	CBehaviorAttackListener DO_NOTHING = new CBehaviorAttackListenerAnon701();
 }

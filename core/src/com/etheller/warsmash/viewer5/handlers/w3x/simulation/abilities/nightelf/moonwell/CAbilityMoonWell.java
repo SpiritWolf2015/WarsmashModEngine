@@ -123,16 +123,7 @@ public class CAbilityMoonWell extends CAbilitySpellBase implements CAutocastAbil
 		final float castRange = getCastRange();
 		game.getWorldCollision().enumUnitsInRect(
 				this.recycleRect.set(unit.getX() - castRange, unit.getY() - castRange, castRange * 2, castRange * 2),
-				new CUnitEnumFunction() {
-					@Override
-					public boolean call(final CUnit enumUnit) {
-						if (unit.canReach(enumUnit, castRange)
-								&& enumUnit.canBeTargetedBy(game, unit, getTargetsAllowed())) {
-							unit.order(game, getBaseOrderId(), enumUnit);
-						}
-						return false;
-					}
-				});
+				new CAbilityMoonWellAnon201(this, castRange, game, unit));
 	}
 
 	@Override

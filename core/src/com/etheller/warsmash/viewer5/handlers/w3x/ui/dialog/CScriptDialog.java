@@ -21,7 +21,7 @@ public class CScriptDialog {
 	private SimpleFrame scriptDialogFrame;
 	private StringFrame scriptDialogTextFrame;
 	private UIFrame lastAddedComponent;
-	private final List<Trigger> eventTriggers = new ArrayList<>();
+	final List<Trigger> eventTriggers = new ArrayList<>();
 
 	public CScriptDialog(final GlobalScope globalScope, final SimpleFrame scriptDialogFrame,
 			final StringFrame scriptDialogTextFrame) {
@@ -59,12 +59,7 @@ public class CScriptDialog {
 
 	public RemovableTriggerEvent addEvent(final Trigger trigger) {
 		this.eventTriggers.add(trigger);
-		return new RemovableTriggerEvent(trigger) {
-			@Override
-			public void remove() {
-				CScriptDialog.this.eventTriggers.remove(trigger);
-			}
-		};
+		return new CScriptDialogAnon1301(this, trigger);
 	}
 
 	public void onButtonClick(final CScriptDialogButton cScriptDialogButton) {

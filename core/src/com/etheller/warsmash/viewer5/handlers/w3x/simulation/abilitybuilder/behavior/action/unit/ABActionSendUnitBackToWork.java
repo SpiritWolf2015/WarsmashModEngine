@@ -23,12 +23,7 @@ public class ABActionSendUnitBackToWork implements ABSingleAction {
 			targetUnit = caster;
 		}
 
-		final ABTimer timer = new ABTimer(caster, localStore, null, castId) {
-			@Override
-			public void onFire(CSimulation simulation) {
-				targetUnit.backToWork(game, null);
-			}
-		};
+		final ABTimer timer = new ABActionSendUnitBackToWorkTimer(this, caster, localStore, castId, game, targetUnit);
 		timer.setRepeats(false);
 		timer.setTimeoutTime(0f);
 		timer.start(game);

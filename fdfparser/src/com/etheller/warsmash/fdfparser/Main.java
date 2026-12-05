@@ -11,9 +11,9 @@ import com.etheller.warsmash.parsers.fdf.datamodel.FrameDefinition;
 import com.etheller.warsmash.parsers.fdf.datamodel.FrameTemplateEnvironment;
 
 public class Main {
-	private static final Logger LOGGER = LogManager.getLogger(Main.class);
+	static final Logger LOGGER = LogManager.getLogger(Main.class);
 
-	public static final boolean REPORT_SYNTAX_ERRORS = true;
+	static final boolean REPORT_SYNTAX_ERRORS = true;
 
 	public static void main(final String[] args) {
 		if (args.length < 1) {
@@ -21,22 +21,7 @@ public class Main {
 			return;
 		}
 		try {
-			final BaseErrorListener errorListener = new BaseErrorListener() {
-				@Override
-				public void syntaxError(final Recognizer<?, ?> recognizer, final Object offendingSymbol, final int line,
-						final int charPositionInLine, final String msg, final RecognitionException e) {
-					if (!REPORT_SYNTAX_ERRORS) {
-						return;
-					}
-
-					String sourceName = recognizer.getInputStream().getSourceName();
-					if (!sourceName.isEmpty()) {
-						sourceName = String.format("%s:%d:%d: ", sourceName, line, charPositionInLine);
-					}
-
-					LOGGER.error(sourceName + "line " + line + ":" + charPositionInLine + " " + msg);
-				}
-			};
+			final BaseErrorListener errorListener = new MainAnon901();
 			final FrameTemplateEnvironment templates = new FrameTemplateEnvironment();
 			final TestFDFParserBuilder testFDFParserBuilder = new TestFDFParserBuilder(errorListener);
 			final FrameDefinitionVisitor fdfVisitor = new FrameDefinitionVisitor(templates, testFDFParserBuilder);

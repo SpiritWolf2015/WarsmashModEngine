@@ -62,7 +62,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 
 	private static final boolean ENABLE_AUDIO = true;
 	private DataSource codebase;
-	private MdxViewer viewer;
+	MdxViewer viewer;
 	private MdxModel model;
 	private CameraManager cameraManager;
 	private final Rectangle tempRect = new Rectangle();
@@ -78,7 +78,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 	private Texture solidGreenTexture;
 	private TestUI menuUI;
 	private final WarsmashGdxMultiScreenGame game;
-	private Music currentMusic;
+	Music currentMusic;
 	private boolean hasPlayedStandHack = false;
 	private boolean loaded = false;
 	private final String finalFileToLoad;
@@ -167,36 +167,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 			}
 
 			this.menuUI = new TestUI(this.viewer.dataSource, this.uiViewport, this.uiScene, this.viewer, this.game,
-					this, this.warsmashIni, new RootFrameListener() {
-						@Override
-						public void onCreate(final GameUI rootFrame) {
-//						WarsmashGdxMapGame.this.viewer.setGameUI(rootFrame);
-
-							if (WarsmashConstants.ENABLE_MUSIC) {
-								final String musicField = rootFrame.getSkinField("GlueMusic");
-								final String[] musics = musicField.split(";");
-								String musicPath = musics[(int) (Math.random() * musics.length)];
-								if (musicSLK.get(musicPath) != null) {
-									musicPath = musicSLK.get(musicPath).getField("FileNames");
-								}
-								final String[] moreSplitMusics = musicPath.split(",");
-								final String finalMusicPath = moreSplitMusics[(int) (Math.random()
-										* moreSplitMusics.length)];
-								final Music music = Gdx.audio.newMusic(new DataSourceFileHandle(
-										WarsmashGdxFDFTestRenderScreen.this.viewer.dataSource, finalMusicPath));
-//							music.setVolume(0.2f);
-								music.setLooping(true);
-								music.play();
-								WarsmashGdxFDFTestRenderScreen.this.currentMusic = music;
-							}
-
-							WarsmashGdxFDFTestRenderScreen.this.singleModelScene(
-									WarsmashGdxFDFTestRenderScreen.this.scene,
-									rootFrame.getSkinField("GlueSpriteLayerBackground"), "Stand");
-							WarsmashGdxFDFTestRenderScreen.this.modelCamera = WarsmashGdxFDFTestRenderScreen.this.mainModel.cameras
-									.get(0);
-						}
-					}, this.finalFileToLoad);
+					this, this.warsmashIni, new WarsmashGdxFDFTestRenderScreenRootFrameListener(this, musicSLK), this.finalFileToLoad);
 
 			final ModelInstance libgdxContentInstance = new LibGDXContentLayerModel(null, this.viewer, "",
 					PathSolver.DEFAULT, "").addInstance();
@@ -247,13 +218,13 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 		this.uiScene.camera.ortho(uiSceneX, uiSceneWidth + uiSceneX, uiSceneY, uiSceneHeight + uiSceneY, -1024f, 1024);
 	}
 
-	private void makeDruidSquare(final Scene scene) {
+	void makeDruidSquare(final Scene scene) {
 		final MdxModel model2 = (MdxModel) this.viewer.load("units\\nightelf\\druidoftheclaw\\druidoftheclaw.mdx",
 				new SuffixPathSolver(), null);
 		makePerfectSquare(scene, model2, 15);
 	}
 
-	private void singleAcolyteScene(final Scene scene) {
+	void singleAcolyteScene(final Scene scene) {
 		final MdxModel model2 = (MdxModel) this.viewer.load("units\\undead\\acolyte\\acolyte.mdx", new SuffixPathSolver(), null);
 
 		final MdxComplexInstance instance3 = (MdxComplexInstance) model2.addInstance(0);
@@ -271,7 +242,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 		instance3.setSequenceLoopMode(SequenceLoopMode.ALWAYS_LOOP);
 	}
 
-	private void singleModelScene(final Scene scene, final String path, final String animName) {
+	void singleModelScene(final Scene scene, final String path, final String animName) {
 		final MdxModel model2 = War3MapViewer.loadModelMdx(this.viewer.dataSource, this.viewer, path, new SuffixPathSolver(), null);
 
 		final MdxComplexInstance instance3 = (MdxComplexInstance) model2.addInstance(0);
@@ -329,7 +300,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 
 	}
 
-	private void acolytesHarvestingScene(final Scene scene) {
+	void acolytesHarvestingScene(final Scene scene) {
 
 		final MdxModel acolyteModel = (MdxModel) this.viewer.load("units\\undead\\acolyte\\acolyte.mdx",
 				new SuffixPathSolver(), null);
@@ -378,7 +349,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 		mineInstance.setSequenceLoopMode(SequenceLoopMode.ALWAYS_LOOP);
 	}
 
-	private void acolytesHarvestingSceneJoke2(final Scene scene) {
+	void acolytesHarvestingSceneJoke2(final Scene scene) {
 
 		final MdxModel acolyteModel = (MdxModel) this.viewer.load("units\\undead\\acolyte\\acolyte.mdx",
 				new SuffixPathSolver(), null);
@@ -439,7 +410,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 		mineInstance2.setSequenceLoopMode(SequenceLoopMode.ALWAYS_LOOP);
 	}
 
-	private void makeFourHundred(final Scene scene, final MdxModel model2) {
+	void makeFourHundred(final Scene scene, final MdxModel model2) {
 		for (int i = 0; i < 400; i++) {
 			final MdxComplexInstance instance3 = (MdxComplexInstance) model2.addInstance(0);
 			instance3.localLocation.x = ((i % 20) - 10) * 128;
@@ -454,7 +425,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 		}
 	}
 
-	private void makePerfectSquare(final Scene scene, final MdxModel model2, final int n) {
+	void makePerfectSquare(final Scene scene, final MdxModel model2, final int n) {
 		final int n2 = n * n;
 		for (int i = 0; i < n2; i++) {
 			final MdxComplexInstance instance3 = (MdxComplexInstance) model2.addInstance(0);
@@ -476,12 +447,12 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 
 	private final int frame = 0;
 	private MdxComplexInstance mainInstance;
-	private MdxModel mainModel;
-	private com.etheller.warsmash.viewer5.handlers.mdx.Camera modelCamera;
+	MdxModel mainModel;
+	com.etheller.warsmash.viewer5.handlers.mdx.Camera modelCamera;
 	private final float[] cameraPositionTemp = new float[3];
 	private final float[] cameraTargetTemp = new float[3];
 	private final boolean firstFrame = true;
-	private Scene scene;
+	Scene scene;
 
 	@Override
 	public void render(final float delta) {
@@ -565,7 +536,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 		// The right mouse button allows to move the camera and the point it's looking
 		// at on the XY plane.
 		// Scrolling zooms in and out.
-		private void setupCamera(final Scene scene) {
+		void setupCamera(final Scene scene) {
 			this.canvas = scene.viewer.canvas;
 			this.camera = scene.camera;
 			this.moveSpeed = 2;

@@ -88,17 +88,7 @@ public final class SeekableFlacPlayerGui {
 		// Create GUI object, event handler, communication object
 		final double[] seekRequest = {-1};
 		AudioPlayerGui gui = new AudioPlayerGui("FLAC Player");
-		gui.listener = new AudioPlayerGui.Listener() {
-			public void seekRequested(double t) {
-				synchronized(seekRequest) {
-					seekRequest[0] = t;
-					seekRequest.notify();
-				}
-			}
-			public void windowClosing() {
-				System.exit(0);
-			}
-		};
+		gui.listener = new SeekableFlacPlayerGuiAnon701(seekRequest);
 		
 		/*-- Audio player loop --*/
 		
@@ -160,7 +150,7 @@ public final class SeekableFlacPlayerGui {
 	
 	/*---- User interface classes ----*/
 	
-	private static final class AudioPlayerGui {
+	static final class AudioPlayerGui {
 		
 		/*-- Fields --*/
 		
@@ -177,30 +167,14 @@ public final class SeekableFlacPlayerGui {
 			sliderUi = new MetalSliderUI();
 			slider.setUI(sliderUi);
 			slider.setPreferredSize(new Dimension(800, 50));
-			slider.addMouseListener(new MouseAdapter() {
-				public void mousePressed(MouseEvent ev) {
-					moveSlider(ev);
-				}
-				public void mouseReleased(MouseEvent ev) {
-					moveSlider(ev);
-					listener.seekRequested((double)slider.getValue() / slider.getMaximum());
-				}
-			});
-			slider.addMouseMotionListener(new MouseMotionAdapter() {
-				public void mouseDragged(MouseEvent ev) {
-					moveSlider(ev);
-				}
-			});
+			slider.addMouseListener(new SeekableFlacPlayerGuiAnon904(this, listener, slider));
+			slider.addMouseMotionListener(new SeekableFlacPlayerGuiAnon903(this));
 			
 			// Create and configure frame (window)
 			JFrame frame = new JFrame(windowTitle);
 			frame.add(slider);
 			frame.pack();
-			frame.addWindowListener(new WindowAdapter() {
-				public void windowClosing(WindowEvent ev) {
-					listener.windowClosing();
-				}
-			});
+			frame.addWindowListener(new SeekableFlacPlayerGuiAnon902(listener));
 			frame.setResizable(false);
 			frame.setVisible(true);
 		}
@@ -212,16 +186,11 @@ public final class SeekableFlacPlayerGui {
 			if (Double.isNaN(t))
 				return;
 			final double val = Math.max(Math.min(t, 1), 0);
-			SwingUtilities.invokeLater(new Runnable() {
-				public void run() {
-					if (!slider.getValueIsAdjusting())
-						slider.setValue((int)Math.round(val * slider.getMaximum()));
-				}
-			});
+			SwingUtilities.invokeLater(new SeekableFlacPlayerGuiAnon901(slider, val));
 		}
 		
 		
-		private void moveSlider(MouseEvent ev) {
+		void moveSlider(MouseEvent ev) {
 			slider.setValue(sliderUi.valueForXPosition(ev.getX()));
 		}
 		

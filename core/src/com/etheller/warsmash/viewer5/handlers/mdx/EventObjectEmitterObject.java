@@ -39,14 +39,7 @@ public class EventObjectEmitterObject extends GenericObject implements EmitterOb
 
 		@Override
 		public Object call(final InputStream data) {
-			final FileHandle temp = new FileHandle(this.filename) {
-				@Override
-				public InputStream read() {
-					return data;
-				}
-
-				;
-			};
+			final FileHandle temp = new EventObjectEmitterObjectFileHandle(data, this.filename);
 			if (data != null) {
 				return Gdx.audio.newSound(temp);
 			}
@@ -57,30 +50,7 @@ public class EventObjectEmitterObject extends GenericObject implements EmitterOb
 		}
 	}
 
-	private static final LoadGenericCallback mappedDataCallback = new LoadGenericCallback() {
-
-		@Override
-		public Object call(final InputStream data) {
-			if (data == null) {
-				return new MappedData();
-			}
-			final StringBuilder stringBuilder = new StringBuilder();
-			try (BufferedReader reader = new BufferedReader(new InputStreamReader(data, "utf-8"))) {
-				String line;
-				while ((line = reader.readLine()) != null) {
-					stringBuilder.append(line);
-					stringBuilder.append("\n");
-				}
-			}
-			catch (final UnsupportedEncodingException e) {
-				throw new RuntimeException(e);
-			}
-			catch (final IOException e) {
-				throw new RuntimeException(e);
-			}
-			return new MappedData(stringBuilder.toString());
-		}
-	};
+	private static final LoadGenericCallback mappedDataCallback = new EventObjectEmitterObjectAnon201();
 
 	private int geometryEmitterType = -1;
 	public final String type;

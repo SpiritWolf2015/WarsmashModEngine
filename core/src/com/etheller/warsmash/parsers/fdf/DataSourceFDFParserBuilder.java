@@ -17,7 +17,7 @@ import com.etheller.warsmash.fdfparser.FDFParser;
 import com.etheller.warsmash.fdfparser.FDFParserBuilder;
 
 public class DataSourceFDFParserBuilder implements FDFParserBuilder {
-	private static final Logger LOGGER = LogManager.getLogger(DataSourceFDFParserBuilder.class);
+	static final Logger LOGGER = LogManager.getLogger(DataSourceFDFParserBuilder.class);
 
 	private final DataSource dataSource;
 
@@ -35,18 +35,7 @@ public class DataSourceFDFParserBuilder implements FDFParserBuilder {
 			throw new RuntimeException(e);
 		}
 		final FDFParser fdfParser = new FDFParser(new CommonTokenStream(lexer));
-		final BaseErrorListener errorListener = new BaseErrorListener() {
-			@Override
-			public void syntaxError(final Recognizer<?, ?> recognizer, final Object offendingSymbol, final int line,
-					final int charPositionInLine, final String msg, final RecognitionException e) {
-				String sourceName = path;
-				if (!sourceName.isEmpty()) {
-					sourceName = String.format("%s:%d:%d: ", sourceName, line, charPositionInLine);
-				}
-
-				LOGGER.error(sourceName + "line " + line + ":" + charPositionInLine + " " + msg);
-			}
-		};
+		final BaseErrorListener errorListener = new DataSourceFDFParserBuilderAnon901(this, path);
 		fdfParser.addErrorListener(errorListener);
 		return fdfParser;
 	}

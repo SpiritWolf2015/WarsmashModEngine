@@ -28,32 +28,7 @@ public class ABCallbackGetNearestCorpseInRangeOfUnit extends ABUnitCallback {
 		
 		recycleRect.set(originUnitTarget.getX() - rangeVal, originUnitTarget.getY() - rangeVal, rangeVal * 2,
 				rangeVal * 2);
-		game.getWorldCollision().enumCorpsesInRect(recycleRect, new CUnitEnumFunction() {
-			@Override
-			public boolean call(final CUnit enumUnit) {
-				if (originUnitTarget.canReach(enumUnit, rangeVal)) {
-					double dist = originUnitTarget.distance(enumUnit);
-					if (ur.getUnit() == null || ur.getRange() > dist) {
-						if (conditions != null) {
-							boolean result = true;
-							localStore.put(ABLocalStoreKeys.MATCHINGUNIT+castId, enumUnit);
-							for (ABCondition condition : conditions) {
-								result = result && condition.evaluate(game, caster, localStore, castId);
-							}
-							localStore.remove(ABLocalStoreKeys.MATCHINGUNIT+castId);
-							if (result) {
-								ur.setRange(dist);
-								ur.setUnit(enumUnit);
-							}
-						} else {
-							ur.setRange(dist);
-							ur.setUnit(enumUnit);
-						}
-					}
-				}
-				return false;
-			}
-		});
+		game.getWorldCollision().enumCorpsesInRect(recycleRect, new ABCallbackGetNearestCorpseInRangeOfUnitAnon201(this, castId, caster, game, localStore, originUnitTarget, rangeVal, ur, this.conditions));
 		return ur.getUnit();
 	}
 

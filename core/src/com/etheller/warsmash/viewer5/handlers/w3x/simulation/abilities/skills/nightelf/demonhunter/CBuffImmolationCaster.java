@@ -19,7 +19,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityTargetC
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.SimulationRenderComponent;
 
 public class CBuffImmolationCaster extends AbstractCBuff {
-	private final CAbilityImmolation abilityImmolation;
+	final CAbilityImmolation abilityImmolation;
 	private SimulationRenderComponent fx;
 	private int nextDamageTick;
 	private final Rectangle recycleRect = new Rectangle();
@@ -49,19 +49,7 @@ public class CBuffImmolationCaster extends AbstractCBuff {
 			this.nextDamageTick = currentTick + delayTicks;
 			this.recycleRect.set(caster.getX() - areaOfEffect, caster.getY() - areaOfEffect, areaOfEffect * 2,
 					areaOfEffect * 2);
-			game.getWorldCollision().enumUnitsInRect(this.recycleRect, new CUnitEnumFunction() {
-				@Override
-				public boolean call(final CUnit enumUnit) {
-					if (caster.canReach(enumUnit, areaOfEffect) && enumUnit.canBeTargetedBy(game, caster,
-							CBuffImmolationCaster.this.abilityImmolation.getTargetsAllowed())) {
-						enumUnit.damage(game, caster, false, true, CAttackType.SPELLS, CDamageType.FIRE, CWeaponSoundTypeJass.WHOKNOWS.name(),
-								CBuffImmolationCaster.this.abilityImmolation.getDamagePerInterval());
-						game.createPersistentSpellEffectOnUnit(enumUnit, CBuffImmolationCaster.this.abilityImmolation.getBuffId(),
-								CEffectType.SPECIAL, 0).remove();
-					}
-					return false;
-				}
-			});
+			game.getWorldCollision().enumUnitsInRect(this.recycleRect, new CBuffImmolationCasterAnon201(CBuffImmolationCaster.this, areaOfEffect, caster, game));
 		}
 	}
 

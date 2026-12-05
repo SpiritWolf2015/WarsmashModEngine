@@ -23,11 +23,11 @@ import net.warsmash.uberserver.TCPGamingNetworkServerToClientParser;
 public class GamingNetworkConnectionImpl implements GamingNetworkConnection {
 	static final Logger LOGGER = LogManager.getLogger(GamingNetworkConnectionImpl.class);
 
-	private WritableOutput tcpChannel = null;
+	WritableOutput tcpChannel = null;
 	final SelectableChannelOpener selectableChannelOpener;
 	private Thread networkThread;
 	private final GamingNetworkServerToClientNotifier notifier;
-	private GamingNetworkClientToServerWriter gamingNetworkClientToServerWriter;
+	GamingNetworkClientToServerWriter gamingNetworkClientToServerWriter;
 	private final String gateway;
 
 	public GamingNetworkConnectionImpl(final String gateway) {
@@ -41,14 +41,7 @@ public class GamingNetworkConnectionImpl implements GamingNetworkConnection {
 		// would be called and try to call "close()" on an already closed "tcpChannel"
 		// and crash.
 		this.notifier
-				.addSubscriber(new GamingNetworkServerToClientListener.GamingNetworkServerToClientListenerAdapter() {
-					@Override
-					public void disconnected() {
-						GamingNetworkConnectionImpl.this.tcpChannel = null;
-						GamingNetworkConnectionImpl.this.gamingNetworkClientToServerWriter = null;
-						stop();
-					}
-				});
+				.addSubscriber(new GamingNetworkConnectionImplAnon201(this));
 	}
 
 	public void start() {

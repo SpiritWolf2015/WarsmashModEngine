@@ -34,18 +34,10 @@ public abstract class AbstractWorldEditorPanel extends JPanel {
 		makeButton(worldEditArt, worldEditorData, toolBar, "newMap", "ToolBarIcon_New", "WESTRING_TOOLBAR_NEW");
 		final JButton openButton = makeButton(worldEditArt, worldEditorData, toolBar, "openMap", "ToolBarIcon_Open",
 				"WESTRING_TOOLBAR_OPEN");
-		openButton.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(final ActionEvent e) {
-			}
-		});
+		openButton.addActionListener(new AbstractWorldEditorPanelAnon903(this));
 		final JButton saveButton = makeButton(worldEditArt, worldEditorData, toolBar, "saveMap", "ToolBarIcon_Save",
 				"WESTRING_TOOLBAR_SAVE");
-		saveButton.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(final ActionEvent e) {
-			}
-		});
+		saveButton.addActionListener(new AbstractWorldEditorPanelAnon902(this));
 		toolBar.add(Box.createHorizontalStrut(8));
 		final TransferActionListener transferActionListener = new TransferActionListener();
 		copyButton = makeButton(worldEditArt, worldEditorData, toolBar, "copy", "ToolBarIcon_Copy",
@@ -90,11 +82,7 @@ public abstract class AbstractWorldEditorPanel extends JPanel {
 		toolBar.add(Box.createHorizontalStrut(8));
 		makeButton(worldEditorData, toolBar, "testMap",
 				new ImageIcon(IconUtils.worldEditStyleIcon(worldEditArt.getIcon("ToolBarIcon_TestMap").getImage())),
-				"WESTRING_TOOLBAR_TESTMAP").addActionListener(new ActionListener() {
-					@Override
-					public void actionPerformed(final ActionEvent e) {
-					}
-				});
+				"WESTRING_TOOLBAR_TESTMAP").addActionListener(new AbstractWorldEditorPanelAnon901(this));
 		;
 		return toolBar;
 	}

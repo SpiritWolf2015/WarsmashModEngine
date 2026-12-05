@@ -16,18 +16,13 @@ import java.util.function.Consumer;
 public class FolderDataSource implements DataSource {
 
 	private final Path folderPath;
-	private final Set<String> listfile;
+	final Set<String> listfile;
 
 	public FolderDataSource(final Path folderPath) {
 		this.folderPath = folderPath;
 		this.listfile = new HashSet<>();
 		try {
-			Files.walk(folderPath).filter(new RegularFileFilter()).forEach(new Consumer<Path>() {
-				@Override
-				public void accept(final Path t) {
-					FolderDataSource.this.listfile.add(folderPath.relativize(t).toString());
-				}
-			});
+			Files.walk(folderPath).filter(new RegularFileFilter()).forEach(new FolderDataSourceAnon901(FolderDataSource.this, folderPath));
 		}
 		catch (final IOException e) {
 			throw new RuntimeException(e);

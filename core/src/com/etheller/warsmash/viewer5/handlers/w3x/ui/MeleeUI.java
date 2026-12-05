@@ -233,7 +233,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 	private final Scene uiScene;
 	private final Scene portraitScene;
 	private final GameCameraManager cameraManager;
-	private final War3MapViewer war3MapViewer;
+	final War3MapViewer war3MapViewer;
 	private final RootFrameListener rootFrameListener;
 	private GameUI rootFrame;
 	private UIFrame consoleUI;
@@ -313,7 +313,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 
 	private final CommandCardIcon[][] commandCard = new CommandCardIcon[COMMAND_CARD_HEIGHT][COMMAND_CARD_WIDTH];
 
-	private RenderUnit selectedUnit;
+	RenderUnit selectedUnit;
 	private final List<Integer> subMenuOrderIdStack = new ArrayList<>();
 
 	// TODO remove this & replace with FDF
@@ -321,7 +321,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 	private UIFrame inventoryCover;
 	private SpriteFrame cursorFrame;
 	private MeleeUIMinimap meleeUIMinimap;
-	private final CPlayerUnitOrderListener unitOrderListener;
+	final CPlayerUnitOrderListener unitOrderListener;
 	private StringFrame errorMessageFrame;
 	private final ArrayDeque<GameMessage> gameMessages = new ArrayDeque<>();
 	private long lastErrorMessageExpireTime;
@@ -329,7 +329,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 
 	private MenuCursorState cursorState;
 	private Color cursorColor;
-	private CAbilityView activeCommand;
+	CAbilityView activeCommand;
 	private int activeCommandOrderId;
 	private RenderUnit activeCommandUnit;
 	private MdxComplexInstance cursorModelInstance = null;
@@ -361,9 +361,9 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 	private MeleeUIAbilityActivationReceiver meleeUIAbilityActivationReceiver;
 	private MdxModel waypointModel;
 	private final List<MdxComplexInstance> waypointModelInstances = new ArrayList<>();
-	private List<RenderUnit> selectedUnits = Collections.emptyList();
-	private Set<RenderUnit> dragSelectPreviewUnits = new HashSet<>();
-	private Set<RenderUnit> dragSelectPreviewUnitsUpcoming = new HashSet<>();
+	List<RenderUnit> selectedUnits = Collections.emptyList();
+	Set<RenderUnit> dragSelectPreviewUnits = new HashSet<>();
+	Set<RenderUnit> dragSelectPreviewUnitsUpcoming = new HashSet<>();
 	private final FreeTypeFontParameter textTagFontParam = new FreeTypeFontParameter();
 	private SetPoint uberTipNoResourcesSetPoint;
 	private SetPoint uberTipWithResourcesSetPoint;
@@ -869,71 +869,8 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 										- (this.frontQueueIconWidth * 1.5f * (i / halfSelectionMaxSize))));
 			}
 		}
-		this.cargoClickListener = new MultiSelectionIconListener() {
-			@Override
-			public void multiSelectIconRelease(final int index) {
-
-			}
-
-			@Override
-			public void multiSelectIconPress(final int index) {
-
-			}
-
-			@Override
-			public void multiSelectIconClicked(final int index) {
-				if (MeleeUI.this.selectedUnit != null) {
-					final CUnit simulationUnit = MeleeUI.this.selectedUnit.getSimulationUnit();
-					final CAbilityCargoHold cargoData = simulationUnit.getCargoData();
-					if (cargoData != null) {
-						final CUnit unitInside = cargoData.getUnit(index);
-						if ((index >= 0) && (index < cargoData.getCargoCount())) {
-							final BooleanAbilityActivationReceiver activationReceiver = BooleanAbilityActivationReceiver.INSTANCE;
-							final CSimulation simulation = MeleeUI.this.war3MapViewer.simulation;
-							cargoData.checkCanUse(simulation, simulationUnit, OrderIds.unload, activationReceiver);
-							if (activationReceiver.isOk()) {
-								final CWidgetAbilityTargetCheckReceiver targetCheckReceiver = CWidgetAbilityTargetCheckReceiver.INSTANCE;
-								cargoData.checkCanTarget(simulation, simulationUnit, OrderIds.unload, unitInside,
-										targetCheckReceiver.reset());
-								if (targetCheckReceiver.getTarget() != null) {
-									final CPlayer player = simulation.getPlayer(simulationUnit.getPlayerIndex());
-									MeleeUI.this.unitOrderListener.issueTargetOrder(simulationUnit.getHandleId(),
-											cargoData.getHandleId(), OrderIds.unload,
-											targetCheckReceiver.getTarget().getHandleId(), false);
-								}
-							}
-						}
-					}
-				}
-			}
-		};
-		this.multiSelectClickListener = new MultiSelectionIconListener() {
-			@Override
-			public void multiSelectIconClicked(final int index) {
-				if (index < MeleeUI.this.selectedUnits.size()) {
-					final RenderUnit clickUnit = MeleeUI.this.selectedUnits.get(index);
-					if (MeleeUI.this.activeCommand != null) {
-						useActiveCommandOnUnit(isShiftDown(), clickUnit);
-					}
-					else if (clickUnit == MeleeUI.this.selectedUnit) {
-						final List<RenderWidget> newSelection = Arrays.asList(MeleeUI.this.selectedUnit);
-						selectWidgets(newSelection);
-						MeleeUI.this.war3MapViewer.doSelectUnit(newSelection);
-					}
-					else {
-						selectUnit(clickUnit);
-					}
-				}
-			}
-
-			@Override
-			public void multiSelectIconPress(final int index) {
-			}
-
-			@Override
-			public void multiSelectIconRelease(final int index) {
-			}
-		};
+		this.cargoClickListener = new MeleeUIAnon702(this);
+		this.multiSelectClickListener = new MeleeUIAnon701(this);
 		for (int i = 0; i < this.selectedUnitFrames.length; i++) {
 			this.selectedUnitFrames[i] = new MultiSelectionIcon("SmashMultiSelectUnitIcon", this.smashSimpleInfoPanel,
 					this.multiSelectClickListener, i);
@@ -1614,25 +1551,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 			final float maxDragY = Math.max(this.lastMouseClickLocation.y, this.lastMouseDragStart.y);
 			this.tempRect.set(minDragX, minDragY, maxDragX - minDragX, maxDragY - minDragY);
 			this.dragSelectPreviewUnitsUpcoming.clear();
-			this.war3MapViewer.simulation.getWorldCollision().enumUnitsInRect(this.tempRect, new CUnitEnumFunction() {
-				@Override
-				public boolean call(final CUnit unit) {
-					final RenderUnit renderUnit = MeleeUI.this.war3MapViewer.getRenderPeer(unit);
-					if (!unit.isDead()
-							&& renderUnit.isSelectable(MeleeUI.this.war3MapViewer.simulation,
-									MeleeUI.this.war3MapViewer.getLocalPlayerIndex())
-							&& MeleeUI.this.dragSelectPreviewUnitsUpcoming.add(renderUnit)) {
-						final SimpleStatusBarFrame simpleStatusBarFrame = getHpBar();
-						if (!unit.isInvulnerable()) {
-							positionHealthBar(simpleStatusBarFrame, renderUnit, 1.0f);
-						}
-						if (!MeleeUI.this.dragSelectPreviewUnits.contains(renderUnit)) {
-							MeleeUI.this.war3MapViewer.showUnitMouseOverHighlight(renderUnit);
-						}
-					}
-					return false;
-				}
-			});
+			this.war3MapViewer.simulation.getWorldCollision().enumUnitsInRect(this.tempRect, new MeleeUIAnon202(MeleeUI.this));
 			for (final RenderUnit unit : this.dragSelectPreviewUnits) {
 				if (!this.dragSelectPreviewUnitsUpcoming.contains(unit)) {
 					this.war3MapViewer.clearUnitMouseOverHighlight(unit);
@@ -1878,7 +1797,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		return null;
 	}
 
-	private void positionHealthBar(final SimpleStatusBarFrame simpleStatusBarFrame, final RenderWidget unit,
+	void positionHealthBar(final SimpleStatusBarFrame simpleStatusBarFrame, final RenderWidget unit,
 			final float alpha) {
 		simpleStatusBarFrame.setVisible(true);
 		clickLocationTemp.x = unit.getX();
@@ -1935,7 +1854,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		simpleStatusBarFrame.positionBounds(this.rootFrame, this.uiViewport);
 	}
 
-	private SimpleStatusBarFrame getHpBar() {
+	SimpleStatusBarFrame getHpBar() {
 		final SimpleStatusBarFrame simpleStatusBarFrame;
 		if (this.hpBarFrameIndex >= this.hpBarFrames.size()) {
 			simpleStatusBarFrame = new SimpleStatusBarFrame("SmashHpBar" + this.hpBarFrameIndex, this.rootFrame, true,
@@ -4318,7 +4237,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		}
 	}
 
-	private void useActiveCommandOnUnit(final boolean shiftDown, final RenderWidget rayPickUnit) {
+	void useActiveCommandOnUnit(final boolean shiftDown, final RenderWidget rayPickUnit) {
 		if (this.draggingItem != null) {
 			this.unitOrderListener.issueDropItemAtTargetOrder(this.activeCommandUnit.getSimulationUnit().getHandleId(),
 					this.activeCommand.getHandleId(), this.activeCommandOrderId, this.draggingItem.getHandleId(),
@@ -4413,7 +4332,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		}
 	}
 
-	private void selectWidgets(final List<RenderWidget> selectedUnits) {
+	void selectWidgets(final List<RenderWidget> selectedUnits) {
 		if ((selectedUnits.size() == 1) && (selectedUnits.get(0) instanceof RenderItem)) {
 			final RenderItem selectedItem = (RenderItem) selectedUnits.get(0);
 			selectItem(selectedItem);
@@ -4425,26 +4344,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 			return;
 		}
 		final List<RenderUnit> units = new ArrayList<>();
-		Collections.sort(selectedUnits, new Comparator<RenderWidget>() {
-			@Override
-			public int compare(final RenderWidget widget1, final RenderWidget widget2) {
-				final CUnitType unitType1 = ((RenderUnit) widget2).getSimulationUnit().getUnitType();
-				final CUnitType unitType2 = ((RenderUnit) widget1).getSimulationUnit().getUnitType();
-				final int prioSort = unitType1.getPriority() - unitType2.getPriority();
-				if (prioSort == 0) {
-					final int levelSort = unitType1.getLevel() - unitType2.getLevel();
-					if (levelSort == 0) {
-						return unitType1.getTypeId().getValue() - unitType2.getTypeId().getValue();
-					}
-					else {
-						return levelSort;
-					}
-				}
-				else {
-					return prioSort;
-				}
-			}
-		});
+		Collections.sort(selectedUnits, new MeleeUIAnon901(this));
 		for (final RenderWidget widget : selectedUnits) {
 			if (widget instanceof RenderUnit) {
 				units.add((RenderUnit) widget);
@@ -4649,19 +4549,10 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 			final RenderUnit mouseOverUnit) {
 		this.war3MapViewer.simulation.getWorldCollision().enumUnitsInRect(
 				new Rectangle(this.mouseOverUnit.getX() - 1024, this.mouseOverUnit.getY() - 1024, 2048, 2048),
-				new CUnitEnumFunction() {
-					@Override
-					public boolean call(final CUnit unit) {
-						if (unit.getUnitType() == mouseOverUnit.getSimulationUnit().getUnitType()) {
-							final RenderUnit renderPeer = MeleeUI.this.war3MapViewer.getRenderPeer(unit);
-							processClickSelect(unitList, shiftDown, renderPeer);
-						}
-						return false;
-					}
-				});
+				new MeleeUIAnon201(this, mouseOverUnit, shiftDown, unitList));
 	}
 
-	private void processClickSelect(final List<RenderWidget> unitList, final boolean shiftDown,
+	void processClickSelect(final List<RenderWidget> unitList, final boolean shiftDown,
 			final RenderWidget mouseOverUnit) {
 		if (shiftDown) {
 			if (this.selectedUnits.contains(mouseOverUnit)) {
@@ -4676,7 +4567,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		}
 	}
 
-	private static boolean isShiftDown() {
+	static boolean isShiftDown() {
 		return Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT) || Gdx.input.isKeyPressed(Input.Keys.SHIFT_RIGHT);
 	}
 

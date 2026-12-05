@@ -71,27 +71,7 @@ public class CAbilityDeathCoil extends CAbilityTargetSpellBase {
 	@Override
 	public boolean doEffect(final CSimulation simulation, final CUnit caster, final AbilityTarget target) {
 		simulation.createProjectile(caster, getAlias(), caster.getX(), caster.getY(), (float) caster.angleTo(target),
-				missileSpeed, projectilHomingEnabled, target, new CAbilityProjectileListener() {
-					@Override
-					public void onLaunch(final CSimulation game, CProjectile projectile, final AbilityTarget target) {
-
-					}
-
-					@Override
-					public void onHit(final CSimulation game, CProjectile projectile, final AbilityTarget abilTarget) {
-						final CUnit targetUnit = target.visit(AbilityTargetVisitor.UNIT);
-						if (targetUnit != null) {
-							if (!targetUnit.isUnitType(CUnitTypeJass.UNDEAD)) {
-								targetUnit.damage(simulation, caster, false, true, CAttackType.SPELLS, CDamageType.DEATH, null,
-										healAmount * .5f);
-							}
-							else {
-								targetUnit.heal(simulation, healAmount);
-							}
-							simulation.createPersistentSpellEffectOnUnit(targetUnit, getAlias(), CEffectType.SPECIAL, 0).remove();
-						}
-					}
-				});
+				missileSpeed, projectilHomingEnabled, target, new CAbilityDeathCoilAnon701(this, caster, healAmount, simulation, target));
 		return false;
 	}
 }

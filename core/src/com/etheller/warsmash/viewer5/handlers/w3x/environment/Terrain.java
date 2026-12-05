@@ -1259,20 +1259,7 @@ public class Terrain {
 			gl.glTexImage2D(GL30.GL_TEXTURE_2D, 0, GL30.GL_R8, columns, rows, 0, GL30.GL_RED, GL30.GL_UNSIGNED_BYTE,
 					RenderMathUtils.wrap(this.shadowData));
 		}
-		return new BuildingShadow() {
-			@Override
-			public void remove() {
-				shadowList.remove(shadowPositionArray);
-				reloadShadowDataToGPU();
-			}
-
-			@Override
-			public void move(final float x, final float y) {
-				shadowPositionArray[0] = x;
-				shadowPositionArray[1] = y;
-				reloadShadowDataToGPU();
-			}
-		};
+		return new TerrainAnon701(this, shadowList, shadowPositionArray);
 	}
 
 	public void blitShadowData(final int columns, final int rows, final float shadowX, final float shadowY,
@@ -1705,7 +1692,7 @@ public class Terrain {
 		return this.entireMapRectangle;
 	}
 
-	private void reloadShadowDataToGPU() {
+	void reloadShadowDataToGPU() {
 		final int columns = (Terrain.this.columns - 1) * 4;
 		final int rows = (Terrain.this.rows - 1) * 4;
 		reloadShadowData(Terrain.this.centerOffset, columns, rows);

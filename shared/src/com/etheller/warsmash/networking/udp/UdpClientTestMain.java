@@ -13,7 +13,7 @@ import net.warsmash.networking.udp.UdpClientListener;
 import net.warsmash.uberserver.GamingNetwork;
 
 public class UdpClientTestMain {
-	private static final Logger LOGGER = LogManager.getLogger(UdpClientTestMain.class);
+	static final Logger LOGGER = LogManager.getLogger(UdpClientTestMain.class);
 
 
 	static UdpClient warsmashUdpClient;
@@ -21,14 +21,7 @@ public class UdpClientTestMain {
 	public static void main(final String[] args) {
 		try {
 			warsmashUdpClient = new UdpClient(InetAddress.getLocalHost(), GamingNetwork.UDP_SINGLE_GAME_PORT,
-					new UdpClientListener() {
-						@Override
-						public void parse(final ByteBuffer buffer) {
-							LOGGER.info("got " + buffer.remaining() + " bytes, pos=" + buffer.position()
-									+ ", lim=" + buffer.limit());
-							LOGGER.info("got from server: " + buffer.getInt());
-						}
-					});
+					new UdpClientTestMainAnon201());
 			new Thread(warsmashUdpClient).start();
 
 			final ByteBuffer sendBuffer = ByteBuffer.allocate(1024);

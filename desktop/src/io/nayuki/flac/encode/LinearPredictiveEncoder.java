@@ -57,11 +57,7 @@ final class LinearPredictiveEncoder extends SubframeEncoder {
 				residues[i] = Math.abs(Math.round(enc.realCoefs[i] * scaler) - enc.realCoefs[i] * scaler);
 				indices[i] = i;
 			}
-			Arrays.sort(indices, new Comparator<Integer>() {
-				public int compare(Integer x, Integer y) {
-					return Double.compare(residues[y], residues[x]);
-				}
-			});
+			Arrays.sort(indices, new LinearPredictiveEncoderAnon901(residues));
 		} else
 			residues = null;
 		

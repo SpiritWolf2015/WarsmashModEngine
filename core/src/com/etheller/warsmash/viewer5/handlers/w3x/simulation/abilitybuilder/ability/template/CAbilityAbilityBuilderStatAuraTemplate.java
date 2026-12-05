@@ -289,18 +289,7 @@ public class CAbilityAbilityBuilderStatAuraTemplate extends AbilityGenericSingle
 		}
 		if (loopTick % ENTER_GROUP_TICKS == 0) {
 			recycleRect.set(unit.getX() - range, unit.getY() - range, range * 2, range * 2);
-			game.getWorldCollision().enumUnitsInRect(recycleRect, new CUnitEnumFunction() {
-				@Override
-				public boolean call(final CUnit enumUnit) {
-					if (unit.canReach(enumUnit, range) && enumUnit.canBeTargetedBy(game, unit, targetsAllowed)
-							&& !auraGroup.contains(enumUnit)
-							&& ((targetMelee && enumUnit.isUnitType(CUnitTypeJass.MELEE_ATTACKER)
-									|| (targetRange && enumUnit.isUnitType(CUnitTypeJass.RANGED_ATTACKER))))) {
-						addUnitToAura(game, enumUnit);
-					}
-					return false;
-				}
-			});
+			game.getWorldCollision().enumUnitsInRect(recycleRect, new CAbilityAbilityBuilderStatAuraTemplateAnon201(CAbilityAbilityBuilderStatAuraTemplate.this, auraGroup, game, range, targetMelee, targetRange, targetsAllowed, unit));
 		}
 		loopTick++;
 		loopTick = loopTick % (RESET_GROUP_TICKS);

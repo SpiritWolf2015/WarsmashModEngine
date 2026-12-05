@@ -154,12 +154,7 @@ public class ListBoxFrame extends ControlFrame implements ScrollBarFrame.ScrollB
 	}
 
 	public void sortItems() {
-		Collections.sort(this.listItems, new Comparator<AbstractListItemProperty>() {
-			@Override
-			public int compare(AbstractListItemProperty arg0, AbstractListItemProperty arg1) {
-				return arg0.compare(arg1);
-			}
-		});
+		Collections.sort(this.listItems, new ListBoxFrameAnon901(this));
 	}
 
 	public void setSelectedIndex(final int selectedIndex) {
@@ -379,10 +374,6 @@ public class ListBoxFrame extends ControlFrame implements ScrollBarFrame.ScrollB
 	public interface ListBoxSelelectionListener {
 		void onSelectionChanged(int newSelectedIndex, String newSelectedItem);
 
-		ListBoxSelelectionListener DO_NOTHING = new ListBoxSelelectionListener() {
-			@Override
-			public void onSelectionChanged(final int newSelectedIndex, final String newSelectedItem) {
-			}
-		};
+		ListBoxSelelectionListener DO_NOTHING = new ListBoxFrameAnon201();
 	}
 }

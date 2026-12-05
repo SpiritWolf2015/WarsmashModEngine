@@ -689,12 +689,7 @@ public final class GlobalScope {
 					"registerVariableEvent failed to find var with name: \"" + varName + "\"");
 		}
 		assignableGlobal.add(variableEvent);
-		return new RemovableTriggerEvent(trigger) {
-			@Override
-			public void remove() {
-				assignableGlobal.remove(variableEvent);
-			}
-		};
+		return new GlobalScopeAnon1301(this, trigger, assignableGlobal, variableEvent);
 	}
 
 	public void queueTrigger(final TriggerBooleanExpression filter, final TriggerExecutionScope filterScope,

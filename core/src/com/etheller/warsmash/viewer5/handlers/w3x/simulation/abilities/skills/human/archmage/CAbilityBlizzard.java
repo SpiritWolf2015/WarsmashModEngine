@@ -29,7 +29,7 @@ public class CAbilityBlizzard extends CAbilityPointTargetSpellBase {
 	private int shardCount;
 	private int waveCount;
 	private float waveDelay;
-	private float areaOfEffect;
+	float areaOfEffect;
 	private War3ID effectId;
 
 	private int currentWave;
@@ -82,17 +82,7 @@ public class CAbilityBlizzard extends CAbilityPointTargetSpellBase {
 				simulation.getWorldCollision()
 						.enumUnitsInRect(this.recycleRect.set(target.getX() - this.areaOfEffect,
 								target.getY() - this.areaOfEffect, this.areaOfEffect * 2, this.areaOfEffect * 2),
-								new CUnitEnumFunction() {
-									@Override
-									public boolean call(final CUnit possibleTarget) {
-										if (possibleTarget.canReach(target, CAbilityBlizzard.this.areaOfEffect)
-												&& possibleTarget.canBeTargetedBy(simulation, caster,
-														getTargetsAllowed())) {
-											damageTargets.add(possibleTarget);
-										}
-										return false;
-									}
-								});
+								new CAbilityBlizzardAnon201(CAbilityBlizzard.this, caster, damageTargets, simulation, target));
 				float damagePerTarget = this.damage;
 				if ((damagePerTarget * damageTargets.size()) > maximumDamagePerWave) {
 					damagePerTarget = maximumDamagePerWave / damageTargets.size();

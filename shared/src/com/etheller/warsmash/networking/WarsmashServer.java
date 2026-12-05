@@ -27,7 +27,7 @@ public class WarsmashServer implements ClientToServerListener {
 	private final Map<Long, Integer> sessionTokenToPermittedSlot;
 	private final Map<SocketAddress, Integer> clientToTurnFinished = new HashMap<>();
 	private final List<Runnable> turnActions = new ArrayList<>();
-	private final WarsmashServerWriter writer;
+	final WarsmashServerWriter writer;
 	private int currentTurnTick = MAGIC_DELAY_OFFSET;
 	private boolean gameStarted = false;
 	private long lastServerHeartbeatTime = 0;
@@ -100,14 +100,7 @@ public class WarsmashServer implements ClientToServerListener {
 		if (playerIndex == -1) {
 			return;
 		}
-		this.turnActions.add(new Runnable() {
-			@Override
-			public void run() {
-				WarsmashServer.this.writer.issueTargetOrder(playerIndex, unitHandleId, abilityHandleId, orderId,
-						targetHandleId, queue);
-				WarsmashServer.this.writer.send();
-			}
-		});
+		this.turnActions.add(new WarsmashServerAnon907(this, abilityHandleId, orderId, playerIndex, queue, targetHandleId, unitHandleId));
 	}
 
 	@Override
@@ -118,14 +111,7 @@ public class WarsmashServer implements ClientToServerListener {
 		if (playerIndex == -1) {
 			return;
 		}
-		this.turnActions.add(new Runnable() {
-			@Override
-			public void run() {
-				WarsmashServer.this.writer.issuePointOrder(playerIndex, unitHandleId, abilityHandleId, orderId, x, y,
-						queue);
-				WarsmashServer.this.writer.send();
-			}
-		});
+		this.turnActions.add(new WarsmashServerAnon906(this, abilityHandleId, orderId, playerIndex, queue, unitHandleId, x, y));
 	}
 
 	@Override
@@ -137,14 +123,7 @@ public class WarsmashServer implements ClientToServerListener {
 		if (playerIndex == -1) {
 			return;
 		}
-		this.turnActions.add(new Runnable() {
-			@Override
-			public void run() {
-				WarsmashServer.this.writer.issueDropItemAtPointOrder(playerIndex, unitHandleId, abilityHandleId,
-						orderId, targetHandleId, x, y, queue);
-				WarsmashServer.this.writer.send();
-			}
-		});
+		this.turnActions.add(new WarsmashServerAnon905(this, abilityHandleId, orderId, playerIndex, queue, targetHandleId, unitHandleId, x, y));
 	}
 
 	@Override
@@ -156,14 +135,7 @@ public class WarsmashServer implements ClientToServerListener {
 		if (playerIndex == -1) {
 			return;
 		}
-		this.turnActions.add(new Runnable() {
-			@Override
-			public void run() {
-				WarsmashServer.this.writer.issueDropItemAtTargetOrder(playerIndex, unitHandleId, abilityHandleId,
-						orderId, targetHandleId, targetHeroHandleId, queue);
-				WarsmashServer.this.writer.send();
-			}
-		});
+		this.turnActions.add(new WarsmashServerAnon904(this, abilityHandleId, orderId, playerIndex, queue, targetHandleId, targetHeroHandleId, unitHandleId));
 	}
 
 	@Override
@@ -174,14 +146,7 @@ public class WarsmashServer implements ClientToServerListener {
 		if (playerIndex == -1) {
 			return;
 		}
-		this.turnActions.add(new Runnable() {
-			@Override
-			public void run() {
-				WarsmashServer.this.writer.issueImmediateOrder(playerIndex, unitHandleId, abilityHandleId, orderId,
-						queue);
-				WarsmashServer.this.writer.send();
-			}
-		});
+		this.turnActions.add(new WarsmashServerAnon903(this, abilityHandleId, orderId, playerIndex, queue, unitHandleId));
 	}
 
 	@Override
@@ -192,13 +157,7 @@ public class WarsmashServer implements ClientToServerListener {
 		if (playerIndex == -1) {
 			return;
 		}
-		this.turnActions.add(new Runnable() {
-			@Override
-			public void run() {
-				WarsmashServer.this.writer.unitCancelTrainingItem(playerIndex, unitHandleId, cancelIndex);
-				WarsmashServer.this.writer.send();
-			}
-		});
+		this.turnActions.add(new WarsmashServerAnon902(this, cancelIndex, playerIndex, unitHandleId));
 	}
 
 	@Override
@@ -208,13 +167,7 @@ public class WarsmashServer implements ClientToServerListener {
 		if (playerIndex == -1) {
 			return;
 		}
-		this.turnActions.add(new Runnable() {
-			@Override
-			public void run() {
-				WarsmashServer.this.writer.issueGuiPlayerEvent(playerIndex, eventId);
-				WarsmashServer.this.writer.send();
-			}
-		});
+		this.turnActions.add(new WarsmashServerAnon901(this, eventId, playerIndex));
 	}
 
 	@Override

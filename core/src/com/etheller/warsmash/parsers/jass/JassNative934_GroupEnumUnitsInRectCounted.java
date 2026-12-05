@@ -272,23 +272,7 @@ public class JassNative934_GroupEnumUnitsInRectCounted implements JassFunction {
 								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
 						final Integer countLimit = arguments.get(3).visit(IntegerJassValueVisitor.getInstance());
 						outer.simulation.getWorldCollision().enumUnitsOrCorpsesInRect(rect,
-								new CUnitEnumFunction() {
-									int count = 0;
-
-									@Override
-									public boolean call(final CUnit unit) {
-										if ((filter == null) || filter.evaluate(globalScope,
-												CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-											// TODO the trigger scope for evaluation here might need to be a clean one?
-											group.add(unit);
-											this.count++;
-											if (this.count >= countLimit) {
-												return true;
-											}
-										}
-										return false;
-									}
-								});
+								new JassNative934_GroupEnumUnitsInRectCountedAnon701(this, filter, globalScope, group, triggerScope, countLimit));
 						return null;
 					
 	}

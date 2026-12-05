@@ -16,7 +16,7 @@ public class TerrainViewPanel extends JPanel {
 	private final War3MapW3e environmentFile;
 	private final Font baseFont;
 	private final Font biggerFont;
-	private int cliffMode = 0;
+	int cliffMode = 0;
 
 	public TerrainViewPanel(final War3MapW3e environmentFile) {
 		this.environmentFile = environmentFile;
@@ -24,33 +24,7 @@ public class TerrainViewPanel extends JPanel {
 				this.environmentFile.getCorners().length * 32)));
 		this.baseFont = getFont();
 		this.biggerFont = this.baseFont.deriveFont(24f);
-		addMouseListener(new MouseListener() {
-			@Override
-			public void mouseReleased(final MouseEvent e) {
-
-			}
-
-			@Override
-			public void mousePressed(final MouseEvent e) {
-				TerrainViewPanel.this.cliffMode = (TerrainViewPanel.this.cliffMode + 1) % 4;
-				repaint();
-			}
-
-			@Override
-			public void mouseExited(final MouseEvent e) {
-
-			}
-
-			@Override
-			public void mouseEntered(final MouseEvent e) {
-
-			}
-
-			@Override
-			public void mouseClicked(final MouseEvent e) {
-
-			}
-		});
+		addMouseListener(new TerrainViewPanelAnon901(this));
 	}
 
 	@Override

@@ -121,12 +121,7 @@ public class MenuFrame extends AbstractUIFrame {
 			add(menuItem);
 			lastChildFrame = childFrame;
 			final int childIndex = index;
-			childFrame.setOnClick(new Runnable() {
-				@Override
-				public void run() {
-					doClick(Input.Buttons.LEFT, childIndex);
-				}
-			});
+			childFrame.setOnClick(new MenuFrameAnon901(MenuFrame.this, childIndex));
 			index++;
 		}
 	}

@@ -31,15 +31,15 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxModel;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxSequence;
 
 public class AnimationControllerPanel extends JPanel implements YseraGUIListener {
-	private final WarsmashPreviewApplication previewApplication;
-	private final DefaultComboBoxModel<MdlxSequence> animations;
-	private final JComboBox<MdlxSequence> animationBox;
-	private MdlxModel model;
-	private JRadioButton defaultLoopButton;
-	private JRadioButton alwaysLoopButton;
-	private JRadioButton neverLoopButton;
-	private JSlider speedSlider;
-	private JLabel speedSliderLabel;
+	final WarsmashPreviewApplication previewApplication;
+	final DefaultComboBoxModel<MdlxSequence> animations;
+	final JComboBox<MdlxSequence> animationBox;
+	MdlxModel model;
+	JRadioButton defaultLoopButton;
+	JRadioButton alwaysLoopButton;
+	JRadioButton neverLoopButton;
+	JSlider speedSlider;
+	JLabel speedSliderLabel;
 
 	public AnimationControllerPanel(final WarsmashPreviewApplication previewApplication) {
 		this.previewApplication = previewApplication;
@@ -47,64 +47,17 @@ public class AnimationControllerPanel extends JPanel implements YseraGUIListener
 		this.animations = new DefaultComboBoxModel<>();
 		repopulateSequenceList();
 		this.animationBox = new JComboBox<>(this.animations);
-		this.animationBox.setRenderer(new BasicComboBoxRenderer() {
-			@Override
-			public Component getListCellRendererComponent(final JList list, final Object value, final int index,
-					final boolean isSelected, final boolean cellHasFocus) {
-				Object display = value == null ? "(Unanimated)" : ((MdlxSequence) value).getName();
-				if ((value != null) && (AnimationControllerPanel.this.model != null)) {
-					display = "(" + AnimationControllerPanel.this.model.getSequences().indexOf(value) + ") " + display;
-				}
-				return super.getListCellRendererComponent(list, display, index, isSelected, cellHasFocus);
-			}
-		});
-		this.animationBox.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(final ActionEvent e) {
-				update(true);
-			}
-		});
+		this.animationBox.setRenderer(new AnimationControllerPanelAnon907(this));
+		this.animationBox.addActionListener(new AnimationControllerPanelAnon906(this));
 		this.animationBox.setMaximumSize(new Dimension(99999999, 35));
 		this.animationBox.setFocusable(true);
-		this.animationBox.addMouseWheelListener(new MouseWheelListener() {
-			@Override
-			public void mouseWheelMoved(final MouseWheelEvent e) {
-				final int wheelRotation = e.getWheelRotation();
-				int previousSelectedIndex = AnimationControllerPanel.this.animationBox.getSelectedIndex();
-				if (previousSelectedIndex < 0) {
-					previousSelectedIndex = 0;
-				}
-				int newIndex = previousSelectedIndex + wheelRotation;
-				if (newIndex > (AnimationControllerPanel.this.animations.getSize() - 1)) {
-					newIndex = AnimationControllerPanel.this.animations.getSize() - 1;
-				}
-				else if (newIndex < 0) {
-					newIndex = 0;
-				}
-				if (newIndex != previousSelectedIndex) {
-					AnimationControllerPanel.this.animationBox.setSelectedIndex(newIndex);
-					// animationBox.setSelectedIndex(
-					// ((newIndex % animations.getSize()) + animations.getSize()) %
-					// animations.getSize());
-				}
-			}
-		});
+		this.animationBox.addMouseWheelListener(new AnimationControllerPanelAnon905(this));
 		this.speedSlider = new JSlider(0, 100, 50);
 		this.speedSliderLabel = new JLabel("Speed: 100%");
-		this.speedSlider.addChangeListener(new ChangeListener() {
-			@Override
-			public void stateChanged(final ChangeEvent e) {
-				update(false);
-			}
-		});
+		this.speedSlider.addChangeListener(new AnimationControllerPanelAnon904(this));
 
 		final JButton playAnimationButton = new JButton("Play Animation");
-		final ActionListener playAnimationActionListener = new ActionListener() {
-			@Override
-			public void actionPerformed(final ActionEvent e) {
-				update(true);
-			}
-		};
+		final ActionListener playAnimationActionListener = new AnimationControllerPanelAnon903(this);
 		playAnimationButton.addActionListener(playAnimationActionListener);
 
 		this.defaultLoopButton = new JRadioButton("Default Loop");
@@ -115,24 +68,14 @@ public class AnimationControllerPanel extends JPanel implements YseraGUIListener
 		buttonGroup.add(this.defaultLoopButton);
 		buttonGroup.add(this.alwaysLoopButton);
 		buttonGroup.add(this.neverLoopButton);
-		final ActionListener setLoopTypeActionListener = new ActionListener() {
-			@Override
-			public void actionPerformed(final ActionEvent e) {
-				update(true);
-			}
-		};
+		final ActionListener setLoopTypeActionListener = new AnimationControllerPanelAnon902(this);
 		this.defaultLoopButton.addActionListener(setLoopTypeActionListener);
 		this.alwaysLoopButton.addActionListener(setLoopTypeActionListener);
 		this.neverLoopButton.addActionListener(setLoopTypeActionListener);
 
 		final JLabel levelOfDetailLabel = new JLabel("Level of Detail");
 		final JSpinner levelOfDetailSpinner = new JSpinner(new SpinnerNumberModel(0, 0, 5, 1));
-		levelOfDetailSpinner.addChangeListener(new ChangeListener() {
-			@Override
-			public void stateChanged(final ChangeEvent e) {
-//				listener.setLevelOfDetail(((Number) levelOfDetailSpinner.getValue()).intValue());
-			}
-		});
+		levelOfDetailSpinner.addChangeListener(new AnimationControllerPanelAnon901(this));
 		levelOfDetailSpinner.setMaximumSize(new Dimension(99999, 25));
 		levelOfDetailLabel.setVisible(false);
 		levelOfDetailSpinner.setVisible(false);
@@ -161,7 +104,7 @@ public class AnimationControllerPanel extends JPanel implements YseraGUIListener
 		this.defaultLoopButton.doClick();
 	}
 
-	private void update(final boolean playSequence) {
+	void update(final boolean playSequence) {
 		SequenceLoopMode loopType;
 		if (this.defaultLoopButton.isSelected()) {
 			loopType = SequenceLoopMode.MODEL_LOOP;

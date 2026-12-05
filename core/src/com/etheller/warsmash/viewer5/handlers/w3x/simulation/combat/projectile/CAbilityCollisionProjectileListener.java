@@ -20,34 +20,5 @@ public interface CAbilityCollisionProjectileListener {
 	
 	void setCurrentLocation(AbilityPointTarget loc);
 
-	CAbilityCollisionProjectileListener DO_NOTHING = new CAbilityCollisionProjectileListener() {
-		@Override
-		public void onLaunch(CSimulation game, CProjectile projectile, AbilityTarget target) {
-		}
-
-		@Override
-		public void onPreHits(CSimulation game, CProjectile projectile, AbilityPointTarget loc) {
-		}
-
-		@Override
-		public void onHit(CSimulation game, CProjectile projectile, AbilityTarget target) {
-		}
-
-		@Override
-		public void setUnitTargets(int units) {
-		}
-
-		@Override
-		public void setDestructableTargets(int dests) {
-		}
-
-		@Override
-		public void setCurrentLocation(AbilityPointTarget loc) {
-		}
-
-		@Override
-		public boolean canHitTarget(CSimulation game, CWidget target) {
-			return false;
-		}
-	};
+	CAbilityCollisionProjectileListener DO_NOTHING = new CAbilityCollisionProjectileListenerAnon701();
 }

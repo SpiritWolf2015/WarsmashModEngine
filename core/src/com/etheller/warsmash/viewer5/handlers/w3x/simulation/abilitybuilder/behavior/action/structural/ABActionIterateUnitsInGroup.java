@@ -122,14 +122,7 @@ public class ABActionIterateUnitsInGroup implements ABAction {
 		else {
 			// else use ForGroup
 			final List<JassTextGeneratorStmt> modifiedActionList = new ArrayList<>(this.iterationActions);
-			modifiedActionList.add(0, new JassTextGeneratorCallStmt() {
-				@Override
-				public String generateJassEquivalent(final JassTextGenerator jassTextGenerator) {
-					return "SetLocalStoreUnitHandle(" + jassTextGenerator.getTriggerLocalStore()
-							+ ", AB_LOCAL_STORE_KEY_ENUMUNIT + I2S(" + jassTextGenerator.getCastId() + "), "
-							+ "GetEnumUnit()" + ")";
-				}
-			});
+			modifiedActionList.add(0, new ABActionIterateUnitsInGroupAnon201(ABActionIterateUnitsInGroup.this));
 			final String iterationActionsName = jassTextGenerator.createAnonymousFunction(modifiedActionList,
 					"UnitsInGroupEnumActions");
 

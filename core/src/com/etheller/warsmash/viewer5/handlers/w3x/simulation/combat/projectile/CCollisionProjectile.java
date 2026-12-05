@@ -115,26 +115,8 @@ public class CCollisionProjectile extends CProjectile {
 			if (provideCounts ) {
 				AtomicInteger destCount = new AtomicInteger(0);
 				AtomicInteger unitCount = new AtomicInteger(0);
-				game.getWorldCollision().enumDestructablesInRect(recycleRect, new CDestructableEnumFunction() {
-					@Override
-					public boolean call(CDestructable enumDestructable) {
-						if (hits < maxHits && collisions.get(enumDestructable.getHandleId(), 0) < maxHitsPerTarget
-								&& enumDestructable.distance(loc.getX(), loc.getY()) < collisionRadius && canHitTarget(game, enumDestructable)) {
-							destCount.incrementAndGet();
-						}
-						return false;
-					}
-				});
-				game.getWorldCollision().enumUnitsInRect(recycleRect, new CUnitEnumFunction() {
-					@Override
-					public boolean call(final CUnit enumUnit) {
-						if (hits < maxHits && collisions.get(enumUnit.getHandleId(), 0) < maxHitsPerTarget
-								&& enumUnit.canReach(loc, collisionRadius) && canHitTarget(game, enumUnit)) {
-							unitCount.incrementAndGet();
-						}
-						return false;
-					}
-				});
+				game.getWorldCollision().enumDestructablesInRect(recycleRect, new CCollisionProjectileAnon204(CCollisionProjectile.this, collisionRadius, collisions, destCount, game, hits, loc, maxHits, maxHitsPerTarget));
+				game.getWorldCollision().enumUnitsInRect(recycleRect, new CCollisionProjectileAnon203(CCollisionProjectile.this, collisionRadius, collisions, game, hits, loc, maxHits, maxHitsPerTarget, unitCount));
 				
 				this.projectileListener.setUnitTargets(unitCount.get());
 				this.projectileListener.setDestructableTargets(destCount.get());
@@ -143,34 +125,8 @@ public class CCollisionProjectile extends CProjectile {
 			this.projectileListener.onPreHits(game, this, loc);
 			
 			
-			game.getWorldCollision().enumDestructablesInRect(recycleRect, new CDestructableEnumFunction() {
-				@Override
-				public boolean call(CDestructable enumDestructable) {
-					if (hits < maxHits && collisions.get(enumDestructable.getHandleId(), 0) < maxHitsPerTarget
-							&& enumDestructable.distance(loc.getX(), loc.getY()) < collisionRadius && canHitTarget(game, enumDestructable)) {
-						onHitTarget(game, enumDestructable);
-						if (maxHits > 0) {
-							hits++;
-						}
-						collisions.put(enumDestructable.getHandleId(), collisions.get(enumDestructable.getHandleId(), 0) + 1);
-					}
-					return false;
-				}
-			});
-			game.getWorldCollision().enumUnitsInRect(recycleRect, new CUnitEnumFunction() {
-				@Override
-				public boolean call(final CUnit enumUnit) {
-					if (hits < maxHits && collisions.get(enumUnit.getHandleId(), 0) < maxHitsPerTarget
-							&& enumUnit.canReach(loc, collisionRadius) && canHitTarget(game, enumUnit)) {
-						onHitTarget(game, enumUnit);
-						if (maxHits > 0) {
-							hits++;
-						}
-						collisions.put(enumUnit.getHandleId(), collisions.get(enumUnit.getHandleId(), 0) + 1);
-					}
-					return false;
-				}
-			});
+			game.getWorldCollision().enumDestructablesInRect(recycleRect, new CCollisionProjectileAnon202(CCollisionProjectile.this, collisionRadius, collisions, game, hits, loc, maxHits, maxHitsPerTarget));
+			game.getWorldCollision().enumUnitsInRect(recycleRect, new CCollisionProjectileAnon201(CCollisionProjectile.this, collisionRadius, collisions, game, hits, loc, maxHits, maxHitsPerTarget));
 			this.nextCollisionTick = game.getGameTurnTick() + this.collisionInterval;
 		}
 		this.done |= hits >= maxHits;

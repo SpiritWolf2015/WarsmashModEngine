@@ -48,25 +48,7 @@ public class CAbilityThunderBolt extends CAbilityTargetSpellBase {
 		if (targetUnit != null) {
 			simulation.createProjectile(targetUnit, getAlias(), caster.getX(), caster.getY(),
 					(float) caster.angleTo(targetUnit), projectileSpeed, projectileHomingEnabled, targetUnit,
-					new CAbilityProjectileListener() {
-						@Override
-						public void onLaunch(final CSimulation game, CProjectile projectile, final AbilityTarget target) {
-
-						}
-
-						@Override
-						public void onHit(final CSimulation game, CProjectile projectile, final AbilityTarget target) {
-							final CUnit unitTarget = target.visit(AbilityTargetUnitVisitor.INSTANCE);
-							if (unitTarget != null) {
-								unitTarget.damage(game, caster, false, true, CAttackType.SPELLS, CDamageType.LIGHTNING,
-										CWeaponSoundTypeJass.WHOKNOWS.name(), damage);
-								if (!unitTarget.isDead()) {
-									unitTarget.add(game, new CBuffStun(game.getHandleIdAllocator().createId(),
-											getBuffId(), getDurationForTarget(unitTarget)));
-								}
-							}
-						}
-					});
+					new CAbilityThunderBoltAnon701(CAbilityThunderBolt.this, caster, damage));
 		}
 		return false;
 	}

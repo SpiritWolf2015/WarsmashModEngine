@@ -117,13 +117,13 @@ import net.warsmash.uberserver.LoginFailureReason;
 import net.warsmash.uberserver.ServerErrorMessageType;
 
 public class MenuUI {
-	private static final Logger LOGGER = LogManager.getLogger(MenuUI.class);
+	static final Logger LOGGER = LogManager.getLogger(MenuUI.class);
 
 	private static final Vector2 screenCoordsVector = new Vector2();
 	private static boolean ENABLE_NOT_YET_IMPLEMENTED_BUTTONS = false;
 
-	private final DataSource dataSource;
-	private final Scene uiScene;
+	final DataSource dataSource;
+	final Scene uiScene;
 	final Viewport uiViewport;
 	private final MdxViewer viewer;
 	private final RootFrameListener rootFrameListener;
@@ -141,7 +141,7 @@ public class MenuUI {
 	SpriteFrame glueSpriteLayerTopRight;
 
 	SpriteFrame glueSpriteLayerTopLeft;
-	private SpriteFrame glueSpriteLayerCenter;
+	SpriteFrame glueSpriteLayerCenter;
 
 	private WorldEditStrings worldEditStrings;
 
@@ -201,19 +201,19 @@ public class MenuUI {
 	UIFrame campaignSelectFrame;
 	private DataTable campaignStrings;
 	SpriteFrame campaignWarcraftIIILogo;
-	private final SingleModelScreen menuScreen;
+	final SingleModelScreen menuScreen;
 
-	private CampaignMenuData currentCampaign;
+	CampaignMenuData currentCampaign;
 	private String[] campaignList;
 	private CampaignMenuData[] campaignDatas;
 
 	// BattleNet
-	private BattleNetUI battleNetUI;
+	BattleNetUI battleNetUI;
 
 	private UnitSound mainMenuGlueScreenLoop;
 	GlueTextButtonFrame addProfileButton;
-	private GlueTextButtonFrame deleteProfileButton;
-	private GlueTextButtonFrame selectProfileButton;
+	GlueTextButtonFrame deleteProfileButton;
+	GlueTextButtonFrame selectProfileButton;
 	final PlayerProfileManager profileManager;
 	private StringFrame profileNameText;
 	private UIFrame confirmDialog;
@@ -230,7 +230,7 @@ public class MenuUI {
 	private LoadingMap loadingMap;
 	private SpriteFrame loadingBackground;
 	private boolean unifiedCampaignInfo = false;
-	private MapInfoPane skirmishMapInfoPane;
+	MapInfoPane skirmishMapInfoPane;
 	War3MapConfig currentMapConfig;
 	private final DataTable musicSLK;
 	private Music[] currentMusics;
@@ -238,10 +238,10 @@ public class MenuUI {
 	private boolean currentMusicRandomizeIndex;
 	final GamingNetworkConnection gamingNetworkConnection;
 	UIFrame battleNetConnectDialog;
-	private StringFrame battleNetConnectInfoText;
+	StringFrame battleNetConnectInfoText;
 	private GlueTextButtonFrame battleNetConnectCancelButton;
-	private DialogWar3 dialog;
-	private Task gameListQueryTask;
+	DialogWar3 dialog;
+	Task gameListQueryTask;
 	private boolean hideUI;
 	private final DataTable miscData;
 	private FogSettings menuFogSettings;
@@ -287,545 +287,7 @@ public class MenuUI {
 			this.menuFogSettings = FogSettings.parse(zFogElement, WarsmashConstants.GAME_VERSION);
 		}
 
-		gamingNetworkConnection.addListener(new GamingNetworkServerToClientListener() {
-			private boolean creatingGame = false;
-			private CurrentNetGameMapLookup currentNetGameMapLookup;
-			private long lastJoinGameChecksum;
-
-			@Override
-			public void disconnected() {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						LOGGER.error("Disconnected from server...");
-						MenuUI.this.battleNetConnectDialog.setVisible(false);
-						setMainMenuButtonsEnabled(true);
-						MenuUI.this.dialog.showError("ERROR_ID_DISCONNECT", null);
-
-						MenuUI.this.battleNetUI.hide();
-						playCurrentBattleNetGlueSpriteDeath();
-						MenuUI.this.glueSpriteLayerCenter.setSequence("Death");
-						MenuUI.this.menuState = MenuState.LEAVING_BATTLE_NET_FROM_LOGGED_IN;
-					}
-				});
-			}
-
-			@Override
-			public void loginOk(final long sessionToken, final String welcomeMessage) {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						MenuUI.this.battleNetUI.loginAccepted(sessionToken, welcomeMessage);
-						MenuUI.this.battleNetUI.getDoors().setSequence(PrimaryTag.DEATH, SequenceUtils.ALTERNATE);
-						MenuUI.this.menuState = MenuState.GOING_TO_BATTLE_NET_WELCOME;
-					}
-				});
-			}
-
-			@Override
-			public void loginFailed(final LoginFailureReason loginFailureReason) {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						String msg;
-												{
-							final Object _sw127 = loginFailureReason;
-								if ((((Enum<?>) _sw127).name().equals("INVALID_CREDENTIALS"))) {
-
-																msg = "ERROR_ID_BADPASSWORD";
-
-
-								}
-								else if ((((Enum<?>) _sw127).name().equals("UNKNOWN_USER"))) {
-
-																msg = "ERROR_ID_UNKNOWNACCOUNT";
-
-
-								}
-								else {
-
-																msg = "ERROR_ID_INVALIDPARAMS";
-
-
-								}
-						}
-						MenuUI.this.dialog.showError(msg, null);
-					}
-				});
-			}
-
-			@Override
-			public void joinedChannel(final String channelName) {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						MenuUI.this.battleNetUI.joinedChannel(channelName);
-						MenuUI.this.battleNetUI.hideCurrentScreen();
-						playCurrentBattleNetGlueSpriteDeath();
-						final boolean insideTopBarMode = isInsideTopBarMode();
-						if (!insideTopBarMode) {
-							MenuUI.this.menuState = MenuState.GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE;
-						}
-						else {
-							MenuUI.this.menuState = MenuState.GOING_TO_BATTLE_NET_CHAT_CHANNEL;
-						}
-					}
-				});
-			}
-
-			@Override
-			public void handshakeDenied(final HandshakeDeniedReason reason) {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						MenuUI.this.battleNetConnectDialog.setVisible(true);
-						String msg;
-												{
-							final Object _sw126 = reason;
-								if ((((Enum<?>) _sw126).name().equals("BAD_GAME_VERSION"))) {
-									 {
-																msg = "ERROR_ID_VERSION_BAD";
-
-															}
-
-								}
-								else {
-									 {
-																msg = "NETERROR_DEFAULTERROR";
-
-															}
-
-								}
-						}
-						MenuUI.this.rootFrame.setDecoratedText(MenuUI.this.battleNetConnectInfoText, msg);
-					}
-				});
-			}
-
-			@Override
-			public void handshakeAccepted() {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						MenuUI.this.battleNetConnectDialog.setVisible(false);
-						MenuUI.this.glueSpriteLayerTopLeft.setSequence("MainMenu Death");
-						MenuUI.this.glueSpriteLayerTopRight.setSequence("MainMenu Death");
-						setMainMenuButtonsEnabled(true);
-						setMainMenuVisible(false);
-						MenuUI.this.menuState = MenuState.GOING_TO_BATTLE_NET_LOGIN;
-					}
-				});
-			}
-
-			@Override
-			public void channelMessage(final String userName, final String message) {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						MenuUI.this.battleNetUI.channelMessage(userName, message);
-					}
-				});
-			}
-
-			@Override
-			public void channelEmote(final String userName, final String message) {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						MenuUI.this.battleNetUI.channelEmote(userName, message);
-					}
-				});
-			}
-
-			@Override
-			public void channelServerMessage(final String userName, final ChannelServerMessageType messageType) {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						MenuUI.this.battleNetUI.channelServerMessage(userName, messageType);
-					}
-				});
-			}
-
-			@Override
-			public void badSession() {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						MenuUI.this.dialog.showError("ERROR_ID_NOTLOGGEDON", null);
-					}
-				});
-			}
-
-			@Override
-			public void accountCreationOk() {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						MenuUI.this.battleNetUI.accountCreatedOk();
-					}
-				});
-			}
-
-			@Override
-			public void accountCreationFailed(final AccountCreationFailureReason reason) {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-												{
-							final Object _sw125 = reason;
-								if ((((Enum<?>) _sw125).name().equals("USERNAME_ALREADY_EXISTS"))) {
-
-																MenuUI.this.dialog.showError("ERROR_ID_NAMEUSED", null);
-
-
-								}
-								else {
-
-																MenuUI.this.dialog.showError("ERROR_ID_NAMEUSED", null);
-
-
-								}
-						}
-					}
-				});
-			}
-
-			@Override
-			public void joinedGame(final String gameName, final String mapName, final long mapChecksum) {
-				this.lastJoinGameChecksum = mapChecksum;
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						boolean host = false;
-						if (creatingGame) {
-							host = true;
-							creatingGame = false;
-							MenuUI.this.battleNetUI.setJoinGamePreviewMapToHostedMap();
-							currentNetGameMapLookup = new CurrentNetGameMapLookupPath(
-									MenuUI.this.battleNetUI.getLastHostedGamePath());
-						}
-						else {
-							// joining game as non-host
-							final String mapNameLower = mapName.toLowerCase(Locale.US);
-							if (!(mapNameLower.endsWith(".w3m") || mapNameLower.endsWith(".w3x")
-									|| mapNameLower.endsWith(".wsm"))) {
-								// error, not a map file
-								LOGGER.error("ERROR!!! NOT A MAP FILE: " + mapName);
-								gamingNetworkConnection
-										.leaveGame(MenuUI.this.battleNetUI.getGamingNetworkSessionToken());
-								currentNetGameMapLookup = null;
-							}
-							else {
-								final String mapNameOnly = mapName
-										.substring(Math.max(mapName.lastIndexOf('/'), mapName.lastIndexOf('\\')) + 1);
-								final String mapFileLookupName = mapDownloadDir + File.separator + mapNameOnly;
-								File mapLookupFile = new File(mapFileLookupName);
-								boolean hasMap = false;
-								final CRC32C checksumCalculator = new CRC32C();
-								War3Map map = null;
-								int tildeIndex = 1;
-								while (mapLookupFile.exists()) {
-									try {
-										map = War3MapViewer.beginLoadingMap(dataSource, mapLookupFile.getPath());
-										final long localHDDMapChecksum = map.computeChecksum(checksumCalculator);
-										if (localHDDMapChecksum == mapChecksum) {
-											hasMap = true;
-											break;
-										}
-									}
-									catch (final Exception e) {
-										LOGGER.catching(e);
-									}
-									final int dotIndex = mapFileLookupName.lastIndexOf('.');
-									mapLookupFile = new File(mapFileLookupName.substring(0, dotIndex) + "~"
-											+ tildeIndex++ + mapFileLookupName.substring(dotIndex));
-								}
-								currentNetGameMapLookup = new CurrentNetGameMapLookupFile(mapLookupFile);
-								if (hasMap) {
-									MenuUI.this.battleNetUI.setJoinGamePreviewMap(mapLookupFile);
-								}
-								else {
-									MenuUI.this.battleNetUI.clearJoinGamePreviewMap(mapNameOnly);
-									gamingNetworkConnection
-											.requestMap(MenuUI.this.battleNetUI.getGamingNetworkSessionToken());
-								}
-
-							}
-						}
-
-						MenuUI.this.battleNetUI.joinedGame(gameName, host);
-						MenuUI.this.battleNetUI.hideCurrentScreen();
-						playCurrentBattleNetGlueSpriteDeath();
-						MenuUI.this.menuState = MenuState.GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY;
-					}
-				});
-			}
-
-			@Override
-			public void joinGameFailed(final JoinGameFailureReason reason) {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-												{
-							final Object _sw124 = reason;
-								if ((((Enum<?>) _sw124).name().equals("GAME_ALREADY_STARTED"))) {
-
-																MenuUI.this.dialog.showError("ERROR_ID_GAMECLOSED", null);
-
-
-								}
-								else if ((((Enum<?>) _sw124).name().equals("GAME_FULL"))) {
-
-																MenuUI.this.dialog.showError("ERROR_ID_GAMEFULL", null);
-
-
-								}
-								else if ((((Enum<?>) _sw124).name().equals("SESSION_ERROR"))) {
-
-																MenuUI.this.dialog.showError("NETERROR_JOINGAMEFAILED", null);
-
-
-								}
-								else if ((((Enum<?>) _sw124).name().equals("NO_SUCH_GAME"))) {
-
-																MenuUI.this.dialog.showError("NETERROR_JOINGAMENOTFOUND", null);
-
-
-								}
-								else {
-
-																MenuUI.this.dialog.showError("NETERROR_JOINGAMENOTFOUND", null);
-
-
-								}
-						}
-					}
-				});
-			}
-
-			@Override
-			public void serverErrorMessage(final ServerErrorMessageType messageType) {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-												{
-							final Object _sw123 = messageType;
-								if ((((Enum<?>) _sw123).name().equals("UPLOAD_MAP_FAILED"))) {
-
-																MenuUI.this.dialog.showError("NETERROR_MAPFILEWRITE", null);
-
-
-								}
-								else if ((((Enum<?>) _sw123).name().equals("ERROR_HANDLING_REQUEST"))) {
-
-																MenuUI.this.dialog.showError("NETERROR_DEFAULTERROR", null);
-
-
-								}
-								else {
-
-																MenuUI.this.dialog.showError("NETERROR_DEFAULTERROR", null);
-
-
-								}
-						}
-					}
-				});
-			}
-
-			@Override
-			public void gameCreationFailed(final GameCreationFailureReason reason) {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-												{
-							final Object _sw122 = reason;
-								if ((((Enum<?>) _sw122).name().equals("GAME_NAME_ALREADY_USED"))) {
-
-																MenuUI.this.dialog.showError("NETERROR_CREATEGAMEFAILED", null);
-
-
-								}
-								else {
-
-																MenuUI.this.dialog.showError("NETERROR_CREATEGAMEFAILED", null);
-
-
-								}
-						}
-					}
-				});
-			}
-
-			@Override
-			public void gameCreationOk() {
-				LOGGER.info("NOTE: Server says we created a game OK");
-				// NOTE: immediately following this the server should tell us we joined a game
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						creatingGame = true;
-					}
-				});
-			}
-
-			@Override
-			public void beginGamesList() {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						MenuUI.this.battleNetUI.beginGamesList();
-					}
-				});
-			}
-
-			@Override
-			public void gamesListItem(final String gameName, final int openSlots, final int totalSlots) {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						MenuUI.this.battleNetUI.gamesListItem(gameName, openSlots, totalSlots);
-					}
-				});
-			}
-
-			@Override
-			public void endGamesList() {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						MenuUI.this.battleNetUI.endGamesList();
-					}
-				});
-			}
-
-			private NetMapDownloader netMapDownloader;
-
-			@Override
-			public void beginSendMap() {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						if (currentNetGameMapLookup instanceof CurrentNetGameMapLookupFile) {
-							final File mapFile = ((CurrentNetGameMapLookupFile) currentNetGameMapLookup).getFile();
-							netMapDownloader = new NetMapDownloader(mapFile);
-						}
-						else {
-							throw new IllegalStateException();
-						}
-					}
-				});
-			}
-
-			@Override
-			public void sendMapData(final int sequenceNumber, final ByteBuffer data) {
-				final ByteBuffer gdxThreadBuffer = ByteBuffer.allocate(data.remaining());
-				gdxThreadBuffer.clear();
-				gdxThreadBuffer.put(data);
-				gdxThreadBuffer.flip();
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						LOGGER.info("receiving map: " + sequenceNumber + ", " + gdxThreadBuffer.remaining());
-						netMapDownloader.receive(sequenceNumber, gdxThreadBuffer);
-					}
-				});
-			}
-
-			@Override
-			public void endSendMap(final int sequenceNumber) {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						LOGGER.info("receiving map finishing: " + sequenceNumber);
-						final long checksum = netMapDownloader.finish(sequenceNumber);
-						if (currentNetGameMapLookup instanceof CurrentNetGameMapLookupFile) {
-							if ((checksum == lastJoinGameChecksum) && netMapDownloader.isSequenceNumberingOK()) {
-								final File mapFile = ((CurrentNetGameMapLookupFile) currentNetGameMapLookup).getFile();
-								MenuUI.this.battleNetUI.setJoinGamePreviewMap(mapFile);
-							}
-							else {
-								MenuUI.this.dialog.showError("NETERROR_MAPFILEINCOMPLETE", null);
-								gamingNetworkConnection
-										.leaveGame(MenuUI.this.battleNetUI.getGamingNetworkSessionToken());
-							}
-						}
-						else {
-							throw new IllegalStateException();
-						}
-					}
-				});
-			}
-
-			@Override
-			public void gameLobbySlotSetPlayerType(final int slot, final LobbyPlayerType playerType) {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						LOGGER.error("gameLobbySlotSetPlayerType " + slot + " " + playerType);
-						MenuUI.this.battleNetUI.gameLobbySlotSetPlayerType(slot, playerType);
-					}
-				});
-			}
-
-			@Override
-			public void gameLobbySlotSetPlayer(final int slot, final String userName) {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						LOGGER.error("gameLobbySlotSetPlayer " + slot + " " + userName);
-						MenuUI.this.battleNetUI.gameLobbySlotSetPlayer(slot, userName);
-					}
-				});
-			}
-
-			@Override
-			public void gameLobbySlotSetPlayerRace(final int slot, final int raceItemIndex) {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						LOGGER.error("gameLobbySlotSetPlayerRace " + slot + " " + raceItemIndex);
-						MenuUI.this.battleNetUI.gameLobbySlotSetPlayerRace(slot, raceItemIndex);
-					}
-				});
-			}
-
-			@Override
-			public void gameLobbyStartGame(final byte[] hostIpAddressBytes, final short hostUdpPort,
-					final int yourServerPlayerSlot) {
-				Gdx.app.postRunnable(new Runnable() {
-					@Override
-					public void run() {
-						MenuUI.this.campaignMenu.setVisible(false);
-						MenuUI.this.campaignBackButton.setVisible(false);
-						MenuUI.this.missionSelectFrame.setVisible(false);
-						MenuUI.this.campaignSelectFrame.setVisible(false);
-						MenuUI.this.campaignWarcraftIIILogo.setVisible(false);
-						MenuUI.this.campaignRootMenuUI.setVisible(false);
-						MenuUI.this.currentMissionSelectMenuUI.setVisible(false);
-						MenuUI.this.skirmish.setVisible(false);
-						MenuUI.this.battleNetUI.hideCurrentScreen();
-						playCurrentBattleNetGlueSpriteDeath();
-						MenuUI.this.beginGameInformation = new BeginGameInformation();
-						MenuUI.this.beginGameInformation.gameMapLookup = currentNetGameMapLookup;
-						MenuUI.this.beginGameInformation.sessionToken = MenuUI.this.battleNetUI
-								.getGamingNetworkSessionToken();
-						MenuUI.this.beginGameInformation.hostInetAddress = hostIpAddressBytes;
-						MenuUI.this.beginGameInformation.hostUdpPort = hostUdpPort & 0xFFFF;
-						final IntIntMap gameChatroomServerSlotToMapSlot = MenuUI.this.battleNetUI
-								.getGameChatroomServerSlotToMapSlot();
-						MenuUI.this.beginGameInformation.serverSlotToMapSlot = gameChatroomServerSlotToMapSlot;
-						MenuUI.this.beginGameInformation.mapSlotToServerSlot = MenuUI.this.battleNetUI
-								.getGameChatroomMapSlotToServerSlot();
-						MenuUI.this.beginGameInformation.localPlayerIndex = gameChatroomServerSlotToMapSlot
-								.get(yourServerPlayerSlot, -1);
-						MenuUI.this.currentMapConfig = MenuUI.this.battleNetUI.getGameChatroomMapConfig();
-						MenuUI.this.menuState = MenuState.GOING_TO_MAP;
-					}
-				});
-			}
-		});
+		gamingNetworkConnection.addListener(new MenuUIAnon1103(this, dataSource, gamingNetworkConnection, mapDownloadDir));
 	}
 
 	public float getHeightRatioCorrection() {
@@ -937,16 +399,7 @@ public class MenuUI {
 		this.editionButton = (GlueButtonFrame) this.rootFrame.getFrameByName("EditionButton", 0);
 
 		if (this.editionButton != null) {
-			this.editionButton.setOnClick(new Runnable() {
-				@Override
-				public void run() {
-					WarsmashConstants.GAME_VERSION = WarsmashConstants.GAME_VERSION == 1 ? 0 : 1;
-					MenuUI.this.glueSpriteLayerTopLeft.setSequence("MainMenu Death");
-					MenuUI.this.glueSpriteLayerTopRight.setSequence("MainMenu Death");
-					setMainMenuVisible(false);
-					MenuUI.this.menuState = MenuState.RESTARTING;
-				}
-			});
+			this.editionButton.setOnClick(new MenuUIAnon905(MenuUI.this));
 		}
 
 		this.localAreaNetworkButton.setEnabled(true);
@@ -957,29 +410,7 @@ public class MenuUI {
 
 		this.singlePlayerButton.setOnClick(new MenuUIRunnable9(this));
 
-		this.battleNetButton.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				setMainMenuButtonsEnabled(false);
-				MenuUI.this.rootFrame.setDecoratedText(MenuUI.this.battleNetConnectInfoText, "BNET_CONNECT_INIT");
-				MenuUI.this.battleNetConnectDialog.positionBounds(MenuUI.this.rootFrame, MenuUI.this.uiViewport);
-				MenuUI.this.battleNetConnectDialog.setVisible(true);
-				if (MenuUI.this.gamingNetworkConnection.userRequestConnect()) {
-					MenuUI.this.gamingNetworkConnection.handshake(WarsmashConstants.getGameId(),
-							GamingNetwork.GAME_VERSION_DATA);
-				}
-				else {
-					MenuUI.this.battleNetConnectDialog.setVisible(false);
-					setMainMenuButtonsEnabled(true);
-					MenuUI.this.dialog.showError("ERROR_ID_CANTCONNECT", new Runnable() {
-						@Override
-						public void run() {
-
-						}
-					});
-				}
-			}
-		});
+		this.battleNetButton.setOnClick(new MenuUIAnon1102(this));
 		this.realmButton.setOnClick(new MenuUIRunnable8(this));
 
 		// Create single player
@@ -1010,14 +441,7 @@ public class MenuUI {
 		this.addProfileButton.setOnClick(new MenuUIRunnable104(this, profileListBox));
 		this.deleteProfileButton.setOnClick(new MenuUIRunnable103(this, profileListBox));
 		this.selectProfileButton.setOnClick(new MenuUIRunnable102(this, profileListBox));
-		profileListBox.setSelectionListener(new ListBoxSelelectionListener() {
-			@Override
-			public void onSelectionChanged(final int newSelectedIndex, final String newSelectedItem) {
-				final boolean validSelect = newSelectedItem != null;
-				MenuUI.this.selectProfileButton.setEnabled(validSelect);
-				MenuUI.this.deleteProfileButton.setEnabled(validSelect);
-			}
-		});
+		profileListBox.setSelectionListener(new MenuUIAnon201(this));
 
 		this.singlePlayerMainPanel = this.rootFrame.getFrameByName("MainPanel", 0);
 
@@ -1068,74 +492,7 @@ public class MenuUI {
 				0);
 		final MapListContainer mapListContainer = new MapListContainer(this.rootFrame, this.uiViewport,
 				"MapListContainer", this.dataSource, profileListText.getFrameFont());
-		mapListContainer.addSelectionListener(new ListBoxSelelectionListener() {
-			War3Map lastMapListMap;
-			String prevSelectedItem = "";
-
-			@Override
-			public void onSelectionChanged(final int newSelectedIndex, final String newSelectedItem) {
-				if (newSelectedItem != null) {
-					if (newSelectedItem.compareTo(this.prevSelectedItem) == 0) {
-						return;
-					}
-					this.prevSelectedItem = newSelectedItem;
-
-					try {
-						final War3Map map = War3MapViewer.beginLoadingMap(MenuUI.this.dataSource, newSelectedItem);
-						if (this.lastMapListMap != null) {
-							try {
-								this.lastMapListMap.close();
-							}
-							catch (final IOException e) {
-								LOGGER.catching(e);
-							}
-							this.lastMapListMap = map;
-						}
-						final War3MapW3i mapInfo = map.readMapInformation();
-						final WTS wtsFile = Warcraft3MapObjectData.loadWTS(map);
-						MenuUI.this.rootFrame.setMapStrings(wtsFile);
-						final War3MapConfig war3MapConfig = new War3MapConfig(WarsmashConstants.MAX_PLAYERS);
-						for (int i = 0; (i < WarsmashConstants.MAX_PLAYERS) && (i < mapInfo.getPlayers().size()); i++) {
-							final CBasePlayer player = war3MapConfig.getPlayer(i);
-							player.setName(MenuUI.this.rootFrame.getTrigStr(mapInfo.getPlayers().get(i).getName()));
-						}
-						war3MapConfig.setMapName("NOTEXTERN: default name string");
-						war3MapConfig.setMapDescription("NOTEXTERN: default description string");
-						Jass2.loadConfig(map, MenuUI.this.uiViewport, MenuUI.this.uiScene, MenuUI.this.rootFrame,
-								war3MapConfig, WarsmashConstants.JASS_FILE_LIST).config();
-						boolean foundFirstHuman = false;
-						boolean foundFirstComp = false;
-						for (int i = 0; i < WarsmashConstants.MAX_PLAYERS; i++) {
-							final CBasePlayer player = war3MapConfig.getPlayer(i);
-							if (player.getController() == CMapControl.USER) {
-								if (!foundFirstHuman) {
-									player.setSlotState(CPlayerSlotState.PLAYING);
-									player.setName(MenuUI.this.profileManager.getCurrentProfile());
-									foundFirstHuman = true;
-								}
-							}
-							else if (player.getController() == CMapControl.COMPUTER) {
-								if (!foundFirstComp
-										|| mapInfo.hasFlag(War3MapW3iFlags.FIXED_PLAYER_SETTINGS_FOR_CUSTOM_FORCES)) {
-									player.setSlotState(CPlayerSlotState.PLAYING);
-									foundFirstComp = true;
-								}
-							}
-						}
-						MenuUI.this.skirmishMapInfoPane.setMap(MenuUI.this.rootFrame, MenuUI.this.uiViewport, map,
-								mapInfo, war3MapConfig);
-						teamSetupPane.setMap(MenuUI.this.rootFrame, MenuUI.this.uiViewport, war3MapConfig,
-								mapInfo.getPlayers().size(), mapInfo,
-								new PlayerSlotPaneListenerImplementation(teamSetupPane, war3MapConfig, mapInfo,
-										MenuUI.this.rootFrame, MenuUI.this.uiViewport));
-						MenuUI.this.currentMapConfig = war3MapConfig;
-					}
-					catch (final IOException e) {
-						LOGGER.catching(e);
-					}
-				}
-			}
-		});
+		mapListContainer.addSelectionListener(new MenuUIAnon701(this, teamSetupPane));
 		playGameButton.setOnClick(new MenuUIRunnable101(this, mapListContainer));
 
 		this.skirmishCancelButton = (GlueTextButtonFrame) this.rootFrame.getFrameByName("CancelButton", 0);
@@ -1201,68 +558,10 @@ public class MenuUI {
 					this.rootFrame.add(missionSelectMenuUI);
 
 					for (final CampaignMission mission : campaign.getMissions()) {
-						missionSelectMenuUI.addButton(mission.getHeader(), mission.getMissionName(), new Runnable() {
-							@Override
-							public void run() {
-								MenuUI.this.campaignMenu.setVisible(false);
-								MenuUI.this.campaignBackButton.setVisible(false);
-								MenuUI.this.missionSelectFrame.setVisible(false);
-								MenuUI.this.campaignSelectFrame.setVisible(false);
-								MenuUI.this.campaignWarcraftIIILogo.setVisible(false);
-								MenuUI.this.campaignRootMenuUI.setVisible(false);
-								MenuUI.this.currentMissionSelectMenuUI.setVisible(false);
-								MenuUI.this.campaignFade.setSequence("Birth");
-								try {
-									loadAndCacheMapConfigs(mission.getMapFilename());
-								}
-								catch (final IOException e) {
-									LOGGER.catching(e);
-								}
-								int localPlayerIndex = -1;
-								for (int i = 0; i < WarsmashConstants.MAX_PLAYERS; i++) {
-									final CBasePlayer player = MenuUI.this.currentMapConfig.getPlayer(i);
-									if (player.getController() == CMapControl.USER) {
-										player.setSlotState(CPlayerSlotState.PLAYING);
-										player.setName(MenuUI.this.profileManager.getCurrentProfile());
-										if (localPlayerIndex == -1) {
-											localPlayerIndex = i;
-										}
-									}
-								}
-								MenuUI.this.beginGameInformation = new BeginGameInformation();
-								MenuUI.this.beginGameInformation.gameMapLookup = new CurrentNetGameMapLookupPath(
-										mission.getMapFilename());
-								MenuUI.this.beginGameInformation.localPlayerIndex = localPlayerIndex;
-							}
-						});
+						missionSelectMenuUI.addButton(mission.getHeader(), mission.getMissionName(), new MenuUIAnon903(MenuUI.this, mission));
 					}
 
-					this.campaignRootMenuUI.addButton(campaign.getHeader(), campaign.getName(), new Runnable() {
-						@Override
-						public void run() {
-							if (campaign != MenuUI.this.currentCampaign) {
-								MenuUI.this.campaignMenu.setVisible(false);
-								MenuUI.this.campaignBackButton.setVisible(false);
-								MenuUI.this.missionSelectFrame.setVisible(false);
-								MenuUI.this.campaignSelectFrame.setVisible(false);
-								MenuUI.this.campaignWarcraftIIILogo.setVisible(false);
-								MenuUI.this.campaignRootMenuUI.setVisible(false);
-								MenuUI.this.campaignFade.setSequence("Birth");
-								MenuUI.this.currentCampaign = campaign;
-								MenuUI.this.currentMissionSelectMenuUI = missionSelectMenuUI;
-								MenuUI.this.menuState = MenuState.GOING_TO_MISSION_SELECT;
-							}
-							else {
-								MenuUI.this.campaignSelectFrame.setVisible(false);
-								MenuUI.this.campaignRootMenuUI.setVisible(false);
-								MenuUI.this.currentMissionSelectMenuUI.setVisible(true);
-								MenuUI.this.missionSelectFrame.setVisible(true);
-								MenuUI.this.menuState = MenuState.MISSION_SELECT;
-							}
-							MenuUI.this.rootFrame.setDecoratedText(missionName, campaign.getName());
-							MenuUI.this.rootFrame.setDecoratedText(missionNameHeader, campaign.getHeader());
-						}
-					});
+					this.campaignRootMenuUI.addButton(campaign.getHeader(), campaign.getName(), new MenuUIAnon902(MenuUI.this, campaign, missionName, missionNameHeader, missionSelectMenuUI));
 					if (campaign == MenuUI.this.currentCampaign) {
 						MenuUI.this.currentMissionSelectMenuUI = missionSelectMenuUI;
 					}
@@ -1290,217 +589,7 @@ public class MenuUI {
 		this.loadingMeleePanel.setVisible(false);
 
 		this.battleNetUI = new BattleNetUI(this.rootFrame, this.uiViewport, this.uiScene, this.dataSource,
-				new BattleNetUIActionListener() {
-
-					@Override
-					public void cancelLoginPrompt() {
-						MenuUI.this.battleNetUI.hide();
-						MenuUI.this.battleNetUI.getDoors().setSequence(PrimaryTag.DEATH);
-						MenuUI.this.menuScreen.unAlternateModelBackToNormal();
-						MenuUI.this.menuState = MenuState.LEAVING_BATTLE_NET;
-						MenuUI.this.gamingNetworkConnection.userRequestDisconnect();
-					}
-
-					@Override
-					public void recoverPassword(final String text) {
-
-					}
-
-					@Override
-					public void logon(final String accountName, final String password) {
-						if (accountName.isEmpty()) {
-							MenuUI.this.dialog.showError("ERROR_ID_NAMEBLANK", null);
-						}
-						else if (password.isEmpty()) {
-							MenuUI.this.dialog.showError("NETERROR_NOPASSWORD", null);
-						}
-						else {
-							final char[] passwordData = getPasswordData(password);
-							MenuUI.this.gamingNetworkConnection.login(accountName, passwordData);
-						}
-					}
-
-					private char[] getPasswordData(final String password) {
-						final int nPasswordChars = password.length();
-						final char[] passwordData = new char[nPasswordChars];
-						password.getChars(0, nPasswordChars, passwordData, 0);
-						return passwordData;
-					}
-
-					@Override
-					public void quitBattleNet() {
-						MenuUI.this.battleNetUI.hide();
-						playCurrentBattleNetGlueSpriteDeath();
-						MenuUI.this.glueSpriteLayerCenter.setSequence("Death");
-						MenuUI.this.menuState = MenuState.LEAVING_BATTLE_NET_FROM_LOGGED_IN;
-						MenuUI.this.gamingNetworkConnection.userRequestDisconnect();
-					}
-
-					@Override
-					public void openCustomGameMenu() {
-						MenuUI.this.battleNetUI.hideCurrentScreen();
-						playCurrentBattleNetGlueSpriteDeath();
-						final boolean insideTopBarMode = isInsideTopBarMode();
-						if (insideTopBarMode) {
-							MenuUI.this.glueSpriteLayerCenter.setSequence("Death");
-						}
-						MenuUI.this.menuState = MenuState.GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU;
-						if (MenuUI.this.gameListQueryTask != null) {
-							MenuUI.this.gameListQueryTask.cancel();
-						}
-						MenuUI.this.gameListQueryTask = Timer.instance().scheduleTask(new Task() {
-							@Override
-							public void run() {
-								MenuUI.this.gamingNetworkConnection
-										.queryGamesList(MenuUI.this.battleNetUI.getGamingNetworkSessionToken());
-							}
-						}, 0.0f, 5.0f);
-					}
-
-					@Override
-					public void enterDefaultChat() {
-						requestEnterDefaultChat();
-					}
-
-					@Override
-					public void returnToChat() {
-						MenuUI.this.battleNetUI.hideCurrentScreen();
-						playCurrentBattleNetGlueSpriteDeath();
-						if (MenuUI.this.battleNetUI.getCurrentChannel() == null) {
-							MenuUI.this.menuState = MenuState.GOING_TO_BATTLE_NET_WELCOME;
-						}
-						else {
-							final boolean insideTopBarMode = isInsideTopBarMode();
-							if (insideTopBarMode) {
-								MenuUI.this.menuState = MenuState.GOING_TO_BATTLE_NET_CHAT_CHANNEL;
-							}
-							else {
-								MenuUI.this.menuState = MenuState.GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE;
-							}
-						}
-					}
-
-					@Override
-					public void requestJoinChannel(final String text) {
-						MenuUI.this.gamingNetworkConnection
-								.joinChannel(MenuUI.this.battleNetUI.getGamingNetworkSessionToken(), text);
-					}
-
-					@Override
-					public void createAccount(final String username, final String password,
-							final String repeatPassword) {
-						if (!password.equals(repeatPassword)) {
-							MenuUI.this.dialog.showError("NETERROR_PASSWORDMISMATCH", null);
-						}
-						else if (username.isEmpty()) {
-							MenuUI.this.dialog.showError("ERROR_ID_NAMEBLANK", null);
-						}
-						else if (password.isEmpty()) {
-							MenuUI.this.dialog.showError("NETERROR_NOPASSWORD", null);
-						}
-						else if (username.length() < 3) {
-							// TODO checks like this should be server side!!!
-							MenuUI.this.dialog.showError("NETERROR_USERNAMETOOSHORT", null);
-						}
-						else if (password.length() < 3) {
-							MenuUI.this.dialog.showError("NETERROR_PASSWORDTOOSHORT", null);
-						}
-						else {
-							final char[] passwordData = getPasswordData(password);
-							MenuUI.this.gamingNetworkConnection.createAccount(username, passwordData);
-						}
-					}
-
-					@Override
-					public void submitChatText(final String text) {
-						if (text.startsWith("/me ")) {
-							MenuUI.this.gamingNetworkConnection.emoteMessage(
-									MenuUI.this.battleNetUI.getGamingNetworkSessionToken(), text.substring(4));
-						}
-						else {
-							MenuUI.this.gamingNetworkConnection
-									.chatMessage(MenuUI.this.battleNetUI.getGamingNetworkSessionToken(), text);
-						}
-					}
-
-					@Override
-					public void showChannelChooserPanel() {
-						MenuUI.this.battleNetUI.hideCurrentScreen();
-						playCurrentBattleNetGlueSpriteDeath();
-						MenuUI.this.menuState = MenuState.GOING_TO_BATTLE_NET_CHANNEL_MENU;
-
-					}
-
-					@Override
-					public void showCreateGameMenu() {
-						MenuUI.this.battleNetUI.hideCurrentScreen();
-						playCurrentBattleNetGlueSpriteDeath();
-						MenuUI.this.menuState = MenuState.GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU;
-					}
-
-					@Override
-					public void requestJoinGame(final String text) {
-						MenuUI.this.gamingNetworkConnection
-								.joinGame(MenuUI.this.battleNetUI.getGamingNetworkSessionToken(), text);
-					}
-
-					@Override
-					public void showError(final String errorKey) {
-						MenuUI.this.dialog.showError(errorKey, null);
-					}
-
-					@Override
-					public void createGame(final String gameName, final String mapPath, final int mapPlayerSlots,
-							final LobbyGameSpeed gameSpeed, final HostedGameVisibility hostedGameVisibility,
-							final long mapChecksum, final War3Map map) {
-						MenuUI.this.gamingNetworkConnection.createGame(
-								MenuUI.this.battleNetUI.getGamingNetworkSessionToken(), gameName, mapPath,
-								mapPlayerSlots, gameSpeed, hostedGameVisibility, mapChecksum);
-						final SeekableByteChannel inputChannel = map.getInternalMpqContentsDataSource()
-								.getInputChannel();
-						try {
-							inputChannel.position(0);
-							final ByteBuffer mapDataBuffer = ByteBuffer.allocate(1300).clear();
-							int mapSeqNo = 0;
-							while (inputChannel.read(mapDataBuffer) != -1) {
-								mapDataBuffer.flip();
-								MenuUI.this.gamingNetworkConnection.uploadMapData(
-										MenuUI.this.battleNetUI.getGamingNetworkSessionToken(), mapSeqNo++,
-										mapDataBuffer);
-								mapDataBuffer.clear();
-							}
-							MenuUI.this.gamingNetworkConnection
-									.mapDone(MenuUI.this.battleNetUI.getGamingNetworkSessionToken(), mapSeqNo);
-						}
-						catch (final IOException e) {
-							throw new IllegalStateException(e);
-						}
-					}
-
-					@Override
-					public void leaveCustomGame() {
-						MenuUI.this.gamingNetworkConnection
-								.leaveGame(MenuUI.this.battleNetUI.getGamingNetworkSessionToken());
-					}
-
-					@Override
-					public void gameLobbySetPlayerRace(final int serverSlot, final int raceItemIndex) {
-						MenuUI.this.gamingNetworkConnection.gameLobbySetPlayerRace(
-								MenuUI.this.battleNetUI.getGamingNetworkSessionToken(), serverSlot, raceItemIndex);
-					}
-
-					@Override
-					public void gameLobbySetPlayerSlot(final int serverSlot, final LobbyPlayerType lobbyPlayerType) {
-						MenuUI.this.gamingNetworkConnection.gameLobbySetPlayerSlot(
-								MenuUI.this.battleNetUI.getGamingNetworkSessionToken(), serverSlot, lobbyPlayerType);
-					}
-
-					@Override
-					public void startGame() {
-						MenuUI.this.gamingNetworkConnection
-								.gameLobbyStartGame(MenuUI.this.battleNetUI.getGamingNetworkSessionToken());
-					}
-				});
+				new MenuUIAnon1101(this));
 
 		this.dialog = new DialogWar3(this.rootFrame, this.uiViewport);
 
@@ -1644,7 +733,7 @@ public class MenuUI {
 		MenuUI.this.menuState = MenuState.GOING_TO_MAP;
 	}
 
-	private void loadAndCacheMapConfigs(final String mapFilename) throws IOException {
+	void loadAndCacheMapConfigs(final String mapFilename) throws IOException {
 		final War3Map map = War3MapViewer.beginLoadingMap(MenuUI.this.dataSource, mapFilename);
 		final War3MapW3i mapInfo = map.readMapInformation();
 		final WTS wtsFile = Warcraft3MapObjectData.loadWTS(map);
@@ -1783,22 +872,7 @@ public class MenuUI {
 											executor);
 									uiOrderListener = delayingListener;
 									warsmashClient = null;
-									mapViewer.setGameTurnManager(new GameTurnManager() {
-										@Override
-										public void turnCompleted(final int gameTurnTick) {
-											delayingListener.publishDelayedActions();
-										}
-
-										@Override
-										public int getLatestCompletedTurn() {
-											return Integer.MAX_VALUE;
-										}
-
-										@Override
-										public void framesSkipped(final float skippedCount) {
-
-										}
-									});
+									mapViewer.setGameTurnManager(new MenuUIGameTurnManager(this, delayingListener));
 								}
 
 								// TODO not cast menu screen
@@ -2321,14 +1395,14 @@ public class MenuUI {
 		return this.uiSounds;
 	}
 
-	private static final class PlayerSlotPaneListenerImplementation implements PlayerSlotPaneListener {
+	static final class PlayerSlotPaneListenerImplementation implements PlayerSlotPaneListener {
 		private final TeamSetupPane teamSetupPane;
 		private final War3MapConfig war3MapConfig;
 		private final War3MapW3i mapInfo;
 		private final GameUI rootFrame;
 		private final Viewport uiViewport;
 
-		private PlayerSlotPaneListenerImplementation(final TeamSetupPane teamSetupPane,
+		PlayerSlotPaneListenerImplementation(final TeamSetupPane teamSetupPane,
 				final War3MapConfig war3MapConfig, final War3MapW3i mapInfo, final GameUI rootFrame,
 				final Viewport uiViewport) {
 			this.teamSetupPane = teamSetupPane;
@@ -2729,7 +1803,7 @@ public class MenuUI {
 		}
 	}
 
-	private boolean isInsideTopBarMode() {
+	boolean isInsideTopBarMode() {
 		boolean insideTopBarMode = false;
 				{
 			final Object _sw117 = MenuUI.this.menuState;
@@ -2743,7 +1817,7 @@ public class MenuUI {
 		return insideTopBarMode;
 	}
 
-	private void requestEnterDefaultChat() {
+	void requestEnterDefaultChat() {
 		MenuUI.this.gamingNetworkConnection.joinChannel(MenuUI.this.battleNetUI.getGamingNetworkSessionToken(),
 				"Frozen Throne USA-1"); // TODO
 										// maybe

@@ -24,7 +24,7 @@ public class ABActionIterateDestructablesInRangeOfLocation implements ABAction {
 
 	private ABLocationCallback location;
 	private ABFloatCallback range;
-	private List<ABAction> iterationActions;
+	List<ABAction> iterationActions;
 
 	@Override
 	public void runAction(final CSimulation game, final CUnit caster, final Map<String, Object> localStore,
@@ -33,32 +33,14 @@ public class ABActionIterateDestructablesInRangeOfLocation implements ABAction {
 		final Float rangeVal = this.range.callback(game, caster, localStore, castId);
 
 		recycleRect.set(target.getX() - rangeVal, target.getY() - rangeVal, rangeVal * 2, rangeVal * 2);
-		game.getWorldCollision().enumDestructablesInRect(recycleRect, new CDestructableEnumFunction() {
-			@Override
-			public boolean call(final CDestructable enumDest) {
-				if (enumDest.distance(target.getX(), target.getY()) < rangeVal) {
-					localStore.put(ABLocalStoreKeys.ENUMDESTRUCTABLE + castId, enumDest);
-					for (final ABAction iterationAction : ABActionIterateDestructablesInRangeOfLocation.this.iterationActions) {
-						iterationAction.runAction(game, caster, localStore, castId);
-					}
-				}
-				return false;
-			}
-		});
+		game.getWorldCollision().enumDestructablesInRect(recycleRect, new ABActionIterateDestructablesInRangeOfLocationAnon202(this, castId, caster, game, localStore, rangeVal, target));
 		localStore.remove(ABLocalStoreKeys.ENUMDESTRUCTABLE + castId);
 	}
 
 	@Override
 	public void generateJassEquivalent(int indent, final JassTextGenerator jassTextGenerator) {
 		final List<JassTextGeneratorStmt> modifiedActionList = new ArrayList<>(this.iterationActions);
-		modifiedActionList.add(0, new JassTextGeneratorCallStmt() {
-			@Override
-			public String generateJassEquivalent(final JassTextGenerator jassTextGenerator) {
-				return "SetLocalStoreDestructableHandle(" + jassTextGenerator.getTriggerLocalStore()
-						+ ", AB_LOCAL_STORE_KEY_ENUMDESTRUCTABLE + I2S(" + jassTextGenerator.getCastId() + "), "
-						+ "GetEnumDestructable()" + ")";
-			}
-		});
+		modifiedActionList.add(0, new ABActionIterateDestructablesInRangeOfLocationAnon201(this));
 		final String iterationActionsName = jassTextGenerator.createAnonymousFunction(modifiedActionList,
 				"DestsInRangeEnumActions");
 

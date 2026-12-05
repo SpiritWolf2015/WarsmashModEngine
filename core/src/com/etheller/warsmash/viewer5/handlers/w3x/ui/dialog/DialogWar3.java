@@ -76,20 +76,8 @@ public class DialogWar3 {
 		this.dialogWar3ButtonOkBackdrop.setVisible(false);
 		this.dialogWar3ButtonNoBackdrop.setVisible(true);
 		this.dialogWar3ButtonYesBackdrop.setVisible(true);
-		this.dialogWar3ButtonYes.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				listener.yes();
-				DialogWar3.this.dialogWar3.setVisible(false);
-			}
-		});
-		this.dialogWar3ButtonNo.setOnClick(new Runnable() {
-			@Override
-			public void run() {
-				listener.no();
-				DialogWar3.this.dialogWar3.setVisible(false);
-			}
-		});
+		this.dialogWar3ButtonYes.setOnClick(new DialogWar3Anon902(this, listener));
+		this.dialogWar3ButtonNo.setOnClick(new DialogWar3Anon901(this, listener));
 		this.dialogWar3Icon.setBackground(this.rootFrame.loadTexture(DialogIcon.QUESTION.getPath()));
 		this.dialogWar3.setHeight(this.dialogWar3Text.getPredictedViewportHeight() + (this.defaultHeight * .75f));
 		this.dialogWar3.positionBounds(this.rootFrame, this.uiViewport);

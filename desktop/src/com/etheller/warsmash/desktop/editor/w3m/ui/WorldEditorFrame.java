@@ -21,43 +21,7 @@ public class WorldEditorFrame extends JFrame {
 		pack();
 		setLocationRelativeTo(null);
 
-		addWindowListener(new WindowListener() {
-
-			@Override
-			public void windowOpened(final WindowEvent e) {
-
-			}
-
-			@Override
-			public void windowIconified(final WindowEvent e) {
-
-			}
-
-			@Override
-			public void windowDeiconified(final WindowEvent e) {
-
-			}
-
-			@Override
-			public void windowDeactivated(final WindowEvent e) {
-
-			}
-
-			@Override
-			public void windowClosing(final WindowEvent e) {
-				Gdx.app.exit();
-			}
-
-			@Override
-			public void windowClosed(final WindowEvent e) {
-
-			}
-
-			@Override
-			public void windowActivated(final WindowEvent e) {
-
-			}
-		});
+		addWindowListener(new WorldEditorFrameAnon901(this));
 	}
 
 }

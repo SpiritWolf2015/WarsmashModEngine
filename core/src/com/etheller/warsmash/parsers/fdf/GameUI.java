@@ -787,12 +787,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 											inflatedChild.addSetPoint(
 													new SetPoint(FramePoint.TOPRIGHT, glueButtonFrame, FramePoint.BOTTOMRIGHT, 0, 0));
 											if (inflatedChild instanceof MenuFrame) {
-												((MenuFrame) inflatedChild).setOnClick(new MenuClickListener() {
-													@Override
-													public void onClick(final int button, final int menuItemIndex) {
-														glueButtonFrame.onClickItem(button, menuItemIndex);
-													}
-												});
+												((MenuFrame) inflatedChild).setOnClick(new GameUIAnon201(GameUI.this, glueButtonFrame));
 											}
 											glueButtonFrame.setPopupMenuFrame(inflatedChild);
 										}

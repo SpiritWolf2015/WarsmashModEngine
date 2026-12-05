@@ -8,13 +8,5 @@ public interface CAbilityProjectileListener {
 
 	void onHit(CSimulation game, CProjectile projectile, AbilityTarget target);
 
-	CAbilityProjectileListener DO_NOTHING = new CAbilityProjectileListener() {
-		@Override
-		public void onLaunch(CSimulation game, CProjectile projectile, AbilityTarget target) {
-		}
-
-		@Override
-		public void onHit(CSimulation game, CProjectile projectile, AbilityTarget target) {
-		}
-	};
+	CAbilityProjectileListener DO_NOTHING = new CAbilityProjectileListenerAnon701();
 }

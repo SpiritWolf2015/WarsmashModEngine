@@ -415,41 +415,7 @@ public class OpenALAudio implements Audio {
 	@Override
 	public AudioDevice newAudioDevice(final int sampleRate, final boolean isMono) {
 		if (this.noDevice) {
-			return new AudioDevice() {
-				@Override
-				public void writeSamples(final float[] samples, final int offset, final int numSamples) {
-				}
-
-				@Override
-				public void writeSamples(final short[] samples, final int offset, final int numSamples) {
-				}
-
-				@Override
-				public void setVolume(final float volume) {
-				}
-
-				@Override
-				public boolean isMono() {
-					return isMono;
-				}
-
-				@Override
-				public int getLatency() {
-					return 0;
-				}
-
-				@Override
-				public void dispose() {
-				}
-
-				@Override
-				public void pause() {
-				}
-
-				@Override
-				public void resume() {
-				}
-			};
+			return new OpenALAudioAnon902(OpenALAudio.this, isMono);
 		}
 		return new OpenALAudioDevice(this, sampleRate, isMono, this.deviceBufferSize, this.deviceBufferCount);
 	}
@@ -457,15 +423,7 @@ public class OpenALAudio implements Audio {
 	@Override
 	public AudioRecorder newAudioRecorder(final int samplingRate, final boolean isMono) {
 		if (this.noDevice) {
-			return new AudioRecorder() {
-				@Override
-				public void read(final short[] samples, final int offset, final int numSamples) {
-				}
-
-				@Override
-				public void dispose() {
-				}
-			};
+			return new OpenALAudioAnon901(OpenALAudio.this);
 		}
 		return new JavaSoundAudioRecorder(samplingRate, isMono);
 	}

@@ -37,44 +37,7 @@ public class AudioContext {
 
 		boolean is3DSupported();
 
-		Listener DO_NOTHING = new Listener() {
-			private float x;
-			private float y;
-			private float z;
-
-			@Override
-			public void setPosition(final float x, final float y, final float z) {
-				this.x = x;
-				this.y = y;
-				this.z = z;
-			}
-
-			@Override
-			public float getX() {
-				return x;
-			}
-
-			@Override
-			public float getY() {
-				return y;
-			}
-
-			@Override
-			public float getZ() {
-				return z;
-			}
-
-			@Override
-			public void setOrientation(final float forwardX, final float forwardY, final float forwardZ,
-					final float upX, final float upY, final float upZ) {
-
-			}
-
-			@Override
-			public boolean is3DSupported() {
-				return false;
-			}
-		};
+		Listener DO_NOTHING = new AudioContextAnon701();
 	}
 
 	public AudioPanner createPanner() {
@@ -83,23 +46,10 @@ public class AudioContext {
 
 	public AudioPanner createPanner(final boolean stopWhenOutOfRange) {
 		if (!stopWhenOutOfRange) {
-			return new AudioPanner(this.listener) {
-				@Override
-				public void connect(final AudioDestination destination) {
-				}
-
-				@Override
-				public boolean isWithinListenerDistance() {
-					return true;
-				}
-			};
+			return new AudioContextAudioPanner1(this, this.listener);
 		}
 		else {
-			return new AudioPanner(this.listener) {
-				@Override
-				public void connect(final AudioDestination destination) {
-				}
-			};
+			return new AudioContextAudioPanner2(this, this.listener);
 		}
 	}
 
