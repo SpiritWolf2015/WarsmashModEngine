@@ -1,21 +1,54 @@
 name: CI
 
-on: pull_request
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
-  validate:
+  conventions:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install OpenSpec CLI
+        run: npm install -g @fission-ai/openspec@2.3.0
+      - name: Run repository checks
+        run: python tools/check_all.py
+      - name: Validate OpenSpec artifacts
+        run: openspec validate --all --strict --no-interactive
+      - name: Check commit messages
+        run: python tools/checks/check_commit_messages.py --base origin/main
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '25'
           cache: gradle
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.x'
-      - name: Run repository checks
-        run: python tools/check_all.py
       - name: Build
         run: ./gradlew build
+
+  verify-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run repository checks on Windows
+        run: python tools/check_all.py

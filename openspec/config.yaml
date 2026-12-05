@@ -16,6 +16,11 @@ context: |
   - Asset paths in ini files must use forward slashes '/'.
   - Repository documentation lives under docs/ and is written in Chinese. Follow
     docs/development/writing-docs.md (front matter, four-way See also, Diátaxis categories).
+  - The repository check entry point is `python tools/check_all.py`; every
+    `tools/checks/check_*.py` exposes `run(root) -> (errors, notes)` and prints
+    English diagnostics. See the "仓库校验与工具脚本约定" section in CODEBUDDY.md
+    for the encoding baseline, comment/output languages, cross-platform script
+    conventions, and commit message convention.
 
 rules:
   proposal:
@@ -33,9 +38,12 @@ operations:
   apply:
     guidance:
       - Run `./gradlew build` after implementation; report the actual result.
+      - Run `python tools/check_all.py` and resolve every reported failure.
+      - Run `openspec validate --strict` on the change before considering it applied.
       - Preserve existing copyright headers in transcribed files.
       - Update the relevant Chinese docs/ page and keep links valid.
   archive:
     guidance:
       - Summarize what changed and which docs/ page was updated.
+      - Run `python tools/check_all.py` and `openspec validate --strict` before archiving.
       - Confirm specs/ reflect the final behavior before archiving.

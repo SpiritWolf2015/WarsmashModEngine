@@ -30,40 +30,40 @@ def run(root):
     errors, notes = [], []
     ini_files = sorted((root / "core" / "assets").glob("*.ini"))
     if not ini_files:
-        return ["未找到 core/assets/*.ini"], []
+        return ["No core/assets/*.ini files found"], []
 
     path_count = 0
     for ini in ini_files:
         fields = _fields(ini.read_text(encoding="utf-8", errors="replace"))
         count = fields.get("Count")
         if count is None or not count.isdigit():
-            errors.append("%s: [DataSources] 缺少合法的 Count" % ini.name)
+            errors.append("%s: [DataSources] missing or invalid Count" % ini.name)
             continue
         for i in range(int(count)):
             key = _index(i)
             kind, path = fields.get("Type" + key), fields.get("Path" + key)
             if kind is None or path is None:
-                errors.append("%s: 缺少 Type%s / Path%s" % (ini.name, key, key))
+                errors.append("%s: missing Type%s / Path%s" % (ini.name, key, key))
                 continue
             if kind not in VALID_TYPES:
-                errors.append("%s: Type%s 非法类型 %r" % (ini.name, key, kind))
+                errors.append("%s: Type%s has invalid type %r" % (ini.name, key, kind))
             if "\\" in path:
-                errors.append("%s: Path%s 必须使用正斜杠 '/': %s" % (ini.name, key, path))
+                errors.append("%s: Path%s must use forward slashes '/': %s" % (ini.name, key, path))
             path_count += 1
         for key, value in fields.items():
             if key.startswith("Type") and value == "CASC":
                 suffix = key[4:]
                 if "Prefixes" + suffix not in fields:
-                    errors.append("%s: CASC Type%s 缺少 Prefixes%s" % (ini.name, suffix, suffix))
+                    errors.append("%s: CASC Type%s missing Prefixes%s" % (ini.name, suffix, suffix))
         if not RESOURCES.intersection(fields.values()):
-            errors.append("%s: 缺少必需的 resources 文件夹数据源" % ini.name)
+            errors.append("%s: missing required resources folder data source" % ini.name)
 
-    notes.append("%d 个 ini 文件，%d 条 Path 条目" % (len(ini_files), path_count))
+    notes.append("%d ini files, %d Path entries" % (len(ini_files), path_count))
     return errors, notes
 
 
 if __name__ == "__main__":
-    errs, nts = run(Path(__file__).resolve().parents[3])
+    errs, nts = run(Path(__file__).resolve().parents[2])
     for line in nts:
         print(line)
     for line in errs:

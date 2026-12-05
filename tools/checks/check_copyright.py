@@ -68,17 +68,17 @@ def run(root):
     for rel in EXPECTED:
         path = root / rel
         if not path.exists():
-            errors.append("基线文件缺失: %s" % rel)
+            errors.append("baseline file missing: %s" % rel)
             continue
         head = "".join(path.read_text(encoding="utf-8", errors="replace").splitlines(keepends=True)[:30])
         if not MARKER.search(head):
-            errors.append("版权头缺失或被移出前 30 行: %s" % rel)
-    notes.append("%d 个基线文件" % len(EXPECTED))
+            errors.append("copyright header missing or moved beyond the first 30 lines: %s" % rel)
+    notes.append("%d baseline files" % len(EXPECTED))
     return errors, notes
 
 
 if __name__ == "__main__":
-    errs, nts = run(Path(__file__).resolve().parents[3])
+    errs, nts = run(Path(__file__).resolve().parents[2])
     for line in nts:
         print(line)
     for line in errs:

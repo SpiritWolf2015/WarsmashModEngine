@@ -25,10 +25,27 @@ status: complete
 
 1. 从 `main` 创建分支
 2. 改动代码与对应文档（**docs-as-code**：文档与代码同 PR 更新）
-3. 按 [代码风格](code-style.md) 检查格式与版权头
-4. 运行 `python tools/check_all.py` 通过全部静态校验（ini 配置、协议定义、文档链接、版权头、`.proto`）
-5. 运行 `./gradlew build` 验证编译
-6. 提交 PR，说明改了什么、为什么、如何验证；CI 会在 PR 上自动重跑第 4、5 步（`.github/workflows/ci.yml`，Temurin 25），任一失败即阻断合并
+3. 按 [代码风格](code-style.md) 检查格式、编码基线与版权头
+4. 运行 `python tools/check_all.py` 通过全部静态校验：ini 配置、协议定义、文档链接、版权头、`.proto` 定义与引用、**编码基线**、**检查脚本约定**、**提交信息**、**OpenSpec 制品**。检查逐项打印 `[PASS]` / `[FAIL]` / `[SKIP]`，任一 FAIL 即非零退出；无 `.proto`、无提交 base、无 OpenSpec CLI 时对应检查打印 `[SKIP]` 而不阻断
+5. 运行 `openspec validate --all --strict --no-interactive` 严格校验制品格式
+6. 运行 `./gradlew build` 验证编译
+7. 提交 PR，说明改了什么、为什么、如何验证；CI 会在 PR 与 `main` 推送上自动重跑第 4～6 步，任一失败即阻断合并
+
+### CI 分层
+
+`.github/workflows/ci.yml` 拆成三个 job，便于纯 Python 门禁失败快且结果单独可见：
+
+| Job | 运行环境 | 内容 |
+|---|---|---|
+| `conventions` | Ubuntu + Python 3.12 | 不装 JDK/Gradle；只读权限与完整 checkout；`python tools/check_all.py`、提交信息增量检查、`openspec validate` 严格校验 |
+| `build` | Ubuntu + Temurin 25 | `./gradlew build` |
+| `verify-windows` | Windows + Python 3.12 | 重跑 `python tools/check_all.py`，复验检查入口的跨平台行为 |
+
+`conventions` 固定 `@fission-ai/openspec@2.3.0` 与 Python 3.12，与本地使用同一检查入口，不在 YAML 里另写检查逻辑。CI 的 `run` 只放单行命令、不含 shell 语法。
+
+### 本地 OpenSpec CLI
+
+本地建议安装与 CI 同版本的 CLI：`npm install -g @fission-ai/openspec@2.3.0`，用 `openspec --version` 核对。未安装 CLI 时 `check_openspec.py` 打印 `[SKIP]`、不阻断本地检查，但 CI 显式安装后即为硬门禁；CLI 缺失时请用上面的 `openspec validate` 命令自行确认制品格式。
 
 ## 文档改动
 
@@ -42,7 +59,7 @@ status: complete
 - `CODEOWNERS` 尚未配置
 - markdownlint 尚未接入
 
-CI 已接入文档链接检查、ini 配置、版权头与协议定义校验，见 [如何撰写文档](writing-docs.md) 的校验脚本一节。
+CI 已接入编码基线、检查脚本约定、提交信息、OpenSpec 制品、文档链接、ini 配置、版权头与协议定义校验，见 [如何撰写文档](writing-docs.md) 的校验脚本一节。
 
 ## See also
 

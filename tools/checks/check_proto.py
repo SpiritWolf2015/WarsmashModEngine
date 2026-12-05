@@ -29,7 +29,7 @@ def _proto_files(root):
 def run(root):
     files = _proto_files(root)
     if not files:
-        return [], ["SKIP: 仓库无 .proto 文件（为 v0.0.3 Protobuf 迁移预留）"]
+        return [], ["SKIP: no .proto files (reserved for the v0.0.3 Protobuf migration)"]
 
     errors = []
     definitions = {}
@@ -46,18 +46,18 @@ def run(root):
         rel = path.relative_to(root)
         for imported in IMPORT.findall(text):
             if not (path.parent / imported).exists() and not (root / imported).exists():
-                errors.append("%s: import 的文件不存在: %s" % (rel, imported))
+                errors.append("%s: imported file not found: %s" % (rel, imported))
         for type_name in FIELD.findall(text):
             base = type_name.rsplit(".", 1)[-1]
             if base in SCALARS or base in known:
                 continue
-            errors.append("%s: 字段类型未定义: %s" % (rel, type_name))
+            errors.append("%s: field type not defined: %s" % (rel, type_name))
 
-    return errors, ["%d 个 .proto 文件，%d 个 message/enum 定义" % (len(files), len(known))]
+    return errors, ["%d .proto files, %d message/enum definitions" % (len(files), len(known))]
 
 
 if __name__ == "__main__":
-    errs, nts = run(Path(__file__).resolve().parents[3])
+    errs, nts = run(Path(__file__).resolve().parents[2])
     for line in nts:
         print(line)
     for line in errs:

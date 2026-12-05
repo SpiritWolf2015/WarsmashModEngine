@@ -10,7 +10,7 @@ def run(root):
     errors, notes = [], []
     docs = sorted((root / "docs").rglob("*.md"))
     if not docs:
-        return ["未找到 docs/ 下的 Markdown 文档"], []
+        return ["No Markdown documents found under docs/"], []
 
     checked = 0
     for doc in docs:
@@ -27,14 +27,14 @@ def run(root):
                 resolved = (doc.parent / path_part).resolve()
                 checked += 1
                 if not resolved.exists():
-                    errors.append("%s:%d: 断链 %s" % (doc.relative_to(root), line_no, path_part))
+                    errors.append("%s:%d: broken link %s" % (doc.relative_to(root), line_no, path_part))
 
-    notes.append("%d 篇文档，%d 个相对链接" % (len(docs), checked))
+    notes.append("%d documents, %d relative links" % (len(docs), checked))
     return errors, notes
 
 
 if __name__ == "__main__":
-    errs, nts = run(Path(__file__).resolve().parents[3])
+    errs, nts = run(Path(__file__).resolve().parents[2])
     for line in nts:
         print(line)
     for line in errs:

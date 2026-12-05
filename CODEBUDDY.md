@@ -105,6 +105,18 @@ test { useJUnitPlatform() }
 - 支持 TFT 1.22–1.32.10；CASC 数据源仅在 1.32.10+ 可用（1.30/1.31 需手动解包为文件夹）；1.33+ 的模型格式不受支持，无法解析。
 - 1.32+ 纹理为 DDS（不再是 BLP），音频为 FLAC（运行时转 WAV，有损、声音可能发闷）；1.32+ 的音效数据表未完整支持，单位语音可能不加载。
 
+## 仓库校验与工具脚本约定
+
+本小节是仓库规范的单一权威；贡献者细则见 `docs/development/contributing.md`，由 `python tools/check_all.py` 与 CI 共同强制。
+
+- **编码基线**：入库文本文件一律 UTF-8 无 BOM、LF 行尾、末尾换行、无行尾空格；二进制文件、`jars/*.jar` 与 `build/generated-src` 等生成物不纳入检查。
+- **注释与运行输出语言**：`tools/` 下检查脚本的注释与 docstring 用简体中文，运行时的诊断、notes、状态行与摘要一律英文；`docs/` 下的中文文档不受运行输出规则约束。
+- **仅用标准库且跨平台**：检查脚本只用 Python 标准库，在 Windows 与 Linux 上用同一入口运行；用 `sys.executable` 调用解释器、`shutil.which()` 解析外部 CLI、`pathlib` 处理路径、`os.pathsep` 处理分隔符，`subprocess` 一律列表形式，禁止 `shell=True` 与字符串命令。
+- **禁止平台专属脚本承载检查逻辑**：不得为检查逻辑新增 `.ps1` / `.sh` / `.bat` / `.cmd` 入仓；现有 `gradlew.bat`、`welaunch.bat` 是 Gradle wrapper 与启动入口，不在此列。
+- **提交信息**：描述需含中文；`check_commit_messages.py` 只按 `--base` 校验增量提交，无 base 时输出 SKIP 而不阻断。
+- **统一入口**：`python tools/check_all.py` 自动发现 `tools/checks/check_*.py` 并调用 `run(root)` 返回 `(errors, notes)`；检查结果为 `[PASS]` / `[FAIL]` / `[SKIP]`（notes 中 `SKIP:` 前缀标识跳过），任一 FAIL 即非零退出。可用 `--root` 指定仓库根。
+- **制品门禁**：apply / archive 前运行 `python tools/check_all.py` 与 `openspec validate --strict`；CI 固定 Python 3.12 与 `@fission-ai/openspec@2.3.0`。
+
 ## 注意事项
 
 - Java 17 必须（Temurin JDK 17 为 README 推荐版本；部分 Linux 发行版的 OpenJDK 17 被报告会导致崩溃）。ini 中的文件路径必须使用正斜杠 `/`。

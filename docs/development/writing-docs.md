@@ -39,14 +39,32 @@ last_updated: 2026-12-05
 python tools/check_all.py
 ```
 
-该入口聚合 `tools/checks/` 下的检查：ini 配置、协议定义与代码常量一致性、文档相对链接、第三方版权头、`.proto` 定义与引用（无 `.proto` 时跳过）。任一检查失败即非零退出，并打印出错文件与行号。改动文档后应在提交前运行；PR 上的 CI 使用同一入口，见 [贡献指南](contributing.md)。
+也可以用 `--root` 显式指定仓库根：
+
+```bash
+python tools/check_all.py --root .
+```
+
+该入口自动发现 `tools/checks/check_*.py` 并调用 `run(root)`，聚合 ini 配置、协议定义与代码常量一致性、文档相对链接、第三方版权头、`.proto` 定义与引用、编码基线（BOM / CRLF / 末尾换行 / 行尾空格）、检查脚本约定、提交信息增量校验与 OpenSpec 制品严格校验。每项打印 `[PASS]` / `[FAIL]` / `[SKIP]` 与英文诊断（含文件名与行号），任一 FAIL 即非零退出；无 `.proto`、无提交 base 或无 OpenSpec CLI 时对应项打印 `[SKIP]` 且不阻断。
+
+文档改动后可在提交前单独跑链接检查：
+
+```bash
+python tools/checks/check_doc_links.py
+```
+
+PR 上的 CI 使用同一入口，见 [贡献指南](contributing.md)。
 
 ## 治理
 
 已落地：
 
 - 文档相对链接检查（`check_doc_links.py`）
-- 第三方版权头与 ini 配置校验
+- 第三方版权头、ini 配置与网络协议常量校验
+- 编码基线（`check_encoding.py`）与检查脚本约定自检（`check_script_conventions.py`）
+- 提交信息增量校验（`check_commit_messages.py`）与 OpenSpec 制品严格校验（`check_openspec.py`）
+- 统一入口 `python tools/check_all.py` 的 `[PASS]` / `[FAIL]` / `[SKIP]` 三态与 `openspec validate --strict` 制品门禁
+- CI 分层：`conventions`（纯 Python）、`build`（JDK 25）、`verify-windows`，见 [贡献指南](contributing.md)
 
 待落地：
 

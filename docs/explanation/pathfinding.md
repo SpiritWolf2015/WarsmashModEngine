@@ -50,7 +50,7 @@ this.unitOrderListener.issuePointOrder(activeCommandUnit.getHandleId(), ...,
 if (this.selectedUnits.size() > 1) {
     for (final RenderUnit otherSelectedUnit : this.selectedUnits) {
         ...
-        this.unitOrderListener.issuePointOrder(otherSelectedUnit..., 
+        this.unitOrderListener.issuePointOrder(otherSelectedUnit...,
                 targetToUse.getX(), targetToUse.getY(), shiftDown);
     }
 }

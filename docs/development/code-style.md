@@ -1,6 +1,6 @@
 ---
 title: 代码风格
-last_updated: 2026-12-04
+last_updated: 2026-12-05
 status: complete
 ---
 
@@ -8,10 +8,11 @@ status: complete
 
 ## 硬性规则
 
-1. **Java 17 编译，但只用 Java 8 语法** — 见 [ADR 0002](../explanation/decisions/0002-why-java17.md)。不要使用 `var`、record、文本块等 Java 9+ 特性。
-2. **UTF-8 编码** — `core/build.gradle` 与两个 parser 模块均已设置 `[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'`。
+1. **JDK 25 编译，但只用 Java 8 语法** — 见 [ADR 0002](../explanation/decisions/0002-why-java17.md)（该 ADR 记录 Java 17 时期的原始决策，编译版本已随构建工具链升级，见 [构建与测试](build-and-test.md)）。不要使用 `var`、record、文本块等 Java 9+ 特性。
+2. **UTF-8 编码** — `core/build.gradle` 与两个 parser 模块均已设置 `[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'`；入库文本文件还须无 BOM、LF 行尾、末尾换行、无行尾空格，见 [贡献指南](contributing.md)。
 3. **保留版权声明** — 大量代码转写自外部项目，修改时保留文件头部的原始版权声明。见 [ADR 0001](../explanation/decisions/0001-agpl-license.md)。
 4. **不要编辑生成代码** — `build/generated-src` 由 ANTLR 自动生成。
+5. **工具脚本约定** — `tools/` 下检查脚本只用 Python 标准库且跨平台（`sys.executable`、`shutil.which()`、`os.pathsep`、`subprocess` 列表形式），注释与 docstring 用中文、运行时输出用英文，不得新增平台专属脚本承载检查逻辑；提交信息描述需含中文。权威说明见根目录 `CODEBUDDY.md`。
 
 ## 源码布局
 
