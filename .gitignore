@@ -139,3 +139,7 @@ Thumbs.db
 ## data
 /core/data
 /core/assets/Logs
+
+## Python
+__pycache__/
+*.py[cod]
