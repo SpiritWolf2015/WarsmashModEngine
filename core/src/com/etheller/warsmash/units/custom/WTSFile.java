@@ -43,33 +43,43 @@ public class WTSFile implements WTS {
 		final StringBuilder data = new StringBuilder();
 
 		while (currentLine != null) {
-			switch (state) {
-			case NEXT_TRIGSTR:
-				if (currentLine.startsWith("STRING ")) {
-					id = Integer.parseInt(currentLine.substring(7));
-					state = ParseState.START_OF_DATA;
-				}
-				break;
+						{
+				final Object _sw22 = state;
+					if ((((Enum<?>) _sw22).name().equals("NEXT_TRIGSTR"))) {
 
-			case START_OF_DATA:
-				if (currentLine.startsWith("{")) {
-					state = ParseState.END_OF_DATA;
-				}
-				break;
+										if (currentLine.startsWith("STRING ")) {
+											id = Integer.parseInt(currentLine.substring(7));
+											state = ParseState.START_OF_DATA;
+										}
 
-			case END_OF_DATA:
-				if (currentLine.startsWith("}")) {
-					this.trigStrings.put(id, data.toString());
-					data.setLength(0);
-					state = ParseState.NEXT_TRIGSTR;
-				}
-				else {
-					if (!data.isEmpty()) {
-						data.append('\n');
+
+
 					}
-					data.append(currentLine);
-				}
-				break;
+					else if ((((Enum<?>) _sw22).name().equals("START_OF_DATA"))) {
+
+										if (currentLine.startsWith("{")) {
+											state = ParseState.END_OF_DATA;
+										}
+
+
+
+					}
+					else if ((((Enum<?>) _sw22).name().equals("END_OF_DATA"))) {
+
+										if (currentLine.startsWith("}")) {
+											this.trigStrings.put(id, data.toString());
+											data.setLength(0);
+											state = ParseState.NEXT_TRIGSTR;
+										}
+										else {
+											if (!data.isEmpty()) {
+												data.append('\n');
+											}
+											data.append(currentLine);
+										}
+
+
+					}
 			}
 			currentLine = sourceReader.readLine();
 		}

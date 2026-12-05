@@ -49,90 +49,168 @@ public enum CTargetType implements CHandle {
 		if (targetTypeString == null) {
 			return null;
 		}
-		switch (targetTypeString.toLowerCase()) {
-		case "air":
-			return AIR;
-		case "alive":
-		case "aliv":
-			return ALIVE;
-		case "allies":
-		case "alli":
-		case "ally":
-			return ALLIES;
-		case "dead":
-			return DEAD;
-		case "debris":
-		case "debr":
-			return DEBRIS;
-		case "enemies":
-		case "enem":
-		case "enemy":
-			return ENEMIES;
-		case "ground":
-		case "grou":
-			return GROUND;
-		case "hero":
-			return HERO;
-		case "invulnerable":
-		case "invu":
-			return INVULNERABLE;
-		case "item":
-			return ITEM;
-		case "mechanical":
-		case "mech":
-			return MECHANICAL;
-		case "neutral":
-		case "neut":
-			return NEUTRAL;
-		case "none":
-			return NONE;
-		case "nonhero":
-		case "nonh":
-			return NONHERO;
-		case "nonsapper":
-			return NONSAPPER;
-		case "notself":
-		case "nots":
-			return NOTSELF;
-		case "organic":
-		case "orga":
-			return ORGANIC;
-		case "player":
-		case "play":
-			return PLAYERUNITS;
-		case "sapper":
-			return SAPPER;
-		case "self":
-			return SELF;
-		case "structure":
-		case "stru":
-			return STRUCTURE;
-		case "terrain":
-		case "terr":
-			return TERRAIN;
-		case "tree":
-			return TREE;
-		case "vulnerable":
-		case "vuln":
-			return VULNERABLE;
-		case "wall":
-			return WALL;
-		case "ward":
-			return WARD;
-		case "ancient":
-			return ANCIENT;
-		case "nonancient":
-			return NONANCIENT;
-		case "friend":
-		case "frie":
-			return FRIEND;
-		case "bridge":
-			return BRIDGE;
-		case "decoration":
-		case "deco":
-			return DECORATION;
-		default:
-			return null;
+				{
+			final Object _sw106 = targetTypeString.toLowerCase();
+				if (("air".equals(_sw106))) {
+
+								return AIR;
+
+				}
+				else if (("alive".equals(_sw106)) || ("aliv".equals(_sw106))) {
+
+								return ALIVE;
+
+				}
+				else if (("allies".equals(_sw106)) || ("alli".equals(_sw106)) || ("ally".equals(_sw106))) {
+
+								return ALLIES;
+
+				}
+				else if (("dead".equals(_sw106))) {
+
+								return DEAD;
+
+				}
+				else if (("debris".equals(_sw106)) || ("debr".equals(_sw106))) {
+
+								return DEBRIS;
+
+				}
+				else if (("enemies".equals(_sw106)) || ("enem".equals(_sw106)) || ("enemy".equals(_sw106))) {
+
+								return ENEMIES;
+
+				}
+				else if (("ground".equals(_sw106)) || ("grou".equals(_sw106))) {
+
+								return GROUND;
+
+				}
+				else if (("hero".equals(_sw106))) {
+
+								return HERO;
+
+				}
+				else if (("invulnerable".equals(_sw106)) || ("invu".equals(_sw106))) {
+
+								return INVULNERABLE;
+
+				}
+				else if (("item".equals(_sw106))) {
+
+								return ITEM;
+
+				}
+				else if (("mechanical".equals(_sw106)) || ("mech".equals(_sw106))) {
+
+								return MECHANICAL;
+
+				}
+				else if (("neutral".equals(_sw106)) || ("neut".equals(_sw106))) {
+
+								return NEUTRAL;
+
+				}
+				else if (("none".equals(_sw106))) {
+
+								return NONE;
+
+				}
+				else if (("nonhero".equals(_sw106)) || ("nonh".equals(_sw106))) {
+
+								return NONHERO;
+
+				}
+				else if (("nonsapper".equals(_sw106))) {
+
+								return NONSAPPER;
+
+				}
+				else if (("notself".equals(_sw106)) || ("nots".equals(_sw106))) {
+
+								return NOTSELF;
+
+				}
+				else if (("organic".equals(_sw106)) || ("orga".equals(_sw106))) {
+
+								return ORGANIC;
+
+				}
+				else if (("player".equals(_sw106)) || ("play".equals(_sw106))) {
+
+								return PLAYERUNITS;
+
+				}
+				else if (("sapper".equals(_sw106))) {
+
+								return SAPPER;
+
+				}
+				else if (("self".equals(_sw106))) {
+
+								return SELF;
+
+				}
+				else if (("structure".equals(_sw106)) || ("stru".equals(_sw106))) {
+
+								return STRUCTURE;
+
+				}
+				else if (("terrain".equals(_sw106)) || ("terr".equals(_sw106))) {
+
+								return TERRAIN;
+
+				}
+				else if (("tree".equals(_sw106))) {
+
+								return TREE;
+
+				}
+				else if (("vulnerable".equals(_sw106)) || ("vuln".equals(_sw106))) {
+
+								return VULNERABLE;
+
+				}
+				else if (("wall".equals(_sw106))) {
+
+								return WALL;
+
+				}
+				else if (("ward".equals(_sw106))) {
+
+								return WARD;
+
+				}
+				else if (("ancient".equals(_sw106))) {
+
+								return ANCIENT;
+
+				}
+				else if (("nonancient".equals(_sw106))) {
+
+								return NONANCIENT;
+
+				}
+				else if (("friend".equals(_sw106)) || ("frie".equals(_sw106))) {
+
+								return FRIEND;
+
+				}
+				else if (("bridge".equals(_sw106))) {
+
+								return BRIDGE;
+
+				}
+				else if (("decoration".equals(_sw106)) || ("deco".equals(_sw106))) {
+
+								return DECORATION;
+
+				}
+				else {
+
+								return null;
+
+				}
 		}
 	}
 

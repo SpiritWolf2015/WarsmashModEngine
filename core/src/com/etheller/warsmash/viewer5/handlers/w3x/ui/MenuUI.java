@@ -328,16 +328,26 @@ public class MenuUI {
 					@Override
 					public void run() {
 						String msg;
-						switch (loginFailureReason) {
-						case INVALID_CREDENTIALS:
-							msg = "ERROR_ID_BADPASSWORD";
-							break;
-						case UNKNOWN_USER:
-							msg = "ERROR_ID_UNKNOWNACCOUNT";
-							break;
-						default:
-							msg = "ERROR_ID_INVALIDPARAMS";
-							break;
+												{
+							final Object _sw127 = loginFailureReason;
+								if ((((Enum<?>) _sw127).name().equals("INVALID_CREDENTIALS"))) {
+
+																msg = "ERROR_ID_BADPASSWORD";
+
+
+								}
+								else if ((((Enum<?>) _sw127).name().equals("UNKNOWN_USER"))) {
+
+																msg = "ERROR_ID_UNKNOWNACCOUNT";
+
+
+								}
+								else {
+
+																msg = "ERROR_ID_INVALIDPARAMS";
+
+
+								}
 						}
 						MenuUI.this.dialog.showError(msg, null);
 					}
@@ -370,15 +380,22 @@ public class MenuUI {
 					public void run() {
 						MenuUI.this.battleNetConnectDialog.setVisible(true);
 						String msg;
-						switch (reason) {
-						case BAD_GAME_VERSION: {
-							msg = "ERROR_ID_VERSION_BAD";
-							break;
-						}
-						default: {
-							msg = "NETERROR_DEFAULTERROR";
-							break;
-						}
+												{
+							final Object _sw126 = reason;
+								if ((((Enum<?>) _sw126).name().equals("BAD_GAME_VERSION"))) {
+									 {
+																msg = "ERROR_ID_VERSION_BAD";
+
+															}
+
+								}
+								else {
+									 {
+																msg = "NETERROR_DEFAULTERROR";
+
+															}
+
+								}
 						}
 						MenuUI.this.rootFrame.setDecoratedText(MenuUI.this.battleNetConnectInfoText, msg);
 					}
@@ -455,11 +472,20 @@ public class MenuUI {
 				Gdx.app.postRunnable(new Runnable() {
 					@Override
 					public void run() {
-						switch (reason) {
-						default:
-						case USERNAME_ALREADY_EXISTS:
-							MenuUI.this.dialog.showError("ERROR_ID_NAMEUSED", null);
-							break;
+												{
+							final Object _sw125 = reason;
+								if ((((Enum<?>) _sw125).name().equals("USERNAME_ALREADY_EXISTS"))) {
+
+																MenuUI.this.dialog.showError("ERROR_ID_NAMEUSED", null);
+
+
+								}
+								else {
+
+																MenuUI.this.dialog.showError("ERROR_ID_NAMEUSED", null);
+
+
+								}
 						}
 					}
 				});
@@ -541,20 +567,38 @@ public class MenuUI {
 				Gdx.app.postRunnable(new Runnable() {
 					@Override
 					public void run() {
-						switch (reason) {
-						case GAME_ALREADY_STARTED:
-							MenuUI.this.dialog.showError("ERROR_ID_GAMECLOSED", null);
-							break;
-						case GAME_FULL:
-							MenuUI.this.dialog.showError("ERROR_ID_GAMEFULL", null);
-							break;
-						case SESSION_ERROR:
-							MenuUI.this.dialog.showError("NETERROR_JOINGAMEFAILED", null);
-							break;
-						default:
-						case NO_SUCH_GAME:
-							MenuUI.this.dialog.showError("NETERROR_JOINGAMENOTFOUND", null);
-							break;
+												{
+							final Object _sw124 = reason;
+								if ((((Enum<?>) _sw124).name().equals("GAME_ALREADY_STARTED"))) {
+
+																MenuUI.this.dialog.showError("ERROR_ID_GAMECLOSED", null);
+
+
+								}
+								else if ((((Enum<?>) _sw124).name().equals("GAME_FULL"))) {
+
+																MenuUI.this.dialog.showError("ERROR_ID_GAMEFULL", null);
+
+
+								}
+								else if ((((Enum<?>) _sw124).name().equals("SESSION_ERROR"))) {
+
+																MenuUI.this.dialog.showError("NETERROR_JOINGAMEFAILED", null);
+
+
+								}
+								else if ((((Enum<?>) _sw124).name().equals("NO_SUCH_GAME"))) {
+
+																MenuUI.this.dialog.showError("NETERROR_JOINGAMENOTFOUND", null);
+
+
+								}
+								else {
+
+																MenuUI.this.dialog.showError("NETERROR_JOINGAMENOTFOUND", null);
+
+
+								}
 						}
 					}
 				});
@@ -565,14 +609,26 @@ public class MenuUI {
 				Gdx.app.postRunnable(new Runnable() {
 					@Override
 					public void run() {
-						switch (messageType) {
-						case UPLOAD_MAP_FAILED:
-							MenuUI.this.dialog.showError("NETERROR_MAPFILEWRITE", null);
-							break;
-						default:
-						case ERROR_HANDLING_REQUEST:
-							MenuUI.this.dialog.showError("NETERROR_DEFAULTERROR", null);
-							break;
+												{
+							final Object _sw123 = messageType;
+								if ((((Enum<?>) _sw123).name().equals("UPLOAD_MAP_FAILED"))) {
+
+																MenuUI.this.dialog.showError("NETERROR_MAPFILEWRITE", null);
+
+
+								}
+								else if ((((Enum<?>) _sw123).name().equals("ERROR_HANDLING_REQUEST"))) {
+
+																MenuUI.this.dialog.showError("NETERROR_DEFAULTERROR", null);
+
+
+								}
+								else {
+
+																MenuUI.this.dialog.showError("NETERROR_DEFAULTERROR", null);
+
+
+								}
 						}
 					}
 				});
@@ -583,11 +639,20 @@ public class MenuUI {
 				Gdx.app.postRunnable(new Runnable() {
 					@Override
 					public void run() {
-						switch (reason) {
-						default:
-						case GAME_NAME_ALREADY_USED:
-							MenuUI.this.dialog.showError("NETERROR_CREATEGAMEFAILED", null);
-							break;
+												{
+							final Object _sw122 = reason;
+								if ((((Enum<?>) _sw122).name().equals("GAME_NAME_ALREADY_USED"))) {
+
+																MenuUI.this.dialog.showError("NETERROR_CREATEGAMEFAILED", null);
+
+
+								}
+								else {
+
+																MenuUI.this.dialog.showError("NETERROR_CREATEGAMEFAILED", null);
+
+
+								}
 						}
 					}
 				});
@@ -1989,238 +2054,347 @@ public class MenuUI {
 		if (this.glueSpriteLayerTopRight.isSequenceEnded() && this.glueSpriteLayerTopLeft.isSequenceEnded()
 				&& (!this.campaignFade.isVisible() || this.campaignFade.isSequenceEnded())
 				&& (!this.battleNetUI.getDoors().isVisible() || this.battleNetUI.getDoors().isSequenceEnded())) {
-			switch (this.menuState) {
-			case GOING_TO_MAIN_MENU:
-				this.glueSpriteLayerTopLeft.setSequence("MainMenu Birth");
-				this.glueSpriteLayerTopRight.setSequence("MainMenu Birth");
-				if (this.battleNetUI.getDoors().isVisible()) {
-					this.battleNetUI.getDoors().setVisible(false);
-					this.battleNetUI.setVisible(false);
-				}
-				this.menuState = MenuState.MAIN_MENU;
-				break;
-			case MAIN_MENU:
-				setMainMenuVisible(true);
-				this.glueSpriteLayerTopLeft.setSequence("MainMenu Stand");
-				this.glueSpriteLayerTopRight.setSequence("MainMenu Stand");
-				break;
-			case GOING_TO_BATTLE_NET_LOGIN:
-				this.glueSpriteLayerTopLeft.setSequence("Death");
-				this.glueSpriteLayerTopRight.setSequence("Death");
-				MenuUI.this.battleNetUI.setVisible(true);
-				final SpriteFrame doors = MenuUI.this.battleNetUI.getDoors();
-				doors.setVisible(true);
-				doors.setSequence(PrimaryTag.BIRTH);
-				this.menuState = MenuState.GOING_TO_BATTLE_NET_LOGIN_PART2;
-				break;
-			case GOING_TO_BATTLE_NET_LOGIN_PART2:
-				MenuUI.this.menuScreen.alternateModelToBattlenet();
-				this.battleNetUI.showLoginPrompt(this.gamingNetworkConnection.getGatewayString());
-				this.menuState = MenuState.BATTLE_NET_LOGIN;
-				break;
-			case LEAVING_BATTLE_NET_FROM_LOGGED_IN:
-				MenuUI.this.menuScreen.unAlternateModelBackToNormal();
-				this.glueSpriteLayerCenter.setVisible(false);
-				playMusic(this.rootFrame.trySkinField("GlueMusic"), true, 0);
-				// no break
-			case LEAVING_BATTLE_NET:
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("Birth");
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("Birth");
-				this.menuState = MenuState.GOING_TO_MAIN_MENU;
-				break;
-			case GOING_TO_BATTLE_NET_WELCOME:
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetWelcome Birth");
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetWelcome Birth");
-				this.glueSpriteLayerCenter.setVisible(true);
-				this.glueSpriteLayerCenter.setSequence("Birth");
-				this.menuState = MenuState.BATTLE_NET_WELCOME;
-				playMusic(this.rootFrame.trySkinField("ChatMusic"), true, 0);
-				break;
-			case BATTLE_NET_WELCOME:
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetWelcome Stand");
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetWelcome Stand");
-				this.battleNetUI.showWelcomeScreen();
-				this.glueSpriteLayerCenter.setSequence("Stand");
-				this.menuState = MenuState.BATTLE_NET_WELCOME;
-				break;
-			case GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU:
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetCustom Birth");
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetCustom Birth");
-				this.menuState = MenuState.BATTLE_NET_CUSTOM_GAME_MENU;
-				break;
-			case BATTLE_NET_CUSTOM_GAME_MENU:
-				this.battleNetUI.showCustomGameMenu();
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetCustom Stand");
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetCustom Stand");
-				break;
-			case GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU:
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetCustomCreate Birth");
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetCustomCreate Birth");
-				this.menuState = MenuState.BATTLE_NET_CREATE_CUSTOM_GAME_MENU;
-				break;
-			case BATTLE_NET_CREATE_CUSTOM_GAME_MENU:
-				this.battleNetUI.showCustomGameCreateMenu();
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetCustomCreate Stand");
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetCustomCreate Stand");
-				break;
-			case GOING_TO_BATTLE_NET_CHANNEL_MENU:
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetChannel Birth");
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetChannel Birth");
-				this.menuState = MenuState.BATTLE_NET_CHANNEL_MENU;
-				break;
-			case BATTLE_NET_CHANNEL_MENU:
-				this.battleNetUI.showChannelMenu();
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetChannel Stand");
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetChannel Stand");
-				break;
-			case GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE:
-				this.glueSpriteLayerCenter.setVisible(true);
-				this.glueSpriteLayerCenter.setSequence("Birth");
-			case GOING_TO_BATTLE_NET_CHAT_CHANNEL:
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetChatRoom Birth");
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetChatRoom Birth");
-				this.menuState = MenuState.BATTLE_NET_CHAT_CHANNEL;
-				break;
-			case BATTLE_NET_CHAT_CHANNEL:
-				this.battleNetUI.showChatChannel();
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetChatRoom Stand");
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetChatRoom Stand");
-				break;
-			case GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY:
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("MultiplayerPreGameChat Birth");
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("MultiplayerPreGameChat Birth");
-				this.menuState = MenuState.BATTLE_NET_CUSTOM_GAME_LOBBY;
-				break;
-			case BATTLE_NET_CUSTOM_GAME_LOBBY:
-				this.battleNetUI.showCustomGameLobby();
-				MenuUI.this.glueSpriteLayerTopLeft.setSequence("MultiplayerPreGameChat Stand");
-				MenuUI.this.glueSpriteLayerTopRight.setSequence("MultiplayerPreGameChat Stand");
-				break;
-			case GOING_TO_SINGLE_PLAYER:
-				this.glueSpriteLayerTopLeft.setSequence("SinglePlayer Birth");
-				this.glueSpriteLayerTopRight.setSequence("SinglePlayer Birth");
-				this.menuState = MenuState.SINGLE_PLAYER;
-				break;
-			case GOING_TO_MAP:
-				if ((this.beginGameInformation != null) && (this.beginGameInformation.sessionToken != 0)) {
-					this.menuState = MenuState.BATTLE_NET_CUSTOM_GAME_LOBBY;
-				}
-				else {
-					this.menuState = MenuState.SINGLE_PLAYER;
-				}
-				break;
-			case LEAVING_CAMPAIGN:
-				this.glueSpriteLayerTopLeft.setSequence("Birth");
-				this.glueSpriteLayerTopRight.setSequence("Birth");
-				if (this.campaignFade.isVisible()) {
-					this.campaignFade.setSequence("Death");
-				}
-				this.glueScreenLoop.stop();
-				this.glueScreenLoop = this.mainMenuGlueScreenLoop;
-				this.glueScreenLoop.play(this.uiScene.audioContext, 0f, 0f, 0f);
-				this.menuScreen.setModel(this.rootFrame.getSkinField("GlueSpriteLayerBackground"),
-						this.menuFogSettings);
-				this.rootFrame.setSpriteFrameModel(this.cursorFrame, this.rootFrame.getSkinField("Cursor"));
-				this.menuState = MenuState.GOING_TO_SINGLE_PLAYER;
-				break;
-			case SINGLE_PLAYER:
-				this.singlePlayerMenu.setVisible(true);
-				this.campaignFade.setVisible(false);
-				setSinglePlayerButtonsEnabled(true);
-				this.glueSpriteLayerTopLeft.setSequence("SinglePlayer Stand");
-				this.glueSpriteLayerTopRight.setSequence("SinglePlayer Stand");
-				break;
-			case GOING_TO_SINGLE_PLAYER_SKIRMISH:
-				this.glueSpriteLayerTopLeft.setSequence("SinglePlayerSkirmish Birth");
-				this.glueSpriteLayerTopRight.setSequence("SinglePlayerSkirmish Birth");
-				this.menuState = MenuState.SINGLE_PLAYER_SKIRMISH;
-				break;
-			case SINGLE_PLAYER_SKIRMISH:
-				this.skirmish.setVisible(true);
-				this.mapInfoPanel.setVisible(true);
-				this.advancedOptionsPanel.setVisible(false);
-				this.glueSpriteLayerTopLeft.setSequence("SinglePlayerSkirmish Stand");
-				this.glueSpriteLayerTopRight.setSequence("SinglePlayerSkirmish Stand");
-				break;
-			case GOING_TO_CAMPAIGN:
-				this.glueSpriteLayerTopLeft.setSequence("Death");
-				this.glueSpriteLayerTopRight.setSequence("Death");
-				this.campaignMenu.setVisible(true);
-				this.campaignFade.setVisible(true);
-				this.campaignFade.setSequence("Birth");
-				this.menuState = MenuState.GOING_TO_CAMPAIGN_PART2;
-				break;
-			case GOING_TO_CAMPAIGN_PART2: {
-				final String currentCampaignBackgroundModel = getCurrentBackgroundModel();
-				final String currentCampaignAmbientSound = this.rootFrame
-						.trySkinField(this.currentCampaign.getAmbientSound());
-				this.menuScreen.setModel(currentCampaignBackgroundModel,
-						this.currentCampaign.getBackgroundFogSettings());
-				this.glueScreenLoop.stop();
-				this.glueScreenLoop = this.uiSounds.getSound(currentCampaignAmbientSound);
-				this.glueScreenLoop.play(this.uiScene.audioContext, 0f, 0f, 0f);
-				final DataTable skinData = this.rootFrame.getSkinData();
-				final String cursorSkin = getRaceNameByCursorID(this.currentCampaign.getCursor());
-				this.rootFrame.setSpriteFrameModel(this.cursorFrame, skinData.get(cursorSkin).getField("Cursor"));
+						{
+				final Object _sw121 = this.menuState;
+				final boolean _swMatched121 = ((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MAP"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN_PART2"))) || ((((Enum<?>) _sw121).name().equals("CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MISSION_SELECT"))) || ((((Enum<?>) _sw121).name().equals("MISSION_SELECT"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_PROFILE"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER_PROFILE"))) || ((((Enum<?>) _sw121).name().equals("QUITTING"))) || ((((Enum<?>) _sw121).name().equals("RESTARTING")));
+				do {
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU")))) {
 
-				this.campaignFade.setSequence("Death");
-				this.menuState = MenuState.CAMPAIGN;
-				break;
-			}
-			case CAMPAIGN:
-				this.campaignMenu.setVisible(true);
-				this.campaignBackButton.setVisible(true);
-				this.campaignWarcraftIIILogo.setVisible(true);
-				this.campaignSelectFrame.setVisible(true);
-				this.campaignRootMenuUI.setVisible(true);
-				break;
-			case GOING_TO_MISSION_SELECT: {
-				final String currentCampaignBackgroundModel = getCurrentBackgroundModel();
-				final String currentCampaignAmbientSound = this.rootFrame
-						.trySkinField(this.currentCampaign.getAmbientSound());
-				this.menuScreen.setModel(currentCampaignBackgroundModel,
-						this.currentCampaign.getBackgroundFogSettings());
-				this.glueScreenLoop.stop();
-				this.glueScreenLoop = this.uiSounds.getSound(currentCampaignAmbientSound);
-				this.glueScreenLoop.play(this.uiScene.audioContext, 0f, 0f, 0f);
-				final DataTable skinData = this.rootFrame.getSkinData();
-				final String cursorSkin = getRaceNameByCursorID(this.currentCampaign.getCursor());
-				this.rootFrame.setSpriteFrameModel(this.cursorFrame, skinData.get(cursorSkin).getField("Cursor"));
+										this.glueSpriteLayerTopLeft.setSequence("MainMenu Birth");
+										this.glueSpriteLayerTopRight.setSequence("MainMenu Birth");
+										if (this.battleNetUI.getDoors().isVisible()) {
+											this.battleNetUI.getDoors().setVisible(false);
+											this.battleNetUI.setVisible(false);
+										}
+										this.menuState = MenuState.MAIN_MENU;
+										break;
 
-				this.campaignFade.setSequence("Death");
-				this.menuState = MenuState.MISSION_SELECT;
-				break;
-			}
-			case MISSION_SELECT:
-				this.campaignMenu.setVisible(true);
-				this.campaignBackButton.setVisible(true);
-				this.campaignWarcraftIIILogo.setVisible(true);
-				this.currentMissionSelectMenuUI.setVisible(true);
-				this.missionSelectFrame.setVisible(true);
-				break;
-			case GOING_TO_SINGLE_PLAYER_PROFILE:
-				this.glueSpriteLayerTopLeft.setSequence("RealmSelection Birth");
-				this.menuState = MenuState.SINGLE_PLAYER_PROFILE;
-				break;
-			case SINGLE_PLAYER_PROFILE:
-				this.profilePanel.setVisible(true);
-				setSinglePlayerButtonsEnabled(true);
-				this.glueSpriteLayerTopLeft.setSequence("RealmSelection Stand");
-				// TODO the below should probably be some generic focusing thing when we enter a
-				// new view?
-				if ((this.newProfileEditBox != null) && this.newProfileEditBox.isFocusable()) {
-					setFocusFrame(this.newProfileEditBox);
-				}
-				break;
-			case QUITTING:
-				Gdx.app.exit();
-				break;
-			case RESTARTING:
-				MenuUI.this.screenManager
-						.setScreen(new WarsmashGdxMenuScreen(MenuUI.this.warsmashIni, this.screenManager));
-				break;
-			default:
-				break;
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU")))) {
+
+										setMainMenuVisible(true);
+										this.glueSpriteLayerTopLeft.setSequence("MainMenu Stand");
+										this.glueSpriteLayerTopRight.setSequence("MainMenu Stand");
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN")))) {
+
+										this.glueSpriteLayerTopLeft.setSequence("Death");
+										this.glueSpriteLayerTopRight.setSequence("Death");
+										MenuUI.this.battleNetUI.setVisible(true);
+										final SpriteFrame doors = MenuUI.this.battleNetUI.getDoors();
+										doors.setVisible(true);
+										doors.setSequence(PrimaryTag.BIRTH);
+										this.menuState = MenuState.GOING_TO_BATTLE_NET_LOGIN_PART2;
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2")))) {
+
+										MenuUI.this.menuScreen.alternateModelToBattlenet();
+										this.battleNetUI.showLoginPrompt(this.gamingNetworkConnection.getGatewayString());
+										this.menuState = MenuState.BATTLE_NET_LOGIN;
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN")))) {
+
+										MenuUI.this.menuScreen.unAlternateModelBackToNormal();
+										this.glueSpriteLayerCenter.setVisible(false);
+										playMusic(this.rootFrame.trySkinField("GlueMusic"), true, 0);
+										// no break
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET")))) {
+
+										MenuUI.this.glueSpriteLayerTopLeft.setSequence("Birth");
+										MenuUI.this.glueSpriteLayerTopRight.setSequence("Birth");
+										this.menuState = MenuState.GOING_TO_MAIN_MENU;
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME")))) {
+
+										MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetWelcome Birth");
+										MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetWelcome Birth");
+										this.glueSpriteLayerCenter.setVisible(true);
+										this.glueSpriteLayerCenter.setSequence("Birth");
+										this.menuState = MenuState.BATTLE_NET_WELCOME;
+										playMusic(this.rootFrame.trySkinField("ChatMusic"), true, 0);
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME")))) {
+
+										MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetWelcome Stand");
+										MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetWelcome Stand");
+										this.battleNetUI.showWelcomeScreen();
+										this.glueSpriteLayerCenter.setSequence("Stand");
+										this.menuState = MenuState.BATTLE_NET_WELCOME;
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU")))) {
+
+										MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetCustom Birth");
+										MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetCustom Birth");
+										this.menuState = MenuState.BATTLE_NET_CUSTOM_GAME_MENU;
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU")))) {
+
+										this.battleNetUI.showCustomGameMenu();
+										MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetCustom Stand");
+										MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetCustom Stand");
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU")))) {
+
+										MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetCustomCreate Birth");
+										MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetCustomCreate Birth");
+										this.menuState = MenuState.BATTLE_NET_CREATE_CUSTOM_GAME_MENU;
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU")))) {
+
+										this.battleNetUI.showCustomGameCreateMenu();
+										MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetCustomCreate Stand");
+										MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetCustomCreate Stand");
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU")))) {
+
+										MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetChannel Birth");
+										MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetChannel Birth");
+										this.menuState = MenuState.BATTLE_NET_CHANNEL_MENU;
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU")))) {
+
+										this.battleNetUI.showChannelMenu();
+										MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetChannel Stand");
+										MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetChannel Stand");
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE")))) {
+
+										this.glueSpriteLayerCenter.setVisible(true);
+										this.glueSpriteLayerCenter.setSequence("Birth");
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL")))) {
+
+										MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetChatRoom Birth");
+										MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetChatRoom Birth");
+										this.menuState = MenuState.BATTLE_NET_CHAT_CHANNEL;
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL")))) {
+
+										this.battleNetUI.showChatChannel();
+										MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetChatRoom Stand");
+										MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetChatRoom Stand");
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY")))) {
+
+										MenuUI.this.glueSpriteLayerTopLeft.setSequence("MultiplayerPreGameChat Birth");
+										MenuUI.this.glueSpriteLayerTopRight.setSequence("MultiplayerPreGameChat Birth");
+										this.menuState = MenuState.BATTLE_NET_CUSTOM_GAME_LOBBY;
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY")))) {
+
+										this.battleNetUI.showCustomGameLobby();
+										MenuUI.this.glueSpriteLayerTopLeft.setSequence("MultiplayerPreGameChat Stand");
+										MenuUI.this.glueSpriteLayerTopRight.setSequence("MultiplayerPreGameChat Stand");
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER")))) {
+
+										this.glueSpriteLayerTopLeft.setSequence("SinglePlayer Birth");
+										this.glueSpriteLayerTopRight.setSequence("SinglePlayer Birth");
+										this.menuState = MenuState.SINGLE_PLAYER;
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MAP")))) {
+
+										if ((this.beginGameInformation != null) && (this.beginGameInformation.sessionToken != 0)) {
+											this.menuState = MenuState.BATTLE_NET_CUSTOM_GAME_LOBBY;
+										}
+										else {
+											this.menuState = MenuState.SINGLE_PLAYER;
+										}
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MAP"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_CAMPAIGN")))) {
+
+										this.glueSpriteLayerTopLeft.setSequence("Birth");
+										this.glueSpriteLayerTopRight.setSequence("Birth");
+										if (this.campaignFade.isVisible()) {
+											this.campaignFade.setSequence("Death");
+										}
+										this.glueScreenLoop.stop();
+										this.glueScreenLoop = this.mainMenuGlueScreenLoop;
+										this.glueScreenLoop.play(this.uiScene.audioContext, 0f, 0f, 0f);
+										this.menuScreen.setModel(this.rootFrame.getSkinField("GlueSpriteLayerBackground"),
+												this.menuFogSettings);
+										this.rootFrame.setSpriteFrameModel(this.cursorFrame, this.rootFrame.getSkinField("Cursor"));
+										this.menuState = MenuState.GOING_TO_SINGLE_PLAYER;
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MAP"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER")))) {
+
+										this.singlePlayerMenu.setVisible(true);
+										this.campaignFade.setVisible(false);
+										setSinglePlayerButtonsEnabled(true);
+										this.glueSpriteLayerTopLeft.setSequence("SinglePlayer Stand");
+										this.glueSpriteLayerTopRight.setSequence("SinglePlayer Stand");
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MAP"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_SKIRMISH")))) {
+
+										this.glueSpriteLayerTopLeft.setSequence("SinglePlayerSkirmish Birth");
+										this.glueSpriteLayerTopRight.setSequence("SinglePlayerSkirmish Birth");
+										this.menuState = MenuState.SINGLE_PLAYER_SKIRMISH;
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MAP"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER_SKIRMISH")))) {
+
+										this.skirmish.setVisible(true);
+										this.mapInfoPanel.setVisible(true);
+										this.advancedOptionsPanel.setVisible(false);
+										this.glueSpriteLayerTopLeft.setSequence("SinglePlayerSkirmish Stand");
+										this.glueSpriteLayerTopRight.setSequence("SinglePlayerSkirmish Stand");
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MAP"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN")))) {
+
+										this.glueSpriteLayerTopLeft.setSequence("Death");
+										this.glueSpriteLayerTopRight.setSequence("Death");
+										this.campaignMenu.setVisible(true);
+										this.campaignFade.setVisible(true);
+										this.campaignFade.setSequence("Birth");
+										this.menuState = MenuState.GOING_TO_CAMPAIGN_PART2;
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MAP"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN_PART2")))) {
+						 {
+										final String currentCampaignBackgroundModel = getCurrentBackgroundModel();
+										final String currentCampaignAmbientSound = this.rootFrame
+												.trySkinField(this.currentCampaign.getAmbientSound());
+										this.menuScreen.setModel(currentCampaignBackgroundModel,
+												this.currentCampaign.getBackgroundFogSettings());
+										this.glueScreenLoop.stop();
+										this.glueScreenLoop = this.uiSounds.getSound(currentCampaignAmbientSound);
+										this.glueScreenLoop.play(this.uiScene.audioContext, 0f, 0f, 0f);
+										final DataTable skinData = this.rootFrame.getSkinData();
+										final String cursorSkin = getRaceNameByCursorID(this.currentCampaign.getCursor());
+										this.rootFrame.setSpriteFrameModel(this.cursorFrame, skinData.get(cursorSkin).getField("Cursor"));
+
+										this.campaignFade.setSequence("Death");
+										this.menuState = MenuState.CAMPAIGN;
+										break;
+									}
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MAP"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN_PART2"))) || ((((Enum<?>) _sw121).name().equals("CAMPAIGN")))) {
+
+										this.campaignMenu.setVisible(true);
+										this.campaignBackButton.setVisible(true);
+										this.campaignWarcraftIIILogo.setVisible(true);
+										this.campaignSelectFrame.setVisible(true);
+										this.campaignRootMenuUI.setVisible(true);
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MAP"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN_PART2"))) || ((((Enum<?>) _sw121).name().equals("CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MISSION_SELECT")))) {
+						 {
+										final String currentCampaignBackgroundModel = getCurrentBackgroundModel();
+										final String currentCampaignAmbientSound = this.rootFrame
+												.trySkinField(this.currentCampaign.getAmbientSound());
+										this.menuScreen.setModel(currentCampaignBackgroundModel,
+												this.currentCampaign.getBackgroundFogSettings());
+										this.glueScreenLoop.stop();
+										this.glueScreenLoop = this.uiSounds.getSound(currentCampaignAmbientSound);
+										this.glueScreenLoop.play(this.uiScene.audioContext, 0f, 0f, 0f);
+										final DataTable skinData = this.rootFrame.getSkinData();
+										final String cursorSkin = getRaceNameByCursorID(this.currentCampaign.getCursor());
+										this.rootFrame.setSpriteFrameModel(this.cursorFrame, skinData.get(cursorSkin).getField("Cursor"));
+
+										this.campaignFade.setSequence("Death");
+										this.menuState = MenuState.MISSION_SELECT;
+										break;
+									}
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MAP"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN_PART2"))) || ((((Enum<?>) _sw121).name().equals("CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MISSION_SELECT"))) || ((((Enum<?>) _sw121).name().equals("MISSION_SELECT")))) {
+
+										this.campaignMenu.setVisible(true);
+										this.campaignBackButton.setVisible(true);
+										this.campaignWarcraftIIILogo.setVisible(true);
+										this.currentMissionSelectMenuUI.setVisible(true);
+										this.missionSelectFrame.setVisible(true);
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MAP"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN_PART2"))) || ((((Enum<?>) _sw121).name().equals("CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MISSION_SELECT"))) || ((((Enum<?>) _sw121).name().equals("MISSION_SELECT"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_PROFILE")))) {
+
+										this.glueSpriteLayerTopLeft.setSequence("RealmSelection Birth");
+										this.menuState = MenuState.SINGLE_PLAYER_PROFILE;
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MAP"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN_PART2"))) || ((((Enum<?>) _sw121).name().equals("CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MISSION_SELECT"))) || ((((Enum<?>) _sw121).name().equals("MISSION_SELECT"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_PROFILE"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER_PROFILE")))) {
+
+										this.profilePanel.setVisible(true);
+										setSinglePlayerButtonsEnabled(true);
+										this.glueSpriteLayerTopLeft.setSequence("RealmSelection Stand");
+										// TODO the below should probably be some generic focusing thing when we enter a
+										// new view?
+										if ((this.newProfileEditBox != null) && this.newProfileEditBox.isFocusable()) {
+											setFocusFrame(this.newProfileEditBox);
+										}
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MAP"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN_PART2"))) || ((((Enum<?>) _sw121).name().equals("CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MISSION_SELECT"))) || ((((Enum<?>) _sw121).name().equals("MISSION_SELECT"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_PROFILE"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER_PROFILE"))) || ((((Enum<?>) _sw121).name().equals("QUITTING")))) {
+
+										Gdx.app.exit();
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MAP"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN_PART2"))) || ((((Enum<?>) _sw121).name().equals("CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MISSION_SELECT"))) || ((((Enum<?>) _sw121).name().equals("MISSION_SELECT"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_PROFILE"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER_PROFILE"))) || ((((Enum<?>) _sw121).name().equals("QUITTING"))) || ((((Enum<?>) _sw121).name().equals("RESTARTING")))) {
+
+										MenuUI.this.screenManager
+												.setScreen(new WarsmashGdxMenuScreen(MenuUI.this.warsmashIni, this.screenManager));
+										break;
+
+					}
+					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_WELCOME"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHANNEL_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CHAT_CHANNEL"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MAP"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER_SKIRMISH"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_CAMPAIGN_PART2"))) || ((((Enum<?>) _sw121).name().equals("CAMPAIGN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_MISSION_SELECT"))) || ((((Enum<?>) _sw121).name().equals("MISSION_SELECT"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_SINGLE_PLAYER_PROFILE"))) || ((((Enum<?>) _sw121).name().equals("SINGLE_PLAYER_PROFILE"))) || ((((Enum<?>) _sw121).name().equals("QUITTING"))) || ((((Enum<?>) _sw121).name().equals("RESTARTING"))) || !_swMatched121) {
+
+										break;
+
+					}
+				} while (false);
 			}
 		}
 
@@ -2349,37 +2523,56 @@ public class MenuUI {
 		@Override
 		public void setPlayerSlot(final int index, final LobbyPlayerType lobbyPlayerType) {
 			final CBasePlayer player = this.war3MapConfig.getPlayer(index);
-			switch (lobbyPlayerType) {
-			case OPEN:
-				player.setController(CMapControl.NONE);
-				player.setSlotState(CPlayerSlotState.EMPTY);
-				player.setAIDifficulty(null);
-				break;
-			case CLOSED:
-				player.setController(CMapControl.NONE);
-				player.setSlotState(CPlayerSlotState.PLAYING);
-				player.setAIDifficulty(null);
-				break;
-			case COMPUTER_NEWBIE:
-				player.setController(CMapControl.COMPUTER);
-				player.setSlotState(CPlayerSlotState.PLAYING);
-				player.setAIDifficulty(AIDifficulty.NEWBIE);
-				break;
-			case COMPUTER_NORMAL:
-				player.setController(CMapControl.COMPUTER);
-				player.setSlotState(CPlayerSlotState.PLAYING);
-				player.setAIDifficulty(AIDifficulty.NORMAL);
-				break;
-			case COMPUTER_INSANE:
-				player.setController(CMapControl.COMPUTER);
-				player.setSlotState(CPlayerSlotState.PLAYING);
-				player.setAIDifficulty(AIDifficulty.INSANE);
-				break;
-			case USER:
-				player.setController(CMapControl.USER);
-				player.setSlotState(CPlayerSlotState.PLAYING);
-				player.setAIDifficulty(null);
-				break;
+						{
+				final Object _sw120 = lobbyPlayerType;
+					if ((((Enum<?>) _sw120).name().equals("OPEN"))) {
+
+										player.setController(CMapControl.NONE);
+										player.setSlotState(CPlayerSlotState.EMPTY);
+										player.setAIDifficulty(null);
+
+
+					}
+					else if ((((Enum<?>) _sw120).name().equals("CLOSED"))) {
+
+										player.setController(CMapControl.NONE);
+										player.setSlotState(CPlayerSlotState.PLAYING);
+										player.setAIDifficulty(null);
+
+
+					}
+					else if ((((Enum<?>) _sw120).name().equals("COMPUTER_NEWBIE"))) {
+
+										player.setController(CMapControl.COMPUTER);
+										player.setSlotState(CPlayerSlotState.PLAYING);
+										player.setAIDifficulty(AIDifficulty.NEWBIE);
+
+
+					}
+					else if ((((Enum<?>) _sw120).name().equals("COMPUTER_NORMAL"))) {
+
+										player.setController(CMapControl.COMPUTER);
+										player.setSlotState(CPlayerSlotState.PLAYING);
+										player.setAIDifficulty(AIDifficulty.NORMAL);
+
+
+					}
+					else if ((((Enum<?>) _sw120).name().equals("COMPUTER_INSANE"))) {
+
+										player.setController(CMapControl.COMPUTER);
+										player.setSlotState(CPlayerSlotState.PLAYING);
+										player.setAIDifficulty(AIDifficulty.INSANE);
+
+
+					}
+					else if ((((Enum<?>) _sw120).name().equals("USER"))) {
+
+										player.setController(CMapControl.USER);
+										player.setSlotState(CPlayerSlotState.PLAYING);
+										player.setAIDifficulty(null);
+
+
+					}
 			}
 			this.teamSetupPane.notifyPlayerDataUpdated(index, this.rootFrame, this.uiViewport, this.war3MapConfig,
 					this.mapInfo);
@@ -2498,36 +2691,53 @@ public class MenuUI {
 //		MenuUI.this.campaignWarcraftIIILogo.setVisible(true);
 //		MenuUI.this.campaignRootMenuUI.setVisible(false);
 //		MenuUI.this.currentMissionSelectMenuUI.setVisible(true);
-		switch (this.menuState) {
-		default:
-		case GOING_TO_MAIN_MENU:
-		case MAIN_MENU:
-			this.glueScreenLoop.stop();
-			this.glueScreenLoop = this.mainMenuGlueScreenLoop;
-			this.glueScreenLoop.play(this.uiScene.audioContext, 0f, 0f, 0f);
-			this.menuScreen.setModel(this.rootFrame.getSkinField("GlueSpriteLayerBackground"), this.menuFogSettings);
-			this.rootFrame.setSpriteFrameModel(this.cursorFrame, this.rootFrame.getSkinField("Cursor"));
-			break;
-		case CAMPAIGN:
-		case MISSION_SELECT:
-			final String currentCampaignBackgroundModel = getCurrentBackgroundModel();
-			final String currentCampaignAmbientSound = this.rootFrame
-					.trySkinField(this.currentCampaign.getAmbientSound());
-			this.menuScreen.setModel(currentCampaignBackgroundModel, this.currentCampaign.getBackgroundFogSettings());
-			this.glueScreenLoop.stop();
-			this.glueScreenLoop = this.uiSounds.getSound(currentCampaignAmbientSound);
-			this.glueScreenLoop.play(this.uiScene.audioContext, 0f, 0f, 0f);
-			final DataTable skinData = this.rootFrame.getSkinData();
-			final String cursorSkin = getRaceNameByCursorID(this.currentCampaign.getCursor());
-			this.rootFrame.setSpriteFrameModel(this.cursorFrame, skinData.get(cursorSkin).getField("Cursor"));
-			break;
-		case BATTLE_NET_CUSTOM_GAME_LOBBY: {
-			this.menuScreen.setModel(this.rootFrame.getSkinField("GlueSpriteLayerBackground"), this.menuFogSettings);
-			MenuUI.this.menuScreen.alternateModelToBattlenet();
-			this.rootFrame.setSpriteFrameModel(this.cursorFrame, this.rootFrame.getSkinField("Cursor"));
-			requestEnterDefaultChat();
-			break;
-		}
+				{
+			final Object _sw119 = this.menuState;
+				if ((((Enum<?>) _sw119).name().equals("CAMPAIGN")) || (((Enum<?>) _sw119).name().equals("MISSION_SELECT"))) {
+
+								final String currentCampaignBackgroundModel = getCurrentBackgroundModel();
+								final String currentCampaignAmbientSound = this.rootFrame
+										.trySkinField(this.currentCampaign.getAmbientSound());
+								this.menuScreen.setModel(currentCampaignBackgroundModel, this.currentCampaign.getBackgroundFogSettings());
+								this.glueScreenLoop.stop();
+								this.glueScreenLoop = this.uiSounds.getSound(currentCampaignAmbientSound);
+								this.glueScreenLoop.play(this.uiScene.audioContext, 0f, 0f, 0f);
+								final DataTable skinData = this.rootFrame.getSkinData();
+								final String cursorSkin = getRaceNameByCursorID(this.currentCampaign.getCursor());
+								this.rootFrame.setSpriteFrameModel(this.cursorFrame, skinData.get(cursorSkin).getField("Cursor"));
+
+
+				}
+				else if ((((Enum<?>) _sw119).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY"))) {
+					 {
+								this.menuScreen.setModel(this.rootFrame.getSkinField("GlueSpriteLayerBackground"), this.menuFogSettings);
+								MenuUI.this.menuScreen.alternateModelToBattlenet();
+								this.rootFrame.setSpriteFrameModel(this.cursorFrame, this.rootFrame.getSkinField("Cursor"));
+								requestEnterDefaultChat();
+
+							}
+
+				}
+				else if ((((Enum<?>) _sw119).name().equals("GOING_TO_MAIN_MENU")) || (((Enum<?>) _sw119).name().equals("MAIN_MENU"))) {
+
+								this.glueScreenLoop.stop();
+								this.glueScreenLoop = this.mainMenuGlueScreenLoop;
+								this.glueScreenLoop.play(this.uiScene.audioContext, 0f, 0f, 0f);
+								this.menuScreen.setModel(this.rootFrame.getSkinField("GlueSpriteLayerBackground"), this.menuFogSettings);
+								this.rootFrame.setSpriteFrameModel(this.cursorFrame, this.rootFrame.getSkinField("Cursor"));
+
+
+				}
+				else {
+
+								this.glueScreenLoop.stop();
+								this.glueScreenLoop = this.mainMenuGlueScreenLoop;
+								this.glueScreenLoop.play(this.uiScene.audioContext, 0f, 0f, 0f);
+								this.menuScreen.setModel(this.rootFrame.getSkinField("GlueSpriteLayerBackground"), this.menuFogSettings);
+								this.rootFrame.setSpriteFrameModel(this.cursorFrame, this.rootFrame.getSkinField("Cursor"));
+
+
+				}
 		}
 //		MenuUI.this.campaignFade.setSequence("Death");
 //		this.campaignFade.setVisible(true);
@@ -2637,43 +2847,63 @@ public class MenuUI {
 	}
 
 	public void playCurrentBattleNetGlueSpriteDeath() {
-		switch (MenuUI.this.menuState) {
-		case BATTLE_NET_LOGIN:
-		case GOING_TO_BATTLE_NET_LOGIN:
-		case GOING_TO_BATTLE_NET_LOGIN_PART2:
-			this.battleNetUI.getDoors().setSequence(PrimaryTag.DEATH);
-			break;
-		case BATTLE_NET_CHAT_CHANNEL:
-		case GOING_TO_BATTLE_NET_CHAT_CHANNEL:
-			MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetChatRoom Death");
-			MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetChatRoom Death");
-			break;
-		case BATTLE_NET_CUSTOM_GAME_MENU:
-		case GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU:
-			MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetCustom Death");
-			MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetCustom Death");
-			break;
-		case BATTLE_NET_CREATE_CUSTOM_GAME_MENU:
-		case GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU:
-			MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetCustomCreate Death");
-			MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetCustomCreate Death");
-			break;
-		case BATTLE_NET_CHANNEL_MENU:
-		case GOING_TO_BATTLE_NET_CHANNEL_MENU:
-			MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetChannel Death");
-			MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetChannel Death");
-			break;
-		case BATTLE_NET_CUSTOM_GAME_LOBBY:
-		case GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY:
-			MenuUI.this.glueSpriteLayerTopLeft.setSequence("MultiplayerPreGameChat Death");
-			MenuUI.this.glueSpriteLayerTopRight.setSequence("MultiplayerPreGameChat Death");
-			break;
-		default:
-		case BATTLE_NET_WELCOME:
-		case GOING_TO_BATTLE_NET_WELCOME:
-			MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetWelcome Death");
-			MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetWelcome Death");
-			break;
+				{
+			final Object _sw118 = MenuUI.this.menuState;
+				if ((((Enum<?>) _sw118).name().equals("BATTLE_NET_LOGIN")) || (((Enum<?>) _sw118).name().equals("GOING_TO_BATTLE_NET_LOGIN")) || (((Enum<?>) _sw118).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) {
+
+								this.battleNetUI.getDoors().setSequence(PrimaryTag.DEATH);
+
+
+				}
+				else if ((((Enum<?>) _sw118).name().equals("BATTLE_NET_CHAT_CHANNEL")) || (((Enum<?>) _sw118).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL"))) {
+
+								MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetChatRoom Death");
+								MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetChatRoom Death");
+
+
+				}
+				else if ((((Enum<?>) _sw118).name().equals("BATTLE_NET_CUSTOM_GAME_MENU")) || (((Enum<?>) _sw118).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU"))) {
+
+								MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetCustom Death");
+								MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetCustom Death");
+
+
+				}
+				else if ((((Enum<?>) _sw118).name().equals("BATTLE_NET_CREATE_CUSTOM_GAME_MENU")) || (((Enum<?>) _sw118).name().equals("GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU"))) {
+
+								MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetCustomCreate Death");
+								MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetCustomCreate Death");
+
+
+				}
+				else if ((((Enum<?>) _sw118).name().equals("BATTLE_NET_CHANNEL_MENU")) || (((Enum<?>) _sw118).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU"))) {
+
+								MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetChannel Death");
+								MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetChannel Death");
+
+
+				}
+				else if ((((Enum<?>) _sw118).name().equals("BATTLE_NET_CUSTOM_GAME_LOBBY")) || (((Enum<?>) _sw118).name().equals("GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY"))) {
+
+								MenuUI.this.glueSpriteLayerTopLeft.setSequence("MultiplayerPreGameChat Death");
+								MenuUI.this.glueSpriteLayerTopRight.setSequence("MultiplayerPreGameChat Death");
+
+
+				}
+				else if ((((Enum<?>) _sw118).name().equals("BATTLE_NET_WELCOME")) || (((Enum<?>) _sw118).name().equals("GOING_TO_BATTLE_NET_WELCOME"))) {
+
+								MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetWelcome Death");
+								MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetWelcome Death");
+
+
+				}
+				else {
+
+								MenuUI.this.glueSpriteLayerTopLeft.setSequence("BattleNetWelcome Death");
+								MenuUI.this.glueSpriteLayerTopRight.setSequence("BattleNetWelcome Death");
+
+
+				}
 		}
 		if (this.gameListQueryTask != null) {
 			this.gameListQueryTask.cancel();
@@ -2683,16 +2913,14 @@ public class MenuUI {
 
 	private boolean isInsideTopBarMode() {
 		boolean insideTopBarMode = false;
-		switch (MenuUI.this.menuState) {
-		case GOING_TO_BATTLE_NET_CHANNEL_MENU:
-		case BATTLE_NET_CHANNEL_MENU:
-		case GOING_TO_BATTLE_NET_CHAT_CHANNEL:
-		case GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE:
-		case BATTLE_NET_CHAT_CHANNEL:
-		case GOING_TO_BATTLE_NET_WELCOME:
-		case BATTLE_NET_WELCOME:
-			insideTopBarMode = true;
-			break;
+				{
+			final Object _sw117 = MenuUI.this.menuState;
+				if ((((Enum<?>) _sw117).name().equals("GOING_TO_BATTLE_NET_CHANNEL_MENU")) || (((Enum<?>) _sw117).name().equals("BATTLE_NET_CHANNEL_MENU")) || (((Enum<?>) _sw117).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL")) || (((Enum<?>) _sw117).name().equals("GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE")) || (((Enum<?>) _sw117).name().equals("BATTLE_NET_CHAT_CHANNEL")) || (((Enum<?>) _sw117).name().equals("GOING_TO_BATTLE_NET_WELCOME")) || (((Enum<?>) _sw117).name().equals("BATTLE_NET_WELCOME"))) {
+
+								insideTopBarMode = true;
+
+
+				}
 		}
 		return insideTopBarMode;
 	}

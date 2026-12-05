@@ -89,62 +89,122 @@ public class CameraSetup {
 	}
 
 	public void setField(final CCameraField field, final float value) {
-		switch (field) {
-		case ANGLE_OF_ATTACK:
-			this.aoa = value;
-			break;
-		case FIELD_OF_VIEW:
-			this.fov = value;
-			break;
-		case TARGET_DISTANCE:
-			this.distance = value;
-			break;
-		case FARZ:
-			this.farZ = value;
-			break;
-		case NEARZ:
-			this.nearZ = value;
-			break;
-		case ROTATION:
-			this.rotation = value;
-			break;
-		case ROLL:
-			this.roll = value;
-			break;
-		case ZOFFSET:
-			this.height = value;
-			break;
-		case LOCAL_PITCH:
-		case LOCAL_ROLL:
-		case LOCAL_YAW:
-		default:
-			break;
+				{
+			final Object _sw53 = field;
+				if ((((Enum<?>) _sw53).name().equals("ANGLE_OF_ATTACK"))) {
+
+								this.aoa = value;
+
+
+				}
+				else if ((((Enum<?>) _sw53).name().equals("FIELD_OF_VIEW"))) {
+
+								this.fov = value;
+
+
+				}
+				else if ((((Enum<?>) _sw53).name().equals("TARGET_DISTANCE"))) {
+
+								this.distance = value;
+
+
+				}
+				else if ((((Enum<?>) _sw53).name().equals("FARZ"))) {
+
+								this.farZ = value;
+
+
+				}
+				else if ((((Enum<?>) _sw53).name().equals("NEARZ"))) {
+
+								this.nearZ = value;
+
+
+				}
+				else if ((((Enum<?>) _sw53).name().equals("ROTATION"))) {
+
+								this.rotation = value;
+
+
+				}
+				else if ((((Enum<?>) _sw53).name().equals("ROLL"))) {
+
+								this.roll = value;
+
+
+				}
+				else if ((((Enum<?>) _sw53).name().equals("ZOFFSET"))) {
+
+								this.height = value;
+
+
+				}
+				else if ((((Enum<?>) _sw53).name().equals("LOCAL_PITCH")) || (((Enum<?>) _sw53).name().equals("LOCAL_ROLL")) || (((Enum<?>) _sw53).name().equals("LOCAL_YAW"))) {
+
+
+
+				}
+				else {
+
+
+
+				}
 		}
 	}
 
 	public float getField(final CCameraField field) {
-		switch (field) {
-		case ANGLE_OF_ATTACK:
-			return this.aoa;
-		case FIELD_OF_VIEW:
-			return this.fov;
-		case TARGET_DISTANCE:
-			return this.distance;
-		case FARZ:
-			return this.farZ;
-		case NEARZ:
-			return this.nearZ;
-		case ROTATION:
-			return this.rotation;
-		case ROLL:
-			return this.roll;
-		case ZOFFSET:
-			return this.height;
-		case LOCAL_PITCH:
-		case LOCAL_ROLL:
-		case LOCAL_YAW:
-		default:
-			return 0.0f; // TODO ?
+				{
+			final Object _sw52 = field;
+				if ((((Enum<?>) _sw52).name().equals("ANGLE_OF_ATTACK"))) {
+
+								return this.aoa;
+
+				}
+				else if ((((Enum<?>) _sw52).name().equals("FIELD_OF_VIEW"))) {
+
+								return this.fov;
+
+				}
+				else if ((((Enum<?>) _sw52).name().equals("TARGET_DISTANCE"))) {
+
+								return this.distance;
+
+				}
+				else if ((((Enum<?>) _sw52).name().equals("FARZ"))) {
+
+								return this.farZ;
+
+				}
+				else if ((((Enum<?>) _sw52).name().equals("NEARZ"))) {
+
+								return this.nearZ;
+
+				}
+				else if ((((Enum<?>) _sw52).name().equals("ROTATION"))) {
+
+								return this.rotation;
+
+				}
+				else if ((((Enum<?>) _sw52).name().equals("ROLL"))) {
+
+								return this.roll;
+
+				}
+				else if ((((Enum<?>) _sw52).name().equals("ZOFFSET"))) {
+
+								return this.height;
+
+				}
+				else if ((((Enum<?>) _sw52).name().equals("LOCAL_PITCH")) || (((Enum<?>) _sw52).name().equals("LOCAL_ROLL")) || (((Enum<?>) _sw52).name().equals("LOCAL_YAW"))) {
+
+								return 0.0f; // TODO ?
+
+				}
+				else {
+
+								return 0.0f; // TODO ?
+
+				}
 		}
 	}
 

@@ -234,27 +234,20 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 		for (int i = 0; i < dataSourcesConfig.size(); i++) {
 			final String type = dataSourcesConfig.getField("Type" + (i < 10 ? "0" : "") + i);
 			final String path = dataSourcesConfig.getField("Path" + (i < 10 ? "0" : "") + i);
-			switch (type) {
-			case "Folder": {
-				dataSourcesList.add(new FolderDataSourceDescriptor(path));
-				break;
-			}
-			case "MPQ": {
-				dataSourcesList.add(new MpqDataSourceDescriptor(path));
-				break;
-			}
-			case "CASC": {
-				final String prefixes = dataSourcesConfig.getField("Prefixes" + (i < 10 ? "0" : "") + i);
-				final List<String> parsedPrefixes = Arrays.asList(prefixes.split(","));
-				allCascPrefixes.addAll(parsedPrefixes);
-				dataSourcesList.add(new CascDataSourceDescriptor(path, parsedPrefixes));
-				break;
-			}
-			case "":
-				continue;
-			default:
-				throw new RuntimeException("Unknown data source type: " + type);
-			}
+			if ("Folder".equals(type)) {
+dataSourcesList.add(new FolderDataSourceDescriptor(path));
+} else if ("MPQ".equals(type)) {
+dataSourcesList.add(new MpqDataSourceDescriptor(path));
+} else if ("CASC".equals(type)) {
+final String prefixes = dataSourcesConfig.getField("Prefixes" + (i < 10 ? "0" : "") + i);
+final List<String> parsedPrefixes = Arrays.asList(prefixes.split(","));
+allCascPrefixes.addAll(parsedPrefixes);
+dataSourcesList.add(new CascDataSourceDescriptor(path, parsedPrefixes));
+} else if ("".equals(type)) {
+continue;
+} else {
+throw new RuntimeException("Unknown data source type: " + type);
+}
 		}
 		final DataSource baseCompoundDataSource = new CompoundDataSourceDescriptor(dataSourcesList).createDataSource();
 

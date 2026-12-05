@@ -1717,15 +1717,28 @@ public class Terrain {
 
 	private static char getRampLetter(final int layerHeightOffset, final boolean isRamp) {
 		if (isRamp) {
-			switch (layerHeightOffset) {
-			case 0:
-				return 'L';
-			case 1:
-				return 'H';
-			case 2:
-				return 'X';
-			default:
-				throw new IllegalArgumentException("Invalid ramp");
+						{
+				final Object _sw57 = layerHeightOffset;
+					if ((((Number) _sw57).intValue() == 0)) {
+
+										return 'L';
+
+					}
+					else if ((((Number) _sw57).intValue() == 1)) {
+
+										return 'H';
+
+					}
+					else if ((((Number) _sw57).intValue() == 2)) {
+
+										return 'X';
+
+					}
+					else {
+
+										throw new IllegalArgumentException("Invalid ramp");
+
+					}
 			}
 		}
 		else {

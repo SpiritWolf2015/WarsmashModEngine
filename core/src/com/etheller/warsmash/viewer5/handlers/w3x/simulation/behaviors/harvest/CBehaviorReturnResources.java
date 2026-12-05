@@ -67,41 +67,51 @@ public class CBehaviorReturnResources extends CAbstractRangedBehavior implements
 				if (abilityReturnResources.accepts(this.abilityHarvest.getCarriedResourceType())) {
 					final CPlayer player = this.simulation.getPlayer(this.unit.getPlayerIndex());
 					CWidget nextTarget = null;
-					switch (this.abilityHarvest.getCarriedResourceType()) {
-					case FOOD:
-						throw new IllegalStateException("Unit used Harvest skill to carry FOOD resource!");
-					case GOLD:
-						player.setGold(player.getGold() + this.abilityHarvest.getCarriedResourceAmount());
-						if (this.unit.getUnitAnimationListener().removeSecondaryTag(SecondaryTag.GOLD)) {
-							this.unit.getUnitAnimationListener().forceResetCurrentAnimation();
-						}
-						if ((this.abilityHarvest.getLastHarvestTarget() != null) && this.abilityHarvest
-								.getLastHarvestTarget().visit(AbilityTargetStillAliveVisitor.INSTANCE)) {
-							nextTarget = this.abilityHarvest.getLastHarvestTarget();
-						}
-						else {
-							nextTarget = findNearestMine(this.unit, this.simulation);
-						}
-						break;
-					case LUMBER:
-						player.setLumber(player.getLumber() + this.abilityHarvest.getCarriedResourceAmount());
-						if (this.unit.getUnitAnimationListener().removeSecondaryTag(SecondaryTag.LUMBER)) {
-							this.unit.getUnitAnimationListener().forceResetCurrentAnimation();
-						}
-						if (this.abilityHarvest.getLastHarvestTarget() != null) {
-							if (this.abilityHarvest.getLastHarvestTarget()
-									.visit(AbilityTargetStillAliveVisitor.INSTANCE)) {
-								nextTarget = this.abilityHarvest.getLastHarvestTarget();
+										{
+						final Object _sw105 = this.abilityHarvest.getCarriedResourceType();
+							if ((((Enum<?>) _sw105).name().equals("FOOD"))) {
+
+														throw new IllegalStateException("Unit used Harvest skill to carry FOOD resource!");
+
 							}
-							else {
-								nextTarget = findNearestTree(this.unit, this.abilityHarvest, this.simulation,
-										this.abilityHarvest.getLastHarvestTarget());
+							else if ((((Enum<?>) _sw105).name().equals("GOLD"))) {
+
+														player.setGold(player.getGold() + this.abilityHarvest.getCarriedResourceAmount());
+														if (this.unit.getUnitAnimationListener().removeSecondaryTag(SecondaryTag.GOLD)) {
+															this.unit.getUnitAnimationListener().forceResetCurrentAnimation();
+														}
+														if ((this.abilityHarvest.getLastHarvestTarget() != null) && this.abilityHarvest
+																.getLastHarvestTarget().visit(AbilityTargetStillAliveVisitor.INSTANCE)) {
+															nextTarget = this.abilityHarvest.getLastHarvestTarget();
+														}
+														else {
+															nextTarget = findNearestMine(this.unit, this.simulation);
+														}
+
+
 							}
-						}
-						else {
-							nextTarget = findNearestTree(this.unit, this.abilityHarvest, this.simulation, this.unit);
-						}
-						break;
+							else if ((((Enum<?>) _sw105).name().equals("LUMBER"))) {
+
+														player.setLumber(player.getLumber() + this.abilityHarvest.getCarriedResourceAmount());
+														if (this.unit.getUnitAnimationListener().removeSecondaryTag(SecondaryTag.LUMBER)) {
+															this.unit.getUnitAnimationListener().forceResetCurrentAnimation();
+														}
+														if (this.abilityHarvest.getLastHarvestTarget() != null) {
+															if (this.abilityHarvest.getLastHarvestTarget()
+																	.visit(AbilityTargetStillAliveVisitor.INSTANCE)) {
+																nextTarget = this.abilityHarvest.getLastHarvestTarget();
+															}
+															else {
+																nextTarget = findNearestTree(this.unit, this.abilityHarvest, this.simulation,
+																		this.abilityHarvest.getLastHarvestTarget());
+															}
+														}
+														else {
+															nextTarget = findNearestTree(this.unit, this.abilityHarvest, this.simulation, this.unit);
+														}
+
+
+							}
 					}
 					this.simulation.unitGainResourceEvent(this.unit, player.getId(),
 							this.abilityHarvest.getCarriedResourceType(),

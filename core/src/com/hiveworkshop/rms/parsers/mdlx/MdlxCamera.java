@@ -46,42 +46,81 @@ public class MdlxCamera extends MdlxAnimatedObject {
 		this.name = stream.read();
 
 		for (final String token : stream.readBlock()) {
-			switch (token) {
-			case MdlUtils.TOKEN_POSITION:
-				stream.readFloatArray(this.position);
-				break;
-			case MdlUtils.TOKEN_TRANSLATION:
-				readTimeline(stream, AnimationMap.KCTR);
-				break;
-			case MdlUtils.TOKEN_ROTATION:
-				readTimeline(stream, AnimationMap.KCRL);
-				break;
-			case MdlUtils.TOKEN_FIELDOFVIEW:
-				this.fieldOfView = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_FARCLIP:
-				this.farClippingPlane = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_NEARCLIP:
-				this.nearClippingPlane = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_TARGET:
-				for (final String subToken : stream.readBlock()) {
-					switch (subToken) {
-					case MdlUtils.TOKEN_POSITION:
-						stream.readFloatArray(this.targetPosition);
-						break;
-					case MdlUtils.TOKEN_TRANSLATION:
-						readTimeline(stream, AnimationMap.KTTR);
-						break;
-					default:
-						throw new IllegalStateException(
-								"Unknown token in Camera " + this.name + "'s Target: " + subToken);
+						{
+				final Object _sw182 = token;
+				final boolean _swMatched182 = ((MdlUtils.TOKEN_POSITION.equals(_sw182))) || ((MdlUtils.TOKEN_TRANSLATION.equals(_sw182))) || ((MdlUtils.TOKEN_ROTATION.equals(_sw182))) || ((MdlUtils.TOKEN_FIELDOFVIEW.equals(_sw182))) || ((MdlUtils.TOKEN_FARCLIP.equals(_sw182))) || ((MdlUtils.TOKEN_NEARCLIP.equals(_sw182))) || ((MdlUtils.TOKEN_TARGET.equals(_sw182)));
+				do {
+					if (((MdlUtils.TOKEN_POSITION.equals(_sw182)))) {
+
+										stream.readFloatArray(this.position);
+										break;
+
 					}
-				}
-				break;
-			default:
-				throw new RuntimeException("Unknown token in Camera " + this.name + ": " + token);
+					if (((MdlUtils.TOKEN_POSITION.equals(_sw182))) || ((MdlUtils.TOKEN_TRANSLATION.equals(_sw182)))) {
+
+										readTimeline(stream, AnimationMap.KCTR);
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_POSITION.equals(_sw182))) || ((MdlUtils.TOKEN_TRANSLATION.equals(_sw182))) || ((MdlUtils.TOKEN_ROTATION.equals(_sw182)))) {
+
+										readTimeline(stream, AnimationMap.KCRL);
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_POSITION.equals(_sw182))) || ((MdlUtils.TOKEN_TRANSLATION.equals(_sw182))) || ((MdlUtils.TOKEN_ROTATION.equals(_sw182))) || ((MdlUtils.TOKEN_FIELDOFVIEW.equals(_sw182)))) {
+
+										this.fieldOfView = stream.readFloat();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_POSITION.equals(_sw182))) || ((MdlUtils.TOKEN_TRANSLATION.equals(_sw182))) || ((MdlUtils.TOKEN_ROTATION.equals(_sw182))) || ((MdlUtils.TOKEN_FIELDOFVIEW.equals(_sw182))) || ((MdlUtils.TOKEN_FARCLIP.equals(_sw182)))) {
+
+										this.farClippingPlane = stream.readFloat();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_POSITION.equals(_sw182))) || ((MdlUtils.TOKEN_TRANSLATION.equals(_sw182))) || ((MdlUtils.TOKEN_ROTATION.equals(_sw182))) || ((MdlUtils.TOKEN_FIELDOFVIEW.equals(_sw182))) || ((MdlUtils.TOKEN_FARCLIP.equals(_sw182))) || ((MdlUtils.TOKEN_NEARCLIP.equals(_sw182)))) {
+
+										this.nearClippingPlane = stream.readFloat();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_POSITION.equals(_sw182))) || ((MdlUtils.TOKEN_TRANSLATION.equals(_sw182))) || ((MdlUtils.TOKEN_ROTATION.equals(_sw182))) || ((MdlUtils.TOKEN_FIELDOFVIEW.equals(_sw182))) || ((MdlUtils.TOKEN_FARCLIP.equals(_sw182))) || ((MdlUtils.TOKEN_NEARCLIP.equals(_sw182))) || ((MdlUtils.TOKEN_TARGET.equals(_sw182)))) {
+
+										for (final String subToken : stream.readBlock()) {
+																{
+												final Object _sw140 = subToken;
+													if ((MdlUtils.TOKEN_POSITION.equals(_sw140))) {
+
+																				stream.readFloatArray(this.targetPosition);
+
+
+													}
+													else if ((MdlUtils.TOKEN_TRANSLATION.equals(_sw140))) {
+
+																				readTimeline(stream, AnimationMap.KTTR);
+
+
+													}
+													else {
+
+																				throw new IllegalStateException(
+																						"Unknown token in Camera " + this.name + "'s Target: " + subToken);
+
+													}
+											}
+										}
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_POSITION.equals(_sw182))) || ((MdlUtils.TOKEN_TRANSLATION.equals(_sw182))) || ((MdlUtils.TOKEN_ROTATION.equals(_sw182))) || ((MdlUtils.TOKEN_FIELDOFVIEW.equals(_sw182))) || ((MdlUtils.TOKEN_FARCLIP.equals(_sw182))) || ((MdlUtils.TOKEN_NEARCLIP.equals(_sw182))) || ((MdlUtils.TOKEN_TARGET.equals(_sw182))) || !_swMatched182) {
+
+										throw new RuntimeException("Unknown token in Camera " + this.name + ": " + token);
+
+					}
+				} while (false);
+			throw new IllegalStateException("unreachable");
 			}
 		}
 	}

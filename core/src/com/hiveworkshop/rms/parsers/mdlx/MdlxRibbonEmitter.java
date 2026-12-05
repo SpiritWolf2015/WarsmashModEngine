@@ -72,60 +72,115 @@ public class MdlxRibbonEmitter extends MdlxGenericObject {
 	@Override
 	public void readMdl(final MdlTokenInputStream stream, final int version) {
 		for (final String token : super.readMdlGeneric(stream)) {
-			switch (token) {
-			case MdlUtils.TOKEN_STATIC_HEIGHT_ABOVE:
-				this.heightAbove = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_HEIGHT_ABOVE:
-				readTimeline(stream, AnimationMap.KRHA);
-				break;
-			case MdlUtils.TOKEN_STATIC_HEIGHT_BELOW:
-				this.heightBelow = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_HEIGHT_BELOW:
-				readTimeline(stream, AnimationMap.KRHB);
-				break;
-			case MdlUtils.TOKEN_STATIC_ALPHA:
-				this.alpha = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_ALPHA:
-				readTimeline(stream, AnimationMap.KRAL);
-				break;
-			case MdlUtils.TOKEN_STATIC_COLOR:
-				stream.readColor(this.color);
-				break;
-			case MdlUtils.TOKEN_COLOR:
-				readTimeline(stream, AnimationMap.KRCO);
-				break;
-			case MdlUtils.TOKEN_STATIC_TEXTURE_SLOT:
-				this.textureSlot = stream.readUInt32();
-				break;
-			case MdlUtils.TOKEN_TEXTURE_SLOT:
-				readTimeline(stream, AnimationMap.KRTX);
-				break;
-			case MdlUtils.TOKEN_VISIBILITY:
-				readTimeline(stream, AnimationMap.KRVS);
-				break;
-			case MdlUtils.TOKEN_EMISSION_RATE:
-				this.emissionRate = stream.readUInt32();
-				break;
-			case MdlUtils.TOKEN_LIFE_SPAN:
-				this.lifeSpan = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_GRAVITY:
-				this.gravity = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_ROWS:
-				this.rows = stream.readUInt32();
-				break;
-			case MdlUtils.TOKEN_COLUMNS:
-				this.columns = stream.readUInt32();
-				break;
-			case MdlUtils.TOKEN_MATERIAL_ID:
-				this.materialId = stream.readInt();
-				break;
-			default:
-				throw new RuntimeException("Unknown token in RibbonEmitter " + this.name + ": " + token);
+						{
+				final Object _sw155 = token;
+					if ((MdlUtils.TOKEN_STATIC_HEIGHT_ABOVE.equals(_sw155))) {
+
+										this.heightAbove = stream.readFloat();
+
+
+					}
+					else if ((MdlUtils.TOKEN_HEIGHT_ABOVE.equals(_sw155))) {
+
+										readTimeline(stream, AnimationMap.KRHA);
+
+
+					}
+					else if ((MdlUtils.TOKEN_STATIC_HEIGHT_BELOW.equals(_sw155))) {
+
+										this.heightBelow = stream.readFloat();
+
+
+					}
+					else if ((MdlUtils.TOKEN_HEIGHT_BELOW.equals(_sw155))) {
+
+										readTimeline(stream, AnimationMap.KRHB);
+
+
+					}
+					else if ((MdlUtils.TOKEN_STATIC_ALPHA.equals(_sw155))) {
+
+										this.alpha = stream.readFloat();
+
+
+					}
+					else if ((MdlUtils.TOKEN_ALPHA.equals(_sw155))) {
+
+										readTimeline(stream, AnimationMap.KRAL);
+
+
+					}
+					else if ((MdlUtils.TOKEN_STATIC_COLOR.equals(_sw155))) {
+
+										stream.readColor(this.color);
+
+
+					}
+					else if ((MdlUtils.TOKEN_COLOR.equals(_sw155))) {
+
+										readTimeline(stream, AnimationMap.KRCO);
+
+
+					}
+					else if ((MdlUtils.TOKEN_STATIC_TEXTURE_SLOT.equals(_sw155))) {
+
+										this.textureSlot = stream.readUInt32();
+
+
+					}
+					else if ((MdlUtils.TOKEN_TEXTURE_SLOT.equals(_sw155))) {
+
+										readTimeline(stream, AnimationMap.KRTX);
+
+
+					}
+					else if ((MdlUtils.TOKEN_VISIBILITY.equals(_sw155))) {
+
+										readTimeline(stream, AnimationMap.KRVS);
+
+
+					}
+					else if ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw155))) {
+
+										this.emissionRate = stream.readUInt32();
+
+
+					}
+					else if ((MdlUtils.TOKEN_LIFE_SPAN.equals(_sw155))) {
+
+										this.lifeSpan = stream.readFloat();
+
+
+					}
+					else if ((MdlUtils.TOKEN_GRAVITY.equals(_sw155))) {
+
+										this.gravity = stream.readFloat();
+
+
+					}
+					else if ((MdlUtils.TOKEN_ROWS.equals(_sw155))) {
+
+										this.rows = stream.readUInt32();
+
+
+					}
+					else if ((MdlUtils.TOKEN_COLUMNS.equals(_sw155))) {
+
+										this.columns = stream.readUInt32();
+
+
+					}
+					else if ((MdlUtils.TOKEN_MATERIAL_ID.equals(_sw155))) {
+
+										this.materialId = stream.readInt();
+
+
+					}
+					else {
+
+										throw new RuntimeException("Unknown token in RibbonEmitter " + this.name + ": " + token);
+
+					}
 			}
 		}
 	}

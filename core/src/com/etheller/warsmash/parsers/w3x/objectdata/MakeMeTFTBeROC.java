@@ -54,37 +54,42 @@ public class MakeMeTFTBeROC {
 						continue;
 					}
 					final String fieldType = unitFieldInformation.getField("type");
-					switch (fieldType) {
-					case "int":
-						frozenThroneEquivalentUnit.setField(fieldTypeIdCode, 0,
-								reignOfChaosUnit.getFieldAsInteger(fieldTypeIdCode, 0));
-						break;
-					case "real":
-					case "unreal":
-						frozenThroneEquivalentUnit.setField(fieldTypeIdCode, 0,
-								reignOfChaosUnit.getFieldAsFloat(fieldTypeIdCode, 0));
-						break;
-					case "bool":
-						frozenThroneEquivalentUnit.setField(fieldTypeIdCode, 0,
-								reignOfChaosUnit.getFieldAsBoolean(fieldTypeIdCode, 0));
-						break;
-					case "string":
-					case "abilityList":
-					case "stringList":
-					case "soundLabel":
-					case "unitList":
-					case "itemList":
-					case "techList":
-					case "intList":
-					case "model":
-					case "char":
-					case "icon":
-						frozenThroneEquivalentUnit.setField(fieldTypeIdCode, 0,
-								reignOfChaosUnit.getFieldAsString(fieldTypeIdCode, 0));
-						break;
-					default: // treat as string
-						break;
+										{
+						final Object _sw19 = fieldType;
+							if (("int".equals(_sw19))) {
 
+														frozenThroneEquivalentUnit.setField(fieldTypeIdCode, 0,
+																reignOfChaosUnit.getFieldAsInteger(fieldTypeIdCode, 0));
+
+
+							}
+							else if (("real".equals(_sw19)) || ("unreal".equals(_sw19))) {
+
+														frozenThroneEquivalentUnit.setField(fieldTypeIdCode, 0,
+																reignOfChaosUnit.getFieldAsFloat(fieldTypeIdCode, 0));
+
+
+							}
+							else if (("bool".equals(_sw19))) {
+
+														frozenThroneEquivalentUnit.setField(fieldTypeIdCode, 0,
+																reignOfChaosUnit.getFieldAsBoolean(fieldTypeIdCode, 0));
+
+
+							}
+							else if (("string".equals(_sw19)) || ("abilityList".equals(_sw19)) || ("stringList".equals(_sw19)) || ("soundLabel".equals(_sw19)) || ("unitList".equals(_sw19)) || ("itemList".equals(_sw19)) || ("techList".equals(_sw19)) || ("intList".equals(_sw19)) || ("model".equals(_sw19)) || ("char".equals(_sw19)) || ("icon".equals(_sw19))) {
+
+														frozenThroneEquivalentUnit.setField(fieldTypeIdCode, 0,
+																reignOfChaosUnit.getFieldAsString(fieldTypeIdCode, 0));
+
+
+							}
+							else {
+								 // treat as string
+
+
+
+							}
 					}
 				}
 			}

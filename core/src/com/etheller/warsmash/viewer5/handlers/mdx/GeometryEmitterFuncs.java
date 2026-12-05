@@ -508,23 +508,36 @@ public class GeometryEmitterFuncs {
 
 			buffer.reserve(size);
 
-			switch (emitterType) {
-			case EMITTER_PARTICLE2:
-				bindParticleEmitter2Buffer((ParticleEmitter2) emitter, buffer);
-				bindParticleEmitter2Shader((ParticleEmitter2) emitter, shader);
-				break;
-			case EMITTER_RIBBON:
-				bindRibbonEmitterBuffer((RibbonEmitter) emitter, buffer);
-				bindRibbonEmitterShader((RibbonEmitter) emitter, shader);
-				break;
-			case EMITTER_SPLAT:
-				bindEventObjectSplEmitterBuffer((EventObjectSplEmitter) emitter, buffer);
-				bindEventObjectSplEmitterShader((EventObjectSplEmitter) emitter, shader);
-				break;
-			default:
-				bindEventObjectUbrEmitterBuffer((EventObjectUbrEmitter) emitter, buffer);
-				bindEventObjectUbrEmitterShader((EventObjectUbrEmitter) emitter, shader);
-				break;
+						{
+				final Object _sw39 = emitterType;
+					if ((((Enum<?>) _sw39).name().equals("EMITTER_PARTICLE2"))) {
+
+										bindParticleEmitter2Buffer((ParticleEmitter2) emitter, buffer);
+										bindParticleEmitter2Shader((ParticleEmitter2) emitter, shader);
+
+
+					}
+					else if ((((Enum<?>) _sw39).name().equals("EMITTER_RIBBON"))) {
+
+										bindRibbonEmitterBuffer((RibbonEmitter) emitter, buffer);
+										bindRibbonEmitterShader((RibbonEmitter) emitter, shader);
+
+
+					}
+					else if ((((Enum<?>) _sw39).name().equals("EMITTER_SPLAT"))) {
+
+										bindEventObjectSplEmitterBuffer((EventObjectSplEmitter) emitter, buffer);
+										bindEventObjectSplEmitterShader((EventObjectSplEmitter) emitter, shader);
+
+
+					}
+					else {
+
+										bindEventObjectUbrEmitterBuffer((EventObjectUbrEmitter) emitter, buffer);
+										bindEventObjectUbrEmitterShader((EventObjectUbrEmitter) emitter, shader);
+
+
+					}
 			}
 
 			buffer.bindAndUpdate(size);

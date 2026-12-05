@@ -182,275 +182,297 @@ public class StringFrame extends AbstractRenderableFrame {
 		final String displayTextToUse = this.displayText;
 		for (int i = 0; i < displayTextToUse.length(); i++) {
 			final char c = displayTextToUse.charAt(i);
-			switch (c) {
-			case '|': {
-				// special control character
-				if ((i + 1) < displayTextToUse.length()) {
-					final char escapedCharacter = displayTextToUse.charAt(i + 1);
-					switch (escapedCharacter) {
-					case 'c':
-					case 'C':
-						if ((i + 9) < displayTextToUse.length()) {
-							int colorInt;
-							try {
-								final String upperCase = displayTextToUse.substring(i + 2, i + 10).toUpperCase();
-								colorInt = (int) Long.parseLong(upperCase, 16);
-							}
-							catch (final NumberFormatException exc) {
-								currentWord.append(c);
-								break;
-							}
-							i += 9;
-							{
-								final String wordString = currentWord.toString();
-								currentWord.setLength(0);
-								glyphLayout.setText(this.frameFont, wordString);
-								final float wordWidth = glyphLayout.width;
-								if ((startingBoundsWidth > 0)
-										&& ((currentXCoordForWord + wordWidth) >= startingBoundsWidth)) {
-									final String currentLineString = currentLine.toString();
-									currentLine.setLength(0);
-									glyphLayout.setText(this.frameFont, currentLineString);
-									usedWidthMax = Math.max(currentXCoordForFrames + glyphLayout.width, usedWidthMax);
-									final SingleStringFrame singleStringFrame = new SingleStringFrame(currentLineString,
-											this.internalFramesContainer, currentColor, TextJustify.LEFT,
-											TextJustify.TOP, this.frameFont);
-									singleStringFrame.setHeight(this.frameFont.getLineHeight());
-									singleStringFrame.setWidth(glyphLayout.width);
-									singleStringFrame.setAlpha(this.alpha);
-									singleStringFrame.setFontShadowColor(this.fontShadowColor);
-									singleStringFrame.setFontShadowOffsetX(this.fontShadowOffsetX);
-									singleStringFrame.setFontShadowOffsetY(this.fontShadowOffsetY);
-									singleStringFrame.addAnchor(new AnchorDefinition(FramePoint.TOPLEFT,
-											currentXCoordForFrames, usedHeight));
-									this.internalFrames.add(singleStringFrame);
-									usedHeight += this.frameFont.getLineHeight();
-									currentXCoordForWord = 0;
-									currentXCoordForFrames = 0;
-								}
-								currentXCoordForWord += wordWidth;
-								currentLine.append(wordString);
+						{
+				final Object _sw179 = c;
+					if ((((Character) _sw179) == '|')) {
+						 {
+										// special control character
+										if ((i + 1) < displayTextToUse.length()) {
+											final char escapedCharacter = displayTextToUse.charAt(i + 1);
+																{
+												final Object _sw13 = escapedCharacter;
+													if ((((Character) _sw13) == 'c') || (((Character) _sw13) == 'C')) {
 
-								final String currentLineString = currentLine.toString();
-								currentLine.setLength(0);
-								glyphLayout.setText(this.frameFont, currentLineString);
-								usedWidthMax = Math.max(currentXCoordForFrames + glyphLayout.width, usedWidthMax);
-								final SingleStringFrame singleStringFrame = new SingleStringFrame(currentLineString,
-										this.internalFramesContainer, currentColor, TextJustify.LEFT, TextJustify.TOP,
-										this.frameFont);
-								singleStringFrame.setHeight(this.frameFont.getLineHeight());
-								singleStringFrame.setWidth(glyphLayout.width);
-								singleStringFrame.setAlpha(this.alpha);
-								singleStringFrame.setFontShadowColor(this.fontShadowColor);
-								singleStringFrame.setFontShadowOffsetX(this.fontShadowOffsetX);
-								singleStringFrame.setFontShadowOffsetY(this.fontShadowOffsetY);
-								singleStringFrame.addAnchor(
-										new AnchorDefinition(FramePoint.TOPLEFT, currentXCoordForFrames, -usedHeight));
-								this.internalFrames.add(singleStringFrame);
-								currentXCoordForFrames = currentXCoordForWord;
+																				if ((i + 9) < displayTextToUse.length()) {
+																					int colorInt = 0;
+																					try {
+																						final String upperCase = displayTextToUse.substring(i + 2, i + 10).toUpperCase();
+																						colorInt = (int) Long.parseLong(upperCase, 16);
+																					}
+																					catch (final NumberFormatException exc) {
+																						currentWord.append(c);
 
-								currentColor = new Color((colorInt << 8) | (colorInt >>> 24)
-										| 0xFF /* always show, hacky setting alpha=1 */);
-							}
-						}
-						break;
-					case 'r':
-					case 'R':
-						i++; {
-						final String wordString = currentWord.toString();
-						currentWord.setLength(0);
-						glyphLayout.setText(this.frameFont, wordString);
-						final float wordWidth = glyphLayout.width;
-						if ((startingBoundsWidth > 0) && ((currentXCoordForWord + wordWidth) >= startingBoundsWidth)) {
-							final String currentLineString = currentLine.toString();
-							currentLine.setLength(0);
-							glyphLayout.setText(this.frameFont, currentLineString);
-							usedWidthMax = Math.max(currentXCoordForFrames + glyphLayout.width, usedWidthMax);
-							final SingleStringFrame singleStringFrame = new SingleStringFrame(currentLineString,
-									this.internalFramesContainer, currentColor, TextJustify.LEFT, TextJustify.TOP,
-									this.frameFont);
-							singleStringFrame.setHeight(this.frameFont.getLineHeight());
-							singleStringFrame.setWidth(glyphLayout.width);
-							singleStringFrame.setAlpha(this.alpha);
-							singleStringFrame.setFontShadowColor(this.fontShadowColor);
-							singleStringFrame.setFontShadowOffsetX(this.fontShadowOffsetX);
-							singleStringFrame.setFontShadowOffsetY(this.fontShadowOffsetY);
-							singleStringFrame.addAnchor(
-									new AnchorDefinition(FramePoint.TOPLEFT, currentXCoordForFrames, -usedHeight));
-							this.internalFrames.add(singleStringFrame);
-							usedHeight += this.frameFont.getLineHeight();
-							currentXCoordForWord = 0;
-							currentXCoordForFrames = 0;
-						}
-						currentXCoordForWord += wordWidth;
-						currentLine.append(wordString);
+																					}
+																					i += 9;
+																					{
+																						final String wordString = currentWord.toString();
+																						currentWord.setLength(0);
+																						glyphLayout.setText(this.frameFont, wordString);
+																						final float wordWidth = glyphLayout.width;
+																						if ((startingBoundsWidth > 0)
+																								&& ((currentXCoordForWord + wordWidth) >= startingBoundsWidth)) {
+																							final String currentLineString = currentLine.toString();
+																							currentLine.setLength(0);
+																							glyphLayout.setText(this.frameFont, currentLineString);
+																							usedWidthMax = Math.max(currentXCoordForFrames + glyphLayout.width, usedWidthMax);
+																							final SingleStringFrame singleStringFrame = new SingleStringFrame(currentLineString,
+																									this.internalFramesContainer, currentColor, TextJustify.LEFT,
+																									TextJustify.TOP, this.frameFont);
+																							singleStringFrame.setHeight(this.frameFont.getLineHeight());
+																							singleStringFrame.setWidth(glyphLayout.width);
+																							singleStringFrame.setAlpha(this.alpha);
+																							singleStringFrame.setFontShadowColor(this.fontShadowColor);
+																							singleStringFrame.setFontShadowOffsetX(this.fontShadowOffsetX);
+																							singleStringFrame.setFontShadowOffsetY(this.fontShadowOffsetY);
+																							singleStringFrame.addAnchor(new AnchorDefinition(FramePoint.TOPLEFT,
+																									currentXCoordForFrames, usedHeight));
+																							this.internalFrames.add(singleStringFrame);
+																							usedHeight += this.frameFont.getLineHeight();
+																							currentXCoordForWord = 0;
+																							currentXCoordForFrames = 0;
+																						}
+																						currentXCoordForWord += wordWidth;
+																						currentLine.append(wordString);
 
-						final String currentLineString = currentLine.toString();
-						currentLine.setLength(0);
-						glyphLayout.setText(this.frameFont, currentLineString);
-						usedWidthMax = Math.max(currentXCoordForFrames + glyphLayout.width, usedWidthMax);
-						final SingleStringFrame singleStringFrame = new SingleStringFrame(currentLineString,
-								this.internalFramesContainer, currentColor, TextJustify.LEFT, TextJustify.TOP,
-								this.frameFont);
-						singleStringFrame.setHeight(this.frameFont.getLineHeight());
-						singleStringFrame.setWidth(glyphLayout.width);
-						singleStringFrame.setAlpha(this.alpha);
-						singleStringFrame.setFontShadowColor(this.fontShadowColor);
-						singleStringFrame.setFontShadowOffsetX(this.fontShadowOffsetX);
-						singleStringFrame.setFontShadowOffsetY(this.fontShadowOffsetY);
-						singleStringFrame.addAnchor(
-								new AnchorDefinition(FramePoint.TOPLEFT, currentXCoordForFrames, -usedHeight));
-						this.internalFrames.add(singleStringFrame);
-						currentXCoordForFrames = currentXCoordForWord;
+																						final String currentLineString = currentLine.toString();
+																						currentLine.setLength(0);
+																						glyphLayout.setText(this.frameFont, currentLineString);
+																						usedWidthMax = Math.max(currentXCoordForFrames + glyphLayout.width, usedWidthMax);
+																						final SingleStringFrame singleStringFrame = new SingleStringFrame(currentLineString,
+																								this.internalFramesContainer, currentColor, TextJustify.LEFT, TextJustify.TOP,
+																								this.frameFont);
+																						singleStringFrame.setHeight(this.frameFont.getLineHeight());
+																						singleStringFrame.setWidth(glyphLayout.width);
+																						singleStringFrame.setAlpha(this.alpha);
+																						singleStringFrame.setFontShadowColor(this.fontShadowColor);
+																						singleStringFrame.setFontShadowOffsetX(this.fontShadowOffsetX);
+																						singleStringFrame.setFontShadowOffsetY(this.fontShadowOffsetY);
+																						singleStringFrame.addAnchor(
+																								new AnchorDefinition(FramePoint.TOPLEFT, currentXCoordForFrames, -usedHeight));
+																						this.internalFrames.add(singleStringFrame);
+																						currentXCoordForFrames = currentXCoordForWord;
+
+																						currentColor = new Color((colorInt << 8) | (colorInt >>> 24)
+																								| 0xFF /* always show, hacky setting alpha=1 */);
+																					}
+																				}
+
+
+													}
+													else if ((((Character) _sw13) == 'r') || (((Character) _sw13) == 'R')) {
+
+																				i++; {
+																				final String wordString = currentWord.toString();
+																				currentWord.setLength(0);
+																				glyphLayout.setText(this.frameFont, wordString);
+																				final float wordWidth = glyphLayout.width;
+																				if ((startingBoundsWidth > 0) && ((currentXCoordForWord + wordWidth) >= startingBoundsWidth)) {
+																					final String currentLineString = currentLine.toString();
+																					currentLine.setLength(0);
+																					glyphLayout.setText(this.frameFont, currentLineString);
+																					usedWidthMax = Math.max(currentXCoordForFrames + glyphLayout.width, usedWidthMax);
+																					final SingleStringFrame singleStringFrame = new SingleStringFrame(currentLineString,
+																							this.internalFramesContainer, currentColor, TextJustify.LEFT, TextJustify.TOP,
+																							this.frameFont);
+																					singleStringFrame.setHeight(this.frameFont.getLineHeight());
+																					singleStringFrame.setWidth(glyphLayout.width);
+																					singleStringFrame.setAlpha(this.alpha);
+																					singleStringFrame.setFontShadowColor(this.fontShadowColor);
+																					singleStringFrame.setFontShadowOffsetX(this.fontShadowOffsetX);
+																					singleStringFrame.setFontShadowOffsetY(this.fontShadowOffsetY);
+																					singleStringFrame.addAnchor(
+																							new AnchorDefinition(FramePoint.TOPLEFT, currentXCoordForFrames, -usedHeight));
+																					this.internalFrames.add(singleStringFrame);
+																					usedHeight += this.frameFont.getLineHeight();
+																					currentXCoordForWord = 0;
+																					currentXCoordForFrames = 0;
+																				}
+																				currentXCoordForWord += wordWidth;
+																				currentLine.append(wordString);
+
+																				final String currentLineString = currentLine.toString();
+																				currentLine.setLength(0);
+																				glyphLayout.setText(this.frameFont, currentLineString);
+																				usedWidthMax = Math.max(currentXCoordForFrames + glyphLayout.width, usedWidthMax);
+																				final SingleStringFrame singleStringFrame = new SingleStringFrame(currentLineString,
+																						this.internalFramesContainer, currentColor, TextJustify.LEFT, TextJustify.TOP,
+																						this.frameFont);
+																				singleStringFrame.setHeight(this.frameFont.getLineHeight());
+																				singleStringFrame.setWidth(glyphLayout.width);
+																				singleStringFrame.setAlpha(this.alpha);
+																				singleStringFrame.setFontShadowColor(this.fontShadowColor);
+																				singleStringFrame.setFontShadowOffsetX(this.fontShadowOffsetX);
+																				singleStringFrame.setFontShadowOffsetY(this.fontShadowOffsetY);
+																				singleStringFrame.addAnchor(
+																						new AnchorDefinition(FramePoint.TOPLEFT, currentXCoordForFrames, -usedHeight));
+																				this.internalFrames.add(singleStringFrame);
+																				currentXCoordForFrames = currentXCoordForWord;
+																			}
+																				currentColor = this.color;
+
+
+													}
+													else if ((((Character) _sw13) == 'n') || (((Character) _sw13) == 'N')) {
+														 {
+
+																				final String wordString = currentWord.toString();
+																				currentWord.setLength(0);
+																				glyphLayout.setText(this.frameFont, wordString);
+																				final float wordWidth = glyphLayout.width;
+																				if ((startingBoundsWidth > 0) && ((currentXCoordForWord + wordWidth) >= startingBoundsWidth)) {
+																					final String currentLineString = currentLine.toString();
+																					currentLine.setLength(0);
+																					glyphLayout.setText(this.frameFont, currentLineString);
+																					usedWidthMax = Math.max(currentXCoordForFrames + glyphLayout.width, usedWidthMax);
+																					final SingleStringFrame singleStringFrame = new SingleStringFrame(currentLineString,
+																							this.internalFramesContainer, currentColor, TextJustify.LEFT, TextJustify.TOP,
+																							this.frameFont);
+																					singleStringFrame.setHeight(this.frameFont.getLineHeight());
+																					singleStringFrame.setWidth(glyphLayout.width);
+																					singleStringFrame.setAlpha(this.alpha);
+																					singleStringFrame.setFontShadowColor(this.fontShadowColor);
+																					singleStringFrame.setFontShadowOffsetX(this.fontShadowOffsetX);
+																					singleStringFrame.setFontShadowOffsetY(this.fontShadowOffsetY);
+																					singleStringFrame.addAnchor(
+																							new AnchorDefinition(FramePoint.TOPLEFT, currentXCoordForFrames, -usedHeight));
+																					this.internalFrames.add(singleStringFrame);
+																					usedHeight += this.frameFont.getLineHeight();
+																					currentXCoordForWord = 0;
+																					currentXCoordForFrames = 0;
+																				}
+																				currentXCoordForWord += wordWidth;
+																				currentLine.append(wordString);
+
+																				final String currentLineString = currentLine.toString();
+																				currentLine.setLength(0);
+																				glyphLayout.setText(this.frameFont, currentLineString);
+																				usedWidthMax = Math.max(currentXCoordForFrames + glyphLayout.width, usedWidthMax);
+																				final SingleStringFrame singleStringFrame = new SingleStringFrame(currentLineString,
+																						this.internalFramesContainer, currentColor, TextJustify.LEFT, TextJustify.TOP,
+																						this.frameFont);
+																				singleStringFrame.setHeight(this.frameFont.getLineHeight());
+																				singleStringFrame.setWidth(glyphLayout.width);
+																				singleStringFrame.setAlpha(this.alpha);
+																				singleStringFrame.setFontShadowColor(this.fontShadowColor);
+																				singleStringFrame.setFontShadowOffsetX(this.fontShadowOffsetX);
+																				singleStringFrame.setFontShadowOffsetY(this.fontShadowOffsetY);
+																				singleStringFrame.addAnchor(
+																						new AnchorDefinition(FramePoint.TOPLEFT, currentXCoordForFrames, -usedHeight));
+																				this.internalFrames.add(singleStringFrame);
+																				usedHeight += this.frameFont.getLineHeight();
+																				currentXCoordForWord = 0;
+																				currentXCoordForFrames = 0;
+
+																			}
+																				i++;
+
+
+													}
+													else {
+
+																				currentWord.append(c);
+
+
+													}
+											}
+										}
+									}
+
+
 					}
-						currentColor = this.color;
-						break;
-					case 'n':
-					case 'N': {
+					else if ((((Character) _sw179) == ' ')) {
+						 {
+										currentWord.append(' ');
+										final String wordString = currentWord.toString();
+										currentWord.setLength(0);
+										glyphLayout.setText(this.frameFont, wordString);
+										final float wordWidth = glyphLayout.width;
+										if ((startingBoundsWidth > 0) && ((currentXCoordForWord + wordWidth) >= startingBoundsWidth)) {
+											final String currentLineString = currentLine.toString();
+											currentLine.setLength(0);
+											glyphLayout.setText(this.frameFont, currentLineString);
+											usedWidthMax = Math.max(currentXCoordForFrames + glyphLayout.width, usedWidthMax);
+											final SingleStringFrame singleStringFrame = new SingleStringFrame(currentLineString,
+													this.internalFramesContainer, currentColor, TextJustify.LEFT, TextJustify.TOP,
+													this.frameFont);
+											singleStringFrame.setHeight(this.frameFont.getLineHeight());
+											singleStringFrame.setWidth(glyphLayout.width);
+											singleStringFrame.setAlpha(this.alpha);
+											singleStringFrame.setFontShadowColor(this.fontShadowColor);
+											singleStringFrame.setFontShadowOffsetX(this.fontShadowOffsetX);
+											singleStringFrame.setFontShadowOffsetY(this.fontShadowOffsetY);
+											singleStringFrame
+													.addAnchor(new AnchorDefinition(FramePoint.TOPLEFT, currentXCoordForFrames, -usedHeight));
+											this.internalFrames.add(singleStringFrame);
+											usedHeight += this.frameFont.getLineHeight();
+											currentXCoordForWord = 0;
+											currentXCoordForFrames = 0;
+										}
+										currentXCoordForWord += wordWidth;
+										currentLine.append(wordString);
 
-						final String wordString = currentWord.toString();
-						currentWord.setLength(0);
-						glyphLayout.setText(this.frameFont, wordString);
-						final float wordWidth = glyphLayout.width;
-						if ((startingBoundsWidth > 0) && ((currentXCoordForWord + wordWidth) >= startingBoundsWidth)) {
-							final String currentLineString = currentLine.toString();
-							currentLine.setLength(0);
-							glyphLayout.setText(this.frameFont, currentLineString);
-							usedWidthMax = Math.max(currentXCoordForFrames + glyphLayout.width, usedWidthMax);
-							final SingleStringFrame singleStringFrame = new SingleStringFrame(currentLineString,
-									this.internalFramesContainer, currentColor, TextJustify.LEFT, TextJustify.TOP,
-									this.frameFont);
-							singleStringFrame.setHeight(this.frameFont.getLineHeight());
-							singleStringFrame.setWidth(glyphLayout.width);
-							singleStringFrame.setAlpha(this.alpha);
-							singleStringFrame.setFontShadowColor(this.fontShadowColor);
-							singleStringFrame.setFontShadowOffsetX(this.fontShadowOffsetX);
-							singleStringFrame.setFontShadowOffsetY(this.fontShadowOffsetY);
-							singleStringFrame.addAnchor(
-									new AnchorDefinition(FramePoint.TOPLEFT, currentXCoordForFrames, -usedHeight));
-							this.internalFrames.add(singleStringFrame);
-							usedHeight += this.frameFont.getLineHeight();
-							currentXCoordForWord = 0;
-							currentXCoordForFrames = 0;
-						}
-						currentXCoordForWord += wordWidth;
-						currentLine.append(wordString);
-
-						final String currentLineString = currentLine.toString();
-						currentLine.setLength(0);
-						glyphLayout.setText(this.frameFont, currentLineString);
-						usedWidthMax = Math.max(currentXCoordForFrames + glyphLayout.width, usedWidthMax);
-						final SingleStringFrame singleStringFrame = new SingleStringFrame(currentLineString,
-								this.internalFramesContainer, currentColor, TextJustify.LEFT, TextJustify.TOP,
-								this.frameFont);
-						singleStringFrame.setHeight(this.frameFont.getLineHeight());
-						singleStringFrame.setWidth(glyphLayout.width);
-						singleStringFrame.setAlpha(this.alpha);
-						singleStringFrame.setFontShadowColor(this.fontShadowColor);
-						singleStringFrame.setFontShadowOffsetX(this.fontShadowOffsetX);
-						singleStringFrame.setFontShadowOffsetY(this.fontShadowOffsetY);
-						singleStringFrame.addAnchor(
-								new AnchorDefinition(FramePoint.TOPLEFT, currentXCoordForFrames, -usedHeight));
-						this.internalFrames.add(singleStringFrame);
-						usedHeight += this.frameFont.getLineHeight();
-						currentXCoordForWord = 0;
-						currentXCoordForFrames = 0;
+									}
 
 					}
-						i++;
-						break;
-					default:
-						currentWord.append(c);
-						break;
+					else if ((((Character) _sw179) == '\n') || (((Character) _sw179) == '\r')) {
+						 {
+										final String wordString = currentWord.toString();
+										currentWord.setLength(0);
+										glyphLayout.setText(this.frameFont, wordString);
+										final float wordWidth = glyphLayout.width;
+										if ((startingBoundsWidth > 0) && ((currentXCoordForWord + wordWidth) >= startingBoundsWidth)) {
+											final String currentLineString = currentLine.toString();
+											currentLine.setLength(0);
+											glyphLayout.setText(this.frameFont, currentLineString);
+											usedWidthMax = Math.max(currentXCoordForFrames + glyphLayout.width, usedWidthMax);
+											final SingleStringFrame singleStringFrame = new SingleStringFrame(currentLineString,
+													this.internalFramesContainer, currentColor, TextJustify.LEFT, TextJustify.TOP,
+													this.frameFont);
+											singleStringFrame.setHeight(this.frameFont.getLineHeight());
+											singleStringFrame.setWidth(glyphLayout.width);
+											singleStringFrame.setAlpha(this.alpha);
+											singleStringFrame.setFontShadowColor(this.fontShadowColor);
+											singleStringFrame.setFontShadowOffsetX(this.fontShadowOffsetX);
+											singleStringFrame.setFontShadowOffsetY(this.fontShadowOffsetY);
+											singleStringFrame
+													.addAnchor(new AnchorDefinition(FramePoint.TOPLEFT, currentXCoordForFrames, -usedHeight));
+											this.internalFrames.add(singleStringFrame);
+											usedHeight += this.frameFont.getLineHeight();
+											currentXCoordForWord = 0;
+											currentXCoordForFrames = 0;
+										}
+										currentXCoordForWord += wordWidth;
+										currentLine.append(wordString);
+
+										final String currentLineString = currentLine.toString();
+										currentLine.setLength(0);
+										glyphLayout.setText(this.frameFont, currentLineString);
+										usedWidthMax = Math.max(currentXCoordForFrames + glyphLayout.width, usedWidthMax);
+										final SingleStringFrame singleStringFrame = new SingleStringFrame(currentLineString,
+												this.internalFramesContainer, currentColor, TextJustify.LEFT, TextJustify.TOP, this.frameFont);
+										singleStringFrame.setHeight(this.frameFont.getLineHeight());
+										singleStringFrame.setWidth(glyphLayout.width);
+										singleStringFrame.setAlpha(this.alpha);
+										singleStringFrame.setFontShadowColor(this.fontShadowColor);
+										singleStringFrame.setFontShadowOffsetX(this.fontShadowOffsetX);
+										singleStringFrame.setFontShadowOffsetY(this.fontShadowOffsetY);
+										singleStringFrame
+												.addAnchor(new AnchorDefinition(FramePoint.TOPLEFT, currentXCoordForFrames, -usedHeight));
+										this.internalFrames.add(singleStringFrame);
+										usedHeight += this.frameFont.getLineHeight();
+										currentXCoordForWord = 0;
+										currentXCoordForFrames = 0;
+
+									}
+
+
 					}
-				}
-			}
-				break;
-			case ' ': {
-				currentWord.append(' ');
-				final String wordString = currentWord.toString();
-				currentWord.setLength(0);
-				glyphLayout.setText(this.frameFont, wordString);
-				final float wordWidth = glyphLayout.width;
-				if ((startingBoundsWidth > 0) && ((currentXCoordForWord + wordWidth) >= startingBoundsWidth)) {
-					final String currentLineString = currentLine.toString();
-					currentLine.setLength(0);
-					glyphLayout.setText(this.frameFont, currentLineString);
-					usedWidthMax = Math.max(currentXCoordForFrames + glyphLayout.width, usedWidthMax);
-					final SingleStringFrame singleStringFrame = new SingleStringFrame(currentLineString,
-							this.internalFramesContainer, currentColor, TextJustify.LEFT, TextJustify.TOP,
-							this.frameFont);
-					singleStringFrame.setHeight(this.frameFont.getLineHeight());
-					singleStringFrame.setWidth(glyphLayout.width);
-					singleStringFrame.setAlpha(this.alpha);
-					singleStringFrame.setFontShadowColor(this.fontShadowColor);
-					singleStringFrame.setFontShadowOffsetX(this.fontShadowOffsetX);
-					singleStringFrame.setFontShadowOffsetY(this.fontShadowOffsetY);
-					singleStringFrame
-							.addAnchor(new AnchorDefinition(FramePoint.TOPLEFT, currentXCoordForFrames, -usedHeight));
-					this.internalFrames.add(singleStringFrame);
-					usedHeight += this.frameFont.getLineHeight();
-					currentXCoordForWord = 0;
-					currentXCoordForFrames = 0;
-				}
-				currentXCoordForWord += wordWidth;
-				currentLine.append(wordString);
-				break;
-			}
-			case '\n':
-			case '\r': {
-				final String wordString = currentWord.toString();
-				currentWord.setLength(0);
-				glyphLayout.setText(this.frameFont, wordString);
-				final float wordWidth = glyphLayout.width;
-				if ((startingBoundsWidth > 0) && ((currentXCoordForWord + wordWidth) >= startingBoundsWidth)) {
-					final String currentLineString = currentLine.toString();
-					currentLine.setLength(0);
-					glyphLayout.setText(this.frameFont, currentLineString);
-					usedWidthMax = Math.max(currentXCoordForFrames + glyphLayout.width, usedWidthMax);
-					final SingleStringFrame singleStringFrame = new SingleStringFrame(currentLineString,
-							this.internalFramesContainer, currentColor, TextJustify.LEFT, TextJustify.TOP,
-							this.frameFont);
-					singleStringFrame.setHeight(this.frameFont.getLineHeight());
-					singleStringFrame.setWidth(glyphLayout.width);
-					singleStringFrame.setAlpha(this.alpha);
-					singleStringFrame.setFontShadowColor(this.fontShadowColor);
-					singleStringFrame.setFontShadowOffsetX(this.fontShadowOffsetX);
-					singleStringFrame.setFontShadowOffsetY(this.fontShadowOffsetY);
-					singleStringFrame
-							.addAnchor(new AnchorDefinition(FramePoint.TOPLEFT, currentXCoordForFrames, -usedHeight));
-					this.internalFrames.add(singleStringFrame);
-					usedHeight += this.frameFont.getLineHeight();
-					currentXCoordForWord = 0;
-					currentXCoordForFrames = 0;
-				}
-				currentXCoordForWord += wordWidth;
-				currentLine.append(wordString);
+					else {
 
-				final String currentLineString = currentLine.toString();
-				currentLine.setLength(0);
-				glyphLayout.setText(this.frameFont, currentLineString);
-				usedWidthMax = Math.max(currentXCoordForFrames + glyphLayout.width, usedWidthMax);
-				final SingleStringFrame singleStringFrame = new SingleStringFrame(currentLineString,
-						this.internalFramesContainer, currentColor, TextJustify.LEFT, TextJustify.TOP, this.frameFont);
-				singleStringFrame.setHeight(this.frameFont.getLineHeight());
-				singleStringFrame.setWidth(glyphLayout.width);
-				singleStringFrame.setAlpha(this.alpha);
-				singleStringFrame.setFontShadowColor(this.fontShadowColor);
-				singleStringFrame.setFontShadowOffsetX(this.fontShadowOffsetX);
-				singleStringFrame.setFontShadowOffsetY(this.fontShadowOffsetY);
-				singleStringFrame
-						.addAnchor(new AnchorDefinition(FramePoint.TOPLEFT, currentXCoordForFrames, -usedHeight));
-				this.internalFrames.add(singleStringFrame);
-				usedHeight += this.frameFont.getLineHeight();
-				currentXCoordForWord = 0;
-				currentXCoordForFrames = 0;
-				break;
-			}
+										currentWord.append(c);
 
-			default:
-				currentWord.append(c);
-				break;
+
+					}
 			}
 		}
 
@@ -507,50 +529,136 @@ public class StringFrame extends AbstractRenderableFrame {
 		this.predictedViewportWidth = usedWidthMax;
 
 		this.internalFramesContainer.clearFramePointAssignments();
-		switch (this.justifyH) {
-		case CENTER:
-			switch (this.justifyV) {
-			case MIDDLE:
-				this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.CENTER, 0, 0));
-				break;
-			case BOTTOM:
-				this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.BOTTOM, 0, 0));
-				break;
-			case TOP:
-			default:
-				this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.TOP, 0, 0));
-				break;
-			}
-			break;
-		case RIGHT:
-			switch (this.justifyV) {
-			case MIDDLE:
-				this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.RIGHT, 0, 0));
-				break;
-			case BOTTOM:
-				this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.BOTTOMRIGHT, 0, 0));
-				break;
-			case TOP:
-			default:
-				this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.TOPRIGHT, 0, 0));
-				break;
-			}
-			break;
-		case LEFT:
-		default:
-			switch (this.justifyV) {
-			case MIDDLE:
-				this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.LEFT, 0, 0));
-				break;
-			case BOTTOM:
-				this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.BOTTOMLEFT, 0, 0));
-				break;
-			case TOP:
-			default:
-				this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.TOPLEFT, 0, 0));
-				break;
-			}
-			break;
+				{
+			final Object _sw178 = this.justifyH;
+				if ((((Enum<?>) _sw178).name().equals("CENTER"))) {
+
+											{
+									final Object _sw12 = this.justifyV;
+										if ((((Enum<?>) _sw12).name().equals("MIDDLE"))) {
+
+															this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.CENTER, 0, 0));
+
+
+										}
+										else if ((((Enum<?>) _sw12).name().equals("BOTTOM"))) {
+
+															this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.BOTTOM, 0, 0));
+
+
+										}
+										else if ((((Enum<?>) _sw12).name().equals("TOP"))) {
+
+															this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.TOP, 0, 0));
+
+
+										}
+										else {
+
+															this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.TOP, 0, 0));
+
+
+										}
+								}
+
+
+				}
+				else if ((((Enum<?>) _sw178).name().equals("RIGHT"))) {
+
+											{
+									final Object _sw11 = this.justifyV;
+										if ((((Enum<?>) _sw11).name().equals("MIDDLE"))) {
+
+															this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.RIGHT, 0, 0));
+
+
+										}
+										else if ((((Enum<?>) _sw11).name().equals("BOTTOM"))) {
+
+															this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.BOTTOMRIGHT, 0, 0));
+
+
+										}
+										else if ((((Enum<?>) _sw11).name().equals("TOP"))) {
+
+															this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.TOPRIGHT, 0, 0));
+
+
+										}
+										else {
+
+															this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.TOPRIGHT, 0, 0));
+
+
+										}
+								}
+
+
+				}
+				else if ((((Enum<?>) _sw178).name().equals("LEFT"))) {
+
+											{
+									final Object _sw10 = this.justifyV;
+										if ((((Enum<?>) _sw10).name().equals("MIDDLE"))) {
+
+															this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.LEFT, 0, 0));
+
+
+										}
+										else if ((((Enum<?>) _sw10).name().equals("BOTTOM"))) {
+
+															this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.BOTTOMLEFT, 0, 0));
+
+
+										}
+										else if ((((Enum<?>) _sw10).name().equals("TOP"))) {
+
+															this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.TOPLEFT, 0, 0));
+
+
+										}
+										else {
+
+															this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.TOPLEFT, 0, 0));
+
+
+										}
+								}
+
+
+				}
+				else {
+
+											{
+									final Object _sw10 = this.justifyV;
+										if ((((Enum<?>) _sw10).name().equals("MIDDLE"))) {
+
+															this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.LEFT, 0, 0));
+
+
+										}
+										else if ((((Enum<?>) _sw10).name().equals("BOTTOM"))) {
+
+															this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.BOTTOMLEFT, 0, 0));
+
+
+										}
+										else if ((((Enum<?>) _sw10).name().equals("TOP"))) {
+
+															this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.TOPLEFT, 0, 0));
+
+
+										}
+										else {
+
+															this.internalFramesContainer.addAnchor(new AnchorDefinition(FramePoint.TOPLEFT, 0, 0));
+
+
+										}
+								}
+
+
+				}
 		}
 
 		for (final SingleStringFrame internalFrame : this.internalFrames) {

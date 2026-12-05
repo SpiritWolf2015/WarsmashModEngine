@@ -313,51 +313,81 @@ public class JSONTokener {
         StringBuilder sb = new StringBuilder();
         for (;;) {
             c = this.next();
-            switch (c) {
-            case 0:
-            case '\n':
-            case '\r':
-                throw this.syntaxError("Unterminated string");
-            case '\\':
-                c = this.next();
-                switch (c) {
-                case 'b':
-                    sb.append('\b');
-                    break;
-                case 't':
-                    sb.append('\t');
-                    break;
-                case 'n':
-                    sb.append('\n');
-                    break;
-                case 'f':
-                    sb.append('\f');
-                    break;
-                case 'r':
-                    sb.append('\r');
-                    break;
-                case 'u':
-                    try {
-                        sb.append((char)Integer.parseInt(this.next(4), 16));
-                    } catch (NumberFormatException e) {
-                        throw this.syntaxError("Illegal escape.", e);
-                    }
-                    break;
-                case '"':
-                case '\'':
-                case '\\':
-                case '/':
-                    sb.append(c);
-                    break;
-                default:
-                    throw this.syntaxError("Illegal escape.");
-                }
-                break;
-            default:
-                if (c == quote) {
-                    return sb.toString();
-                }
-                sb.append(c);
+                        {
+            	final Object _sw181 = c;
+            		if ((((Character) _sw181) == 0) || (((Character) _sw181) == '\n') || (((Character) _sw181) == '\r')) {
+
+            			                throw this.syntaxError("Unterminated string");
+
+            		}
+            		else if ((((Character) _sw181) == '\\')) {
+
+            			                c = this.next();
+            			                                {
+            			                	final Object _sw139 = c;
+            			                		if ((((Character) _sw139) == 'b')) {
+
+            			                			                    sb.append('\b');
+
+
+            			                		}
+            			                		else if ((((Character) _sw139) == 't')) {
+
+            			                			                    sb.append('\t');
+
+
+            			                		}
+            			                		else if ((((Character) _sw139) == 'n')) {
+
+            			                			                    sb.append('\n');
+
+
+            			                		}
+            			                		else if ((((Character) _sw139) == 'f')) {
+
+            			                			                    sb.append('\f');
+
+
+            			                		}
+            			                		else if ((((Character) _sw139) == 'r')) {
+
+            			                			                    sb.append('\r');
+
+
+            			                		}
+            			                		else if ((((Character) _sw139) == 'u')) {
+
+            			                			                    try {
+            			                			                        sb.append((char)Integer.parseInt(this.next(4), 16));
+            			                			                    } catch (NumberFormatException e) {
+            			                			                        throw this.syntaxError("Illegal escape.", e);
+            			                			                    }
+
+
+            			                		}
+            			                		else if ((((Character) _sw139) == '"') || (((Character) _sw139) == '\'') || (((Character) _sw139) == '\\') || (((Character) _sw139) == '/')) {
+
+            			                			                    sb.append(c);
+
+
+            			                		}
+            			                		else {
+
+            			                			                    throw this.syntaxError("Illegal escape.");
+
+            			                		}
+            			                }
+
+
+            		}
+            		else {
+
+            			                if (c == quote) {
+            			                    return sb.toString();
+            			                }
+            			                sb.append(c);
+
+            		}
             }
         }
     }
@@ -422,16 +452,25 @@ public class JSONTokener {
         char c = this.nextClean();
         String string;
 
-        switch (c) {
-        case '"':
-        case '\'':
-            return this.nextString(c);
-        case '{':
-            this.back();
-            return new JSONObject(this);
-        case '[':
-            this.back();
-            return new JSONArray(this);
+                {
+        	final Object _sw138 = c;
+        		if ((((Character) _sw138) == '"') || (((Character) _sw138) == '\'')) {
+
+        			            return this.nextString(c);
+
+        		}
+        		else if ((((Character) _sw138) == '{')) {
+
+        			            this.back();
+        			            return new JSONObject(this);
+
+        		}
+        		else if ((((Character) _sw138) == '[')) {
+
+        			            this.back();
+        			            return new JSONArray(this);
+
+        		}
         }
 
         /*

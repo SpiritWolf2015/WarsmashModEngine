@@ -221,15 +221,25 @@ public class CBehaviorHarvest extends CAbstractRangedBehavior
 		final ResourceType carriedResourceType = this.abilityHarvest.getCarriedResourceType();
 		if ((carriedResourceType != null) && (this.abilityHarvest.getCarriedResourceAmount() > 0)) {
 			SecondaryTag removedTag = null;
-			switch (carriedResourceType) {
-			case GOLD:
-				removedTag = SecondaryTag.GOLD;
-				break;
-			case LUMBER:
-				removedTag = SecondaryTag.LUMBER;
-				break;
-			default:
-				break;
+						{
+				final Object _sw104 = carriedResourceType;
+					if ((((Enum<?>) _sw104).name().equals("GOLD"))) {
+
+										removedTag = SecondaryTag.GOLD;
+
+
+					}
+					else if ((((Enum<?>) _sw104).name().equals("LUMBER"))) {
+
+										removedTag = SecondaryTag.LUMBER;
+
+
+					}
+					else {
+
+
+
+					}
 			}
 			if (removedTag == null) {
 				throw new IllegalStateException(

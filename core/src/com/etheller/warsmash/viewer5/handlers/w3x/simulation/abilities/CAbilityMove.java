@@ -34,48 +34,65 @@ public class CAbilityMove extends AbstractCAbility {
 	@Override
 	public void checkCanTarget(final CSimulation game, final CUnit unit, final int orderId, final CWidget target,
 			final AbilityTargetCheckReceiver<CWidget> receiver) {
-		switch (orderId) {
-		case OrderIds.smart:
-		case OrderIds.patrol:
-		case OrderIds.move:
-			if ((target instanceof CUnit) && (target != unit)) {
-				receiver.targetOk(target);
-			}
-			else {
-				receiver.targetCheckFailed(CommandStringErrorKeys.MUST_TARGET_A_UNIT_WITH_THIS_ACTION);
-			}
-			break;
-		default:
-			receiver.orderIdNotAccepted();
-			break;
+				{
+			final Object _sw85 = orderId;
+				if ((((Number) _sw85).intValue() == OrderIds.smart) || (((Number) _sw85).intValue() == OrderIds.patrol) || (((Number) _sw85).intValue() == OrderIds.move)) {
+
+								if ((target instanceof CUnit) && (target != unit)) {
+									receiver.targetOk(target);
+								}
+								else {
+									receiver.targetCheckFailed(CommandStringErrorKeys.MUST_TARGET_A_UNIT_WITH_THIS_ACTION);
+								}
+
+
+				}
+				else {
+
+								receiver.orderIdNotAccepted();
+
+
+				}
 		}
 	}
 
 	@Override
 	public void checkCanTarget(final CSimulation game, final CUnit unit, final int orderId,
 			final AbilityPointTarget target, final AbilityTargetCheckReceiver<AbilityPointTarget> receiver) {
-		switch (orderId) {
-		case OrderIds.smart:
-		case OrderIds.move:
-		case OrderIds.patrol:
-			receiver.targetOk(target);
-			break;
-		default:
-			receiver.orderIdNotAccepted();
-			break;
+				{
+			final Object _sw84 = orderId;
+				if ((((Number) _sw84).intValue() == OrderIds.smart) || (((Number) _sw84).intValue() == OrderIds.move) || (((Number) _sw84).intValue() == OrderIds.patrol)) {
+
+								receiver.targetOk(target);
+
+
+				}
+				else {
+
+								receiver.orderIdNotAccepted();
+
+
+				}
 		}
 	}
 
 	@Override
 	public void checkCanTargetNoTarget(final CSimulation game, final CUnit unit, final int orderId,
 			final AbilityTargetCheckReceiver<Void> receiver) {
-		switch (orderId) {
-		case OrderIds.holdposition:
-			receiver.targetOk(null);
-			break;
-		default:
-			receiver.orderIdNotAccepted();
-			break;
+				{
+			final Object _sw83 = orderId;
+				if ((((Number) _sw83).intValue() == OrderIds.holdposition)) {
+
+								receiver.targetOk(null);
+
+
+				}
+				else {
+
+								receiver.orderIdNotAccepted();
+
+
+				}
 		}
 	}
 

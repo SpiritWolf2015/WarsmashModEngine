@@ -124,25 +124,38 @@ public class JSONArray implements Iterable<Object> {
                     x.back();
                     this.myArrayList.add(x.nextValue());
                 }
-                switch (x.nextClean()) {
-                case 0:
-                    // array is unclosed. No ']' found, instead EOF
-                    throw x.syntaxError("Expected a ',' or ']'");
-                case ',':
-                    nextChar = x.nextClean();
-                    if (nextChar == 0) {
-                        // array is unclosed. No ']' found, instead EOF
-                        throw x.syntaxError("Expected a ',' or ']'");
-                    }
-                    if (nextChar == ']') {
-                        return;
-                    }
-                    x.back();
-                    break;
-                case ']':
-                    return;
-                default:
-                    throw x.syntaxError("Expected a ',' or ']'");
+                                {
+                	final Object _sw134 = x.nextClean();
+                		if ((((Character) _sw134) == 0)) {
+
+                			                    // array is unclosed. No ']' found, instead EOF
+                			                    throw x.syntaxError("Expected a ',' or ']'");
+
+                		}
+                		else if ((((Character) _sw134) == ',')) {
+
+                			                    nextChar = x.nextClean();
+                			                    if (nextChar == 0) {
+                			                        // array is unclosed. No ']' found, instead EOF
+                			                        throw x.syntaxError("Expected a ',' or ']'");
+                			                    }
+                			                    if (nextChar == ']') {
+                			                        return;
+                			                    }
+                			                    x.back();
+
+
+                		}
+                		else if ((((Character) _sw134) == ']')) {
+
+                			                    return;
+
+                		}
+                		else {
+
+                			                    throw x.syntaxError("Expected a ',' or ']'");
+
+                		}
                 }
             }
         }

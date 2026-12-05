@@ -62,23 +62,39 @@ public class TerrainViewPanel extends JPanel {
 			for (int j = 0; j < length; j++) {
 				int base = 0;
 				final int value;
-				switch (this.cliffMode) {
-				case 0:
-					value = corners[i][j].getRamp();
-					break;
-				case 1:
-					value = corners[i][j].getLayerHeight();
-					base = 2;
-					break;
-				case 2:
-					value = corners[i][j].getGroundTexture();
-					break;
-				case 3:
-					value = corners[i][j].getCliffTexture();
-					break;
-				default:
-					value = 0;
-					break;
+								{
+					final Object _sw167 = this.cliffMode;
+						if ((((Number) _sw167).intValue() == 0)) {
+
+												value = corners[i][j].getRamp();
+
+
+						}
+						else if ((((Number) _sw167).intValue() == 1)) {
+
+												value = corners[i][j].getLayerHeight();
+												base = 2;
+
+
+						}
+						else if ((((Number) _sw167).intValue() == 2)) {
+
+												value = corners[i][j].getGroundTexture();
+
+
+						}
+						else if ((((Number) _sw167).intValue() == 3)) {
+
+												value = corners[i][j].getCliffTexture();
+
+
+						}
+						else {
+
+												value = 0;
+
+
+						}
 				}
 				if (value != base) {
 					g.setFont(this.biggerFont);

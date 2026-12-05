@@ -2,32 +2,32 @@
 
 ## 1. 规范层级与产物注入
 
-- [ ] 1.1 在 `CODEBUDDY.md` 增补「Java 源码与架构原则」小节（H1/H2/H3、2000/200 有效行且只剔注释与空行、生成源码不纳入检查、SOLID 七原则、等价改写与锁步确定性约束），验证 `python tools/check_all.py` 仍通过且与「仓库校验与工具脚本约定」无冲突
-- [ ] 1.2 更新 `openspec/config.yaml`：context 补 H1/H2/H3、有效行口径与生成源码排除范围、七原则与 `docs/development/architecture-principles.md` 指引；`design` rules 要求逐条写架构原则合规声明，`tasks` rules 禁止安排违反原则的拆分，验证 `openspec instructions create --json` 能读到新 context
-- [ ] 1.3 新增 `docs/development/architecture-principles.md`（七原则的定义、实践要求、违反信号、评审检查表与优先级），含 front matter 与四向 `See also`，验证 `check_doc_links.py` 通过
-- [ ] 1.4 更新 `docs/development/code-style.md` 硬性规则：写入 H1/H2/H3、2000/200 有效行与原则层指引，验证 `check_doc_links.py` 通过且四向页脚有效
-- [ ] 1.5 更新 `docs/development/contributing.md` 的改动流程与「已知未落地事项」，加入两个新检查、提交前 SOLID 自查与整改期 CI 阻断说明，验证文中命令可直接执行
-- [ ] 1.6 更新 `docs/development/writing-docs.md` 的「校验脚本」与「治理 / 已落地」清单，验证 `check_doc_links.py` 通过且文档给出的命令可直接执行
+- [x] 1.1 在 `CODEBUDDY.md` 增补「Java 源码与架构原则」小节（H1/H2/H3、2000/200 有效行且只剔注释与空行、生成源码不纳入检查、SOLID 七原则、等价改写与锁步确定性约束），验证 `python tools/check_all.py` 仍通过且与「仓库校验与工具脚本约定」无冲突
+- [x] 1.2 更新 `openspec/config.yaml`：context 补 H1/H2/H3、有效行口径与生成源码排除范围、七原则与 `docs/development/architecture-principles.md` 指引；`design` rules 要求逐条写架构原则合规声明，`tasks` rules 禁止安排违反原则的拆分，验证 `openspec instructions create --json` 能读到新 context
+- [x] 1.3 新增 `docs/development/architecture-principles.md`（七原则的定义、实践要求、违反信号、评审检查表与优先级），含 front matter 与四向 `See also`，验证 `check_doc_links.py` 通过
+- [x] 1.4 更新 `docs/development/code-style.md` 硬性规则：写入 H1/H2/H3、2000/200 有效行与原则层指引，验证 `check_doc_links.py` 通过且四向页脚有效
+- [x] 1.5 更新 `docs/development/contributing.md` 的改动流程与「已知未落地事项」，加入两个新检查、提交前 SOLID 自查与整改期 CI 阻断说明，验证文中命令可直接执行
+- [x] 1.6 更新 `docs/development/writing-docs.md` 的「校验脚本」与「治理 / 已落地」清单，验证 `check_doc_links.py` 通过且文档给出的命令可直接执行
 
 ## 2. Java 热更形态全量门禁
 
-- [ ] 2.1 新增 `tools/checks/check_java_hotswap_shape.py`：移植词法清理（等长空格保留换行）、大括号深度与行号判定，扫描 `<module>/src/**/*.java` 并排除构建产物目录（`build/generated-src`）、带生成器头的入库文件（`SmashJassParser.java`、`SmashJassLexer.java`）与 protobuf 等生成器输出，实现 H1a/H1b/H1c/H2/H3，诊断英文、docstring 与注释中文、仅用标准库、`run(root)` 返回 `(errors, notes)` 并报告扫描文件数
-- [ ] 2.2 给 `check_java_hotswap_shape.py` 增加真红自测（多顶层类型、嵌套类型、匿名类、lambda、方法引用、冒号/箭头 switch、字符串与注释不误报、if-else 等价通过、生成文件跳过、手写文件含 auto-generated 注释仍被检查），由 `check_all.py` 每次运行前调用
-- [ ] 2.3 在整改前的存量基线上验证门禁确实报出 278 个手写文件 / 1878 处违规（H2 1108、H1c 377、H1b 210、H3 183），且 2 个生成文件与 8 个 `build/generated-src` 文件被排除、逐规则统计与实测基线一致；临时注入单个缺陷使检查真红后恢复，确认诊断含文件名与行号
+- [x] 2.1 新增 `tools/checks/check_java_hotswap_shape.py`：移植词法清理（等长空格保留换行）、大括号深度与行号判定，扫描 `<module>/src/**/*.java` 并排除构建产物目录（`build/generated-src`）、带生成器头的入库文件（`SmashJassParser.java`、`SmashJassLexer.java`）与 protobuf 等生成器输出，实现 H1a/H1b/H1c/H2/H3，诊断英文、docstring 与注释中文、仅用标准库、`run(root)` 返回 `(errors, notes)` 并报告扫描文件数
+- [x] 2.2 给 `check_java_hotswap_shape.py` 增加真红自测（多顶层类型、嵌套类型、匿名类、lambda、方法引用、冒号/箭头 switch、字符串与注释不误报、if-else 等价通过、生成文件跳过、手写文件含 auto-generated 注释仍被检查），由 `check_all.py` 每次运行前调用
+- [x] 2.3 在整改前的存量基线上验证门禁确实报出 278 个手写文件 / 1878 处违规（H2 1108、H1c 377、H1b 210、H3 183），且 2 个生成文件与 8 个 `build/generated-src` 文件被排除、逐规则统计与实测基线一致；临时注入单个缺陷使检查真红后恢复，确认诊断含文件名与行号
 
 ## 3. Java 源规模全量门禁
 
-- [ ] 3.1 新增 `tools/checks/check_java_size.py`：**有效行只剔除注释（`//`、`/* */`、Javadoc）与空行**，字符串/字符/文本块内容按代码计入，类行数按整个文件（含 import/package），方法行数按签名行到配对右括号（含首尾），方法识别覆盖构造器与包级私有、支持制表符与 4 空格缩进且不误判控制语句/字段初始化，阈值严格大于 2000/200；排除生成源码与构建产物，`run(root)` 报告扫描文件数
-- [ ] 3.2 给 `check_java_size.py` 增加口径真红自测（2000/200 边界、行/块注释与 Javadoc 不计、空行不计、字符串与文本块花括号不截断方法体、字段初始化不误判为方法、import 计入类行数、生成文件跳过、手写文件含 auto-generated 注释仍被检查）
-- [ ] 3.3 验证门禁在存量基线上精确报出 5 个超规模类（`Jass2.java` 10081、`CUnit.java` 4988、`MeleeUI.java` 4945、`War3MapViewer.java` 3071、`MenuUI.java` 2445）且不报方法违规，排除 `SmashJassParser.java`（Bison 生成）；临时构造 2001 有效行类与 201 有效行方法使检查真红后恢复
+- [x] 3.1 新增 `tools/checks/check_java_size.py`：**有效行只剔除注释（`//`、`/* */`、Javadoc）与空行**，字符串/字符/文本块内容按代码计入，类行数按整个文件（含 import/package），方法行数按签名行到配对右括号（含首尾），方法识别覆盖构造器与包级私有、支持制表符与 4 空格缩进且不误判控制语句/字段初始化，阈值严格大于 2000/200；排除生成源码与构建产物，`run(root)` 报告扫描文件数
+- [x] 3.2 给 `check_java_size.py` 增加口径真红自测（2000/200 边界、行/块注释与 Javadoc 不计、空行不计、字符串与文本块花括号不截断方法体、字段初始化不误判为方法、import 计入类行数、生成文件跳过、手写文件含 auto-generated 注释仍被检查）
+- [x] 3.3 验证门禁在存量基线上精确报出 5 个超规模类（`Jass2.java` 10081、`CUnit.java` 4988、`MeleeUI.java` 4945、`War3MapViewer.java` 3071、`MenuUI.java` 2445）与 25 个超 200 有效行的方法（17 个文件，最大 `GameUI.inflate` 1076），排除 `SmashJassParser.java`（Bison 生成）；临时构造 2001 有效行类与 201 有效行方法使检查真红后恢复
 
 ## 4. 存量整改（每批 `./gradlew build` + `python tools/check_all.py`）
 
-- [ ] 4.1 批次 H3：把 183 处 switch 改写为 if-else / 等值比较 / 命名策略类，覆盖 91 个手写文件；保持分支求值顺序与 fall-through 语义，编译并检查通过后记录剩余违规数
+- [x] 4.1 批次 H3：把 183 处 switch 改写为 if-else / 等值比较 / 命名策略类，覆盖 91 个手写文件；保持分支求值顺序与 fall-through 语义，编译并检查通过后记录剩余违规数
 - [ ] 4.2 批次 H2：把 1108 处 lambda 与方法引用改写为显式循环或具名顶层类，覆盖 30 个文件；编译并检查通过后记录剩余违规数
 - [ ] 4.3 批次 H1c：把 377 处匿名内部类改写为具名顶层类并各自独立 `.java`，就近放原包、按用途具名；编译并检查通过后记录剩余违规数
 - [ ] 4.4 批次 H1b：把 210 处嵌套类型拆为独立顶层类型文件，必要时用包级可见性与显式构造参数保持原访问语义；编译并检查通过后记录剩余违规数
-- [ ] 4.5 批次规模：拆分 5 个超规模类 `Jass2.java`、`CUnit.java`、`MeleeUI.java`、`War3MapViewer.java`、`MenuUI.java` 至全部 ≤2000 有效行（`SmashJassParser.java` 为 Bison 生成源码，不在范围内），原类保留对外 API 作 facade 委托；编译并检查通过后确认无方法超 200 有效行
+- [ ] 4.5 批次规模：拆分 5 个超规模类 `Jass2.java`、`CUnit.java`、`MeleeUI.java`、`War3MapViewer.java`、`MenuUI.java` 至全部 ≤2000 有效行（`SmashJassParser.java` 为 Bison 生成源码，不在范围内），原类保留对外 API 作 facade 委托；再把 25 个超 200 有效行的方法（17 个文件）按分支/阶段拆为具名方法，保持求值顺序不变；编译并检查通过后确认无类或方法超阈值
 - [ ] 4.6 逐文件核对 97 个 `simulation/` 文件与 16 个 jass 相关文件的等价性：20 Hz 固定步长不变、随机数仍走 `simulation.getSeededRandom()`、无墙钟时间/线程调度；UI 状态变更仍由渲染线程发起，网络线程仍用 `Gdx.app.postRunnable()`
 - [ ] 4.7 核对 18 个 `check_copyright.py` 基线文件及拆分出的新文件保留前 30 行内的原版权头，且新增 Java 文件符合 UTF-8 无 BOM / LF / 末尾换行 / 无行尾空格
 

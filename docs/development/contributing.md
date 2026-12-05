@@ -25,8 +25,8 @@ status: complete
 
 1. 从 `main` 创建分支
 2. 改动代码与对应文档（**docs-as-code**：文档与代码同 PR 更新）
-3. 按 [代码风格](code-style.md) 检查格式、编码基线与版权头
-4. 运行 `python tools/check_all.py` 通过全部静态校验：ini 配置、协议定义、文档链接、版权头、`.proto` 定义与引用、**编码基线**、**检查脚本约定**、**提交信息**、**OpenSpec 制品**。检查逐项打印 `[PASS]` / `[FAIL]` / `[SKIP]`，任一 FAIL 即非零退出；无 `.proto`、无提交 base、无 OpenSpec CLI 时对应检查打印 `[SKIP]` 而不阻断
+3. 按 [代码风格](code-style.md) 检查格式、编码基线、H1/H2/H3 结构、2000/200 有效行与版权头，并按 [架构设计原则](architecture-principles.md) 的检查表逐条自查 SRP/OCP/LSP/DIP/ISP/LoD/CARP；design.md 需写明「架构原则合规」声明，偏离原则时写明理由
+4. 运行 `python tools/check_all.py` 通过全部静态校验：ini 配置、协议定义、文档链接、版权头、`.proto` 定义与引用、编码基线、检查脚本约定、提交信息、OpenSpec 制品、**Java 热更形态**、**Java 源规模**。后两项为全量硬门禁，扫描全部手写 Java 源码（`build/generated-src` 与带生成器头的生成源码排除），无 allowlist、不按增量抽样。检查逐项打印 `[PASS]` / `[FAIL]` / `[SKIP]`，任一 FAIL 即非零退出；无 `.proto`、无提交 base、无 OpenSpec CLI 时对应检查打印 `[SKIP]` 而不阻断
 5. 运行 `openspec validate --all --strict --no-interactive` 严格校验制品格式
 6. 运行 `./gradlew build` 验证编译
 7. 提交 PR，说明改了什么、为什么、如何验证；CI 会在 PR 与 `main` 推送上自动重跑第 4～6 步，任一失败即阻断合并
@@ -59,7 +59,11 @@ status: complete
 - `CODEOWNERS` 尚未配置
 - markdownlint 尚未接入
 
-CI 已接入编码基线、检查脚本约定、提交信息、OpenSpec 制品、文档链接、ini 配置、版权头与协议定义校验，见 [如何撰写文档](writing-docs.md) 的校验脚本一节。
+CI 已接入编码基线、检查脚本约定、提交信息、OpenSpec 制品、Java 热更形态、Java 源规模、文档链接、ini 配置、版权头与协议定义校验，见 [如何撰写文档](writing-docs.md) 的校验脚本一节。
+
+### 整改期 CI 说明
+
+`v0-0-2c-java-source-governance` 采用全量硬门禁 + 立即整改：在 278 个存量违规手写文件清零前，`python tools/check_all.py` 与 CI 的 `conventions` / `verify-windows` 会持续失败。整改按 H3 → H2 → H1c → H1b → 规模五批推进，每批跑 `./gradlew build` 与 `python tools/check_all.py`；PR 需说明当前所处的批次与预计阻断窗口。生成源码（ANTLR/Bison/JFlex/protobuf 输出）不在检查范围内，手写源码中注释里的 "auto-generated" 字样不构成豁免。
 
 ## See also
 

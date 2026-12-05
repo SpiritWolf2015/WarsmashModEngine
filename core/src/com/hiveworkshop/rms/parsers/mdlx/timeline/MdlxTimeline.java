@@ -84,22 +84,38 @@ public abstract class MdlxTimeline<TYPE> {
 
 		final String token = stream.read();
 		final InterpolationType interpolationType;
-		switch (token) {
-		case MdlUtils.TOKEN_DONT_INTERP:
-			interpolationType = InterpolationType.DONT_INTERP;
-			break;
-		case MdlUtils.TOKEN_LINEAR:
-			interpolationType = InterpolationType.LINEAR;
-			break;
-		case MdlUtils.TOKEN_HERMITE:
-			interpolationType = InterpolationType.HERMITE;
-			break;
-		case MdlUtils.TOKEN_BEZIER:
-			interpolationType = InterpolationType.BEZIER;
-			break;
-		default:
-			interpolationType = InterpolationType.DONT_INTERP;
-			break;
+				{
+			final Object _sw159 = token;
+				if ((MdlUtils.TOKEN_DONT_INTERP.equals(_sw159))) {
+
+								interpolationType = InterpolationType.DONT_INTERP;
+
+
+				}
+				else if ((MdlUtils.TOKEN_LINEAR.equals(_sw159))) {
+
+								interpolationType = InterpolationType.LINEAR;
+
+
+				}
+				else if ((MdlUtils.TOKEN_HERMITE.equals(_sw159))) {
+
+								interpolationType = InterpolationType.HERMITE;
+
+
+				}
+				else if ((MdlUtils.TOKEN_BEZIER.equals(_sw159))) {
+
+								interpolationType = InterpolationType.BEZIER;
+
+
+				}
+				else {
+
+								interpolationType = InterpolationType.DONT_INTERP;
+
+
+				}
 		}
 		;
 

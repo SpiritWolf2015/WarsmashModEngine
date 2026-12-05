@@ -46,21 +46,27 @@ public class LightInstance implements UpdatableObject, SceneLightInstance {
 		final float ambientColorRed = vectorHeap[0];
 		final float ambientColorGreen = vectorHeap[1];
 		final float ambientColorBlue = vectorHeap[2];
-		switch (this.light.getType()) {
-		case AMBIENT:
-		case OMNIDIRECTIONAL:
-			floatBuffer.put(offset, this.node.worldLocation.x);
-			floatBuffer.put(offset + 1, this.node.worldLocation.y);
-			floatBuffer.put(offset + 2, this.node.worldLocation.z);
-			break;
-		case DIRECTIONAL:
-			vector3Heap.set(0, 0, 1);
-			this.node.localRotation.transform(vector3Heap);
-			vector3Heap.nor();
-			floatBuffer.put(offset, vector3Heap.x);
-			floatBuffer.put(offset + 1, vector3Heap.y);
-			floatBuffer.put(offset + 2, vector3Heap.z);
-			break;
+				{
+			final Object _sw41 = this.light.getType();
+				if ((((Enum<?>) _sw41).name().equals("AMBIENT")) || (((Enum<?>) _sw41).name().equals("OMNIDIRECTIONAL"))) {
+
+								floatBuffer.put(offset, this.node.worldLocation.x);
+								floatBuffer.put(offset + 1, this.node.worldLocation.y);
+								floatBuffer.put(offset + 2, this.node.worldLocation.z);
+
+
+				}
+				else if ((((Enum<?>) _sw41).name().equals("DIRECTIONAL"))) {
+
+								vector3Heap.set(0, 0, 1);
+								this.node.localRotation.transform(vector3Heap);
+								vector3Heap.nor();
+								floatBuffer.put(offset, vector3Heap.x);
+								floatBuffer.put(offset + 1, vector3Heap.y);
+								floatBuffer.put(offset + 2, vector3Heap.z);
+
+
+				}
 		}
 		// I use some padding to make the memory structure of the light be a 4x4 float
 		// grid, when somebody who actually has experience with this stuff comes along

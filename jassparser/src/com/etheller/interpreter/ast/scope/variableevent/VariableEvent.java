@@ -28,20 +28,39 @@ public class VariableEvent {
 	}
 
 	public boolean isMatching(final double realValue) {
-		switch (this.limitOp) {
-		case EQUAL:
-			return this.doubleValue == realValue; // TODO probably bad, probably needs epsilon comparison, but what's
-													// our default epsilon for this case?
-		case GREATER_THAN:
-			return realValue > this.doubleValue;
-		case GREATER_THAN_OR_EQUAL:
-			return realValue >= this.doubleValue;
-		case LESS_THAN:
-			return realValue < this.doubleValue;
-		case LESS_THAN_OR_EQUAL:
-			return realValue <= this.doubleValue;
-		case NOT_EQUAL:
-			return realValue != this.doubleValue;
+				{
+			final Object _sw171 = this.limitOp;
+				if ((((Enum<?>) _sw171).name().equals("EQUAL"))) {
+
+								return this.doubleValue == realValue; // TODO probably bad, probably needs epsilon comparison, but what's
+																		// our default epsilon for this case?
+
+				}
+				else if ((((Enum<?>) _sw171).name().equals("GREATER_THAN"))) {
+
+								return realValue > this.doubleValue;
+
+				}
+				else if ((((Enum<?>) _sw171).name().equals("GREATER_THAN_OR_EQUAL"))) {
+
+								return realValue >= this.doubleValue;
+
+				}
+				else if ((((Enum<?>) _sw171).name().equals("LESS_THAN"))) {
+
+								return realValue < this.doubleValue;
+
+				}
+				else if ((((Enum<?>) _sw171).name().equals("LESS_THAN_OR_EQUAL"))) {
+
+								return realValue <= this.doubleValue;
+
+				}
+				else if ((((Enum<?>) _sw171).name().equals("NOT_EQUAL"))) {
+
+								return realValue != this.doubleValue;
+
+				}
 		}
 		throw new IllegalStateException();
 	}

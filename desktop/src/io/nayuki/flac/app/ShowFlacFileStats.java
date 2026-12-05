@@ -231,12 +231,28 @@ public final class ShowFlacFileStats {
 			stereoModeValues.add(0.0);
 		for (int mode : channelAssignments) {
 			int index;
-			switch (mode) {
-				case  1:  index = 0;  break;
-				case  8:  index = 1;  break;
-				case  9:  index = 2;  break;
-				case 10:  index = 3;  break;
-				default:  throw new DataFormatException("Invalid mode in stereo stream");
+						{
+				final Object _sw168 = mode;
+					if ((((Number) _sw168).intValue() == 1)) {
+						  index = 0;  
+
+					}
+					else if ((((Number) _sw168).intValue() == 8)) {
+						  index = 1;  
+
+					}
+					else if ((((Number) _sw168).intValue() == 9)) {
+						  index = 2;  
+
+					}
+					else if ((((Number) _sw168).intValue() == 10)) {
+						  index = 3;  
+
+					}
+					else {
+						  throw new DataFormatException("Invalid mode in stereo stream");
+
+					}
 			}
 			stereoModeValues.set(index, stereoModeValues.get(index) + 1);
 		}

@@ -57,39 +57,53 @@ public class CAbilityAbilityBuilderStatPassiveTemplate extends AbilityGenericSin
 	private void createNewBuffs(StatBuffFromDataField parsedBuff) {
 		NonStackingStatBuffType type = parsedBuff.convertToNonStackingType(levelData.get(getLevel() - 1));
 		NonStackingStatBuff newBuff = null;
-		switch (type) {
-		case RNGDATK:
-		case RNGDATKPCT:
-			newBuff = new NonStackingStatBuff(type, this.auraStackingKey, Float
-					.parseFloat(levelData.get(getLevel() - 1).getData().get(parsedBuff.getDataField().getIndex())));
-			parsedBuff.setBuff(newBuff);
-			break;
-		case MELEEATK:
-		case MELEEATKPCT:
-			newBuff = new NonStackingStatBuff(type, this.auraStackingKey, Float
-					.parseFloat(levelData.get(getLevel() - 1).getData().get(parsedBuff.getDataField().getIndex())));
-			parsedBuff.setBuff(newBuff);
-			break;
-		case ALLATK:
-			newBuff = new NonStackingStatBuff(NonStackingStatBuffType.MELEEATK, this.auraStackingKey, Float
-					.parseFloat(levelData.get(getLevel() - 1).getData().get(parsedBuff.getDataField().getIndex())));
-			parsedBuff.setBuff(newBuff);
-			newBuff = new NonStackingStatBuff(NonStackingStatBuffType.RNGDATK, this.auraStackingKey, Float
-					.parseFloat(levelData.get(getLevel() - 1).getData().get(parsedBuff.getDataField().getIndex())));
-			parsedBuff.setSecondAtkBuff(newBuff);
-			break;
-		case ALLATKPCT:
-			newBuff = new NonStackingStatBuff(NonStackingStatBuffType.MELEEATKPCT, this.auraStackingKey, Float
-					.parseFloat(levelData.get(getLevel() - 1).getData().get(parsedBuff.getDataField().getIndex())));
-			parsedBuff.setBuff(newBuff);
-			newBuff = new NonStackingStatBuff(NonStackingStatBuffType.RNGDATKPCT, this.auraStackingKey, Float
-					.parseFloat(levelData.get(getLevel() - 1).getData().get(parsedBuff.getDataField().getIndex())));
-			parsedBuff.setSecondAtkBuff(newBuff);
-			break;
-		default:
-			newBuff = new NonStackingStatBuff(type, this.auraStackingKey, Float
-					.parseFloat(levelData.get(getLevel() - 1).getData().get(parsedBuff.getDataField().getIndex())));
-			parsedBuff.setBuff(newBuff);
+				{
+			final Object _sw97 = type;
+				if ((((Enum<?>) _sw97).name().equals("RNGDATK")) || (((Enum<?>) _sw97).name().equals("RNGDATKPCT"))) {
+
+								newBuff = new NonStackingStatBuff(type, this.auraStackingKey, Float
+										.parseFloat(levelData.get(getLevel() - 1).getData().get(parsedBuff.getDataField().getIndex())));
+								parsedBuff.setBuff(newBuff);
+
+
+				}
+				else if ((((Enum<?>) _sw97).name().equals("MELEEATK")) || (((Enum<?>) _sw97).name().equals("MELEEATKPCT"))) {
+
+								newBuff = new NonStackingStatBuff(type, this.auraStackingKey, Float
+										.parseFloat(levelData.get(getLevel() - 1).getData().get(parsedBuff.getDataField().getIndex())));
+								parsedBuff.setBuff(newBuff);
+
+
+				}
+				else if ((((Enum<?>) _sw97).name().equals("ALLATK"))) {
+
+								newBuff = new NonStackingStatBuff(NonStackingStatBuffType.MELEEATK, this.auraStackingKey, Float
+										.parseFloat(levelData.get(getLevel() - 1).getData().get(parsedBuff.getDataField().getIndex())));
+								parsedBuff.setBuff(newBuff);
+								newBuff = new NonStackingStatBuff(NonStackingStatBuffType.RNGDATK, this.auraStackingKey, Float
+										.parseFloat(levelData.get(getLevel() - 1).getData().get(parsedBuff.getDataField().getIndex())));
+								parsedBuff.setSecondAtkBuff(newBuff);
+
+
+				}
+				else if ((((Enum<?>) _sw97).name().equals("ALLATKPCT"))) {
+
+								newBuff = new NonStackingStatBuff(NonStackingStatBuffType.MELEEATKPCT, this.auraStackingKey, Float
+										.parseFloat(levelData.get(getLevel() - 1).getData().get(parsedBuff.getDataField().getIndex())));
+								parsedBuff.setBuff(newBuff);
+								newBuff = new NonStackingStatBuff(NonStackingStatBuffType.RNGDATKPCT, this.auraStackingKey, Float
+										.parseFloat(levelData.get(getLevel() - 1).getData().get(parsedBuff.getDataField().getIndex())));
+								parsedBuff.setSecondAtkBuff(newBuff);
+
+
+				}
+				else {
+
+								newBuff = new NonStackingStatBuff(type, this.auraStackingKey, Float
+										.parseFloat(levelData.get(getLevel() - 1).getData().get(parsedBuff.getDataField().getIndex())));
+								parsedBuff.setBuff(newBuff);
+
+				}
 		}
 	}
 
@@ -102,42 +116,52 @@ public class CAbilityAbilityBuilderStatPassiveTemplate extends AbilityGenericSin
 			if (type == null) {
 				continue;
 			}
-			switch (type) {
-			case ALLATK:
-				if (statBuff.getSecondAtkBuff() == null) {
-					removeExistingBuffs(statBuff);
-					createNewBuffs(statBuff);
-				} else if (statBuff.getBuff().getBuffType() != NonStackingStatBuffType.MELEEATK) {
-					removeExistingBuffs(statBuff);
-					createNewBuffs(statBuff);
-				} else {
-					statBuff.getBuff().setValue(Float.parseFloat(
-							levelData.get(getLevel() - 1).getData().get(statBuff.getDataField().getIndex())));
-				}
-				break;
-			case ALLATKPCT:
-				if (statBuff.getSecondAtkBuff() == null) {
-					removeExistingBuffs(statBuff);
-					createNewBuffs(statBuff);
-				} else if (statBuff.getBuff().getBuffType() != NonStackingStatBuffType.MELEEATKPCT) {
-					removeExistingBuffs(statBuff);
-					createNewBuffs(statBuff);
-				} else {
-					statBuff.getBuff().setValue(Float.parseFloat(
-							levelData.get(getLevel() - 1).getData().get(statBuff.getDataField().getIndex())));
-				}
-				break;
-			default:
-				if (statBuff.getSecondAtkBuff() != null) {
-					removeExistingBuffs(statBuff);
-					createNewBuffs(statBuff);
-				} else if (type != statBuff.getBuff().getBuffType()) {
-					removeExistingBuffs(statBuff);
-					createNewBuffs(statBuff);
-				} else {
-					statBuff.getBuff().setValue(Float.parseFloat(
-							levelData.get(getLevel() - 1).getData().get(statBuff.getDataField().getIndex())));
-				}
+						{
+				final Object _sw96 = type;
+					if ((((Enum<?>) _sw96).name().equals("ALLATK"))) {
+
+										if (statBuff.getSecondAtkBuff() == null) {
+											removeExistingBuffs(statBuff);
+											createNewBuffs(statBuff);
+										} else if (statBuff.getBuff().getBuffType() != NonStackingStatBuffType.MELEEATK) {
+											removeExistingBuffs(statBuff);
+											createNewBuffs(statBuff);
+										} else {
+											statBuff.getBuff().setValue(Float.parseFloat(
+													levelData.get(getLevel() - 1).getData().get(statBuff.getDataField().getIndex())));
+										}
+
+
+					}
+					else if ((((Enum<?>) _sw96).name().equals("ALLATKPCT"))) {
+
+										if (statBuff.getSecondAtkBuff() == null) {
+											removeExistingBuffs(statBuff);
+											createNewBuffs(statBuff);
+										} else if (statBuff.getBuff().getBuffType() != NonStackingStatBuffType.MELEEATKPCT) {
+											removeExistingBuffs(statBuff);
+											createNewBuffs(statBuff);
+										} else {
+											statBuff.getBuff().setValue(Float.parseFloat(
+													levelData.get(getLevel() - 1).getData().get(statBuff.getDataField().getIndex())));
+										}
+
+
+					}
+					else {
+
+										if (statBuff.getSecondAtkBuff() != null) {
+											removeExistingBuffs(statBuff);
+											createNewBuffs(statBuff);
+										} else if (type != statBuff.getBuff().getBuffType()) {
+											removeExistingBuffs(statBuff);
+											createNewBuffs(statBuff);
+										} else {
+											statBuff.getBuff().setValue(Float.parseFloat(
+													levelData.get(getLevel() - 1).getData().get(statBuff.getDataField().getIndex())));
+										}
+
+					}
 			}
 			caster.computeDerivedFields(statBuff.getBuff().getBuffType());
 		}

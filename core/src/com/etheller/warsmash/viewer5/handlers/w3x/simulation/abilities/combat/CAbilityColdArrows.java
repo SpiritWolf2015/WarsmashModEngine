@@ -36,13 +36,20 @@ public class CAbilityColdArrows extends AbstractGenericAliasedAbility {
 	@Override
 	public void checkCanTarget(final CSimulation game, final CUnit unit, final int orderId, final CWidget target,
 			final AbilityTargetCheckReceiver<CWidget> receiver) {
-		switch (orderId) {
-		case OrderIds.coldarrowstarg:
-			receiver.targetOk(target);
-			break;
-		default:
-			receiver.orderIdNotAccepted();
-			break;
+				{
+			final Object _sw88 = orderId;
+				if ((((Number) _sw88).intValue() == OrderIds.coldarrowstarg)) {
+
+								receiver.targetOk(target);
+
+
+				}
+				else {
+
+								receiver.orderIdNotAccepted();
+
+
+				}
 		}
 	}
 
@@ -55,14 +62,20 @@ public class CAbilityColdArrows extends AbstractGenericAliasedAbility {
 	@Override
 	public void checkCanTargetNoTarget(final CSimulation game, final CUnit unit, final int orderId,
 			final AbilityTargetCheckReceiver<Void> receiver) {
-		switch (orderId) {
-		case OrderIds.coldarrows:
-		case OrderIds.uncoldarrows:
-			receiver.targetOk(null);
-			break;
-		default:
-			receiver.orderIdNotAccepted();
-			break;
+				{
+			final Object _sw87 = orderId;
+				if ((((Number) _sw87).intValue() == OrderIds.coldarrows) || (((Number) _sw87).intValue() == OrderIds.uncoldarrows)) {
+
+								receiver.targetOk(null);
+
+
+				}
+				else {
+
+								receiver.orderIdNotAccepted();
+
+
+				}
 		}
 	}
 
@@ -90,13 +103,19 @@ public class CAbilityColdArrows extends AbstractGenericAliasedAbility {
 	@Override
 	public boolean checkBeforeQueue(final CSimulation game, final CUnit caster, final int orderId,
 			final AbilityTarget target) {
-		switch (orderId) {
-		case OrderIds.coldarrows:
-		case OrderIds.uncoldarrows:
-			this.autoCastActive = !this.autoCastActive;
-			return false;
-		default:
-			return true;
+				{
+			final Object _sw86 = orderId;
+				if ((((Number) _sw86).intValue() == OrderIds.coldarrows) || (((Number) _sw86).intValue() == OrderIds.uncoldarrows)) {
+
+								this.autoCastActive = !this.autoCastActive;
+								return false;
+
+				}
+				else {
+
+								return true;
+
+				}
 		}
 	}
 

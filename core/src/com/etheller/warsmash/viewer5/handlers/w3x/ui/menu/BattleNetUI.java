@@ -843,19 +843,29 @@ public class BattleNetUI {
 
 	public void channelServerMessage(final String userName, final ChannelServerMessageType messageType) {
 		String msgKey;
-		switch (messageType) {
-		case JOIN_GAME: {
-			msgKey = "NETMESSAGE_PLAYERJOINED";
-			break;
-		}
-		case LEAVE_GAME: {
-			msgKey = "NETMESSAGE_PLAYERLEFT";
-			break;
-		}
-		default: {
-			msgKey = "NETERROR_DEFAULTERROR";
-			break;
-		}
+				{
+			final Object _sw131 = messageType;
+				if ((((Enum<?>) _sw131).name().equals("JOIN_GAME"))) {
+					 {
+								msgKey = "NETMESSAGE_PLAYERJOINED";
+
+							}
+
+				}
+				else if ((((Enum<?>) _sw131).name().equals("LEAVE_GAME"))) {
+					 {
+								msgKey = "NETMESSAGE_PLAYERLEFT";
+
+							}
+
+				}
+				else {
+					 {
+								msgKey = "NETERROR_DEFAULTERROR";
+
+							}
+
+				}
 		}
 
 		final String messageText = String.format(this.rootFrame.getTemplates().getDecoratedString(msgKey), userName);
@@ -963,37 +973,56 @@ public class BattleNetUI {
 			if (mapSlot != -1) {
 				LOGGER.error("mapSlot got mapping " + mapSlot + " for " + slot);
 				final CBasePlayer player = this.gameChatroomMapConfig.getPlayer(mapSlot);
-				switch (playerType) {
-				case OPEN:
-					player.setController(CMapControl.NONE);
-					player.setSlotState(CPlayerSlotState.EMPTY);
-					player.setAIDifficulty(null);
-					break;
-				case CLOSED:
-					player.setController(CMapControl.NONE);
-					player.setSlotState(CPlayerSlotState.PLAYING);
-					player.setAIDifficulty(null);
-					break;
-				case COMPUTER_NEWBIE:
-					player.setController(CMapControl.COMPUTER);
-					player.setSlotState(CPlayerSlotState.PLAYING);
-					player.setAIDifficulty(AIDifficulty.NEWBIE);
-					break;
-				case COMPUTER_NORMAL:
-					player.setController(CMapControl.COMPUTER);
-					player.setSlotState(CPlayerSlotState.PLAYING);
-					player.setAIDifficulty(AIDifficulty.NORMAL);
-					break;
-				case COMPUTER_INSANE:
-					player.setController(CMapControl.COMPUTER);
-					player.setSlotState(CPlayerSlotState.PLAYING);
-					player.setAIDifficulty(AIDifficulty.INSANE);
-					break;
-				case USER:
-					player.setController(CMapControl.USER);
-					player.setSlotState(CPlayerSlotState.PLAYING);
-					player.setAIDifficulty(null);
-					break;
+								{
+					final Object _sw130 = playerType;
+						if ((((Enum<?>) _sw130).name().equals("OPEN"))) {
+
+												player.setController(CMapControl.NONE);
+												player.setSlotState(CPlayerSlotState.EMPTY);
+												player.setAIDifficulty(null);
+
+
+						}
+						else if ((((Enum<?>) _sw130).name().equals("CLOSED"))) {
+
+												player.setController(CMapControl.NONE);
+												player.setSlotState(CPlayerSlotState.PLAYING);
+												player.setAIDifficulty(null);
+
+
+						}
+						else if ((((Enum<?>) _sw130).name().equals("COMPUTER_NEWBIE"))) {
+
+												player.setController(CMapControl.COMPUTER);
+												player.setSlotState(CPlayerSlotState.PLAYING);
+												player.setAIDifficulty(AIDifficulty.NEWBIE);
+
+
+						}
+						else if ((((Enum<?>) _sw130).name().equals("COMPUTER_NORMAL"))) {
+
+												player.setController(CMapControl.COMPUTER);
+												player.setSlotState(CPlayerSlotState.PLAYING);
+												player.setAIDifficulty(AIDifficulty.NORMAL);
+
+
+						}
+						else if ((((Enum<?>) _sw130).name().equals("COMPUTER_INSANE"))) {
+
+												player.setController(CMapControl.COMPUTER);
+												player.setSlotState(CPlayerSlotState.PLAYING);
+												player.setAIDifficulty(AIDifficulty.INSANE);
+
+
+						}
+						else if ((((Enum<?>) _sw130).name().equals("USER"))) {
+
+												player.setController(CMapControl.USER);
+												player.setSlotState(CPlayerSlotState.PLAYING);
+												player.setAIDifficulty(null);
+
+
+						}
 				}
 				this.gameChatroomTeamSetupPane.notifyPlayerDataUpdated(mapSlot, this.rootFrame, this.uiViewport,
 						this.gameChatroomMapConfig, this.gameChatroomMapInfo);

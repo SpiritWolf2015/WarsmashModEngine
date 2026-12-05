@@ -3191,35 +3191,55 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 				}
 				else {
 					this.queueIconFrames[i].setVisible(true);
-					switch (queueItemType) {
-					case RESEARCH:
-						final War3ID rawcode = simulationUnit.getBuildQueue()[i];
-						final IconUI upgradeUI = this.war3MapViewer.getAbilityDataUI().getUpgradeUI(rawcode,
-								this.war3MapViewer.simulation.getPlayer(simulationUnit.getPlayerIndex())
-										.getTechtreeUnlocked(rawcode));
-						this.queueIconFrames[i].setTexture(upgradeUI.getIcon());
-						this.queueIconFrames[i].setToolTip(upgradeUI.getToolTip());
-						this.queueIconFrames[i].setUberTip(upgradeUI.getUberTip());
-						break;
-					case HERO_REVIVE: {
-						final War3ID handleIdEncoded = simulationUnit.getBuildQueue()[i];
-						final CUnit hero = this.war3MapViewer.simulation.getUnit(handleIdEncoded.getValue());
-						final UnitIconUI unitUI = this.war3MapViewer.getAbilityDataUI().getUnitUI(hero.getTypeId());
-						this.queueIconFrames[i].setTexture(unitUI.getIcon());
-						this.queueIconFrames[i]
-								.setToolTip(unitUI.getReviveTip() + " - " + hero.getHeroData().getProperName());
-						this.queueIconFrames[i].setUberTip(unitUI.getUberTip());
-						break;
-					}
-					case UNIT:
-					default: {
-						final IconUI unitUI = this.war3MapViewer.getAbilityDataUI()
-								.getUnitUI(simulationUnit.getBuildQueue()[i]);
-						this.queueIconFrames[i].setTexture(unitUI.getIcon());
-						this.queueIconFrames[i].setToolTip(unitUI.getToolTip());
-						this.queueIconFrames[i].setUberTip(unitUI.getUberTip());
-						break;
-					}
+										{
+						final Object _sw116 = queueItemType;
+							if ((((Enum<?>) _sw116).name().equals("RESEARCH"))) {
+
+														final War3ID rawcode = simulationUnit.getBuildQueue()[i];
+														final IconUI upgradeUI = this.war3MapViewer.getAbilityDataUI().getUpgradeUI(rawcode,
+																this.war3MapViewer.simulation.getPlayer(simulationUnit.getPlayerIndex())
+																		.getTechtreeUnlocked(rawcode));
+														this.queueIconFrames[i].setTexture(upgradeUI.getIcon());
+														this.queueIconFrames[i].setToolTip(upgradeUI.getToolTip());
+														this.queueIconFrames[i].setUberTip(upgradeUI.getUberTip());
+
+
+							}
+							else if ((((Enum<?>) _sw116).name().equals("HERO_REVIVE"))) {
+								 {
+														final War3ID handleIdEncoded = simulationUnit.getBuildQueue()[i];
+														final CUnit hero = this.war3MapViewer.simulation.getUnit(handleIdEncoded.getValue());
+														final UnitIconUI unitUI = this.war3MapViewer.getAbilityDataUI().getUnitUI(hero.getTypeId());
+														this.queueIconFrames[i].setTexture(unitUI.getIcon());
+														this.queueIconFrames[i]
+																.setToolTip(unitUI.getReviveTip() + " - " + hero.getHeroData().getProperName());
+														this.queueIconFrames[i].setUberTip(unitUI.getUberTip());
+
+													}
+
+							}
+							else if ((((Enum<?>) _sw116).name().equals("UNIT"))) {
+								 {
+														final IconUI unitUI = this.war3MapViewer.getAbilityDataUI()
+																.getUnitUI(simulationUnit.getBuildQueue()[i]);
+														this.queueIconFrames[i].setTexture(unitUI.getIcon());
+														this.queueIconFrames[i].setToolTip(unitUI.getToolTip());
+														this.queueIconFrames[i].setUberTip(unitUI.getUberTip());
+
+													}
+
+							}
+							else {
+								 {
+														final IconUI unitUI = this.war3MapViewer.getAbilityDataUI()
+																.getUnitUI(simulationUnit.getBuildQueue()[i]);
+														this.queueIconFrames[i].setTexture(unitUI.getIcon());
+														this.queueIconFrames[i].setToolTip(unitUI.getToolTip());
+														this.queueIconFrames[i].setUberTip(unitUI.getUberTip());
+
+													}
+
+							}
 					}
 				}
 			}
@@ -3458,17 +3478,32 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 				if (hero) {
 					final CPrimaryAttribute primaryAttribute = simulationUnit.getUnitType().getPrimaryAttribute();
 					String iconKey;
-					switch (primaryAttribute) {
-					case AGILITY:
-						iconKey = "InfoPanelIconHeroIconAGI";
-						break;
-					case INTELLIGENCE:
-						iconKey = "InfoPanelIconHeroIconINT";
-						break;
-					default:
-					case STRENGTH:
-						iconKey = "InfoPanelIconHeroIconSTR";
-						break;
+										{
+						final Object _sw115 = primaryAttribute;
+							if ((((Enum<?>) _sw115).name().equals("AGILITY"))) {
+
+														iconKey = "InfoPanelIconHeroIconAGI";
+
+
+							}
+							else if ((((Enum<?>) _sw115).name().equals("INTELLIGENCE"))) {
+
+														iconKey = "InfoPanelIconHeroIconINT";
+
+
+							}
+							else if ((((Enum<?>) _sw115).name().equals("STRENGTH"))) {
+
+														iconKey = "InfoPanelIconHeroIconSTR";
+
+
+							}
+							else {
+
+														iconKey = "InfoPanelIconHeroIconSTR";
+
+
+							}
 					}
 					this.primaryAttributeIcon.setTexture(iconKey, this.rootFrame);
 
@@ -4006,18 +4041,25 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		for (int j = 0; j < COMMAND_CARD_HEIGHT; j++) {
 			for (int i = 0; i < COMMAND_CARD_WIDTH; i++) {
 				boolean match = false;
-				switch (WarsmashConstants.INPUT_HOTKEY_MODE) {
-				case 0:
-					if (this.commandCard[j][i].checkHotkey(c, keycode)) {
-						match = true;
-					}
-					break;
-				case 1:
+								{
+					final Object _sw114 = WarsmashConstants.INPUT_HOTKEY_MODE;
+						if ((((Number) _sw114).intValue() == 0)) {
 
-					if (keycode == this.commandCardGridHotkeys[j][i]) {
-						match = true;
-					}
-					break;
+												if (this.commandCard[j][i].checkHotkey(c, keycode)) {
+													match = true;
+												}
+
+
+						}
+						else if ((((Number) _sw114).intValue() == 1)) {
+
+
+												if (keycode == this.commandCardGridHotkeys[j][i]) {
+													match = true;
+												}
+
+
+						}
 				}
 				if (match) {
 					this.commandCard[j][i].onClick(Input.Buttons.LEFT);
@@ -4863,30 +4905,40 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 	public void queueIconClicked(final int index) {
 		final CUnit simulationUnit = this.selectedUnit.getSimulationUnit();
 		if (simulationUnit.isConstructingOrUpgrading()) {
-			switch (index) {
-			case 0:
-				for (final CAbility ability : simulationUnit.getAbilities()) {
-					ability.checkCanUse(this.war3MapViewer.simulation, simulationUnit, OrderIds.cancel,
-							BooleanAbilityActivationReceiver.INSTANCE);
-					if (BooleanAbilityActivationReceiver.INSTANCE.isOk()) {
+						{
+				final Object _sw113 = index;
+				final boolean _swMatched113 = ((((Number) _sw113).intValue() == 0)) || ((((Number) _sw113).intValue() == 1));
+				do {
+					if (((((Number) _sw113).intValue() == 0))) {
 
-						final BooleanAbilityTargetCheckReceiver<Void> targetCheckReceiver = BooleanAbilityTargetCheckReceiver
-								.<Void>getInstance().reset();
-						ability.checkCanTargetNoTarget(this.war3MapViewer.simulation, simulationUnit, OrderIds.cancel,
-								targetCheckReceiver);
-						if (targetCheckReceiver.isTargetable()) {
-							this.unitOrderListener.issueImmediateOrder(simulationUnit.getHandleId(),
-									ability.getHandleId(), OrderIds.cancel, false);
-						}
+										for (final CAbility ability : simulationUnit.getAbilities()) {
+											ability.checkCanUse(this.war3MapViewer.simulation, simulationUnit, OrderIds.cancel,
+													BooleanAbilityActivationReceiver.INSTANCE);
+											if (BooleanAbilityActivationReceiver.INSTANCE.isOk()) {
+
+												final BooleanAbilityTargetCheckReceiver<Void> targetCheckReceiver = BooleanAbilityTargetCheckReceiver
+														.<Void>getInstance().reset();
+												ability.checkCanTargetNoTarget(this.war3MapViewer.simulation, simulationUnit, OrderIds.cancel,
+														targetCheckReceiver);
+												if (targetCheckReceiver.isTargetable()) {
+													this.unitOrderListener.issueImmediateOrder(simulationUnit.getHandleId(),
+															ability.getHandleId(), OrderIds.cancel, false);
+												}
+											}
+										}
+										break;
+
 					}
-				}
-				break;
-			case 1:
-				final List<RenderWidget> unitList = Arrays
-						.asList(this.war3MapViewer.getRenderPeer(this.selectedUnit.getSimulationUnit().getWorker()));
-				this.war3MapViewer.doSelectUnit(unitList);
-				selectWidgets(unitList);
-				break;
+					if (((((Number) _sw113).intValue() == 0)) || ((((Number) _sw113).intValue() == 1))) {
+
+										final List<RenderWidget> unitList = Arrays
+												.asList(this.war3MapViewer.getRenderPeer(this.selectedUnit.getSimulationUnit().getWorker()));
+										this.war3MapViewer.doSelectUnit(unitList);
+										selectWidgets(unitList);
+										break;
+
+					}
+				} while (false);
 			}
 		}
 		else {

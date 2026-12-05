@@ -59,69 +59,132 @@ public class MdlxParticleEmitter extends MdlxGenericObject {
 	@Override
 	public void readMdl(final MdlTokenInputStream stream, final int version) {
 		for (final String token : super.readMdlGeneric(stream)) {
-			switch (token) {
-			case MdlUtils.TOKEN_EMITTER_USES_MDL:
-				this.flags |= 0x8000;
-				break;
-			case MdlUtils.TOKEN_EMITTER_USES_TGA:
-				this.flags |= 0x10000;
-				break;
-			case MdlUtils.TOKEN_STATIC_EMISSION_RATE:
-				this.emissionRate = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_EMISSION_RATE:
-				readTimeline(stream, AnimationMap.KPEE);
-				break;
-			case MdlUtils.TOKEN_STATIC_GRAVITY:
-				this.gravity = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_GRAVITY:
-				readTimeline(stream, AnimationMap.KPEG);
-				break;
-			case MdlUtils.TOKEN_STATIC_LONGITUDE:
-				this.longitude = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_LONGITUDE:
-				readTimeline(stream, AnimationMap.KPLN);
-				break;
-			case MdlUtils.TOKEN_STATIC_LATITUDE:
-				this.latitude = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_LATITUDE:
-				readTimeline(stream, AnimationMap.KPLT);
-				break;
-			case MdlUtils.TOKEN_VISIBILITY:
-				readTimeline(stream, AnimationMap.KPEV);
-				break;
-			case MdlUtils.TOKEN_PARTICLE: {
-				final Iterator<String> iterator = readAnimatedBlock(stream);
-				while (iterator.hasNext()) {
-					final String subToken = iterator.next();
-					switch (subToken) {
-					case MdlUtils.TOKEN_STATIC_LIFE_SPAN:
-						this.lifeSpan = stream.readFloat();
-						break;
-					case MdlUtils.TOKEN_LIFE_SPAN:
-						readTimeline(stream, AnimationMap.KPEL);
-						break;
-					case MdlUtils.TOKEN_STATIC_INIT_VELOCITY:
-						this.speed = stream.readFloat();
-						break;
-					case MdlUtils.TOKEN_INIT_VELOCITY:
-						readTimeline(stream, AnimationMap.KPES);
-						break;
-					case MdlUtils.TOKEN_PATH:
-						this.path = stream.read();
-						break;
-					default:
-						throw new RuntimeException(
-								"Unknown token in ParticleEmitter " + this.name + "'s Particle: " + subToken);
+						{
+				final Object _sw185 = token;
+				final boolean _swMatched185 = ((MdlUtils.TOKEN_EMITTER_USES_MDL.equals(_sw185))) || ((MdlUtils.TOKEN_EMITTER_USES_TGA.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw185))) || ((MdlUtils.TOKEN_GRAVITY.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_LONGITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_LONGITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_LATITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_LATITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_VISIBILITY.equals(_sw185))) || ((MdlUtils.TOKEN_PARTICLE.equals(_sw185)));
+				do {
+					if (((MdlUtils.TOKEN_EMITTER_USES_MDL.equals(_sw185)))) {
+
+										this.flags |= 0x8000;
+										break;
+
 					}
-				}
-			}
-				break;
-			default:
-				throw new RuntimeException("Unknown token in ParticleEmitter " + this.name + ": " + token);
+					if (((MdlUtils.TOKEN_EMITTER_USES_MDL.equals(_sw185))) || ((MdlUtils.TOKEN_EMITTER_USES_TGA.equals(_sw185)))) {
+
+										this.flags |= 0x10000;
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_EMITTER_USES_MDL.equals(_sw185))) || ((MdlUtils.TOKEN_EMITTER_USES_TGA.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw185)))) {
+
+										this.emissionRate = stream.readFloat();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_EMITTER_USES_MDL.equals(_sw185))) || ((MdlUtils.TOKEN_EMITTER_USES_TGA.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw185)))) {
+
+										readTimeline(stream, AnimationMap.KPEE);
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_EMITTER_USES_MDL.equals(_sw185))) || ((MdlUtils.TOKEN_EMITTER_USES_TGA.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw185)))) {
+
+										this.gravity = stream.readFloat();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_EMITTER_USES_MDL.equals(_sw185))) || ((MdlUtils.TOKEN_EMITTER_USES_TGA.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw185))) || ((MdlUtils.TOKEN_GRAVITY.equals(_sw185)))) {
+
+										readTimeline(stream, AnimationMap.KPEG);
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_EMITTER_USES_MDL.equals(_sw185))) || ((MdlUtils.TOKEN_EMITTER_USES_TGA.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw185))) || ((MdlUtils.TOKEN_GRAVITY.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_LONGITUDE.equals(_sw185)))) {
+
+										this.longitude = stream.readFloat();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_EMITTER_USES_MDL.equals(_sw185))) || ((MdlUtils.TOKEN_EMITTER_USES_TGA.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw185))) || ((MdlUtils.TOKEN_GRAVITY.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_LONGITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_LONGITUDE.equals(_sw185)))) {
+
+										readTimeline(stream, AnimationMap.KPLN);
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_EMITTER_USES_MDL.equals(_sw185))) || ((MdlUtils.TOKEN_EMITTER_USES_TGA.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw185))) || ((MdlUtils.TOKEN_GRAVITY.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_LONGITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_LONGITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_LATITUDE.equals(_sw185)))) {
+
+										this.latitude = stream.readFloat();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_EMITTER_USES_MDL.equals(_sw185))) || ((MdlUtils.TOKEN_EMITTER_USES_TGA.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw185))) || ((MdlUtils.TOKEN_GRAVITY.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_LONGITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_LONGITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_LATITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_LATITUDE.equals(_sw185)))) {
+
+										readTimeline(stream, AnimationMap.KPLT);
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_EMITTER_USES_MDL.equals(_sw185))) || ((MdlUtils.TOKEN_EMITTER_USES_TGA.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw185))) || ((MdlUtils.TOKEN_GRAVITY.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_LONGITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_LONGITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_LATITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_LATITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_VISIBILITY.equals(_sw185)))) {
+
+										readTimeline(stream, AnimationMap.KPEV);
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_EMITTER_USES_MDL.equals(_sw185))) || ((MdlUtils.TOKEN_EMITTER_USES_TGA.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw185))) || ((MdlUtils.TOKEN_GRAVITY.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_LONGITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_LONGITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_LATITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_LATITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_VISIBILITY.equals(_sw185))) || ((MdlUtils.TOKEN_PARTICLE.equals(_sw185)))) {
+						 {
+										final Iterator<String> iterator = readAnimatedBlock(stream);
+										while (iterator.hasNext()) {
+											final String subToken = iterator.next();
+																{
+												final Object _sw152 = subToken;
+													if ((MdlUtils.TOKEN_STATIC_LIFE_SPAN.equals(_sw152))) {
+
+																				this.lifeSpan = stream.readFloat();
+
+
+													}
+													else if ((MdlUtils.TOKEN_LIFE_SPAN.equals(_sw152))) {
+
+																				readTimeline(stream, AnimationMap.KPEL);
+
+
+													}
+													else if ((MdlUtils.TOKEN_STATIC_INIT_VELOCITY.equals(_sw152))) {
+
+																				this.speed = stream.readFloat();
+
+
+													}
+													else if ((MdlUtils.TOKEN_INIT_VELOCITY.equals(_sw152))) {
+
+																				readTimeline(stream, AnimationMap.KPES);
+
+
+													}
+													else if ((MdlUtils.TOKEN_PATH.equals(_sw152))) {
+
+																				this.path = stream.read();
+
+
+													}
+													else {
+
+																				throw new RuntimeException(
+																						"Unknown token in ParticleEmitter " + this.name + "'s Particle: " + subToken);
+
+													}
+											}
+										}
+									}
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_EMITTER_USES_MDL.equals(_sw185))) || ((MdlUtils.TOKEN_EMITTER_USES_TGA.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw185))) || ((MdlUtils.TOKEN_GRAVITY.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_LONGITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_LONGITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_STATIC_LATITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_LATITUDE.equals(_sw185))) || ((MdlUtils.TOKEN_VISIBILITY.equals(_sw185))) || ((MdlUtils.TOKEN_PARTICLE.equals(_sw185))) || !_swMatched185) {
+
+										throw new RuntimeException("Unknown token in ParticleEmitter " + this.name + ": " + token);
+
+					}
+				} while (false);
+			throw new IllegalStateException("unreachable");
 			}
 		}
 	}

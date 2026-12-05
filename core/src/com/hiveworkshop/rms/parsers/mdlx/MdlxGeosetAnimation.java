@@ -42,31 +42,53 @@ public class MdlxGeosetAnimation extends MdlxAnimatedObject {
 		final Iterator<String> blockIterator = readAnimatedBlock(stream);
 		while (blockIterator.hasNext()) {
 			final String token = blockIterator.next();
-			switch (token) {
-			case MdlUtils.TOKEN_DROP_SHADOW:
-				this.flags |= 0x1;
-				break;
-			case MdlUtils.TOKEN_STATIC_ALPHA:
-				this.alpha = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_ALPHA:
-				readTimeline(stream, AnimationMap.KGAO);
-				break;
-			case MdlUtils.TOKEN_STATIC_COLOR: {
-				this.flags |= 0x2;
-				stream.readColor(this.color);
-			}
-				break;
-			case MdlUtils.TOKEN_COLOR: {
-				this.flags |= 0x2;
-				readTimeline(stream, AnimationMap.KGAC);
-			}
-				break;
-			case MdlUtils.TOKEN_GEOSETID:
-				this.geosetId = stream.readInt();
-				break;
-			default:
-				throw new RuntimeException("Unknown token in GeosetAnimation: " + token);
+						{
+				final Object _sw145 = token;
+					if ((MdlUtils.TOKEN_DROP_SHADOW.equals(_sw145))) {
+
+										this.flags |= 0x1;
+
+
+					}
+					else if ((MdlUtils.TOKEN_STATIC_ALPHA.equals(_sw145))) {
+
+										this.alpha = stream.readFloat();
+
+
+					}
+					else if ((MdlUtils.TOKEN_ALPHA.equals(_sw145))) {
+
+										readTimeline(stream, AnimationMap.KGAO);
+
+
+					}
+					else if ((MdlUtils.TOKEN_STATIC_COLOR.equals(_sw145))) {
+						 {
+										this.flags |= 0x2;
+										stream.readColor(this.color);
+									}
+
+
+					}
+					else if ((MdlUtils.TOKEN_COLOR.equals(_sw145))) {
+						 {
+										this.flags |= 0x2;
+										readTimeline(stream, AnimationMap.KGAC);
+									}
+
+
+					}
+					else if ((MdlUtils.TOKEN_GEOSETID.equals(_sw145))) {
+
+										this.geosetId = stream.readInt();
+
+
+					}
+					else {
+
+										throw new RuntimeException("Unknown token in GeosetAnimation: " + token);
+
+					}
 			}
 		}
 	}

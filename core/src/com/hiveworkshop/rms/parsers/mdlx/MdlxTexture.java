@@ -53,21 +53,37 @@ public class MdlxTexture implements MdlxBlock {
 	@Override
 	public void readMdl(final MdlTokenInputStream stream, final int version) {
 		for (final String token : stream.readBlock()) {
-			switch (token) {
-			case MdlUtils.TOKEN_IMAGE:
-				this.path = stream.read();
-				break;
-			case MdlUtils.TOKEN_REPLACEABLE_ID:
-				this.replaceableId = stream.readInt();
-				break;
-			case MdlUtils.TOKEN_WRAP_WIDTH:
-				this.wrapMode = WrapMode.fromId(this.wrapMode.ordinal() + 0x1);
-				break;
-			case MdlUtils.TOKEN_WRAP_HEIGHT:
-				this.wrapMode = WrapMode.fromId(this.wrapMode.ordinal() + 0x2);
-				break;
-			default:
-				throw new RuntimeException("Unknown token in Texture: " + token);
+						{
+				final Object _sw157 = token;
+					if ((MdlUtils.TOKEN_IMAGE.equals(_sw157))) {
+
+										this.path = stream.read();
+
+
+					}
+					else if ((MdlUtils.TOKEN_REPLACEABLE_ID.equals(_sw157))) {
+
+										this.replaceableId = stream.readInt();
+
+
+					}
+					else if ((MdlUtils.TOKEN_WRAP_WIDTH.equals(_sw157))) {
+
+										this.wrapMode = WrapMode.fromId(this.wrapMode.ordinal() + 0x1);
+
+
+					}
+					else if ((MdlUtils.TOKEN_WRAP_HEIGHT.equals(_sw157))) {
+
+										this.wrapMode = WrapMode.fromId(this.wrapMode.ordinal() + 0x2);
+
+
+					}
+					else {
+
+										throw new RuntimeException("Unknown token in Texture: " + token);
+
+					}
 			}
 		}
 	}

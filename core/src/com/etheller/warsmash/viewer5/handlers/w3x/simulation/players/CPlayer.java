@@ -491,102 +491,221 @@ public class CPlayer extends CBasePlayer {
 	}
 
 	public void setPlayerState(final CSimulation simulation, final CPlayerState whichPlayerState, final int value) {
-		switch (whichPlayerState) {
-		case GAME_RESULT:
-			this.gameResult = value;
-			break;
-		case RESOURCE_GOLD:
-			setGold(value);
-			break;
-		case RESOURCE_LUMBER:
-			setLumber(value);
-			break;
-		case RESOURCE_HERO_TOKENS:
-			setHeroTokens(value);
-			break;
-		case RESOURCE_FOOD_CAP:
-			setFoodCap(value);
-			break;
-		case RESOURCE_FOOD_USED:
-			setFoodUsed(value);
-			break;
-		case FOOD_CAP_CEILING:
-			setFoodCapCeiling(value);
-			break;
-		case ALLIED_VICTORY:
-			this.alliedVictory = (value != 0);
-			break;
-		case GIVES_BOUNTY:
-			this.givesBounty = (value != 0);
-			break;
-		case PLACED:
-			this.placed = value;
-		case OBSERVER_ON_DEATH:
-			this.observerOnDeath = (value != 0);
-		case OBSERVER:
-			this.observer = (value != 0);
-		case UNFOLLOWABLE:
-			this.unfollowable = (value != 0);
-		case GOLD_UPKEEP_RATE:
-			this.goldUpkeepRate = value;
-			break;
-		case LUMBER_UPKEEP_RATE:
-			this.lumberUpkeepRate = value;
-			break;
-		case GOLD_GATHERED:
-			this.goldGathered = value;
-			break;
-		case LUMBER_GATHERED:
-			this.lumberGathered = value;
-			break;
-		case NO_CREEP_SLEEP:
-			this.noCreepSleep = (value != 0);
-			break;
-		default:
-			break;
+				{
+			final Object _sw112 = whichPlayerState;
+			final boolean _swMatched112 = ((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_LUMBER"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_HERO_TOKENS"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_CAP"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_USED"))) || ((((Enum<?>) _sw112).name().equals("FOOD_CAP_CEILING"))) || ((((Enum<?>) _sw112).name().equals("ALLIED_VICTORY"))) || ((((Enum<?>) _sw112).name().equals("GIVES_BOUNTY"))) || ((((Enum<?>) _sw112).name().equals("PLACED"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER_ON_DEATH"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER"))) || ((((Enum<?>) _sw112).name().equals("UNFOLLOWABLE"))) || ((((Enum<?>) _sw112).name().equals("GOLD_UPKEEP_RATE"))) || ((((Enum<?>) _sw112).name().equals("LUMBER_UPKEEP_RATE"))) || ((((Enum<?>) _sw112).name().equals("GOLD_GATHERED"))) || ((((Enum<?>) _sw112).name().equals("LUMBER_GATHERED"))) || ((((Enum<?>) _sw112).name().equals("NO_CREEP_SLEEP")));
+			do {
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT")))) {
+
+								this.gameResult = value;
+								break;
+
+				}
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD")))) {
+
+								setGold(value);
+								break;
+
+				}
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_LUMBER")))) {
+
+								setLumber(value);
+								break;
+
+				}
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_LUMBER"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_HERO_TOKENS")))) {
+
+								setHeroTokens(value);
+								break;
+
+				}
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_LUMBER"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_HERO_TOKENS"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_CAP")))) {
+
+								setFoodCap(value);
+								break;
+
+				}
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_LUMBER"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_HERO_TOKENS"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_CAP"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_USED")))) {
+
+								setFoodUsed(value);
+								break;
+
+				}
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_LUMBER"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_HERO_TOKENS"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_CAP"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_USED"))) || ((((Enum<?>) _sw112).name().equals("FOOD_CAP_CEILING")))) {
+
+								setFoodCapCeiling(value);
+								break;
+
+				}
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_LUMBER"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_HERO_TOKENS"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_CAP"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_USED"))) || ((((Enum<?>) _sw112).name().equals("FOOD_CAP_CEILING"))) || ((((Enum<?>) _sw112).name().equals("ALLIED_VICTORY")))) {
+
+								this.alliedVictory = (value != 0);
+								break;
+
+				}
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_LUMBER"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_HERO_TOKENS"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_CAP"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_USED"))) || ((((Enum<?>) _sw112).name().equals("FOOD_CAP_CEILING"))) || ((((Enum<?>) _sw112).name().equals("ALLIED_VICTORY"))) || ((((Enum<?>) _sw112).name().equals("GIVES_BOUNTY")))) {
+
+								this.givesBounty = (value != 0);
+								break;
+
+				}
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_LUMBER"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_HERO_TOKENS"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_CAP"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_USED"))) || ((((Enum<?>) _sw112).name().equals("FOOD_CAP_CEILING"))) || ((((Enum<?>) _sw112).name().equals("ALLIED_VICTORY"))) || ((((Enum<?>) _sw112).name().equals("GIVES_BOUNTY"))) || ((((Enum<?>) _sw112).name().equals("PLACED")))) {
+
+								this.placed = value;
+
+				}
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_LUMBER"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_HERO_TOKENS"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_CAP"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_USED"))) || ((((Enum<?>) _sw112).name().equals("FOOD_CAP_CEILING"))) || ((((Enum<?>) _sw112).name().equals("ALLIED_VICTORY"))) || ((((Enum<?>) _sw112).name().equals("GIVES_BOUNTY"))) || ((((Enum<?>) _sw112).name().equals("PLACED"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER_ON_DEATH")))) {
+
+								this.observerOnDeath = (value != 0);
+
+				}
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_LUMBER"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_HERO_TOKENS"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_CAP"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_USED"))) || ((((Enum<?>) _sw112).name().equals("FOOD_CAP_CEILING"))) || ((((Enum<?>) _sw112).name().equals("ALLIED_VICTORY"))) || ((((Enum<?>) _sw112).name().equals("GIVES_BOUNTY"))) || ((((Enum<?>) _sw112).name().equals("PLACED"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER_ON_DEATH"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER")))) {
+
+								this.observer = (value != 0);
+
+				}
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_LUMBER"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_HERO_TOKENS"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_CAP"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_USED"))) || ((((Enum<?>) _sw112).name().equals("FOOD_CAP_CEILING"))) || ((((Enum<?>) _sw112).name().equals("ALLIED_VICTORY"))) || ((((Enum<?>) _sw112).name().equals("GIVES_BOUNTY"))) || ((((Enum<?>) _sw112).name().equals("PLACED"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER_ON_DEATH"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER"))) || ((((Enum<?>) _sw112).name().equals("UNFOLLOWABLE")))) {
+
+								this.unfollowable = (value != 0);
+
+				}
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_LUMBER"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_HERO_TOKENS"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_CAP"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_USED"))) || ((((Enum<?>) _sw112).name().equals("FOOD_CAP_CEILING"))) || ((((Enum<?>) _sw112).name().equals("ALLIED_VICTORY"))) || ((((Enum<?>) _sw112).name().equals("GIVES_BOUNTY"))) || ((((Enum<?>) _sw112).name().equals("PLACED"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER_ON_DEATH"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER"))) || ((((Enum<?>) _sw112).name().equals("UNFOLLOWABLE"))) || ((((Enum<?>) _sw112).name().equals("GOLD_UPKEEP_RATE")))) {
+
+								this.goldUpkeepRate = value;
+								break;
+
+				}
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_LUMBER"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_HERO_TOKENS"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_CAP"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_USED"))) || ((((Enum<?>) _sw112).name().equals("FOOD_CAP_CEILING"))) || ((((Enum<?>) _sw112).name().equals("ALLIED_VICTORY"))) || ((((Enum<?>) _sw112).name().equals("GIVES_BOUNTY"))) || ((((Enum<?>) _sw112).name().equals("PLACED"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER_ON_DEATH"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER"))) || ((((Enum<?>) _sw112).name().equals("UNFOLLOWABLE"))) || ((((Enum<?>) _sw112).name().equals("GOLD_UPKEEP_RATE"))) || ((((Enum<?>) _sw112).name().equals("LUMBER_UPKEEP_RATE")))) {
+
+								this.lumberUpkeepRate = value;
+								break;
+
+				}
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_LUMBER"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_HERO_TOKENS"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_CAP"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_USED"))) || ((((Enum<?>) _sw112).name().equals("FOOD_CAP_CEILING"))) || ((((Enum<?>) _sw112).name().equals("ALLIED_VICTORY"))) || ((((Enum<?>) _sw112).name().equals("GIVES_BOUNTY"))) || ((((Enum<?>) _sw112).name().equals("PLACED"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER_ON_DEATH"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER"))) || ((((Enum<?>) _sw112).name().equals("UNFOLLOWABLE"))) || ((((Enum<?>) _sw112).name().equals("GOLD_UPKEEP_RATE"))) || ((((Enum<?>) _sw112).name().equals("LUMBER_UPKEEP_RATE"))) || ((((Enum<?>) _sw112).name().equals("GOLD_GATHERED")))) {
+
+								this.goldGathered = value;
+								break;
+
+				}
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_LUMBER"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_HERO_TOKENS"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_CAP"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_USED"))) || ((((Enum<?>) _sw112).name().equals("FOOD_CAP_CEILING"))) || ((((Enum<?>) _sw112).name().equals("ALLIED_VICTORY"))) || ((((Enum<?>) _sw112).name().equals("GIVES_BOUNTY"))) || ((((Enum<?>) _sw112).name().equals("PLACED"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER_ON_DEATH"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER"))) || ((((Enum<?>) _sw112).name().equals("UNFOLLOWABLE"))) || ((((Enum<?>) _sw112).name().equals("GOLD_UPKEEP_RATE"))) || ((((Enum<?>) _sw112).name().equals("LUMBER_UPKEEP_RATE"))) || ((((Enum<?>) _sw112).name().equals("GOLD_GATHERED"))) || ((((Enum<?>) _sw112).name().equals("LUMBER_GATHERED")))) {
+
+								this.lumberGathered = value;
+								break;
+
+				}
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_LUMBER"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_HERO_TOKENS"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_CAP"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_USED"))) || ((((Enum<?>) _sw112).name().equals("FOOD_CAP_CEILING"))) || ((((Enum<?>) _sw112).name().equals("ALLIED_VICTORY"))) || ((((Enum<?>) _sw112).name().equals("GIVES_BOUNTY"))) || ((((Enum<?>) _sw112).name().equals("PLACED"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER_ON_DEATH"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER"))) || ((((Enum<?>) _sw112).name().equals("UNFOLLOWABLE"))) || ((((Enum<?>) _sw112).name().equals("GOLD_UPKEEP_RATE"))) || ((((Enum<?>) _sw112).name().equals("LUMBER_UPKEEP_RATE"))) || ((((Enum<?>) _sw112).name().equals("GOLD_GATHERED"))) || ((((Enum<?>) _sw112).name().equals("LUMBER_GATHERED"))) || ((((Enum<?>) _sw112).name().equals("NO_CREEP_SLEEP")))) {
+
+								this.noCreepSleep = (value != 0);
+								break;
+
+				}
+				if (((((Enum<?>) _sw112).name().equals("GAME_RESULT"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_GOLD"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_LUMBER"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_HERO_TOKENS"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_CAP"))) || ((((Enum<?>) _sw112).name().equals("RESOURCE_FOOD_USED"))) || ((((Enum<?>) _sw112).name().equals("FOOD_CAP_CEILING"))) || ((((Enum<?>) _sw112).name().equals("ALLIED_VICTORY"))) || ((((Enum<?>) _sw112).name().equals("GIVES_BOUNTY"))) || ((((Enum<?>) _sw112).name().equals("PLACED"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER_ON_DEATH"))) || ((((Enum<?>) _sw112).name().equals("OBSERVER"))) || ((((Enum<?>) _sw112).name().equals("UNFOLLOWABLE"))) || ((((Enum<?>) _sw112).name().equals("GOLD_UPKEEP_RATE"))) || ((((Enum<?>) _sw112).name().equals("LUMBER_UPKEEP_RATE"))) || ((((Enum<?>) _sw112).name().equals("GOLD_GATHERED"))) || ((((Enum<?>) _sw112).name().equals("LUMBER_GATHERED"))) || ((((Enum<?>) _sw112).name().equals("NO_CREEP_SLEEP"))) || !_swMatched112) {
+
+								break;
+
+				}
+			} while (false);
 		}
 	}
 
 	public int getPlayerState(final CSimulation simulation, final CPlayerState whichPlayerState) {
-		switch (whichPlayerState) {
-		case GAME_RESULT:
-			return this.gameResult;
-		case RESOURCE_GOLD:
-			return getGold();
-		case RESOURCE_LUMBER:
-			return getLumber();
-		case RESOURCE_HERO_TOKENS:
-			return getHeroTokens();
-		case RESOURCE_FOOD_CAP:
-			return getFoodCap();
-		case RESOURCE_FOOD_USED:
-			return getFoodUsed();
-		case FOOD_CAP_CEILING:
-			return getFoodCapCeiling();
-		case ALLIED_VICTORY:
-			return this.alliedVictory ? 1 : 0;
-		case GIVES_BOUNTY:
-			return this.givesBounty ? 1 : 0;
-		case PLACED:
-			return this.placed;
-		case OBSERVER_ON_DEATH:
-			return this.observerOnDeath ? 1 : 0;
-		case OBSERVER:
-			return this.observer ? 1 : 0;
-		case UNFOLLOWABLE:
-			return this.unfollowable ? 1 : 0;
-		case GOLD_UPKEEP_RATE:
-			return this.goldUpkeepRate;
-		case LUMBER_UPKEEP_RATE:
-			return this.lumberUpkeepRate;
-		case GOLD_GATHERED:
-			return this.goldGathered;
-		case LUMBER_GATHERED:
-			return this.lumberGathered;
-		case NO_CREEP_SLEEP:
-			return this.noCreepSleep ? 1 : 0;
-		default:
-			return 0;
+				{
+			final Object _sw111 = whichPlayerState;
+				if ((((Enum<?>) _sw111).name().equals("GAME_RESULT"))) {
+
+								return this.gameResult;
+
+				}
+				else if ((((Enum<?>) _sw111).name().equals("RESOURCE_GOLD"))) {
+
+								return getGold();
+
+				}
+				else if ((((Enum<?>) _sw111).name().equals("RESOURCE_LUMBER"))) {
+
+								return getLumber();
+
+				}
+				else if ((((Enum<?>) _sw111).name().equals("RESOURCE_HERO_TOKENS"))) {
+
+								return getHeroTokens();
+
+				}
+				else if ((((Enum<?>) _sw111).name().equals("RESOURCE_FOOD_CAP"))) {
+
+								return getFoodCap();
+
+				}
+				else if ((((Enum<?>) _sw111).name().equals("RESOURCE_FOOD_USED"))) {
+
+								return getFoodUsed();
+
+				}
+				else if ((((Enum<?>) _sw111).name().equals("FOOD_CAP_CEILING"))) {
+
+								return getFoodCapCeiling();
+
+				}
+				else if ((((Enum<?>) _sw111).name().equals("ALLIED_VICTORY"))) {
+
+								return this.alliedVictory ? 1 : 0;
+
+				}
+				else if ((((Enum<?>) _sw111).name().equals("GIVES_BOUNTY"))) {
+
+								return this.givesBounty ? 1 : 0;
+
+				}
+				else if ((((Enum<?>) _sw111).name().equals("PLACED"))) {
+
+								return this.placed;
+
+				}
+				else if ((((Enum<?>) _sw111).name().equals("OBSERVER_ON_DEATH"))) {
+
+								return this.observerOnDeath ? 1 : 0;
+
+				}
+				else if ((((Enum<?>) _sw111).name().equals("OBSERVER"))) {
+
+								return this.observer ? 1 : 0;
+
+				}
+				else if ((((Enum<?>) _sw111).name().equals("UNFOLLOWABLE"))) {
+
+								return this.unfollowable ? 1 : 0;
+
+				}
+				else if ((((Enum<?>) _sw111).name().equals("GOLD_UPKEEP_RATE"))) {
+
+								return this.goldUpkeepRate;
+
+				}
+				else if ((((Enum<?>) _sw111).name().equals("LUMBER_UPKEEP_RATE"))) {
+
+								return this.lumberUpkeepRate;
+
+				}
+				else if ((((Enum<?>) _sw111).name().equals("GOLD_GATHERED"))) {
+
+								return this.goldGathered;
+
+				}
+				else if ((((Enum<?>) _sw111).name().equals("LUMBER_GATHERED"))) {
+
+								return this.lumberGathered;
+
+				}
+				else if ((((Enum<?>) _sw111).name().equals("NO_CREEP_SLEEP"))) {
+
+								return this.noCreepSleep ? 1 : 0;
+
+				}
+				else {
+
+								return 0;
+
+				}
 		}
 	}
 

@@ -42,30 +42,55 @@ public class MdlxSequence implements MdlxBlock {
 		this.name = stream.read();
 
 		for (final String token : stream.readBlock()) {
-			switch (token) {
-			case MdlUtils.TOKEN_INTERVAL:
-				stream.readIntArray(this.interval);
-				break;
-			case MdlUtils.TOKEN_NONLOOPING:
-				this.flags = 1;
-				break;
-			case MdlUtils.TOKEN_MOVESPEED:
-				this.moveSpeed = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_RARITY:
-				this.rarity = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_MINIMUM_EXTENT:
-				stream.readFloatArray(this.extent.min);
-				break;
-			case MdlUtils.TOKEN_MAXIMUM_EXTENT:
-				stream.readFloatArray(this.extent.max);
-				break;
-			case MdlUtils.TOKEN_BOUNDSRADIUS:
-				this.extent.boundsRadius = stream.readFloat();
-				break;
-			default:
-				throw new IllegalStateException("Unknown token in Sequence \"" + this.name + "\": " + token);
+						{
+				final Object _sw156 = token;
+					if ((MdlUtils.TOKEN_INTERVAL.equals(_sw156))) {
+
+										stream.readIntArray(this.interval);
+
+
+					}
+					else if ((MdlUtils.TOKEN_NONLOOPING.equals(_sw156))) {
+
+										this.flags = 1;
+
+
+					}
+					else if ((MdlUtils.TOKEN_MOVESPEED.equals(_sw156))) {
+
+										this.moveSpeed = stream.readFloat();
+
+
+					}
+					else if ((MdlUtils.TOKEN_RARITY.equals(_sw156))) {
+
+										this.rarity = stream.readFloat();
+
+
+					}
+					else if ((MdlUtils.TOKEN_MINIMUM_EXTENT.equals(_sw156))) {
+
+										stream.readFloatArray(this.extent.min);
+
+
+					}
+					else if ((MdlUtils.TOKEN_MAXIMUM_EXTENT.equals(_sw156))) {
+
+										stream.readFloatArray(this.extent.max);
+
+
+					}
+					else if ((MdlUtils.TOKEN_BOUNDSRADIUS.equals(_sw156))) {
+
+										this.extent.boundsRadius = stream.readFloat();
+
+
+					}
+					else {
+
+										throw new IllegalStateException("Unknown token in Sequence \"" + this.name + "\": " + token);
+
+					}
 			}
 		}
 	}

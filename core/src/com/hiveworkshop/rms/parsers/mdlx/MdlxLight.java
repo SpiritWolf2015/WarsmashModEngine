@@ -75,57 +75,109 @@ public class MdlxLight extends MdlxGenericObject {
 	@Override
 	public void readMdl(final MdlTokenInputStream stream, final int version) {
 		for (final String token : super.readMdlGeneric(stream)) {
-			switch (token) {
-			case MdlUtils.TOKEN_OMNIDIRECTIONAL:
-				this.type = Type.OMNIDIRECTIONAL;
-				break;
-			case MdlUtils.TOKEN_DIRECTIONAL:
-				this.type = Type.DIRECTIONAL;
-				break;
-			case MdlUtils.TOKEN_AMBIENT:
-				this.type = Type.AMBIENT;
-				break;
-			case MdlUtils.TOKEN_STATIC_ATTENUATION_START:
-				this.attenuation[0] = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_ATTENUATION_START:
-				readTimeline(stream, AnimationMap.KLAS);
-				break;
-			case MdlUtils.TOKEN_STATIC_ATTENUATION_END:
-				this.attenuation[1] = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_ATTENUATION_END:
-				readTimeline(stream, AnimationMap.KLAE);
-				break;
-			case MdlUtils.TOKEN_STATIC_INTENSITY:
-				this.intensity = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_INTENSITY:
-				readTimeline(stream, AnimationMap.KLAI);
-				break;
-			case MdlUtils.TOKEN_STATIC_COLOR:
-				stream.readColor(this.color);
-				break;
-			case MdlUtils.TOKEN_COLOR:
-				readTimeline(stream, AnimationMap.KLAC);
-				break;
-			case MdlUtils.TOKEN_STATIC_AMB_INTENSITY:
-				this.ambientIntensity = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_AMB_INTENSITY:
-				readTimeline(stream, AnimationMap.KLBI);
-				break;
-			case MdlUtils.TOKEN_STATIC_AMB_COLOR:
-				stream.readColor(this.ambientColor);
-				break;
-			case MdlUtils.TOKEN_AMB_COLOR:
-				readTimeline(stream, AnimationMap.KLBC);
-				break;
-			case MdlUtils.TOKEN_VISIBILITY:
-				readTimeline(stream, AnimationMap.KLAV);
-				break;
-			default:
-				throw new RuntimeException("Unknown token in Light: " + token);
+						{
+				final Object _sw147 = token;
+					if ((MdlUtils.TOKEN_OMNIDIRECTIONAL.equals(_sw147))) {
+
+										this.type = Type.OMNIDIRECTIONAL;
+
+
+					}
+					else if ((MdlUtils.TOKEN_DIRECTIONAL.equals(_sw147))) {
+
+										this.type = Type.DIRECTIONAL;
+
+
+					}
+					else if ((MdlUtils.TOKEN_AMBIENT.equals(_sw147))) {
+
+										this.type = Type.AMBIENT;
+
+
+					}
+					else if ((MdlUtils.TOKEN_STATIC_ATTENUATION_START.equals(_sw147))) {
+
+										this.attenuation[0] = stream.readFloat();
+
+
+					}
+					else if ((MdlUtils.TOKEN_ATTENUATION_START.equals(_sw147))) {
+
+										readTimeline(stream, AnimationMap.KLAS);
+
+
+					}
+					else if ((MdlUtils.TOKEN_STATIC_ATTENUATION_END.equals(_sw147))) {
+
+										this.attenuation[1] = stream.readFloat();
+
+
+					}
+					else if ((MdlUtils.TOKEN_ATTENUATION_END.equals(_sw147))) {
+
+										readTimeline(stream, AnimationMap.KLAE);
+
+
+					}
+					else if ((MdlUtils.TOKEN_STATIC_INTENSITY.equals(_sw147))) {
+
+										this.intensity = stream.readFloat();
+
+
+					}
+					else if ((MdlUtils.TOKEN_INTENSITY.equals(_sw147))) {
+
+										readTimeline(stream, AnimationMap.KLAI);
+
+
+					}
+					else if ((MdlUtils.TOKEN_STATIC_COLOR.equals(_sw147))) {
+
+										stream.readColor(this.color);
+
+
+					}
+					else if ((MdlUtils.TOKEN_COLOR.equals(_sw147))) {
+
+										readTimeline(stream, AnimationMap.KLAC);
+
+
+					}
+					else if ((MdlUtils.TOKEN_STATIC_AMB_INTENSITY.equals(_sw147))) {
+
+										this.ambientIntensity = stream.readFloat();
+
+
+					}
+					else if ((MdlUtils.TOKEN_AMB_INTENSITY.equals(_sw147))) {
+
+										readTimeline(stream, AnimationMap.KLBI);
+
+
+					}
+					else if ((MdlUtils.TOKEN_STATIC_AMB_COLOR.equals(_sw147))) {
+
+										stream.readColor(this.ambientColor);
+
+
+					}
+					else if ((MdlUtils.TOKEN_AMB_COLOR.equals(_sw147))) {
+
+										readTimeline(stream, AnimationMap.KLBC);
+
+
+					}
+					else if ((MdlUtils.TOKEN_VISIBILITY.equals(_sw147))) {
+
+										readTimeline(stream, AnimationMap.KLAV);
+
+
+					}
+					else {
+
+										throw new RuntimeException("Unknown token in Light: " + token);
+
+					}
 			}
 		}
 	}

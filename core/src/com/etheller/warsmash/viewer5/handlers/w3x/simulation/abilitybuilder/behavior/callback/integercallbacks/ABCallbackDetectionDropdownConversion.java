@@ -12,15 +12,26 @@ public class ABCallbackDetectionDropdownConversion extends ABIntegerCallback {
 	@Override
 	public Integer callback(CSimulation game, CUnit caster, Map<String, Object> localStore, final int castId) {
 		int val = value.callback(game, caster, localStore, castId);
-		switch(val) {
-		case 1:
-			return 1;
-		case 2:
-			return 2;
-		case 3:
-			return 127;
-		default:
-				
+				{
+			final Object _sw99 = val;
+				if ((((Number) _sw99).intValue() == 1)) {
+
+								return 1;
+
+				}
+				else if ((((Number) _sw99).intValue() == 2)) {
+
+								return 2;
+
+				}
+				else if ((((Number) _sw99).intValue() == 3)) {
+
+								return 127;
+
+				}
+				else {
+
+				}
 		}
 		return 0;
 	}

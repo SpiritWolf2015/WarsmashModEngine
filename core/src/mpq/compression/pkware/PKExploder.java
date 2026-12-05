@@ -149,20 +149,30 @@ public class PKExploder {
 				
 				// --- raw byte
 				
-				switch( ctype ){
-				case CMP_BINARY:
-					// read raw byte
-					byte uncompressed_byte = (byte) (bit_buff & 0xFF);
-					WasteBits((byte) 8);
+								{
+					final Object _sw163 = ctype;
+						if ((((Enum<?>) _sw163).name().equals("CMP_BINARY"))) {
 
-					// write raw byte
-					out.put(uncompressed_byte);
-					break;
-				case CMP_ASCII:
-					// TODO add ASCII decompression stuff here
-					LOGGER.error("pkware ascii compression not supported");
-					return;
-				default: throw new PKException("invalid compression mode");
+												// read raw byte
+												byte uncompressed_byte = (byte) (bit_buff & 0xFF);
+												WasteBits((byte) 8);
+
+												// write raw byte
+												out.put(uncompressed_byte);
+
+
+						}
+						else if ((((Enum<?>) _sw163).name().equals("CMP_ASCII"))) {
+
+												// TODO add ASCII decompression stuff here
+												LOGGER.error("pkware ascii compression not supported");
+												return;
+
+						}
+						else {
+							 throw new PKException("invalid compression mode");
+
+						}
 				}
 			}
 		}
@@ -185,13 +195,23 @@ public class PKExploder {
 		dsize_mask = (byte) (0xFFFF >> (0x10 - dsize_bits));
 		
 		// setup compression type dependent data
-		switch( ctype ){
-		case CMP_BINARY: break;
-		case CMP_ASCII:
-			// TODO add ASCII decompression stuff here
-			LOGGER.error("pkware ascii compression not supported");
-			return;
-		default: throw new PKException("invalid compression mode");
+				{
+			final Object _sw162 = ctype;
+				if ((((Enum<?>) _sw162).name().equals("CMP_BINARY"))) {
+
+
+				}
+				else if ((((Enum<?>) _sw162).name().equals("CMP_ASCII"))) {
+
+								// TODO add ASCII decompression stuff here
+								LOGGER.error("pkware ascii compression not supported");
+								return;
+
+				}
+				else {
+					 throw new PKException("invalid compression mode");
+
+				}
 		}
 		
 		// perform explode

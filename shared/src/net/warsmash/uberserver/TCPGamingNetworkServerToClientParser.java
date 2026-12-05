@@ -23,211 +23,293 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 			}
 			if (data.remaining() >= (length + 8)) {
 				data.position(position + 8);
-				switch (protocolMessageId) {
-				case GamingNetworkServerToClientListener.Protocol.HANDSHAKE_ACCEPTED: {
-					this.listener.handshakeAccepted();
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.HANDSHAKE_DENIED: {
-					final int reasonOrdinal = data.getInt();
-					HandshakeDeniedReason reason;
-					if ((reasonOrdinal >= 0) && (reasonOrdinal < HandshakeDeniedReason.VALUES.length)) {
-						reason = HandshakeDeniedReason.VALUES[reasonOrdinal];
-					}
-					else {
-						reason = null;
-					}
-					this.listener.handshakeDenied(reason);
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.ACCOUNT_CREATION_OK: {
-					this.listener.accountCreationOk();
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.ACCOUNT_CREATION_FAILED: {
-					final int reasonOrdinal = data.getInt();
-					AccountCreationFailureReason reason;
-					if ((reasonOrdinal >= 0) && (reasonOrdinal < AccountCreationFailureReason.VALUES.length)) {
-						reason = AccountCreationFailureReason.VALUES[reasonOrdinal];
-					}
-					else {
-						reason = null;
-					}
-					this.listener.accountCreationFailed(reason);
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.LOGIN_OK: {
-					final long sessionToken = data.getLong();
-					final String welcomeMessage = readString(GamingNetwork.MESSAGE_MAX_LENGTH, data);
-					this.listener.loginOk(sessionToken, welcomeMessage);
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.LOGIN_FAILED: {
-					final int reasonOrdinal = data.getInt();
-					LoginFailureReason reason;
-					if ((reasonOrdinal >= 0) && (reasonOrdinal < LoginFailureReason.VALUES.length)) {
-						reason = LoginFailureReason.VALUES[reasonOrdinal];
-					}
-					else {
-						reason = null;
-					}
-					this.listener.loginFailed(reason);
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.JOINED_CHANNEL: {
-					final String channelName = readString(GamingNetwork.CHANNEL_NAME_MAX_LENGTH, data);
-					this.listener.joinedChannel(channelName);
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.BAD_SESSION: {
-					this.listener.badSession();
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.CHANNEL_MESSAGE: {
-					final String username = readString(GamingNetwork.USERNAME_MAX_LENGTH, data);
-					final String message = readString(GamingNetwork.MESSAGE_MAX_LENGTH, data);
-					this.listener.channelMessage(username, message);
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.CHANNEL_EMOTE: {
-					final String username = readString(GamingNetwork.USERNAME_MAX_LENGTH, data);
-					final String message = readString(GamingNetwork.MESSAGE_MAX_LENGTH, data);
-					this.listener.channelEmote(username, message);
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.BEGIN_GAMES_LIST: {
-					this.listener.beginGamesList();
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.GAMES_LIST_ITEM: {
-					final String gameName = readString(GamingNetwork.CHANNEL_NAME_MAX_LENGTH, data);
-					final int openSlots = data.getInt();
-					final int totalSlots = data.getInt();
-					this.listener.gamesListItem(gameName, openSlots, totalSlots);
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.END_GAMES_LIST: {
-					this.listener.endGamesList();
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.JOINED_GAME: {
-					final String gameName = readString(GamingNetwork.CHANNEL_NAME_MAX_LENGTH, data);
-					final String mapName = readString(GamingNetwork.MAP_NAME_MAX_LENGTH, data);
-					final long checksum = data.getLong();
-					this.listener.joinedGame(gameName, mapName, checksum);
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.JOIN_GAME_FAILED: {
-					final int reasonOrdinal = data.getInt();
-					JoinGameFailureReason reason;
-					if ((reasonOrdinal >= 0) && (reasonOrdinal < JoinGameFailureReason.VALUES.length)) {
-						reason = JoinGameFailureReason.VALUES[reasonOrdinal];
-					}
-					else {
-						reason = null;
-					}
-					this.listener.joinGameFailed(reason);
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.GAME_CREATION_FAILED: {
-					final int reasonOrdinal = data.getInt();
-					GameCreationFailureReason reason;
-					if ((reasonOrdinal >= 0) && (reasonOrdinal < GameCreationFailureReason.VALUES.length)) {
-						reason = GameCreationFailureReason.VALUES[reasonOrdinal];
-					}
-					else {
-						reason = null;
-					}
-					this.listener.gameCreationFailed(reason);
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.GAME_CREATION_OK: {
-					this.listener.gameCreationOk();
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.CHANNEL_SERVER_MESSAGE: {
-					final String username = readString(GamingNetwork.USERNAME_MAX_LENGTH, data);
-					final int messageTypeOrdinal = data.getInt();
-					ChannelServerMessageType messageType;
-					if ((messageTypeOrdinal >= 0) && (messageTypeOrdinal < ChannelServerMessageType.VALUES.length)) {
-						messageType = ChannelServerMessageType.VALUES[messageTypeOrdinal];
-					}
-					else {
-						messageType = null;
-					}
+								{
+					final Object _sw176 = protocolMessageId;
+						if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.HANDSHAKE_ACCEPTED)) {
+							 {
+												this.listener.handshakeAccepted();
 
-					this.listener.channelServerMessage(username, messageType);
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.BEGIN_SEND_MAP: {
-					this.listener.beginSendMap();
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.SEND_MAP_DATA: {
-					final int sequenceNumber = data.getInt();
-					final int mapDataPreLimit = data.limit();
-					try {
-						data.limit(position + 8 + length);
-						this.listener.sendMapData(sequenceNumber, data);
-					}
-					finally {
-						data.limit(mapDataPreLimit);
-					}
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.END_SEND_MAP: {
-					final int sequenceNumber = data.getInt();
-					this.listener.endSendMap(sequenceNumber);
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.SERVER_ERROR_MESSAGE: {
-					final int messageTypeOrdinal = data.getInt();
-					ServerErrorMessageType messageType;
-					if ((messageTypeOrdinal >= 0) && (messageTypeOrdinal < ServerErrorMessageType.VALUES.length)) {
-						messageType = ServerErrorMessageType.VALUES[messageTypeOrdinal];
-					}
-					else {
-						messageType = null;
-					}
-					this.listener.serverErrorMessage(messageType);
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.GAME_LOBBY_SET_PLAYER: {
-					final int lobbySlot = data.getInt();
-					final String username = readString(GamingNetwork.USERNAME_MAX_LENGTH, data);
-					this.listener.gameLobbySlotSetPlayer(lobbySlot, username);
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.GAME_LOBBY_SET_PLAYER_TYPE: {
-					final int lobbySlot = data.getInt();
-					final int playerTypeOrdinal = data.getInt();
-					LobbyPlayerType playerType;
-					if ((playerTypeOrdinal >= 0) && (playerTypeOrdinal < LobbyPlayerType.VALUES.length)) {
-						playerType = LobbyPlayerType.VALUES[playerTypeOrdinal];
-					}
-					else {
-						playerType = null;
-					}
-					this.listener.gameLobbySlotSetPlayerType(lobbySlot, playerType);
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.GAME_LOBBY_SET_PLAYER_RACE: {
-					final int lobbySlot = data.getInt();
-					final int raceItemIndex = data.getInt();
-					this.listener.gameLobbySlotSetPlayerRace(lobbySlot, raceItemIndex);
-					break;
-				}
-				case GamingNetworkServerToClientListener.Protocol.GAME_LOBBY_START_GAME: {
-					final int hostIpAddressByteCount = data.getInt();
-					final byte[] hostIpAddressBytes = new byte[hostIpAddressByteCount];
-					data.get(hostIpAddressBytes);
-					final short hostUdpPort = data.getShort();
-					final int yourServerPlayerSlot = data.getInt();
-					this.listener.gameLobbyStartGame(hostIpAddressBytes, hostUdpPort, yourServerPlayerSlot);
-					break;
-				}
-				default:
-					break;
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.HANDSHAKE_DENIED)) {
+							 {
+												final int reasonOrdinal = data.getInt();
+												HandshakeDeniedReason reason;
+												if ((reasonOrdinal >= 0) && (reasonOrdinal < HandshakeDeniedReason.VALUES.length)) {
+													reason = HandshakeDeniedReason.VALUES[reasonOrdinal];
+												}
+												else {
+													reason = null;
+												}
+												this.listener.handshakeDenied(reason);
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.ACCOUNT_CREATION_OK)) {
+							 {
+												this.listener.accountCreationOk();
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.ACCOUNT_CREATION_FAILED)) {
+							 {
+												final int reasonOrdinal = data.getInt();
+												AccountCreationFailureReason reason;
+												if ((reasonOrdinal >= 0) && (reasonOrdinal < AccountCreationFailureReason.VALUES.length)) {
+													reason = AccountCreationFailureReason.VALUES[reasonOrdinal];
+												}
+												else {
+													reason = null;
+												}
+												this.listener.accountCreationFailed(reason);
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.LOGIN_OK)) {
+							 {
+												final long sessionToken = data.getLong();
+												final String welcomeMessage = readString(GamingNetwork.MESSAGE_MAX_LENGTH, data);
+												this.listener.loginOk(sessionToken, welcomeMessage);
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.LOGIN_FAILED)) {
+							 {
+												final int reasonOrdinal = data.getInt();
+												LoginFailureReason reason;
+												if ((reasonOrdinal >= 0) && (reasonOrdinal < LoginFailureReason.VALUES.length)) {
+													reason = LoginFailureReason.VALUES[reasonOrdinal];
+												}
+												else {
+													reason = null;
+												}
+												this.listener.loginFailed(reason);
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.JOINED_CHANNEL)) {
+							 {
+												final String channelName = readString(GamingNetwork.CHANNEL_NAME_MAX_LENGTH, data);
+												this.listener.joinedChannel(channelName);
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.BAD_SESSION)) {
+							 {
+												this.listener.badSession();
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.CHANNEL_MESSAGE)) {
+							 {
+												final String username = readString(GamingNetwork.USERNAME_MAX_LENGTH, data);
+												final String message = readString(GamingNetwork.MESSAGE_MAX_LENGTH, data);
+												this.listener.channelMessage(username, message);
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.CHANNEL_EMOTE)) {
+							 {
+												final String username = readString(GamingNetwork.USERNAME_MAX_LENGTH, data);
+												final String message = readString(GamingNetwork.MESSAGE_MAX_LENGTH, data);
+												this.listener.channelEmote(username, message);
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.BEGIN_GAMES_LIST)) {
+							 {
+												this.listener.beginGamesList();
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.GAMES_LIST_ITEM)) {
+							 {
+												final String gameName = readString(GamingNetwork.CHANNEL_NAME_MAX_LENGTH, data);
+												final int openSlots = data.getInt();
+												final int totalSlots = data.getInt();
+												this.listener.gamesListItem(gameName, openSlots, totalSlots);
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.END_GAMES_LIST)) {
+							 {
+												this.listener.endGamesList();
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.JOINED_GAME)) {
+							 {
+												final String gameName = readString(GamingNetwork.CHANNEL_NAME_MAX_LENGTH, data);
+												final String mapName = readString(GamingNetwork.MAP_NAME_MAX_LENGTH, data);
+												final long checksum = data.getLong();
+												this.listener.joinedGame(gameName, mapName, checksum);
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.JOIN_GAME_FAILED)) {
+							 {
+												final int reasonOrdinal = data.getInt();
+												JoinGameFailureReason reason;
+												if ((reasonOrdinal >= 0) && (reasonOrdinal < JoinGameFailureReason.VALUES.length)) {
+													reason = JoinGameFailureReason.VALUES[reasonOrdinal];
+												}
+												else {
+													reason = null;
+												}
+												this.listener.joinGameFailed(reason);
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.GAME_CREATION_FAILED)) {
+							 {
+												final int reasonOrdinal = data.getInt();
+												GameCreationFailureReason reason;
+												if ((reasonOrdinal >= 0) && (reasonOrdinal < GameCreationFailureReason.VALUES.length)) {
+													reason = GameCreationFailureReason.VALUES[reasonOrdinal];
+												}
+												else {
+													reason = null;
+												}
+												this.listener.gameCreationFailed(reason);
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.GAME_CREATION_OK)) {
+							 {
+												this.listener.gameCreationOk();
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.CHANNEL_SERVER_MESSAGE)) {
+							 {
+												final String username = readString(GamingNetwork.USERNAME_MAX_LENGTH, data);
+												final int messageTypeOrdinal = data.getInt();
+												ChannelServerMessageType messageType;
+												if ((messageTypeOrdinal >= 0) && (messageTypeOrdinal < ChannelServerMessageType.VALUES.length)) {
+													messageType = ChannelServerMessageType.VALUES[messageTypeOrdinal];
+												}
+												else {
+													messageType = null;
+												}
+
+												this.listener.channelServerMessage(username, messageType);
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.BEGIN_SEND_MAP)) {
+							 {
+												this.listener.beginSendMap();
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.SEND_MAP_DATA)) {
+							 {
+												final int sequenceNumber = data.getInt();
+												final int mapDataPreLimit = data.limit();
+												try {
+													data.limit(position + 8 + length);
+													this.listener.sendMapData(sequenceNumber, data);
+												}
+												finally {
+													data.limit(mapDataPreLimit);
+												}
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.END_SEND_MAP)) {
+							 {
+												final int sequenceNumber = data.getInt();
+												this.listener.endSendMap(sequenceNumber);
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.SERVER_ERROR_MESSAGE)) {
+							 {
+												final int messageTypeOrdinal = data.getInt();
+												ServerErrorMessageType messageType;
+												if ((messageTypeOrdinal >= 0) && (messageTypeOrdinal < ServerErrorMessageType.VALUES.length)) {
+													messageType = ServerErrorMessageType.VALUES[messageTypeOrdinal];
+												}
+												else {
+													messageType = null;
+												}
+												this.listener.serverErrorMessage(messageType);
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.GAME_LOBBY_SET_PLAYER)) {
+							 {
+												final int lobbySlot = data.getInt();
+												final String username = readString(GamingNetwork.USERNAME_MAX_LENGTH, data);
+												this.listener.gameLobbySlotSetPlayer(lobbySlot, username);
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.GAME_LOBBY_SET_PLAYER_TYPE)) {
+							 {
+												final int lobbySlot = data.getInt();
+												final int playerTypeOrdinal = data.getInt();
+												LobbyPlayerType playerType;
+												if ((playerTypeOrdinal >= 0) && (playerTypeOrdinal < LobbyPlayerType.VALUES.length)) {
+													playerType = LobbyPlayerType.VALUES[playerTypeOrdinal];
+												}
+												else {
+													playerType = null;
+												}
+												this.listener.gameLobbySlotSetPlayerType(lobbySlot, playerType);
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.GAME_LOBBY_SET_PLAYER_RACE)) {
+							 {
+												final int lobbySlot = data.getInt();
+												final int raceItemIndex = data.getInt();
+												this.listener.gameLobbySlotSetPlayerRace(lobbySlot, raceItemIndex);
+
+											}
+
+						}
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.GAME_LOBBY_START_GAME)) {
+							 {
+												final int hostIpAddressByteCount = data.getInt();
+												final byte[] hostIpAddressBytes = new byte[hostIpAddressByteCount];
+												data.get(hostIpAddressBytes);
+												final short hostUdpPort = data.getShort();
+												final int yourServerPlayerSlot = data.getInt();
+												this.listener.gameLobbyStartGame(hostIpAddressBytes, hostUdpPort, yourServerPlayerSlot);
+
+											}
+
+						}
+						else {
+
+
+
+						}
 				}
 				data.position(position + 8 + length);
 			}

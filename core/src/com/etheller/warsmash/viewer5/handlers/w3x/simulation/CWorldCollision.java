@@ -65,26 +65,44 @@ public class CWorldCollision {
 			else {
 				final MovementType movementType = unit.getMovementType();
 				if (movementType != null) {
-					switch (movementType) {
-					case AMPHIBIOUS:
-						this.seaUnitCollision.add(unit, bounds);
-						this.groundUnitCollision.add(unit, bounds);
-						break;
-					case FLOAT:
-						this.seaUnitCollision.add(unit, bounds);
-						break;
-					case FLY:
-						this.airUnitCollision.add(unit, bounds);
-						break;
-					case DISABLED:
-						break;
-					default:
-					case FOOT:
-					case FOOT_NO_COLLISION:
-					case HORSE:
-					case HOVER:
-						this.groundUnitCollision.add(unit, bounds);
-						break;
+										{
+						final Object _sw80 = movementType;
+							if ((((Enum<?>) _sw80).name().equals("AMPHIBIOUS"))) {
+
+														this.seaUnitCollision.add(unit, bounds);
+														this.groundUnitCollision.add(unit, bounds);
+
+
+							}
+							else if ((((Enum<?>) _sw80).name().equals("FLOAT"))) {
+
+														this.seaUnitCollision.add(unit, bounds);
+
+
+							}
+							else if ((((Enum<?>) _sw80).name().equals("FLY"))) {
+
+														this.airUnitCollision.add(unit, bounds);
+
+
+							}
+							else if ((((Enum<?>) _sw80).name().equals("DISABLED"))) {
+
+
+
+							}
+							else if ((((Enum<?>) _sw80).name().equals("FOOT")) || (((Enum<?>) _sw80).name().equals("FOOT_NO_COLLISION")) || (((Enum<?>) _sw80).name().equals("HORSE")) || (((Enum<?>) _sw80).name().equals("HOVER"))) {
+
+														this.groundUnitCollision.add(unit, bounds);
+
+
+							}
+							else {
+
+														this.groundUnitCollision.add(unit, bounds);
+
+
+							}
 					}
 				}
 			}
@@ -125,26 +143,44 @@ public class CWorldCollision {
 				else {
 					final MovementType movementType = unit.getMovementType();
 					if (movementType != null) {
-						switch (movementType) {
-						case AMPHIBIOUS:
-							this.seaUnitCollision.remove(unit, bounds);
-							this.groundUnitCollision.remove(unit, bounds);
-							break;
-						case FLOAT:
-							this.seaUnitCollision.remove(unit, bounds);
-							break;
-						case FLY:
-							this.airUnitCollision.remove(unit, bounds);
-							break;
-						case DISABLED:
-							break;
-						default:
-						case FOOT:
-						case FOOT_NO_COLLISION:
-						case HORSE:
-						case HOVER:
-							this.groundUnitCollision.remove(unit, bounds);
-							break;
+												{
+							final Object _sw79 = movementType;
+								if ((((Enum<?>) _sw79).name().equals("AMPHIBIOUS"))) {
+
+																this.seaUnitCollision.remove(unit, bounds);
+																this.groundUnitCollision.remove(unit, bounds);
+
+
+								}
+								else if ((((Enum<?>) _sw79).name().equals("FLOAT"))) {
+
+																this.seaUnitCollision.remove(unit, bounds);
+
+
+								}
+								else if ((((Enum<?>) _sw79).name().equals("FLY"))) {
+
+																this.airUnitCollision.remove(unit, bounds);
+
+
+								}
+								else if ((((Enum<?>) _sw79).name().equals("DISABLED"))) {
+
+
+
+								}
+								else if ((((Enum<?>) _sw79).name().equals("FOOT")) || (((Enum<?>) _sw79).name().equals("FOOT_NO_COLLISION")) || (((Enum<?>) _sw79).name().equals("HORSE")) || (((Enum<?>) _sw79).name().equals("HOVER"))) {
+
+																this.groundUnitCollision.remove(unit, bounds);
+
+
+								}
+								else {
+
+																this.groundUnitCollision.remove(unit, bounds);
+
+
+								}
 						}
 					}
 				}
@@ -256,33 +292,55 @@ public class CWorldCollision {
 	public boolean intersectsAnythingOtherThan(final Rectangle newPossibleRectangle, final CUnit sourceUnitToIgnore,
 			final CUnit sourceSecondUnitToIgnore, final MovementType movementType, final boolean forConstruction) {
 		if (movementType != null) {
-			switch (movementType) {
-			case AMPHIBIOUS:
-				if (this.seaUnitCollision.intersect(newPossibleRectangle, this.anyUnitExceptTwoIntersector
-						.reset(sourceUnitToIgnore, sourceSecondUnitToIgnore, forConstruction))) {
-					return true;
-				}
-				if (this.groundUnitCollision.intersect(newPossibleRectangle, this.anyUnitExceptTwoIntersector
-						.reset(sourceUnitToIgnore, sourceSecondUnitToIgnore, forConstruction))) {
-					return true;
-				}
-				return false;
-			case FLOAT:
-				return this.seaUnitCollision.intersect(newPossibleRectangle, this.anyUnitExceptTwoIntersector
-						.reset(sourceUnitToIgnore, sourceSecondUnitToIgnore, forConstruction));
-			case FLY:
-				return this.airUnitCollision.intersect(newPossibleRectangle, this.anyUnitExceptTwoIntersector
-						.reset(sourceUnitToIgnore, sourceSecondUnitToIgnore, forConstruction));
-			case FOOT_NO_COLLISION:
-				return this.itemsForEnum.intersect(newPossibleRectangle, this.itemEnumIntersectorBoolean);
-			case DISABLED:
-				return false;
-			default:
-			case FOOT:
-			case HORSE:
-			case HOVER:
-				return this.groundUnitCollision.intersect(newPossibleRectangle, this.anyUnitExceptTwoIntersector
-						.reset(sourceUnitToIgnore, sourceSecondUnitToIgnore, forConstruction));
+						{
+				final Object _sw78 = movementType;
+					if ((((Enum<?>) _sw78).name().equals("AMPHIBIOUS"))) {
+
+										if (this.seaUnitCollision.intersect(newPossibleRectangle, this.anyUnitExceptTwoIntersector
+												.reset(sourceUnitToIgnore, sourceSecondUnitToIgnore, forConstruction))) {
+											return true;
+										}
+										if (this.groundUnitCollision.intersect(newPossibleRectangle, this.anyUnitExceptTwoIntersector
+												.reset(sourceUnitToIgnore, sourceSecondUnitToIgnore, forConstruction))) {
+											return true;
+										}
+										return false;
+
+					}
+					else if ((((Enum<?>) _sw78).name().equals("FLOAT"))) {
+
+										return this.seaUnitCollision.intersect(newPossibleRectangle, this.anyUnitExceptTwoIntersector
+												.reset(sourceUnitToIgnore, sourceSecondUnitToIgnore, forConstruction));
+
+					}
+					else if ((((Enum<?>) _sw78).name().equals("FLY"))) {
+
+										return this.airUnitCollision.intersect(newPossibleRectangle, this.anyUnitExceptTwoIntersector
+												.reset(sourceUnitToIgnore, sourceSecondUnitToIgnore, forConstruction));
+
+					}
+					else if ((((Enum<?>) _sw78).name().equals("FOOT_NO_COLLISION"))) {
+
+										return this.itemsForEnum.intersect(newPossibleRectangle, this.itemEnumIntersectorBoolean);
+
+					}
+					else if ((((Enum<?>) _sw78).name().equals("DISABLED"))) {
+
+										return false;
+
+					}
+					else if ((((Enum<?>) _sw78).name().equals("FOOT")) || (((Enum<?>) _sw78).name().equals("HORSE")) || (((Enum<?>) _sw78).name().equals("HOVER"))) {
+
+										return this.groundUnitCollision.intersect(newPossibleRectangle, this.anyUnitExceptTwoIntersector
+												.reset(sourceUnitToIgnore, sourceSecondUnitToIgnore, forConstruction));
+
+					}
+					else {
+
+										return this.groundUnitCollision.intersect(newPossibleRectangle, this.anyUnitExceptTwoIntersector
+												.reset(sourceUnitToIgnore, sourceSecondUnitToIgnore, forConstruction));
+
+					}
 			}
 		}
 		return false;
@@ -305,36 +363,56 @@ public class CWorldCollision {
 					this.buildingUnitCollision.translate(unit, bounds, xShift, yShift);
 				}
 				else if (movementType != null) {
-					switch (movementType) {
-					case AMPHIBIOUS:
-						bounds.x = oldX;
-						bounds.y = oldY;
-						this.seaUnitCollision.translate(unit, bounds, xShift, yShift);
-						bounds.x = oldX;
-						bounds.y = oldY;
-						this.groundUnitCollision.translate(unit, bounds, xShift, yShift);
-						break;
-					case FLOAT:
-						bounds.x = oldX;
-						bounds.y = oldY;
-						this.seaUnitCollision.translate(unit, bounds, xShift, yShift);
-						break;
-					case FLY:
-						bounds.x = oldX;
-						bounds.y = oldY;
-						this.airUnitCollision.translate(unit, bounds, xShift, yShift);
-						break;
-					case DISABLED:
-						break;
-					default:
-					case FOOT:
-					case FOOT_NO_COLLISION:
-					case HORSE:
-					case HOVER:
-						bounds.x = oldX;
-						bounds.y = oldY;
-						this.groundUnitCollision.translate(unit, bounds, xShift, yShift);
-						break;
+										{
+						final Object _sw77 = movementType;
+							if ((((Enum<?>) _sw77).name().equals("AMPHIBIOUS"))) {
+
+														bounds.x = oldX;
+														bounds.y = oldY;
+														this.seaUnitCollision.translate(unit, bounds, xShift, yShift);
+														bounds.x = oldX;
+														bounds.y = oldY;
+														this.groundUnitCollision.translate(unit, bounds, xShift, yShift);
+
+
+							}
+							else if ((((Enum<?>) _sw77).name().equals("FLOAT"))) {
+
+														bounds.x = oldX;
+														bounds.y = oldY;
+														this.seaUnitCollision.translate(unit, bounds, xShift, yShift);
+
+
+							}
+							else if ((((Enum<?>) _sw77).name().equals("FLY"))) {
+
+														bounds.x = oldX;
+														bounds.y = oldY;
+														this.airUnitCollision.translate(unit, bounds, xShift, yShift);
+
+
+							}
+							else if ((((Enum<?>) _sw77).name().equals("DISABLED"))) {
+
+
+
+							}
+							else if ((((Enum<?>) _sw77).name().equals("FOOT")) || (((Enum<?>) _sw77).name().equals("FOOT_NO_COLLISION")) || (((Enum<?>) _sw77).name().equals("HORSE")) || (((Enum<?>) _sw77).name().equals("HOVER"))) {
+
+														bounds.x = oldX;
+														bounds.y = oldY;
+														this.groundUnitCollision.translate(unit, bounds, xShift, yShift);
+
+
+							}
+							else {
+
+														bounds.x = oldX;
+														bounds.y = oldY;
+														this.groundUnitCollision.translate(unit, bounds, xShift, yShift);
+
+
+							}
 					}
 				}
 			}

@@ -77,34 +77,56 @@ public class MdlxCollisionShape extends MdlxGenericObject {
 	@Override
 	public void readMdl(final MdlTokenInputStream stream, final int version) {
 		for (final String token : super.readMdlGeneric(stream)) {
-			switch (token) {
-			case MdlUtils.TOKEN_BOX:
-				this.type = Type.BOX;
-				break;
-			case MdlUtils.TOKEN_PLANE:
-				this.type = Type.PLANE;
-				break;
-			case MdlUtils.TOKEN_SPHERE:
-				this.type = Type.SPHERE;
-				break;
-			case MdlUtils.TOKEN_CYLINDER:
-				this.type = Type.CYLINDER;
-				break;
-			case MdlUtils.TOKEN_VERTICES: {
-				final int count = stream.readInt();
-				stream.read(); // {
-				stream.readFloatArray(this.vertices[0]);
-				if (count == 2) {
-					stream.readFloatArray(this.vertices[1]);
-				}
-				stream.read(); // }
-			}
-				break;
-			case MdlUtils.TOKEN_BOUNDSRADIUS:
-				this.boundsRadius = stream.readFloat();
-				break;
-			default:
-				throw new RuntimeException("Unknown token in CollisionShape " + this.name + ": " + token);
+						{
+				final Object _sw142 = token;
+					if ((MdlUtils.TOKEN_BOX.equals(_sw142))) {
+
+										this.type = Type.BOX;
+
+
+					}
+					else if ((MdlUtils.TOKEN_PLANE.equals(_sw142))) {
+
+										this.type = Type.PLANE;
+
+
+					}
+					else if ((MdlUtils.TOKEN_SPHERE.equals(_sw142))) {
+
+										this.type = Type.SPHERE;
+
+
+					}
+					else if ((MdlUtils.TOKEN_CYLINDER.equals(_sw142))) {
+
+										this.type = Type.CYLINDER;
+
+
+					}
+					else if ((MdlUtils.TOKEN_VERTICES.equals(_sw142))) {
+						 {
+										final int count = stream.readInt();
+										stream.read(); // {
+										stream.readFloatArray(this.vertices[0]);
+										if (count == 2) {
+											stream.readFloatArray(this.vertices[1]);
+										}
+										stream.read(); // }
+									}
+
+
+					}
+					else if ((MdlUtils.TOKEN_BOUNDSRADIUS.equals(_sw142))) {
+
+										this.boundsRadius = stream.readFloat();
+
+
+					}
+					else {
+
+										throw new RuntimeException("Unknown token in CollisionShape " + this.name + ": " + token);
+
+					}
 			}
 		}
 	}
@@ -115,23 +137,39 @@ public class MdlxCollisionShape extends MdlxGenericObject {
 		writeGenericHeader(stream);
 		final String type;
 		int vertices = 2;
-		switch (this.type) {
-		case BOX:
-			type = MdlUtils.TOKEN_BOX;
-			break;
-		case PLANE:
-			type = MdlUtils.TOKEN_PLANE;
-			break;
-		case SPHERE: {
-			type = MdlUtils.TOKEN_SPHERE;
-			vertices = 1;
-		}
-			break;
-		case CYLINDER:
-			type = MdlUtils.TOKEN_CYLINDER;
-			break;
-		default:
-			throw new IllegalStateException("Invalid type in CollisionShape " + this.name + ": " + this.type);
+				{
+			final Object _sw141 = this.type;
+				if ((((Enum<?>) _sw141).name().equals("BOX"))) {
+
+								type = MdlUtils.TOKEN_BOX;
+
+
+				}
+				else if ((((Enum<?>) _sw141).name().equals("PLANE"))) {
+
+								type = MdlUtils.TOKEN_PLANE;
+
+
+				}
+				else if ((((Enum<?>) _sw141).name().equals("SPHERE"))) {
+					 {
+								type = MdlUtils.TOKEN_SPHERE;
+								vertices = 1;
+							}
+
+
+				}
+				else if ((((Enum<?>) _sw141).name().equals("CYLINDER"))) {
+
+								type = MdlUtils.TOKEN_CYLINDER;
+
+
+				}
+				else {
+
+								throw new IllegalStateException("Invalid type in CollisionShape " + this.name + ": " + this.type);
+
+				}
 		}
 
 		stream.writeFlag(type);

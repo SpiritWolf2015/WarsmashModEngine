@@ -60,60 +60,115 @@ public class MdlxParticleEmitterPopcorn extends MdlxGenericObject {
 	@Override
 	public void readMdl(final MdlTokenInputStream stream, final int version) {
 		for (final String token : super.readMdlGeneric(stream)) {
-			switch (token) {
-			case "SortPrimsFarZ":
-				this.flags |= 0x10000;
-				break;
-			case "Unshaded":
-				this.flags |= 0x8000;
-				break;
-			case "Unfogged":
-				this.flags |= 0x40000;
-				break;
-			case "static LifeSpan":
-				this.lifeSpan = stream.readFloat();
-				break;
-			case "LifeSpan":
-				readTimeline(stream, AnimationMap.KPPL);
-				break;
-			case "static EmissionRate":
-				this.emissionRate = stream.readFloat();
-				break;
-			case "EmissionRate":
-				readTimeline(stream, AnimationMap.KPPE);
-				break;
-			case "static Speed":
-				this.speed = stream.readFloat();
-				break;
-			case "Speed":
-				readTimeline(stream, AnimationMap.KPPS);
-				break;
-			case "static Color":
-				stream.readColor(this.color);
-				break;
-			case "Color":
-				readTimeline(stream, AnimationMap.KPPC);
-				break;
-			case "static Alpha":
-				this.alpha = stream.readFloat();
-				break;
-			case "Alpha":
-				readTimeline(stream, AnimationMap.KPPA);
-				break;
-			case "Visibility":
-				readTimeline(stream, AnimationMap.KPPV);
-				break;
-			case "ReplaceableId":
-				this.replaceableId = stream.readInt();
-				break;
-			case "Path":
-				this.path = stream.read();
-				break;
-			case "AnimVisibilityGuide":
-				this.animationVisiblityGuide = stream.read();
-				break;
-			default:
-				throw new RuntimeException("Unknown token in MdlxParticleEmitterPopcorn " + this.name + ": " + token);
+						{
+				final Object _sw154 = token;
+					if (("SortPrimsFarZ".equals(_sw154))) {
+
+										this.flags |= 0x10000;
+
+
+					}
+					else if (("Unshaded".equals(_sw154))) {
+
+										this.flags |= 0x8000;
+
+
+					}
+					else if (("Unfogged".equals(_sw154))) {
+
+										this.flags |= 0x40000;
+
+
+					}
+					else if (("static LifeSpan".equals(_sw154))) {
+
+										this.lifeSpan = stream.readFloat();
+
+
+					}
+					else if (("LifeSpan".equals(_sw154))) {
+
+										readTimeline(stream, AnimationMap.KPPL);
+
+
+					}
+					else if (("static EmissionRate".equals(_sw154))) {
+
+										this.emissionRate = stream.readFloat();
+
+
+					}
+					else if (("EmissionRate".equals(_sw154))) {
+
+										readTimeline(stream, AnimationMap.KPPE);
+
+
+					}
+					else if (("static Speed".equals(_sw154))) {
+
+										this.speed = stream.readFloat();
+
+
+					}
+					else if (("Speed".equals(_sw154))) {
+
+										readTimeline(stream, AnimationMap.KPPS);
+
+
+					}
+					else if (("static Color".equals(_sw154))) {
+
+										stream.readColor(this.color);
+
+
+					}
+					else if (("Color".equals(_sw154))) {
+
+										readTimeline(stream, AnimationMap.KPPC);
+
+
+					}
+					else if (("static Alpha".equals(_sw154))) {
+
+										this.alpha = stream.readFloat();
+
+
+					}
+					else if (("Alpha".equals(_sw154))) {
+
+										readTimeline(stream, AnimationMap.KPPA);
+
+
+					}
+					else if (("Visibility".equals(_sw154))) {
+
+										readTimeline(stream, AnimationMap.KPPV);
+
+
+					}
+					else if (("ReplaceableId".equals(_sw154))) {
+
+										this.replaceableId = stream.readInt();
+
+
+					}
+					else if (("Path".equals(_sw154))) {
+
+										this.path = stream.read();
+
+
+					}
+					else if (("AnimVisibilityGuide".equals(_sw154))) {
+
+										this.animationVisiblityGuide = stream.read();
+
+
+					}
+					else {
+
+										throw new RuntimeException("Unknown token in MdlxParticleEmitterPopcorn " + this.name + ": " + token);
+
+					}
 			}
 		}
 	}

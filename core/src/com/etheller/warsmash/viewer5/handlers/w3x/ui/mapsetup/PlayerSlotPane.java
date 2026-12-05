@@ -77,29 +77,45 @@ public class PlayerSlotPane {
 		this.nameMenu.setMenuClickListener(new MenuClickListener() {
 			@Override
 			public void onClick(final int button, final int menuItemIndex) {
-				switch (menuItemIndex) {
-				case 0:
-					// open
-					PlayerSlotPane.this.playerSlotPaneListener.setPlayerSlot(PlayerSlotPane.this.index,
-							LobbyPlayerType.OPEN);
-					break;
-				case 1:
-					// close
-					PlayerSlotPane.this.playerSlotPaneListener.setPlayerSlot(PlayerSlotPane.this.index,
-							LobbyPlayerType.CLOSED);
-					break;
-				case 2:
-					PlayerSlotPane.this.playerSlotPaneListener.setPlayerSlot(PlayerSlotPane.this.index,
-							LobbyPlayerType.COMPUTER_NEWBIE);
-					break;
-				case 3:
-					PlayerSlotPane.this.playerSlotPaneListener.setPlayerSlot(PlayerSlotPane.this.index,
-							LobbyPlayerType.COMPUTER_NORMAL);
-					break;
-				case 4:
-					PlayerSlotPane.this.playerSlotPaneListener.setPlayerSlot(PlayerSlotPane.this.index,
-							LobbyPlayerType.COMPUTER_INSANE);
-					break;
+								{
+					final Object _sw129 = menuItemIndex;
+						if ((((Number) _sw129).intValue() == 0)) {
+
+												// open
+												PlayerSlotPane.this.playerSlotPaneListener.setPlayerSlot(PlayerSlotPane.this.index,
+														LobbyPlayerType.OPEN);
+
+
+						}
+						else if ((((Number) _sw129).intValue() == 1)) {
+
+												// close
+												PlayerSlotPane.this.playerSlotPaneListener.setPlayerSlot(PlayerSlotPane.this.index,
+														LobbyPlayerType.CLOSED);
+
+
+						}
+						else if ((((Number) _sw129).intValue() == 2)) {
+
+												PlayerSlotPane.this.playerSlotPaneListener.setPlayerSlot(PlayerSlotPane.this.index,
+														LobbyPlayerType.COMPUTER_NEWBIE);
+
+
+						}
+						else if ((((Number) _sw129).intValue() == 3)) {
+
+												PlayerSlotPane.this.playerSlotPaneListener.setPlayerSlot(PlayerSlotPane.this.index,
+														LobbyPlayerType.COMPUTER_NORMAL);
+
+
+						}
+						else if ((((Number) _sw129).intValue() == 4)) {
+
+												PlayerSlotPane.this.playerSlotPaneListener.setPlayerSlot(PlayerSlotPane.this.index,
+														LobbyPlayerType.COMPUTER_INSANE);
+
+
+						}
 				}
 			}
 		});
@@ -137,17 +153,33 @@ public class PlayerSlotPane {
 				if (aiDifficulty == null) {
 					aiDifficulty = AIDifficulty.NORMAL;
 				}
-				switch (aiDifficulty) {
-				case NEWBIE:
-					name = nameMenuItems.get(2).getText();
-					break;
-				case INSANE:
-					name = nameMenuItems.get(4).getText();
-					break;
-				case NORMAL:
-					name = nameMenuItems.get(3).getText();
-				default:
-					break;
+								{
+					final Object _sw128 = aiDifficulty;
+					final boolean _swMatched128 = ((((Enum<?>) _sw128).name().equals("NEWBIE"))) || ((((Enum<?>) _sw128).name().equals("INSANE"))) || ((((Enum<?>) _sw128).name().equals("NORMAL")));
+					do {
+						if (((((Enum<?>) _sw128).name().equals("NEWBIE")))) {
+
+												name = nameMenuItems.get(2).getText();
+												break;
+
+						}
+						if (((((Enum<?>) _sw128).name().equals("NEWBIE"))) || ((((Enum<?>) _sw128).name().equals("INSANE")))) {
+
+												name = nameMenuItems.get(4).getText();
+												break;
+
+						}
+						if (((((Enum<?>) _sw128).name().equals("NEWBIE"))) || ((((Enum<?>) _sw128).name().equals("INSANE"))) || ((((Enum<?>) _sw128).name().equals("NORMAL")))) {
+
+												name = nameMenuItems.get(3).getText();
+
+						}
+						if (((((Enum<?>) _sw128).name().equals("NEWBIE"))) || ((((Enum<?>) _sw128).name().equals("INSANE"))) || ((((Enum<?>) _sw128).name().equals("NORMAL"))) || !_swMatched128) {
+
+												break;
+
+						}
+					} while (false);
 				}
 				if (fixedPlayerSettings) {
 					this.nameMenu.setEnabled(false);

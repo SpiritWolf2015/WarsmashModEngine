@@ -81,17 +81,33 @@ public class AnimationTokens {
 		UPGRADE;
 
 		public static SecondaryTag fromCount(final int count) {
-			switch (count) {
-			case 1:
-				return SecondaryTag.FIRST;
-			case 2:
-				return SecondaryTag.SECOND;
-			case 3:
-				return SecondaryTag.THIRD;
-			case 4:
-				return SecondaryTag.FOURTH;
-			case 5:
-				return SecondaryTag.FIFTH;
+						{
+				final Object _sw44 = count;
+					if ((((Number) _sw44).intValue() == 1)) {
+
+										return SecondaryTag.FIRST;
+
+					}
+					else if ((((Number) _sw44).intValue() == 2)) {
+
+										return SecondaryTag.SECOND;
+
+					}
+					else if ((((Number) _sw44).intValue() == 3)) {
+
+										return SecondaryTag.THIRD;
+
+					}
+					else if ((((Number) _sw44).intValue() == 4)) {
+
+										return SecondaryTag.FOURTH;
+
+					}
+					else if ((((Number) _sw44).intValue() == 5)) {
+
+										return SecondaryTag.FIFTH;
+
+					}
 			}
 			return null;
 		}

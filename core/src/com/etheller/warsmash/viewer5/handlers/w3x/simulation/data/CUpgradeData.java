@@ -98,87 +98,136 @@ public class CUpgradeData {
 					// NOTE: maybe a string switch is not performant, if it's a problem maybe change
 					// it later but the syntax is pretty nice and the calculation is cached and only
 					// runs once per upgrade
-					switch (effectId.toString()) {
-					case "ratd":
-						upgradeEffects
-								.add(new CUpgradeEffectAttackDice(upgradeType.getFieldAsInteger(effectBaseMetaKey, 0),
-										upgradeType.getFieldAsInteger(effectModMetaKey, 0)));
-						break;
-					case "rlev":
-						final String spellIdField = upgradeType.getFieldAsString(effectCodeMetaKey, 0);
-						if (spellIdField.length() == 4) {
-							upgradeEffects.add(
-									new CUpgradeEffectSpellLevel(upgradeType.getFieldAsInteger(effectBaseMetaKey, 0),
-											upgradeType.getFieldAsInteger(effectModMetaKey, 0),
-											War3ID.fromString(spellIdField)));
-						}
-						break;
-					case "rhpx":
-						upgradeEffects
-								.add(new CUpgradeEffectHitPoints(upgradeType.getFieldAsInteger(effectBaseMetaKey, 0),
-										upgradeType.getFieldAsInteger(effectModMetaKey, 0)));
-						break;
-					case "rmnx":
-						upgradeEffects
-								.add(new CUpgradeEffectManaPoints(upgradeType.getFieldAsInteger(effectBaseMetaKey, 0),
-										upgradeType.getFieldAsInteger(effectModMetaKey, 0)));
-						break;
-					case "rmvx":
-						upgradeEffects.add(
-								new CUpgradeEffectMovementSpeed(upgradeType.getFieldAsInteger(effectBaseMetaKey, 0),
-										upgradeType.getFieldAsInteger(effectModMetaKey, 0)));
-						break;
-					case "rmnr":
-						upgradeEffects
-								.add(new CUpgradeEffectManaRegen(upgradeType.getFieldAsFloat(effectBaseMetaKey, 0),
-										upgradeType.getFieldAsFloat(effectModMetaKey, 0)));
-						break;
-					case "rhpo":
-						upgradeEffects
-								.add(new CUpgradeEffectHitPointsPcnt(upgradeType.getFieldAsFloat(effectBaseMetaKey, 0),
-										upgradeType.getFieldAsFloat(effectModMetaKey, 0)));
-						break;
-					case "rman":
-						upgradeEffects
-								.add(new CUpgradeEffectManaPointsPcnt(upgradeType.getFieldAsFloat(effectBaseMetaKey, 0),
-										upgradeType.getFieldAsFloat(effectModMetaKey, 0)));
-						break;
-					case "rmov":
-						upgradeEffects.add(
-								new CUpgradeEffectMovementSpeedPcnt(upgradeType.getFieldAsFloat(effectBaseMetaKey, 0),
-										upgradeType.getFieldAsFloat(effectModMetaKey, 0)));
-						break;
-					case "ratx":
-						upgradeEffects
-								.add(new CUpgradeEffectAttackDamage(upgradeType.getFieldAsInteger(effectBaseMetaKey, 0),
-										upgradeType.getFieldAsInteger(effectModMetaKey, 0)));
-						break;
-					case "ratr":
-						upgradeEffects
-								.add(new CUpgradeEffectAttackRange(upgradeType.getFieldAsInteger(effectBaseMetaKey, 0),
-										upgradeType.getFieldAsInteger(effectModMetaKey, 0)));
-						break;
-					case "rats":
-						upgradeEffects
-								.add(new CUpgradeEffectAttackSpeed(upgradeType.getFieldAsFloat(effectBaseMetaKey, 0),
-										upgradeType.getFieldAsFloat(effectModMetaKey, 0)));
-						break;
-					case "rhpr":
-						upgradeEffects
-								.add(new CUpgradeEffectHitPointRegen(upgradeType.getFieldAsFloat(effectBaseMetaKey, 0),
-										upgradeType.getFieldAsFloat(effectModMetaKey, 0)));
-						break;
-					case "rtma":
-						upgradeEffects.add(
-								new CUpgradeEffectTechMaxAllowed(upgradeType.getFieldAsInteger(effectBaseMetaKey, 0),
-										War3ID.fromString(upgradeType.getFieldAsString(effectCodeMetaKey, 0))));
-						break;
-					case "rarm":
-						upgradeEffects.add(new CUpgradeEffectDefenseUpgradeBonus());
-						break;
-					default:
-						LOGGER.error("No such UpgradeEffect: " + effectIdString);
-						break;
+										{
+						final Object _sw110 = effectId.toString();
+							if (("ratd".equals(_sw110))) {
+
+														upgradeEffects
+																.add(new CUpgradeEffectAttackDice(upgradeType.getFieldAsInteger(effectBaseMetaKey, 0),
+																		upgradeType.getFieldAsInteger(effectModMetaKey, 0)));
+
+
+							}
+							else if (("rlev".equals(_sw110))) {
+
+														final String spellIdField = upgradeType.getFieldAsString(effectCodeMetaKey, 0);
+														if (spellIdField.length() == 4) {
+															upgradeEffects.add(
+																	new CUpgradeEffectSpellLevel(upgradeType.getFieldAsInteger(effectBaseMetaKey, 0),
+																			upgradeType.getFieldAsInteger(effectModMetaKey, 0),
+																			War3ID.fromString(spellIdField)));
+														}
+
+
+							}
+							else if (("rhpx".equals(_sw110))) {
+
+														upgradeEffects
+																.add(new CUpgradeEffectHitPoints(upgradeType.getFieldAsInteger(effectBaseMetaKey, 0),
+																		upgradeType.getFieldAsInteger(effectModMetaKey, 0)));
+
+
+							}
+							else if (("rmnx".equals(_sw110))) {
+
+														upgradeEffects
+																.add(new CUpgradeEffectManaPoints(upgradeType.getFieldAsInteger(effectBaseMetaKey, 0),
+																		upgradeType.getFieldAsInteger(effectModMetaKey, 0)));
+
+
+							}
+							else if (("rmvx".equals(_sw110))) {
+
+														upgradeEffects.add(
+																new CUpgradeEffectMovementSpeed(upgradeType.getFieldAsInteger(effectBaseMetaKey, 0),
+																		upgradeType.getFieldAsInteger(effectModMetaKey, 0)));
+
+
+							}
+							else if (("rmnr".equals(_sw110))) {
+
+														upgradeEffects
+																.add(new CUpgradeEffectManaRegen(upgradeType.getFieldAsFloat(effectBaseMetaKey, 0),
+																		upgradeType.getFieldAsFloat(effectModMetaKey, 0)));
+
+
+							}
+							else if (("rhpo".equals(_sw110))) {
+
+														upgradeEffects
+																.add(new CUpgradeEffectHitPointsPcnt(upgradeType.getFieldAsFloat(effectBaseMetaKey, 0),
+																		upgradeType.getFieldAsFloat(effectModMetaKey, 0)));
+
+
+							}
+							else if (("rman".equals(_sw110))) {
+
+														upgradeEffects
+																.add(new CUpgradeEffectManaPointsPcnt(upgradeType.getFieldAsFloat(effectBaseMetaKey, 0),
+																		upgradeType.getFieldAsFloat(effectModMetaKey, 0)));
+
+
+							}
+							else if (("rmov".equals(_sw110))) {
+
+														upgradeEffects.add(
+																new CUpgradeEffectMovementSpeedPcnt(upgradeType.getFieldAsFloat(effectBaseMetaKey, 0),
+																		upgradeType.getFieldAsFloat(effectModMetaKey, 0)));
+
+
+							}
+							else if (("ratx".equals(_sw110))) {
+
+														upgradeEffects
+																.add(new CUpgradeEffectAttackDamage(upgradeType.getFieldAsInteger(effectBaseMetaKey, 0),
+																		upgradeType.getFieldAsInteger(effectModMetaKey, 0)));
+
+
+							}
+							else if (("ratr".equals(_sw110))) {
+
+														upgradeEffects
+																.add(new CUpgradeEffectAttackRange(upgradeType.getFieldAsInteger(effectBaseMetaKey, 0),
+																		upgradeType.getFieldAsInteger(effectModMetaKey, 0)));
+
+
+							}
+							else if (("rats".equals(_sw110))) {
+
+														upgradeEffects
+																.add(new CUpgradeEffectAttackSpeed(upgradeType.getFieldAsFloat(effectBaseMetaKey, 0),
+																		upgradeType.getFieldAsFloat(effectModMetaKey, 0)));
+
+
+							}
+							else if (("rhpr".equals(_sw110))) {
+
+														upgradeEffects
+																.add(new CUpgradeEffectHitPointRegen(upgradeType.getFieldAsFloat(effectBaseMetaKey, 0),
+																		upgradeType.getFieldAsFloat(effectModMetaKey, 0)));
+
+
+							}
+							else if (("rtma".equals(_sw110))) {
+
+														upgradeEffects.add(
+																new CUpgradeEffectTechMaxAllowed(upgradeType.getFieldAsInteger(effectBaseMetaKey, 0),
+																		War3ID.fromString(upgradeType.getFieldAsString(effectCodeMetaKey, 0))));
+
+
+							}
+							else if (("rarm".equals(_sw110))) {
+
+														upgradeEffects.add(new CUpgradeEffectDefenseUpgradeBonus());
+
+
+							}
+							else {
+
+														LOGGER.error("No such UpgradeEffect: " + effectIdString);
+
+
+							}
 					}
 				}
 				else {

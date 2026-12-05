@@ -109,28 +109,41 @@ public class CAbilityAttack extends AbstractCAbility {
 	@Override
 	public void checkCanTarget(final CSimulation game, final CUnit unit, final int orderId,
 			final AbilityPointTarget target, final AbilityTargetCheckReceiver<AbilityPointTarget> receiver) {
-		switch (orderId) {
-		case OrderIds.attack:
-			receiver.targetOk(target);
-			break;
-		case OrderIds.attackground:
-			boolean allowAttackGround = false;
-			for (final CUnitAttack attack : unit.getCurrentAttacks()) {
-				if (attack.getWeaponType().isAttackGroundSupported()) {
-					allowAttackGround = true;
-					break;
+				{
+			final Object _sw82 = orderId;
+			final boolean _swMatched82 = ((((Number) _sw82).intValue() == OrderIds.attack)) || ((((Number) _sw82).intValue() == OrderIds.attackground));
+			do {
+				if (((((Number) _sw82).intValue() == OrderIds.attack))) {
+
+								receiver.targetOk(target);
+								break;
+
 				}
-			}
-			if (allowAttackGround) {
-				receiver.targetOk(target);
-			}
-			else {
-				receiver.orderIdNotAccepted();
-			}
-			break;
-		default:
-			receiver.orderIdNotAccepted();
-			break;
+				if (((((Number) _sw82).intValue() == OrderIds.attack)) || ((((Number) _sw82).intValue() == OrderIds.attackground))) {
+
+								boolean allowAttackGround = false;
+								for (final CUnitAttack attack : unit.getCurrentAttacks()) {
+									if (attack.getWeaponType().isAttackGroundSupported()) {
+										allowAttackGround = true;
+										break;
+									}
+								}
+								if (allowAttackGround) {
+									receiver.targetOk(target);
+								}
+								else {
+									receiver.orderIdNotAccepted();
+								}
+								break;
+
+				}
+				if (((((Number) _sw82).intValue() == OrderIds.attack)) || ((((Number) _sw82).intValue() == OrderIds.attackground)) || !_swMatched82) {
+
+								receiver.orderIdNotAccepted();
+								break;
+
+				}
+			} while (false);
 		}
 	}
 
@@ -175,28 +188,42 @@ public class CAbilityAttack extends AbstractCAbility {
 	@Override
 	public CBehavior begin(final CSimulation game, final CUnit caster, final int orderId,
 			final AbilityPointTarget point) {
-		switch (orderId) {
-		case OrderIds.attack:
-			if (caster.getAttackMoveBehavior() == null) {
-				return caster.pollNextOrderBehavior(game);
-			}
-			caster.setDefaultBehavior(caster.getAttackMoveBehavior());
-			return caster.getAttackMoveBehavior().reset(point);
-		case OrderIds.attackground:
-			CBehavior behavior = null;
-			for (final CUnitAttack attack : caster.getCurrentAttacks()) {
-				if (attack.getWeaponType().isAttackGroundSupported()) {
-					behavior = caster.getAttackBehavior().reset(game, OrderIds.attackground, attack, point, false,
-							CBehaviorAttackListener.DO_NOTHING);
-					break;
+				{
+			final Object _sw81 = orderId;
+			final boolean _swMatched81 = ((((Number) _sw81).intValue() == OrderIds.attack)) || ((((Number) _sw81).intValue() == OrderIds.attackground));
+			do {
+				if (((((Number) _sw81).intValue() == OrderIds.attack))) {
+
+								if (caster.getAttackMoveBehavior() == null) {
+									return caster.pollNextOrderBehavior(game);
+								}
+								caster.setDefaultBehavior(caster.getAttackMoveBehavior());
+								return caster.getAttackMoveBehavior().reset(point);
+
 				}
-			}
-			if (behavior == null) {
-				behavior = caster.getMoveBehavior().reset(OrderIds.attackground, point);
-			}
-			return behavior;
-		default:
-			return caster.pollNextOrderBehavior(game);
+				if (((((Number) _sw81).intValue() == OrderIds.attack)) || ((((Number) _sw81).intValue() == OrderIds.attackground))) {
+
+								CBehavior behavior = null;
+								for (final CUnitAttack attack : caster.getCurrentAttacks()) {
+									if (attack.getWeaponType().isAttackGroundSupported()) {
+										behavior = caster.getAttackBehavior().reset(game, OrderIds.attackground, attack, point, false,
+												CBehaviorAttackListener.DO_NOTHING);
+										break;
+									}
+								}
+								if (behavior == null) {
+									behavior = caster.getMoveBehavior().reset(OrderIds.attackground, point);
+								}
+								return behavior;
+
+				}
+				if (((((Number) _sw81).intValue() == OrderIds.attack)) || ((((Number) _sw81).intValue() == OrderIds.attackground)) || !_swMatched81) {
+
+								return caster.pollNextOrderBehavior(game);
+
+				}
+			} while (false);
+			throw new IllegalStateException("unreachable");
 		}
 	}
 

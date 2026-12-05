@@ -246,31 +246,41 @@ public class LocalDataFiles implements Closeable {
 		fileDataBuffer.limit(fileDataBuffer.position() + (int) chunk.decompressedSize);
 		try {
 			final char encodingMode = (char) blteDataBuffer.get();
-			switch (encodingMode) {
-			case 'N':
-				if (blteDataBuffer.remaining() != chunk.decompressedSize) {
-					throw new MalformedCASCStructureException("not enough uncompressed bytes");
-				}
-				fileDataBuffer.put(blteDataBuffer);
-				break;
-			case 'Z':
-				final Inflater zlib = new Inflater();
-				zlib.setInput(blteDataBuffer.array(), blteDataBuffer.position(), blteDataBuffer.remaining());
-				int resultSize;
-				try {
-					resultSize = zlib.inflate(fileDataBuffer.array(), fileDataBuffer.position(),
-							fileDataBuffer.remaining());
-				} catch (final DataFormatException e) {
-					throw new MalformedCASCStructureException("zlib inflate exception", e);
-				}
-				if (resultSize != chunk.decompressedSize) {
-					throw new MalformedCASCStructureException("not enough bytes generated: " + resultSize + "B");
-				} else if (!zlib.finished()) {
-					throw new MalformedCASCStructureException("unfinished inflate operation");
-				}
-				break;
-			default:
-				throw new UnsupportedEncodingException("unsupported encoding mode: " + encodingMode);
+						{
+				final Object _sw133 = encodingMode;
+					if ((((Character) _sw133) == 'N')) {
+
+										if (blteDataBuffer.remaining() != chunk.decompressedSize) {
+											throw new MalformedCASCStructureException("not enough uncompressed bytes");
+										}
+										fileDataBuffer.put(blteDataBuffer);
+
+
+					}
+					else if ((((Character) _sw133) == 'Z')) {
+
+										final Inflater zlib = new Inflater();
+										zlib.setInput(blteDataBuffer.array(), blteDataBuffer.position(), blteDataBuffer.remaining());
+										int resultSize;
+										try {
+											resultSize = zlib.inflate(fileDataBuffer.array(), fileDataBuffer.position(),
+													fileDataBuffer.remaining());
+										} catch (final DataFormatException e) {
+											throw new MalformedCASCStructureException("zlib inflate exception", e);
+										}
+										if (resultSize != chunk.decompressedSize) {
+											throw new MalformedCASCStructureException("not enough bytes generated: " + resultSize + "B");
+										} else if (!zlib.finished()) {
+											throw new MalformedCASCStructureException("unfinished inflate operation");
+										}
+
+
+					}
+					else {
+
+										throw new UnsupportedEncodingException("unsupported encoding mode: " + encodingMode);
+
+					}
 			}
 		} finally {
 			blteDataBuffer.position(blteDataBuffer.limit());

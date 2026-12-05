@@ -128,14 +128,23 @@ public class CAbilityNeutralBuilding extends AbstractGenericAliasedAbility {
 				|| (onlySelectAllies && !unit.isUnitAlly(game.getPlayer(shop.getPlayerIndex())))) {
 			return false;
 		}
-		switch (interactionType) {
-		case INTERACTION_TYPE_ANY:
-		case INTERACTION_TYPE_ANY_ANE2:
-			return true;
-		case INTERACTION_TYPE_ANY_NON_BUILDING:
-			return !unit.isBuilding();
-		case INTERACTION_TYPE_ANY_UNIT_W_INVENTORY:
-			return unit.getInventoryData() != null;
+				{
+			final Object _sw91 = interactionType;
+				if ((((Enum<?>) _sw91).name().equals("INTERACTION_TYPE_ANY")) || (((Enum<?>) _sw91).name().equals("INTERACTION_TYPE_ANY_ANE2"))) {
+
+								return true;
+
+				}
+				else if ((((Enum<?>) _sw91).name().equals("INTERACTION_TYPE_ANY_NON_BUILDING"))) {
+
+								return !unit.isBuilding();
+
+				}
+				else if ((((Enum<?>) _sw91).name().equals("INTERACTION_TYPE_ANY_UNIT_W_INVENTORY"))) {
+
+								return unit.getInventoryData() != null;
+
+				}
 		}
 		return false;
 	}

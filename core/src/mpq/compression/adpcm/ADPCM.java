@@ -41,26 +41,38 @@ public class ADPCM {
 			byte op = in.get();
 			
 			if( (op & 0x80) > 0 ){
-				switch( op & 0x7F ){
-				// write current value
-				case 0 :
-					if( chan.rate != 0 ) chan.rate-= 1;
-					out.putShort(chan.value);
-					if( multichannel ) chan = state[++current % channeln];
-					break;
-				// increment period
-				case 1 :
-					chan.rate+= 8;
-					if( chan.rate > 0x58 ) chan.rate = 0x58;
-					break;
-				// skip channel
-				case 2 :
-					if( multichannel ) chan = state[++current % channeln];
-					break;
-				// all other values
-				default :
-					chan.rate-= 8;
-					if( chan.rate < 0 ) chan.rate = 0;
+								{
+					final Object _sw161 = op & 0x7F;
+						if ((((Number) _sw161).intValue() == 0)) {
+
+												if( chan.rate != 0 ) chan.rate-= 1;
+												out.putShort(chan.value);
+												if( multichannel ) chan = state[++current % channeln];
+
+											// increment period
+
+						}
+						else if ((((Number) _sw161).intValue() == 1)) {
+
+												chan.rate+= 8;
+												if( chan.rate > 0x58 ) chan.rate = 0x58;
+
+											// skip channel
+
+						}
+						else if ((((Number) _sw161).intValue() == 2)) {
+
+												if( multichannel ) chan = state[++current % channeln];
+
+											// all other values
+
+						}
+						else {
+
+												chan.rate-= 8;
+												if( chan.rate < 0 ) chan.rate = 0;
+
+						}
 				}
 			}else{
 				// adjust value

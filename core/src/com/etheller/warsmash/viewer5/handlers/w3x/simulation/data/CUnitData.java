@@ -311,28 +311,44 @@ public class CUnitData {
 		}
 		final List<War3ID> structuresBuilt = unitTypeInstance.getStructuresBuilt();
 		if (!structuresBuilt.isEmpty()) {
-			switch (unitTypeInstance.getRace()) {
-			case ORC:
-				unit.add(simulation, new CAbilityOrcBuild(handleIdAllocator.createId(), structuresBuilt));
-				break;
-			case HUMAN:
-				unit.add(simulation, new CAbilityHumanBuild(handleIdAllocator.createId(), structuresBuilt));
-				break;
-			case UNDEAD:
-				unit.add(simulation, new CAbilityUndeadBuild(handleIdAllocator.createId(), structuresBuilt));
-				break;
-			case NIGHTELF:
-				unit.add(simulation, new CAbilityNightElfBuild(handleIdAllocator.createId(), structuresBuilt));
-				break;
-			case NAGA:
-				unit.add(simulation, new CAbilityNagaBuild(handleIdAllocator.createId(), structuresBuilt));
-				break;
-			case CREEPS:
-			case CRITTERS:
-			case DEMON:
-			case OTHER:
-				unit.add(simulation, new CAbilityOrcBuild(handleIdAllocator.createId(), structuresBuilt));
-				break;
+						{
+				final Object _sw109 = unitTypeInstance.getRace();
+					if ((((Enum<?>) _sw109).name().equals("ORC"))) {
+
+										unit.add(simulation, new CAbilityOrcBuild(handleIdAllocator.createId(), structuresBuilt));
+
+
+					}
+					else if ((((Enum<?>) _sw109).name().equals("HUMAN"))) {
+
+										unit.add(simulation, new CAbilityHumanBuild(handleIdAllocator.createId(), structuresBuilt));
+
+
+					}
+					else if ((((Enum<?>) _sw109).name().equals("UNDEAD"))) {
+
+										unit.add(simulation, new CAbilityUndeadBuild(handleIdAllocator.createId(), structuresBuilt));
+
+
+					}
+					else if ((((Enum<?>) _sw109).name().equals("NIGHTELF"))) {
+
+										unit.add(simulation, new CAbilityNightElfBuild(handleIdAllocator.createId(), structuresBuilt));
+
+
+					}
+					else if ((((Enum<?>) _sw109).name().equals("NAGA"))) {
+
+										unit.add(simulation, new CAbilityNagaBuild(handleIdAllocator.createId(), structuresBuilt));
+
+
+					}
+					else if ((((Enum<?>) _sw109).name().equals("CREEPS")) || (((Enum<?>) _sw109).name().equals("CRITTERS")) || (((Enum<?>) _sw109).name().equals("DEMON")) || (((Enum<?>) _sw109).name().equals("OTHER"))) {
+
+										unit.add(simulation, new CAbilityOrcBuild(handleIdAllocator.createId(), structuresBuilt));
+
+
+					}
 			}
 		}
 		final List<War3ID> unitsTrained = unitTypeInstance.getUnitsTrained();
@@ -415,28 +431,44 @@ public class CUnitData {
 		}
 		final List<War3ID> structuresBuilt = unitTypeInstance.getStructuresBuilt();
 		if (!structuresBuilt.isEmpty()) {
-			switch (unitTypeInstance.getRace()) {
-			case ORC:
-				unit.add(simulation, new CAbilityOrcBuild(handleIdAllocator.createId(), structuresBuilt));
-				break;
-			case HUMAN:
-				unit.add(simulation, new CAbilityHumanBuild(handleIdAllocator.createId(), structuresBuilt));
-				break;
-			case UNDEAD:
-				unit.add(simulation, new CAbilityUndeadBuild(handleIdAllocator.createId(), structuresBuilt));
-				break;
-			case NIGHTELF:
-				unit.add(simulation, new CAbilityNightElfBuild(handleIdAllocator.createId(), structuresBuilt));
-				break;
-			case NAGA:
-				unit.add(simulation, new CAbilityNagaBuild(handleIdAllocator.createId(), structuresBuilt));
-				break;
-			case CREEPS:
-			case CRITTERS:
-			case DEMON:
-			case OTHER:
-				unit.add(simulation, new CAbilityOrcBuild(handleIdAllocator.createId(), structuresBuilt));
-				break;
+						{
+				final Object _sw108 = unitTypeInstance.getRace();
+					if ((((Enum<?>) _sw108).name().equals("ORC"))) {
+
+										unit.add(simulation, new CAbilityOrcBuild(handleIdAllocator.createId(), structuresBuilt));
+
+
+					}
+					else if ((((Enum<?>) _sw108).name().equals("HUMAN"))) {
+
+										unit.add(simulation, new CAbilityHumanBuild(handleIdAllocator.createId(), structuresBuilt));
+
+
+					}
+					else if ((((Enum<?>) _sw108).name().equals("UNDEAD"))) {
+
+										unit.add(simulation, new CAbilityUndeadBuild(handleIdAllocator.createId(), structuresBuilt));
+
+
+					}
+					else if ((((Enum<?>) _sw108).name().equals("NIGHTELF"))) {
+
+										unit.add(simulation, new CAbilityNightElfBuild(handleIdAllocator.createId(), structuresBuilt));
+
+
+					}
+					else if ((((Enum<?>) _sw108).name().equals("NAGA"))) {
+
+										unit.add(simulation, new CAbilityNagaBuild(handleIdAllocator.createId(), structuresBuilt));
+
+
+					}
+					else if ((((Enum<?>) _sw108).name().equals("CREEPS")) || (((Enum<?>) _sw108).name().equals("CRITTERS")) || (((Enum<?>) _sw108).name().equals("DEMON")) || (((Enum<?>) _sw108).name().equals("OTHER"))) {
+
+										unit.add(simulation, new CAbilityOrcBuild(handleIdAllocator.createId(), structuresBuilt));
+
+
+					}
 			}
 		}
 		final List<War3ID> unitsTrained = unitTypeInstance.getUnitsTrained();
@@ -913,46 +945,70 @@ public class CUnitData {
 			final float rangeMotionBuffer, final boolean showUI, final EnumSet<CTargetType> targetsAllowed,
 			final String weaponSound, final CWeaponType weaponType) {
 		final CUnitAttack attack;
-		switch (weaponType) {
-		case MISSILE:
-			attack = new CUnitAttackMissile(animationBackswingPoint, animationDamagePoint, attackType, cooldownTime,
-					damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range, rangeMotionBuffer, showUI,
-					targetsAllowed, weaponSound, weaponType, projectileArc, projectileArt, projectileHomingEnabled,
-					projectileSpeed);
-			break;
-		case MBOUNCE:
-			attack = new CUnitAttackMissileBounce(animationBackswingPoint, animationDamagePoint, attackType,
-					cooldownTime, damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range,
-					rangeMotionBuffer, showUI, targetsAllowed, weaponSound, weaponType, projectileArc, projectileArt,
-					projectileHomingEnabled, projectileSpeed, damageLossFactor, maximumNumberOfTargets,
-					areaOfEffectFullDamage, areaOfEffectTargets);
-			break;
-		case MSPLASH:
-		case ARTILLERY:
-			attack = new CUnitAttackMissileSplash(animationBackswingPoint, animationDamagePoint, attackType,
-					cooldownTime, damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range,
-					rangeMotionBuffer, showUI, targetsAllowed, weaponSound, weaponType, projectileArc, projectileArt,
-					projectileHomingEnabled, projectileSpeed, areaOfEffectFullDamage, areaOfEffectMediumDamage,
-					areaOfEffectSmallDamage, areaOfEffectTargets, damageFactorMedium, damageFactorSmall);
-			break;
-		case MLINE:
-		case ALINE:
-			attack = new CUnitAttackMissileLine(animationBackswingPoint, animationDamagePoint, attackType, cooldownTime,
-					damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range, rangeMotionBuffer, showUI,
-					targetsAllowed, weaponSound, weaponType, projectileArc, projectileArt, projectileHomingEnabled,
-					projectileSpeed, damageSpillDistance, damageSpillRadius);
-			break;
-		case INSTANT:
-			attack = new CUnitAttackInstant(animationBackswingPoint, animationDamagePoint, attackType, cooldownTime,
-					damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range, rangeMotionBuffer, showUI,
-					targetsAllowed, weaponSound, weaponType, projectileArt);
-			break;
-		default:
-		case NORMAL:
-			attack = new CUnitAttackNormal(animationBackswingPoint, animationDamagePoint, attackType, cooldownTime,
-					damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range, rangeMotionBuffer, showUI,
-					targetsAllowed, weaponSound, weaponType);
-			break;
+				{
+			final Object _sw107 = weaponType;
+				if ((((Enum<?>) _sw107).name().equals("MISSILE"))) {
+
+								attack = new CUnitAttackMissile(animationBackswingPoint, animationDamagePoint, attackType, cooldownTime,
+										damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range, rangeMotionBuffer, showUI,
+										targetsAllowed, weaponSound, weaponType, projectileArc, projectileArt, projectileHomingEnabled,
+										projectileSpeed);
+
+
+				}
+				else if ((((Enum<?>) _sw107).name().equals("MBOUNCE"))) {
+
+								attack = new CUnitAttackMissileBounce(animationBackswingPoint, animationDamagePoint, attackType,
+										cooldownTime, damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range,
+										rangeMotionBuffer, showUI, targetsAllowed, weaponSound, weaponType, projectileArc, projectileArt,
+										projectileHomingEnabled, projectileSpeed, damageLossFactor, maximumNumberOfTargets,
+										areaOfEffectFullDamage, areaOfEffectTargets);
+
+
+				}
+				else if ((((Enum<?>) _sw107).name().equals("MSPLASH")) || (((Enum<?>) _sw107).name().equals("ARTILLERY"))) {
+
+								attack = new CUnitAttackMissileSplash(animationBackswingPoint, animationDamagePoint, attackType,
+										cooldownTime, damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range,
+										rangeMotionBuffer, showUI, targetsAllowed, weaponSound, weaponType, projectileArc, projectileArt,
+										projectileHomingEnabled, projectileSpeed, areaOfEffectFullDamage, areaOfEffectMediumDamage,
+										areaOfEffectSmallDamage, areaOfEffectTargets, damageFactorMedium, damageFactorSmall);
+
+
+				}
+				else if ((((Enum<?>) _sw107).name().equals("MLINE")) || (((Enum<?>) _sw107).name().equals("ALINE"))) {
+
+								attack = new CUnitAttackMissileLine(animationBackswingPoint, animationDamagePoint, attackType, cooldownTime,
+										damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range, rangeMotionBuffer, showUI,
+										targetsAllowed, weaponSound, weaponType, projectileArc, projectileArt, projectileHomingEnabled,
+										projectileSpeed, damageSpillDistance, damageSpillRadius);
+
+
+				}
+				else if ((((Enum<?>) _sw107).name().equals("INSTANT"))) {
+
+								attack = new CUnitAttackInstant(animationBackswingPoint, animationDamagePoint, attackType, cooldownTime,
+										damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range, rangeMotionBuffer, showUI,
+										targetsAllowed, weaponSound, weaponType, projectileArt);
+
+
+				}
+				else if ((((Enum<?>) _sw107).name().equals("NORMAL"))) {
+
+								attack = new CUnitAttackNormal(animationBackswingPoint, animationDamagePoint, attackType, cooldownTime,
+										damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range, rangeMotionBuffer, showUI,
+										targetsAllowed, weaponSound, weaponType);
+
+
+				}
+				else {
+
+								attack = new CUnitAttackNormal(animationBackswingPoint, animationDamagePoint, attackType, cooldownTime,
+										damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range, rangeMotionBuffer, showUI,
+										targetsAllowed, weaponSound, weaponType);
+
+
+				}
 		}
 		return attack;
 	}

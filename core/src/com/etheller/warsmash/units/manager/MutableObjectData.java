@@ -752,42 +752,64 @@ public final class MutableObjectData {
 				}
 			}
 			String suf = "";
-			switch (MutableObjectData.this.worldEditorDataType) {
-			case ABILITIES:
-				suf = getFieldAsString(ABIL_EDITOR_SUFFIX, 0);
-				break;
-			case BUFFS_EFFECTS:
-				final String editorName = getFieldAsString(BUFF_EDITOR_NAME, 0);
-				if (!nameKnown && (editorName.length() > 1)) {
-					name = editorName;
-					nameKnown = true;
-				}
-				final String buffTip = getFieldAsString(BUFF_BUFFTIP, 0);
-				if (!nameKnown && (buffTip.length() > 1)) {
-					name = buffTip;
-					nameKnown = true;
-				}
-				suf = getFieldAsString(BUFF_EDITOR_SUFFIX, 0);
-				break;
-			case DESTRUCTIBLES:
-				suf = getFieldAsString(DESTRUCTABLE_EDITOR_SUFFIX, 0);
-				break;
-			case DOODADS:
-				break;
-			case ITEM:
-				break;
-			case UNITS:
-				if (getFieldAsBoolean(UNIT_CAMPAIGN, 0) && Character.isUpperCase(getAlias().charAt(0))) {
-					name = getFieldAsString(HERO_PROPER_NAMES, 0);
-					if (name.contains(",")) {
-						name = name.split(",")[0];
+						{
+				final Object _sw30 = MutableObjectData.this.worldEditorDataType;
+					if ((((Enum<?>) _sw30).name().equals("ABILITIES"))) {
+
+										suf = getFieldAsString(ABIL_EDITOR_SUFFIX, 0);
+
+
 					}
-				}
-				suf = getFieldAsString(UNIT_EDITOR_SUFFIX, 0);
-				break;
-			case UPGRADES:
-				suf = getFieldAsString(UPGRADE_EDITOR_SUFFIX, 1);
-				break;
+					else if ((((Enum<?>) _sw30).name().equals("BUFFS_EFFECTS"))) {
+
+										final String editorName = getFieldAsString(BUFF_EDITOR_NAME, 0);
+										if (!nameKnown && (editorName.length() > 1)) {
+											name = editorName;
+											nameKnown = true;
+										}
+										final String buffTip = getFieldAsString(BUFF_BUFFTIP, 0);
+										if (!nameKnown && (buffTip.length() > 1)) {
+											name = buffTip;
+											nameKnown = true;
+										}
+										suf = getFieldAsString(BUFF_EDITOR_SUFFIX, 0);
+
+
+					}
+					else if ((((Enum<?>) _sw30).name().equals("DESTRUCTIBLES"))) {
+
+										suf = getFieldAsString(DESTRUCTABLE_EDITOR_SUFFIX, 0);
+
+
+					}
+					else if ((((Enum<?>) _sw30).name().equals("DOODADS"))) {
+
+
+
+					}
+					else if ((((Enum<?>) _sw30).name().equals("ITEM"))) {
+
+
+
+					}
+					else if ((((Enum<?>) _sw30).name().equals("UNITS"))) {
+
+										if (getFieldAsBoolean(UNIT_CAMPAIGN, 0) && Character.isUpperCase(getAlias().charAt(0))) {
+											name = getFieldAsString(HERO_PROPER_NAMES, 0);
+											if (name.contains(",")) {
+												name = name.split(",")[0];
+											}
+										}
+										suf = getFieldAsString(UNIT_EDITOR_SUFFIX, 0);
+
+
+					}
+					else if ((((Enum<?>) _sw30).name().equals("UPGRADES"))) {
+
+										suf = getFieldAsString(UPGRADE_EDITOR_SUFFIX, 1);
+
+
+					}
 			}
 			if (nameKnown/* && name.startsWith("WESTRING") */) {
 				if (!name.contains(" ")) {

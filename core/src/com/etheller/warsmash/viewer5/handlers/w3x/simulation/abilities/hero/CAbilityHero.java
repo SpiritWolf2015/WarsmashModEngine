@@ -343,14 +343,28 @@ public class CAbilityHero extends AbstractCAbility {
 	}
 
 	private HeroStatValue getStat(final CPrimaryAttribute attribute) {
-		switch (attribute) {
-		case AGILITY:
-			return this.agility;
-		case INTELLIGENCE:
-			return this.intelligence;
-		default:
-		case STRENGTH:
-			return this.strength;
+				{
+			final Object _sw89 = attribute;
+				if ((((Enum<?>) _sw89).name().equals("AGILITY"))) {
+
+								return this.agility;
+
+				}
+				else if ((((Enum<?>) _sw89).name().equals("INTELLIGENCE"))) {
+
+								return this.intelligence;
+
+				}
+				else if ((((Enum<?>) _sw89).name().equals("STRENGTH"))) {
+
+								return this.strength;
+
+				}
+				else {
+
+								return this.strength;
+
+				}
 		}
 	}
 

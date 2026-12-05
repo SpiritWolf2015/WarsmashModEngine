@@ -2210,22 +2210,38 @@ public class Jass2 {
 					(arguments, globalScope, triggerScope) -> {
 						final int whichMargin = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						final Rectangle playableMapArea = war3MapViewer.terrain.getPlayableMapArea();
-						switch (whichMargin) {
-						case 0:// CAMERA_MARGIN_LEFT
-							return RealJassValue
-									.of(war3MapViewer.terrain.getDefaultCameraBounds()[0] - playableMapArea.x);
-						case 1:// CAMERA_MARGIN_RIGHT
-							return RealJassValue.of((playableMapArea.x + playableMapArea.width)
-									- war3MapViewer.terrain.getDefaultCameraBounds()[2]);
-						case 2:// CAMERA_MARGIN_TOP
-							return RealJassValue.of((playableMapArea.y + playableMapArea.height)
-									- war3MapViewer.terrain.getDefaultCameraBounds()[3]);
-						case 3:// CAMERA_MARGIN_BOTTOM
-							return RealJassValue
-									.of(war3MapViewer.terrain.getDefaultCameraBounds()[1] - playableMapArea.y);
-						default:
-							throw new IllegalArgumentException(
-									"Must input one of these constants: [CAMERA_MARGIN_LEFT, CAMERA_MARGIN_RIGHT, CAMERA_MARGIN_TOP, CAMERA_MARGIN_BOTTOM]");
+												{
+							final Object _sw18 = whichMargin;
+								if ((((Number) _sw18).intValue() == 0)) {
+									// CAMERA_MARGIN_LEFT
+																return RealJassValue
+																		.of(war3MapViewer.terrain.getDefaultCameraBounds()[0] - playableMapArea.x);
+
+								}
+								else if ((((Number) _sw18).intValue() == 1)) {
+									// CAMERA_MARGIN_RIGHT
+																return RealJassValue.of((playableMapArea.x + playableMapArea.width)
+																		- war3MapViewer.terrain.getDefaultCameraBounds()[2]);
+
+								}
+								else if ((((Number) _sw18).intValue() == 2)) {
+									// CAMERA_MARGIN_TOP
+																return RealJassValue.of((playableMapArea.y + playableMapArea.height)
+																		- war3MapViewer.terrain.getDefaultCameraBounds()[3]);
+
+								}
+								else if ((((Number) _sw18).intValue() == 3)) {
+									// CAMERA_MARGIN_BOTTOM
+																return RealJassValue
+																		.of(war3MapViewer.terrain.getDefaultCameraBounds()[1] - playableMapArea.y);
+
+								}
+								else {
+
+																throw new IllegalArgumentException(
+																		"Must input one of these constants: [CAMERA_MARGIN_LEFT, CAMERA_MARGIN_RIGHT, CAMERA_MARGIN_TOP, CAMERA_MARGIN_BOTTOM]");
+
+								}
 						}
 					});
 			jassProgramVisitor.getJassNativeManager().createNative("GetCameraBoundMinX",
@@ -2312,19 +2328,26 @@ public class Jass2 {
 			jassProgramVisitor.getJassNativeManager().createNative("GetFloatGameState",
 					(arguments, globalScope, triggerScope) -> {
 						final CGameState gameState = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						switch (gameState) {
-						case TIME_OF_DAY:
-							return RealJassValue.of(CommonEnvironment.this.simulation.getGameTimeOfDay());
+												{
+							final Object _sw17 = gameState;
+								if ((((Enum<?>) _sw17).name().equals("TIME_OF_DAY"))) {
+
+																return RealJassValue.of(CommonEnvironment.this.simulation.getGameTimeOfDay());
+
+								}
 						}
 						throw new IllegalArgumentException("Not a float game state: " + gameState);
 					});
 			jassProgramVisitor.getJassNativeManager().createNative("GetIntegerGameState",
 					(arguments, globalScope, triggerScope) -> {
 						final CGameState gameState = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						switch (gameState) {
-						case DISCONNECTED:
-						case DIVINE_INTERVENTION:
-							return IntegerJassValue.of(0); // TODO
+												{
+							final Object _sw16 = gameState;
+								if ((((Enum<?>) _sw16).name().equals("DISCONNECTED")) || (((Enum<?>) _sw16).name().equals("DIVINE_INTERVENTION"))) {
+
+																return IntegerJassValue.of(0); // TODO
+
+								}
 						}
 						throw new IllegalArgumentException("Not an integer game state: " + gameState);
 					});
@@ -2332,10 +2355,14 @@ public class Jass2 {
 					(arguments, globalScope, triggerScope) -> {
 						final CGameState gameState = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						final float value = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						switch (gameState) {
-						case TIME_OF_DAY:
-							CommonEnvironment.this.simulation.setGameTimeOfDay(value);
-							return null;
+												{
+							final Object _sw15 = gameState;
+								if ((((Enum<?>) _sw15).name().equals("TIME_OF_DAY"))) {
+
+																CommonEnvironment.this.simulation.setGameTimeOfDay(value);
+																return null;
+
+								}
 						}
 						throw new IllegalArgumentException("Not a float game state: " + gameState);
 					});
@@ -8468,33 +8495,49 @@ public class Jass2 {
 							if ((harv != null) && (harv.getCarriedResourceType() != null)
 									&& (harv.getCarriedResourceAmount() > 0)) {
 								final CPlayer pl = this.simulation.getPlayer(targetUnit.getPlayerIndex());
-								switch (harv.getCarriedResourceType()) {
-								case FOOD:
-									// This might be a bad idea? Not sure it will ever matter
-									pl.setFoodCap(Math.min(pl.getFoodCap() + harv.getCarriedResourceAmount(),
-											pl.getFoodCapCeiling()));
-									this.simulation.unitGainResourceEvent(targetUnit, pl.getId(),
-											harv.getCarriedResourceType(), harv.getCarriedResourceAmount());
-									harv.setCarriedResources(ResourceType.FOOD, 0);
-									break;
-								case GOLD:
-									pl.addGold(harv.getCarriedResourceAmount());
-									this.simulation.unitGainResourceEvent(targetUnit, pl.getId(),
-											harv.getCarriedResourceType(), harv.getCarriedResourceAmount());
-									harv.setCarriedResources(ResourceType.GOLD, 0);
-									break;
-								case LUMBER:
-									pl.addLumber(harv.getCarriedResourceAmount());
-									this.simulation.unitGainResourceEvent(targetUnit, pl.getId(),
-											harv.getCarriedResourceType(), harv.getCarriedResourceAmount());
-									harv.setCarriedResources(ResourceType.LUMBER, 0);
-									break;
-								case MANA:
-									// ??
-									break;
-								default:
-									break;
+																{
+									final Object _sw14 = harv.getCarriedResourceType();
+										if ((((Enum<?>) _sw14).name().equals("FOOD"))) {
 
+																				// This might be a bad idea? Not sure it will ever matter
+																				pl.setFoodCap(Math.min(pl.getFoodCap() + harv.getCarriedResourceAmount(),
+																						pl.getFoodCapCeiling()));
+																				this.simulation.unitGainResourceEvent(targetUnit, pl.getId(),
+																						harv.getCarriedResourceType(), harv.getCarriedResourceAmount());
+																				harv.setCarriedResources(ResourceType.FOOD, 0);
+
+
+										}
+										else if ((((Enum<?>) _sw14).name().equals("GOLD"))) {
+
+																				pl.addGold(harv.getCarriedResourceAmount());
+																				this.simulation.unitGainResourceEvent(targetUnit, pl.getId(),
+																						harv.getCarriedResourceType(), harv.getCarriedResourceAmount());
+																				harv.setCarriedResources(ResourceType.GOLD, 0);
+
+
+										}
+										else if ((((Enum<?>) _sw14).name().equals("LUMBER"))) {
+
+																				pl.addLumber(harv.getCarriedResourceAmount());
+																				this.simulation.unitGainResourceEvent(targetUnit, pl.getId(),
+																						harv.getCarriedResourceType(), harv.getCarriedResourceAmount());
+																				harv.setCarriedResources(ResourceType.LUMBER, 0);
+
+
+										}
+										else if ((((Enum<?>) _sw14).name().equals("MANA"))) {
+
+																				// ??
+
+
+										}
+										else {
+
+
+
+
+										}
 								}
 							}
 						}

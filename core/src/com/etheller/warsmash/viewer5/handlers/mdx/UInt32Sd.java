@@ -28,21 +28,34 @@ public class UInt32Sd extends Sd<long[]> {
 			final int start, final int end, final float t) {
 		final long startValue = values[start][0];
 
-		switch (this.interpolationType) {
-		case 0:
-			out[0] = startValue;
-			break;
-		case 1:
-			out[0] = (long) RenderMathUtils.lerp(startValue, values[end][0], t);
-			break;
-		case 2:
-			out[0] = (long) RenderMathUtils.hermite(startValue, (start < outTans.length) ? outTans[start][0] : 0,
-					(start < inTans.length) ? inTans[end][0] : 0, values[end][0], t);
-			break;
-		case 3:
-			out[0] = (long) RenderMathUtils.bezier(startValue, (start < outTans.length) ? outTans[start][0] : 0,
-					(start < inTans.length) ? inTans[end][0] : 0, values[end][0], t);
-			break;
+				{
+			final Object _sw43 = this.interpolationType;
+				if ((((Number) _sw43).intValue() == 0)) {
+
+								out[0] = startValue;
+
+
+				}
+				else if ((((Number) _sw43).intValue() == 1)) {
+
+								out[0] = (long) RenderMathUtils.lerp(startValue, values[end][0], t);
+
+
+				}
+				else if ((((Number) _sw43).intValue() == 2)) {
+
+								out[0] = (long) RenderMathUtils.hermite(startValue, (start < outTans.length) ? outTans[start][0] : 0,
+										(start < inTans.length) ? inTans[end][0] : 0, values[end][0], t);
+
+
+				}
+				else if ((((Number) _sw43).intValue() == 3)) {
+
+								out[0] = (long) RenderMathUtils.bezier(startValue, (start < outTans.length) ? outTans[start][0] : 0,
+										(start < inTans.length) ? inTans[end][0] : 0, values[end][0], t);
+
+
+				}
 		}
 
 	}

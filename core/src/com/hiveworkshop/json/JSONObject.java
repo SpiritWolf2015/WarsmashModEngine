@@ -223,14 +223,24 @@ public class JSONObject {
         }
         for (;;) {
             c = x.nextClean();
-            switch (c) {
-            case 0:
-                throw x.syntaxError("A JSONObject text must end with '}'");
-            case '}':
-                return;
-            default:
-                x.back();
-                key = x.nextValue().toString();
+                        {
+            	final Object _sw137 = c;
+            		if ((((Character) _sw137) == 0)) {
+
+            			                throw x.syntaxError("A JSONObject text must end with '}'");
+
+            		}
+            		else if ((((Character) _sw137) == '}')) {
+
+            			                return;
+
+            		}
+            		else {
+
+            			                x.back();
+            			                key = x.nextValue().toString();
+
+            		}
             }
 
             // The key is followed by ':'.
@@ -257,18 +267,27 @@ public class JSONObject {
 
             // Pairs are separated by ','.
 
-            switch (x.nextClean()) {
-            case ';':
-            case ',':
-                if (x.nextClean() == '}') {
-                    return;
-                }
-                x.back();
-                break;
-            case '}':
-                return;
-            default:
-                throw x.syntaxError("Expected a ',' or '}'");
+                        {
+            	final Object _sw136 = x.nextClean();
+            		if ((((Character) _sw136) == ';') || (((Character) _sw136) == ',')) {
+
+            			                if (x.nextClean() == '}') {
+            			                    return;
+            			                }
+            			                x.back();
+
+
+            		}
+            		else if ((((Character) _sw136) == '}')) {
+
+            			                return;
+
+            		}
+            		else {
+
+            			                throw x.syntaxError("Expected a ',' or '}'");
+
+            		}
             }
         }
     }
@@ -1958,43 +1977,67 @@ public class JSONObject {
         for (i = 0; i < len; i += 1) {
             b = c;
             c = string.charAt(i);
-            switch (c) {
-            case '\\':
-            case '"':
-                w.write('\\');
-                w.write(c);
-                break;
-            case '/':
-                if (b == '<') {
-                    w.write('\\');
-                }
-                w.write(c);
-                break;
-            case '\b':
-                w.write("\\b");
-                break;
-            case '\t':
-                w.write("\\t");
-                break;
-            case '\n':
-                w.write("\\n");
-                break;
-            case '\f':
-                w.write("\\f");
-                break;
-            case '\r':
-                w.write("\\r");
-                break;
-            default:
-                if (c < ' ' || (c >= '\u0080' && c < '\u00a0')
-                        || (c >= '\u2000' && c < '\u2100')) {
-                    w.write("\\u");
-                    hhhh = Integer.toHexString(c);
-                    w.write("0000", 0, 4 - hhhh.length());
-                    w.write(hhhh);
-                } else {
-                    w.write(c);
-                }
+                        {
+            	final Object _sw135 = c;
+            		if ((((Character) _sw135) == '\\') || (((Character) _sw135) == '"')) {
+
+            			                w.write('\\');
+            			                w.write(c);
+
+
+            		}
+            		else if ((((Character) _sw135) == '/')) {
+
+            			                if (b == '<') {
+            			                    w.write('\\');
+            			                }
+            			                w.write(c);
+
+
+            		}
+            		else if ((((Character) _sw135) == '\b')) {
+
+            			                w.write("\\b");
+
+
+            		}
+            		else if ((((Character) _sw135) == '\t')) {
+
+            			                w.write("\\t");
+
+
+            		}
+            		else if ((((Character) _sw135) == '\n')) {
+
+            			                w.write("\\n");
+
+
+            		}
+            		else if ((((Character) _sw135) == '\f')) {
+
+            			                w.write("\\f");
+
+
+            		}
+            		else if ((((Character) _sw135) == '\r')) {
+
+            			                w.write("\\r");
+
+
+            		}
+            		else {
+
+            			                if (c < ' ' || (c >= '\u0080' && c < '\u00a0')
+            			                        || (c >= '\u2000' && c < '\u2100')) {
+            			                    w.write("\\u");
+            			                    hhhh = Integer.toHexString(c);
+            			                    w.write("0000", 0, 4 - hhhh.length());
+            			                    w.write(hhhh);
+            			                } else {
+            			                    w.write(c);
+            			                }
+
+            		}
             }
         }
         w.write('"');

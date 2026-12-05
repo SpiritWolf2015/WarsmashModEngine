@@ -1369,25 +1369,35 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 			final SplatModel model = new SplatModel(Gdx.gl30, (Texture) load(filePath, PathSolver.DEFAULT, null),
 					locations.locations, this.terrain.centerOffset, locations.unitMapping, true, false, true,
 					locations.aboveWater);
-			switch (allyKey) {
-			case "e:":
-				model.color[0] = this.selectionCircleColorEnemy.r;
-				model.color[1] = this.selectionCircleColorEnemy.g;
-				model.color[2] = this.selectionCircleColorEnemy.b;
-				model.color[3] = this.selectionCircleColorEnemy.a;
-				break;
-			case "f:":
-				model.color[0] = this.selectionCircleColorFriend.r;
-				model.color[1] = this.selectionCircleColorFriend.g;
-				model.color[2] = this.selectionCircleColorFriend.b;
-				model.color[3] = this.selectionCircleColorFriend.a;
-				break;
-			default:
-				model.color[0] = this.selectionCircleColorNeutral.r;
-				model.color[1] = this.selectionCircleColorNeutral.g;
-				model.color[2] = this.selectionCircleColorNeutral.b;
-				model.color[3] = this.selectionCircleColorNeutral.a;
-				break;
+						{
+				final Object _sw51 = allyKey;
+					if (("e:".equals(_sw51))) {
+
+										model.color[0] = this.selectionCircleColorEnemy.r;
+										model.color[1] = this.selectionCircleColorEnemy.g;
+										model.color[2] = this.selectionCircleColorEnemy.b;
+										model.color[3] = this.selectionCircleColorEnemy.a;
+
+
+					}
+					else if (("f:".equals(_sw51))) {
+
+										model.color[0] = this.selectionCircleColorFriend.r;
+										model.color[1] = this.selectionCircleColorFriend.g;
+										model.color[2] = this.selectionCircleColorFriend.b;
+										model.color[3] = this.selectionCircleColorFriend.a;
+
+
+					}
+					else {
+
+										model.color[0] = this.selectionCircleColorNeutral.r;
+										model.color[1] = this.selectionCircleColorNeutral.g;
+										model.color[2] = this.selectionCircleColorNeutral.b;
+										model.color[3] = this.selectionCircleColorNeutral.a;
+
+
+					}
 			}
 			this.terrain.addSplatBatchModel("selection:" + path, model);
 			this.selectedSplatModelKeys.add("selection:" + path);
@@ -1487,25 +1497,35 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 			final SplatModel model = new SplatModel(Gdx.gl30, (Texture) load(filePath, PathSolver.DEFAULT, null),
 					locations.locations, this.terrain.centerOffset, locations.unitMapping, true, false, true,
 					locations.aboveWater);
-			switch (allyKey) {
-			case "e:":
-				model.color[0] = this.selectionCircleColorEnemy.r;
-				model.color[1] = this.selectionCircleColorEnemy.g;
-				model.color[2] = this.selectionCircleColorEnemy.b;
-				model.color[3] = this.selectionCircleColorEnemy.a * 0.5f;
-				break;
-			case "f:":
-				model.color[0] = this.selectionCircleColorFriend.r;
-				model.color[1] = this.selectionCircleColorFriend.g;
-				model.color[2] = this.selectionCircleColorFriend.b;
-				model.color[3] = this.selectionCircleColorFriend.a * 0.5f;
-				break;
-			default:
-				model.color[0] = this.selectionCircleColorNeutral.r;
-				model.color[1] = this.selectionCircleColorNeutral.g;
-				model.color[2] = this.selectionCircleColorNeutral.b;
-				model.color[3] = this.selectionCircleColorNeutral.a * 0.5f;
-				break;
+						{
+				final Object _sw50 = allyKey;
+					if (("e:".equals(_sw50))) {
+
+										model.color[0] = this.selectionCircleColorEnemy.r;
+										model.color[1] = this.selectionCircleColorEnemy.g;
+										model.color[2] = this.selectionCircleColorEnemy.b;
+										model.color[3] = this.selectionCircleColorEnemy.a * 0.5f;
+
+
+					}
+					else if (("f:".equals(_sw50))) {
+
+										model.color[0] = this.selectionCircleColorFriend.r;
+										model.color[1] = this.selectionCircleColorFriend.g;
+										model.color[2] = this.selectionCircleColorFriend.b;
+										model.color[3] = this.selectionCircleColorFriend.a * 0.5f;
+
+
+					}
+					else {
+
+										model.color[0] = this.selectionCircleColorNeutral.r;
+										model.color[1] = this.selectionCircleColorNeutral.g;
+										model.color[2] = this.selectionCircleColorNeutral.b;
+										model.color[3] = this.selectionCircleColorNeutral.a * 0.5f;
+
+
+					}
 			}
 			this.mouseHighlightSplatModelKeys.add("mouseover:" + path);
 			this.terrain.addSplatBatchModel("mouseover:" + path, model);
@@ -1997,47 +2017,85 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 		final AbilityUI abilityUI = War3MapViewer.this.abilityDataUI.getUI(alias);
 		List<EffectAttachmentUI> effectAttachmentUI = null;
 		if (abilityUI != null) {
-			switch (effectType) {
-			case EFFECT:
-				effectAttachmentUI = abilityUI.getEffectArt();
-				break;
-			case TARGET:
-				effectAttachmentUI = abilityUI.getTargetArt();
-				break;
-			case CASTER:
-				effectAttachmentUI = abilityUI.getCasterArt();
-				break;
-			case SPECIAL:
-				effectAttachmentUI = abilityUI.getSpecialArt();
-				break;
-			case AREA_EFFECT:
-				effectAttachmentUI = abilityUI.getAreaEffectArt();
-				break;
-			case MISSILE:
-				effectAttachmentUI = new ArrayList<>(abilityUI.getMissileArt());
-				break;
-			default:
-				throw new IllegalArgumentException("Unsupported effect type: " + effectType);
+						{
+				final Object _sw49 = effectType;
+					if ((((Enum<?>) _sw49).name().equals("EFFECT"))) {
+
+										effectAttachmentUI = abilityUI.getEffectArt();
+
+
+					}
+					else if ((((Enum<?>) _sw49).name().equals("TARGET"))) {
+
+										effectAttachmentUI = abilityUI.getTargetArt();
+
+
+					}
+					else if ((((Enum<?>) _sw49).name().equals("CASTER"))) {
+
+										effectAttachmentUI = abilityUI.getCasterArt();
+
+
+					}
+					else if ((((Enum<?>) _sw49).name().equals("SPECIAL"))) {
+
+										effectAttachmentUI = abilityUI.getSpecialArt();
+
+
+					}
+					else if ((((Enum<?>) _sw49).name().equals("AREA_EFFECT"))) {
+
+										effectAttachmentUI = abilityUI.getAreaEffectArt();
+
+
+					}
+					else if ((((Enum<?>) _sw49).name().equals("MISSILE"))) {
+
+										effectAttachmentUI = new ArrayList<>(abilityUI.getMissileArt());
+
+
+					}
+					else {
+
+										throw new IllegalArgumentException("Unsupported effect type: " + effectType);
+
+					}
 			}
 		}
 		else {
 			final BuffUI buffUI = War3MapViewer.this.abilityDataUI.getBuffUI(alias);
 			if (buffUI != null) {
-				switch (effectType) {
-				case EFFECT:
-					effectAttachmentUI = buffUI.getEffectArt();
-					break;
-				case TARGET:
-					effectAttachmentUI = buffUI.getTargetArt();
-					break;
-				case SPECIAL:
-					effectAttachmentUI = buffUI.getSpecialArt();
-					break;
-				case MISSILE:
-					effectAttachmentUI = buffUI.getMissileArt();
-					break;
-				default:
-					throw new IllegalArgumentException("Unsupported effect type: " + effectType);
+								{
+					final Object _sw48 = effectType;
+						if ((((Enum<?>) _sw48).name().equals("EFFECT"))) {
+
+												effectAttachmentUI = buffUI.getEffectArt();
+
+
+						}
+						else if ((((Enum<?>) _sw48).name().equals("TARGET"))) {
+
+												effectAttachmentUI = buffUI.getTargetArt();
+
+
+						}
+						else if ((((Enum<?>) _sw48).name().equals("SPECIAL"))) {
+
+												effectAttachmentUI = buffUI.getSpecialArt();
+
+
+						}
+						else if ((((Enum<?>) _sw48).name().equals("MISSILE"))) {
+
+												effectAttachmentUI = buffUI.getMissileArt();
+
+
+						}
+						else {
+
+												throw new IllegalArgumentException("Unsupported effect type: " + effectType);
+
+						}
 				}
 			}
 			else {
@@ -2051,47 +2109,85 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 		final AbilityUI abilityUI = War3MapViewer.this.abilityDataUI.getUI(alias);
 		EffectAttachmentUI effectAttachmentUI = null;
 		if (abilityUI != null) {
-			switch (effectType) {
-			case EFFECT:
-				effectAttachmentUI = abilityUI.getEffectArt(index);
-				break;
-			case TARGET:
-				effectAttachmentUI = abilityUI.getTargetArt(index);
-				break;
-			case CASTER:
-				effectAttachmentUI = abilityUI.getCasterArt(index);
-				break;
-			case SPECIAL:
-				effectAttachmentUI = abilityUI.getSpecialArt(index);
-				break;
-			case AREA_EFFECT:
-				effectAttachmentUI = abilityUI.getAreaEffectArt(index);
-				break;
-			case MISSILE:
-				effectAttachmentUI = abilityUI.getMissileArt(index);
-				break;
-			default:
-				throw new IllegalArgumentException("Unsupported effect type: " + effectType);
+						{
+				final Object _sw47 = effectType;
+					if ((((Enum<?>) _sw47).name().equals("EFFECT"))) {
+
+										effectAttachmentUI = abilityUI.getEffectArt(index);
+
+
+					}
+					else if ((((Enum<?>) _sw47).name().equals("TARGET"))) {
+
+										effectAttachmentUI = abilityUI.getTargetArt(index);
+
+
+					}
+					else if ((((Enum<?>) _sw47).name().equals("CASTER"))) {
+
+										effectAttachmentUI = abilityUI.getCasterArt(index);
+
+
+					}
+					else if ((((Enum<?>) _sw47).name().equals("SPECIAL"))) {
+
+										effectAttachmentUI = abilityUI.getSpecialArt(index);
+
+
+					}
+					else if ((((Enum<?>) _sw47).name().equals("AREA_EFFECT"))) {
+
+										effectAttachmentUI = abilityUI.getAreaEffectArt(index);
+
+
+					}
+					else if ((((Enum<?>) _sw47).name().equals("MISSILE"))) {
+
+										effectAttachmentUI = abilityUI.getMissileArt(index);
+
+
+					}
+					else {
+
+										throw new IllegalArgumentException("Unsupported effect type: " + effectType);
+
+					}
 			}
 		}
 		else {
 			final BuffUI buffUI = War3MapViewer.this.abilityDataUI.getBuffUI(alias);
 			if (buffUI != null) {
-				switch (effectType) {
-				case EFFECT:
-					effectAttachmentUI = buffUI.getEffectArt(index);
-					break;
-				case TARGET:
-					effectAttachmentUI = buffUI.getTargetArt(index);
-					break;
-				case SPECIAL:
-					effectAttachmentUI = buffUI.getSpecialArt(index);
-					break;
-				case MISSILE:
-					effectAttachmentUI = buffUI.getMissileArt(index);
-					break;
-				default:
-					throw new IllegalArgumentException("Unsupported effect type: " + effectType);
+								{
+					final Object _sw46 = effectType;
+						if ((((Enum<?>) _sw46).name().equals("EFFECT"))) {
+
+												effectAttachmentUI = buffUI.getEffectArt(index);
+
+
+						}
+						else if ((((Enum<?>) _sw46).name().equals("TARGET"))) {
+
+												effectAttachmentUI = buffUI.getTargetArt(index);
+
+
+						}
+						else if ((((Enum<?>) _sw46).name().equals("SPECIAL"))) {
+
+												effectAttachmentUI = buffUI.getSpecialArt(index);
+
+
+						}
+						else if ((((Enum<?>) _sw46).name().equals("MISSILE"))) {
+
+												effectAttachmentUI = buffUI.getMissileArt(index);
+
+
+						}
+						else {
+
+												throw new IllegalArgumentException("Unsupported effect type: " + effectType);
+
+						}
 				}
 			}
 			else {
@@ -3218,26 +3314,35 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 							public TextTag spawnTextTag(final CUnit unit, final TextTagConfigType configType,
 									final int displayAmount) {
 								String text;
-								switch (configType) {
-								case GOLD:
-								case GOLD_BOUNTY:
-								case LUMBER:
-								case LUMBER_BOUNTY:
-								case XP: {
-									text = "+" + displayAmount;
-									break;
-								}
-								case MISS_TEXT:
-									text = "miss!";
-									break;
-								default:
-								case MANA_BURN:
-								case CRITICAL_STRIKE:
-								case SHADOW_STRIKE:
-								case BASH: {
-									text = displayAmount + "!";
-									break;
-								}
+																{
+									final Object _sw45 = configType;
+										if ((((Enum<?>) _sw45).name().equals("GOLD")) || (((Enum<?>) _sw45).name().equals("GOLD_BOUNTY")) || (((Enum<?>) _sw45).name().equals("LUMBER")) || (((Enum<?>) _sw45).name().equals("LUMBER_BOUNTY")) || (((Enum<?>) _sw45).name().equals("XP"))) {
+											 {
+																				text = "+" + displayAmount;
+
+																			}
+
+										}
+										else if ((((Enum<?>) _sw45).name().equals("MISS_TEXT"))) {
+
+																				text = "miss!";
+
+
+										}
+										else if ((((Enum<?>) _sw45).name().equals("MANA_BURN")) || (((Enum<?>) _sw45).name().equals("CRITICAL_STRIKE")) || (((Enum<?>) _sw45).name().equals("SHADOW_STRIKE")) || (((Enum<?>) _sw45).name().equals("BASH"))) {
+											 {
+																				text = displayAmount + "!";
+
+																			}
+
+										}
+										else {
+											 {
+																				text = displayAmount + "!";
+
+																			}
+
+										}
 								}
 								return spawnTextTag(unit, configType, text);
 							}

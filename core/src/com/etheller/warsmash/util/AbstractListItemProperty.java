@@ -28,13 +28,23 @@ public abstract class AbstractListItemProperty {
     // ======== GLOBAL ========= //
 
     public static AbstractListItemProperty createFromType(String input, ListItemEnum dataType, GameUI gameUI, DataSource dataSource) {
-        switch(dataType) {
-            case ITEM_STRING:
-                return new ListItemStringProperty(input);
-            case ITEM_MAP:
-                return new ListItemMapProperty(dataType, input, gameUI, dataSource);
-            default:
-                return null;
+                {
+        	final Object _sw32 = dataType;
+        		if ((((Enum<?>) _sw32).name().equals("ITEM_STRING"))) {
+
+        			                return new ListItemStringProperty(input);
+
+        		}
+        		else if ((((Enum<?>) _sw32).name().equals("ITEM_MAP"))) {
+
+        			                return new ListItemMapProperty(dataType, input, gameUI, dataSource);
+
+        		}
+        		else {
+
+        			                return null;
+
+        		}
         }
     }
 }

@@ -60,46 +60,56 @@ public abstract class OrderedUdpCommuncation implements UdpClientListener {
 	@Override
 	public void parse(ByteBuffer readBuffer) {
 		final int messageType = readBuffer.getInt();
-		switch (messageType) {
-		case ORDERED_UDP_MESSAGE: {
-			final int serverSeqNo = readBuffer.getInt();
-			if (serverSeqNo > this.nextReceiveSeqNo) {
-				// ahead, need to queue it and request replay
-				for (int i = this.nextReceiveSeqNo; i < serverSeqNo; i++) {
-					requestReplay(i);
+				{
+			final Object _sw175 = messageType;
+			final boolean _swMatched175 = ((((Enum<?>) _sw175).name().equals("ORDERED_UDP_MESSAGE"))) || ((((Enum<?>) _sw175).name().equals("ORDERED_UDP_REPLAY_REQUEST")));
+			do {
+				if (((((Enum<?>) _sw175).name().equals("ORDERED_UDP_MESSAGE")))) {
+					 {
+								final int serverSeqNo = readBuffer.getInt();
+								if (serverSeqNo > this.nextReceiveSeqNo) {
+									// ahead, need to queue it and request replay
+									for (int i = this.nextReceiveSeqNo; i < serverSeqNo; i++) {
+										requestReplay(i);
+									}
+									final ByteBuffer queuedReceivedData = ByteBuffer.allocate(readBuffer.remaining())
+											.order(ByteOrder.BIG_ENDIAN);
+									queuedReceivedData.put(readBuffer);
+									queuedReceivedData.flip();
+									this.seqNoToDataReceived.put(serverSeqNo, queuedReceivedData);
+								}
+								else if (serverSeqNo < this.nextReceiveSeqNo) {
+									// dup, ignore
+								}
+								else {
+									// exactly equal
+									do {
+										this.delegate.parse(readBuffer);
+										this.nextReceiveSeqNo++;
+									}
+									while ((readBuffer = this.seqNoToDataReceived.remove(this.nextReceiveSeqNo)) != null);
+								}
+								break;
+							}
+
 				}
-				final ByteBuffer queuedReceivedData = ByteBuffer.allocate(readBuffer.remaining())
-						.order(ByteOrder.BIG_ENDIAN);
-				queuedReceivedData.put(readBuffer);
-				queuedReceivedData.flip();
-				this.seqNoToDataReceived.put(serverSeqNo, queuedReceivedData);
-			}
-			else if (serverSeqNo < this.nextReceiveSeqNo) {
-				// dup, ignore
-			}
-			else {
-				// exactly equal
-				do {
-					this.delegate.parse(readBuffer);
-					this.nextReceiveSeqNo++;
+				if (((((Enum<?>) _sw175).name().equals("ORDERED_UDP_MESSAGE"))) || ((((Enum<?>) _sw175).name().equals("ORDERED_UDP_REPLAY_REQUEST")))) {
+
+								final int requestedSeqNo = readBuffer.getInt();
+								final ByteBuffer replayData = this.seqNoToDataSent.get(requestedSeqNo);
+								if (replayData == null) {
+									this.delegate.cantReplay(requestedSeqNo);
+								}
+								else {
+									LOGGER.error("Replay requested for packet with seqNo=" + requestedSeqNo + ", we will send it!");
+									final int position = replayData.position();
+									trySend(replayData);
+									replayData.position(position);
+								}
+								break;
+
 				}
-				while ((readBuffer = this.seqNoToDataReceived.remove(this.nextReceiveSeqNo)) != null);
-			}
-			break;
-		}
-		case ORDERED_UDP_REPLAY_REQUEST:
-			final int requestedSeqNo = readBuffer.getInt();
-			final ByteBuffer replayData = this.seqNoToDataSent.get(requestedSeqNo);
-			if (replayData == null) {
-				this.delegate.cantReplay(requestedSeqNo);
-			}
-			else {
-				LOGGER.error("Replay requested for packet with seqNo=" + requestedSeqNo + ", we will send it!");
-				final int position = replayData.position();
-				trySend(replayData);
-				replayData.position(position);
-			}
-			break;
+			} while (false);
 		}
 	}
 

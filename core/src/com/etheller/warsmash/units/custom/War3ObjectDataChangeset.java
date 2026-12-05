@@ -182,24 +182,37 @@ public final class War3ObjectDataChangeset {
 			this.kind = 'a';
 		}
 		else {
-			switch (chid.asStringValue().charAt(0)) {
-			case 'f':
-				this.kind = 'h';
-				break;
-			case 'i':
-				this.kind = 't';
-				break;
-			case 'g':
-				this.kind = 'q';
-				break;
-			case 'a':
-			case 'u':
-			case 'b':
-			case 'd':
-				this.kind = chid.asStringValue().charAt(0);
-				break;
-			default:
-				this.kind = this.expected;
+						{
+				final Object _sw29 = chid.asStringValue().charAt(0);
+					if ((((Character) _sw29) == 'f')) {
+
+										this.kind = 'h';
+
+
+					}
+					else if ((((Character) _sw29) == 'i')) {
+
+										this.kind = 't';
+
+
+					}
+					else if ((((Character) _sw29) == 'g')) {
+
+										this.kind = 'q';
+
+
+					}
+					else if ((((Character) _sw29) == 'a') || (((Character) _sw29) == 'u') || (((Character) _sw29) == 'b') || (((Character) _sw29) == 'd')) {
+
+										this.kind = chid.asStringValue().charAt(0);
+
+
+					}
+					else {
+
+										this.kind = this.expected;
+
+					}
 			}
 		}
 		return true;
@@ -215,19 +228,32 @@ public final class War3ObjectDataChangeset {
 		if (!this.detected) {
 			cmp = this.expected;
 		}
-		switch (cmp) {
-		case 'h':
-			this.nameField = field.set(0, 'f');
-			break;
-		case 't':
-			this.nameField = field.set(0, 'u');
-			break;
-		case 'q':
-			this.nameField = field.set(0, 'g');
-			break;
-		default:
-			this.nameField = field.set(0, cmp);
-			break;
+				{
+			final Object _sw28 = cmp;
+				if ((((Character) _sw28) == 'h')) {
+
+								this.nameField = field.set(0, 'f');
+
+
+				}
+				else if ((((Character) _sw28) == 't')) {
+
+								this.nameField = field.set(0, 'u');
+
+
+				}
+				else if ((((Character) _sw28) == 'q')) {
+
+								this.nameField = field.set(0, 'g');
+
+
+				}
+				else {
+
+								this.nameField = field.set(0, cmp);
+
+
+				}
 		}
 		return this.nameField;
 	}
@@ -237,12 +263,13 @@ public final class War3ObjectDataChangeset {
 		if (!this.detected) {
 			cmp = this.expected;
 		}
-		switch (cmp) {
-		case 'u':
-		case 'h':
-		case 'b':
-		case 't':
-			return false;
+				{
+			final Object _sw27 = cmp;
+				if ((((Character) _sw27) == 'u') || (((Character) _sw27) == 'h') || (((Character) _sw27) == 'b') || (((Character) _sw27) == 't')) {
+
+								return false;
+
+				}
 		}
 		return true;
 	}
@@ -361,21 +388,43 @@ public final class War3ObjectDataChangeset {
 	// '[' - '`'
 	// '{' - '~'
 	public char nextchar(final char cur) {
-		switch (cur) {
-		case '&': // skip ' because often jass parsers don't handle escaped rawcodes like '\''
-			return '(';
-		case '/': // skip digits
-			return ':';
-		case '@': // skip capital letters
-			return '['; // skip \ for the sam reason like ' ('\\')
-		case '[':
-			return ']';
-		case '_': // skip � and lower case letters (� can't be seen very well)
-			return '{';
-		case '~': // close circle and restart at !
-			return '!';
-		default:
-			return (char) ((short) cur + 1);
+				{
+			final Object _sw26 = cur;
+				if ((((Character) _sw26) == '&')) {
+					 // skip ' because often jass parsers don't handle escaped rawcodes like '\''
+								return '(';
+
+				}
+				else if ((((Character) _sw26) == '/')) {
+					 // skip digits
+								return ':';
+
+				}
+				else if ((((Character) _sw26) == '@')) {
+					 // skip capital letters
+								return '['; // skip \ for the sam reason like ' ('\\')
+
+				}
+				else if ((((Character) _sw26) == '[')) {
+
+								return ']';
+
+				}
+				else if ((((Character) _sw26) == '_')) {
+					 // skip � and lower case letters (� can't be seen very well)
+								return '{';
+
+				}
+				else if ((((Character) _sw26) == '~')) {
+					 // close circle and restart at !
+								return '!';
+
+				}
+				else {
+
+								return (char) ((short) cur + 1);
+
+				}
 		}
 	}
 
@@ -404,53 +453,66 @@ public final class War3ObjectDataChangeset {
 				War3ID oldId;
 				War3ID replacementId;
 
-				switch (collisionHandling) {
-				case CREATE_NEW_ID:
-					oldId = sourceObject.getKey();
-					// obj.cpp: get new id until we finally have one that isn't used yet, or we're
-					// out of ids
-					replacementId = getunusedid(oldId);
-					while (!((oldId.charAt(1) == '~') && (oldId.charAt(2) == '~') && (oldId.charAt(3) == '~'))
-							&& targetCustom.containsKey(replacementId)) {
-						oldId = replacementId;
-						replacementId = getunusedid(oldId);
-					}
-					if (!((oldId.charAt(1) == '~') && (oldId.charAt(2) == '~') && (oldId.charAt(3) == '~'))) {
-						sourceObject.getValue().setNewId(replacementId);
-						targetCustom.put(replacementId, sourceObject.getValue().clone());
-					}
-					break;
-				case REPLACE:
-					// final ObjectDataChangeEntry deleteObject = target.get(sourceObject.getKey());
-					target.put(sourceObject.getKey(), sourceObject.getValue().clone());
-					break;
-				default:// merge
-					final ObjectDataChangeEntry targetObject = target.get(sourceObject.getKey());
-					for (final Map.Entry<War3ID, List<Change>> sourceUnitField : sourceObject.getValue().getChanges()) {
-						for (final Change sourceChange : sourceUnitField.getValue()) {
-							List<Change> targetChanges = targetObject.getChanges().get(sourceUnitField.getKey());
-							if (targetChanges == null) {
-								targetChanges = new ArrayList<>();
-							}
-							Change bestTargetChange = null;
-							for (final Change targetChange : targetChanges) {
-								if (targetChange.getLevel() == sourceChange.getLevel()) {
-									bestTargetChange = targetChange;
-									break;
-								}
-							}
-							if (bestTargetChange != null) {
-								bestTargetChange.copyFrom(sourceChange);
-							}
-							else {
-								targetChanges.add(sourceChange.clone());
-								if (targetChanges.size() == 1) {
-									targetObject.getChanges().add(sourceUnitField.getKey(), targetChanges);
-								}
-							}
+								{
+					final Object _sw25 = collisionHandling;
+					final boolean _swMatched25 = ((((Enum<?>) _sw25).name().equals("CREATE_NEW_ID"))) || ((((Enum<?>) _sw25).name().equals("REPLACE")));
+					do {
+						if (((((Enum<?>) _sw25).name().equals("CREATE_NEW_ID")))) {
+
+												oldId = sourceObject.getKey();
+												// obj.cpp: get new id until we finally have one that isn't used yet, or we're
+												// out of ids
+												replacementId = getunusedid(oldId);
+												while (!((oldId.charAt(1) == '~') && (oldId.charAt(2) == '~') && (oldId.charAt(3) == '~'))
+														&& targetCustom.containsKey(replacementId)) {
+													oldId = replacementId;
+													replacementId = getunusedid(oldId);
+												}
+												if (!((oldId.charAt(1) == '~') && (oldId.charAt(2) == '~') && (oldId.charAt(3) == '~'))) {
+													sourceObject.getValue().setNewId(replacementId);
+													targetCustom.put(replacementId, sourceObject.getValue().clone());
+												}
+												break;
+
 						}
-					}
-					break;
+						if (((((Enum<?>) _sw25).name().equals("CREATE_NEW_ID"))) || ((((Enum<?>) _sw25).name().equals("REPLACE")))) {
+
+												// final ObjectDataChangeEntry deleteObject = target.get(sourceObject.getKey());
+												target.put(sourceObject.getKey(), sourceObject.getValue().clone());
+												break;
+
+						}
+						if (((((Enum<?>) _sw25).name().equals("CREATE_NEW_ID"))) || ((((Enum<?>) _sw25).name().equals("REPLACE"))) || !_swMatched25) {
+							// merge
+												final ObjectDataChangeEntry targetObject = target.get(sourceObject.getKey());
+												for (final Map.Entry<War3ID, List<Change>> sourceUnitField : sourceObject.getValue().getChanges()) {
+													for (final Change sourceChange : sourceUnitField.getValue()) {
+														List<Change> targetChanges = targetObject.getChanges().get(sourceUnitField.getKey());
+														if (targetChanges == null) {
+															targetChanges = new ArrayList<>();
+														}
+														Change bestTargetChange = null;
+														for (final Change targetChange : targetChanges) {
+															if (targetChange.getLevel() == sourceChange.getLevel()) {
+																bestTargetChange = targetChange;
+																break;
+															}
+														}
+														if (bestTargetChange != null) {
+															bestTargetChange.copyFrom(sourceChange);
+														}
+														else {
+															targetChanges.add(sourceChange.clone());
+															if (targetChanges.size() == 1) {
+																targetObject.getChanges().add(sourceUnitField.getKey(), targetChanges);
+															}
+														}
+													}
+												}
+												break;
+
+						}
+					} while (false);
 				}
 			}
 			else {
@@ -552,38 +614,54 @@ public final class War3ObjectDataChangeset {
 					debugprint("\t\tData " + newlyReadChange.getDataptr() + ",");
 				}
 
-				switch (newlyReadChange.getVartype()) {
-				case 0:
-					newlyReadChange.setLongval(stream.readInt());
-					debugprint("\t\tValue " + newlyReadChange.getLongval() + ",");
-					break;
-				case 3:
-					ptr = 0;
-					stringBuilder.setLength(0);
-					int charRead;
-					while ((charRead = stream.read()) != 0) {
-						stringBuilder.append((char) charRead);
-					}
-					newlyReadChange.setStrval(stringBuilder.toString());
-					if (inlineWTS && (newlyReadChange.getStrval().length() > 8)
-							&& "TRIGSTR_".equals(newlyReadChange.getStrval().substring(0, 8))) {
-						final int key = getWTSValue(newlyReadChange);
-						newlyReadChange.setStrval(wts.get(key));
-						if ((newlyReadChange.getStrval() != null)
-								&& (newlyReadChange.getStrval().length() > MAX_STR_LEN)) {
-							newlyReadChange.setStrval(newlyReadChange.getStrval().substring(0, MAX_STR_LEN - 1));
+								{
+					final Object _sw24 = newlyReadChange.getVartype();
+					final boolean _swMatched24 = ((((Number) _sw24).intValue() == 0)) || ((((Number) _sw24).intValue() == 3)) || ((((Number) _sw24).intValue() == 4));
+					do {
+						if (((((Number) _sw24).intValue() == 0))) {
+
+												newlyReadChange.setLongval(stream.readInt());
+												debugprint("\t\tValue " + newlyReadChange.getLongval() + ",");
+												break;
+
 						}
-					}
-					debugprint("\t\tValue \"" + newlyReadChange.getStrval() + "\",");
-					break;
-				case 4:
-					newlyReadChange.setBoolval(stream.readInt() == 1);
-					debugprint("\t\tValue " + newlyReadChange.isBoolval() + ",");
-					break;
-				default:
-					newlyReadChange.setRealval(stream.readFloat());
-					debugprint("\t\tValue " + newlyReadChange.getRealval() + ",");
-					break;
+						if (((((Number) _sw24).intValue() == 0)) || ((((Number) _sw24).intValue() == 3))) {
+
+												ptr = 0;
+												stringBuilder.setLength(0);
+												int charRead;
+												while ((charRead = stream.read()) != 0) {
+													stringBuilder.append((char) charRead);
+												}
+												newlyReadChange.setStrval(stringBuilder.toString());
+												if (inlineWTS && (newlyReadChange.getStrval().length() > 8)
+														&& "TRIGSTR_".equals(newlyReadChange.getStrval().substring(0, 8))) {
+													final int key = getWTSValue(newlyReadChange);
+													newlyReadChange.setStrval(wts.get(key));
+													if ((newlyReadChange.getStrval() != null)
+															&& (newlyReadChange.getStrval().length() > MAX_STR_LEN)) {
+														newlyReadChange.setStrval(newlyReadChange.getStrval().substring(0, MAX_STR_LEN - 1));
+													}
+												}
+												debugprint("\t\tValue \"" + newlyReadChange.getStrval() + "\",");
+												break;
+
+						}
+						if (((((Number) _sw24).intValue() == 0)) || ((((Number) _sw24).intValue() == 3)) || ((((Number) _sw24).intValue() == 4))) {
+
+												newlyReadChange.setBoolval(stream.readInt() == 1);
+												debugprint("\t\tValue " + newlyReadChange.isBoolval() + ",");
+												break;
+
+						}
+						if (((((Number) _sw24).intValue() == 0)) || ((((Number) _sw24).intValue() == 3)) || ((((Number) _sw24).intValue() == 4)) || !_swMatched24) {
+
+												newlyReadChange.setRealval(stream.readFloat());
+												debugprint("\t\tValue " + newlyReadChange.getRealval() + ",");
+												break;
+
+						}
+					} while (false);
 				}
 				final War3ID crap = readWar3ID(stream);
 				debugprint("\t\tExtra \"" + crap + "\",");
@@ -741,31 +819,47 @@ public final class War3ObjectDataChangeset {
 							outputStream.writeInt(change.getLevel());
 							outputStream.writeInt(change.getDataptr());
 						}
-						switch (change.getVartype()) {
-						case 0:
-							outputStream.writeInt(change.getLongval());
-							break;
-						case 3:
-							charBuffer.clear();
-							byteBuffer.clear();
-							charBuffer.put(change.getStrval());
-							charBuffer.flip();
-							encoder.encode(charBuffer, byteBuffer, false);
-							byteBuffer.flip();
-							final byte[] stringBytes = new byte[byteBuffer.remaining() + 1];
-							int i = 0;
-							while (byteBuffer.hasRemaining()) {
-								stringBytes[i++] = byteBuffer.get();
-							}
-							stringBytes[i] = 0;
-							outputStream.write(stringBytes);
-							break;
-						case 4:
-							outputStream.writeInt(change.isBoolval() ? 1 : 0);
-							break;
-						default:
-							outputStream.writeFloat(change.getRealval());
-							break;
+												{
+							final Object _sw23 = change.getVartype();
+							final boolean _swMatched23 = ((((Number) _sw23).intValue() == 0)) || ((((Number) _sw23).intValue() == 3)) || ((((Number) _sw23).intValue() == 4));
+							do {
+								if (((((Number) _sw23).intValue() == 0))) {
+
+																outputStream.writeInt(change.getLongval());
+																break;
+
+								}
+								if (((((Number) _sw23).intValue() == 0)) || ((((Number) _sw23).intValue() == 3))) {
+
+																charBuffer.clear();
+																byteBuffer.clear();
+																charBuffer.put(change.getStrval());
+																charBuffer.flip();
+																encoder.encode(charBuffer, byteBuffer, false);
+																byteBuffer.flip();
+																final byte[] stringBytes = new byte[byteBuffer.remaining() + 1];
+																int i = 0;
+																while (byteBuffer.hasRemaining()) {
+																	stringBytes[i++] = byteBuffer.get();
+																}
+																stringBytes[i] = 0;
+																outputStream.write(stringBytes);
+																break;
+
+								}
+								if (((((Number) _sw23).intValue() == 0)) || ((((Number) _sw23).intValue() == 3)) || ((((Number) _sw23).intValue() == 4))) {
+
+																outputStream.writeInt(change.isBoolval() ? 1 : 0);
+																break;
+
+								}
+								if (((((Number) _sw23).intValue() == 0)) || ((((Number) _sw23).intValue() == 3)) || ((((Number) _sw23).intValue() == 4)) || !_swMatched23) {
+
+																outputStream.writeFloat(change.getRealval());
+																break;
+
+								}
+							} while (false);
 						}
 						// if (change.getJunkDNA() == null) {
 						// saveWriteChars(outputStream, cl.getNewId().asStringValue().toCharArray());

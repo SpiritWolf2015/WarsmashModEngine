@@ -84,30 +84,55 @@ public class Compression {
 		boolean flip = true;
 		
 		// lookup table for valid compression types
-		switch( mask ) {
-		case FLAG_DEFLATE:
-			sectorInflate(in, out);
-			break;
-		case FLAG_IMPLODE:
-			sectorExplode(in, out);
-			break;
-		case FLAG_BZIP2:
-			// TODO add support
-			throw new DecompressionException(in, "unsupported compression type: BZIP2");
-		case FLAG_SPARSE:
-			// TODO add support
-			throw new DecompressionException(in, "unsupported compression type: SPARSE");
-		case FLAG_LZMA:
-			// TODO add support
-			throw new DecompressionException(in, "unsupported compression type: LZMA");
-		case FLAG_SPARSE_DEFLATE:
-			// TODO add support
-			throw new DecompressionException(in, "unsupported compression type: SPARSE");
-		case FLAG_SPARSE_BZIP2:
-			// TODO add support
-			throw new DecompressionException(in, "unsupported compression type: SPARSE");
-		default:
-			throw new DecompressionException(in, "sector has unknown compression");
+				{
+			final Object _sw160 = mask;
+				if ((((Enum<?>) _sw160).name().equals("FLAG_DEFLATE"))) {
+
+								sectorInflate(in, out);
+
+
+				}
+				else if ((((Enum<?>) _sw160).name().equals("FLAG_IMPLODE"))) {
+
+								sectorExplode(in, out);
+
+
+				}
+				else if ((((Enum<?>) _sw160).name().equals("FLAG_BZIP2"))) {
+
+								// TODO add support
+								throw new DecompressionException(in, "unsupported compression type: BZIP2");
+
+				}
+				else if ((((Enum<?>) _sw160).name().equals("FLAG_SPARSE"))) {
+
+								// TODO add support
+								throw new DecompressionException(in, "unsupported compression type: SPARSE");
+
+				}
+				else if ((((Enum<?>) _sw160).name().equals("FLAG_LZMA"))) {
+
+								// TODO add support
+								throw new DecompressionException(in, "unsupported compression type: LZMA");
+
+				}
+				else if ((((Enum<?>) _sw160).name().equals("FLAG_SPARSE_DEFLATE"))) {
+
+								// TODO add support
+								throw new DecompressionException(in, "unsupported compression type: SPARSE");
+
+				}
+				else if ((((Enum<?>) _sw160).name().equals("FLAG_SPARSE_BZIP2"))) {
+
+								// TODO add support
+								throw new DecompressionException(in, "unsupported compression type: SPARSE");
+
+				}
+				else {
+
+								throw new DecompressionException(in, "sector has unknown compression");
+
+				}
 		}
 		
 		if( size >= 0 )

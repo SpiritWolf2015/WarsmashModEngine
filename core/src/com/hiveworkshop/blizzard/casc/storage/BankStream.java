@@ -121,34 +121,44 @@ public class BankStream {
 			final byte[] intermediateDecodedCopy = new byte[decodedBuffer.remaining()];
 
 			final char encodingMode = (char) encodedBuffer.get();
-			switch (encodingMode) {
-			case 'N':
-				// uncompressed data
-				if (encodedBuffer.remaining() != decodedSize) {
-					throw new MalformedCASCStructureException("not enough uncompressed bytes");
-				}
-				decodedBuffer.put(encodedBuffer);
-				break;
-			case 'Z':
-				// zlib compressed data
-				final Inflater zlib = new Inflater();
-				encodedBuffer.get(intermediateEncodedCopy, 0, encodedBuffer.remaining());
-				zlib.setInput(intermediateEncodedCopy);
-				final int resultSize;
-				try {
-					resultSize = zlib.inflate(intermediateDecodedCopy);
-					decodedBuffer.put(intermediateDecodedCopy, 0, resultSize);
-				} catch (final DataFormatException e) {
-					throw new MalformedCASCStructureException("zlib inflate exception", e);
-				}
-				if (resultSize != decodedSize) {
-					throw new MalformedCASCStructureException("not enough bytes generated: " + resultSize + "B");
-				} else if (!zlib.finished()) {
-					throw new MalformedCASCStructureException("unfinished inflate operation");
-				}
-				break;
-			default:
-				throw new UnsupportedEncodingException("unsupported encoding mode: " + encodingMode);
+						{
+				final Object _sw132 = encodingMode;
+					if ((((Character) _sw132) == 'N')) {
+
+										// uncompressed data
+										if (encodedBuffer.remaining() != decodedSize) {
+											throw new MalformedCASCStructureException("not enough uncompressed bytes");
+										}
+										decodedBuffer.put(encodedBuffer);
+
+
+					}
+					else if ((((Character) _sw132) == 'Z')) {
+
+										// zlib compressed data
+										final Inflater zlib = new Inflater();
+										encodedBuffer.get(intermediateEncodedCopy, 0, encodedBuffer.remaining());
+										zlib.setInput(intermediateEncodedCopy);
+										final int resultSize;
+										try {
+											resultSize = zlib.inflate(intermediateDecodedCopy);
+											decodedBuffer.put(intermediateDecodedCopy, 0, resultSize);
+										} catch (final DataFormatException e) {
+											throw new MalformedCASCStructureException("zlib inflate exception", e);
+										}
+										if (resultSize != decodedSize) {
+											throw new MalformedCASCStructureException("not enough bytes generated: " + resultSize + "B");
+										} else if (!zlib.finished()) {
+											throw new MalformedCASCStructureException("unfinished inflate operation");
+										}
+
+
+					}
+					else {
+
+										throw new UnsupportedEncodingException("unsupported encoding mode: " + encodingMode);
+
+					}
 			}
 
 			streamBuffer.position(streamBuffer.position() + encodedBuffer.position());

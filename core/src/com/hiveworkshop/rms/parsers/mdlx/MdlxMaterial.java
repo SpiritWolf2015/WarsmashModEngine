@@ -62,33 +62,58 @@ public class MdlxMaterial implements MdlxBlock, MdlxChunk {
 	@Override
 	public void readMdl(final MdlTokenInputStream stream, final int version) {
 		for (final String token : stream.readBlock()) {
-			switch (token) {
-			case MdlUtils.TOKEN_CONSTANT_COLOR:
-				this.flags |= 0x1;
-				break;
-			case MdlUtils.TOKEN_SORT_PRIMS_NEAR_Z:
-				this.flags |= 0x8;
-				break;
-			case MdlUtils.TOKEN_SORT_PRIMS_FAR_Z:
-				this.flags |= 0x10;
-				break;
-			case MdlUtils.TOKEN_FULL_RESOLUTION:
-				this.flags |= 0x20;
-				break;
-			case MdlUtils.TOKEN_PRIORITY_PLANE:
-				this.priorityPlane = stream.readInt();
-				break;
-			case "Shader":
-				this.shader = stream.read();
-				break;
-			case MdlUtils.TOKEN_LAYER: {
-				final MdlxLayer layer = new MdlxLayer();
-				layer.readMdl(stream, version);
-				this.layers.add(layer);
-			}
-				break;
-			default:
-				throw new RuntimeException("Unknown token in Material: " + token);
+						{
+				final Object _sw148 = token;
+					if ((MdlUtils.TOKEN_CONSTANT_COLOR.equals(_sw148))) {
+
+										this.flags |= 0x1;
+
+
+					}
+					else if ((MdlUtils.TOKEN_SORT_PRIMS_NEAR_Z.equals(_sw148))) {
+
+										this.flags |= 0x8;
+
+
+					}
+					else if ((MdlUtils.TOKEN_SORT_PRIMS_FAR_Z.equals(_sw148))) {
+
+										this.flags |= 0x10;
+
+
+					}
+					else if ((MdlUtils.TOKEN_FULL_RESOLUTION.equals(_sw148))) {
+
+										this.flags |= 0x20;
+
+
+					}
+					else if ((MdlUtils.TOKEN_PRIORITY_PLANE.equals(_sw148))) {
+
+										this.priorityPlane = stream.readInt();
+
+
+					}
+					else if (("Shader".equals(_sw148))) {
+
+										this.shader = stream.read();
+
+
+					}
+					else if ((MdlUtils.TOKEN_LAYER.equals(_sw148))) {
+						 {
+										final MdlxLayer layer = new MdlxLayer();
+										layer.readMdl(stream, version);
+										this.layers.add(layer);
+									}
+
+
+					}
+					else {
+
+										throw new RuntimeException("Unknown token in Material: " + token);
+
+					}
 			}
 		}
 	}

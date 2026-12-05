@@ -66,30 +66,60 @@ public class SingleStringFrame extends AbstractRenderableFrame {
 	protected void internalRender(final SpriteBatch batch, final BitmapFont baseFont, final GlyphLayout glyphLayout) {
 		glyphLayout.setText(this.frameFont, this.text);
 		final float x;
-		switch (this.justifyH) {
-		case CENTER:
-			x = this.renderBounds.x + ((this.renderBounds.width - glyphLayout.width) / 2);
-			break;
-		case RIGHT:
-			x = (this.renderBounds.x + this.renderBounds.width) - glyphLayout.width;
-			break;
-		case LEFT:
-		default:
-			x = this.renderBounds.x;
-			break;
+				{
+			final Object _sw9 = this.justifyH;
+				if ((((Enum<?>) _sw9).name().equals("CENTER"))) {
+
+								x = this.renderBounds.x + ((this.renderBounds.width - glyphLayout.width) / 2);
+
+
+				}
+				else if ((((Enum<?>) _sw9).name().equals("RIGHT"))) {
+
+								x = (this.renderBounds.x + this.renderBounds.width) - glyphLayout.width;
+
+
+				}
+				else if ((((Enum<?>) _sw9).name().equals("LEFT"))) {
+
+								x = this.renderBounds.x;
+
+
+				}
+				else {
+
+								x = this.renderBounds.x;
+
+
+				}
 		}
 		final float y;
-		switch (this.justifyV) {
-		case MIDDLE:
-			y = this.renderBounds.y + ((this.renderBounds.height + this.frameFont.getLineHeight()) / 2);
-			break;
-		case TOP:
-			y = (this.renderBounds.y + this.renderBounds.height);
-			break;
-		case BOTTOM:
-		default:
-			y = this.renderBounds.y + this.frameFont.getLineHeight();
-			break;
+				{
+			final Object _sw8 = this.justifyV;
+				if ((((Enum<?>) _sw8).name().equals("MIDDLE"))) {
+
+								y = this.renderBounds.y + ((this.renderBounds.height + this.frameFont.getLineHeight()) / 2);
+
+
+				}
+				else if ((((Enum<?>) _sw8).name().equals("TOP"))) {
+
+								y = (this.renderBounds.y + this.renderBounds.height);
+
+
+				}
+				else if ((((Enum<?>) _sw8).name().equals("BOTTOM"))) {
+
+								y = this.renderBounds.y + this.frameFont.getLineHeight();
+
+
+				}
+				else {
+
+								y = this.renderBounds.y + this.frameFont.getLineHeight();
+
+
+				}
 		}
 		if (this.fontShadowColor != null) {
 			this.frameFont.setColor(this.fontShadowColor.r, this.fontShadowColor.g, this.fontShadowColor.b,

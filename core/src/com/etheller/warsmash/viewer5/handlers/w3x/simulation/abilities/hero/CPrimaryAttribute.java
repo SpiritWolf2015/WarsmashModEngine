@@ -9,15 +9,28 @@ public enum CPrimaryAttribute {
 		if (targetTypeString == null) {
 			return STRENGTH;
 		}
-		switch (targetTypeString.toUpperCase()) {
-		case "STR":
-			return STRENGTH;
-		case "INT":
-			return INTELLIGENCE;
-		case "AGI":
-			return AGILITY;
-		default:
-			return STRENGTH;
+				{
+			final Object _sw90 = targetTypeString.toUpperCase();
+				if (("STR".equals(_sw90))) {
+
+								return STRENGTH;
+
+				}
+				else if (("INT".equals(_sw90))) {
+
+								return INTELLIGENCE;
+
+				}
+				else if (("AGI".equals(_sw90))) {
+
+								return AGILITY;
+
+				}
+				else {
+
+								return STRENGTH;
+
+				}
 		}
 	}
 }

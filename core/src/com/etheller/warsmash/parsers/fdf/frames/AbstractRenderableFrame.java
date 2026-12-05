@@ -136,21 +136,28 @@ public abstract class AbstractRenderableFrame implements UIFrame {
 
 	@Override
 	public float getFramePointX(final FramePoint framePoint) {
-		switch (framePoint) {
-		case CENTER:
-		case BOTTOM:
-		case TOP:
-			return this.renderBounds.x + (this.renderBounds.width / 2);
-		case BOTTOMLEFT:
-		case LEFT:
-		case TOPLEFT:
-			return this.renderBounds.x;
-		case BOTTOMRIGHT:
-		case RIGHT:
-		case TOPRIGHT:
-			return this.renderBounds.x + this.renderBounds.width;
-		default:
-			return 0;
+				{
+			final Object _sw6 = framePoint;
+				if ((((Enum<?>) _sw6).name().equals("CENTER")) || (((Enum<?>) _sw6).name().equals("BOTTOM")) || (((Enum<?>) _sw6).name().equals("TOP"))) {
+
+								return this.renderBounds.x + (this.renderBounds.width / 2);
+
+				}
+				else if ((((Enum<?>) _sw6).name().equals("BOTTOMLEFT")) || (((Enum<?>) _sw6).name().equals("LEFT")) || (((Enum<?>) _sw6).name().equals("TOPLEFT"))) {
+
+								return this.renderBounds.x;
+
+				}
+				else if ((((Enum<?>) _sw6).name().equals("BOTTOMRIGHT")) || (((Enum<?>) _sw6).name().equals("RIGHT")) || (((Enum<?>) _sw6).name().equals("TOPRIGHT"))) {
+
+								return this.renderBounds.x + this.renderBounds.width;
+
+				}
+				else {
+
+								return 0;
+
+				}
 		}
 	}
 
@@ -160,57 +167,71 @@ public abstract class AbstractRenderableFrame implements UIFrame {
 			this.renderBounds.x = x;
 			return;
 		}
-		switch (framePoint) {
-		case CENTER:
-		case BOTTOM:
-		case TOP:
-			this.renderBounds.x = x - (this.renderBounds.width / 2);
-			return;
-		case BOTTOMLEFT:
-		case LEFT:
-		case TOPLEFT:
-			if (getRightAnchor() != null) {
-				final float oldRightX = this.renderBounds.x + this.renderBounds.width;
-				this.renderBounds.x = x;
-				this.renderBounds.width = oldRightX - x;
-			}
-			else {
-				// no right anchor, keep width
-				this.renderBounds.x = x;
-			}
-			return;
-		case BOTTOMRIGHT:
-		case RIGHT:
-		case TOPRIGHT:
-			if (getLeftAnchor() != null) {
-				this.renderBounds.width = x - this.renderBounds.x;
-			}
-			else {
-				this.renderBounds.x = x - this.renderBounds.width;
-			}
-			return;
-		default:
-			return;
+				{
+			final Object _sw5 = framePoint;
+				if ((((Enum<?>) _sw5).name().equals("CENTER")) || (((Enum<?>) _sw5).name().equals("BOTTOM")) || (((Enum<?>) _sw5).name().equals("TOP"))) {
+
+								this.renderBounds.x = x - (this.renderBounds.width / 2);
+								return;
+
+				}
+				else if ((((Enum<?>) _sw5).name().equals("BOTTOMLEFT")) || (((Enum<?>) _sw5).name().equals("LEFT")) || (((Enum<?>) _sw5).name().equals("TOPLEFT"))) {
+
+								if (getRightAnchor() != null) {
+									final float oldRightX = this.renderBounds.x + this.renderBounds.width;
+									this.renderBounds.x = x;
+									this.renderBounds.width = oldRightX - x;
+								}
+								else {
+									// no right anchor, keep width
+									this.renderBounds.x = x;
+								}
+								return;
+
+				}
+				else if ((((Enum<?>) _sw5).name().equals("BOTTOMRIGHT")) || (((Enum<?>) _sw5).name().equals("RIGHT")) || (((Enum<?>) _sw5).name().equals("TOPRIGHT"))) {
+
+								if (getLeftAnchor() != null) {
+									this.renderBounds.width = x - this.renderBounds.x;
+								}
+								else {
+									this.renderBounds.x = x - this.renderBounds.width;
+								}
+								return;
+
+				}
+				else {
+
+								return;
+
+				}
 		}
 	}
 
 	@Override
 	public float getFramePointY(final FramePoint framePoint) {
-		switch (framePoint) {
-		case LEFT:
-		case CENTER:
-		case RIGHT:
-			return this.renderBounds.y + (this.renderBounds.height / 2);
-		case BOTTOMLEFT:
-		case BOTTOM:
-		case BOTTOMRIGHT:
-			return this.renderBounds.y;
-		case TOPLEFT:
-		case TOP:
-		case TOPRIGHT:
-			return this.renderBounds.y + this.renderBounds.height;
-		default:
-			return 0;
+				{
+			final Object _sw4 = framePoint;
+				if ((((Enum<?>) _sw4).name().equals("LEFT")) || (((Enum<?>) _sw4).name().equals("CENTER")) || (((Enum<?>) _sw4).name().equals("RIGHT"))) {
+
+								return this.renderBounds.y + (this.renderBounds.height / 2);
+
+				}
+				else if ((((Enum<?>) _sw4).name().equals("BOTTOMLEFT")) || (((Enum<?>) _sw4).name().equals("BOTTOM")) || (((Enum<?>) _sw4).name().equals("BOTTOMRIGHT"))) {
+
+								return this.renderBounds.y;
+
+				}
+				else if ((((Enum<?>) _sw4).name().equals("TOPLEFT")) || (((Enum<?>) _sw4).name().equals("TOP")) || (((Enum<?>) _sw4).name().equals("TOPRIGHT"))) {
+
+								return this.renderBounds.y + this.renderBounds.height;
+
+				}
+				else {
+
+								return 0;
+
+				}
 		}
 	}
 
@@ -220,36 +241,43 @@ public abstract class AbstractRenderableFrame implements UIFrame {
 			this.renderBounds.y = y;
 			return;
 		}
-		switch (framePoint) {
-		case LEFT:
-		case CENTER:
-		case RIGHT:
-			this.renderBounds.y = y - (this.renderBounds.height / 2);
-			return;
-		case TOPLEFT:
-		case TOP:
-		case TOPRIGHT:
-			if (getBottomAnchor() != null) {
-				this.renderBounds.height = y - this.renderBounds.y;
-			}
-			else {
-				this.renderBounds.y = y - this.renderBounds.height;
-			}
-			return;
-		case BOTTOMLEFT:
-		case BOTTOM:
-		case BOTTOMRIGHT:
-			if (getTopAnchor() != null) {
-				final float oldBottomY = this.renderBounds.y + this.renderBounds.height;
-				this.renderBounds.y = y;
-				this.renderBounds.height = oldBottomY - y;
-			}
-			else {
-				this.renderBounds.y = y;
-			}
-			return;
-		default:
-			return;
+				{
+			final Object _sw3 = framePoint;
+				if ((((Enum<?>) _sw3).name().equals("LEFT")) || (((Enum<?>) _sw3).name().equals("CENTER")) || (((Enum<?>) _sw3).name().equals("RIGHT"))) {
+
+								this.renderBounds.y = y - (this.renderBounds.height / 2);
+								return;
+
+				}
+				else if ((((Enum<?>) _sw3).name().equals("TOPLEFT")) || (((Enum<?>) _sw3).name().equals("TOP")) || (((Enum<?>) _sw3).name().equals("TOPRIGHT"))) {
+
+								if (getBottomAnchor() != null) {
+									this.renderBounds.height = y - this.renderBounds.y;
+								}
+								else {
+									this.renderBounds.y = y - this.renderBounds.height;
+								}
+								return;
+
+				}
+				else if ((((Enum<?>) _sw3).name().equals("BOTTOMLEFT")) || (((Enum<?>) _sw3).name().equals("BOTTOM")) || (((Enum<?>) _sw3).name().equals("BOTTOMRIGHT"))) {
+
+								if (getTopAnchor() != null) {
+									final float oldBottomY = this.renderBounds.y + this.renderBounds.height;
+									this.renderBounds.y = y;
+									this.renderBounds.height = oldBottomY - y;
+								}
+								else {
+									this.renderBounds.y = y;
+								}
+								return;
+
+				}
+				else {
+
+								return;
+
+				}
 		}
 	}
 

@@ -25,32 +25,48 @@ public class ABActionInstantReturnResources implements ABSingleAction {
 		final CAbilityHarvest harv = targetUnit.getFirstAbilityOfType(CAbilityHarvest.class);
 		if ((harv != null) && (harv.getCarriedResourceType() != null) && (harv.getCarriedResourceAmount() > 0)) {
 			final CPlayer pl = game.getPlayer(targetUnit.getPlayerIndex());
-			switch (harv.getCarriedResourceType()) {
-			case FOOD:
-				// This might be a bad idea? Not sure it will ever matter
-				pl.setFoodCap(Math.min(pl.getFoodCap() + harv.getCarriedResourceAmount(), pl.getFoodCapCeiling()));
-				game.unitGainResourceEvent(targetUnit, pl.getId(), harv.getCarriedResourceType(),
-						harv.getCarriedResourceAmount());
-				harv.setCarriedResources(ResourceType.FOOD, 0);
-				break;
-			case GOLD:
-				pl.addGold(harv.getCarriedResourceAmount());
-				game.unitGainResourceEvent(targetUnit, pl.getId(), harv.getCarriedResourceType(),
-						harv.getCarriedResourceAmount());
-				harv.setCarriedResources(ResourceType.GOLD, 0);
-				break;
-			case LUMBER:
-				pl.addLumber(harv.getCarriedResourceAmount());
-				game.unitGainResourceEvent(targetUnit, pl.getId(), harv.getCarriedResourceType(),
-						harv.getCarriedResourceAmount());
-				harv.setCarriedResources(ResourceType.LUMBER, 0);
-				break;
-			case MANA:
-				// ??
-				break;
-			default:
-				break;
+						{
+				final Object _sw98 = harv.getCarriedResourceType();
+					if ((((Enum<?>) _sw98).name().equals("FOOD"))) {
 
+										// This might be a bad idea? Not sure it will ever matter
+										pl.setFoodCap(Math.min(pl.getFoodCap() + harv.getCarriedResourceAmount(), pl.getFoodCapCeiling()));
+										game.unitGainResourceEvent(targetUnit, pl.getId(), harv.getCarriedResourceType(),
+												harv.getCarriedResourceAmount());
+										harv.setCarriedResources(ResourceType.FOOD, 0);
+
+
+					}
+					else if ((((Enum<?>) _sw98).name().equals("GOLD"))) {
+
+										pl.addGold(harv.getCarriedResourceAmount());
+										game.unitGainResourceEvent(targetUnit, pl.getId(), harv.getCarriedResourceType(),
+												harv.getCarriedResourceAmount());
+										harv.setCarriedResources(ResourceType.GOLD, 0);
+
+
+					}
+					else if ((((Enum<?>) _sw98).name().equals("LUMBER"))) {
+
+										pl.addLumber(harv.getCarriedResourceAmount());
+										game.unitGainResourceEvent(targetUnit, pl.getId(), harv.getCarriedResourceType(),
+												harv.getCarriedResourceAmount());
+										harv.setCarriedResources(ResourceType.LUMBER, 0);
+
+
+					}
+					else if ((((Enum<?>) _sw98).name().equals("MANA"))) {
+
+										// ??
+
+
+					}
+					else {
+
+
+
+
+					}
 			}
 		}
 

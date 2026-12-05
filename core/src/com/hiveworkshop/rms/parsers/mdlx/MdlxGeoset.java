@@ -193,132 +193,201 @@ public class MdlxGeoset implements MdlxBlock, MdlxChunk {
 		for (final String token : stream.readBlock()) {
 			// For now hardcoded for triangles, until I see a model with something
 			// different.
-			switch (token) {
-			case MdlUtils.TOKEN_VERTICES:
-				this.vertices = stream.readVectorArray(new float[stream.readInt() * 3], 3);
-				break;
-			case MdlUtils.TOKEN_NORMALS:
-				this.normals = stream.readVectorArray(new float[stream.readInt() * 3], 3);
-				break;
-			case MdlUtils.TOKEN_TVERTICES: {
-				this.uvSets = Arrays.copyOf(this.uvSets, this.uvSets.length + 1);
-				this.uvSets[this.uvSets.length - 1] = stream.readVectorArray(new float[stream.readInt() * 2], 2);
-			}
-				break;
-			case MdlUtils.TOKEN_VERTEX_GROUP: {
-				// Vertex groups are stored in a block with no count, can't allocate the buffer
-				// yet.
-				final List<Short> vertexGroups = new ArrayList<>();
-				for (final String vertexGroup : stream.readBlock()) {
-					vertexGroups.add(Short.valueOf(vertexGroup));
-				}
+						{
+				final Object _sw184 = token;
+				final boolean _swMatched184 = ((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_VERTEX_GROUP.equals(_sw184))) || (("Tangents".equals(_sw184))) || (("SkinWeights".equals(_sw184))) || ((MdlUtils.TOKEN_FACES.equals(_sw184))) || ((MdlUtils.TOKEN_GROUPS.equals(_sw184))) || ((MdlUtils.TOKEN_MINIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_MAXIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_BOUNDSRADIUS.equals(_sw184))) || ((MdlUtils.TOKEN_ANIM.equals(_sw184))) || ((MdlUtils.TOKEN_MATERIAL_ID.equals(_sw184))) || ((MdlUtils.TOKEN_SELECTION_GROUP.equals(_sw184))) || ((MdlUtils.TOKEN_UNSELECTABLE.equals(_sw184))) || (("LevelOfDetail".equals(_sw184))) || (("Name".equals(_sw184)));
+				do {
+					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184)))) {
 
-				this.vertexGroups = new short[vertexGroups.size()];
-				int i = 0;
-				for (final Short vertexGroup : vertexGroups) {
-					this.vertexGroups[i++] = vertexGroup;
-				}
-			}
-				break;
-			case "Tangents": {
-				final int tansCount = (int) stream.readUInt32();
-				this.tangents = new float[tansCount * 4];
-				stream.readVectorArray(this.tangents, 4);
-			}
-				break;
-			case "SkinWeights": {
-				final int skinCount = (int) stream.readUInt32();
-				this.skin = new short[skinCount * 8];
-				stream.readUInt8Array(this.skin);
-			}
-				break;
-			case MdlUtils.TOKEN_FACES: {
-				this.faceTypeGroups = new long[] { 4L };
-				stream.readInt(); // number of groups
-				final int count = stream.readInt();
-				stream.read(); // {
-				stream.read(); // Triangles
-				stream.read(); // {
-				this.faces = stream.readUInt16Array(new int[count]);
-				this.faceGroups = new long[] { count };
-				stream.read(); // }
-				stream.read(); // }
-			}
-				break;
-			case MdlUtils.TOKEN_GROUPS: {
-				final List<Integer> indices = new ArrayList<>();
-				final List<Integer> groups = new ArrayList<>();
+										this.vertices = stream.readVectorArray(new float[stream.readInt() * 3], 3);
+										break;
 
-				stream.readInt(); // matrices count
-				stream.readInt(); // total indices
-
-				// eslint-disable-next-line no-unused-vars
-				for (final String matrix : stream.readBlock()) {
-					int size = 0;
-
-					for (final String index : stream.readBlock()) {
-						indices.add(Integer.valueOf(index));
-						size += 1;
 					}
-					groups.add(size);
-				}
+					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184)))) {
 
-				this.matrixIndices = new long[indices.size()];
-				int i = 0;
-				for (final Integer index : indices) {
-					this.matrixIndices[i++] = index;
-				}
-				this.matrixGroups = new long[groups.size()];
-				i = 0;
-				for (final Integer group : groups) {
-					this.matrixGroups[i++] = group;
-				}
-			}
-				break;
-			case MdlUtils.TOKEN_MINIMUM_EXTENT:
-				stream.readFloatArray(this.extent.min);
-				break;
-			case MdlUtils.TOKEN_MAXIMUM_EXTENT:
-				stream.readFloatArray(this.extent.max);
-				break;
-			case MdlUtils.TOKEN_BOUNDSRADIUS:
-				this.extent.boundsRadius = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_ANIM: {
-				final MdlxExtent extent = new MdlxExtent();
-				for (final String subToken : stream.readBlock()) {
-					switch (subToken) {
-					case MdlUtils.TOKEN_MINIMUM_EXTENT:
-						stream.readFloatArray(extent.min);
-						break;
-					case MdlUtils.TOKEN_MAXIMUM_EXTENT:
-						stream.readFloatArray(extent.max);
-						break;
-					case MdlUtils.TOKEN_BOUNDSRADIUS:
-						extent.boundsRadius = stream.readFloat();
-						break;
+										this.normals = stream.readVectorArray(new float[stream.readInt() * 3], 3);
+										break;
+
 					}
-				}
-				this.sequenceExtents.add(extent);
-			}
-				break;
-			case MdlUtils.TOKEN_MATERIAL_ID:
-				this.materialId = stream.readInt();
-				break;
-			case MdlUtils.TOKEN_SELECTION_GROUP:
-				this.selectionGroup = stream.readInt();
-				break;
-			case MdlUtils.TOKEN_UNSELECTABLE:
-				this.selectionFlags = 4;
-				break;
-			case "LevelOfDetail":
-				this.lod = stream.readInt();
-				break;
-			case "Name":
-				this.lodName = stream.read();
-				break;
-			default:
-				throw new RuntimeException("Unknown token in Geoset: " + token);
+					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184)))) {
+						 {
+										this.uvSets = Arrays.copyOf(this.uvSets, this.uvSets.length + 1);
+										this.uvSets[this.uvSets.length - 1] = stream.readVectorArray(new float[stream.readInt() * 2], 2);
+									}
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_VERTEX_GROUP.equals(_sw184)))) {
+						 {
+										// Vertex groups are stored in a block with no count, can't allocate the buffer
+										// yet.
+										final List<Short> vertexGroups = new ArrayList<>();
+										for (final String vertexGroup : stream.readBlock()) {
+											vertexGroups.add(Short.valueOf(vertexGroup));
+										}
+
+										this.vertexGroups = new short[vertexGroups.size()];
+										int i = 0;
+										for (final Short vertexGroup : vertexGroups) {
+											this.vertexGroups[i++] = vertexGroup;
+										}
+									}
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_VERTEX_GROUP.equals(_sw184))) || (("Tangents".equals(_sw184)))) {
+						 {
+										final int tansCount = (int) stream.readUInt32();
+										this.tangents = new float[tansCount * 4];
+										stream.readVectorArray(this.tangents, 4);
+									}
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_VERTEX_GROUP.equals(_sw184))) || (("Tangents".equals(_sw184))) || (("SkinWeights".equals(_sw184)))) {
+						 {
+										final int skinCount = (int) stream.readUInt32();
+										this.skin = new short[skinCount * 8];
+										stream.readUInt8Array(this.skin);
+									}
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_VERTEX_GROUP.equals(_sw184))) || (("Tangents".equals(_sw184))) || (("SkinWeights".equals(_sw184))) || ((MdlUtils.TOKEN_FACES.equals(_sw184)))) {
+						 {
+										this.faceTypeGroups = new long[] { 4L };
+										stream.readInt(); // number of groups
+										final int count = stream.readInt();
+										stream.read(); // {
+										stream.read(); // Triangles
+										stream.read(); // {
+										this.faces = stream.readUInt16Array(new int[count]);
+										this.faceGroups = new long[] { count };
+										stream.read(); // }
+										stream.read(); // }
+									}
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_VERTEX_GROUP.equals(_sw184))) || (("Tangents".equals(_sw184))) || (("SkinWeights".equals(_sw184))) || ((MdlUtils.TOKEN_FACES.equals(_sw184))) || ((MdlUtils.TOKEN_GROUPS.equals(_sw184)))) {
+						 {
+										final List<Integer> indices = new ArrayList<>();
+										final List<Integer> groups = new ArrayList<>();
+
+										stream.readInt(); // matrices count
+										stream.readInt(); // total indices
+
+										// eslint-disable-next-line no-unused-vars
+										for (final String matrix : stream.readBlock()) {
+											int size = 0;
+
+											for (final String index : stream.readBlock()) {
+												indices.add(Integer.valueOf(index));
+												size += 1;
+											}
+											groups.add(size);
+										}
+
+										this.matrixIndices = new long[indices.size()];
+										int i = 0;
+										for (final Integer index : indices) {
+											this.matrixIndices[i++] = index;
+										}
+										this.matrixGroups = new long[groups.size()];
+										i = 0;
+										for (final Integer group : groups) {
+											this.matrixGroups[i++] = group;
+										}
+									}
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_VERTEX_GROUP.equals(_sw184))) || (("Tangents".equals(_sw184))) || (("SkinWeights".equals(_sw184))) || ((MdlUtils.TOKEN_FACES.equals(_sw184))) || ((MdlUtils.TOKEN_GROUPS.equals(_sw184))) || ((MdlUtils.TOKEN_MINIMUM_EXTENT.equals(_sw184)))) {
+
+										stream.readFloatArray(this.extent.min);
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_VERTEX_GROUP.equals(_sw184))) || (("Tangents".equals(_sw184))) || (("SkinWeights".equals(_sw184))) || ((MdlUtils.TOKEN_FACES.equals(_sw184))) || ((MdlUtils.TOKEN_GROUPS.equals(_sw184))) || ((MdlUtils.TOKEN_MINIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_MAXIMUM_EXTENT.equals(_sw184)))) {
+
+										stream.readFloatArray(this.extent.max);
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_VERTEX_GROUP.equals(_sw184))) || (("Tangents".equals(_sw184))) || (("SkinWeights".equals(_sw184))) || ((MdlUtils.TOKEN_FACES.equals(_sw184))) || ((MdlUtils.TOKEN_GROUPS.equals(_sw184))) || ((MdlUtils.TOKEN_MINIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_MAXIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_BOUNDSRADIUS.equals(_sw184)))) {
+
+										this.extent.boundsRadius = stream.readFloat();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_VERTEX_GROUP.equals(_sw184))) || (("Tangents".equals(_sw184))) || (("SkinWeights".equals(_sw184))) || ((MdlUtils.TOKEN_FACES.equals(_sw184))) || ((MdlUtils.TOKEN_GROUPS.equals(_sw184))) || ((MdlUtils.TOKEN_MINIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_MAXIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_BOUNDSRADIUS.equals(_sw184))) || ((MdlUtils.TOKEN_ANIM.equals(_sw184)))) {
+						 {
+										final MdlxExtent extent = new MdlxExtent();
+										for (final String subToken : stream.readBlock()) {
+																{
+												final Object _sw144 = subToken;
+													if ((MdlUtils.TOKEN_MINIMUM_EXTENT.equals(_sw144))) {
+
+																				stream.readFloatArray(extent.min);
+
+
+													}
+													else if ((MdlUtils.TOKEN_MAXIMUM_EXTENT.equals(_sw144))) {
+
+																				stream.readFloatArray(extent.max);
+
+
+													}
+													else if ((MdlUtils.TOKEN_BOUNDSRADIUS.equals(_sw144))) {
+
+																				extent.boundsRadius = stream.readFloat();
+
+
+													}
+											}
+										}
+										this.sequenceExtents.add(extent);
+									}
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_VERTEX_GROUP.equals(_sw184))) || (("Tangents".equals(_sw184))) || (("SkinWeights".equals(_sw184))) || ((MdlUtils.TOKEN_FACES.equals(_sw184))) || ((MdlUtils.TOKEN_GROUPS.equals(_sw184))) || ((MdlUtils.TOKEN_MINIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_MAXIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_BOUNDSRADIUS.equals(_sw184))) || ((MdlUtils.TOKEN_ANIM.equals(_sw184))) || ((MdlUtils.TOKEN_MATERIAL_ID.equals(_sw184)))) {
+
+										this.materialId = stream.readInt();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_VERTEX_GROUP.equals(_sw184))) || (("Tangents".equals(_sw184))) || (("SkinWeights".equals(_sw184))) || ((MdlUtils.TOKEN_FACES.equals(_sw184))) || ((MdlUtils.TOKEN_GROUPS.equals(_sw184))) || ((MdlUtils.TOKEN_MINIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_MAXIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_BOUNDSRADIUS.equals(_sw184))) || ((MdlUtils.TOKEN_ANIM.equals(_sw184))) || ((MdlUtils.TOKEN_MATERIAL_ID.equals(_sw184))) || ((MdlUtils.TOKEN_SELECTION_GROUP.equals(_sw184)))) {
+
+										this.selectionGroup = stream.readInt();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_VERTEX_GROUP.equals(_sw184))) || (("Tangents".equals(_sw184))) || (("SkinWeights".equals(_sw184))) || ((MdlUtils.TOKEN_FACES.equals(_sw184))) || ((MdlUtils.TOKEN_GROUPS.equals(_sw184))) || ((MdlUtils.TOKEN_MINIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_MAXIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_BOUNDSRADIUS.equals(_sw184))) || ((MdlUtils.TOKEN_ANIM.equals(_sw184))) || ((MdlUtils.TOKEN_MATERIAL_ID.equals(_sw184))) || ((MdlUtils.TOKEN_SELECTION_GROUP.equals(_sw184))) || ((MdlUtils.TOKEN_UNSELECTABLE.equals(_sw184)))) {
+
+										this.selectionFlags = 4;
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_VERTEX_GROUP.equals(_sw184))) || (("Tangents".equals(_sw184))) || (("SkinWeights".equals(_sw184))) || ((MdlUtils.TOKEN_FACES.equals(_sw184))) || ((MdlUtils.TOKEN_GROUPS.equals(_sw184))) || ((MdlUtils.TOKEN_MINIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_MAXIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_BOUNDSRADIUS.equals(_sw184))) || ((MdlUtils.TOKEN_ANIM.equals(_sw184))) || ((MdlUtils.TOKEN_MATERIAL_ID.equals(_sw184))) || ((MdlUtils.TOKEN_SELECTION_GROUP.equals(_sw184))) || ((MdlUtils.TOKEN_UNSELECTABLE.equals(_sw184))) || (("LevelOfDetail".equals(_sw184)))) {
+
+										this.lod = stream.readInt();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_VERTEX_GROUP.equals(_sw184))) || (("Tangents".equals(_sw184))) || (("SkinWeights".equals(_sw184))) || ((MdlUtils.TOKEN_FACES.equals(_sw184))) || ((MdlUtils.TOKEN_GROUPS.equals(_sw184))) || ((MdlUtils.TOKEN_MINIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_MAXIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_BOUNDSRADIUS.equals(_sw184))) || ((MdlUtils.TOKEN_ANIM.equals(_sw184))) || ((MdlUtils.TOKEN_MATERIAL_ID.equals(_sw184))) || ((MdlUtils.TOKEN_SELECTION_GROUP.equals(_sw184))) || ((MdlUtils.TOKEN_UNSELECTABLE.equals(_sw184))) || (("LevelOfDetail".equals(_sw184))) || (("Name".equals(_sw184)))) {
+
+										this.lodName = stream.read();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_VERTEX_GROUP.equals(_sw184))) || (("Tangents".equals(_sw184))) || (("SkinWeights".equals(_sw184))) || ((MdlUtils.TOKEN_FACES.equals(_sw184))) || ((MdlUtils.TOKEN_GROUPS.equals(_sw184))) || ((MdlUtils.TOKEN_MINIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_MAXIMUM_EXTENT.equals(_sw184))) || ((MdlUtils.TOKEN_BOUNDSRADIUS.equals(_sw184))) || ((MdlUtils.TOKEN_ANIM.equals(_sw184))) || ((MdlUtils.TOKEN_MATERIAL_ID.equals(_sw184))) || ((MdlUtils.TOKEN_SELECTION_GROUP.equals(_sw184))) || ((MdlUtils.TOKEN_UNSELECTABLE.equals(_sw184))) || (("LevelOfDetail".equals(_sw184))) || (("Name".equals(_sw184))) || !_swMatched184) {
+
+										throw new RuntimeException("Unknown token in Geoset: " + token);
+
+					}
+				} while (false);
+			throw new IllegalStateException("unreachable");
 			}
 		}
 	}

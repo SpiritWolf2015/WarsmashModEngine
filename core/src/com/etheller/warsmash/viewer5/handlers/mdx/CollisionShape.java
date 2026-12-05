@@ -21,19 +21,32 @@ public class CollisionShape extends GenericObject {
 		super(model, object, index);
 		final float[][] vertices = object.getVertices();
 
-		switch (object.getType()) {
-		case BOX:
-			this.intersectable = new IntersectableBox(vertices[0], vertices[1]);
-			break;
-		case CYLINDER:
-			this.intersectable = null; // TODO
-			break;
-		case PLANE:
-			this.intersectable = null; // TODO
-			break;
-		case SPHERE:
-			this.intersectable = new IntersectableSphere(vertices[0], object.getBoundsRadius());
-			break;
+				{
+			final Object _sw36 = object.getType();
+				if ((((Enum<?>) _sw36).name().equals("BOX"))) {
+
+								this.intersectable = new IntersectableBox(vertices[0], vertices[1]);
+
+
+				}
+				else if ((((Enum<?>) _sw36).name().equals("CYLINDER"))) {
+
+								this.intersectable = null; // TODO
+
+
+				}
+				else if ((((Enum<?>) _sw36).name().equals("PLANE"))) {
+
+								this.intersectable = null; // TODO
+
+
+				}
+				else if ((((Enum<?>) _sw36).name().equals("SPHERE"))) {
+
+								this.intersectable = new IntersectableSphere(vertices[0], object.getBoundsRadius());
+
+
+				}
 		}
 	}
 

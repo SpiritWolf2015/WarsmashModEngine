@@ -58,19 +58,29 @@ public class PathingGrid {
 				int x = i;
 				int y = j;
 
-				switch (rotation) {
-				case 90:
-					x = pathingTextureTga.getHeight() - 1 - j;
-					y = i;
-					break;
-				case 180:
-					x = pathingTextureTga.getWidth() - 1 - i;
-					y = pathingTextureTga.getHeight() - 1 - j;
-					break;
-				case 270:
-					x = j;
-					y = pathingTextureTga.getWidth() - 1 - i;
-					break;
+								{
+					final Object _sw56 = rotation;
+						if ((((Number) _sw56).intValue() == 90)) {
+
+												x = pathingTextureTga.getHeight() - 1 - j;
+												y = i;
+
+
+						}
+						else if ((((Number) _sw56).intValue() == 180)) {
+
+												x = pathingTextureTga.getWidth() - 1 - i;
+												y = pathingTextureTga.getHeight() - 1 - j;
+
+
+						}
+						else if ((((Number) _sw56).intValue() == 270)) {
+
+												x = j;
+												y = pathingTextureTga.getWidth() - 1 - i;
+
+
+						}
 				}
 				// Width and height for centering change if rotation is not divisible by 180
 				final int xx = (getCellX(positionX) + x) - (divW / 2);
@@ -115,19 +125,29 @@ public class PathingGrid {
 				int x = i;
 				int y = j;
 
-				switch (rotation) {
-				case 90:
-					x = pathingTextureTga.getHeight() - 1 - j;
-					y = i;
-					break;
-				case 180:
-					x = pathingTextureTga.getWidth() - 1 - i;
-					y = pathingTextureTga.getHeight() - 1 - j;
-					break;
-				case 270:
-					x = j;
-					y = pathingTextureTga.getWidth() - 1 - i;
-					break;
+								{
+					final Object _sw55 = rotation;
+						if ((((Number) _sw55).intValue() == 90)) {
+
+												x = pathingTextureTga.getHeight() - 1 - j;
+												y = i;
+
+
+						}
+						else if ((((Number) _sw55).intValue() == 180)) {
+
+												x = pathingTextureTga.getWidth() - 1 - i;
+												y = pathingTextureTga.getHeight() - 1 - j;
+
+
+						}
+						else if ((((Number) _sw55).intValue() == 270)) {
+
+												x = j;
+												y = pathingTextureTga.getWidth() - 1 - i;
+
+
+						}
 				}
 				// Width and height for centering change if rotation is not divisible by 180
 				final int xx = (getCellX(positionX) + x) - (divW / 2);
@@ -420,24 +440,49 @@ public class PathingGrid {
 		}
 
 		public static boolean isPathingFlag(final short pathingValue, final CBuildingPathingType pathingType) {
-			switch (pathingType) {
-			case BLIGHTED:
-				return PathingFlags.isPathingFlag(pathingValue, PathingFlags.BLIGHTED);
-			case UNAMPH:
-				return PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNWALKABLE)
-						&& PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNSWIMABLE);
-			case UNBUILDABLE:
-				return PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNBUILDABLE);
-			case UNFLOAT:
-				return PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNSWIMABLE);
-			case UNFLYABLE:
-				return PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNFLYABLE);
-			case UNWALKABLE:
-				return PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNWALKABLE);
-			case BLOCKVISION:
-				return PathingFlags.isPathingFlag(pathingValue, PathingFlags.BLOCKVISION);
-			default:
-				return false;
+						{
+				final Object _sw54 = pathingType;
+					if ((((Enum<?>) _sw54).name().equals("BLIGHTED"))) {
+
+										return PathingFlags.isPathingFlag(pathingValue, PathingFlags.BLIGHTED);
+
+					}
+					else if ((((Enum<?>) _sw54).name().equals("UNAMPH"))) {
+
+										return PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNWALKABLE)
+												&& PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNSWIMABLE);
+
+					}
+					else if ((((Enum<?>) _sw54).name().equals("UNBUILDABLE"))) {
+
+										return PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNBUILDABLE);
+
+					}
+					else if ((((Enum<?>) _sw54).name().equals("UNFLOAT"))) {
+
+										return PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNSWIMABLE);
+
+					}
+					else if ((((Enum<?>) _sw54).name().equals("UNFLYABLE"))) {
+
+										return PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNFLYABLE);
+
+					}
+					else if ((((Enum<?>) _sw54).name().equals("UNWALKABLE"))) {
+
+										return PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNWALKABLE);
+
+					}
+					else if ((((Enum<?>) _sw54).name().equals("BLOCKVISION"))) {
+
+										return PathingFlags.isPathingFlag(pathingValue, PathingFlags.BLOCKVISION);
+
+					}
+					else {
+
+										return false;
+
+					}
 			}
 		}
 

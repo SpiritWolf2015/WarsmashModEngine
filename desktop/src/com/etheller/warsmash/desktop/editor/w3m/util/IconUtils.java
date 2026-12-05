@@ -59,53 +59,80 @@ public final class IconUtils {
 	public static BufferedImage getIcon(final DataSource dataSource, final StandardObjectData standardObjectData,
 			final MutableGameObject gameObject, final WorldEditorDataType worldEditorDataType) {
 		String iconPath;
-		switch (worldEditorDataType) {
-		case ABILITIES:
-			iconPath = gameObject.getFieldAsString(War3ID.fromString("aart"), 0);
-			break;
-		case BUFFS_EFFECTS:
-			iconPath = gameObject.getFieldAsString(War3ID.fromString("fart"), 0);
-			break;
-		case DESTRUCTIBLES: {
-			final DataTable unitEditorData = standardObjectData.getWorldEditData();
-			final String category = gameObject.getFieldAsString(War3ID.fromString("bcat"), 0);
-			final Element categories = unitEditorData.get("DestructibleCategories");
-			if (categories.hasField(category)) {
-				iconPath = categories.getField(category).split(",")[1];
-			}
-			else {
-				iconPath = "ReplaceableTextures\\WorldEditUI\\DoodadPlaceholder.blp";
-			}
-			if (!iconPath.toLowerCase().endsWith(".blp")) {
-				iconPath += ".blp";
-			}
-			break;
-		}
-		case DOODADS: {
-			final DataTable unitEditorData = standardObjectData.getWorldEditData();
-			final String category = gameObject.getFieldAsString(War3ID.fromString("dcat"), 0);
-			final Element categories = unitEditorData.get("DoodadCategories");
-			if (categories.hasField(category)) {
-				iconPath = categories.getField(category, 1);
-			}
-			else {
-				iconPath = "ReplaceableTextures\\WorldEditUI\\DoodadPlaceholder.blp";
-			}
-			if (!iconPath.toLowerCase().endsWith(".blp")) {
-				iconPath += ".blp";
-			}
-			break;
-		}
-		case ITEM:
-			iconPath = gameObject.getFieldAsString(War3ID.fromString("iico"), 0);
-			break;
-		case UPGRADES:
-			iconPath = gameObject.getFieldAsString(War3ID.fromString("gar1"), 1);
-			break;
-		default:
-		case UNITS:
-			iconPath = gameObject.getFieldAsString(War3ID.fromString("uico"), 0);
-			break;
+				{
+			final Object _sw166 = worldEditorDataType;
+				if ((((Enum<?>) _sw166).name().equals("ABILITIES"))) {
+
+								iconPath = gameObject.getFieldAsString(War3ID.fromString("aart"), 0);
+
+
+				}
+				else if ((((Enum<?>) _sw166).name().equals("BUFFS_EFFECTS"))) {
+
+								iconPath = gameObject.getFieldAsString(War3ID.fromString("fart"), 0);
+
+
+				}
+				else if ((((Enum<?>) _sw166).name().equals("DESTRUCTIBLES"))) {
+					 {
+								final DataTable unitEditorData = standardObjectData.getWorldEditData();
+								final String category = gameObject.getFieldAsString(War3ID.fromString("bcat"), 0);
+								final Element categories = unitEditorData.get("DestructibleCategories");
+								if (categories.hasField(category)) {
+									iconPath = categories.getField(category).split(",")[1];
+								}
+								else {
+									iconPath = "ReplaceableTextures\\WorldEditUI\\DoodadPlaceholder.blp";
+								}
+								if (!iconPath.toLowerCase().endsWith(".blp")) {
+									iconPath += ".blp";
+								}
+
+							}
+
+				}
+				else if ((((Enum<?>) _sw166).name().equals("DOODADS"))) {
+					 {
+								final DataTable unitEditorData = standardObjectData.getWorldEditData();
+								final String category = gameObject.getFieldAsString(War3ID.fromString("dcat"), 0);
+								final Element categories = unitEditorData.get("DoodadCategories");
+								if (categories.hasField(category)) {
+									iconPath = categories.getField(category, 1);
+								}
+								else {
+									iconPath = "ReplaceableTextures\\WorldEditUI\\DoodadPlaceholder.blp";
+								}
+								if (!iconPath.toLowerCase().endsWith(".blp")) {
+									iconPath += ".blp";
+								}
+
+							}
+
+				}
+				else if ((((Enum<?>) _sw166).name().equals("ITEM"))) {
+
+								iconPath = gameObject.getFieldAsString(War3ID.fromString("iico"), 0);
+
+
+				}
+				else if ((((Enum<?>) _sw166).name().equals("UPGRADES"))) {
+
+								iconPath = gameObject.getFieldAsString(War3ID.fromString("gar1"), 1);
+
+
+				}
+				else if ((((Enum<?>) _sw166).name().equals("UNITS"))) {
+
+								iconPath = gameObject.getFieldAsString(War3ID.fromString("uico"), 0);
+
+
+				}
+				else {
+
+								iconPath = gameObject.getFieldAsString(War3ID.fromString("uico"), 0);
+
+
+				}
 		}
 		BufferedImage gameTex;
 		try {

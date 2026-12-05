@@ -117,6 +117,16 @@ test { useJUnitPlatform() }
 - **统一入口**：`python tools/check_all.py` 自动发现 `tools/checks/check_*.py` 并调用 `run(root)` 返回 `(errors, notes)`；检查结果为 `[PASS]` / `[FAIL]` / `[SKIP]`（notes 中 `SKIP:` 前缀标识跳过），任一 FAIL 即非零退出。可用 `--root` 指定仓库根。
 - **制品门禁**：apply / archive 前运行 `python tools/check_all.py` 与 `openspec validate --strict`；CI 固定 Python 3.12 与 `@fission-ai/openspec@2.3.0`。
 
+## Java 源码与架构原则
+
+本小节由 `python tools/check_all.py` 的两个全量硬门禁（`check_java_hotswap_shape.py`、`check_java_size.py`）强制；原则层细则见 `docs/development/architecture-principles.md`。
+
+- **JVM 热更友好结构（H1/H2/H3）**：每个 `.java` 恰好一个顶层类型，禁止成员/静态嵌套类、内部接口/枚举/注解、局部类与匿名内部类；禁止 lambda 与方法引用；禁止任何 `switch` 语法（enum/int/String、箭头/冒号、语句/表达式一律禁）。替代写法：具名顶层类（各自独立文件）、显式 `for` 循环、`if-else` / 等值比较 / 命名策略类。依据 Arthas `retransform` 只能替换方法体、不能增删方法/字段/类的限制。
+- **源文件规模红线**：单类 ≤2000 有效行、单方法 ≤200 有效行；**有效行只剔除注释（`//`、`/* */`、Javadoc）与空行**，字符串/字符/文本块内容与 `import`/`package` 行都算代码；类按整个文件、方法按签名行到配对右括号（含首尾），阈值严格大于才违规（2000/200 合规，2001/201 违规）。
+- **生成源码不纳入检查**：`build/generated-src` 等构建产物、ANTLR/Bison/JFlex/protobuf 生成器输出与带生成器头的入库文件（`SmashJassParser.java`、`SmashJassLexer.java`）排除；手写源码中仅注释出现 "auto-generated" 字样不构成排除依据。
+- **架构原则**：agent 写代码与 PR 评审须遵循单一职责（SRP）、开闭（OCP）、里氏替换（LSP）、依赖倒置（DIP）、接口隔离（ISP）、迪米特法则（LoD）、组合/聚合复用（CARP）；冲突时正确性 > 可读性 > 为原则而抽象，项目级硬约束不得借原则放宽。原则不替代可执行门禁，也不做机械正则判定。
+- **等价改写与确定性**：整改只做结构等价改写，不得改变 20 Hz 锁步固定步长、不得引入未播种 RNG / 墙钟时间 / 线程调度；随机数仍用 `simulation.getSeededRandom()`，游戏状态仍只在渲染线程访问，网络线程仍通过 `Gdx.app.postRunnable()` 回交。转写文件必须保留前 30 行内的原版权头。
+
 ## 注意事项
 
 - Java 17 必须（Temurin JDK 17 为 README 推荐版本；部分 Linux 发行版的 OpenJDK 17 被报告会导致崩溃）。ini 中的文件路径必须使用正斜杠 `/`。

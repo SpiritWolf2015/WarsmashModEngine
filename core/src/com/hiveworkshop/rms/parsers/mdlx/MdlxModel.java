@@ -125,81 +125,154 @@ public class MdlxModel {
 			final int tag = reader.readTag();
 			final int size = reader.readInt32();
 
-			switch (tag) {
-			case VERS:
-				loadVersionChunk(reader);
-				break;
-			case MODL:
-				loadModelChunk(reader);
-				break;
-			case SEQS:
-				loadStaticObjects(this.sequences, MdlxBlockDescriptor.SEQUENCE, reader, size / 132);
-				break;
-			case GLBS:
-				loadGlobalSequenceChunk(reader, size);
-				break;
-			case MTLS:
-				loadDynamicObjects(this.materials, MdlxBlockDescriptor.MATERIAL, reader, size);
-				break;
-			case TEXS:
-				loadStaticObjects(this.textures, MdlxBlockDescriptor.TEXTURE, reader, size / 268);
-				break;
-			case TXAN:
-				loadDynamicObjects(this.textureAnimations, MdlxBlockDescriptor.TEXTURE_ANIMATION, reader, size);
-				break;
-			case GEOS:
-				loadDynamicObjects(this.geosets, MdlxBlockDescriptor.GEOSET, reader, size);
-				break;
-			case GEOA:
-				loadDynamicObjects(this.geosetAnimations, MdlxBlockDescriptor.GEOSET_ANIMATION, reader, size);
-				break;
-			case BONE:
-				loadDynamicObjects(this.bones, MdlxBlockDescriptor.BONE, reader, size);
-				break;
-			case LITE:
-				loadDynamicObjects(this.lights, MdlxBlockDescriptor.LIGHT, reader, size);
-				break;
-			case HELP:
-				loadDynamicObjects(this.helpers, MdlxBlockDescriptor.HELPER, reader, size);
-				break;
-			case ATCH:
-				loadDynamicObjects(this.attachments, MdlxBlockDescriptor.ATTACHMENT, reader, size);
-				break;
-			case PIVT:
-				loadPivotPointChunk(reader, size);
-				break;
-			case PREM:
-				loadDynamicObjects(this.particleEmitters, MdlxBlockDescriptor.PARTICLE_EMITTER, reader, size);
-				break;
-			case PRE2:
-				loadDynamicObjects(this.particleEmitters2, MdlxBlockDescriptor.PARTICLE_EMITTER2, reader, size);
-				break;
-			case CORN:
-				loadDynamicObjects(this.particleEmittersPopcorn, MdlxBlockDescriptor.PARTICLE_EMITTER_POPCORN, reader,
-						size);
-				break;
-			case RIBB:
-				loadDynamicObjects(this.ribbonEmitters, MdlxBlockDescriptor.RIBBON_EMITTER, reader, size);
-				break;
-			case CAMS:
-				loadDynamicObjects(this.cameras, MdlxBlockDescriptor.CAMERA, reader, size);
-				break;
-			case EVTS:
-				loadDynamicObjects(this.eventObjects, MdlxBlockDescriptor.EVENT_OBJECT, reader, size);
-				break;
-			case CLID:
-				loadDynamicObjects(this.collisionShapes, MdlxBlockDescriptor.COLLISION_SHAPE, reader, size);
-				break;
-			case FAFX:
-				loadStaticObjects(this.faceEffects, MdlxBlockDescriptor.FACE_EFFECT, reader, size / 340);
-				break;
-			case BPOS:
-				loadBindPoseChunk(reader, size);
-				break;
-			default:
-				LOGGER.error("Unknown chunk: " + new War3ID(tag));
-				this.unknownChunks.add(new MdlxUnknownChunk(reader, size, new War3ID(tag)));
-				break;
+						{
+				final Object _sw151 = tag;
+					if ((((Enum<?>) _sw151).name().equals("VERS"))) {
+
+										loadVersionChunk(reader);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("MODL"))) {
+
+										loadModelChunk(reader);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("SEQS"))) {
+
+										loadStaticObjects(this.sequences, MdlxBlockDescriptor.SEQUENCE, reader, size / 132);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("GLBS"))) {
+
+										loadGlobalSequenceChunk(reader, size);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("MTLS"))) {
+
+										loadDynamicObjects(this.materials, MdlxBlockDescriptor.MATERIAL, reader, size);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("TEXS"))) {
+
+										loadStaticObjects(this.textures, MdlxBlockDescriptor.TEXTURE, reader, size / 268);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("TXAN"))) {
+
+										loadDynamicObjects(this.textureAnimations, MdlxBlockDescriptor.TEXTURE_ANIMATION, reader, size);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("GEOS"))) {
+
+										loadDynamicObjects(this.geosets, MdlxBlockDescriptor.GEOSET, reader, size);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("GEOA"))) {
+
+										loadDynamicObjects(this.geosetAnimations, MdlxBlockDescriptor.GEOSET_ANIMATION, reader, size);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("BONE"))) {
+
+										loadDynamicObjects(this.bones, MdlxBlockDescriptor.BONE, reader, size);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("LITE"))) {
+
+										loadDynamicObjects(this.lights, MdlxBlockDescriptor.LIGHT, reader, size);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("HELP"))) {
+
+										loadDynamicObjects(this.helpers, MdlxBlockDescriptor.HELPER, reader, size);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("ATCH"))) {
+
+										loadDynamicObjects(this.attachments, MdlxBlockDescriptor.ATTACHMENT, reader, size);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("PIVT"))) {
+
+										loadPivotPointChunk(reader, size);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("PREM"))) {
+
+										loadDynamicObjects(this.particleEmitters, MdlxBlockDescriptor.PARTICLE_EMITTER, reader, size);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("PRE2"))) {
+
+										loadDynamicObjects(this.particleEmitters2, MdlxBlockDescriptor.PARTICLE_EMITTER2, reader, size);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("CORN"))) {
+
+										loadDynamicObjects(this.particleEmittersPopcorn, MdlxBlockDescriptor.PARTICLE_EMITTER_POPCORN, reader,
+												size);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("RIBB"))) {
+
+										loadDynamicObjects(this.ribbonEmitters, MdlxBlockDescriptor.RIBBON_EMITTER, reader, size);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("CAMS"))) {
+
+										loadDynamicObjects(this.cameras, MdlxBlockDescriptor.CAMERA, reader, size);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("EVTS"))) {
+
+										loadDynamicObjects(this.eventObjects, MdlxBlockDescriptor.EVENT_OBJECT, reader, size);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("CLID"))) {
+
+										loadDynamicObjects(this.collisionShapes, MdlxBlockDescriptor.COLLISION_SHAPE, reader, size);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("FAFX"))) {
+
+										loadStaticObjects(this.faceEffects, MdlxBlockDescriptor.FACE_EFFECT, reader, size / 340);
+
+
+					}
+					else if ((((Enum<?>) _sw151).name().equals("BPOS"))) {
+
+										loadBindPoseChunk(reader, size);
+
+
+					}
+					else {
+
+										LOGGER.error("Unknown chunk: " + new War3ID(tag));
+										this.unknownChunks.add(new MdlxUnknownChunk(reader, size, new War3ID(tag)));
+
+
+					}
 			}
 		}
 	}
@@ -378,79 +451,152 @@ public class MdlxModel {
 		final MdlTokenInputStream stream = new MdlTokenInputStream(buffer);
 
 		while ((token = stream.read()) != null) {
-			switch (token) {
-			case MdlUtils.TOKEN_VERSION:
-				loadVersionBlock(stream);
-				break;
-			case MdlUtils.TOKEN_MODEL:
-				loadModelBlock(stream);
-				break;
-			case MdlUtils.TOKEN_SEQUENCES:
-				loadNumberedObjectBlock(this.sequences, MdlxBlockDescriptor.SEQUENCE, MdlUtils.TOKEN_ANIM, stream);
-				break;
-			case MdlUtils.TOKEN_GLOBAL_SEQUENCES:
-				loadGlobalSequenceBlock(stream);
-				break;
-			case MdlUtils.TOKEN_TEXTURES:
-				loadNumberedObjectBlock(this.textures, MdlxBlockDescriptor.TEXTURE, MdlUtils.TOKEN_BITMAP, stream);
-				break;
-			case MdlUtils.TOKEN_MATERIALS:
-				loadNumberedObjectBlock(this.materials, MdlxBlockDescriptor.MATERIAL, MdlUtils.TOKEN_MATERIAL, stream);
-				break;
-			case MdlUtils.TOKEN_TEXTURE_ANIMS:
-				loadNumberedObjectBlock(this.textureAnimations, MdlxBlockDescriptor.TEXTURE_ANIMATION,
-						MdlUtils.TOKEN_TVERTEX_ANIM, stream);
-				break;
-			case MdlUtils.TOKEN_GEOSET:
-				loadObject(this.geosets, MdlxBlockDescriptor.GEOSET, stream);
-				break;
-			case MdlUtils.TOKEN_GEOSETANIM:
-				loadObject(this.geosetAnimations, MdlxBlockDescriptor.GEOSET_ANIMATION, stream);
-				break;
-			case MdlUtils.TOKEN_BONE:
-				loadObject(this.bones, MdlxBlockDescriptor.BONE, stream);
-				break;
-			case MdlUtils.TOKEN_LIGHT:
-				loadObject(this.lights, MdlxBlockDescriptor.LIGHT, stream);
-				break;
-			case MdlUtils.TOKEN_HELPER:
-				loadObject(this.helpers, MdlxBlockDescriptor.HELPER, stream);
-				break;
-			case MdlUtils.TOKEN_ATTACHMENT:
-				loadObject(this.attachments, MdlxBlockDescriptor.ATTACHMENT, stream);
-				break;
-			case MdlUtils.TOKEN_PIVOT_POINTS:
-				loadPivotPointBlock(stream);
-				break;
-			case MdlUtils.TOKEN_PARTICLE_EMITTER:
-				loadObject(this.particleEmitters, MdlxBlockDescriptor.PARTICLE_EMITTER, stream);
-				break;
-			case MdlUtils.TOKEN_PARTICLE_EMITTER2:
-				loadObject(this.particleEmitters2, MdlxBlockDescriptor.PARTICLE_EMITTER2, stream);
-				break;
-			case "ParticleEmitterPopcorn":
-				loadObject(this.particleEmittersPopcorn, MdlxBlockDescriptor.PARTICLE_EMITTER_POPCORN, stream);
-				break;
-			case MdlUtils.TOKEN_RIBBON_EMITTER:
-				loadObject(this.ribbonEmitters, MdlxBlockDescriptor.RIBBON_EMITTER, stream);
-				break;
-			case MdlUtils.TOKEN_CAMERA:
-				loadObject(this.cameras, MdlxBlockDescriptor.CAMERA, stream);
-				break;
-			case MdlUtils.TOKEN_EVENT_OBJECT:
-				loadObject(this.eventObjects, MdlxBlockDescriptor.EVENT_OBJECT, stream);
-				break;
-			case MdlUtils.TOKEN_COLLISION_SHAPE:
-				loadObject(this.collisionShapes, MdlxBlockDescriptor.COLLISION_SHAPE, stream);
-				break;
-			case "FaceFX":
-				loadObject(this.faceEffects, MdlxBlockDescriptor.FACE_EFFECT, stream);
-				break;
-			case "BindPose":
-				loadBindPoseBlock(stream);
-				break;
-			default:
-				throw new IllegalStateException("Unsupported block: " + token);
+						{
+				final Object _sw150 = token;
+					if ((MdlUtils.TOKEN_VERSION.equals(_sw150))) {
+
+										loadVersionBlock(stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_MODEL.equals(_sw150))) {
+
+										loadModelBlock(stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_SEQUENCES.equals(_sw150))) {
+
+										loadNumberedObjectBlock(this.sequences, MdlxBlockDescriptor.SEQUENCE, MdlUtils.TOKEN_ANIM, stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_GLOBAL_SEQUENCES.equals(_sw150))) {
+
+										loadGlobalSequenceBlock(stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_TEXTURES.equals(_sw150))) {
+
+										loadNumberedObjectBlock(this.textures, MdlxBlockDescriptor.TEXTURE, MdlUtils.TOKEN_BITMAP, stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_MATERIALS.equals(_sw150))) {
+
+										loadNumberedObjectBlock(this.materials, MdlxBlockDescriptor.MATERIAL, MdlUtils.TOKEN_MATERIAL, stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_TEXTURE_ANIMS.equals(_sw150))) {
+
+										loadNumberedObjectBlock(this.textureAnimations, MdlxBlockDescriptor.TEXTURE_ANIMATION,
+												MdlUtils.TOKEN_TVERTEX_ANIM, stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_GEOSET.equals(_sw150))) {
+
+										loadObject(this.geosets, MdlxBlockDescriptor.GEOSET, stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_GEOSETANIM.equals(_sw150))) {
+
+										loadObject(this.geosetAnimations, MdlxBlockDescriptor.GEOSET_ANIMATION, stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_BONE.equals(_sw150))) {
+
+										loadObject(this.bones, MdlxBlockDescriptor.BONE, stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_LIGHT.equals(_sw150))) {
+
+										loadObject(this.lights, MdlxBlockDescriptor.LIGHT, stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_HELPER.equals(_sw150))) {
+
+										loadObject(this.helpers, MdlxBlockDescriptor.HELPER, stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_ATTACHMENT.equals(_sw150))) {
+
+										loadObject(this.attachments, MdlxBlockDescriptor.ATTACHMENT, stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_PIVOT_POINTS.equals(_sw150))) {
+
+										loadPivotPointBlock(stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_PARTICLE_EMITTER.equals(_sw150))) {
+
+										loadObject(this.particleEmitters, MdlxBlockDescriptor.PARTICLE_EMITTER, stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_PARTICLE_EMITTER2.equals(_sw150))) {
+
+										loadObject(this.particleEmitters2, MdlxBlockDescriptor.PARTICLE_EMITTER2, stream);
+
+
+					}
+					else if (("ParticleEmitterPopcorn".equals(_sw150))) {
+
+										loadObject(this.particleEmittersPopcorn, MdlxBlockDescriptor.PARTICLE_EMITTER_POPCORN, stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_RIBBON_EMITTER.equals(_sw150))) {
+
+										loadObject(this.ribbonEmitters, MdlxBlockDescriptor.RIBBON_EMITTER, stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_CAMERA.equals(_sw150))) {
+
+										loadObject(this.cameras, MdlxBlockDescriptor.CAMERA, stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_EVENT_OBJECT.equals(_sw150))) {
+
+										loadObject(this.eventObjects, MdlxBlockDescriptor.EVENT_OBJECT, stream);
+
+
+					}
+					else if ((MdlUtils.TOKEN_COLLISION_SHAPE.equals(_sw150))) {
+
+										loadObject(this.collisionShapes, MdlxBlockDescriptor.COLLISION_SHAPE, stream);
+
+
+					}
+					else if (("FaceFX".equals(_sw150))) {
+
+										loadObject(this.faceEffects, MdlxBlockDescriptor.FACE_EFFECT, stream);
+
+
+					}
+					else if (("BindPose".equals(_sw150))) {
+
+										loadBindPoseBlock(stream);
+
+
+					}
+					else {
+
+										throw new IllegalStateException("Unsupported block: " + token);
+
+					}
 			}
 		}
 	}
@@ -487,21 +633,37 @@ public class MdlxModel {
 				stream.read();
 			}
 			else {
-				switch (token) {
-				case MdlUtils.TOKEN_BLEND_TIME:
-					this.blendTime = stream.readUInt32();
-					break;
-				case MdlUtils.TOKEN_MINIMUM_EXTENT:
-					stream.readFloatArray(this.extent.min);
-					break;
-				case MdlUtils.TOKEN_MAXIMUM_EXTENT:
-					stream.readFloatArray(this.extent.max);
-					break;
-				case MdlUtils.TOKEN_BOUNDSRADIUS:
-					this.extent.boundsRadius = stream.readFloat();
-					break;
-				default:
-					throw new IllegalStateException("Unknown token in Model: " + token);
+								{
+					final Object _sw149 = token;
+						if ((MdlUtils.TOKEN_BLEND_TIME.equals(_sw149))) {
+
+												this.blendTime = stream.readUInt32();
+
+
+						}
+						else if ((MdlUtils.TOKEN_MINIMUM_EXTENT.equals(_sw149))) {
+
+												stream.readFloatArray(this.extent.min);
+
+
+						}
+						else if ((MdlUtils.TOKEN_MAXIMUM_EXTENT.equals(_sw149))) {
+
+												stream.readFloatArray(this.extent.max);
+
+
+						}
+						else if ((MdlUtils.TOKEN_BOUNDSRADIUS.equals(_sw149))) {
+
+												this.extent.boundsRadius = stream.readFloat();
+
+
+						}
+						else {
+
+												throw new IllegalStateException("Unknown token in Model: " + token);
+
+						}
 				}
 			}
 		}

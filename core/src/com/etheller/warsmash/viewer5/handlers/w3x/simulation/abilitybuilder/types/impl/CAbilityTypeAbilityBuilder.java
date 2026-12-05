@@ -37,42 +37,86 @@ public class CAbilityTypeAbilityBuilder extends CAbilityType<CAbilityTypeAbility
 		localStore.put(ABLocalStoreKeys.CODE, getCode());
 		CAbilitySpell ability;
 		
-		switch (parser.getType()) {
-		case PASSIVE:
-			return new CAbilityAbilityBuilderPassive(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
-		case HIDDEN:
-			return new CAbilityAbilityBuilderNoIcon(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
-		case TOGGLE:
-			return new CAbilityAbilityBuilderActiveToggle(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
-		case NORMAL_NOTARGET_SIMPLE:
-			ability = new CAbilityAbilityBuilderActiveNoTargetSimple(handleId, getAlias(), getLevelData(), parser, localStore);
-			ability.populate(this.abilityEditorData, 1);
-			return ability;
-		case NORMAL_POINTTARGET_SIMPLE:
-			ability = new CAbilityAbilityBuilderActivePointTargetSimple(handleId, getAlias(), getLevelData(), parser, localStore);
-			ability.populate(this.abilityEditorData, 1);
-			return ability;
-		case NORMAL_UNITTARGET_SIMPLE:
-			ability = new CAbilityAbilityBuilderActiveUnitTargetSimple(handleId, getAlias(), getLevelData(), parser, localStore);
-			ability.populate(this.abilityEditorData, 1);
-			return ability;
-		case NORMAL_FLEXTARGET_SIMPLE:
-			ability = new CAbilityAbilityBuilderActiveFlexTargetSimple(handleId, getAlias(), getLevelData(), parser, localStore);
-			ability.populate(this.abilityEditorData, 1);
-			return ability;
-		case NORMAL_FLEXTARGET:
-			return new CAbilityAbilityBuilderActiveFlexTarget(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
-		case NORMAL_PAIRING:
-			return new CAbilityAbilityBuilderActivePairing(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
-		case NORMAL_AUTOTARGET:
-			return new CAbilityAbilityBuilderActiveAutoTarget(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
-		case NORMAL_NOTARGET:
-			return new CAbilityAbilityBuilderActiveNoTarget(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
-		case NORMAL_POINTTARGET:
-			return new CAbilityAbilityBuilderActivePointTarget(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
-		case NORMAL_UNITTARGET:
-		default:
-			return new CAbilityAbilityBuilderActiveUnitTarget(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
+				{
+			final Object _sw102 = parser.getType();
+				if ((((Enum<?>) _sw102).name().equals("PASSIVE"))) {
+
+								return new CAbilityAbilityBuilderPassive(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
+
+				}
+				else if ((((Enum<?>) _sw102).name().equals("HIDDEN"))) {
+
+								return new CAbilityAbilityBuilderNoIcon(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
+
+				}
+				else if ((((Enum<?>) _sw102).name().equals("TOGGLE"))) {
+
+								return new CAbilityAbilityBuilderActiveToggle(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
+
+				}
+				else if ((((Enum<?>) _sw102).name().equals("NORMAL_NOTARGET_SIMPLE"))) {
+
+								ability = new CAbilityAbilityBuilderActiveNoTargetSimple(handleId, getAlias(), getLevelData(), parser, localStore);
+								ability.populate(this.abilityEditorData, 1);
+								return ability;
+
+				}
+				else if ((((Enum<?>) _sw102).name().equals("NORMAL_POINTTARGET_SIMPLE"))) {
+
+								ability = new CAbilityAbilityBuilderActivePointTargetSimple(handleId, getAlias(), getLevelData(), parser, localStore);
+								ability.populate(this.abilityEditorData, 1);
+								return ability;
+
+				}
+				else if ((((Enum<?>) _sw102).name().equals("NORMAL_UNITTARGET_SIMPLE"))) {
+
+								ability = new CAbilityAbilityBuilderActiveUnitTargetSimple(handleId, getAlias(), getLevelData(), parser, localStore);
+								ability.populate(this.abilityEditorData, 1);
+								return ability;
+
+				}
+				else if ((((Enum<?>) _sw102).name().equals("NORMAL_FLEXTARGET_SIMPLE"))) {
+
+								ability = new CAbilityAbilityBuilderActiveFlexTargetSimple(handleId, getAlias(), getLevelData(), parser, localStore);
+								ability.populate(this.abilityEditorData, 1);
+								return ability;
+
+				}
+				else if ((((Enum<?>) _sw102).name().equals("NORMAL_FLEXTARGET"))) {
+
+								return new CAbilityAbilityBuilderActiveFlexTarget(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
+
+				}
+				else if ((((Enum<?>) _sw102).name().equals("NORMAL_PAIRING"))) {
+
+								return new CAbilityAbilityBuilderActivePairing(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
+
+				}
+				else if ((((Enum<?>) _sw102).name().equals("NORMAL_AUTOTARGET"))) {
+
+								return new CAbilityAbilityBuilderActiveAutoTarget(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
+
+				}
+				else if ((((Enum<?>) _sw102).name().equals("NORMAL_NOTARGET"))) {
+
+								return new CAbilityAbilityBuilderActiveNoTarget(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
+
+				}
+				else if ((((Enum<?>) _sw102).name().equals("NORMAL_POINTTARGET"))) {
+
+								return new CAbilityAbilityBuilderActivePointTarget(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
+
+				}
+				else if ((((Enum<?>) _sw102).name().equals("NORMAL_UNITTARGET"))) {
+
+								return new CAbilityAbilityBuilderActiveUnitTarget(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
+
+				}
+				else {
+
+								return new CAbilityAbilityBuilderActiveUnitTarget(handleId, getCode(), getAlias(), getLevelData(), parser, localStore);
+
+				}
 		}
 	}
 

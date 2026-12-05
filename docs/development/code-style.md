@@ -13,6 +13,9 @@ status: complete
 3. **保留版权声明** — 大量代码转写自外部项目，修改时保留文件头部的原始版权声明。见 [ADR 0001](../explanation/decisions/0001-agpl-license.md)。
 4. **不要编辑生成代码** — `build/generated-src` 由 ANTLR 自动生成。
 5. **工具脚本约定** — `tools/` 下检查脚本只用 Python 标准库且跨平台（`sys.executable`、`shutil.which()`、`os.pathsep`、`subprocess` 列表形式），注释与 docstring 用中文、运行时输出用英文，不得新增平台专属脚本承载检查逻辑；提交信息描述需含中文。权威说明见根目录 `CODEBUDDY.md`。
+6. **JVM 热更友好结构（H1/H2/H3）** — 每个 `.java` 恰好一个顶层类型，禁止嵌套类/接口/枚举/注解、局部类与匿名内部类；禁止 lambda 与方法引用；禁止任何 `switch` 语法（箭头/冒号、enum/int/String、语句/表达式一律禁）。替代写法见 [架构设计原则](architecture-principles.md) 与 `CODEBUDDY.md`。生成源码与 `build/generated-src` 等构建产物不纳入门禁。
+7. **源规模红线** — 单类 ≤2000、单方法 ≤200 有效行；有效行只剔除注释与空行，字符串/文本块内容与 `import`/`package` 行算代码；阈值严格大于才违规。由 `python tools/check_all.py` 全量硬门禁判定。
+8. **架构原则** — agent 写代码与 PR 评审遵循 SRP/OCP/LSP/DIP/ISP/LoD/CARP，提交前按 [架构设计原则](architecture-principles.md) 的检查表自查；原则不得放宽热更结构、规模红线与 20 Hz 锁步确定性。
 
 ## 源码布局
 

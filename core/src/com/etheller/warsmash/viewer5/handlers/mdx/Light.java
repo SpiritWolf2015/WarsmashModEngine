@@ -15,19 +15,32 @@ public class Light extends GenericObject {
 	public Light(final MdxModel model, final MdlxLight light, final int index) {
 		super(model, light, index);
 
-		switch (light.getType()) {
-		case OMNIDIRECTIONAL:
-			this.type = Type.OMNIDIRECTIONAL;
-			break;
-		case DIRECTIONAL:
-			this.type = Type.DIRECTIONAL;
-			break;
-		case AMBIENT:
-			this.type = Type.AMBIENT;
-			break;
-		default:
-			this.type = Type.DIRECTIONAL;
-			break;
+				{
+			final Object _sw40 = light.getType();
+				if ((((Enum<?>) _sw40).name().equals("OMNIDIRECTIONAL"))) {
+
+								this.type = Type.OMNIDIRECTIONAL;
+
+
+				}
+				else if ((((Enum<?>) _sw40).name().equals("DIRECTIONAL"))) {
+
+								this.type = Type.DIRECTIONAL;
+
+
+				}
+				else if ((((Enum<?>) _sw40).name().equals("AMBIENT"))) {
+
+								this.type = Type.AMBIENT;
+
+
+				}
+				else {
+
+								this.type = Type.DIRECTIONAL;
+
+
+				}
 		}
 		this.attenuation = light.getAttenuation();
 		this.color = light.getColor();

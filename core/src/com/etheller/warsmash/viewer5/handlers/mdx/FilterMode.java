@@ -12,36 +12,74 @@ public class FilterMode {
 	private static final int[] BLEND = new int[] { GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA };
 
 	public static int[] layerFilterMode(final MdlxLayer.FilterMode filterMode) {
-		switch (filterMode) {
-		case BLEND:
-			return BLEND; // Blend
-		case ADDITIVE:
-			return ADDITIVE_ALPHA; // Additive
-		case ADDALPHA:
-			return ADDITIVE_ALPHA; // Add alpha
-		case MODULATE:
-			return MODULATE; // Modulate
-		case MODULATE2X:
-			return MODULATE_2X; // Modulate 2x
-		default:
-			return ERROR_DEFAULT;
+				{
+			final Object _sw38 = filterMode;
+				if ((((Enum<?>) _sw38).name().equals("BLEND"))) {
+
+								return BLEND; // Blend
+
+				}
+				else if ((((Enum<?>) _sw38).name().equals("ADDITIVE"))) {
+
+								return ADDITIVE_ALPHA; // Additive
+
+				}
+				else if ((((Enum<?>) _sw38).name().equals("ADDALPHA"))) {
+
+								return ADDITIVE_ALPHA; // Add alpha
+
+				}
+				else if ((((Enum<?>) _sw38).name().equals("MODULATE"))) {
+
+								return MODULATE; // Modulate
+
+				}
+				else if ((((Enum<?>) _sw38).name().equals("MODULATE2X"))) {
+
+								return MODULATE_2X; // Modulate 2x
+
+				}
+				else {
+
+								return ERROR_DEFAULT;
+
+				}
 		}
 	}
 
 	public static int[] emitterFilterMode(final MdlxParticleEmitter2.FilterMode filterMode) {
-		switch (filterMode) {
-		case BLEND:
-			return BLEND; // Blend
-		case ADDITIVE:
-			return ADDITIVE_ALPHA; // Add alpha
-		case MODULATE:
-			return MODULATE; // Modulate
-		case MODULATE2X:
-			return MODULATE_2X; // Modulate 2x
-		case ALPHAKEY:
-			return BLEND; // Add alpha
-		default:
-			return ERROR_DEFAULT;
+				{
+			final Object _sw37 = filterMode;
+				if ((((Enum<?>) _sw37).name().equals("BLEND"))) {
+
+								return BLEND; // Blend
+
+				}
+				else if ((((Enum<?>) _sw37).name().equals("ADDITIVE"))) {
+
+								return ADDITIVE_ALPHA; // Add alpha
+
+				}
+				else if ((((Enum<?>) _sw37).name().equals("MODULATE"))) {
+
+								return MODULATE; // Modulate
+
+				}
+				else if ((((Enum<?>) _sw37).name().equals("MODULATE2X"))) {
+
+								return MODULATE_2X; // Modulate 2x
+
+				}
+				else if ((((Enum<?>) _sw37).name().equals("ALPHAKEY"))) {
+
+								return BLEND; // Add alpha
+
+				}
+				else {
+
+								return ERROR_DEFAULT;
+
+				}
 		}
 	}
 }

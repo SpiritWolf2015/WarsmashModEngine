@@ -44,28 +44,40 @@ public class CAbilityRally extends AbstractCAbility implements CLevelingAbility 
 	@Override
 	public void checkCanTarget(final CSimulation game, final CUnit unit, final int orderId, final CWidget target,
 			final AbilityTargetCheckReceiver<CWidget> receiver) {
-		switch (orderId) {
-		case OrderIds.smart:
-		case OrderIds.setrally:
-			receiver.targetOk(target);
-			break;
-		default:
-			receiver.orderIdNotAccepted();
-			break;
+				{
+			final Object _sw93 = orderId;
+				if ((((Number) _sw93).intValue() == OrderIds.smart) || (((Number) _sw93).intValue() == OrderIds.setrally)) {
+
+								receiver.targetOk(target);
+
+
+				}
+				else {
+
+								receiver.orderIdNotAccepted();
+
+
+				}
 		}
 	}
 
 	@Override
 	public void checkCanTarget(final CSimulation game, final CUnit unit, final int orderId,
 			final AbilityPointTarget target, final AbilityTargetCheckReceiver<AbilityPointTarget> receiver) {
-		switch (orderId) {
-		case OrderIds.smart:
-		case OrderIds.setrally:
-			receiver.targetOk(target);
-			break;
-		default:
-			receiver.orderIdNotAccepted();
-			break;
+				{
+			final Object _sw92 = orderId;
+				if ((((Number) _sw92).intValue() == OrderIds.smart) || (((Number) _sw92).intValue() == OrderIds.setrally)) {
+
+								receiver.targetOk(target);
+
+
+				}
+				else {
+
+								receiver.orderIdNotAccepted();
+
+
+				}
 		}
 	}
 

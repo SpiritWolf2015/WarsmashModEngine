@@ -24,18 +24,31 @@ public class MdlxTextureAnimation extends MdlxAnimatedObject {
 	@Override
 	public void readMdl(final MdlTokenInputStream stream, final int version) {
 		for (final String token : stream.readBlock()) {
-			switch (token) {
-			case MdlUtils.TOKEN_TRANSLATION:
-				readTimeline(stream, AnimationMap.KTAT);
-				break;
-			case MdlUtils.TOKEN_ROTATION:
-				readTimeline(stream, AnimationMap.KTAR);
-				break;
-			case MdlUtils.TOKEN_SCALING:
-				readTimeline(stream, AnimationMap.KTAS);
-				break;
-			default:
-				throw new RuntimeException("Unknown token in TextureAnimation: " + token);
+						{
+				final Object _sw158 = token;
+					if ((MdlUtils.TOKEN_TRANSLATION.equals(_sw158))) {
+
+										readTimeline(stream, AnimationMap.KTAT);
+
+
+					}
+					else if ((MdlUtils.TOKEN_ROTATION.equals(_sw158))) {
+
+										readTimeline(stream, AnimationMap.KTAR);
+
+
+					}
+					else if ((MdlUtils.TOKEN_SCALING.equals(_sw158))) {
+
+										readTimeline(stream, AnimationMap.KTAS);
+
+
+					}
+					else {
+
+										throw new RuntimeException("Unknown token in TextureAnimation: " + token);
+
+					}
 			}
 		}
 	}

@@ -95,46 +95,65 @@ public class EditBoxFrame extends AbstractRenderableFrame implements FocusableFr
 
 	@Override
 	public boolean keyDown(final int keycode) {
-		switch (keycode) {
-		case Input.Keys.LEFT: {
-			this.cursorIndex = Math.max(0, this.cursorIndex - 1);
-			break;
-		}
-		case Input.Keys.RIGHT: {
-			final String text = this.editTextFrame.getText();
-			this.cursorIndex = Math.min(text.length(), this.cursorIndex + 1);
-			break;
-		}
-		case Input.Keys.BACKSPACE: {
-			final String prevText = this.editTextFrame.getText();
-			final int prevTextLength = prevText.length();
-			final int cursorIndex = Math.min(this.cursorIndex, prevTextLength);
-			if (cursorIndex >= 1) {
-				this.cursorIndex = cursorIndex - 1;
-				final String newText = prevText.substring(0, cursorIndex - 1)
-						+ prevText.substring(cursorIndex, prevTextLength);
-				this.editTextFrame.setText(newText, this.gameUI, this.viewport);
-				if (this.onChange != null) {
-					this.onChange.run();
+				{
+			final Object _sw7 = keycode;
+			final boolean _swMatched7 = ((((Number) _sw7).intValue() == Input.Keys.LEFT)) || ((((Number) _sw7).intValue() == Input.Keys.RIGHT)) || ((((Number) _sw7).intValue() == Input.Keys.BACKSPACE)) || ((((Number) _sw7).intValue() == Input.Keys.ENTER)) || ((((Number) _sw7).intValue() == Input.Keys.V));
+			do {
+				if (((((Number) _sw7).intValue() == Input.Keys.LEFT))) {
+					 {
+								this.cursorIndex = Math.max(0, this.cursorIndex - 1);
+								break;
+							}
+
 				}
-			}
-			break;
-		}
-		case Input.Keys.ENTER: {
-			if (this.onEnter != null) {
-				this.onEnter.run();
-			}
-			break;
-		}
-		case Input.Keys.V: {
-			if (Gdx.input.isKeyPressed(Input.Keys.CONTROL_LEFT) || Gdx.input.isKeyPressed(Input.Keys.CONTROL_RIGHT)) {
-				final String contents = Gdx.app.getClipboard().getContents();
-				for (int i = 0; i < contents.length(); i++) {
-					keyTyped(contents.charAt(i));
+				if (((((Number) _sw7).intValue() == Input.Keys.LEFT)) || ((((Number) _sw7).intValue() == Input.Keys.RIGHT))) {
+					 {
+								final String text = this.editTextFrame.getText();
+								this.cursorIndex = Math.min(text.length(), this.cursorIndex + 1);
+								break;
+							}
+
 				}
-			}
-			break;
-		}
+				if (((((Number) _sw7).intValue() == Input.Keys.LEFT)) || ((((Number) _sw7).intValue() == Input.Keys.RIGHT)) || ((((Number) _sw7).intValue() == Input.Keys.BACKSPACE))) {
+					 {
+								final String prevText = this.editTextFrame.getText();
+								final int prevTextLength = prevText.length();
+								final int cursorIndex = Math.min(this.cursorIndex, prevTextLength);
+								if (cursorIndex >= 1) {
+									this.cursorIndex = cursorIndex - 1;
+									final String newText = prevText.substring(0, cursorIndex - 1)
+											+ prevText.substring(cursorIndex, prevTextLength);
+									this.editTextFrame.setText(newText, this.gameUI, this.viewport);
+									if (this.onChange != null) {
+										this.onChange.run();
+									}
+								}
+								break;
+							}
+
+				}
+				if (((((Number) _sw7).intValue() == Input.Keys.LEFT)) || ((((Number) _sw7).intValue() == Input.Keys.RIGHT)) || ((((Number) _sw7).intValue() == Input.Keys.BACKSPACE)) || ((((Number) _sw7).intValue() == Input.Keys.ENTER))) {
+					 {
+								if (this.onEnter != null) {
+									this.onEnter.run();
+								}
+								break;
+							}
+
+				}
+				if (((((Number) _sw7).intValue() == Input.Keys.LEFT)) || ((((Number) _sw7).intValue() == Input.Keys.RIGHT)) || ((((Number) _sw7).intValue() == Input.Keys.BACKSPACE)) || ((((Number) _sw7).intValue() == Input.Keys.ENTER)) || ((((Number) _sw7).intValue() == Input.Keys.V))) {
+					 {
+								if (Gdx.input.isKeyPressed(Input.Keys.CONTROL_LEFT) || Gdx.input.isKeyPressed(Input.Keys.CONTROL_RIGHT)) {
+									final String contents = Gdx.app.getClipboard().getContents();
+									for (int i = 0; i < contents.length(); i++) {
+										keyTyped(contents.charAt(i));
+									}
+								}
+								break;
+							}
+
+				}
+			} while (false);
 		}
 		return false;
 	}

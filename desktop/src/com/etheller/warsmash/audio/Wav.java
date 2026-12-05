@@ -109,24 +109,43 @@ public class Wav {
 				final int type = (read() & 0xff) | ((read() & 0xff) << 8);
 				if (type != 1) {
 					String name;
-					switch (type) {
-					case 0x0002:
-						name = "ADPCM";
-						break;
-					case 0x0003:
-						name = "IEEE float";
-						break;
-					case 0x0006:
-						name = "8-bit ITU-T G.711 A-law";
-						break;
-					case 0x0007:
-						name = "8-bit ITU-T G.711 u-law";
-						break;
-					case 0xFFFE:
-						name = "Extensible";
-						break;
-					default:
-						name = "Unknown";
+										{
+						final Object _sw164 = type;
+							if ((((Number) _sw164).intValue() == 0x0002)) {
+
+														name = "ADPCM";
+
+
+							}
+							else if ((((Number) _sw164).intValue() == 0x0003)) {
+
+														name = "IEEE float";
+
+
+							}
+							else if ((((Number) _sw164).intValue() == 0x0006)) {
+
+														name = "8-bit ITU-T G.711 A-law";
+
+
+							}
+							else if ((((Number) _sw164).intValue() == 0x0007)) {
+
+														name = "8-bit ITU-T G.711 u-law";
+
+
+							}
+							else if ((((Number) _sw164).intValue() == 0xFFFE)) {
+
+														name = "Extensible";
+
+
+							}
+							else {
+
+														name = "Unknown";
+
+							}
 					}
 					throw new GdxRuntimeException(
 							"WAV files must be PCM, unsupported format: " + name + " (" + type + ")");

@@ -21,6 +21,19 @@ context: |
     English diagnostics. See the "仓库校验与工具脚本约定" section in CODEBUDDY.md
     for the encoding baseline, comment/output languages, cross-platform script
     conventions, and commit message convention.
+  - Java source gates `check_java_hotswap_shape.py` and `check_java_size.py` are
+    full-scan hard gates over handwritten `<module>/src/**/*.java`: exactly one
+    top-level type per file and no lambda, method reference, anonymous/nested type,
+    or any switch syntax; class <=2000 and method <=200 effective lines, where only
+    comments and blank lines are excluded (string/char/text-block content and
+    import/package lines count, and the limit is strict greater-than). Generated and
+    build-output sources (build/generated-src, ANTLR/Bison/JFlex/protobuf output,
+    SmashJassParser.java, SmashJassLexer.java) are excluded from both gates.
+  - Follow docs/development/architecture-principles.md: SRP, OCP, LSP, DIP, ISP,
+    LoD and CARP guide all new and modified Java code and reviews. Correctness
+    outranks readability, which outranks abstraction for its own sake; principles
+    SHALL NOT relax the Java gates, 20 Hz lockstep determinism, render-thread
+    state ownership, or per-file copyright headers.
 
 rules:
   proposal:
@@ -30,9 +43,15 @@ rules:
     - For simulation changes, explain how determinism and the 20 Hz fixed step are preserved.
     - For UI changes, explain which thread performs the state change.
     - Prefer minimal dependencies; the project avoids heavy frameworks (e.g. no Netty).
+    - Include an "Architecture Principles Compliance" section walking SRP/OCP/LSP/DIP/ISP/LoD/CARP
+      and stating, per principle, whether the change touches it; state any intentional deviation
+      with its reason. A principle SHALL NOT override the Java source gates, lockstep determinism,
+      render-thread state ownership, or per-file copyright headers.
   tasks:
     - Break work into small steps verifiable with `./gradlew build`.
     - Include a step that updates the matching docs/ page when behavior changes.
+    - No task may instruct an implementation that violates the Java hot-swap shape or source-size
+      gates, or that changes the 20 Hz fixed step, seeded randomness, or thread ownership.
 
 operations:
   apply:

@@ -128,74 +128,148 @@ public class MdlxLayer extends MdlxAnimatedObject {
 		final Iterator<String> iterator = readAnimatedBlock(stream);
 		while (iterator.hasNext()) {
 			final String token = iterator.next();
-			switch (token) {
-			case MdlUtils.TOKEN_FILTER_MODE:
-				this.filterMode = FilterMode.fromId(FilterMode.nameToId(stream.read()));
-				break;
-			case MdlUtils.TOKEN_UNSHADED:
-				this.flags |= 0x1;
-				break;
-			case MdlUtils.TOKEN_SPHERE_ENV_MAP:
-				this.flags |= 0x2;
-				break;
-			case MdlUtils.TOKEN_TWO_SIDED:
-				this.flags |= 0x10;
-				break;
-			case MdlUtils.TOKEN_UNFOGGED:
-				this.flags |= 0x20;
-				break;
-			case MdlUtils.TOKEN_NO_DEPTH_TEST:
-				this.flags |= 0x40;
-				break;
-			case MdlUtils.TOKEN_NO_DEPTH_SET:
-				this.flags |= 0x80;
-				break;
-			case "Unlit":
-				this.flags |= 0x100;
-			case MdlUtils.TOKEN_STATIC_TEXTURE_ID:
-				this.textureId = stream.readInt();
-				break;
-			case MdlUtils.TOKEN_TEXTURE_ID:
-				readTimeline(stream, AnimationMap.KMTF);
-				break;
-			case MdlUtils.TOKEN_TVERTEX_ANIM_ID:
-				this.textureAnimationId = stream.readInt();
-				break;
-			case MdlUtils.TOKEN_COORD_ID:
-				this.coordId = stream.readInt();
-				break;
-			case MdlUtils.TOKEN_STATIC_ALPHA:
-				this.alpha = stream.readFloat();
-				break;
-			case MdlUtils.TOKEN_ALPHA:
-				readTimeline(stream, AnimationMap.KMTA);
-				break;
-			case "static EmissiveGain":
-				this.emissiveGain = stream.readFloat();
-				break;
-			case "EmissiveGain":
-				readTimeline(stream, AnimationMap.KMTE);
-				break;
-			case "static FresnelColor":
-				stream.readColor(this.fresnelColor);
-				break;
-			case "FresnelColor":
-				readTimeline(stream, AnimationMap.KFC3);
-				break;
-			case "static FresnelOpacity":
-				this.fresnelOpacity = stream.readFloat();
-				break;
-			case "FresnelOpacity":
-				readTimeline(stream, AnimationMap.KFCA);
-				break;
-			case "static FresnelTeamColor":
-				this.fresnelTeamColor = stream.readFloat();
-				break;
-			case "FresnelTeamColor":
-				readTimeline(stream, AnimationMap.KFTC);
-				break;
-			default:
-				throw new RuntimeException("Unknown token in Layer: " + token);
+						{
+				final Object _sw146 = token;
+				final boolean _swMatched146 = ((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_SET.equals(_sw146))) || (("Unlit".equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TVERTEX_ANIM_ID.equals(_sw146))) || ((MdlUtils.TOKEN_COORD_ID.equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_ALPHA.equals(_sw146))) || ((MdlUtils.TOKEN_ALPHA.equals(_sw146))) || (("static EmissiveGain".equals(_sw146))) || (("EmissiveGain".equals(_sw146))) || (("static FresnelColor".equals(_sw146))) || (("FresnelColor".equals(_sw146))) || (("static FresnelOpacity".equals(_sw146))) || (("FresnelOpacity".equals(_sw146))) || (("static FresnelTeamColor".equals(_sw146))) || (("FresnelTeamColor".equals(_sw146)));
+				do {
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146)))) {
+
+										this.filterMode = FilterMode.fromId(FilterMode.nameToId(stream.read()));
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146)))) {
+
+										this.flags |= 0x1;
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146)))) {
+
+										this.flags |= 0x2;
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146)))) {
+
+										this.flags |= 0x10;
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146)))) {
+
+										this.flags |= 0x20;
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146)))) {
+
+										this.flags |= 0x40;
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_SET.equals(_sw146)))) {
+
+										this.flags |= 0x80;
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_SET.equals(_sw146))) || (("Unlit".equals(_sw146)))) {
+
+										this.flags |= 0x100;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_SET.equals(_sw146))) || (("Unlit".equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_TEXTURE_ID.equals(_sw146)))) {
+
+										this.textureId = stream.readInt();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_SET.equals(_sw146))) || (("Unlit".equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TEXTURE_ID.equals(_sw146)))) {
+
+										readTimeline(stream, AnimationMap.KMTF);
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_SET.equals(_sw146))) || (("Unlit".equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TVERTEX_ANIM_ID.equals(_sw146)))) {
+
+										this.textureAnimationId = stream.readInt();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_SET.equals(_sw146))) || (("Unlit".equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TVERTEX_ANIM_ID.equals(_sw146))) || ((MdlUtils.TOKEN_COORD_ID.equals(_sw146)))) {
+
+										this.coordId = stream.readInt();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_SET.equals(_sw146))) || (("Unlit".equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TVERTEX_ANIM_ID.equals(_sw146))) || ((MdlUtils.TOKEN_COORD_ID.equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_ALPHA.equals(_sw146)))) {
+
+										this.alpha = stream.readFloat();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_SET.equals(_sw146))) || (("Unlit".equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TVERTEX_ANIM_ID.equals(_sw146))) || ((MdlUtils.TOKEN_COORD_ID.equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_ALPHA.equals(_sw146))) || ((MdlUtils.TOKEN_ALPHA.equals(_sw146)))) {
+
+										readTimeline(stream, AnimationMap.KMTA);
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_SET.equals(_sw146))) || (("Unlit".equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TVERTEX_ANIM_ID.equals(_sw146))) || ((MdlUtils.TOKEN_COORD_ID.equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_ALPHA.equals(_sw146))) || ((MdlUtils.TOKEN_ALPHA.equals(_sw146))) || (("static EmissiveGain".equals(_sw146)))) {
+
+										this.emissiveGain = stream.readFloat();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_SET.equals(_sw146))) || (("Unlit".equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TVERTEX_ANIM_ID.equals(_sw146))) || ((MdlUtils.TOKEN_COORD_ID.equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_ALPHA.equals(_sw146))) || ((MdlUtils.TOKEN_ALPHA.equals(_sw146))) || (("static EmissiveGain".equals(_sw146))) || (("EmissiveGain".equals(_sw146)))) {
+
+										readTimeline(stream, AnimationMap.KMTE);
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_SET.equals(_sw146))) || (("Unlit".equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TVERTEX_ANIM_ID.equals(_sw146))) || ((MdlUtils.TOKEN_COORD_ID.equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_ALPHA.equals(_sw146))) || ((MdlUtils.TOKEN_ALPHA.equals(_sw146))) || (("static EmissiveGain".equals(_sw146))) || (("EmissiveGain".equals(_sw146))) || (("static FresnelColor".equals(_sw146)))) {
+
+										stream.readColor(this.fresnelColor);
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_SET.equals(_sw146))) || (("Unlit".equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TVERTEX_ANIM_ID.equals(_sw146))) || ((MdlUtils.TOKEN_COORD_ID.equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_ALPHA.equals(_sw146))) || ((MdlUtils.TOKEN_ALPHA.equals(_sw146))) || (("static EmissiveGain".equals(_sw146))) || (("EmissiveGain".equals(_sw146))) || (("static FresnelColor".equals(_sw146))) || (("FresnelColor".equals(_sw146)))) {
+
+										readTimeline(stream, AnimationMap.KFC3);
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_SET.equals(_sw146))) || (("Unlit".equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TVERTEX_ANIM_ID.equals(_sw146))) || ((MdlUtils.TOKEN_COORD_ID.equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_ALPHA.equals(_sw146))) || ((MdlUtils.TOKEN_ALPHA.equals(_sw146))) || (("static EmissiveGain".equals(_sw146))) || (("EmissiveGain".equals(_sw146))) || (("static FresnelColor".equals(_sw146))) || (("FresnelColor".equals(_sw146))) || (("static FresnelOpacity".equals(_sw146)))) {
+
+										this.fresnelOpacity = stream.readFloat();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_SET.equals(_sw146))) || (("Unlit".equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TVERTEX_ANIM_ID.equals(_sw146))) || ((MdlUtils.TOKEN_COORD_ID.equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_ALPHA.equals(_sw146))) || ((MdlUtils.TOKEN_ALPHA.equals(_sw146))) || (("static EmissiveGain".equals(_sw146))) || (("EmissiveGain".equals(_sw146))) || (("static FresnelColor".equals(_sw146))) || (("FresnelColor".equals(_sw146))) || (("static FresnelOpacity".equals(_sw146))) || (("FresnelOpacity".equals(_sw146)))) {
+
+										readTimeline(stream, AnimationMap.KFCA);
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_SET.equals(_sw146))) || (("Unlit".equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TVERTEX_ANIM_ID.equals(_sw146))) || ((MdlUtils.TOKEN_COORD_ID.equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_ALPHA.equals(_sw146))) || ((MdlUtils.TOKEN_ALPHA.equals(_sw146))) || (("static EmissiveGain".equals(_sw146))) || (("EmissiveGain".equals(_sw146))) || (("static FresnelColor".equals(_sw146))) || (("FresnelColor".equals(_sw146))) || (("static FresnelOpacity".equals(_sw146))) || (("FresnelOpacity".equals(_sw146))) || (("static FresnelTeamColor".equals(_sw146)))) {
+
+										this.fresnelTeamColor = stream.readFloat();
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_SET.equals(_sw146))) || (("Unlit".equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TVERTEX_ANIM_ID.equals(_sw146))) || ((MdlUtils.TOKEN_COORD_ID.equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_ALPHA.equals(_sw146))) || ((MdlUtils.TOKEN_ALPHA.equals(_sw146))) || (("static EmissiveGain".equals(_sw146))) || (("EmissiveGain".equals(_sw146))) || (("static FresnelColor".equals(_sw146))) || (("FresnelColor".equals(_sw146))) || (("static FresnelOpacity".equals(_sw146))) || (("FresnelOpacity".equals(_sw146))) || (("static FresnelTeamColor".equals(_sw146))) || (("FresnelTeamColor".equals(_sw146)))) {
+
+										readTimeline(stream, AnimationMap.KFTC);
+										break;
+
+					}
+					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw146))) || ((MdlUtils.TOKEN_SPHERE_ENV_MAP.equals(_sw146))) || ((MdlUtils.TOKEN_TWO_SIDED.equals(_sw146))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_TEST.equals(_sw146))) || ((MdlUtils.TOKEN_NO_DEPTH_SET.equals(_sw146))) || (("Unlit".equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TEXTURE_ID.equals(_sw146))) || ((MdlUtils.TOKEN_TVERTEX_ANIM_ID.equals(_sw146))) || ((MdlUtils.TOKEN_COORD_ID.equals(_sw146))) || ((MdlUtils.TOKEN_STATIC_ALPHA.equals(_sw146))) || ((MdlUtils.TOKEN_ALPHA.equals(_sw146))) || (("static EmissiveGain".equals(_sw146))) || (("EmissiveGain".equals(_sw146))) || (("static FresnelColor".equals(_sw146))) || (("FresnelColor".equals(_sw146))) || (("static FresnelOpacity".equals(_sw146))) || (("FresnelOpacity".equals(_sw146))) || (("static FresnelTeamColor".equals(_sw146))) || (("FresnelTeamColor".equals(_sw146))) || !_swMatched146) {
+
+										throw new RuntimeException("Unknown token in Layer: " + token);
+
+					}
+				} while (false);
+			throw new IllegalStateException("unreachable");
 			}
 		}
 	}

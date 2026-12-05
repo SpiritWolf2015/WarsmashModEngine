@@ -51,13 +51,23 @@ public abstract class AbstractListItemDisplay {
     // ======== GLOBAL ========= //
 
     public static AbstractListItemDisplay createFromType(ListItemEnum dataType, String name, ListBoxFrame rootList, GameUI gameUI, Viewport viewport) {
-        switch(dataType) {
-            case ITEM_STRING:
-                return new ListItemStringDisplay(rootList, name, gameUI, viewport);
-            case ITEM_MAP:
-                return new ListItemMapDisplay(dataType, name, rootList, gameUI, viewport);
-            default:
-                return null;
+                {
+        	final Object _sw31 = dataType;
+        		if ((((Enum<?>) _sw31).name().equals("ITEM_STRING"))) {
+
+        			                return new ListItemStringDisplay(rootList, name, gameUI, viewport);
+
+        		}
+        		else if ((((Enum<?>) _sw31).name().equals("ITEM_MAP"))) {
+
+        			                return new ListItemMapDisplay(dataType, name, rootList, gameUI, viewport);
+
+        		}
+        		else {
+
+        			                return null;
+
+        		}
         }
     }
 }

@@ -45,7 +45,7 @@ python tools/check_all.py
 python tools/check_all.py --root .
 ```
 
-该入口自动发现 `tools/checks/check_*.py` 并调用 `run(root)`，聚合 ini 配置、协议定义与代码常量一致性、文档相对链接、第三方版权头、`.proto` 定义与引用、编码基线（BOM / CRLF / 末尾换行 / 行尾空格）、检查脚本约定、提交信息增量校验与 OpenSpec 制品严格校验。每项打印 `[PASS]` / `[FAIL]` / `[SKIP]` 与英文诊断（含文件名与行号），任一 FAIL 即非零退出；无 `.proto`、无提交 base 或无 OpenSpec CLI 时对应项打印 `[SKIP]` 且不阻断。
+该入口自动发现 `tools/checks/check_*.py` 并调用 `run(root)`，聚合 ini 配置、协议定义与代码常量一致性、文档相对链接、第三方版权头、`.proto` 定义与引用、编码基线（BOM / CRLF / 末尾换行 / 行尾空格）、检查脚本约定、提交信息增量校验、OpenSpec 制品严格校验，以及 Java 热更形态（`check_java_hotswap_shape.py`）与 Java 源规模（`check_java_size.py`）两项全量硬门禁。后两者扫描全部手写 Java 源码，排除生成源码与构建产物，且不使用 allowlist。每项打印 `[PASS]` / `[FAIL]` / `[SKIP]` 与英文诊断（含文件名与行号），任一 FAIL 即非零退出；无 `.proto`、无提交 base 或无 OpenSpec CLI 时对应项打印 `[SKIP]` 且不阻断。
 
 文档改动后可在提交前单独跑链接检查：
 
@@ -63,6 +63,9 @@ PR 上的 CI 使用同一入口，见 [贡献指南](contributing.md)。
 - 第三方版权头、ini 配置与网络协议常量校验
 - 编码基线（`check_encoding.py`）与检查脚本约定自检（`check_script_conventions.py`）
 - 提交信息增量校验（`check_commit_messages.py`）与 OpenSpec 制品严格校验（`check_openspec.py`）
+- Java 热更形态全量门禁（`check_java_hotswap_shape.py`）：一文件一主体、禁 lambda/方法引用、禁 switch
+- Java 源规模全量门禁（`check_java_size.py`）：单类 2000 / 单方法 200 有效行，只剔注释与空行
+- 架构原则层 [架构设计原则](architecture-principles.md) 与 `openspec/config.yaml` 的产物注入
 - 统一入口 `python tools/check_all.py` 的 `[PASS]` / `[FAIL]` / `[SKIP]` 三态与 `openspec validate --strict` 制品门禁
 - CI 分层：`conventions`（纯 Python）、`build`（JDK 25）、`verify-windows`，见 [贡献指南](contributing.md)
 

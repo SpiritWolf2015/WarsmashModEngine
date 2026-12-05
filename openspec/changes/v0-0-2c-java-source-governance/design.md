@@ -10,14 +10,14 @@
 
 **排除范围核实**：本仓库有 8 个 ANTLR 生成文件位于 `*/build/generated-src/`（未入库、构建产物），另有 2 个入库的第三方生成器源码：`jassparser/src/net/warsmash/parsers/jass/SmashJassParser.java`（GNU Bison 3.7.5 骨架、2126 有效行、在 `check_copyright.py` 基线内）与 `SmashJassLexer.java`（JFlex 1.7.0）。二者贡献 H1b 5 处、H3 5 处共 10 处形态违规和 1 个超规模类，应从两个门禁的扫描范围排除；手写源码里 Eclipse 的 `// TODO Auto-generated catch block` 只是注释，不构成排除依据。protobuf 等尚未引入的生成源码同样按此口径排除。
 
-实测基线（用参考脚本判据扫描 2100 个 Java 文件、排除上述生成源码）：**278 个手写文件含 1878 处形态违规**——H2 1108、H1c 匿名类 377、H1b 嵌套类型 210、H3 switch 183；另有 **5 个超 2000 有效行的类**（`Jass2.java` 10081、`CUnit.java` 4988、`MeleeUI.java` 4945、`War3MapViewer.java` 3071、`MenuUI.java` 2445），未发现超 200 有效行的方法。278 个文件中 97 个在 `simulation/` 包、18 个在 `check_copyright.py` 基线清单、137 个在 `viewer5`、16 个与 jass 相关。
+实测基线（用参考脚本判据扫描 2100 个 Java 文件、排除上述生成源码）：**278 个手写文件含 1878 处形态违规**——H2 1108、H1c 匿名类 377、H1b 嵌套类型 210、H3 switch 183；另有 **5 个超 2000 有效行的类**（`Jass2.java` 10081、`CUnit.java` 4988、`MeleeUI.java` 4945、`War3MapViewer.java` 3071、`MenuUI.java` 2445）与 **25 个超 200 有效行的方法**（17 个文件，最大 `GameUI.inflate` 1076、`MenuUI.main` 777、`MeleeUI.main` 756）。参考脚本的 4 空格 `METHOD_SIG` 在制表符缩进的本仓库一个方法都识别不到，先前"未发现方法违规"是漏报；按规格适配制表符后经独立复核（`BatchGroup.render` 206、`GameUI.inflate` 1076 等）确认为真实违规。形态违规文件 278 个、规模违规文件 18 个，**并集 283 个文件**；其中 97 个在 `simulation/` 包、18 个在 `check_copyright.py` 基线清单、137 个在 `viewer5`、16 个与 jass 相关。
 
 ## Goals / Non-Goals
 
 **Goals:**
 
 - 把 H1/H2/H3、2000/200 有效行、SOLID 七原则固化为规范并接入 `check_all.py` 全量硬门禁
-- 在本次变更内把 278 个存量违规手写文件整改到零违规，使 `python tools/check_all.py` 与 CI 全绿
+- 在本次变更内把 283 个存量违规手写文件整改到零违规，使 `python tools/check_all.py` 与 CI 全绿
 - 保持本地与 CI 同源：CI 仍只调 `python tools/check_all.py`，不写独立检查逻辑
 
 **Non-Goals:**
@@ -49,7 +49,7 @@
 2. H2：1108 处 lambda 与方法引用（30 文件）→ 显式循环 / 具名顶层类
 3. H1c：377 处匿名内部类（116 文件）→ 具名顶层类（各自独立 `.java`）
 4. H1b：210 处嵌套类型（118 文件）→ 独立顶层类型文件，必要时用包级可见性与显式构造参数保持原访问语义
-5. 规模：5 个超大类按职责拆分为多个顶层类，原类保留对外 API 作 facade 委托
+5. 规模：5 个超大类按职责拆分为多个顶层类（原类保留对外 API 作 facade 委托），并把 25 个超 200 有效行的方法按分支/阶段拆为具名方法，保持求值顺序不变
 
 备选：增量 ratchet + 存量 allowlist 逐批销项（`java_last-war` 的做法）。
 理由：用户明确选择全量硬门禁 + 立即整改；零基线让「新写代码即合规」与「存量已清零」同时成立，也避免 allowlist 成为后门。代价是整改期间 CI 持续阻断，需在 PR 说明并分批本地提交。
@@ -82,8 +82,9 @@
 
 ## Risks / Trade-offs
 
-- [278 文件 / 1878 违规整改引入行为回归] → 五批推进、每批 `./gradlew build` + `check_all.py` + `check_protocol.py` / `check_copyright.py`；语义等价改写，逐文件核对 simulation / JASS 路径
+- [283 文件 / 1878 形态违规 + 30 项规模违规整改引入行为回归] → 五批推进、每批 `./gradlew build` + `check_all.py` + `check_protocol.py` / `check_copyright.py`；语义等价改写，逐文件核对 simulation / JASS 路径
 - [377 个匿名类拆成独立文件导致文件数激增、包结构膨胀] → 就近放原包、按 `OuterName` + 用途具名，新文件遵守 UTF-8 无 BOM / LF / 末尾换行 / 无行尾空格（虽不在 `check_encoding.py` 白名单内，仍按基线写）
+- [25 个超长方法拆分改变求值顺序] → 只抽取具名方法、不重排分支，改动前后逐文件 diff 复核，`./gradlew build` 与 `check_all.py` 双验证
 - [词法清理判据保守，跨行签名、深层嵌套泛型可能漏报] → 真红自测覆盖 H1a/H1b/H1c/H2/H3 与规模口径边界，`./gradlew build` 兜底语法错误，PR 复核补充
 - [生成源码排除判据过宽或过窄] → 用生成器头标识 + 显式清单 + 构建产物目录三重判定，真红自测覆盖「生成文件跳过」与「手写文件含 auto-generated 注释仍被检查」两个方向
 - [18 个 AGPL 版权基线文件拆分时版权头丢失] → 拆分出的文件头部复制原版权声明，`check_copyright.py` 与 `check_encoding.py` 双重校验

@@ -761,15 +761,22 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 
 	public void unitGainResourceEvent(final CUnit unit, final int playerIndex, final ResourceType resourceType,
 			final int amount) {
-		switch (resourceType) {
-		case GOLD: {
-			spawnTextTag(unit, playerIndex, TextTagConfigType.GOLD, amount);
-			break;
-		}
-		case LUMBER: {
-			spawnTextTag(unit, playerIndex, TextTagConfigType.LUMBER, amount);
-			break;
-		}
+				{
+			final Object _sw59 = resourceType;
+				if ((((Enum<?>) _sw59).name().equals("GOLD"))) {
+					 {
+								spawnTextTag(unit, playerIndex, TextTagConfigType.GOLD, amount);
+
+							}
+
+				}
+				else if ((((Enum<?>) _sw59).name().equals("LUMBER"))) {
+					 {
+								spawnTextTag(unit, playerIndex, TextTagConfigType.LUMBER, amount);
+
+							}
+
+				}
 		}
 	}
 
@@ -1197,39 +1204,49 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 	@Override
 	public byte getFogStateFromSettings(byte mask) {
 		final CFogState state = CFogState.getByMask(mask);
-		switch (state) {
-		case MASKED:
-			if (this.fogMaskEnabled) {
-				if (this.fogEnabled) {
-					return CFogState.MASKED.getMask();
+				{
+			final Object _sw58 = state;
+				if ((((Enum<?>) _sw58).name().equals("MASKED"))) {
+
+								if (this.fogMaskEnabled) {
+									if (this.fogEnabled) {
+										return CFogState.MASKED.getMask();
+									}
+									else {
+										return CFogState.MASKED.getMask();
+									}
+								}
+								else if (this.fogEnabled) {
+									return CFogState.FOGGED.getMask();
+								}
+								else {
+									return CFogState.VISIBLE.getMask();
+								}
+
 				}
-				else {
-					return CFogState.MASKED.getMask();
+				else if ((((Enum<?>) _sw58).name().equals("FOGGED"))) {
+
+								if (this.fogMaskEnabled) {
+									if (this.fogEnabled) {
+										return CFogState.FOGGED.getMask();
+									}
+									else {
+										return CFogState.VISIBLE.getMask();
+									}
+								}
+								else if (this.fogEnabled) {
+									return CFogState.FOGGED.getMask();
+								}
+								else {
+									return CFogState.VISIBLE.getMask();
+								}
+
 				}
-			}
-			else if (this.fogEnabled) {
-				return CFogState.FOGGED.getMask();
-			}
-			else {
-				return CFogState.VISIBLE.getMask();
-			}
-		case FOGGED:
-			if (this.fogMaskEnabled) {
-				if (this.fogEnabled) {
-					return CFogState.FOGGED.getMask();
+				else if ((((Enum<?>) _sw58).name().equals("VISIBLE"))) {
+
+								return state.getMask();
+
 				}
-				else {
-					return CFogState.VISIBLE.getMask();
-				}
-			}
-			else if (this.fogEnabled) {
-				return CFogState.FOGGED.getMask();
-			}
-			else {
-				return CFogState.VISIBLE.getMask();
-			}
-		case VISIBLE:
-			return state.getMask();
 		}
 		return 0;
 	}

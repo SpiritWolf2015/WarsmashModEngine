@@ -121,37 +121,83 @@ public class AbilityBuilderSmashJassBrainstorm {
 		final AbilityBuilderType type = abilityBuilderConfiguration.getType();
 		if (type != null) {
 			initCode.append("    call SetABConfType(abc, AB_CONF_TYPE_" + type.name() + ")\n");
-			switch (type) {
-			case HIDDEN:
-				break;
-			case NORMAL_AUTOTARGET:
-				break;
-			case NORMAL_FLEXTARGET:
-				break;
-			case NORMAL_FLEXTARGET_SIMPLE:
-				break;
-			case NORMAL_NOTARGET:
-				break;
-			case NORMAL_NOTARGET_SIMPLE:
-				break;
-			case NORMAL_PAIRING:
-				break;
-			case NORMAL_POINTTARGET:
-				break;
-			case NORMAL_POINTTARGET_SIMPLE:
-				break;
-			case NORMAL_UNITTARGET:
-				break;
-			case NORMAL_UNITTARGET_SIMPLE:
-				break;
-			case PASSIVE:
-				break;
-			case SMART:
-				break;
-			case TEMPLATE:
-				break;
-			case TOGGLE:
-				break;
+						{
+				final Object _sw165 = type;
+					if ((((Enum<?>) _sw165).name().equals("HIDDEN"))) {
+
+
+
+					}
+					else if ((((Enum<?>) _sw165).name().equals("NORMAL_AUTOTARGET"))) {
+
+
+
+					}
+					else if ((((Enum<?>) _sw165).name().equals("NORMAL_FLEXTARGET"))) {
+
+
+
+					}
+					else if ((((Enum<?>) _sw165).name().equals("NORMAL_FLEXTARGET_SIMPLE"))) {
+
+
+
+					}
+					else if ((((Enum<?>) _sw165).name().equals("NORMAL_NOTARGET"))) {
+
+
+
+					}
+					else if ((((Enum<?>) _sw165).name().equals("NORMAL_NOTARGET_SIMPLE"))) {
+
+
+
+					}
+					else if ((((Enum<?>) _sw165).name().equals("NORMAL_PAIRING"))) {
+
+
+
+					}
+					else if ((((Enum<?>) _sw165).name().equals("NORMAL_POINTTARGET"))) {
+
+
+
+					}
+					else if ((((Enum<?>) _sw165).name().equals("NORMAL_POINTTARGET_SIMPLE"))) {
+
+
+
+					}
+					else if ((((Enum<?>) _sw165).name().equals("NORMAL_UNITTARGET"))) {
+
+
+
+					}
+					else if ((((Enum<?>) _sw165).name().equals("NORMAL_UNITTARGET_SIMPLE"))) {
+
+
+
+					}
+					else if ((((Enum<?>) _sw165).name().equals("PASSIVE"))) {
+
+
+
+					}
+					else if ((((Enum<?>) _sw165).name().equals("SMART"))) {
+
+
+
+					}
+					else if ((((Enum<?>) _sw165).name().equals("TEMPLATE"))) {
+
+
+
+					}
+					else if ((((Enum<?>) _sw165).name().equals("TOGGLE"))) {
+
+
+
+					}
 			}
 		}
 		else {
