@@ -17,7 +17,7 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 	@Override
 	public void handshake(final String gameId, final int version) {
 		final War3ID war3Id = War3ID.fromString(gameId);
-		beginMessage(Protocol.HANDSHAKE, 4 + 4);
+		beginMessage(GamingNetworkClientToServerListenerProtocol2.HANDSHAKE, 4 + 4);
 		this.writeBuffer.putInt(war3Id.getValue());
 		this.writeBuffer.putInt(version);
 		send();
@@ -30,7 +30,7 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 		}
 		final byte[] usernameBytes = username.getBytes();
 		final int passwordHashUsedBytes = Math.min(passwordHash.length, GamingNetwork.PASSWORD_DATA_MAX_LENGTH);
-		beginMessage(Protocol.LOGIN, 4 + usernameBytes.length + 4 + (passwordHashUsedBytes * 2));
+		beginMessage(GamingNetworkClientToServerListenerProtocol2.LOGIN, 4 + usernameBytes.length + 4 + (passwordHashUsedBytes * 2));
 		this.writeBuffer.putInt(usernameBytes.length);
 		this.writeBuffer.put(usernameBytes);
 		this.writeBuffer.putInt(passwordHashUsedBytes);
@@ -46,7 +46,7 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 			channelName = channelName.substring(0, GamingNetwork.CHANNEL_NAME_MAX_LENGTH);
 		}
 		final byte[] channelNameBytes = channelName.getBytes(Charset.forName("utf-8"));
-		beginMessage(Protocol.JOIN_CHANNEL, 8 + 4 + channelNameBytes.length);
+		beginMessage(GamingNetworkClientToServerListenerProtocol2.JOIN_CHANNEL, 8 + 4 + channelNameBytes.length);
 		this.writeBuffer.putLong(sessionToken);
 		this.writeBuffer.putInt(channelNameBytes.length);
 		this.writeBuffer.put(channelNameBytes);
@@ -59,7 +59,7 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 			text = text.substring(0, GamingNetwork.MESSAGE_MAX_LENGTH);
 		}
 		final byte[] bytes = text.getBytes(Charset.forName("utf-8"));
-		beginMessage(Protocol.EMOTE_MESSAGE, 8 + 4 + bytes.length);
+		beginMessage(GamingNetworkClientToServerListenerProtocol2.EMOTE_MESSAGE, 8 + 4 + bytes.length);
 		this.writeBuffer.putLong(sessionToken);
 		this.writeBuffer.putInt(bytes.length);
 		this.writeBuffer.put(bytes);
@@ -72,7 +72,7 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 			text = text.substring(0, GamingNetwork.MESSAGE_MAX_LENGTH);
 		}
 		final byte[] bytes = text.getBytes(Charset.forName("utf-8"));
-		beginMessage(Protocol.CHAT_MESSAGE, 8 + 4 + bytes.length);
+		beginMessage(GamingNetworkClientToServerListenerProtocol2.CHAT_MESSAGE, 8 + 4 + bytes.length);
 		this.writeBuffer.putLong(sessionToken);
 		this.writeBuffer.putInt(bytes.length);
 		this.writeBuffer.put(bytes);
@@ -86,7 +86,7 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 		}
 		final byte[] usernameBytes = username.getBytes();
 		final int passwordHashUsedBytes = Math.min(passwordHash.length, GamingNetwork.PASSWORD_DATA_MAX_LENGTH);
-		beginMessage(Protocol.CREATE_ACCOUNT, 4 + usernameBytes.length + 4 + (passwordHashUsedBytes * 2));
+		beginMessage(GamingNetworkClientToServerListenerProtocol2.CREATE_ACCOUNT, 4 + usernameBytes.length + 4 + (passwordHashUsedBytes * 2));
 		this.writeBuffer.putInt(usernameBytes.length);
 		this.writeBuffer.put(usernameBytes);
 		this.writeBuffer.putInt(passwordHashUsedBytes);
@@ -98,7 +98,7 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 
 	@Override
 	public void queryGamesList(final long sessionToken) {
-		beginMessage(Protocol.QUERY_GAMES_LIST, 8);
+		beginMessage(GamingNetworkClientToServerListenerProtocol2.QUERY_GAMES_LIST, 8);
 		this.writeBuffer.putLong(sessionToken);
 		send();
 	}
@@ -109,7 +109,7 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 			gameName = gameName.substring(0, GamingNetwork.CHANNEL_NAME_MAX_LENGTH);
 		}
 		final byte[] channelNameBytes = gameName.getBytes(Charset.forName("utf-8"));
-		beginMessage(Protocol.QUERY_GAME_INFO, 8 + 4 + channelNameBytes.length);
+		beginMessage(GamingNetworkClientToServerListenerProtocol2.QUERY_GAME_INFO, 8 + 4 + channelNameBytes.length);
 		this.writeBuffer.putLong(sessionToken);
 		this.writeBuffer.putInt(channelNameBytes.length);
 		this.writeBuffer.put(channelNameBytes);
@@ -122,7 +122,7 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 			gameName = gameName.substring(0, GamingNetwork.CHANNEL_NAME_MAX_LENGTH);
 		}
 		final byte[] channelNameBytes = gameName.getBytes(Charset.forName("utf-8"));
-		beginMessage(Protocol.JOIN_GAME, 8 + 4 + channelNameBytes.length);
+		beginMessage(GamingNetworkClientToServerListenerProtocol2.JOIN_GAME, 8 + 4 + channelNameBytes.length);
 		this.writeBuffer.putLong(sessionToken);
 		this.writeBuffer.putInt(channelNameBytes.length);
 		this.writeBuffer.put(channelNameBytes);
@@ -140,7 +140,7 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 			mapName = mapName.substring(0, GamingNetwork.MAP_NAME_MAX_LENGTH);
 		}
 		final byte[] mapNameBytes = mapName.getBytes(Charset.forName("utf-8"));
-		beginMessage(Protocol.CREATE_GAME, 8 + 4 + channelNameBytes.length + 4 + mapNameBytes.length + 4 + 4 + 4 + 8);
+		beginMessage(GamingNetworkClientToServerListenerProtocol2.CREATE_GAME, 8 + 4 + channelNameBytes.length + 4 + mapNameBytes.length + 4 + 4 + 4 + 8);
 		this.writeBuffer.putLong(sessionToken);
 		this.writeBuffer.putInt(channelNameBytes.length);
 		this.writeBuffer.put(channelNameBytes);
@@ -155,14 +155,14 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 
 	@Override
 	public void leaveGame(long sessionToken) {
-		beginMessage(Protocol.LEAVE_GAME, 8);
+		beginMessage(GamingNetworkClientToServerListenerProtocol2.LEAVE_GAME, 8);
 		this.writeBuffer.putLong(sessionToken);
 		send();
 	}
 
 	@Override
 	public void uploadMapData(long sessionToken, int sequenceNumber, ByteBuffer data) {
-		beginMessage(Protocol.UPLOAD_MAP_DATA, 8 + 4 + data.remaining());
+		beginMessage(GamingNetworkClientToServerListenerProtocol2.UPLOAD_MAP_DATA, 8 + 4 + data.remaining());
 		this.writeBuffer.putLong(sessionToken);
 		this.writeBuffer.putInt(sequenceNumber);
 		this.writeBuffer.put(data);
@@ -171,7 +171,7 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 
 	@Override
 	public void mapDone(long sessionToken, int sequenceNumber) {
-		beginMessage(Protocol.UPLOAD_MAP_DATA_DONE, 8 + 4);
+		beginMessage(GamingNetworkClientToServerListenerProtocol2.UPLOAD_MAP_DATA_DONE, 8 + 4);
 		this.writeBuffer.putLong(sessionToken);
 		this.writeBuffer.putInt(sequenceNumber);
 		send();
@@ -179,14 +179,14 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 
 	@Override
 	public void requestMap(long sessionToken) {
-		beginMessage(Protocol.REQUEST_MAP, 8);
+		beginMessage(GamingNetworkClientToServerListenerProtocol2.REQUEST_MAP, 8);
 		this.writeBuffer.putLong(sessionToken);
 		send();
 	}
 
 	@Override
 	public void gameLobbySetPlayerSlot(long sessionToken, int slot, LobbyPlayerType lobbyPlayerType) {
-		beginMessage(Protocol.GAME_LOBBY_SET_PLAYER_SLOT, 8 + 4 + 4);
+		beginMessage(GamingNetworkClientToServerListenerProtocol2.GAME_LOBBY_SET_PLAYER_SLOT, 8 + 4 + 4);
 		this.writeBuffer.putLong(sessionToken);
 		this.writeBuffer.putInt(slot);
 		this.writeBuffer.putInt(lobbyPlayerType.ordinal());
@@ -195,7 +195,7 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 
 	@Override
 	public void gameLobbySetPlayerRace(long sessionToken, int slot, int raceItemIndex) {
-		beginMessage(Protocol.GAME_LOBBY_SET_PLAYER_RACE, 8 + 4 + 4);
+		beginMessage(GamingNetworkClientToServerListenerProtocol2.GAME_LOBBY_SET_PLAYER_RACE, 8 + 4 + 4);
 		this.writeBuffer.putLong(sessionToken);
 		this.writeBuffer.putInt(slot);
 		this.writeBuffer.putInt(raceItemIndex);
@@ -204,7 +204,7 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 
 	@Override
 	public void gameLobbyStartGame(long sessionToken) {
-		beginMessage(Protocol.GAME_LOBBY_START_GAME, 8);
+		beginMessage(GamingNetworkClientToServerListenerProtocol2.GAME_LOBBY_START_GAME, 8);
 		this.writeBuffer.putLong(sessionToken);
 		send();
 	}

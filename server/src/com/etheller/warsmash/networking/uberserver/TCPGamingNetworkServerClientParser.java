@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.uberserver;
+import net.warsmash.uberserver.GamingNetworkClientToServerListenerProtocol2;
 
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
@@ -32,7 +33,7 @@ public class TCPGamingNetworkServerClientParser implements TCPClientParser {
 				data.position(position + 8);
 								{
 					final Object _sw172 = protocolMessageId;
-						if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListener.Protocol.HANDSHAKE)) {
+						if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListenerProtocol2.HANDSHAKE)) {
 							 {
 												final int gameIdInt = data.getInt();
 												final int gameVersion = data.getInt();
@@ -41,7 +42,7 @@ public class TCPGamingNetworkServerClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListener.Protocol.CREATE_ACCOUNT)) {
+						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListenerProtocol2.CREATE_ACCOUNT)) {
 							 {
 												final String username = readString(GamingNetwork.USERNAME_MAX_LENGTH, data);
 												final char[] password = readChars(GamingNetwork.PASSWORD_DATA_MAX_LENGTH, data);
@@ -50,7 +51,7 @@ public class TCPGamingNetworkServerClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListener.Protocol.LOGIN)) {
+						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListenerProtocol2.LOGIN)) {
 							 {
 												final String username = readString(GamingNetwork.USERNAME_MAX_LENGTH, data);
 												final char[] password = readChars(GamingNetwork.PASSWORD_DATA_MAX_LENGTH, data);
@@ -59,7 +60,7 @@ public class TCPGamingNetworkServerClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListener.Protocol.JOIN_CHANNEL)) {
+						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListenerProtocol2.JOIN_CHANNEL)) {
 							 {
 												final long sessionToken = data.getLong();
 												final String channelName = readString(GamingNetwork.MESSAGE_MAX_LENGTH, data);
@@ -68,7 +69,7 @@ public class TCPGamingNetworkServerClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListener.Protocol.CHAT_MESSAGE)) {
+						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListenerProtocol2.CHAT_MESSAGE)) {
 							 {
 												final long sessionToken = data.getLong();
 												final String text = readString(GamingNetwork.MESSAGE_MAX_LENGTH, data);
@@ -77,7 +78,7 @@ public class TCPGamingNetworkServerClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListener.Protocol.EMOTE_MESSAGE)) {
+						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListenerProtocol2.EMOTE_MESSAGE)) {
 							 {
 												final long sessionToken = data.getLong();
 												final String text = readString(GamingNetwork.MESSAGE_MAX_LENGTH, data);
@@ -86,7 +87,7 @@ public class TCPGamingNetworkServerClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListener.Protocol.QUERY_GAMES_LIST)) {
+						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListenerProtocol2.QUERY_GAMES_LIST)) {
 							 {
 												final long sessionToken = data.getLong();
 												this.listener.queryGamesList(sessionToken);
@@ -94,7 +95,7 @@ public class TCPGamingNetworkServerClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListener.Protocol.QUERY_GAME_INFO)) {
+						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListenerProtocol2.QUERY_GAME_INFO)) {
 							 {
 												final long sessionToken = data.getLong();
 												final String gameName = readString(GamingNetwork.CHANNEL_NAME_MAX_LENGTH, data);
@@ -103,7 +104,7 @@ public class TCPGamingNetworkServerClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListener.Protocol.JOIN_GAME)) {
+						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListenerProtocol2.JOIN_GAME)) {
 							 {
 												final long sessionToken = data.getLong();
 												final String gameName = readString(GamingNetwork.CHANNEL_NAME_MAX_LENGTH, data);
@@ -112,7 +113,7 @@ public class TCPGamingNetworkServerClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListener.Protocol.CREATE_GAME)) {
+						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListenerProtocol2.CREATE_GAME)) {
 							 {
 												final long sessionToken = data.getLong();
 												final String gameName = readString(GamingNetwork.CHANNEL_NAME_MAX_LENGTH, data);
@@ -127,7 +128,7 @@ public class TCPGamingNetworkServerClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListener.Protocol.LEAVE_GAME)) {
+						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListenerProtocol2.LEAVE_GAME)) {
 							 {
 												final long sessionToken = data.getLong();
 												this.listener.leaveGame(sessionToken);
@@ -135,7 +136,7 @@ public class TCPGamingNetworkServerClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListener.Protocol.UPLOAD_MAP_DATA)) {
+						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListenerProtocol2.UPLOAD_MAP_DATA)) {
 							 {
 												final long sessionToken = data.getLong();
 												final int sequenceNumber = data.getInt();
@@ -151,7 +152,7 @@ public class TCPGamingNetworkServerClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListener.Protocol.UPLOAD_MAP_DATA_DONE)) {
+						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListenerProtocol2.UPLOAD_MAP_DATA_DONE)) {
 							 {
 												final long sessionToken = data.getLong();
 												final int sequenceNumber = data.getInt();
@@ -160,7 +161,7 @@ public class TCPGamingNetworkServerClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListener.Protocol.REQUEST_MAP)) {
+						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListenerProtocol2.REQUEST_MAP)) {
 							 {
 												final long sessionToken = data.getLong();
 												this.listener.requestMap(sessionToken);
@@ -168,7 +169,7 @@ public class TCPGamingNetworkServerClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListener.Protocol.GAME_LOBBY_SET_PLAYER_SLOT)) {
+						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListenerProtocol2.GAME_LOBBY_SET_PLAYER_SLOT)) {
 							 {
 												final long sessionToken = data.getLong();
 												final int slot = data.getInt();
@@ -185,7 +186,7 @@ public class TCPGamingNetworkServerClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListener.Protocol.GAME_LOBBY_SET_PLAYER_RACE)) {
+						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListenerProtocol2.GAME_LOBBY_SET_PLAYER_RACE)) {
 							 {
 												final long sessionToken = data.getLong();
 												final int slot = data.getInt();
@@ -195,7 +196,7 @@ public class TCPGamingNetworkServerClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListener.Protocol.GAME_LOBBY_START_GAME)) {
+						else if ((((Number) _sw172).intValue() == GamingNetworkClientToServerListenerProtocol2.GAME_LOBBY_START_GAME)) {
 							 {
 												final long sessionToken = data.getLong();
 												this.listener.gameLobbyStartGame(sessionToken);

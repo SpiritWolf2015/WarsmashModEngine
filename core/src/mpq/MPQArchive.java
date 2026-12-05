@@ -8,9 +8,7 @@ import java.nio.ByteBuffer;
 import java.nio.channels.SeekableByteChannel;
 
 import mpq.compression.Compression;
-import mpq.data.BlockTableEntry;
 import mpq.data.FileHeader;
-import mpq.data.HashTableEntry;
 import mpq.data.ArchiveHeader;
 import mpq.data.RawArrays;
 import mpq.data.UserDataHeader;
@@ -84,7 +82,7 @@ public class MPQArchive {
 		// version 1
 		long htoffset = (long) archiveheader.getHashTablePosition() & 0xFFFFFFFFL;
 		int htsize = archiveheader.getHashTableSize();
-		int rsize = htsize * HashTableEntry.STRUCT_SIZE;
+		int rsize = htsize * mpq.data.HashTableEntry.STRUCT_SIZE;
 		// version 2
 		if( version >= 1 ){
 			htoffset|= ((long) archiveheader.getHashTablePositionHigh() & 0xFFFFL) << 32;
@@ -125,17 +123,17 @@ public class MPQArchive {
 		}
 		
 		// *** deserialize hashtable
-		HashTable.Entry[] entries = new HashTable.Entry[htsize];
-		HashTableEntry htentry = new HashTableEntry();
+		HashTableEntry[] entries = new HashTableEntry[htsize];
+		mpq.data.HashTableEntry htentry = new mpq.data.HashTableEntry();
 		for( int i = 0 ; i < htsize ; i+= 1 ){
 			htentry.move(buffer);
-			HashTable.Entry tempentry = new HashTable.Entry();
+			HashTableEntry tempentry = new HashTableEntry();
 			tempentry.hash = htentry.getHash();
 			tempentry.locale = htentry.getLocale();
 			tempentry.platform = htentry.getPlatform();
 			tempentry.blockIndex = htentry.getBlockIndex();
 			entries[i] = tempentry;
-			buffer.position(buffer.position() + HashTableEntry.STRUCT_SIZE);
+			buffer.position(buffer.position() + mpq.data.HashTableEntry.STRUCT_SIZE);
 		}
 		hashTable = new HashTable(entries);
 	}
@@ -145,7 +143,7 @@ public class MPQArchive {
 		// version 1
 		long btoffset = (long) archiveheader.getBlockTablePosition() & 0xFFFFFFFFL;
 		int btsize = archiveheader.getBlockTableSize();
-		int rsize = btsize * BlockTableEntry.STRUCT_SIZE;
+		int rsize = btsize * mpq.data.BlockTableEntry.STRUCT_SIZE;
 		// version 2
 		long hbtoffset;
 		int rhsize;
@@ -198,17 +196,17 @@ public class MPQArchive {
 		}
 		
 		// *** deserialize blocktable
-		BlockTable.Entry[] entries = new BlockTable.Entry[btsize];
-		BlockTableEntry btentry = new BlockTableEntry();
+		BlockTableEntry[] entries = new BlockTableEntry[btsize];
+		mpq.data.BlockTableEntry btentry = new mpq.data.BlockTableEntry();
 		for( int i = 0 ; i < btsize ; i+= 1 ){
 			btentry.move(buffer);
-			BlockTable.Entry tempentry = new BlockTable.Entry();
+			BlockTableEntry tempentry = new BlockTableEntry();
 			tempentry.filePosition = (long) btentry.getFilePosition() & 0xFFFFFFFFL;
 			tempentry.compressedSize = btentry.getCompressedSize();
 			tempentry.fileSize = btentry.getFileSize();
 			tempentry.flags = btentry.getFlags();
 			entries[i] = tempentry;
-			buffer.position(buffer.position() + BlockTableEntry.STRUCT_SIZE);
+			buffer.position(buffer.position() + mpq.data.BlockTableEntry.STRUCT_SIZE);
 		}
 		
 		// *** add high blocktable
@@ -286,7 +284,7 @@ public class MPQArchive {
 		return hashTable.lookupBlock(new HashLookup(path));
 	}
 	
-	public BlockTable.Entry lookupHash(HashLookup hash) throws MPQException{
+	public BlockTableEntry lookupHash(HashLookup hash) throws MPQException{
 		return blockTable.lookupEntry(hashTable.lookupBlock(hash));
 	}
 	

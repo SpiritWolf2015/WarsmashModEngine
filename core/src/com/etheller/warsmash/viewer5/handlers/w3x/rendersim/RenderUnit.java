@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.rendersim;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingType;
 
 import java.util.EnumSet;
 
@@ -12,15 +13,15 @@ import com.etheller.warsmash.viewer5.handlers.mdx.MdxComplexInstance;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxModel;
 import com.etheller.warsmash.viewer5.handlers.mdx.Sequence;
 import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.PrimaryTag;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.SecondaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.SecondaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.SequenceUtils;
-import com.etheller.warsmash.viewer5.handlers.w3x.SplatModel.SplatMover;
+import com.etheller.warsmash.viewer5.handlers.w3x.SplatMover;
 import com.etheller.warsmash.viewer5.handlers.w3x.UnitSoundset;
 import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.BuildingShadow;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid.MovementType;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.MovementType;
 import com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability.AbilityDataUI;
 import com.etheller.warsmash.viewer5.handlers.w3x.rendersim.commandbuttons.CommandButtonListener;
 import com.etheller.warsmash.viewer5.handlers.w3x.rendersim.commandbuttons.CommandCardPopulatingAbilityVisitor;
@@ -226,8 +227,8 @@ public class RenderUnit implements RenderWidget {
 		final MovementType movementType = this.simulationUnit.getMovementType();
 		final short terrainPathing = map.terrain.pathingGrid.getPathing(this.location[0], this.location[1]);
 		boolean swimming = (movementType == MovementType.AMPHIBIOUS)
-				&& PathingGrid.isPathingFlag(terrainPathing, PathingGrid.PathingType.SWIMMABLE)
-				&& !PathingGrid.isPathingFlag(terrainPathing, PathingGrid.PathingType.WALKABLE);
+				&& PathingGrid.isPathingFlag(terrainPathing, PathingType.SWIMMABLE)
+				&& !PathingGrid.isPathingFlag(terrainPathing, PathingType.WALKABLE);
 		final boolean invisible = this.simulationUnit.getInvisLevels() > 0;
 		final boolean working = this.simulationUnit.getBuildQueueTypes()[0] != null;
 		final float groundHeightTerrain = map.terrain.getGroundHeight(this.location[0], this.location[1]);
@@ -265,22 +266,22 @@ public class RenderUnit implements RenderWidget {
 		}
 		boolean changedAnimationProperties = false;
 		if (swimming && !this.swimming) {
-			if (this.unitAnimationListenerImpl.addSecondaryTag(AnimationTokens.SecondaryTag.SWIM)) {
+			if (this.unitAnimationListenerImpl.addSecondaryTag(SecondaryTag.SWIM)) {
 				changedAnimationProperties = true;
 			}
 		}
 		else if (!swimming && this.swimming) {
-			if (this.unitAnimationListenerImpl.removeSecondaryTag(AnimationTokens.SecondaryTag.SWIM)) {
+			if (this.unitAnimationListenerImpl.removeSecondaryTag(SecondaryTag.SWIM)) {
 				changedAnimationProperties = true;
 			}
 		}
 		if (working && !this.working) {
-			if (this.unitAnimationListenerImpl.addSecondaryTag(AnimationTokens.SecondaryTag.WORK)) {
+			if (this.unitAnimationListenerImpl.addSecondaryTag(SecondaryTag.WORK)) {
 				changedAnimationProperties = true;
 			}
 		}
 		else if (!working && this.working) {
-			if (this.unitAnimationListenerImpl.removeSecondaryTag(AnimationTokens.SecondaryTag.WORK)) {
+			if (this.unitAnimationListenerImpl.removeSecondaryTag(SecondaryTag.WORK)) {
 				changedAnimationProperties = true;
 			}
 		}
@@ -541,7 +542,7 @@ public class RenderUnit implements RenderWidget {
 		return this.simulationUnit;
 	}
 
-	public EnumSet<AnimationTokens.SecondaryTag> getSecondaryAnimationTags() {
+	public EnumSet<SecondaryTag> getSecondaryAnimationTags() {
 		return this.unitAnimationListenerImpl.secondaryAnimationTags;
 	}
 
@@ -711,18 +712,18 @@ public class RenderUnit implements RenderWidget {
 	}
 
 	public void queueAnimation(final String whichAnimation) {
-		final EnumSet<AnimationTokens.PrimaryTag> primaryTags = EnumSet.noneOf(AnimationTokens.PrimaryTag.class);
-		final EnumSet<AnimationTokens.SecondaryTag> secondaryTag = EnumSet.noneOf(AnimationTokens.SecondaryTag.class);
+		final EnumSet<PrimaryTag> primaryTags = EnumSet.noneOf(PrimaryTag.class);
+		final EnumSet<SecondaryTag> secondaryTag = EnumSet.noneOf(SecondaryTag.class);
 		Sequence.populateTags(primaryTags, secondaryTag, whichAnimation);
-		final AnimationTokens.PrimaryTag primaryTag = Sequence.any(primaryTags);
+		final PrimaryTag primaryTag = Sequence.any(primaryTags);
 		this.unitAnimationListenerImpl.queueAnimation(primaryTag, secondaryTag, true);
 	}
 
 	public void playAnimation(final String whichAnimation) {
-		final EnumSet<AnimationTokens.PrimaryTag> primaryTags = EnumSet.noneOf(AnimationTokens.PrimaryTag.class);
-		final EnumSet<AnimationTokens.SecondaryTag> secondaryTag = EnumSet.noneOf(AnimationTokens.SecondaryTag.class);
+		final EnumSet<PrimaryTag> primaryTags = EnumSet.noneOf(PrimaryTag.class);
+		final EnumSet<SecondaryTag> secondaryTag = EnumSet.noneOf(SecondaryTag.class);
 		Sequence.populateTags(primaryTags, secondaryTag, whichAnimation);
-		final AnimationTokens.PrimaryTag primaryTag = Sequence.any(primaryTags);
+		final PrimaryTag primaryTag = Sequence.any(primaryTags);
 		this.unitAnimationListenerImpl.playAnimation(true, primaryTag, secondaryTag, 1.0f, true);
 	}
 
@@ -731,10 +732,10 @@ public class RenderUnit implements RenderWidget {
 	}
 
 	public void playAnimationWithRarity(final String whichAnimation, final CRarityControl control) {
-		final EnumSet<AnimationTokens.PrimaryTag> primaryTags = EnumSet.noneOf(AnimationTokens.PrimaryTag.class);
-		final EnumSet<AnimationTokens.SecondaryTag> secondaryTag = EnumSet.noneOf(AnimationTokens.SecondaryTag.class);
+		final EnumSet<PrimaryTag> primaryTags = EnumSet.noneOf(PrimaryTag.class);
+		final EnumSet<SecondaryTag> secondaryTag = EnumSet.noneOf(SecondaryTag.class);
 		Sequence.populateTags(primaryTags, secondaryTag, whichAnimation);
-		final AnimationTokens.PrimaryTag primaryTag = Sequence.any(primaryTags);
+		final PrimaryTag primaryTag = Sequence.any(primaryTags);
 		// TODO: below is not doing probably what it should.... We can assume "control
 		// == RARE" means to INTENTIONALLY PLAY THE RARE ONES but at the moment, this
 		// flag we are passing means to ALLOW SOMETIMES playing the rare ones
@@ -743,19 +744,19 @@ public class RenderUnit implements RenderWidget {
 	}
 
 	public void addAnimationProperties(final String properties, final boolean add) {
-		final EnumSet<AnimationTokens.PrimaryTag> primaryTags = EnumSet.noneOf(AnimationTokens.PrimaryTag.class);
-		final EnumSet<AnimationTokens.SecondaryTag> secondaryTags = EnumSet.noneOf(AnimationTokens.SecondaryTag.class);
+		final EnumSet<PrimaryTag> primaryTags = EnumSet.noneOf(PrimaryTag.class);
+		final EnumSet<SecondaryTag> secondaryTags = EnumSet.noneOf(SecondaryTag.class);
 		Sequence.populateTags(primaryTags, secondaryTags, properties);
 		boolean changedAnimProps = false;
 		if (add) {
-			for (final AnimationTokens.SecondaryTag tag : secondaryTags) {
+			for (final SecondaryTag tag : secondaryTags) {
 				if (this.unitAnimationListenerImpl.addSecondaryTag(tag)) {
 					changedAnimProps = true;
 				}
 			}
 		}
 		else {
-			for (final AnimationTokens.SecondaryTag tag : secondaryTags) {
+			for (final SecondaryTag tag : secondaryTags) {
 				if (this.unitAnimationListenerImpl.removeSecondaryTag(tag)) {
 					changedAnimProps = true;
 				}

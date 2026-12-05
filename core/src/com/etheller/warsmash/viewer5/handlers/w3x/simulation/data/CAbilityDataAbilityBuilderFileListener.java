@@ -7,9 +7,10 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.pars
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.parser.AbilityBuilderParserUtil;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.parser.AbilityBuilderType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.types.definitions.impl.CAbilityTypeDefinitionAbilityTemplateBuilder;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.parser.AbilityBuilderFileListener;
 
 public class CAbilityDataAbilityBuilderFileListener
-		implements AbilityBuilderParserUtil.AbilityBuilderFileListener {
+		implements AbilityBuilderFileListener {
 	private final CAbilityData abilityData;
 
 	public CAbilityDataAbilityBuilderFileListener(final CAbilityData abilityData) {

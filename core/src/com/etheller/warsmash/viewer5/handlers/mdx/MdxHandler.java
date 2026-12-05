@@ -14,10 +14,7 @@ import com.etheller.warsmash.viewer5.handlers.tga.TgaHandler;
 public class MdxHandler extends ModelHandler {
 	public final Shaders shaders = new Shaders();
 
-	public static enum ShaderEnvironmentType {
-		MENU,
-		GAME
-	};
+;
 
 	public static ShaderEnvironmentType CURRENT_SHADER_TYPE;
 
@@ -60,17 +57,5 @@ public class MdxHandler extends ModelHandler {
 				params.getPathSolver(), params.getFetchUrl());
 	}
 
-	public static final class Shaders {
-		private Shaders() {
 
-		}
-
-		public ShaderProgram complex;
-		public ShaderProgram complexShadowMap;
-		public ShaderProgram extended;
-		public ShaderProgram extendedShadowMap;
-		public ShaderProgram simple;
-		public ShaderProgram particles;
-		public ShaderProgram hd;
-	}
 }

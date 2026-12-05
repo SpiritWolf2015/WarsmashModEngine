@@ -137,14 +137,6 @@ public class JassLibraryDefinitionBlock implements JassDefinitionBlock {
 		}
 	}
 
-	private static final class TopoSortNode {
-		private final JassLibraryDefinitionBlock library;
-		private final List<TopoSortNode> dependentChildren = new ArrayList<>();
-		private final Set<TopoSortNode> requirements = new HashSet<>();
 
-		public TopoSortNode(final JassLibraryDefinitionBlock library) {
-			this.library = library;
-		}
-	}
 
 }

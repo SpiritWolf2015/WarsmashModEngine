@@ -7,7 +7,7 @@ import com.etheller.warsmash.util.WorldEditStrings;
 import com.etheller.warsmash.viewer5.CanvasProvider;
 import com.etheller.warsmash.viewer5.SceneLightManager;
 import com.etheller.warsmash.viewer5.handlers.AbstractMdxModelViewer;
-import com.etheller.warsmash.viewer5.handlers.mdx.MdxHandler.ShaderEnvironmentType;
+import com.etheller.warsmash.viewer5.handlers.mdx.ShaderEnvironmentType;
 import com.etheller.warsmash.viewer5.handlers.w3x.W3xScenePortraitLightManager;
 
 public class MdxViewer extends AbstractMdxModelViewer {

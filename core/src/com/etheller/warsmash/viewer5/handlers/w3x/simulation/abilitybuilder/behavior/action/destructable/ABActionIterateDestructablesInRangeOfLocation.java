@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.action.destructable;
+import com.etheller.warsmash.parsers.jass.JassTextGeneratorUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,7 +46,7 @@ public class ABActionIterateDestructablesInRangeOfLocation implements ABAction {
 				"DestsInRangeEnumActions");
 
 		final StringBuilder sb = new StringBuilder();
-		JassTextGenerator.Util.indent(indent, sb);
+		JassTextGeneratorUtil.indent(indent, sb);
 		// TODO this BJ function uses <= range instead of < range
 		sb.append("call EnumDestructablesInCircleBJ(" + this.range.generateJassEquivalent(jassTextGenerator) + ", "
 				+ this.location.generateJassEquivalent(jassTextGenerator) + ", "
@@ -53,7 +54,7 @@ public class ABActionIterateDestructablesInRangeOfLocation implements ABAction {
 		jassTextGenerator.println(sb.toString());
 
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(indent, sb);
+		JassTextGeneratorUtil.indent(indent, sb);
 		sb.append("call FlushChildLocalStore(" + jassTextGenerator.getTriggerLocalStore()
 				+ ", AB_LOCAL_STORE_KEY_ENUMDESTRUCTABLE + I2S(" + jassTextGenerator.getCastId() + "))");
 		jassTextGenerator.println(sb.toString());

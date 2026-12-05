@@ -35,7 +35,7 @@ final class FrameEncoder {
 	
 	/*---- Static functions ----*/
 	
-	public static SizeEstimate<FrameEncoder> computeBest(int sampleOffset, long[][] samples, int sampleDepth, int sampleRate, SubframeEncoder.SearchOptions opt) {
+	public static SizeEstimate<FrameEncoder> computeBest(int sampleOffset, long[][] samples, int sampleDepth, int sampleRate, SearchOptions opt) {
 		FrameEncoder enc = new FrameEncoder(sampleOffset, samples, sampleDepth, sampleRate);
 		int numChannels = samples.length;
 		@SuppressWarnings("unchecked")

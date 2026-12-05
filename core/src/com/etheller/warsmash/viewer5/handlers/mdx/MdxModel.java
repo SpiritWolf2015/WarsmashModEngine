@@ -33,7 +33,7 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxParticleEmitter2;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxRibbonEmitter;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxSequence;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxTexture;
-import com.hiveworkshop.rms.parsers.mdlx.MdlxTexture.WrapMode;
+import com.hiveworkshop.rms.parsers.mdlx.MdlxTextureWrapMode;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxTextureAnimation;
 
 public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
@@ -180,7 +180,7 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 		for (final MdlxTexture texture : parser.getTextures()) {
 			String path = texture.getPath();
 			final int replaceableId = texture.getReplaceableId();
-			final WrapMode wrapMode = texture.getWrapMode();
+			final MdlxTextureWrapMode wrapMode = texture.getWrapMode();
 
 			if (replaceableId != 0) {
 				// TODO This uses dumb, stupid, terrible, no-good hardcoded replaceable IDs
@@ -378,11 +378,7 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 		return this.geosets;
 	}
 
-	private static final class SolverParams {
-		public boolean reforged;
-		public boolean hd;
 
-	}
 
 	public List<Camera> getCameras() {
 		return this.cameras;

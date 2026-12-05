@@ -29,7 +29,7 @@ public class LocalDataFiles implements Closeable {
 
 	private static final int FRAGMENTATION_SIZE_BITS = 30;
 
-	private static final int FILE_ENTRY_HEADER_SIZE = 30;
+	 static final int FILE_ENTRY_HEADER_SIZE = 30;
 
 	private static final byte[] BLTE_MIME = new byte[] { 'B', 'L', 'T', 'E' };
 
@@ -69,7 +69,7 @@ public class LocalDataFiles implements Closeable {
 		}
 	}
 
-	public FileEntry getFileEntry(final LocalIndexFile.IndexEntry indexEntry) throws IOException {
+	public FileEntry getFileEntry(final IndexEntry indexEntry) throws IOException {
 		final ByteBuffer fileHeader = ByteBuffer.allocate(FILE_ENTRY_HEADER_SIZE);
 
 		final long dataOffset = indexEntry.getDataOffset();
@@ -292,67 +292,7 @@ public class LocalDataFiles implements Closeable {
 		return fileDataBuffer;
 	}
 
-	public static class FileEntry {
-		private byte[] key;
-		private int dataFile;
-		private long fileOffset;
-		private long size;
-		private short flags;
 
-		@Override
-		public String toString() {
-			final StringBuilder builder = new StringBuilder();
-			builder.append("FileEntry{key=0x");
-			Hex.stringBufferAppendHex(builder, key);
-			builder.append(", dataFile=");
-			builder.append(dataFile);
-			builder.append(", fileOffset=");
-			builder.append(fileOffset);
-			builder.append(", size=");
-			builder.append(size);
-			builder.append(", flags=");
-			builder.append(Integer.toBinaryString(flags));
-			builder.append("}");
 
-			return builder.toString();
-		}
 
-		public boolean hasBLTE() {
-			return size > FILE_ENTRY_HEADER_SIZE;
-		}
-	}
-
-	public static class BLTEChunk {
-		private long compressedOffset;
-		private long compressedSize;
-		private long decompressedOffset;
-		private long decompressedSize;
-		private byte[] checksumHash;
-
-		public long getSize() {
-			return decompressedSize;
-		}
-
-		public long getOffset() {
-			return decompressedOffset;
-		}
-
-		@Override
-		public String toString() {
-			final StringBuilder builder = new StringBuilder();
-			builder.append("BLTEChunk{compressedSize=");
-			builder.append(compressedSize);
-			builder.append(", decompressedSize=");
-			builder.append(decompressedSize);
-			builder.append(", compressedOffset=");
-			builder.append(compressedOffset);
-			builder.append(", decompressedOffset=");
-			builder.append(decompressedOffset);
-			builder.append(", checksumHash=0x");
-			Hex.stringBufferAppendHex(builder, checksumHash);
-			builder.append("}");
-
-			return builder.toString();
-		}
-	}
 }

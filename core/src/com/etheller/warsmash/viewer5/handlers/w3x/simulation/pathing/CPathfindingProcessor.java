@@ -13,7 +13,7 @@ import java.util.PriorityQueue;
 
 import com.badlogic.gdx.math.Rectangle;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid.MovementType;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.MovementType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CWorldCollision;
@@ -73,7 +73,7 @@ public class CPathfindingProcessor {
 	 */
 	public void findNaiveSlowPath(final CUnit ignoreIntersectionsWithThisUnit,
 			final CUnit ignoreIntersectionsWithThisSecondUnit, final float startX, final float startY,
-			final Point2D.Float goal, final PathingGrid.MovementType movementType, final float collisionSize,
+			final Point2D.Float goal, final MovementType movementType, final float collisionSize,
 			final boolean allowSmoothing, final CBehaviorMove queueItem) {
 		this.moveQueue.offer(new PathfindingJob(ignoreIntersectionsWithThisUnit, ignoreIntersectionsWithThisSecondUnit,
 				startX, startY, goal, movementType, collisionSize, allowSmoothing, queueItem));
@@ -94,7 +94,7 @@ public class CPathfindingProcessor {
 
 	private boolean pathableBetween(final CUnit ignoreIntersectionsWithThisUnit,
 			final CUnit ignoreIntersectionsWithThisSecondUnit, final float startX, final float startY,
-			final PathingGrid.MovementType movementType, final float collisionSize, final float x, final float y) {
+			final MovementType movementType, final float collisionSize, final float x, final float y) {
 		return this.pathingGrid.isPathable(x, y, movementType, collisionSize)
 				&& this.pathingGrid.isPathable(startX, y, movementType, collisionSize)
 				&& this.pathingGrid.isPathable(x, startY, movementType, collisionSize)
@@ -107,7 +107,7 @@ public class CPathfindingProcessor {
 	}
 
 	private boolean isPathableDynamically(final float x, final float y, final CUnit ignoreIntersectionsWithThisUnit,
-			final CUnit ignoreIntersectionsWithThisSecondUnit, final PathingGrid.MovementType movementType) {
+			final CUnit ignoreIntersectionsWithThisSecondUnit, final MovementType movementType) {
 		return !this.worldCollision.intersectsAnythingOtherThan(tempRect.setCenter(x, y),
 				ignoreIntersectionsWithThisUnit, ignoreIntersectionsWithThisSecondUnit, movementType, false);
 	}
@@ -144,56 +144,11 @@ public class CPathfindingProcessor {
 		return bestDistance;
 	}
 
-	public static final class Node {
-		public Direction cameFromDirection;
-		private final Point2D.Float point;
-		private double f;
-		private double g;
-		private Node cameFrom;
-		private int pathfindJobId;
 
-		private Node(final Point2D.Float point) {
-			this.point = point;
-		}
 
-		private void touch(final int pathfindJobId) {
-			if (pathfindJobId != this.pathfindJobId) {
-				this.g = Float.POSITIVE_INFINITY;
-				this.f = Float.POSITIVE_INFINITY;
-				this.cameFrom = null;
-				this.cameFromDirection = null;
-				this.pathfindJobId = pathfindJobId;
-			}
-		}
-	}
 
-	private static enum Direction {
-		NORTH_WEST(-1, 1), NORTH(0, 1), NORTH_EAST(1, 1), EAST(1, 0), SOUTH_EAST(1, -1), SOUTH(0, -1),
-		SOUTH_WEST(-1, -1), WEST(-1, 0);
 
-		public static final Direction[] VALUES = values();
 
-		private final int xOffset;
-		private final int yOffset;
-		private final double length;
-
-		private Direction(final int xOffset, final int yOffset) {
-			this.xOffset = xOffset;
-			this.yOffset = yOffset;
-			final double sqrt = Math.sqrt((xOffset * xOffset) + (yOffset * yOffset));
-			this.length = sqrt;
-		}
-	}
-
-	public static interface GridMapping {
-		int getX(PathingGrid grid, float worldX);
-
-		int getY(PathingGrid grid, float worldY);
-
-		public static final GridMapping CELLS = new CPathfindingProcessorAnon702();
-
-		public static final GridMapping CORNERS = new CPathfindingProcessorAnon701();
-	}
 
 	public void update(final CSimulation simulation) {
 		int workIterations = 0;
@@ -435,43 +390,5 @@ public class CPathfindingProcessor {
 		}
 	}
 
-	public static final class PathfindingJob {
-		private final CUnit ignoreIntersectionsWithThisUnit;
-		private final CUnit ignoreIntersectionsWithThisSecondUnit;
-		private final float startX;
-		private final float startY;
-		private final Point2D.Float goal;
-		private final MovementType movementType;
-		private final float collisionSize;
-		private final boolean allowSmoothing;
-		private final CBehaviorMove queueItem;
-		private boolean jobStarted;
-		public float goalY;
-		public float goalX;
-		public float weightForHittingWalls;
-		Node[][] searchGraph;
-		GridMapping gridMapping;
-		PriorityQueue<Node> openSet;
-		Node start;
-		int startGridMinX;
-		int startGridMinY;
-		int startGridMaxX;
-		int startGridMaxY;
 
-		public PathfindingJob(final CUnit ignoreIntersectionsWithThisUnit,
-				final CUnit ignoreIntersectionsWithThisSecondUnit, final float startX, final float startY,
-				final Point2D.Float goal, final PathingGrid.MovementType movementType, final float collisionSize,
-				final boolean allowSmoothing, final CBehaviorMove queueItem) {
-			this.ignoreIntersectionsWithThisUnit = ignoreIntersectionsWithThisUnit;
-			this.ignoreIntersectionsWithThisSecondUnit = ignoreIntersectionsWithThisSecondUnit;
-			this.startX = startX;
-			this.startY = startY;
-			this.goal = goal;
-			this.movementType = movementType;
-			this.collisionSize = collisionSize;
-			this.allowSmoothing = allowSmoothing;
-			this.queueItem = queueItem;
-			this.jobStarted = false;
-		}
-	}
 }

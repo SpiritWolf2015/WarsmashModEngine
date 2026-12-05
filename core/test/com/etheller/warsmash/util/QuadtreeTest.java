@@ -6,23 +6,15 @@ import com.badlogic.gdx.math.Rectangle;
 
 class QuadtreeTest {
 
-	class Thing {
-		String name;
-		Rectangle bounds;
 
-		public Thing(final String name, final Rectangle bounds) {
-			this.name = name;
-			this.bounds = bounds;
-		}
-	}
 
 	@Test
 	void testSevenRects() {
-		final Quadtree<Thing> myQuadtree = new Quadtree<>(new Rectangle(-8192, -8192, 16284, 16284));
+		final Quadtree<QuadtreeTestThing> myQuadtree = new Quadtree<>(new Rectangle(-8192, -8192, 16284, 16284));
 
-		final Thing[] things = new Thing[7];
+		final QuadtreeTestThing[] things = new QuadtreeTestThing[7];
 		for (int i = 0; i < 7; i++) {
-			things[i] = new Thing("Thing" + i, new Rectangle(3952.6816f, 4246.4473f, 32.0f, 32.0f));
+			things[i] = new QuadtreeTestThing("QuadtreeTestThing" + i, new Rectangle(3952.6816f, 4246.4473f, 32.0f, 32.0f));
 			myQuadtree.add(things[i], things[i].bounds);
 		}
 		for (int k = 0; k < 100; k++) {
@@ -37,15 +29,15 @@ class QuadtreeTest {
 
 	@Test
 	void testThousandRects() {
-		final Quadtree<Thing> myQuadtree = new Quadtree<>(new Rectangle(-8192, -8192, 16284, 16284));
+		final Quadtree<QuadtreeTestThing> myQuadtree = new Quadtree<>(new Rectangle(-8192, -8192, 16284, 16284));
 
 		final int count = 1000;
-		final Thing[] things = new Thing[count];
+		final QuadtreeTestThing[] things = new QuadtreeTestThing[count];
 		for (int i = 0; i < count; i++) {
 			final double dang = i * ((2 * Math.PI) / count);
 			final double x = Math.cos(dang) * 4096;
 			final double y = Math.sin(dang) * 4096;
-			things[i] = new Thing("Thing" + i, new Rectangle((float) (x - 16), (float) (y - 16), 32.0f, 32.0f));
+			things[i] = new QuadtreeTestThing("QuadtreeTestThing" + i, new Rectangle((float) (x - 16), (float) (y - 16), 32.0f, 32.0f));
 			myQuadtree.add(things[i], things[i].bounds);
 		}
 		for (int k = 0; k < 8192; k++) {

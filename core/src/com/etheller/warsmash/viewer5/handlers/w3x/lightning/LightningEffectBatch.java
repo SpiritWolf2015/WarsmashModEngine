@@ -209,7 +209,7 @@ public class LightningEffectBatch extends RenderBatch {
 			final GL20 gl = viewer.gl;
 			final WebGL webGL = viewer.webGL;
 			final ANGLEInstancedArrays instancedArrays = webGL.instancedArrays;
-			final ShaderProgram shader = LightningEffectModelHandler.Shaders.simple;
+			final ShaderProgram shader = Shaders.simple;
 			final int position = shader.getAttributeLocation("a_position");
 			final int uv = shader.getAttributeLocation("a_uv");
 			final int outwardHeight = shader.getAttributeLocation("a_outwardHeight");

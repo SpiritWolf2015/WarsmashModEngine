@@ -141,13 +141,7 @@ public class CompoundDataSource implements DataSource {
 		}
 	}
 
-	public interface LoadedMPQ {
-		void unload();
 
-		boolean hasListfile();
-
-		boolean has(String path);
-	}
 
 	public Set<String> getMergedListfile() {
 		final Set<String> listfile = new HashSet<>();

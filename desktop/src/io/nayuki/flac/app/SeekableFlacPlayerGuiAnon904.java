@@ -25,11 +25,11 @@ import io.nayuki.flac.common.StreamInfo;
 import io.nayuki.flac.decode.FlacDecoder;
 
 public class SeekableFlacPlayerGuiAnon904 extends MouseAdapter {
-	private final SeekableFlacPlayerGui.AudioPlayerGui outer;
-	private final SeekableFlacPlayerGui.AudioPlayerGui.Listener listener;
+	private final AudioPlayerGui outer;
+	private final AudioPlayerGuiListener listener;
 	private final JSlider slider;
 
-	public SeekableFlacPlayerGuiAnon904(final SeekableFlacPlayerGui.AudioPlayerGui outer, final SeekableFlacPlayerGui.AudioPlayerGui.Listener listener, final JSlider slider) {
+	public SeekableFlacPlayerGuiAnon904(final AudioPlayerGui outer, final AudioPlayerGuiListener listener, final JSlider slider) {
 		this.outer = outer;
 		this.listener = listener;
 		this.slider = slider;

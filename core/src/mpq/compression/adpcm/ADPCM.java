@@ -5,10 +5,7 @@ import java.nio.ByteOrder;
 
 public class ADPCM {
 
-	private static class Channel{
-		public short value;
-		public byte rate;
-	}
+
 	
 	private final Channel[] state;
 	

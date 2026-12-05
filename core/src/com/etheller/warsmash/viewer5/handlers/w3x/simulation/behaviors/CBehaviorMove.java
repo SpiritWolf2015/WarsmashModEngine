@@ -9,10 +9,10 @@ import java.util.List;
 
 import com.badlogic.gdx.math.Rectangle;
 import com.etheller.warsmash.util.WarsmashConstants;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.PrimaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.SequenceUtils;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid.MovementType;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.MovementType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CDestructable;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CItem;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
@@ -22,6 +22,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting.AbilityTarget;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting.AbilityTargetVisitor;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.pathing.CPathfindingProcessor;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.pathing.GridMapping;
 
 public class CBehaviorMove implements CBehavior {
 	private static final Logger LOGGER = LogManager.getLogger(CBehaviorMove.class);
@@ -31,16 +32,16 @@ public class CBehaviorMove implements CBehavior {
 	private static final Rectangle tempRect = new Rectangle();
 	private final CUnit unit;
 	private int highlightOrderId;
-	private final TargetVisitingResetter targetVisitingResetter;
+	private final CBehaviorMoveTargetVisitingResetter targetVisitingResetter;
 
 	public CBehaviorMove(final CUnit unit) {
 		this.unit = unit;
-		this.targetVisitingResetter = new TargetVisitingResetter();
+		this.targetVisitingResetter = new CBehaviorMoveTargetVisitingResetter(this);
 	}
 
 	private boolean wasWithinPropWindow = false;
 	private List<Point2D.Float> path = null;
-	private CPathfindingProcessor.GridMapping gridMapping;
+	private GridMapping gridMapping;
 	private Point2D.Float target;
 	private int searchCycles = 0;
 	private CUnit followUnit;
@@ -68,12 +69,12 @@ public class CBehaviorMove implements CBehavior {
 		return this;
 	}
 
-	private void internalResetMove(final int highlightOrderId, final float targetX, final float targetY) {
+	 void internalResetMove(final int highlightOrderId, final float targetX, final float targetY) {
 		this.highlightOrderId = highlightOrderId;
 		this.wasWithinPropWindow = false;
 		this.gridMapping = CPathfindingProcessor.isCollisionSizeBetterSuitedForCorners(
-				this.unit.getUnitType().getCollisionSize()) ? CPathfindingProcessor.GridMapping.CORNERS
-						: CPathfindingProcessor.GridMapping.CELLS;
+				this.unit.getUnitType().getCollisionSize()) ? GridMapping.CORNERS
+						: GridMapping.CELLS;
 		this.target = new Point2D.Float(targetX, targetY);
 		this.path = null;
 		this.searchCycles = 0;
@@ -83,12 +84,12 @@ public class CBehaviorMove implements CBehavior {
 		this.giveUpUntilTurnTick = 0;
 	}
 
-	private void internalResetMove(final int highlightOrderId, final CUnit followUnit) {
+	 void internalResetMove(final int highlightOrderId, final CUnit followUnit) {
 		this.highlightOrderId = highlightOrderId;
 		this.wasWithinPropWindow = false;
 		this.gridMapping = CPathfindingProcessor.isCollisionSizeBetterSuitedForCorners(
-				this.unit.getUnitType().getCollisionSize()) ? CPathfindingProcessor.GridMapping.CORNERS
-						: CPathfindingProcessor.GridMapping.CELLS;
+				this.unit.getUnitType().getCollisionSize()) ? GridMapping.CORNERS
+						: GridMapping.CELLS;
 		this.target = new Float(followUnit.getX(), followUnit.getY());
 		this.path = null;
 		this.searchCycles = 0;
@@ -354,38 +355,7 @@ public class CBehaviorMove implements CBehavior {
 		}
 	}
 
-	private final class TargetVisitingResetter implements AbilityTargetVisitor<Void> {
-		private int highlightOrderId;
 
-		private TargetVisitingResetter reset(final int highlightOrderId) {
-			this.highlightOrderId = highlightOrderId;
-			return this;
-		}
-
-		@Override
-		public Void accept(final AbilityPointTarget target) {
-			internalResetMove(this.highlightOrderId, target.x, target.y);
-			return null;
-		}
-
-		@Override
-		public Void accept(final CUnit target) {
-			internalResetMove(this.highlightOrderId, target);
-			return null;
-		}
-
-		@Override
-		public Void accept(final CDestructable target) {
-			internalResetMove(this.highlightOrderId, target.getX(), target.getY());
-			return null;
-		}
-
-		@Override
-		public Void accept(final CItem target) {
-			internalResetMove(this.highlightOrderId, target.getX(), target.getY());
-			return null;
-		}
-	}
 
 	@Override
 	public void begin(final CSimulation game) {

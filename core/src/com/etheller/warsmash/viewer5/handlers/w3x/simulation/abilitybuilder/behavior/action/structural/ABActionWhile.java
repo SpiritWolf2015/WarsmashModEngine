@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.action.structural;
+import com.etheller.warsmash.parsers.jass.JassTextGeneratorUtil;
 
 import java.util.List;
 import java.util.Map;
@@ -33,12 +34,12 @@ public class ABActionWhile implements ABAction {
 	@Override
 	public void generateJassEquivalent(int indent, JassTextGenerator jassTextGenerator) {
 		final StringBuilder sb = new StringBuilder();
-		JassTextGenerator.Util.indent(indent, sb);
+		JassTextGeneratorUtil.indent(indent, sb);
 		sb.append("loop");
 		jassTextGenerator.println(sb.toString());
 		final int childIndent = indent + 1;
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(childIndent, sb);
+		JassTextGeneratorUtil.indent(childIndent, sb);
 		sb.append("exitwhen not ");
 		sb.append(this.condition.generateJassEquivalent(jassTextGenerator));
 		jassTextGenerator.println(sb.toString());
@@ -48,7 +49,7 @@ public class ABActionWhile implements ABAction {
 		}
 
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(childIndent, sb);
+		JassTextGeneratorUtil.indent(childIndent, sb);
 		sb.append("if ");
 		sb.append(jassTextGenerator.getUserDataExpr("AB_LOCAL_STORE_KEY_BREAK", JassTextGeneratorType.Boolean));
 		sb.append(" then");
@@ -56,22 +57,22 @@ public class ABActionWhile implements ABAction {
 
 		final int breakBranchIndent = childIndent + 1;
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(breakBranchIndent, sb);
+		JassTextGeneratorUtil.indent(breakBranchIndent, sb);
 		sb.append("call FlushChildLocalStore(" + jassTextGenerator.getTriggerLocalStore()
 				+ ", AB_LOCAL_STORE_KEY_BREAK)");
 		jassTextGenerator.println(sb.toString());
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(breakBranchIndent, sb);
+		JassTextGeneratorUtil.indent(breakBranchIndent, sb);
 		sb.append("exitwhen true // break");
 		jassTextGenerator.println(sb.toString());
 
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(childIndent, sb);
+		JassTextGeneratorUtil.indent(childIndent, sb);
 		sb.append("endif");
 		jassTextGenerator.println(sb.toString());
 
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(indent, sb);
+		JassTextGeneratorUtil.indent(indent, sb);
 		sb.append("endloop");
 		jassTextGenerator.println(sb.toString());
 	}

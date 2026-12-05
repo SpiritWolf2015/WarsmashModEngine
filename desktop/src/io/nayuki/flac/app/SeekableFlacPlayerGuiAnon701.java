@@ -24,7 +24,7 @@ import javax.swing.plaf.metal.MetalSliderUI;
 import io.nayuki.flac.common.StreamInfo;
 import io.nayuki.flac.decode.FlacDecoder;
 
-public class SeekableFlacPlayerGuiAnon701 implements SeekableFlacPlayerGui.AudioPlayerGui.Listener {
+public class SeekableFlacPlayerGuiAnon701 implements AudioPlayerGuiListener {
 
 	private final double[] seekRequest;
 

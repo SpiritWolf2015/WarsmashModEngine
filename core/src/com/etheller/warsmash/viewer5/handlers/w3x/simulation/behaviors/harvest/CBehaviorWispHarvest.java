@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.harvest;
+import com.etheller.warsmash.viewer5.handlers.w3x.SecondaryTag;
 
 import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CDestructable;
@@ -53,7 +54,7 @@ public class CBehaviorWispHarvest extends CAbstractRangedBehavior {
 	}
 
 	private void onStartHarvesting(final CSimulation simulation) {
-		if (this.unit.getUnitAnimationListener().addSecondaryTag(AnimationTokens.SecondaryTag.LUMBER)) {
+		if (this.unit.getUnitAnimationListener().addSecondaryTag(SecondaryTag.LUMBER)) {
 			this.unit.getUnitAnimationListener().forceResetCurrentAnimation();
 		}
 		simulation.unitLoopSoundEffectEvent(this.unit, this.abilityWispHarvest.getAlias());
@@ -65,7 +66,7 @@ public class CBehaviorWispHarvest extends CAbstractRangedBehavior {
 	}
 
 	private void onStopHarvesting(final CSimulation simulation) {
-		if (this.unit.getUnitAnimationListener().removeSecondaryTag(AnimationTokens.SecondaryTag.LUMBER)) {
+		if (this.unit.getUnitAnimationListener().removeSecondaryTag(SecondaryTag.LUMBER)) {
 			this.unit.getUnitAnimationListener().forceResetCurrentAnimation();
 		}
 		simulation.unitStopSoundEffectEvent(this.unit, this.abilityWispHarvest.getAlias());

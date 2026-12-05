@@ -17,7 +17,7 @@ public class CUpgradeEffectManaPointsPcnt implements CUpgradeEffect {
 		float mana = unit.getMana();
 		int maximumMana = unit.getMaximumMana();
 		unit.setMaximumMana(maximumMana
-				+ StrictMath.round(unit.getUnitType().getManaMaximum() * Util.levelValue(base, mod, level - 1)));
+				+ StrictMath.round(unit.getUnitType().getManaMaximum() * CUpgradeEffectUtil.levelValue(base, mod, level - 1)));
 		unit.setMana((mana / maximumMana) * unit.getMaximumMana());
 	}
 
@@ -26,7 +26,7 @@ public class CUpgradeEffectManaPointsPcnt implements CUpgradeEffect {
 		float mana = unit.getMana();
 		int maximumMana = unit.getMaximumMana();
 		unit.setMaximumMana(maximumMana
-				- StrictMath.round(unit.getUnitType().getManaMaximum() * Util.levelValue(base, mod, level - 1)));
+				- StrictMath.round(unit.getUnitType().getManaMaximum() * CUpgradeEffectUtil.levelValue(base, mod, level - 1)));
 		unit.setMana((mana / maximumMana) * unit.getMaximumMana());
 	}
 }

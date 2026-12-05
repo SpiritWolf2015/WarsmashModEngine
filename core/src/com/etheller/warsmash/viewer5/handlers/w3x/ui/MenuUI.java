@@ -46,14 +46,14 @@ import com.etheller.warsmash.parsers.fdf.frames.EditBoxFrame;
 import com.etheller.warsmash.parsers.fdf.frames.GlueButtonFrame;
 import com.etheller.warsmash.parsers.fdf.frames.GlueTextButtonFrame;
 import com.etheller.warsmash.parsers.fdf.frames.ListBoxFrame;
-import com.etheller.warsmash.parsers.fdf.frames.ListBoxFrame.ListBoxSelelectionListener;
+import com.etheller.warsmash.parsers.fdf.frames.ListBoxFrameListBoxSelelectionListener;
 import com.etheller.warsmash.parsers.fdf.frames.SetPoint;
 import com.etheller.warsmash.parsers.fdf.frames.SimpleFrame;
 import com.etheller.warsmash.parsers.fdf.frames.SpriteFrame;
 import com.etheller.warsmash.parsers.fdf.frames.StringFrame;
 import com.etheller.warsmash.parsers.fdf.frames.UIFrame;
 import com.etheller.warsmash.parsers.jass.Jass2;
-import com.etheller.warsmash.parsers.jass.Jass2.RootFrameListener;
+import com.etheller.warsmash.parsers.jass.RootFrameListener;
 import com.etheller.warsmash.parsers.w3x.War3Map;
 import com.etheller.warsmash.parsers.w3x.objectdata.Warcraft3MapObjectData;
 import com.etheller.warsmash.parsers.w3x.w3i.War3MapW3i;
@@ -68,11 +68,11 @@ import com.etheller.warsmash.util.WorldEditStrings;
 import com.etheller.warsmash.viewer5.FogSettings;
 import com.etheller.warsmash.viewer5.Scene;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxViewer;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.PrimaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.SequenceUtils;
 import com.etheller.warsmash.viewer5.handlers.w3x.UnitSound;
 import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
-import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer.MapLoader;
+import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewerMapLoader;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.ai.AIDifficulty;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.config.CBasePlayer;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.config.War3MapConfig;
@@ -1395,135 +1395,9 @@ public class MenuUI {
 		return this.uiSounds;
 	}
 
-	static final class PlayerSlotPaneListenerImplementation implements PlayerSlotPaneListener {
-		private final TeamSetupPane teamSetupPane;
-		private final War3MapConfig war3MapConfig;
-		private final War3MapW3i mapInfo;
-		private final GameUI rootFrame;
-		private final Viewport uiViewport;
-
-		PlayerSlotPaneListenerImplementation(final TeamSetupPane teamSetupPane,
-				final War3MapConfig war3MapConfig, final War3MapW3i mapInfo, final GameUI rootFrame,
-				final Viewport uiViewport) {
-			this.teamSetupPane = teamSetupPane;
-			this.war3MapConfig = war3MapConfig;
-			this.mapInfo = mapInfo;
-			this.rootFrame = rootFrame;
-			this.uiViewport = uiViewport;
-		}
-
-		@Override
-		public void setPlayerSlot(final int index, final LobbyPlayerType lobbyPlayerType) {
-			final CBasePlayer player = this.war3MapConfig.getPlayer(index);
-						{
-				final Object _sw120 = lobbyPlayerType;
-					if ((((Enum<?>) _sw120).name().equals("OPEN"))) {
-
-										player.setController(CMapControl.NONE);
-										player.setSlotState(CPlayerSlotState.EMPTY);
-										player.setAIDifficulty(null);
 
 
-					}
-					else if ((((Enum<?>) _sw120).name().equals("CLOSED"))) {
 
-										player.setController(CMapControl.NONE);
-										player.setSlotState(CPlayerSlotState.PLAYING);
-										player.setAIDifficulty(null);
-
-
-					}
-					else if ((((Enum<?>) _sw120).name().equals("COMPUTER_NEWBIE"))) {
-
-										player.setController(CMapControl.COMPUTER);
-										player.setSlotState(CPlayerSlotState.PLAYING);
-										player.setAIDifficulty(AIDifficulty.NEWBIE);
-
-
-					}
-					else if ((((Enum<?>) _sw120).name().equals("COMPUTER_NORMAL"))) {
-
-										player.setController(CMapControl.COMPUTER);
-										player.setSlotState(CPlayerSlotState.PLAYING);
-										player.setAIDifficulty(AIDifficulty.NORMAL);
-
-
-					}
-					else if ((((Enum<?>) _sw120).name().equals("COMPUTER_INSANE"))) {
-
-										player.setController(CMapControl.COMPUTER);
-										player.setSlotState(CPlayerSlotState.PLAYING);
-										player.setAIDifficulty(AIDifficulty.INSANE);
-
-
-					}
-					else if ((((Enum<?>) _sw120).name().equals("USER"))) {
-
-										player.setController(CMapControl.USER);
-										player.setSlotState(CPlayerSlotState.PLAYING);
-										player.setAIDifficulty(null);
-
-
-					}
-			}
-			this.teamSetupPane.notifyPlayerDataUpdated(index, this.rootFrame, this.uiViewport, this.war3MapConfig,
-					this.mapInfo);
-		}
-
-		@Override
-		public void setPlayerRace(final int index, final int raceItemIndex) {
-			final CBasePlayer player = this.war3MapConfig.getPlayer(index);
-			if (raceItemIndex == 0) {
-				player.setRacePref(WarsmashConstants.RACE_MANAGER.getRandomRacePreference());
-			}
-			else {
-				final CRace race = WarsmashConstants.RACE_MANAGER.getRace(raceItemIndex);
-				final CRacePreference racePreference = WarsmashConstants.RACE_MANAGER.getRacePreferenceForRace(race);
-				player.setRacePref(racePreference);
-			}
-			this.teamSetupPane.notifyPlayerDataUpdated(index, this.rootFrame, this.uiViewport, this.war3MapConfig,
-					this.mapInfo);
-		}
-	}
-
-	static enum MenuState {
-		GOING_TO_MAIN_MENU,
-		MAIN_MENU,
-		GOING_TO_BATTLE_NET_LOGIN,
-		GOING_TO_BATTLE_NET_LOGIN_PART2,
-		BATTLE_NET_LOGIN,
-		LEAVING_BATTLE_NET,
-		LEAVING_BATTLE_NET_FROM_LOGGED_IN,
-		GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU,
-		BATTLE_NET_CUSTOM_GAME_MENU,
-		GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU,
-		BATTLE_NET_CREATE_CUSTOM_GAME_MENU,
-		GOING_TO_BATTLE_NET_CHANNEL_MENU,
-		BATTLE_NET_CHANNEL_MENU,
-		GOING_TO_BATTLE_NET_WELCOME,
-		BATTLE_NET_WELCOME,
-		GOING_TO_SINGLE_PLAYER,
-		LEAVING_CAMPAIGN,
-		SINGLE_PLAYER,
-		GOING_TO_SINGLE_PLAYER_SKIRMISH,
-		SINGLE_PLAYER_SKIRMISH,
-		GOING_TO_MAP,
-		GOING_TO_CAMPAIGN,
-		GOING_TO_CAMPAIGN_PART2,
-		GOING_TO_MISSION_SELECT,
-		MISSION_SELECT,
-		CAMPAIGN,
-		GOING_TO_SINGLE_PLAYER_PROFILE,
-		SINGLE_PLAYER_PROFILE,
-		GOING_TO_LOADING_SCREEN,
-		QUITTING,
-		RESTARTING,
-		GOING_TO_BATTLE_NET_CHAT_CHANNEL,
-		GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE,
-		BATTLE_NET_CHAT_CHANNEL,
-		GOING_TO_BATTLE_NET_CUSTOM_GAME_LOBBY,
-		BATTLE_NET_CUSTOM_GAME_LOBBY;
-	}
 
 	public void hide() {
 		this.glueScreenLoop.stop();
@@ -1659,21 +1533,7 @@ public class MenuUI {
 		return this.rootFrame.getSkinField(background);
 	}
 
-	private static final class LoadingMap {
 
-		private final War3MapViewer viewer;
-		private final War3Map map;
-		private final War3MapW3i mapInfo;
-
-		private MapLoader activeMapLoader = null;
-
-		public LoadingMap(final War3MapViewer viewer, final War3Map map, final War3MapW3i mapInfo) {
-			this.viewer = viewer;
-			this.map = map;
-			this.mapInfo = mapInfo;
-		}
-
-	}
 
 	private void stopMusic() {
 		if (this.currentMusics != null) {

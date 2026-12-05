@@ -1,4 +1,6 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.build;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.MovementType;
+import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
 
 import com.etheller.warsmash.util.WarsmashConstants;
 import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens;
@@ -87,7 +89,7 @@ public class CBehaviorHumanRepair extends CAbstractRangedBehavior {
 		float castRange = this.ability.getCastRange();
 		if (this.target instanceof CUnit) {
 			final CUnit unitTarget = (CUnit) this.target;
-			if (unitTarget.getMovementType() == PathingGrid.MovementType.FLOAT) {
+			if (unitTarget.getMovementType() == MovementType.FLOAT) {
 				castRange += this.ability.getNavalRangeBonus();
 			}
 		}
@@ -115,7 +117,7 @@ public class CBehaviorHumanRepair extends CAbstractRangedBehavior {
 				return this.unit.pollNextOrderBehavior(simulation);
 			}
 		}
-		this.unit.getUnitAnimationListener().playAnimation(false, AnimationTokens.PrimaryTag.STAND, SequenceUtils.WORK,
+		this.unit.getUnitAnimationListener().playAnimation(false, PrimaryTag.STAND, SequenceUtils.WORK,
 				1.0f, true);
 		if (this.nextNotifyTick == 0 || simulation.getGameTurnTick() >= this.nextNotifyTick) {
 			if (this.nextNotifyTick == 0) {

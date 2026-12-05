@@ -89,30 +89,5 @@ public class MultiStockDelayProcessor {
 		}
 	}
 
-	private static final class StockInfo {
-		private int stock;
-		private int delayEndTime;
-		private int delayStartTime;
 
-		public int getStock() {
-			return this.stock;
-		}
-
-		public void setStock(int stock) {
-			this.stock = stock;
-		}
-
-		public int getDelayEndTime() {
-			return this.delayEndTime;
-		}
-
-		public int getDelayStartTime() {
-			return this.delayStartTime;
-		}
-
-		public void setDelay(int delayStartTime, int delayEndTime) {
-			this.delayEndTime = delayEndTime;
-			this.delayStartTime = delayStartTime;
-		}
-	}
 }

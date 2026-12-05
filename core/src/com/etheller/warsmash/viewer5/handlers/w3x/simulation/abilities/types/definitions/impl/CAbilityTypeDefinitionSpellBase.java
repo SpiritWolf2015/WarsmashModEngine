@@ -48,7 +48,5 @@ public class CAbilityTypeDefinitionSpellBase implements CAbilityTypeDefinition {
 		};
 	}
 
-	public static interface AbilityConstructor {
-		CAbilitySpell create(int handleId, War3ID alias);
-	}
+
 }

@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.mountainking;
+import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
 
 import com.etheller.warsmash.units.GameObject;
 import com.etheller.warsmash.util.War3ID;
@@ -32,7 +33,7 @@ public class CAbilityAvatar extends CAbilityNoTargetSpellBase {
 		hitPointBonus = (int) StrictMath.floor(worldEditorAbility.getFieldAsFloat(AbilityFields.DATA_B + level, 0));
 		damageBonus = (int) StrictMath.floor(worldEditorAbility.getFieldAsFloat(AbilityFields.DATA_C + level, 0));
 		defenseBonus = worldEditorAbility.getFieldAsFloat(AbilityFields.DATA_A + level, 0);
-		setCastingPrimaryTag(AnimationTokens.PrimaryTag.MORPH);
+		setCastingPrimaryTag(PrimaryTag.MORPH);
 	}
 
 	@Override

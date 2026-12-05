@@ -12,7 +12,7 @@ import com.etheller.warsmash.datasources.FolderDataSourceDescriptor;
 import com.etheller.warsmash.datasources.MpqDataSourceDescriptor;
 import com.etheller.warsmash.units.GameObject;
 import com.etheller.warsmash.units.ObjectData;
-import com.etheller.warsmash.units.manager.MutableObjectData.MutableGameObject;
+import com.etheller.warsmash.units.manager.MutableObjectDataMutableGameObject;
 import com.etheller.warsmash.util.War3ID;
 import com.google.common.io.LittleEndianDataOutputStream;
 
@@ -40,8 +40,8 @@ public class MakeMeTFTBeROC {
 			final Warcraft3MapObjectData frozenThroneUnitData = Warcraft3MapObjectData
 					.load(frozenThroneData.createDataSource(), true);
 			for (final War3ID unitId : reignOfChaosUnitData.getUnits().keySet()) {
-				final MutableGameObject reignOfChaosUnit = reignOfChaosUnitData.getUnits().get(unitId);
-				final MutableGameObject frozenThroneEquivalentUnit = frozenThroneUnitData.getUnits().get(unitId);
+				final MutableObjectDataMutableGameObject reignOfChaosUnit = reignOfChaosUnitData.getUnits().get(unitId);
+				final MutableObjectDataMutableGameObject frozenThroneEquivalentUnit = frozenThroneUnitData.getUnits().get(unitId);
 				if (frozenThroneEquivalentUnit == null) {
 					LOGGER.error("No TFT equivalent for: " + reignOfChaosUnit.getName());
 					continue;

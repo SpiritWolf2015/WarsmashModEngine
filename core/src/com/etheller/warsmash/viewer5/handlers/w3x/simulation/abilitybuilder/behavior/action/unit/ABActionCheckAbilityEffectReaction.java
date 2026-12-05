@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.action.unit;
+import com.etheller.warsmash.parsers.jass.JassTextGeneratorUtil;
 
 import java.util.List;
 import java.util.Map;
@@ -75,7 +76,7 @@ public class ABActionCheckAbilityEffectReaction implements ABSingleAction {
 		final StringBuilder sb = new StringBuilder();
 		if ((this.onHitActions == null) || this.onHitActions.isEmpty()) {
 			if ((this.onBlockActions != null) && !this.onBlockActions.isEmpty()) {
-				JassTextGenerator.Util.indent(indent, sb);
+				JassTextGeneratorUtil.indent(indent, sb);
 				sb.append("if not CheckUnitForAbilityEffectReaction(");
 				sb.append(tarU);
 				sb.append(", ");
@@ -91,13 +92,13 @@ public class ABActionCheckAbilityEffectReaction implements ABSingleAction {
 				}
 
 				sb.setLength(0);
-				JassTextGenerator.Util.indent(indent, sb);
+				JassTextGeneratorUtil.indent(indent, sb);
 				sb.append("endif");
 				jassTextGenerator.println(sb.toString());
 			}
 		}
 		else {
-			JassTextGenerator.Util.indent(indent, sb);
+			JassTextGeneratorUtil.indent(indent, sb);
 			sb.append("if CheckUnitForAbilityEffectReaction(");
 			sb.append(tarU);
 			sb.append(", ");
@@ -113,7 +114,7 @@ public class ABActionCheckAbilityEffectReaction implements ABSingleAction {
 
 			if ((this.onBlockActions != null) && !this.onBlockActions.isEmpty()) {
 				sb.setLength(0);
-				JassTextGenerator.Util.indent(indent, sb);
+				JassTextGeneratorUtil.indent(indent, sb);
 				sb.append("else");
 				jassTextGenerator.println(sb.toString());
 
@@ -123,7 +124,7 @@ public class ABActionCheckAbilityEffectReaction implements ABSingleAction {
 			}
 
 			sb.setLength(0);
-			JassTextGenerator.Util.indent(indent, sb);
+			JassTextGeneratorUtil.indent(indent, sb);
 			sb.append("endif");
 			jassTextGenerator.println(sb.toString());
 		}

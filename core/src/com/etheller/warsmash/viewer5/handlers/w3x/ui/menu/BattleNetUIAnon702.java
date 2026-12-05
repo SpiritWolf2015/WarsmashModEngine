@@ -19,9 +19,9 @@ import com.etheller.warsmash.parsers.fdf.frames.EditBoxFrame;
 import com.etheller.warsmash.parsers.fdf.frames.GlueButtonFrame;
 import com.etheller.warsmash.parsers.fdf.frames.GlueTextButtonFrame;
 import com.etheller.warsmash.parsers.fdf.frames.ListBoxFrame;
-import com.etheller.warsmash.parsers.fdf.frames.ListBoxFrame.ListBoxSelelectionListener;
+import com.etheller.warsmash.parsers.fdf.frames.ListBoxFrameListBoxSelelectionListener;
 import com.etheller.warsmash.parsers.fdf.frames.ScrollBarFrame;
-import com.etheller.warsmash.parsers.fdf.frames.ScrollBarFrame.ScrollBarChangeListener;
+import com.etheller.warsmash.parsers.fdf.frames.ScrollBarFrameScrollBarChangeListener;
 import com.etheller.warsmash.parsers.fdf.frames.SimpleFrame;
 import com.etheller.warsmash.parsers.fdf.frames.SpriteFrame;
 import com.etheller.warsmash.parsers.fdf.frames.StringFrame;
@@ -52,7 +52,7 @@ import net.warsmash.uberserver.HostedGameVisibility;
 import net.warsmash.uberserver.LobbyGameSpeed;
 import net.warsmash.uberserver.LobbyPlayerType;
 
-public class BattleNetUIAnon702 implements ListBoxSelelectionListener {
+public class BattleNetUIAnon702 implements ListBoxFrameListBoxSelelectionListener {
 	private final BattleNetUI outer;
 	private final BattleNetUIActionListener actionListener;
 	private final DataSource dataSource;

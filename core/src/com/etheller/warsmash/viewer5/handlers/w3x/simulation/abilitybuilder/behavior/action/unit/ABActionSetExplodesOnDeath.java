@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.action.unit;
+import com.etheller.warsmash.parsers.jass.JassTextGeneratorUtil;
 
 import java.util.Map;
 
@@ -28,7 +29,7 @@ public class ABActionSetExplodesOnDeath implements ABAction {
 	@Override
 	public void generateJassEquivalent(int indent, JassTextGenerator jassTextGenerator) {
 		final StringBuilder sb = new StringBuilder();
-		JassTextGenerator.Util.indent(indent, sb);
+		JassTextGeneratorUtil.indent(indent, sb);
 		sb.append("call SetUnitExploded(");
 		sb.append(this.unit.generateJassEquivalent(jassTextGenerator));
 		sb.append(", ");
@@ -38,7 +39,7 @@ public class ABActionSetExplodesOnDeath implements ABAction {
 
 		if (this.buffId != null) {
 			sb.setLength(0);
-			JassTextGenerator.Util.indent(indent, sb);
+			JassTextGeneratorUtil.indent(indent, sb);
 			sb.append("call SetUnitExplodeOnDeathBuffId(");
 			sb.append(this.unit.generateJassEquivalent(jassTextGenerator));
 			sb.append(", ");

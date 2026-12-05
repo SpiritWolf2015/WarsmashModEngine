@@ -34,7 +34,7 @@ import com.etheller.warsmash.units.StandardObjectData;
 import com.etheller.warsmash.util.WarsmashConstants;
 import com.etheller.warsmash.viewer5.CanvasProvider;
 import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
-import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer.MapLoader;
+import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewerMapLoader;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.config.War3MapConfig;
 
 public class TerrainEditorPanelAnon1101 implements ActionListener {

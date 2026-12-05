@@ -8,7 +8,7 @@ import java.util.Map;
 import com.etheller.warsmash.units.GameObject;
 import com.etheller.warsmash.units.ObjectData;
 import com.etheller.warsmash.util.War3ID;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid.RemovablePathingMapInstance;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGridRemovablePathingMapInstance;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CDestructable;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CDestructableType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
@@ -39,8 +39,8 @@ public class CDestructableData {
 	}
 
 	public CDestructable create(final CSimulation simulation, final War3ID typeId, final float x, final float y,
-			final HandleIdAllocator handleIdAllocator, final RemovablePathingMapInstance pathingInstance,
-			final RemovablePathingMapInstance pathingInstanceDeath) {
+			final HandleIdAllocator handleIdAllocator, final PathingGridRemovablePathingMapInstance pathingInstance,
+			final PathingGridRemovablePathingMapInstance pathingInstanceDeath) {
 		final GameObject unitType = this.unitData.get(typeId);
 		final int handleId = handleIdAllocator.createId();
 

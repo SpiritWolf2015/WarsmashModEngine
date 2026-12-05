@@ -32,7 +32,7 @@ public final class FlacEncoder {
 	private static final Logger LOGGER = LogManager.getLogger(FlacEncoder.class);
 
 	
-	public FlacEncoder(StreamInfo info, int[][] samples, int blockSize, SubframeEncoder.SearchOptions opt, BitOutputStream out) throws IOException {
+	public FlacEncoder(StreamInfo info, int[][] samples, int blockSize, SearchOptions opt, BitOutputStream out) throws IOException {
 		info.minBlockSize = blockSize;
 		info.maxBlockSize = blockSize;
 		info.minFrameSize = 0;

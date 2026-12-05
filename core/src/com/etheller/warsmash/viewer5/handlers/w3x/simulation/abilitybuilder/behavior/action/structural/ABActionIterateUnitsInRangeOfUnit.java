@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.action.structural;
+import com.etheller.warsmash.parsers.jass.JassTextGeneratorUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,12 +46,12 @@ public class ABActionIterateUnitsInRangeOfUnit implements ABAction {
 				"UnitsInRangeOfUnitEnumActions");
 
 		final StringBuilder sb = new StringBuilder();
-		JassTextGenerator.Util.indent(indent, sb);
+		JassTextGeneratorUtil.indent(indent, sb);
 		sb.append("// TODO: use a global filter");
 		jassTextGenerator.println(sb.toString());
 
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(indent, sb);
+		JassTextGeneratorUtil.indent(indent, sb);
 		sb.append("call GroupEnumUnitsInRangeOfUnit(au_tempGroup, "
 				+ this.originUnit.generateJassEquivalent(jassTextGenerator) + ", "
 				+ this.range.generateJassEquivalent(jassTextGenerator) + ", Filter("
@@ -58,7 +59,7 @@ public class ABActionIterateUnitsInRangeOfUnit implements ABAction {
 		jassTextGenerator.println(sb.toString());
 
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(indent, sb);
+		JassTextGeneratorUtil.indent(indent, sb);
 		sb.append("call FlushChildLocalStore(" + jassTextGenerator.getTriggerLocalStore()
 				+ ", AB_LOCAL_STORE_KEY_ENUMUNIT + I2S(" + jassTextGenerator.getCastId() + "))");
 		jassTextGenerator.println(sb.toString());

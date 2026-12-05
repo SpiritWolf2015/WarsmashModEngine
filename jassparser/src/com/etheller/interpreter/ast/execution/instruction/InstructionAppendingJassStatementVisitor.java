@@ -863,20 +863,7 @@ public class InstructionAppendingJassStatementVisitor
 		this.instructions.add(new TypeCastInstruction(typeConverter, castToType.getNullValue()));
 	}
 
-	private static final class LoopImpl {
-		private final List<Integer> exitWhenInstPtrs = new ArrayList<>();
-	}
 
-	private static final class Locals {
-		private final Map<String, Integer> nameToLocalId;
-		private final Map<String, JassType> nameToLocalType;
-		private final int nextLocalId;
 
-		public Locals(final Map<String, Integer> nameToLocalId, final Map<String, JassType> nameToLocalType,
-				final int nextLocalId) {
-			this.nameToLocalId = new HashMap<String, Integer>(nameToLocalId);
-			this.nameToLocalType = new HashMap<String, JassType>(nameToLocalType);
-			this.nextLocalId = nextLocalId;
-		}
-	}
+
 }

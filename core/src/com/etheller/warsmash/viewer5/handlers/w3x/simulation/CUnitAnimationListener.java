@@ -2,8 +2,8 @@ package com.etheller.warsmash.viewer5.handlers.w3x.simulation;
 
 import java.util.EnumSet;
 
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.PrimaryTag;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.SecondaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.SecondaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting.AbilityTarget;
 
 public interface CUnitAnimationListener {

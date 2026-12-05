@@ -1,6 +1,6 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors;
 
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.PrimaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.SequenceUtils;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
@@ -107,8 +107,5 @@ public class CBehaviorMoveIntoRangeFor extends CAbstractRangedBehavior {
 		return CBehaviorCategory.MOVEMENT;
 	}
 
-	public static interface PairAbilityLocator {
-		CAbilityRanged getPartnerAbility(final CSimulation game, final CUnit caster, final CUnit transport,
-				final boolean ignoreRange, final boolean ignoreDisabled);
-	}
+
 }

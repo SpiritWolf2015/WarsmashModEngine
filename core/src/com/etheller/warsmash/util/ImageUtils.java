@@ -81,27 +81,7 @@ public final class ImageUtils {
 		}
 	}
 
-	public static final class AnyExtensionImage {
-		private final boolean needsSRGBFix;
-		private final BufferedImage imageData;
 
-		public AnyExtensionImage(final boolean needsSRGBFix, final BufferedImage imageData) {
-			this.needsSRGBFix = needsSRGBFix;
-			this.imageData = imageData;
-		}
-
-		public BufferedImage getImageData() {
-			return this.imageData;
-		}
-
-		public BufferedImage getRGBCorrectImageData() {
-			return this.needsSRGBFix ? forceBufferedImagesRGB(this.imageData) : this.imageData;
-		}
-
-		public boolean isNeedsSRGBFix() {
-			return this.needsSRGBFix;
-		}
-	}
 
 	public static Texture getTexture(final BufferedImage image, final boolean sRGBFix) {
 		final int[] pixels = new int[image.getWidth() * image.getHeight()];

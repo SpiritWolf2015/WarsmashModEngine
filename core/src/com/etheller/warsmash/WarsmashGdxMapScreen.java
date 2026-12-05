@@ -37,8 +37,8 @@ import com.etheller.warsmash.datasources.MpqDataSourceDescriptor;
 import com.etheller.warsmash.datasources.SubdirDataSource;
 import com.etheller.warsmash.parsers.fdf.GameUI;
 import com.etheller.warsmash.parsers.jass.Jass2;
-import com.etheller.warsmash.parsers.jass.Jass2.CommonEnvironment;
-import com.etheller.warsmash.parsers.jass.Jass2.RootFrameListener;
+import com.etheller.warsmash.parsers.jass.CommonEnvironment;
+import com.etheller.warsmash.parsers.jass.RootFrameListener;
 import com.etheller.warsmash.units.DataTable;
 import com.etheller.warsmash.units.Element;
 import com.etheller.warsmash.util.ImageUtils;
@@ -194,7 +194,7 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 		final MeleeToggleUI toggleUI = new MeleeToggleUI(baseMeleeUI, Arrays.asList(baseMeleeUI));
 		this.meleeUI = toggleUI;
 		this.viewer.getCommandErrorListener().setDelegate(this.meleeUI);
-		final ModelInstance libgdxContentInstance = new LibGDXContentLayerModel(null, this.viewer, "",
+		final ModelInstance libgdxContentInstance = new WarsmashGdxMapScreenLibGDXContentLayerModel2(this, null, this.viewer, "",
 				this.viewer.mapPathSolver, "").addInstance();
 		libgdxContentInstance.setLocation(0f, 0f, -0.5f);
 		libgdxContentInstance.setScene(this.uiScene);
@@ -284,7 +284,7 @@ throw new RuntimeException("Unknown data source type: " + type);
 		Gdx.gl30.glActiveTexture(GL30.GL_TEXTURE0);
 	}
 
-	private void renderLibGDXContent() {
+	 void renderLibGDXContent() {
 
 		Gdx.gl30.glClear(GL30.GL_DEPTH_BUFFER_BIT);
 		Gdx.gl30.glDisable(GL30.GL_SCISSOR_TEST);
@@ -400,106 +400,11 @@ throw new RuntimeException("Unknown data source type: " + type);
 		return false;
 	}
 
-	private static class Message {
-		private final float time;
-		private final String text;
 
-		public Message(final float time, final String text) {
-			this.time = time;
-			this.text = text;
-		}
-	}
 
-	private class LibGDXContentLayerModelInstance extends ModelInstance {
 
-		public LibGDXContentLayerModelInstance(final Model model) {
-			super(model);
-		}
 
-		@Override
-		public void updateAnimations(final float dt) {
 
-		}
-
-		@Override
-		public void clearEmittedObjects() {
-
-		}
-
-		@Override
-		protected void updateLights(final Scene scene2) {
-
-		}
-
-		@Override
-		public void renderOpaque(final Matrix4 mvp) {
-
-		}
-
-		@Override
-		public void renderTranslucent() {
-			renderLibGDXContent();
-		}
-
-		@Override
-		public void load() {
-		}
-
-		@Override
-		protected RenderBatch getBatch(final TextureMapper textureMapper2) {
-			throw new UnsupportedOperationException("NOT API");
-		}
-
-		@Override
-		public void setReplaceableTexture(final int replaceableTextureId, final String replaceableTextureFile) {
-
-		}
-
-		@Override
-		public boolean isBatched() {
-			return super.isBatched();
-		}
-
-		@Override
-		protected void removeLights(final Scene scene2) {
-			// TODO Auto-generated method stub
-
-		}
-
-		@Override
-		public void setReplaceableTextureHD(final int replaceableTextureId, final String replaceableTextureFile) {
-			// TODO Auto-generated method stub
-
-		}
-
-	}
-
-	private class LibGDXContentLayerModel extends Model {
-
-		public LibGDXContentLayerModel(final ModelHandler handler, final ModelViewer viewer, final String extension,
-				final PathSolver pathSolver, final String fetchUrl) {
-			super(handler, viewer, extension, pathSolver, fetchUrl);
-			this.ok = true;
-		}
-
-		@Override
-		protected ModelInstance createInstance(final int type) {
-			return new LibGDXContentLayerModelInstance(this);
-		}
-
-		@Override
-		protected void lateLoad() {
-		}
-
-		@Override
-		protected void load(final InputStream src, final Object options) {
-		}
-
-		@Override
-		protected void error(final Exception e) {
-		}
-
-	}
 
 	@Override
 	public void pause() {

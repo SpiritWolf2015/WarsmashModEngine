@@ -14,9 +14,9 @@ import com.etheller.warsmash.parsers.fdf.frames.UIFrame;
 
 public class DialogWar3Anon902 implements Runnable {
 	private final DialogWar3 outer;
-	private final DialogWar3.DialogWar3Listener listener;
+	private final DialogWar3Listener listener;
 
-	public DialogWar3Anon902(final DialogWar3 outer, final DialogWar3.DialogWar3Listener listener) {
+	public DialogWar3Anon902(final DialogWar3 outer, final DialogWar3Listener listener) {
 		this.outer = outer;
 		this.listener = listener;
 	}

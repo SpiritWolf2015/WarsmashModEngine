@@ -8,11 +8,11 @@ import java.util.List;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxComplexInstance;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxModel;
 import com.etheller.warsmash.viewer5.handlers.mdx.Sequence;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.PrimaryTag;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.SecondaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.SecondaryTag;
 
 public class SequenceUtils {
-	private static final int SECONDARY_TAGS_DECLARED_COUNT = AnimationTokens.SecondaryTag.values().length;
+	private static final int SECONDARY_TAGS_DECLARED_COUNT = SecondaryTag.values().length;
 	public static final EnumSet<SecondaryTag> EMPTY = EnumSet.noneOf(SecondaryTag.class);
 	public static final EnumSet<SecondaryTag> READY = EnumSet.of(SecondaryTag.READY);
 	public static final EnumSet<SecondaryTag> FLESH = EnumSet.of(SecondaryTag.FLESH);
@@ -92,10 +92,10 @@ public class SequenceUtils {
 		return sequence;
 	}
 
-	public static int matchCount(final EnumSet<AnimationTokens.SecondaryTag> goalTagSet,
-			final EnumSet<AnimationTokens.SecondaryTag> tagsToTest) {
+	public static int matchCount(final EnumSet<SecondaryTag> goalTagSet,
+			final EnumSet<SecondaryTag> tagsToTest) {
 		int matches = 0;
-		for (final AnimationTokens.SecondaryTag goalTag : goalTagSet) {
+		for (final SecondaryTag goalTag : goalTagSet) {
 			if (tagsToTest.contains(goalTag)) {
 				matches++;
 			}
@@ -103,10 +103,10 @@ public class SequenceUtils {
 		return matches;
 	}
 
-	public static int matchRank(final EnumSet<AnimationTokens.SecondaryTag> goalTagSet,
-			final EnumSet<AnimationTokens.SecondaryTag> tagsToTest) {
+	public static int matchRank(final EnumSet<SecondaryTag> goalTagSet,
+			final EnumSet<SecondaryTag> tagsToTest) {
 		int matchRank = 0;
-		for (final AnimationTokens.SecondaryTag goalTag : goalTagSet) {
+		for (final SecondaryTag goalTag : goalTagSet) {
 			if (tagsToTest.contains(goalTag)) {
 				matchRank += (SECONDARY_TAGS_DECLARED_COUNT - goalTag.ordinal()) + 1;
 				matchRank += 200000;
@@ -115,8 +115,8 @@ public class SequenceUtils {
 		return matchRank;
 	}
 
-	public static IndexedSequence selectSequence(AnimationTokens.PrimaryTag type,
-			final EnumSet<AnimationTokens.SecondaryTag> tags, final List<Sequence> sequences,
+	public static IndexedSequence selectSequence(PrimaryTag type,
+			final EnumSet<SecondaryTag> tags, final List<Sequence> sequences,
 			final boolean allowRarityVariations) {
 		List<IndexedSequence> filtered = filterSequences(type, tags, sequences);
 		final Comparator<IndexedSequence> sequenceComparator = STAND_SEQUENCE_COMPARATOR;

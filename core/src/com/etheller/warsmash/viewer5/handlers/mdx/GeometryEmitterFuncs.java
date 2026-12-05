@@ -22,7 +22,7 @@ import com.etheller.warsmash.viewer5.gl.DataTexture;
 import com.etheller.warsmash.viewer5.handlers.EmitterObject;
 import com.etheller.warsmash.viewer5.handlers.w3x.W3xSceneLightManager;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.IVec3;
-import com.hiveworkshop.rms.parsers.mdlx.MdlxParticleEmitter2.HeadOrTail;
+import com.hiveworkshop.rms.parsers.mdlx.MdlxParticleEmitter2HeadOrTail;
 
 //The total storage that emitted objects can use.
 //This is enough to support all of the MDX geometry emitters.
@@ -93,7 +93,7 @@ public class GeometryEmitterFuncs {
 
 		for (int objectIndex = 0; objectIndex < emitter.alive; objectIndex++) {
 			final Particle2 object = objects.get(objectIndex);
-			final HeadOrTail tailness = HeadOrTail.fromId(object.tail);
+			final MdlxParticleEmitter2HeadOrTail tailness = MdlxParticleEmitter2HeadOrTail.fromId(object.tail);
 			final boolean tail = tailness.isIncludesTail();
 			final boolean head = tailness.isIncludesHead();
 

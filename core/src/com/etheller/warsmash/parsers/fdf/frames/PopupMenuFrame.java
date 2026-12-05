@@ -5,12 +5,12 @@ import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.etheller.warsmash.parsers.fdf.GameUI;
-import com.etheller.warsmash.parsers.fdf.frames.MenuFrame.MenuClickListener;
+import com.etheller.warsmash.parsers.fdf.frames.MenuFrameMenuClickListener;
 
 public class PopupMenuFrame extends GlueTextButtonFrame {
 	private UIFrame popupArrowFrame;
 	UIFrame popupMenuFrame;
-	private MenuClickListener menuClickListener;
+	private MenuFrameMenuClickListener menuClickListener;
 
 	public PopupMenuFrame(final String name, final UIFrame parent) {
 		super(name, parent);
@@ -68,7 +68,7 @@ public class PopupMenuFrame extends GlueTextButtonFrame {
 		}
 	}
 
-	public void setMenuClickListener(final MenuClickListener menuClickListener) {
+	public void setMenuClickListener(final MenuFrameMenuClickListener menuClickListener) {
 		this.menuClickListener = menuClickListener;
 	}
 

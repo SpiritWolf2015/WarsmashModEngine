@@ -1,4 +1,5 @@
 package com.etheller.warsmash.desktop.editor.abilitybuilder;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.parser.AbilityBuilderFileListener;
 
 import javax.swing.DefaultListModel;
 
@@ -9,7 +10,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.pars
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.parser.AbilityBuilderType;
 
 public class AbilityBuilderUIPanelFileListener
-		implements AbilityBuilderParserUtil.AbilityBuilderFileListener {
+		implements AbilityBuilderFileListener {
 	private final DefaultListModel<AbilityBuilderConfiguration> idsListModel;
 
 	public AbilityBuilderUIPanelFileListener(final DefaultListModel<AbilityBuilderConfiguration> idsListModel) {

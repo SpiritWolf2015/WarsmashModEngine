@@ -4,7 +4,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.etheller.warsmash.parsers.fdf.datamodel.Vector4Definition;
-import com.hiveworkshop.rms.parsers.mdlx.MdlxLayer.FilterMode;
+import com.hiveworkshop.rms.parsers.mdlx.MdlxLayerFilterMode2;
 
 public class FilterModeTextureFrame extends TextureFrame {
 	private int blendSrc;
@@ -24,7 +24,7 @@ public class FilterModeTextureFrame extends TextureFrame {
 		batch.setBlendFunction(blendSrcFunc, blendDstFunc);
 	}
 
-	public void setFilterMode(final FilterMode filterMode) {
+	public void setFilterMode(final MdlxLayerFilterMode2 filterMode) {
 		final int[] layerFilterMode = com.etheller.warsmash.viewer5.handlers.mdx.FilterMode.layerFilterMode(filterMode);
 		this.blendSrc = layerFilterMode[0];
 		this.blendDst = layerFilterMode[1];

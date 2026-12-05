@@ -25,14 +25,14 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 				data.position(position + 8);
 								{
 					final Object _sw176 = protocolMessageId;
-						if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.HANDSHAKE_ACCEPTED)) {
+						if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.HANDSHAKE_ACCEPTED)) {
 							 {
 												this.listener.handshakeAccepted();
 
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.HANDSHAKE_DENIED)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.HANDSHAKE_DENIED)) {
 							 {
 												final int reasonOrdinal = data.getInt();
 												HandshakeDeniedReason reason;
@@ -47,14 +47,14 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.ACCOUNT_CREATION_OK)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.ACCOUNT_CREATION_OK)) {
 							 {
 												this.listener.accountCreationOk();
 
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.ACCOUNT_CREATION_FAILED)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.ACCOUNT_CREATION_FAILED)) {
 							 {
 												final int reasonOrdinal = data.getInt();
 												AccountCreationFailureReason reason;
@@ -69,7 +69,7 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.LOGIN_OK)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.LOGIN_OK)) {
 							 {
 												final long sessionToken = data.getLong();
 												final String welcomeMessage = readString(GamingNetwork.MESSAGE_MAX_LENGTH, data);
@@ -78,7 +78,7 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.LOGIN_FAILED)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.LOGIN_FAILED)) {
 							 {
 												final int reasonOrdinal = data.getInt();
 												LoginFailureReason reason;
@@ -93,7 +93,7 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.JOINED_CHANNEL)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.JOINED_CHANNEL)) {
 							 {
 												final String channelName = readString(GamingNetwork.CHANNEL_NAME_MAX_LENGTH, data);
 												this.listener.joinedChannel(channelName);
@@ -101,14 +101,14 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.BAD_SESSION)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.BAD_SESSION)) {
 							 {
 												this.listener.badSession();
 
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.CHANNEL_MESSAGE)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.CHANNEL_MESSAGE)) {
 							 {
 												final String username = readString(GamingNetwork.USERNAME_MAX_LENGTH, data);
 												final String message = readString(GamingNetwork.MESSAGE_MAX_LENGTH, data);
@@ -117,7 +117,7 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.CHANNEL_EMOTE)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.CHANNEL_EMOTE)) {
 							 {
 												final String username = readString(GamingNetwork.USERNAME_MAX_LENGTH, data);
 												final String message = readString(GamingNetwork.MESSAGE_MAX_LENGTH, data);
@@ -126,14 +126,14 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.BEGIN_GAMES_LIST)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.BEGIN_GAMES_LIST)) {
 							 {
 												this.listener.beginGamesList();
 
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.GAMES_LIST_ITEM)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.GAMES_LIST_ITEM)) {
 							 {
 												final String gameName = readString(GamingNetwork.CHANNEL_NAME_MAX_LENGTH, data);
 												final int openSlots = data.getInt();
@@ -143,14 +143,14 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.END_GAMES_LIST)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.END_GAMES_LIST)) {
 							 {
 												this.listener.endGamesList();
 
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.JOINED_GAME)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.JOINED_GAME)) {
 							 {
 												final String gameName = readString(GamingNetwork.CHANNEL_NAME_MAX_LENGTH, data);
 												final String mapName = readString(GamingNetwork.MAP_NAME_MAX_LENGTH, data);
@@ -160,7 +160,7 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.JOIN_GAME_FAILED)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.JOIN_GAME_FAILED)) {
 							 {
 												final int reasonOrdinal = data.getInt();
 												JoinGameFailureReason reason;
@@ -175,7 +175,7 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.GAME_CREATION_FAILED)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.GAME_CREATION_FAILED)) {
 							 {
 												final int reasonOrdinal = data.getInt();
 												GameCreationFailureReason reason;
@@ -190,14 +190,14 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.GAME_CREATION_OK)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.GAME_CREATION_OK)) {
 							 {
 												this.listener.gameCreationOk();
 
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.CHANNEL_SERVER_MESSAGE)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.CHANNEL_SERVER_MESSAGE)) {
 							 {
 												final String username = readString(GamingNetwork.USERNAME_MAX_LENGTH, data);
 												final int messageTypeOrdinal = data.getInt();
@@ -214,14 +214,14 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.BEGIN_SEND_MAP)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.BEGIN_SEND_MAP)) {
 							 {
 												this.listener.beginSendMap();
 
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.SEND_MAP_DATA)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.SEND_MAP_DATA)) {
 							 {
 												final int sequenceNumber = data.getInt();
 												final int mapDataPreLimit = data.limit();
@@ -236,7 +236,7 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.END_SEND_MAP)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.END_SEND_MAP)) {
 							 {
 												final int sequenceNumber = data.getInt();
 												this.listener.endSendMap(sequenceNumber);
@@ -244,7 +244,7 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.SERVER_ERROR_MESSAGE)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.SERVER_ERROR_MESSAGE)) {
 							 {
 												final int messageTypeOrdinal = data.getInt();
 												ServerErrorMessageType messageType;
@@ -259,7 +259,7 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.GAME_LOBBY_SET_PLAYER)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.GAME_LOBBY_SET_PLAYER)) {
 							 {
 												final int lobbySlot = data.getInt();
 												final String username = readString(GamingNetwork.USERNAME_MAX_LENGTH, data);
@@ -268,7 +268,7 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.GAME_LOBBY_SET_PLAYER_TYPE)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.GAME_LOBBY_SET_PLAYER_TYPE)) {
 							 {
 												final int lobbySlot = data.getInt();
 												final int playerTypeOrdinal = data.getInt();
@@ -284,7 +284,7 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.GAME_LOBBY_SET_PLAYER_RACE)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.GAME_LOBBY_SET_PLAYER_RACE)) {
 							 {
 												final int lobbySlot = data.getInt();
 												final int raceItemIndex = data.getInt();
@@ -293,7 +293,7 @@ public class TCPGamingNetworkServerToClientParser implements TCPClientParser {
 											}
 
 						}
-						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListener.Protocol.GAME_LOBBY_START_GAME)) {
+						else if ((((Number) _sw176).intValue() == GamingNetworkServerToClientListenerProtocol2.GAME_LOBBY_START_GAME)) {
 							 {
 												final int hostIpAddressByteCount = data.getInt();
 												final byte[] hostIpAddressBytes = new byte[hostIpAddressByteCount];

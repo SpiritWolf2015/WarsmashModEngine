@@ -24,14 +24,14 @@ import com.etheller.interpreter.ast.scope.trigger.Trigger;
 import com.etheller.warsmash.parsers.jass.scope.CommonTriggerExecutionScope;
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.util.WarsmashConstants;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.PrimaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.SequenceUtils;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid.MovementType;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid.PathingFlags;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid.RemovablePathingMapInstance;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.MovementType;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingFlags;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGridRemovablePathingMapInstance;
 import com.etheller.warsmash.viewer5.handlers.w3x.rendersim.RenderUnit;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnitStateListener.CUnitStateNotifier;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnitStateNotifier;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbility;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbilityAttack;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbilityCategory;
@@ -197,7 +197,7 @@ public class CUnit extends CWidget {
 	private CUnitType unitType;
 
 	private Rectangle collisionRectangle;
-	private RemovablePathingMapInstance pathingInstance;
+	private PathingGridRemovablePathingMapInstance pathingInstance;
 
 	private final EnumSet<CUnitClassification> classifications = EnumSet.noneOf(CUnitClassification.class);
 	private final EnumSet<CTargetType> targetedAs = EnumSet.noneOf(CTargetType.class);
@@ -216,7 +216,7 @@ public class CUnit extends CWidget {
 	// which fields shouldn't be persisted if we do game state save later
 	private transient CUnitStateNotifier stateNotifier = new CUnitStateNotifier();
 	private transient List<StateListenerUpdate> stateListenersUpdates = new ArrayList<>();
-	private float acquisitionRange;
+	 float acquisitionRange;
 	private transient static AutoAttackTargetFinderEnum autoAttackTargetFinderEnum = new AutoAttackTargetFinderEnum();
 	private transient static AutocastTargetFinderEnum autocastTargetFinderEnum = new AutocastTargetFinderEnum();
 	private transient CAutocastAbility autocastAbility = null;
@@ -282,8 +282,8 @@ public class CUnit extends CWidget {
 
 	private final List<CUnitBehaviorChangeListener> behaviorChangeListeners = new ArrayList<>();
 
-	private transient Set<CRegion> containingRegions = new LinkedHashSet<>();
-	private transient Set<CRegion> priorContainingRegions = new LinkedHashSet<>();
+	 transient Set<CRegion> containingRegions = new LinkedHashSet<>();
+	 transient Set<CRegion> priorContainingRegions = new LinkedHashSet<>();
 
 	private boolean constructionConsumesWorker;
 	private boolean explodesOnDeath;
@@ -333,7 +333,7 @@ public class CUnit extends CWidget {
 		computeAllDerivedFields();
 	}
 
-	private void beginBehavior(final CSimulation game, final CBehavior behavior) {
+	 void beginBehavior(final CSimulation game, final CBehavior behavior) {
 		if (this.currentBehavior != behavior) {
 			final int lastBehaviorHighlightOrderId = this.currentBehavior != null
 					? this.currentBehavior.getHighlightOrderId()
@@ -399,7 +399,7 @@ public class CUnit extends CWidget {
 	}
 
 	public void startInvisibilityTimer(final float durationSeconds, final StateModBuff stateModBuff) {
-		this.fadeTimer = new CTimerUnitFade(stateModBuff);
+		this.fadeTimer = new CUnitCTimerUnitFade(this, stateModBuff);
 		this.fadeTimer.setRepeats(false);
 	}
 
@@ -3576,257 +3576,9 @@ public class CUnit extends CWidget {
 		this.unitAnimationListener.playAnimation(true, PrimaryTag.STAND, SequenceUtils.EMPTY, 0.0f, true);
 	}
 
-	private static final class AutocastTargetFinderEnum implements CUnitEnumFunction {
-		private final static BooleanAbilityTargetCheckReceiver<CWidget> targetCheckReceiver = BooleanAbilityTargetCheckReceiver
-				.<CWidget>getInstance();
-		private CSimulation game;
-		private CUnit source;
-		private CAutocastAbility ability;
-		private boolean disableMove;
-		private AutocastType type;
-
-		private CUnit currentUnitTarget;
-		private double comparisonValue;
-
-		private AutocastTargetFinderEnum reset(final CSimulation game, final CUnit source,
-				final CAutocastAbility ability, final boolean disableMove) {
-			this.game = game;
-			this.source = source;
-			this.ability = ability;
-			this.disableMove = disableMove;
-			this.type = ability.getAutocastType();
-
-			this.currentUnitTarget = null;
-			this.comparisonValue = Double.NaN;
-			return this;
-		}
-
-		@Override
-		public boolean call(final CUnit unit) {
-			if (this.type != AutocastType.NONE) {
-								{
-					final Object _sw70 = this.type;
-					final boolean _swMatched70 = ((((Enum<?>) _sw70).name().equals("ATTACKINGALLY")) || (((Enum<?>) _sw70).name().equals("ATTACKINGENEMY"))) || ((((Enum<?>) _sw70).name().equals("ATTACKTARGETING"))) || ((((Enum<?>) _sw70).name().equals("HIGESTHP"))) || ((((Enum<?>) _sw70).name().equals("LOWESTHP"))) || ((((Enum<?>) _sw70).name().equals("NEARESTVALID"))) || ((((Enum<?>) _sw70).name().equals("NEARESTENEMY"))) || ((((Enum<?>) _sw70).name().equals("NONE")) || (((Enum<?>) _sw70).name().equals("NOTARGET")));
-					do {
-						if (((((Enum<?>) _sw70).name().equals("ATTACKINGALLY")) || (((Enum<?>) _sw70).name().equals("ATTACKINGENEMY")))) {
-
-												if ((unit.getCurrentBehavior() != null) && (unit.getCurrentBehavior() instanceof CRangedBehavior)) {
-													final CRangedBehavior rbeh = (CRangedBehavior) unit.getCurrentBehavior();
-													if (rbeh.getHighlightOrderId() == OrderIds.attack) {
-														final AbilityTarget target = rbeh.getTarget();
-														final CUnit targetUnit = target.visit(AbilityTargetVisitor.UNIT);
-														if (targetUnit != null) {
-															if (((this.type == AutocastType.ATTACKINGALLY)
-																	&& this.game.getPlayer(this.source.getPlayerIndex())
-																			.hasAlliance(targetUnit.getPlayerIndex(), CAllianceType.PASSIVE))
-																	|| ((this.type == AutocastType.ATTACKINGENEMY)
-																			&& !this.game.getPlayer(this.source.getPlayerIndex()).hasAlliance(
-																					targetUnit.getPlayerIndex(), CAllianceType.PASSIVE))) {
-																targetCheckReceiver.reset();
-																this.ability.checkCanAutoTarget(this.game, this.source,
-																		this.ability.getBaseOrderId(), unit, targetCheckReceiver);
-																if (targetCheckReceiver.isTargetable()) {
-																	if (this.currentUnitTarget == null) {
-																		this.currentUnitTarget = unit;
-																		this.comparisonValue = this.source.distance(unit);
-																	}
-																	else {
-																		final double dist = this.source.distance(unit);
-																		if (dist < this.comparisonValue) {
-																			this.currentUnitTarget = unit;
-																			this.comparisonValue = dist;
-																		}
-																	}
-																}
-															}
-														}
-													}
-												}
-												break;
-
-						}
-						if (((((Enum<?>) _sw70).name().equals("ATTACKINGALLY")) || (((Enum<?>) _sw70).name().equals("ATTACKINGENEMY"))) || ((((Enum<?>) _sw70).name().equals("ATTACKTARGETING")))) {
-
-												if (!this.game.getPlayer(this.source.getPlayerIndex()).hasAlliance(unit.getPlayerIndex(),
-														CAllianceType.PASSIVE) && !unit.isDead() && !unit.isInvulnerable()
-														&& !unit.isUnitType(CUnitTypeJass.SLEEPING)) {
-													for (final CUnitAttack attack : this.source.getCurrentAttacks()) {
-														if (this.source.canReach(unit, this.source.acquisitionRange)
-																&& unit.canBeTargetedBy(this.game, this.source, attack.getTargetsAllowed())
-																&& (this.source.distance(unit) >= this.source.getUnitType()
-																		.getMinimumAttackRange())) {
-															targetCheckReceiver.reset();
-															this.ability.checkCanAutoTarget(this.game, this.source, this.ability.getBaseOrderId(),
-																	unit, targetCheckReceiver);
-															if (targetCheckReceiver.isTargetable()) {
-																if (this.currentUnitTarget == null) {
-																	this.currentUnitTarget = unit;
-																	this.comparisonValue = this.source.distance(unit);
-																}
-																else {
-																	final double dist = this.source.distance(unit);
-																	if (dist < this.comparisonValue) {
-																		this.currentUnitTarget = unit;
-																		this.comparisonValue = dist;
-																	}
-																}
-															}
-														}
-													}
-												}
-
-												break;
-
-						}
-						if (((((Enum<?>) _sw70).name().equals("ATTACKINGALLY")) || (((Enum<?>) _sw70).name().equals("ATTACKINGENEMY"))) || ((((Enum<?>) _sw70).name().equals("ATTACKTARGETING"))) || ((((Enum<?>) _sw70).name().equals("HIGESTHP")))) {
-
-												targetCheckReceiver.reset();
-												this.ability.checkCanAutoTarget(this.game, this.source, this.ability.getBaseOrderId(), unit,
-														targetCheckReceiver);
-												if (targetCheckReceiver.isTargetable()) {
-													if (this.currentUnitTarget == null) {
-														this.currentUnitTarget = unit;
-														this.comparisonValue = unit.getLife() / unit.getMaximumLife();
-													}
-													else {
-														final double ratio = unit.getLife() / unit.getMaximumLife();
-														if (ratio > this.comparisonValue) {
-															this.currentUnitTarget = unit;
-															this.comparisonValue = ratio;
-														}
-													}
-												}
-												break;
-
-						}
-						if (((((Enum<?>) _sw70).name().equals("ATTACKINGALLY")) || (((Enum<?>) _sw70).name().equals("ATTACKINGENEMY"))) || ((((Enum<?>) _sw70).name().equals("ATTACKTARGETING"))) || ((((Enum<?>) _sw70).name().equals("HIGESTHP"))) || ((((Enum<?>) _sw70).name().equals("LOWESTHP")))) {
-
-												targetCheckReceiver.reset();
-												this.ability.checkCanAutoTarget(this.game, this.source, this.ability.getBaseOrderId(), unit,
-														targetCheckReceiver);
-												if (targetCheckReceiver.isTargetable()) {
-													if (unit.getLife() < unit.getMaximumLife()) {
-														if (this.currentUnitTarget == null) {
-															this.currentUnitTarget = unit;
-															this.comparisonValue = unit.getLife() / unit.getMaximumLife();
-														}
-														else {
-															final double ratio = unit.getLife() / unit.getMaximumLife();
-															if (ratio < this.comparisonValue) {
-																this.currentUnitTarget = unit;
-																this.comparisonValue = ratio;
-															}
-														}
-													}
-												}
-												break;
-
-						}
-						if (((((Enum<?>) _sw70).name().equals("ATTACKINGALLY")) || (((Enum<?>) _sw70).name().equals("ATTACKINGENEMY"))) || ((((Enum<?>) _sw70).name().equals("ATTACKTARGETING"))) || ((((Enum<?>) _sw70).name().equals("HIGESTHP"))) || ((((Enum<?>) _sw70).name().equals("LOWESTHP"))) || ((((Enum<?>) _sw70).name().equals("NEARESTVALID")))) {
-
-												targetCheckReceiver.reset();
-												this.ability.checkCanAutoTarget(this.game, this.source, this.ability.getBaseOrderId(), unit,
-														targetCheckReceiver);
-												if (targetCheckReceiver.isTargetable()) {
-													if (this.currentUnitTarget == null) {
-														this.currentUnitTarget = unit;
-														this.comparisonValue = this.source.distance(unit);
-													}
-													else {
-														final double dist = this.source.distance(unit);
-														if (dist < this.comparisonValue) {
-															this.currentUnitTarget = unit;
-															this.comparisonValue = dist;
-														}
-													}
-												}
-												break;
-
-						}
-						if (((((Enum<?>) _sw70).name().equals("ATTACKINGALLY")) || (((Enum<?>) _sw70).name().equals("ATTACKINGENEMY"))) || ((((Enum<?>) _sw70).name().equals("ATTACKTARGETING"))) || ((((Enum<?>) _sw70).name().equals("HIGESTHP"))) || ((((Enum<?>) _sw70).name().equals("LOWESTHP"))) || ((((Enum<?>) _sw70).name().equals("NEARESTVALID"))) || ((((Enum<?>) _sw70).name().equals("NEARESTENEMY")))) {
-
-												targetCheckReceiver.reset();
-												this.ability.checkCanAutoTarget(this.game, this.source, this.ability.getBaseOrderId(), unit,
-														targetCheckReceiver);
-												if (targetCheckReceiver.isTargetable() && !this.game.getPlayer(this.source.getPlayerIndex())
-														.hasAlliance(unit.getPlayerIndex(), CAllianceType.PASSIVE)) {
-													if (this.currentUnitTarget == null) {
-														this.currentUnitTarget = unit;
-														this.comparisonValue = this.source.distance(unit);
-													}
-													else {
-														final double dist = this.source.distance(unit);
-														if (dist < this.comparisonValue) {
-															this.currentUnitTarget = unit;
-															this.comparisonValue = dist;
-														}
-													}
-												}
-												break;
-
-						}
-						if (((((Enum<?>) _sw70).name().equals("ATTACKINGALLY")) || (((Enum<?>) _sw70).name().equals("ATTACKINGENEMY"))) || ((((Enum<?>) _sw70).name().equals("ATTACKTARGETING"))) || ((((Enum<?>) _sw70).name().equals("HIGESTHP"))) || ((((Enum<?>) _sw70).name().equals("LOWESTHP"))) || ((((Enum<?>) _sw70).name().equals("NEARESTVALID"))) || ((((Enum<?>) _sw70).name().equals("NEARESTENEMY"))) || ((((Enum<?>) _sw70).name().equals("NONE")) || (((Enum<?>) _sw70).name().equals("NOTARGET"))) || !_swMatched70) {
-
-												break;
 
 
-						}
-					} while (false);
-				}
-			}
 
-			return false;
-		}
-	}
-
-	private static final class AutoAttackTargetFinderEnum implements CUnitEnumFunction {
-		private CSimulation game;
-		private CUnit source;
-		private boolean disableMove;
-		private boolean foundAnyTarget;
-
-		private AutoAttackTargetFinderEnum reset(final CSimulation game, final CUnit source,
-				final boolean disableMove) {
-			this.game = game;
-			this.source = source;
-			this.disableMove = disableMove;
-			this.foundAnyTarget = false;
-			return this;
-		}
-
-		@Override
-		public boolean call(final CUnit unit) {
-			if ((this.source.getAttackBehavior() != null)
-					&& !this.source.getFirstAbilityOfType(CAbilityAttack.class).isDisabled()) {
-				// TODO this "attack behavior null" check was added for some weird Root edge
-				// case with NE, maybe
-				// refactor it later
-				if (!this.game.getPlayer(this.source.getPlayerIndex()).hasAlliance(unit.getPlayerIndex(),
-						CAllianceType.PASSIVE) && !unit.isDead() && !unit.isInvulnerable()
-						&& !unit.isUnitType(CUnitTypeJass.SLEEPING)) {
-					for (final CUnitAttack attack : this.source.getCurrentAttacks()) {
-						if (this.source.canReach(unit, this.source.acquisitionRange)
-								&& unit.canBeTargetedBy(this.game, this.source, attack.getTargetsAllowed())
-								&& (this.source.distance(unit) >= this.source.getUnitType().getMinimumAttackRange())) {
-							if (!(unit.isUnitType(CUnitTypeJass.ETHEREAL)
-									&& (attack.getAttackType() != CAttackType.MAGIC)
-									&& (attack.getAttackType() != CAttackType.SPELLS))
-									&& !(this.game.getGameplayConstants().isMagicImmuneResistsDamage()
-											&& unit.isUnitType(CUnitTypeJass.MAGIC_IMMUNE)
-											&& (attack.getAttackType() == CAttackType.MAGIC))) {
-								this.source.beginBehavior(this.game,
-										this.source.getAttackBehavior().reset(this.game, OrderIds.attack, attack, unit,
-												this.disableMove, CBehaviorAttackListener.DO_NOTHING));
-								this.foundAnyTarget = true;
-								return true;
-							}
-						}
-					}
-				}
-			}
-			return false;
-		}
-	}
 
 	public CBehaviorMove getMoveBehavior() {
 		return this.moveBehavior;
@@ -4263,9 +4015,7 @@ public class CUnit extends CWidget {
 		}
 	}
 
-	public static enum QueueItemType {
-		UNIT, RESEARCH, HERO_REVIVE, SACRIFICE;
-	}
+
 
 	public void setRallyPoint(final AbilityTarget target) {
 		this.rallyPoint = target;
@@ -4280,11 +4030,7 @@ public class CUnit extends CWidget {
 		return this.rallyPoint;
 	}
 
-	private static interface RallyProvider {
-		float getX();
 
-		float getY();
-	}
 
 	@Override
 	public <T> T visit(final AbilityTargetVisitor<T> visitor) {
@@ -4296,79 +4042,7 @@ public class CUnit extends CWidget {
 		return visitor.accept(this);
 	}
 
-	private static final class UseAbilityOnTargetByIdVisitor implements AbilityTargetVisitor<Void> {
-		private static final UseAbilityOnTargetByIdVisitor INSTANCE = new UseAbilityOnTargetByIdVisitor();
-		private CSimulation game;
-		private CUnit trainedUnit;
-		private int rallyOrderId;
 
-		private UseAbilityOnTargetByIdVisitor reset(final CSimulation game, final CUnit trainedUnit,
-				final int rallyOrderId) {
-			this.game = game;
-			this.trainedUnit = trainedUnit;
-			this.rallyOrderId = rallyOrderId;
-			return this;
-		}
-
-		@Override
-		public Void accept(final AbilityPointTarget target) {
-			CAbility abilityToUse = null;
-			for (final CAbility ability : this.trainedUnit.getAbilities()) {
-				ability.checkCanUse(this.game, this.trainedUnit, this.rallyOrderId,
-						BooleanAbilityActivationReceiver.INSTANCE);
-				if (BooleanAbilityActivationReceiver.INSTANCE.isOk()) {
-					final BooleanAbilityTargetCheckReceiver<AbilityPointTarget> targetCheckReceiver = BooleanAbilityTargetCheckReceiver
-							.<AbilityPointTarget>getInstance().reset();
-					ability.checkCanTarget(this.game, this.trainedUnit, this.rallyOrderId, target, targetCheckReceiver);
-					if (targetCheckReceiver.isTargetable()) {
-						abilityToUse = ability;
-					}
-				}
-			}
-			if (abilityToUse != null) {
-				this.trainedUnit.order(this.game,
-						new COrderTargetPoint(abilityToUse.getHandleId(), this.rallyOrderId, target, false), false);
-			}
-			return null;
-		}
-
-		@Override
-		public Void accept(final CUnit targetUnit) {
-			return acceptWidget(this.game, this.trainedUnit, this.rallyOrderId, targetUnit);
-		}
-
-		private Void acceptWidget(final CSimulation game, final CUnit trainedUnit, final int rallyOrderId,
-				final CWidget target) {
-			CAbility abilityToUse = null;
-			for (final CAbility ability : trainedUnit.getAbilities()) {
-				ability.checkCanUse(game, trainedUnit, rallyOrderId, BooleanAbilityActivationReceiver.INSTANCE);
-				if (BooleanAbilityActivationReceiver.INSTANCE.isOk()) {
-					final BooleanAbilityTargetCheckReceiver<CWidget> targetCheckReceiver = BooleanAbilityTargetCheckReceiver
-							.<CWidget>getInstance().reset();
-					ability.checkCanTarget(game, trainedUnit, rallyOrderId, target, targetCheckReceiver);
-					if (targetCheckReceiver.isTargetable()) {
-						abilityToUse = ability;
-					}
-				}
-			}
-			if (abilityToUse != null) {
-				trainedUnit.order(game,
-						new COrderTargetWidget(abilityToUse.getHandleId(), rallyOrderId, target.getHandleId(), false),
-						false);
-			}
-			return null;
-		}
-
-		@Override
-		public Void accept(final CDestructable target) {
-			return acceptWidget(this.game, this.trainedUnit, this.rallyOrderId, target);
-		}
-
-		@Override
-		public Void accept(final CItem target) {
-			return acceptWidget(this.game, this.trainedUnit, this.rallyOrderId, target);
-		}
-	}
 
 	public int getFoodMade() {
 		return this.foodMade;
@@ -4544,27 +4218,7 @@ public class CUnit extends CWidget {
 		return this.maximumLife;
 	}
 
-	private static final class RegionCheckerImpl implements CRegionEnumFunction {
-		private CUnit unit;
-		private CRegionManager regionManager;
 
-		public RegionCheckerImpl reset(final CUnit unit, final CRegionManager regionManager) {
-			this.unit = unit;
-			this.regionManager = regionManager;
-			return this;
-		}
-
-		@Override
-		public boolean call(final CRegion region) {
-			if (this.unit.containingRegions.add(region)) {
-				if (!this.unit.priorContainingRegions.contains(region)) {
-					this.regionManager.onUnitEnterRegion(this.unit, region);
-				}
-			}
-			return false;
-		}
-
-	}
 
 	public boolean isBuilding() {
 		return this.structure;
@@ -4598,27 +4252,9 @@ public class CUnit extends CWidget {
 		simulation.getWorldCollision().removeUnit(this);
 	}
 
-	private static enum StateListenerUpdateType {
-		ADD, REMOVE;
-	}
 
-	private static final class StateListenerUpdate {
-		private final CUnitStateListener listener;
-		private final StateListenerUpdateType updateType;
 
-		public StateListenerUpdate(final CUnitStateListener listener, final StateListenerUpdateType updateType) {
-			this.listener = listener;
-			this.updateType = updateType;
-		}
 
-		public CUnitStateListener getListener() {
-			return this.listener;
-		}
-
-		public StateListenerUpdateType getUpdateType() {
-			return this.updateType;
-		}
-	}
 
 	public void cancelUpgrade(final CSimulation game) {
 		final CPlayer player = game.getPlayer(this.playerIndex);
@@ -5889,18 +5525,5 @@ public class CUnit extends CWidget {
 		return toPlayer.getFogOfWar().isVisible(simulation, simulation.getPathingGrid(), getX(), getY());
 	}
 
-	private final class CTimerUnitFade extends CTimer {
-		private final StateModBuff stateModBuff;
 
-		public CTimerUnitFade(final StateModBuff stateModBuff) {
-			this.stateModBuff = stateModBuff;
-		}
-
-		@Override
-		public void onFire(final CSimulation simulation) {
-			addStateModBuff(this.stateModBuff);
-			computeUnitState(simulation, StateModBuffType.INVISIBLE);
-		}
-
-	}
 }

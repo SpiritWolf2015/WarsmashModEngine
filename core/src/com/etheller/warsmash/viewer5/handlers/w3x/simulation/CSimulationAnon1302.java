@@ -29,11 +29,11 @@ import com.etheller.warsmash.units.DataTable;
 import com.etheller.warsmash.units.ObjectData;
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.util.WarsmashConstants;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.PrimaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.SequenceUtils;
 import com.etheller.warsmash.viewer5.handlers.w3x.TextTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid.RemovablePathingMapInstance;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGridRemovablePathingMapInstance;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbility;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting.AbilityPointTarget;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting.AbilityTarget;
@@ -87,9 +87,9 @@ import com.etheller.warsmash.viewer5.handlers.w3x.ui.command.CommandErrorListene
 
 public class CSimulationAnon1302 extends RemovableTriggerEvent {
 	private final CSimulation outer;
-	private final CSimulation.TimeOfDayVariableEvent timeOfDayVariableEvent;
+	private final TimeOfDayVariableEvent timeOfDayVariableEvent;
 
-	public CSimulationAnon1302(final CSimulation outer, final Trigger trigger, final CSimulation.TimeOfDayVariableEvent timeOfDayVariableEvent) {
+	public CSimulationAnon1302(final CSimulation outer, final Trigger trigger, final TimeOfDayVariableEvent timeOfDayVariableEvent) {
 		super(trigger);
 		this.outer = outer;
 		this.timeOfDayVariableEvent = timeOfDayVariableEvent;

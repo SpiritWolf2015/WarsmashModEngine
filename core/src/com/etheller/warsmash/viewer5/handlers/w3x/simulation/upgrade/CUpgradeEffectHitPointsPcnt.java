@@ -14,13 +14,13 @@ public class CUpgradeEffectHitPointsPcnt implements CUpgradeEffect {
 
 	@Override
 	public void apply(CSimulation simulation, CUnit unit, int level) {
-		unit.addMaxLifeRelative(simulation, StrictMath.round(unit.getUnitType().getMaxLife() * Util.levelValue(base,
+		unit.addMaxLifeRelative(simulation, StrictMath.round(unit.getUnitType().getMaxLife() * CUpgradeEffectUtil.levelValue(base,
 				mod, level - 1)));
 	}
 
 	@Override
 	public void unapply(CSimulation simulation, CUnit unit, int level) {
-		unit.addMaxLifeRelative(simulation, -StrictMath.round(unit.getUnitType().getMaxLife() * Util.levelValue(base,
+		unit.addMaxLifeRelative(simulation, -StrictMath.round(unit.getUnitType().getMaxLife() * CUpgradeEffectUtil.levelValue(base,
 				mod, level - 1)));
 	}
 }

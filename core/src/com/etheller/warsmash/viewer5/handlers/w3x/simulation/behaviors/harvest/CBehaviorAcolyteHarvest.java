@@ -1,7 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.harvest;
 
 import com.badlogic.gdx.math.Vector2;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.PrimaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.SequenceUtils;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
@@ -138,11 +138,7 @@ public class CBehaviorAcolyteHarvest extends CAbstractRangedBehavior {
 		return OrderIds.acolyteharvest;
 	}
 
-	private static enum HarvestStartResult {
-		WAITING,
-		DENIED,
-		ACCEPTED
-	};
+;
 
 	@Override
 	public boolean interruptable() {

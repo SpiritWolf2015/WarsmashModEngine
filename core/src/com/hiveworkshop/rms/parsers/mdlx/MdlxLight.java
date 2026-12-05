@@ -7,28 +7,9 @@ import com.hiveworkshop.rms.util.BinaryReader;
 import com.hiveworkshop.rms.util.BinaryWriter;
 
 public class MdlxLight extends MdlxGenericObject {
-	public enum Type {
-		OMNIDIRECTIONAL("Omnidirectional"),
-		DIRECTIONAL("Directional"),
-		AMBIENT("Ambient");
 
-		String token;
 
-		Type(final String token) {
-			this.token = token;
-		}
-
-		public static Type fromId(final int id) {
-			return values()[id];
-		}
-
-		@Override
-		public String toString() {
-			return this.token;
-		}
-	}
-
-	public Type type = Type.OMNIDIRECTIONAL;
+	public MdlxLightType2 type = MdlxLightType2.OMNIDIRECTIONAL;
 	public float[] attenuation = new float[2];
 	public float[] color = new float[3];
 	public float intensity = 0;
@@ -46,7 +27,7 @@ public class MdlxLight extends MdlxGenericObject {
 
 		super.readMdx(reader, version);
 
-		this.type = Type.fromId(reader.readInt32());
+		this.type = MdlxLightType2.fromId(reader.readInt32());
 		reader.readFloat32Array(this.attenuation);
 		reader.readFloat32Array(this.color);
 		this.intensity = reader.readFloat32();
@@ -79,19 +60,19 @@ public class MdlxLight extends MdlxGenericObject {
 				final Object _sw147 = token;
 					if ((MdlUtils.TOKEN_OMNIDIRECTIONAL.equals(_sw147))) {
 
-										this.type = Type.OMNIDIRECTIONAL;
+										this.type = MdlxLightType2.OMNIDIRECTIONAL;
 
 
 					}
 					else if ((MdlUtils.TOKEN_DIRECTIONAL.equals(_sw147))) {
 
-										this.type = Type.DIRECTIONAL;
+										this.type = MdlxLightType2.DIRECTIONAL;
 
 
 					}
 					else if ((MdlUtils.TOKEN_AMBIENT.equals(_sw147))) {
 
-										this.type = Type.AMBIENT;
+										this.type = MdlxLightType2.AMBIENT;
 
 
 					}
@@ -224,7 +205,7 @@ public class MdlxLight extends MdlxGenericObject {
 		return 48 + super.getByteLength(version);
 	}
 
-	public Type getType() {
+	public MdlxLightType2 getType() {
 		return this.type;
 	}
 
@@ -248,7 +229,7 @@ public class MdlxLight extends MdlxGenericObject {
 		return this.ambientIntensity;
 	}
 
-	public void setType(final Type type) {
+	public void setType(final MdlxLightType2 type) {
 		this.type = type;
 	}
 

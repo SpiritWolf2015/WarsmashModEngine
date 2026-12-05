@@ -11,7 +11,7 @@ import com.etheller.warsmash.units.ObjectData;
 import com.etheller.warsmash.units.custom.Change;
 import com.etheller.warsmash.units.custom.ObjectDataChangeEntry;
 import com.etheller.warsmash.units.custom.War3ObjectDataChangeset;
-import com.etheller.warsmash.units.manager.MutableObjectData.WorldEditorDataType;
+import com.etheller.warsmash.units.manager.MutableObjectDataWorldEditorDataType;
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.util.WorldEditStrings;
 
@@ -19,10 +19,10 @@ public class CollapsedObjectData {
 	private static final Logger LOGGER = LogManager.getLogger(CollapsedObjectData.class);
 
 
-	public static void apply(final WorldEditStrings worldEditStrings, final WorldEditorDataType worldEditorDataType,
+	public static void apply(final WorldEditStrings worldEditStrings, final MutableObjectDataWorldEditorDataType worldEditorDataType,
 			final ObjectData sourceSLKData, final ObjectData sourceSLKMetaData,
 			final War3ObjectDataChangeset editorData) {
-		if (worldEditorDataType == WorldEditorDataType.ABILITIES) {
+		if (worldEditorDataType == MutableObjectDataWorldEditorDataType.ABILITIES) {
 			for (final String originalKey : sourceSLKData.keySet()) {
 				final GameObject originalObject = sourceSLKData.get(originalKey);
 				final String code = originalObject.getFieldAsString("code", 0);

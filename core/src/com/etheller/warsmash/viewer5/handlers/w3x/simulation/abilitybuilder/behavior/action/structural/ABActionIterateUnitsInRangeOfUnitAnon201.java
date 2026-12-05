@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.action.structural;
+import com.etheller.warsmash.parsers.jass.JassTextGeneratorUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,7 +26,7 @@ public class ABActionIterateUnitsInRangeOfUnitAnon201 implements JassTextGenerat
 	@Override
 	public void generateJassEquivalent(int indent, JassTextGenerator jassTextGenerator) {
 				final StringBuilder sb = new StringBuilder();
-				JassTextGenerator.Util.indent(indent, sb);
+				JassTextGeneratorUtil.indent(indent, sb);
 				sb.append("return false");
 				jassTextGenerator.println(sb.toString());
 				}

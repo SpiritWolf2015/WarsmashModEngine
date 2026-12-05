@@ -20,7 +20,7 @@ public class GlueButtonFrame extends AbstractRenderableFrame implements Clickabl
 	private UIFrame activeChild;
 
 	private Runnable onClick;
-	private ButtonListener buttonListener = ButtonListener.DO_NOTHING;
+	private GlueButtonFrameButtonListener buttonListener = GlueButtonFrameButtonListener.DO_NOTHING;
 
 	public GlueButtonFrame(final String name, final UIFrame parent) {
 		super(name, parent);
@@ -67,7 +67,7 @@ public class GlueButtonFrame extends AbstractRenderableFrame implements Clickabl
 		this.onClick = onClick;
 	}
 
-	public void setButtonListener(final ButtonListener buttonListener) {
+	public void setButtonListener(final GlueButtonFrameButtonListener buttonListener) {
 		this.buttonListener = buttonListener;
 	}
 
@@ -181,16 +181,7 @@ public class GlueButtonFrame extends AbstractRenderableFrame implements Clickabl
 		return super.getFrameChildUnderMouse(screenX, screenY);
 	}
 
-	public interface ButtonListener {
-		void mouseDown(GameUI gameUI, Viewport uiViewport);
 
-		void mouseUp(GameUI gameUI, Viewport uiViewport);
-
-		void mouseDragged(GameUI rootFrame, Viewport uiViewport, float x, float y);
-
-		ButtonListener DO_NOTHING = new GlueButtonFrameAnon701();
-
-	}
 
 	@Override
 	public String getSoundKey() {

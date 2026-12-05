@@ -4,17 +4,17 @@ import java.util.EnumSet;
 
 import com.etheller.warsmash.viewer5.Bounds;
 import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.PrimaryTag;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.SecondaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.SecondaryTag;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxExtent;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxSequence;
 
 public class Sequence {
 	private final MdlxSequence sequence;
 	private final Bounds bounds;
-	private final EnumSet<AnimationTokens.PrimaryTag> primaryTags = EnumSet.noneOf(AnimationTokens.PrimaryTag.class);
-	private final EnumSet<AnimationTokens.SecondaryTag> secondaryTags = EnumSet
-			.noneOf(AnimationTokens.SecondaryTag.class);
+	private final EnumSet<PrimaryTag> primaryTags = EnumSet.noneOf(PrimaryTag.class);
+	private final EnumSet<SecondaryTag> secondaryTags = EnumSet
+			.noneOf(SecondaryTag.class);
 
 	public Sequence(final MdlxSequence sequence) {
 		this.sequence = sequence;
@@ -28,8 +28,8 @@ public class Sequence {
 		populateTags(this.primaryTags, this.secondaryTags, this.sequence.name);
 	}
 
-	public static void populateTags(final EnumSet<AnimationTokens.PrimaryTag> primaryTags,
-			final EnumSet<AnimationTokens.SecondaryTag> secondaryTags, final String name) {
+	public static void populateTags(final EnumSet<PrimaryTag> primaryTags,
+			final EnumSet<SecondaryTag> secondaryTags, final String name) {
 		primaryTags.clear();
 		secondaryTags.clear();
 		TokenLoop:
@@ -51,8 +51,8 @@ public class Sequence {
 		}
 	}
 
-	public static AnimationTokens.PrimaryTag any(final EnumSet<AnimationTokens.PrimaryTag> primaryTags) {
-		AnimationTokens.PrimaryTag primaryTag;
+	public static PrimaryTag any(final EnumSet<PrimaryTag> primaryTags) {
+		PrimaryTag primaryTag;
 		if (primaryTags.isEmpty()) {
 			primaryTag = null;
 		}
@@ -62,8 +62,8 @@ public class Sequence {
 		return primaryTag;
 	}
 
-	public static AnimationTokens.SecondaryTag anySecondary(final EnumSet<AnimationTokens.SecondaryTag> primaryTags) {
-		AnimationTokens.SecondaryTag primaryTag;
+	public static SecondaryTag anySecondary(final EnumSet<SecondaryTag> primaryTags) {
+		SecondaryTag primaryTag;
 		if (primaryTags.isEmpty()) {
 			primaryTag = null;
 		}
@@ -105,11 +105,11 @@ public class Sequence {
 		return this.sequence.getExtent();
 	}
 
-	public EnumSet<AnimationTokens.PrimaryTag> getPrimaryTags() {
+	public EnumSet<PrimaryTag> getPrimaryTags() {
 		return this.primaryTags;
 	}
 
-	public EnumSet<AnimationTokens.SecondaryTag> getSecondaryTags() {
+	public EnumSet<SecondaryTag> getSecondaryTags() {
 		return this.secondaryTags;
 	}
 }

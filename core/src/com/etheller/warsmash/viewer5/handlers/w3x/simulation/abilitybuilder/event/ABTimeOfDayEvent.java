@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.Objects;
 
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation.TimeOfDayEvent;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.TimeOfDayEvent;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.core.ABAction;
 

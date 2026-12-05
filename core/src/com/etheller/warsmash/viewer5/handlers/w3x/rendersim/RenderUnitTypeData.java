@@ -16,7 +16,7 @@ import com.etheller.warsmash.units.GameObject;
 import com.etheller.warsmash.units.ObjectData;
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxModel;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.SecondaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.SecondaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.MdxAssetLoader;
 import com.etheller.warsmash.viewer5.handlers.w3x.UnitSoundset;
 

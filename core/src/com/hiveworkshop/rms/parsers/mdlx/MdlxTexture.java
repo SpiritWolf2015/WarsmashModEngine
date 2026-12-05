@@ -7,40 +7,18 @@ import com.hiveworkshop.rms.util.BinaryReader;
 import com.hiveworkshop.rms.util.BinaryWriter;
 
 public class MdlxTexture implements MdlxBlock {
-	public enum WrapMode {
-		REPEAT_BOTH(false, false), WRAP_WIDTH(true, false), WRAP_HEIGHT(false, true), WRAP_BOTH(true, true);
 
-		private final boolean wrapWidth;
-		private final boolean wrapHeight;
-
-		public static WrapMode fromId(final int id) {
-			return values()[id];
-		}
-
-		private WrapMode(final boolean wrapWidth, final boolean wrapHeight) {
-			this.wrapWidth = wrapWidth;
-			this.wrapHeight = wrapHeight;
-		}
-
-		public boolean isWrapWidth() {
-			return this.wrapWidth;
-		}
-
-		public boolean isWrapHeight() {
-			return this.wrapHeight;
-		}
-	}
 
 	public int replaceableId = 0;
 	public String path = "";
-	public WrapMode wrapMode = WrapMode.REPEAT_BOTH;
+	public MdlxTextureWrapMode wrapMode = MdlxTextureWrapMode.REPEAT_BOTH;
 	public boolean reforged = false;
 
 	@Override
 	public void readMdx(final BinaryReader reader, final int version) {
 		this.replaceableId = reader.readInt32();
 		this.path = reader.read(260);
-		this.wrapMode = WrapMode.fromId(reader.readInt32());
+		this.wrapMode = MdlxTextureWrapMode.fromId(reader.readInt32());
 	}
 
 	@Override
@@ -69,13 +47,13 @@ public class MdlxTexture implements MdlxBlock {
 					}
 					else if ((MdlUtils.TOKEN_WRAP_WIDTH.equals(_sw157))) {
 
-										this.wrapMode = WrapMode.fromId(this.wrapMode.ordinal() + 0x1);
+										this.wrapMode = MdlxTextureWrapMode.fromId(this.wrapMode.ordinal() + 0x1);
 
 
 					}
 					else if ((MdlUtils.TOKEN_WRAP_HEIGHT.equals(_sw157))) {
 
-										this.wrapMode = WrapMode.fromId(this.wrapMode.ordinal() + 0x2);
+										this.wrapMode = MdlxTextureWrapMode.fromId(this.wrapMode.ordinal() + 0x2);
 
 
 					}
@@ -97,11 +75,11 @@ public class MdlxTexture implements MdlxBlock {
 			stream.writeAttrib(MdlUtils.TOKEN_REPLACEABLE_ID, this.replaceableId);
 		}
 
-		if ((this.wrapMode == WrapMode.WRAP_WIDTH) || (this.wrapMode == WrapMode.WRAP_BOTH)) {
+		if ((this.wrapMode == MdlxTextureWrapMode.WRAP_WIDTH) || (this.wrapMode == MdlxTextureWrapMode.WRAP_BOTH)) {
 			stream.writeFlag(MdlUtils.TOKEN_WRAP_WIDTH);
 		}
 
-		if ((this.wrapMode == WrapMode.WRAP_HEIGHT) || (this.wrapMode == WrapMode.WRAP_BOTH)) {
+		if ((this.wrapMode == MdlxTextureWrapMode.WRAP_HEIGHT) || (this.wrapMode == MdlxTextureWrapMode.WRAP_BOTH)) {
 			stream.writeFlag(MdlUtils.TOKEN_WRAP_HEIGHT);
 		}
 
@@ -116,7 +94,7 @@ public class MdlxTexture implements MdlxBlock {
 		return this.path;
 	}
 
-	public WrapMode getWrapMode() {
+	public MdlxTextureWrapMode getWrapMode() {
 		return this.wrapMode;
 	}
 
@@ -128,7 +106,7 @@ public class MdlxTexture implements MdlxBlock {
 		this.path = path;
 	}
 
-	public void setWrapMode(final WrapMode wrapMode) {
+	public void setWrapMode(final MdlxTextureWrapMode wrapMode) {
 		this.wrapMode = wrapMode;
 	}
 }

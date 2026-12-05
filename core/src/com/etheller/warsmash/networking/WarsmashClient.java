@@ -163,18 +163,5 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 		return this.writer;
 	}
 
-	static abstract class QueuedMessage implements Runnable {
-		private final int messageTurnTick;
 
-		public QueuedMessage(final int messageTurnTick) {
-			this.messageTurnTick = messageTurnTick;
-		}
-
-		public final int getMessageTurnTick() {
-			return this.messageTurnTick;
-		}
-
-		@Override
-		public abstract void run();
-	}
 }

@@ -14,10 +14,10 @@ public class Quadtree<T> {
 	private Quadtree<T> northwest;
 	private Quadtree<T> southwest;
 	private Quadtree<T> southeast;
-	private final Array<Node<T>> nodes = new Array<>();
+	 final Array<Node<T>> nodes = new Array<>();
 	private boolean leaf = true;
-	private final NodeAdder nodeAdder = new NodeAdder();
-	private final UniqueNodeAdder uniqueNodeAdder = new UniqueNodeAdder();
+	private final QuadtreeNodeAdder<T> nodeAdder = new QuadtreeNodeAdder<T>(this);
+	private final QuadtreeUniqueNodeAdder<T> uniqueNodeAdder = new QuadtreeUniqueNodeAdder<T>(this);
 
 	public Quadtree(final Rectangle bounds) {
 		this.bounds = bounds;
@@ -113,7 +113,7 @@ public class Quadtree<T> {
 		}
 	}
 
-	private void add(final Node<T> node, final int depth) {
+	 void add(final Node<T> node, final int depth) {
 		if (this.leaf) {
 			if ((this.nodes.size >= SPLIT_THRESHOLD) && (depth < MAX_DEPTH)) {
 				split(depth);
@@ -206,48 +206,13 @@ public class Quadtree<T> {
 		}
 	}
 
-	private void addAllUnique(final Array<Node<T>> nodes) {
+	 void addAllUnique(final Array<Node<T>> nodes) {
 		nodes.forEach(this.uniqueNodeAdder);
 	}
 
-	private static final class Node<T> {
-		private final T object;
-		private final Rectangle bounds;
 
-		public Node(final T object, final Rectangle bounds) {
-			this.object = object;
-			this.bounds = bounds;
-		}
-	}
 
-	private final class NodeAdder implements Consumer<Node<T>> {
-		private int splitDepth;
 
-		private NodeAdder reset(final int splitDepth) {
-			this.splitDepth = splitDepth;
-			return this;
-		}
 
-		@Override
-		public void accept(final Node<T> node) {
-			add(node, this.splitDepth);
-		}
-	}
 
-	private final class UniqueNodeAdder implements Consumer<Node<T>> {
-
-		private UniqueNodeAdder reset() {
-			return this;
-		}
-
-		@Override
-		public void accept(final Node<T> node) {
-			for (int i = 0; i < Quadtree.this.nodes.size; i++) {
-				if (Quadtree.this.nodes.get(i) == node) {
-					return;
-				}
-			}
-			Quadtree.this.nodes.add(node);
-		}
-	}
 }

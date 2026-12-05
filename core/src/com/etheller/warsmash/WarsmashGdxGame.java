@@ -41,7 +41,7 @@ public class WarsmashGdxGame extends ApplicationAdapter implements CanvasProvide
 	private DataSource codebase;
 	private ModelViewer viewer;
 	private MdxModel model;
-	private CameraManager cameraManager;
+	private WarsmashGdxGameCameraManager2 cameraManager;
 	public static int VAO;
 	private final Rectangle tempRect = new Rectangle();
 
@@ -77,7 +77,7 @@ public class WarsmashGdxGame extends ApplicationAdapter implements CanvasProvide
 		final Scene scene = this.viewer.addSimpleScene();
 		scene.enableAudio();
 
-		this.cameraManager = new CameraManager();
+		this.cameraManager = new WarsmashGdxGameCameraManager2(this);
 		this.cameraManager.setupCamera(scene);
 
 //		final String musicPath = "Sound\\Music\\mp3Music\\Mainscreen.mp3";
@@ -313,11 +313,11 @@ public class WarsmashGdxGame extends ApplicationAdapter implements CanvasProvide
 	}
 
 	private int frame = 0;
-	private MdxComplexInstance mainInstance;
+	 MdxComplexInstance mainInstance;
 	private MdxModel mainModel;
-	private com.etheller.warsmash.viewer5.handlers.mdx.Camera modelCamera;
-	private final float[] cameraPositionTemp = new float[3];
-	private final float[] cameraTargetTemp = new float[3];
+	 com.etheller.warsmash.viewer5.handlers.mdx.Camera modelCamera;
+	 final float[] cameraPositionTemp = new float[3];
+	 final float[] cameraTargetTemp = new float[3];
 	private boolean firstFrame = true;
 
 	@Override
@@ -380,105 +380,7 @@ public class WarsmashGdxGame extends ApplicationAdapter implements CanvasProvide
 		this.cameraManager.camera.viewport(this.tempRect);
 	}
 
-	class CameraManager {
-		private CanvasProvider canvas;
-		private Camera camera;
-		private float moveSpeed;
-		private float rotationSpeed;
-		private float zoomFactor;
-		private float horizontalAngle;
-		private float verticalAngle;
-		private float distance;
-		private Vector3 position;
-		private Vector3 target;
-		private Vector3 worldUp;
-		private Vector3 vecHeap;
-		private Vector3 vecHeap2;
-		private Quaternion quatHeap;
-		private Quaternion quatHeap2;
 
-		// An orbit camera setup example.
-		// Left mouse button controls the orbit itself.
-		// The right mouse button allows to move the camera and the point it's looking
-		// at on the XY plane.
-		// Scrolling zooms in and out.
-		private void setupCamera(final Scene scene) {
-			this.canvas = scene.viewer.canvas;
-			this.camera = scene.camera;
-			this.moveSpeed = 2;
-			this.rotationSpeed = (float) (Math.PI / 180);
-			this.zoomFactor = 0.1f;
-			this.horizontalAngle = (float) (Math.PI / 2);
-			this.verticalAngle = (float) (Math.PI / 4);
-			this.distance = 500;
-			this.position = new Vector3();
-			this.target = new Vector3(0, 0, 50);
-			this.worldUp = new Vector3(0, 0, 1);
-			this.vecHeap = new Vector3();
-			this.vecHeap2 = new Vector3();
-			this.quatHeap = new Quaternion();
-			this.quatHeap2 = new Quaternion();
-
-			updateCamera();
-
-//		cameraUpdate();
-		}
-
-		private void updateCamera() {
-			// Limit the vertical angle so it doesn't flip.
-			// Since the camera uses a quaternion, flips don't matter to it, but this feels
-			// better.
-			this.verticalAngle = (float) Math.min(Math.max(0.01, this.verticalAngle), Math.PI - 0.01);
-
-			this.quatHeap.idt();
-			this.quatHeap.setFromAxisRad(0, 0, 1, this.horizontalAngle);
-			this.quatHeap2.idt();
-			this.quatHeap2.setFromAxisRad(1, 0, 0, this.verticalAngle);
-			this.quatHeap.mul(this.quatHeap2);
-
-			this.position.set(0, 0, 1);
-			this.quatHeap.transform(this.position);
-			this.position.scl(this.distance);
-			this.position = this.position.add(this.target);
-			if (WarsmashGdxGame.this.modelCamera != null) {
-				WarsmashGdxGame.this.modelCamera.getPositionTranslation(WarsmashGdxGame.this.cameraPositionTemp,
-						WarsmashGdxGame.this.mainInstance.sequence, WarsmashGdxGame.this.mainInstance.frame,
-						WarsmashGdxGame.this.mainInstance.counter);
-				WarsmashGdxGame.this.modelCamera.getTargetTranslation(WarsmashGdxGame.this.cameraTargetTemp,
-						WarsmashGdxGame.this.mainInstance.sequence, WarsmashGdxGame.this.mainInstance.frame,
-						WarsmashGdxGame.this.mainInstance.counter);
-
-				this.position.set(WarsmashGdxGame.this.modelCamera.position);
-				this.target.set(WarsmashGdxGame.this.modelCamera.targetPosition);
-//				this.vecHeap2.set(this.target);
-//				this.vecHeap2.sub(this.position);
-//				this.vecHeap.set(this.vecHeap2);
-//				this.vecHeap.crs(this.worldUp);
-//				this.vecHeap.crs(this.vecHeap2);
-//				this.vecHeap.nor();
-//				this.vecHeap.scl(this.camera.rect.height / 2f);
-//				this.position.add(this.vecHeap);
-
-				this.position.add(WarsmashGdxGame.this.cameraPositionTemp[0],
-						WarsmashGdxGame.this.cameraPositionTemp[1], WarsmashGdxGame.this.cameraPositionTemp[2]);
-				this.target.add(WarsmashGdxGame.this.cameraTargetTemp[0], WarsmashGdxGame.this.cameraTargetTemp[1],
-						WarsmashGdxGame.this.cameraTargetTemp[2]);
-				this.camera.perspective(WarsmashGdxGame.this.modelCamera.fieldOfView * 0.75f,
-						Gdx.graphics.getWidth() / (float) Gdx.graphics.getHeight(),
-						WarsmashGdxGame.this.modelCamera.nearClippingPlane,
-						WarsmashGdxGame.this.modelCamera.farClippingPlane);
-			}
-			else {
-				this.camera.perspective(70, this.camera.getAspect(), 100, 5000);
-			}
-
-			this.camera.moveToAndFace(this.position, this.target, this.worldUp);
-		}
-
-//	private void cameraUpdate() {
-//
-//	}
-	}
 
 	public DataSource getCodebase() {
 		return this.codebase;

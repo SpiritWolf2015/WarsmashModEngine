@@ -8,8 +8,8 @@ import java.util.List;
 import java.util.Map;
 
 import com.etheller.warsmash.util.War3ID;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.PrimaryTag;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.SecondaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.SecondaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.SequenceUtils;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
@@ -241,34 +241,6 @@ public class TransformationHandler {
 		}
 	}
 
-	public static class OnTransformationActions {
-		private int goldCost;
-		private int lumberCost;
-		private Integer foodCost;
-		private List<ABAction> onTransformActions;
-		private List<ABAction> onUntransformActions;
 
-		public OnTransformationActions(final List<ABAction> onUntransformActions) {
-			this.onUntransformActions = onUntransformActions;
-		}
-
-		public OnTransformationActions(final int goldCost, final int lumberCost, final Integer foodCost,
-				final List<ABAction> onTransformActions, final List<ABAction> onUntransformActions) {
-			this.goldCost = goldCost;
-			this.lumberCost = lumberCost;
-			this.foodCost = foodCost;
-			this.onTransformActions = onTransformActions;
-			this.onUntransformActions = onUntransformActions;
-		}
-
-		public OnTransformationActions createUntransformActions() {
-			return new OnTransformationActions(-this.goldCost, -this.lumberCost,
-					this.foodCost != null ? -this.foodCost : null, null, this.onUntransformActions);
-		}
-
-		public void setOnUntransformActions(final List<ABAction> onUntransformActions) {
-			this.onUntransformActions = onUntransformActions;
-		}
-	}
 
 }

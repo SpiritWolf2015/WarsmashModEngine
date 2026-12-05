@@ -467,60 +467,7 @@ public class CAbilityHero extends AbstractCAbility {
 		unit.setManaRegenIntelligenceBonus(currentIntelligence * gameplayConstants.getIntRegenBonus());
 	}
 
-	public static final class HeroStatValue {
-		private final float perLevelFactor;
-		private int base;
-		private int bonus;
-		private int currentBase;
-		private int current;
 
-		private HeroStatValue(final int base, final float perLevelFactor) {
-			this.base = base;
-			this.perLevelFactor = perLevelFactor;
-		}
-
-		public void calculate(final int level) {
-			this.currentBase = this.base + (int) ((level - 1) * this.perLevelFactor);
-			this.current = this.currentBase + this.bonus;
-		}
-
-		public void setBase(final int base) {
-			this.base = base;
-		}
-
-		public void setBonus(final int bonus) {
-			this.bonus = bonus;
-		}
-
-		public int getBase() {
-			return this.base;
-		}
-
-		public int getCurrentBase() {
-			return this.currentBase;
-		}
-
-		public int getBonus() {
-			return this.bonus;
-		}
-
-		public int getCurrent() {
-			return this.current;
-		}
-
-		public String getDisplayText() {
-			String text = Integer.toString(this.currentBase);
-			if (this.bonus != 0) {
-				if (this.bonus > 0) {
-					text += "|cFF00FF00 +" + this.bonus + "";
-				}
-				else {
-					text += "|cFFFF0000 " + this.bonus + "";
-				}
-			}
-			return text;
-		}
-	}
 
 	public Set<War3ID> getSkillsAvailable() {
 		return this.skillsAvailable;

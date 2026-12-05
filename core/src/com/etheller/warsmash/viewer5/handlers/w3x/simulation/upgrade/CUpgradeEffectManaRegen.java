@@ -15,12 +15,12 @@ public class CUpgradeEffectManaRegen implements CUpgradeEffect {
 	@Override
 	public void apply(CSimulation simulation, CUnit unit, int level) {
 		unit.setManaRegenBonus(
-				unit.getManaRegenBonus() + (Util.levelValue(base, mod, level - 1) * unit.getUnitType().getManaRegen()));
+				unit.getManaRegenBonus() + (CUpgradeEffectUtil.levelValue(base, mod, level - 1) * unit.getUnitType().getManaRegen()));
 	}
 
 	@Override
 	public void unapply(CSimulation simulation, CUnit unit, int level) {
 		unit.setManaRegenBonus(
-				unit.getManaRegenBonus() - (Util.levelValue(base, mod, level - 1) * unit.getUnitType().getManaRegen()));
+				unit.getManaRegenBonus() - (CUpgradeEffectUtil.levelValue(base, mod, level - 1) * unit.getUnitType().getManaRegen()));
 	}
 }

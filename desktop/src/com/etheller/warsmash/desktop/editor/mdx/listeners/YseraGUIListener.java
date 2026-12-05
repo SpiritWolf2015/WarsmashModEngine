@@ -9,21 +9,5 @@ public interface YseraGUIListener {
 	// probably repaint
 	void stateChanged();
 
-	class YseraGUINotifier extends SubscriberSetNotifier<YseraGUIListener> implements YseraGUIListener {
 
-		@Override
-		public void openModel(final MdlxModel model) {
-			for (final YseraGUIListener listener : set) {
-				listener.openModel(model);
-			}
-		}
-
-		@Override
-		public void stateChanged() {
-			for (final YseraGUIListener listener : set) {
-				listener.stateChanged();
-			}
-		}
-
-	}
 }

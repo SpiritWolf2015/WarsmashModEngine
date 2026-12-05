@@ -21,6 +21,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.enumtypes.C
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.unit.CWidgetEvent;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityTargetCheckReceiver;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.BooleanAbilityTargetCheckReceiver;
+import com.etheller.warsmash.parsers.jass.scope.WidgetEventScopeBuilder;
 
 public abstract class CWidget extends CExtensibleHandleAbstract implements AbilityTarget, CHandle {
 	protected static final Rectangle tempRect = new Rectangle();
@@ -145,7 +146,7 @@ public abstract class CWidget extends CExtensibleHandleAbstract implements Abili
 		}
 	}
 
-	private void fireEvents(final CommonTriggerExecutionScope.WidgetEventScopeBuilder eventScopeBuilder,
+	private void fireEvents(final WidgetEventScopeBuilder eventScopeBuilder,
 			final JassGameEventsWar3 eventType) {
 		final List<CWidgetEvent> eventList = getEventList(eventType);
 		if (eventList != null) {

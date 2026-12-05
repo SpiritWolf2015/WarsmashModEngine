@@ -5,7 +5,7 @@ import com.etheller.warsmash.viewer5.Texture;
 import com.etheller.warsmash.viewer5.handlers.EmitterObject;
 import com.hiveworkshop.rms.parsers.mdlx.AnimationMap;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxParticleEmitter2;
-import com.hiveworkshop.rms.parsers.mdlx.MdlxParticleEmitter2.HeadOrTail;
+import com.hiveworkshop.rms.parsers.mdlx.MdlxParticleEmitter2HeadOrTail;
 
 public class ParticleEmitter2Object extends GenericObject implements EmitterObject {
 	public float width;
@@ -24,7 +24,7 @@ public class ParticleEmitter2Object extends GenericObject implements EmitterObje
 	public int teamColored = 0;
 	public Texture internalTexture;
 	public long replaceableId;
-	public HeadOrTail headOrTail;
+	public MdlxParticleEmitter2HeadOrTail headOrTail;
 	public float cellWidth;
 	public float cellHeight;
 	public float[][] colors;
@@ -69,7 +69,7 @@ public class ParticleEmitter2Object extends GenericObject implements EmitterObje
 
 		this.replaceableId = emitter.getReplaceableId();
 
-		final HeadOrTail headOrTail = emitter.getHeadOrTail();
+		final MdlxParticleEmitter2HeadOrTail headOrTail = emitter.getHeadOrTail();
 
 		this.headOrTail = headOrTail;
 

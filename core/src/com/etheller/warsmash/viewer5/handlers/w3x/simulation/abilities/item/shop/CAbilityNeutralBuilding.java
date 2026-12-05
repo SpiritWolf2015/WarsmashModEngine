@@ -20,32 +20,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityTargetC
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.SimulationRenderComponent;
 
 public class CAbilityNeutralBuilding extends AbstractGenericAliasedAbility {
-	private final class CUnitEnumFunctionImplementation implements CUnitEnumFunction {
-		private final int maxMapPlayers;
-		private final CSimulation game;
-		private final CUnit unit;
-		private boolean updated = false;
 
-		private CUnitEnumFunctionImplementation(final int maxMapPlayers, final CSimulation game, final CUnit unit) {
-			this.maxMapPlayers = maxMapPlayers;
-			this.game = game;
-			this.unit = unit;
-		}
-
-		@Override
-		public boolean call(final CUnit enumUnit) {
-			final int playerIndex = enumUnit.getPlayerIndex();
-			if (playerIndex < maxMapPlayers) {
-				if (selectedPlayerUnit[playerIndex] == null) {
-					if (canSelectUnit(game, unit, enumUnit)) {
-						selectUnit(game, enumUnit, playerIndex);
-						updated = true;
-					}
-				}
-			}
-			return false;
-		}
-	}
 
 	private static final int UNIT_CHECK_DELAY = (int) (StrictMath.ceil(3.00f / WarsmashConstants.SIMULATION_STEP_TIME));
 
@@ -61,7 +36,7 @@ public class CAbilityNeutralBuilding extends AbstractGenericAliasedAbility {
 	private final boolean onlySelectAllies;
 
 	private int nextUpdateTick = 0;
-	private final CUnit[] selectedPlayerUnit = new CUnit[WarsmashConstants.MAX_PLAYERS];
+	 final CUnit[] selectedPlayerUnit = new CUnit[WarsmashConstants.MAX_PLAYERS];
 	private final SimulationRenderComponent[] selectedPlayerUnitFx = new SimulationRenderComponent[WarsmashConstants.MAX_PLAYERS];
 	private final Rectangle recycleRect = new Rectangle();
 
@@ -102,8 +77,7 @@ public class CAbilityNeutralBuilding extends AbstractGenericAliasedAbility {
 				}
 			}
 			if (searchUnits) {
-				final CUnitEnumFunctionImplementation perUnitCallback = new CUnitEnumFunctionImplementation(
-						maxMapPlayers, game, unit);
+				final CAbilityNeutralBuildingCUnitEnumFunctionImplementation perUnitCallback = new CAbilityNeutralBuildingCUnitEnumFunctionImplementation(this, maxMapPlayers, game, unit);
 				game.getWorldCollision().enumUnitsInRect(recycleRect.set(unit.getX() - activationRadius,
 						unit.getY() - activationRadius, activationRadius * 2, activationRadius * 2), perUnitCallback);
 				unit.notifyOrdersChanged();
@@ -123,7 +97,7 @@ public class CAbilityNeutralBuilding extends AbstractGenericAliasedAbility {
 		}
 	}
 
-	private boolean canSelectUnit(final CSimulation game, final CUnit shop, final CUnit unit) {
+	 boolean canSelectUnit(final CSimulation game, final CUnit shop, final CUnit unit) {
 		if ((unit == null) || !shop.canReach(unit, activationRadius) || unit.isDead()
 				|| (onlySelectAllies && !unit.isUnitAlly(game.getPlayer(shop.getPlayerIndex())))) {
 			return false;
@@ -256,7 +230,7 @@ public class CAbilityNeutralBuilding extends AbstractGenericAliasedAbility {
 		return selectedPlayerUnit[playerIndex];
 	}
 
-	private void selectUnit(final CSimulation game, final CUnit enumUnit, final int playerIndex) {
+	 void selectUnit(final CSimulation game, final CUnit enumUnit, final int playerIndex) {
 		selectedPlayerUnit[playerIndex] = enumUnit;
 		if (showUnitIndicator) {
 			selectedPlayerUnitFx[playerIndex] = game.createPersistentSpellEffectOnUnit(enumUnit, getAlias(), CEffectType.TARGET,

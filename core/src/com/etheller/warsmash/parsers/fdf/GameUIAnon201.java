@@ -51,7 +51,7 @@ import com.etheller.warsmash.parsers.fdf.frames.GlueButtonFrame;
 import com.etheller.warsmash.parsers.fdf.frames.GlueTextButtonFrame;
 import com.etheller.warsmash.parsers.fdf.frames.ListBoxFrame;
 import com.etheller.warsmash.parsers.fdf.frames.MenuFrame;
-import com.etheller.warsmash.parsers.fdf.frames.MenuFrame.MenuClickListener;
+import com.etheller.warsmash.parsers.fdf.frames.MenuFrameMenuClickListener;
 import com.etheller.warsmash.parsers.fdf.frames.PopupMenuFrame;
 import com.etheller.warsmash.parsers.fdf.frames.ScrollBarFrame;
 import com.etheller.warsmash.parsers.fdf.frames.SetPoint;
@@ -76,9 +76,9 @@ import com.etheller.warsmash.viewer5.handlers.AbstractMdxModelViewer;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxModel;
 import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.command.FocusableFrame;
-import com.hiveworkshop.rms.parsers.mdlx.MdlxLayer.FilterMode;
+import com.hiveworkshop.rms.parsers.mdlx.MdlxLayerFilterMode2;
 
-public class GameUIAnon201 implements MenuClickListener {
+public class GameUIAnon201 implements MenuFrameMenuClickListener {
 	private final GameUI outer;
 	private final PopupMenuFrame glueButtonFrame;
 

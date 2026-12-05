@@ -16,7 +16,7 @@ public class CUpgradeEffectAttackRange implements CUpgradeEffect {
 	@Override
 	public void apply(final CSimulation simulation, final CUnit unit, final int level) {
 		for (final CUnitAttack attack : unit.getUnitSpecificAttacks()) {
-			attack.setRange(attack.getRange() + Util.levelValue(base, mod, level - 1));
+			attack.setRange(attack.getRange() + CUpgradeEffectUtil.levelValue(base, mod, level - 1));
 		}
 		unit.notifyAttacksChanged(); // rebuild <min> - <max> ui for selected unit maybe
 	}
@@ -24,7 +24,7 @@ public class CUpgradeEffectAttackRange implements CUpgradeEffect {
 	@Override
 	public void unapply(final CSimulation simulation, final CUnit unit, final int level) {
 		for (final CUnitAttack attack : unit.getUnitSpecificAttacks()) {
-			attack.setRange(attack.getRange() - Util.levelValue(base, mod, level - 1));
+			attack.setRange(attack.getRange() - CUpgradeEffectUtil.levelValue(base, mod, level - 1));
 		}
 		unit.notifyAttacksChanged(); // rebuild <min> - <max> ui for selected unit maybe
 	}

@@ -15,7 +15,7 @@ public class ScrollBarFrame extends AbstractRenderableFrame implements Clickable
 	private UIFrame decButtonFrame;
 	private UIFrame thumbButtonFrame;
 	int scrollValuePercent = 50;
-	private ScrollBarChangeListener changeListener = ScrollBarChangeListener.DO_NOTHING;
+	private ScrollBarFrameScrollBarChangeListener changeListener = ScrollBarFrameScrollBarChangeListener.DO_NOTHING;
 	private int minValue = 0;
 	private int maxValue = 100;
 	int stepSize = 10;
@@ -41,7 +41,7 @@ public class ScrollBarFrame extends AbstractRenderableFrame implements Clickable
 
 	public void setThumbButtonFrame(final UIFrame thumbButtonFrame) {
 		if (this.thumbButtonFrame instanceof GlueButtonFrame) {
-			((GlueButtonFrame) this.thumbButtonFrame).setButtonListener(GlueButtonFrame.ButtonListener.DO_NOTHING);
+			((GlueButtonFrame) this.thumbButtonFrame).setButtonListener(GlueButtonFrameButtonListener.DO_NOTHING);
 		}
 		this.thumbButtonFrame = thumbButtonFrame;
 		if (thumbButtonFrame instanceof GlueButtonFrame) {
@@ -283,15 +283,11 @@ public class ScrollBarFrame extends AbstractRenderableFrame implements Clickable
 		return super.getFrameChildUnderMouse(screenX, screenY);
 	}
 
-	public void setChangeListener(final ScrollBarChangeListener changeListener) {
+	public void setChangeListener(final ScrollBarFrameScrollBarChangeListener changeListener) {
 		this.changeListener = changeListener;
 	}
 
-	public interface ScrollBarChangeListener {
-		void onChange(GameUI gameUI, Viewport uiViewport, int newValue);
 
-		ScrollBarChangeListener DO_NOTHING = new ScrollBarFrameAnon201();
-	}
 
 	@Override
 	public String getSoundKey() {

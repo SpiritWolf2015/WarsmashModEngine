@@ -21,7 +21,7 @@ import java.util.ArrayList;
 public class WorldScene extends Scene {
 
 	public Grid grid;
-	private final InstanceProcessor instanceProcessor = new InstanceProcessor();
+	private final WorldSceneInstanceProcessor instanceProcessor = new WorldSceneInstanceProcessor(this);
 
 	public WorldScene(final ModelViewer viewer, final SceneLightManager lightManager) {
 		super(viewer, lightManager);
@@ -69,54 +69,5 @@ public class WorldScene extends Scene {
 		}
 	}
 
-	private final class InstanceProcessor implements ModelInstanceCallback {
-		private float dt;
-		private int frame;
 
-		public InstanceProcessor reset(final float dt, final int frame) {
-			this.dt = dt;
-			this.frame = frame;
-			return this;
-		}
-
-		@Override
-		public void call(final ModelInstance instance) {
-//			final ModelInstance instance = cell.instances.get(i);
-			if (instance.rendered && (instance.cullFrame < frame) && instance.isVisible(camera)) {
-				instance.cullFrame = frame;
-
-				if (instance.updateFrame < frame) {
-					instance.update(dt, WorldScene.this);
-					if (!instance.rendered) {
-						// it became hidden while it updated
-						return;
-					}
-				}
-
-				if (instance.isBatched()) {
-					if (currentBatchedInstance < batchedInstances.size()) {
-						batchedInstances.set(currentBatchedInstance++, instance);
-					}
-					else {
-						batchedInstances.add(instance);
-						currentBatchedInstance++;
-					}
-				}
-				else {
-					if (currentInstance < instances.size()) {
-						instances.set(currentInstance++, instance);
-					}
-					else {
-						instances.add(instance);
-						currentInstance++;
-					}
-				}
-
-				visibleInstances += 1;
-				for (int i = 0, l = instance.childrenInstances.size(); i < l; i++) {
-					call(instance.childrenInstances.get(i));
-				}
-			}
-		}
-	}
 }

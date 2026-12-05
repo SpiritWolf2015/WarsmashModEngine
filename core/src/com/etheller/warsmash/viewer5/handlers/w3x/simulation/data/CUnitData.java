@@ -20,7 +20,7 @@ import com.etheller.warsmash.units.ObjectData;
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.util.WarsmashConstants;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid.MovementType;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.MovementType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CGameplayConstants;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
@@ -581,7 +581,7 @@ public class CUnitData {
 			final int properNamesCount = unitType.getFieldAsInteger(PROPER_NAMES_COUNT, 0);
 
 			final boolean isBldg = unitType.getFieldAsBoolean(IS_BLDG, 0);
-			PathingGrid.MovementType movementType = PathingGrid.getMovementType(movetp);
+			MovementType movementType = PathingGrid.getMovementType(movetp);
 			if (movementType == null) {
 				movementType = MovementType.DISABLED;
 			}

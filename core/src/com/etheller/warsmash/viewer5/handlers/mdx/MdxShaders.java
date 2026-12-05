@@ -1,7 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.mdx;
 
 import com.etheller.warsmash.viewer5.Shaders;
-import com.etheller.warsmash.viewer5.handlers.mdx.MdxHandler.ShaderEnvironmentType;
+import com.etheller.warsmash.viewer5.handlers.mdx.ShaderEnvironmentType;
 
 public class MdxShaders {
 	public static final String vsHd = "#version 120\r\n" + Shaders.boneTexture + "\r\n" + //

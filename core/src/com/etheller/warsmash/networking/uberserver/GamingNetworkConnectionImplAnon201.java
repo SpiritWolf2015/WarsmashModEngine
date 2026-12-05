@@ -12,13 +12,14 @@ import net.warsmash.uberserver.GamingNetwork;
 import net.warsmash.uberserver.GamingNetworkClientToServerWriter;
 import net.warsmash.uberserver.GamingNetworkConnection;
 import net.warsmash.uberserver.GamingNetworkServerToClientListener;
-import net.warsmash.uberserver.GamingNetworkServerToClientListener.GamingNetworkServerToClientNotifier;
+import net.warsmash.uberserver.GamingNetworkServerToClientNotifier;
 import net.warsmash.uberserver.HostedGameVisibility;
 import net.warsmash.uberserver.LobbyGameSpeed;
 import net.warsmash.uberserver.LobbyPlayerType;
 import net.warsmash.uberserver.TCPGamingNetworkServerToClientParser;
+import net.warsmash.uberserver.GamingNetworkServerToClientListenerAdapter;
 
-public class GamingNetworkConnectionImplAnon201 extends GamingNetworkServerToClientListener.GamingNetworkServerToClientListenerAdapter {
+public class GamingNetworkConnectionImplAnon201 extends GamingNetworkServerToClientListenerAdapter {
 	private final GamingNetworkConnectionImpl outer;
 
 	public GamingNetworkConnectionImplAnon201(final GamingNetworkConnectionImpl outer) {

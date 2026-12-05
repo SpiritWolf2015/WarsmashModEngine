@@ -14,13 +14,5 @@ public interface CUpgradeEffect {
 	default void unapply(CSimulation simulation, int playerIndex, int level) {
 	}
 
-	class Util {
-		static int levelValue(int base, int mod, int level) {
-			return base + (mod * level);
-		}
 
-		static float levelValue(float base, float mod, int level) {
-			return base + (mod * level);
-		}
-	}
 }

@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.mdx;
+import com.hiveworkshop.rms.parsers.mdlx.MdlxParticleEmitter2FilterMode2;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -28,27 +29,9 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxEventObject;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxParticleEmitter2;
 
 public class EventObjectEmitterObject extends GenericObject implements EmitterObject {
-	private static final Logger LOGGER = LogManager.getLogger(EventObjectEmitterObject.class);
+	 static final Logger LOGGER = LogManager.getLogger(EventObjectEmitterObject.class);
 
-	private static final class LoadGenericSoundCallback implements LoadGenericCallback {
-		private final String filename;
 
-		public LoadGenericSoundCallback(final String filename) {
-			this.filename = filename;
-		}
-
-		@Override
-		public Object call(final InputStream data) {
-			final FileHandle temp = new EventObjectEmitterObjectFileHandle(data, this.filename);
-			if (data != null) {
-				return Gdx.audio.newSound(temp);
-			}
-			else {
-				LOGGER.error("Warning: missing sound file: " + this.filename);
-				return null;
-			}
-		}
-	}
 
 	private static final LoadGenericCallback mappedDataCallback = new EventObjectEmitterObjectAnon201();
 
@@ -244,7 +227,7 @@ public class EventObjectEmitterObject extends GenericObject implements EmitterOb
 				}
 
 				final int[] blendModes = FilterMode
-						.emitterFilterMode(MdlxParticleEmitter2.FilterMode.fromId(getInt(row, "BlendMode")));
+						.emitterFilterMode(MdlxParticleEmitter2FilterMode2.fromId(getInt(row, "BlendMode")));
 
 				this.blendSrc = blendModes[0];
 				this.blendDst = blendModes[1];

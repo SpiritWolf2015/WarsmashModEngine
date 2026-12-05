@@ -7,80 +7,9 @@ import com.hiveworkshop.rms.util.BinaryReader;
 import com.hiveworkshop.rms.util.BinaryWriter;
 
 public class MdlxParticleEmitter2 extends MdlxGenericObject {
-	public enum FilterMode {
-		BLEND("Blend"),
-		ADDITIVE("Additive"),
-		MODULATE("Modulate"),
-		MODULATE2X("Modulate2x"),
-		ALPHAKEY("AlphaKey");
 
-		String token;
 
-		FilterMode(final String token) {
-			this.token = token;
-		}
 
-		public static FilterMode fromId(final int id) {
-			return values()[id];
-		}
-
-		public static int nameToId(final String name) {
-			for (final FilterMode mode : values()) {
-				if (mode.token.equals(name)) {
-					return mode.ordinal();
-				}
-			}
-			return -1;
-		}
-
-		@Override
-		public String toString() {
-			return this.token;
-		}
-	}
-
-	public enum HeadOrTail {
-		HEAD("Head", true, false),
-		TAIL("Tail", false, true),
-		BOTH("Both", true, true);
-
-		String token;
-		boolean includesHead;
-		boolean includesTail;
-
-		private HeadOrTail(final String token, final boolean includesHead, final boolean includesTail) {
-			this.token = token;
-			this.includesHead = includesHead;
-			this.includesTail = includesTail;
-		}
-
-		public static HeadOrTail fromId(final int id) {
-			return values()[id & 0x3];
-		}
-
-		public static int nameToId(final String name) {
-			for (final HeadOrTail mode : values()) {
-				if (mode.token.equals(name)) {
-					return mode.ordinal();
-				}
-			}
-
-			return -1;
-		}
-
-		@Override
-		public String toString() {
-			return this.token;
-		}
-
-		public boolean isIncludesHead() {
-			return this.includesHead;
-		}
-
-		public boolean isIncludesTail() {
-			return this.includesTail;
-		}
-	}
 
 	public float speed = 0;
 	public float variation = 0;
@@ -90,10 +19,10 @@ public class MdlxParticleEmitter2 extends MdlxGenericObject {
 	public float emissionRate = 0;
 	public float length = 0;
 	public float width = 0;
-	public FilterMode filterMode = FilterMode.BLEND;
+	public MdlxParticleEmitter2FilterMode2 filterMode = MdlxParticleEmitter2FilterMode2.BLEND;
 	public long rows = 0;
 	public long columns = 0;
-	public HeadOrTail headOrTail = HeadOrTail.HEAD;
+	public MdlxParticleEmitter2HeadOrTail headOrTail = MdlxParticleEmitter2HeadOrTail.HEAD;
 	public float tailLength = 0;
 	public float timeMiddle = 0;
 	public final float[][] segmentColors = new float[3][3];
@@ -125,10 +54,10 @@ public class MdlxParticleEmitter2 extends MdlxGenericObject {
 		this.emissionRate = reader.readFloat32();
 		this.length = reader.readFloat32();
 		this.width = reader.readFloat32();
-		this.filterMode = FilterMode.fromId(reader.readInt32());
+		this.filterMode = MdlxParticleEmitter2FilterMode2.fromId(reader.readInt32());
 		this.rows = reader.readUInt32();
 		this.columns = reader.readUInt32();
-		this.headOrTail = HeadOrTail.fromId(reader.readInt32());
+		this.headOrTail = MdlxParticleEmitter2HeadOrTail.fromId(reader.readInt32());
 		this.tailLength = reader.readFloat32();
 		this.timeMiddle = reader.readFloat32();
 		reader.readFloat32Array(this.segmentColors[0]);
@@ -332,31 +261,31 @@ public class MdlxParticleEmitter2 extends MdlxGenericObject {
 					}
 					if (((MdlUtils.TOKEN_SORT_PRIMS_FAR_Z.equals(_sw153))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw153))) || ((MdlUtils.TOKEN_LINE_EMITTER.equals(_sw153))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw153))) || ((MdlUtils.TOKEN_MODEL_SPACE.equals(_sw153))) || ((MdlUtils.TOKEN_XY_QUAD.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_SPEED.equals(_sw153))) || ((MdlUtils.TOKEN_SPEED.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_VARIATION.equals(_sw153))) || ((MdlUtils.TOKEN_VARIATION.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_LATITUDE.equals(_sw153))) || ((MdlUtils.TOKEN_LATITUDE.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw153))) || ((MdlUtils.TOKEN_GRAVITY.equals(_sw153))) || ((MdlUtils.TOKEN_VISIBILITY.equals(_sw153))) || ((MdlUtils.TOKEN_SQUIRT.equals(_sw153))) || ((MdlUtils.TOKEN_LIFE_SPAN.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw153))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_WIDTH.equals(_sw153))) || ((MdlUtils.TOKEN_WIDTH.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_BLEND.equals(_sw153)))) {
 
-										this.filterMode = FilterMode.BLEND;
+										this.filterMode = MdlxParticleEmitter2FilterMode2.BLEND;
 										break;
 
 					}
 					if (((MdlUtils.TOKEN_SORT_PRIMS_FAR_Z.equals(_sw153))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw153))) || ((MdlUtils.TOKEN_LINE_EMITTER.equals(_sw153))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw153))) || ((MdlUtils.TOKEN_MODEL_SPACE.equals(_sw153))) || ((MdlUtils.TOKEN_XY_QUAD.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_SPEED.equals(_sw153))) || ((MdlUtils.TOKEN_SPEED.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_VARIATION.equals(_sw153))) || ((MdlUtils.TOKEN_VARIATION.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_LATITUDE.equals(_sw153))) || ((MdlUtils.TOKEN_LATITUDE.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw153))) || ((MdlUtils.TOKEN_GRAVITY.equals(_sw153))) || ((MdlUtils.TOKEN_VISIBILITY.equals(_sw153))) || ((MdlUtils.TOKEN_SQUIRT.equals(_sw153))) || ((MdlUtils.TOKEN_LIFE_SPAN.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw153))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_WIDTH.equals(_sw153))) || ((MdlUtils.TOKEN_WIDTH.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_BLEND.equals(_sw153))) || ((MdlUtils.TOKEN_ADDITIVE.equals(_sw153)))) {
 
-										this.filterMode = FilterMode.ADDITIVE;
+										this.filterMode = MdlxParticleEmitter2FilterMode2.ADDITIVE;
 										break;
 
 					}
 					if (((MdlUtils.TOKEN_SORT_PRIMS_FAR_Z.equals(_sw153))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw153))) || ((MdlUtils.TOKEN_LINE_EMITTER.equals(_sw153))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw153))) || ((MdlUtils.TOKEN_MODEL_SPACE.equals(_sw153))) || ((MdlUtils.TOKEN_XY_QUAD.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_SPEED.equals(_sw153))) || ((MdlUtils.TOKEN_SPEED.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_VARIATION.equals(_sw153))) || ((MdlUtils.TOKEN_VARIATION.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_LATITUDE.equals(_sw153))) || ((MdlUtils.TOKEN_LATITUDE.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw153))) || ((MdlUtils.TOKEN_GRAVITY.equals(_sw153))) || ((MdlUtils.TOKEN_VISIBILITY.equals(_sw153))) || ((MdlUtils.TOKEN_SQUIRT.equals(_sw153))) || ((MdlUtils.TOKEN_LIFE_SPAN.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw153))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_WIDTH.equals(_sw153))) || ((MdlUtils.TOKEN_WIDTH.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_BLEND.equals(_sw153))) || ((MdlUtils.TOKEN_ADDITIVE.equals(_sw153))) || ((MdlUtils.TOKEN_MODULATE.equals(_sw153)))) {
 
-										this.filterMode = FilterMode.MODULATE;
+										this.filterMode = MdlxParticleEmitter2FilterMode2.MODULATE;
 										break;
 
 					}
 					if (((MdlUtils.TOKEN_SORT_PRIMS_FAR_Z.equals(_sw153))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw153))) || ((MdlUtils.TOKEN_LINE_EMITTER.equals(_sw153))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw153))) || ((MdlUtils.TOKEN_MODEL_SPACE.equals(_sw153))) || ((MdlUtils.TOKEN_XY_QUAD.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_SPEED.equals(_sw153))) || ((MdlUtils.TOKEN_SPEED.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_VARIATION.equals(_sw153))) || ((MdlUtils.TOKEN_VARIATION.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_LATITUDE.equals(_sw153))) || ((MdlUtils.TOKEN_LATITUDE.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw153))) || ((MdlUtils.TOKEN_GRAVITY.equals(_sw153))) || ((MdlUtils.TOKEN_VISIBILITY.equals(_sw153))) || ((MdlUtils.TOKEN_SQUIRT.equals(_sw153))) || ((MdlUtils.TOKEN_LIFE_SPAN.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw153))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_WIDTH.equals(_sw153))) || ((MdlUtils.TOKEN_WIDTH.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_BLEND.equals(_sw153))) || ((MdlUtils.TOKEN_ADDITIVE.equals(_sw153))) || ((MdlUtils.TOKEN_MODULATE.equals(_sw153))) || ((MdlUtils.TOKEN_MODULATE2X.equals(_sw153)))) {
 
-										this.filterMode = FilterMode.MODULATE2X;
+										this.filterMode = MdlxParticleEmitter2FilterMode2.MODULATE2X;
 										break;
 
 					}
 					if (((MdlUtils.TOKEN_SORT_PRIMS_FAR_Z.equals(_sw153))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw153))) || ((MdlUtils.TOKEN_LINE_EMITTER.equals(_sw153))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw153))) || ((MdlUtils.TOKEN_MODEL_SPACE.equals(_sw153))) || ((MdlUtils.TOKEN_XY_QUAD.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_SPEED.equals(_sw153))) || ((MdlUtils.TOKEN_SPEED.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_VARIATION.equals(_sw153))) || ((MdlUtils.TOKEN_VARIATION.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_LATITUDE.equals(_sw153))) || ((MdlUtils.TOKEN_LATITUDE.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw153))) || ((MdlUtils.TOKEN_GRAVITY.equals(_sw153))) || ((MdlUtils.TOKEN_VISIBILITY.equals(_sw153))) || ((MdlUtils.TOKEN_SQUIRT.equals(_sw153))) || ((MdlUtils.TOKEN_LIFE_SPAN.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw153))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_WIDTH.equals(_sw153))) || ((MdlUtils.TOKEN_WIDTH.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_BLEND.equals(_sw153))) || ((MdlUtils.TOKEN_ADDITIVE.equals(_sw153))) || ((MdlUtils.TOKEN_MODULATE.equals(_sw153))) || ((MdlUtils.TOKEN_MODULATE2X.equals(_sw153))) || ((MdlUtils.TOKEN_ALPHAKEY.equals(_sw153)))) {
 
-										this.filterMode = FilterMode.ALPHAKEY;
+										this.filterMode = MdlxParticleEmitter2FilterMode2.ALPHAKEY;
 										break;
 
 					}
@@ -374,19 +303,19 @@ public class MdlxParticleEmitter2 extends MdlxGenericObject {
 					}
 					if (((MdlUtils.TOKEN_SORT_PRIMS_FAR_Z.equals(_sw153))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw153))) || ((MdlUtils.TOKEN_LINE_EMITTER.equals(_sw153))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw153))) || ((MdlUtils.TOKEN_MODEL_SPACE.equals(_sw153))) || ((MdlUtils.TOKEN_XY_QUAD.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_SPEED.equals(_sw153))) || ((MdlUtils.TOKEN_SPEED.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_VARIATION.equals(_sw153))) || ((MdlUtils.TOKEN_VARIATION.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_LATITUDE.equals(_sw153))) || ((MdlUtils.TOKEN_LATITUDE.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw153))) || ((MdlUtils.TOKEN_GRAVITY.equals(_sw153))) || ((MdlUtils.TOKEN_VISIBILITY.equals(_sw153))) || ((MdlUtils.TOKEN_SQUIRT.equals(_sw153))) || ((MdlUtils.TOKEN_LIFE_SPAN.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw153))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_WIDTH.equals(_sw153))) || ((MdlUtils.TOKEN_WIDTH.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_BLEND.equals(_sw153))) || ((MdlUtils.TOKEN_ADDITIVE.equals(_sw153))) || ((MdlUtils.TOKEN_MODULATE.equals(_sw153))) || ((MdlUtils.TOKEN_MODULATE2X.equals(_sw153))) || ((MdlUtils.TOKEN_ALPHAKEY.equals(_sw153))) || ((MdlUtils.TOKEN_ROWS.equals(_sw153))) || ((MdlUtils.TOKEN_COLUMNS.equals(_sw153))) || ((MdlUtils.TOKEN_HEAD.equals(_sw153)))) {
 
-										this.headOrTail = HeadOrTail.HEAD;
+										this.headOrTail = MdlxParticleEmitter2HeadOrTail.HEAD;
 										break;
 
 					}
 					if (((MdlUtils.TOKEN_SORT_PRIMS_FAR_Z.equals(_sw153))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw153))) || ((MdlUtils.TOKEN_LINE_EMITTER.equals(_sw153))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw153))) || ((MdlUtils.TOKEN_MODEL_SPACE.equals(_sw153))) || ((MdlUtils.TOKEN_XY_QUAD.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_SPEED.equals(_sw153))) || ((MdlUtils.TOKEN_SPEED.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_VARIATION.equals(_sw153))) || ((MdlUtils.TOKEN_VARIATION.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_LATITUDE.equals(_sw153))) || ((MdlUtils.TOKEN_LATITUDE.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw153))) || ((MdlUtils.TOKEN_GRAVITY.equals(_sw153))) || ((MdlUtils.TOKEN_VISIBILITY.equals(_sw153))) || ((MdlUtils.TOKEN_SQUIRT.equals(_sw153))) || ((MdlUtils.TOKEN_LIFE_SPAN.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw153))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_WIDTH.equals(_sw153))) || ((MdlUtils.TOKEN_WIDTH.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_BLEND.equals(_sw153))) || ((MdlUtils.TOKEN_ADDITIVE.equals(_sw153))) || ((MdlUtils.TOKEN_MODULATE.equals(_sw153))) || ((MdlUtils.TOKEN_MODULATE2X.equals(_sw153))) || ((MdlUtils.TOKEN_ALPHAKEY.equals(_sw153))) || ((MdlUtils.TOKEN_ROWS.equals(_sw153))) || ((MdlUtils.TOKEN_COLUMNS.equals(_sw153))) || ((MdlUtils.TOKEN_HEAD.equals(_sw153))) || ((MdlUtils.TOKEN_TAIL.equals(_sw153)))) {
 
-										this.headOrTail = HeadOrTail.TAIL;
+										this.headOrTail = MdlxParticleEmitter2HeadOrTail.TAIL;
 										break;
 
 					}
 					if (((MdlUtils.TOKEN_SORT_PRIMS_FAR_Z.equals(_sw153))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw153))) || ((MdlUtils.TOKEN_LINE_EMITTER.equals(_sw153))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw153))) || ((MdlUtils.TOKEN_MODEL_SPACE.equals(_sw153))) || ((MdlUtils.TOKEN_XY_QUAD.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_SPEED.equals(_sw153))) || ((MdlUtils.TOKEN_SPEED.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_VARIATION.equals(_sw153))) || ((MdlUtils.TOKEN_VARIATION.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_LATITUDE.equals(_sw153))) || ((MdlUtils.TOKEN_LATITUDE.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw153))) || ((MdlUtils.TOKEN_GRAVITY.equals(_sw153))) || ((MdlUtils.TOKEN_VISIBILITY.equals(_sw153))) || ((MdlUtils.TOKEN_SQUIRT.equals(_sw153))) || ((MdlUtils.TOKEN_LIFE_SPAN.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw153))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_WIDTH.equals(_sw153))) || ((MdlUtils.TOKEN_WIDTH.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_BLEND.equals(_sw153))) || ((MdlUtils.TOKEN_ADDITIVE.equals(_sw153))) || ((MdlUtils.TOKEN_MODULATE.equals(_sw153))) || ((MdlUtils.TOKEN_MODULATE2X.equals(_sw153))) || ((MdlUtils.TOKEN_ALPHAKEY.equals(_sw153))) || ((MdlUtils.TOKEN_ROWS.equals(_sw153))) || ((MdlUtils.TOKEN_COLUMNS.equals(_sw153))) || ((MdlUtils.TOKEN_HEAD.equals(_sw153))) || ((MdlUtils.TOKEN_TAIL.equals(_sw153))) || ((MdlUtils.TOKEN_BOTH.equals(_sw153)))) {
 
-										this.headOrTail = HeadOrTail.BOTH;
+										this.headOrTail = MdlxParticleEmitter2HeadOrTail.BOTH;
 										break;
 
 					}
@@ -615,7 +544,7 @@ public class MdlxParticleEmitter2 extends MdlxGenericObject {
 		return this.width;
 	}
 
-	public FilterMode getFilterMode() {
+	public MdlxParticleEmitter2FilterMode2 getFilterMode() {
 		return this.filterMode;
 	}
 
@@ -627,7 +556,7 @@ public class MdlxParticleEmitter2 extends MdlxGenericObject {
 		return this.columns;
 	}
 
-	public HeadOrTail getHeadOrTail() {
+	public MdlxParticleEmitter2HeadOrTail getHeadOrTail() {
 		return this.headOrTail;
 	}
 
@@ -707,7 +636,7 @@ public class MdlxParticleEmitter2 extends MdlxGenericObject {
 		this.width = width;
 	}
 
-	public void setFilterMode(final FilterMode filterMode) {
+	public void setFilterMode(final MdlxParticleEmitter2FilterMode2 filterMode) {
 		this.filterMode = filterMode;
 	}
 
@@ -719,7 +648,7 @@ public class MdlxParticleEmitter2 extends MdlxGenericObject {
 		this.columns = columns;
 	}
 
-	public void setHeadOrTail(final HeadOrTail headOrTail) {
+	public void setHeadOrTail(final MdlxParticleEmitter2HeadOrTail headOrTail) {
 		this.headOrTail = headOrTail;
 	}
 

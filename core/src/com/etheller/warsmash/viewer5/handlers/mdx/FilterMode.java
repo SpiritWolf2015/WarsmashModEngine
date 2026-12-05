@@ -1,4 +1,6 @@
 package com.etheller.warsmash.viewer5.handlers.mdx;
+import com.hiveworkshop.rms.parsers.mdlx.MdlxParticleEmitter2FilterMode2;
+import com.hiveworkshop.rms.parsers.mdlx.MdlxLayerFilterMode2;
 
 import com.badlogic.gdx.graphics.GL20;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxLayer;
@@ -11,7 +13,7 @@ public class FilterMode {
 	public static final int[] ADDITIVE_ALPHA = new int[] { GL20.GL_SRC_ALPHA, GL20.GL_ONE };
 	private static final int[] BLEND = new int[] { GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA };
 
-	public static int[] layerFilterMode(final MdlxLayer.FilterMode filterMode) {
+	public static int[] layerFilterMode(final MdlxLayerFilterMode2 filterMode) {
 				{
 			final Object _sw38 = filterMode;
 				if ((((Enum<?>) _sw38).name().equals("BLEND"))) {
@@ -47,7 +49,7 @@ public class FilterMode {
 		}
 	}
 
-	public static int[] emitterFilterMode(final MdlxParticleEmitter2.FilterMode filterMode) {
+	public static int[] emitterFilterMode(final MdlxParticleEmitter2FilterMode2 filterMode) {
 				{
 			final Object _sw37 = filterMode;
 				if ((((Enum<?>) _sw37).name().equals("BLEND"))) {

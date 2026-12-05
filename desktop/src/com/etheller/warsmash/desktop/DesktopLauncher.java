@@ -35,7 +35,7 @@ import com.etheller.warsmash.units.Element;
 import com.etheller.warsmash.util.StringBundle;
 import com.etheller.warsmash.util.WarsmashConstants;
 import com.etheller.warsmash.viewer5.AudioContext;
-import com.etheller.warsmash.viewer5.AudioContext.Listener;
+import com.etheller.warsmash.viewer5.Listener;
 import com.etheller.warsmash.viewer5.AudioDestination;
 import com.etheller.warsmash.viewer5.gl.ANGLEInstancedArrays;
 import com.etheller.warsmash.viewer5.gl.AudioExtension;

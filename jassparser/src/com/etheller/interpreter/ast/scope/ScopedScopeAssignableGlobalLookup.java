@@ -1,6 +1,6 @@
 package com.etheller.interpreter.ast.scope;
 
-import com.etheller.interpreter.ast.scope.LibraryScopeTree.ScopeTreeHandler;
+import com.etheller.interpreter.ast.scope.ScopeTreeHandler;
 
 public class ScopedScopeAssignableGlobalLookup implements ScopeTreeHandler<GlobalScopeAssignable> {
 	private final GlobalScope globalScope;

@@ -12,8 +12,8 @@ import com.etheller.warsmash.util.WarsmashConstants;
 import com.etheller.warsmash.viewer5.handlers.mdx.Sequence;
 import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens;
 import com.etheller.warsmash.viewer5.handlers.w3x.SequenceUtils;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.PrimaryTag;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.SecondaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.SecondaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CItem;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
@@ -112,8 +112,8 @@ public abstract class CAbilityAbilityBuilderGenericActive extends AbstractGeneri
 
 		GameObject editorData = (GameObject) localStore.get(ABLocalStoreKeys.ABILITYEDITORDATA);
 		final String animNames = editorData.getField(AbilityFields.ANIM_NAMES);
-		final EnumSet<AnimationTokens.PrimaryTag> primaryTags = EnumSet.noneOf(AnimationTokens.PrimaryTag.class);
-		this.castingSecondaryTags = EnumSet.noneOf(AnimationTokens.SecondaryTag.class);
+		final EnumSet<PrimaryTag> primaryTags = EnumSet.noneOf(PrimaryTag.class);
+		this.castingSecondaryTags = EnumSet.noneOf(SecondaryTag.class);
 		Sequence.populateTags(primaryTags, this.castingSecondaryTags, animNames);
 		if (primaryTags.isEmpty()) {
 			this.castingPrimaryTag = null;

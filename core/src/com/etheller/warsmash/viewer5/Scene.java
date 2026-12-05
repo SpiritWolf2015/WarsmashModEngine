@@ -203,7 +203,7 @@ public abstract class Scene {
 			final float upX = this.camera.directionZ.x;
 			final float upY = this.camera.directionZ.y;
 			final float upZ = this.camera.directionZ.z;
-			final AudioContext.Listener listener = this.audioContext.listener;
+			final Listener listener = this.audioContext.listener;
 
 			listener.setPosition(x, y, z);
 			listener.setOrientation(forwardX, forwardY, forwardZ, upX, upY, upZ);
@@ -341,12 +341,7 @@ public abstract class Scene {
 		this.lightManager.remove(lightInstance);
 	}
 
-	private static final class InstanceDepthComparator implements Comparator<ModelInstance> {
-		@Override
-		public int compare(final ModelInstance o1, final ModelInstance o2) {
-			return Float.compare(o2.depth, o1.depth);
-		}
-	}
+
 
 	public SceneLightManager getLightManager() {
 		return this.lightManager;

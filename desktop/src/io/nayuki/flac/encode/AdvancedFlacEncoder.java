@@ -35,7 +35,7 @@ public final class AdvancedFlacEncoder {
 	private static final Logger LOGGER = LogManager.getLogger(AdvancedFlacEncoder.class);
 
 	
-	public AdvancedFlacEncoder(StreamInfo info, int[][] samples, int baseSize, int[] sizeMultiples, SubframeEncoder.SearchOptions opts, BitOutputStream out) throws IOException {
+	public AdvancedFlacEncoder(StreamInfo info, int[][] samples, int baseSize, int[] sizeMultiples, SearchOptions opts, BitOutputStream out) throws IOException {
 		int numSamples = samples[0].length;
 		
 		// Calculate compressed sizes for many block positions and sizes

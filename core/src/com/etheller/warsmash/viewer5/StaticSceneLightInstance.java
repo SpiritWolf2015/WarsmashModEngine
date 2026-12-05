@@ -3,7 +3,7 @@ package com.etheller.warsmash.viewer5;
 import java.nio.FloatBuffer;
 
 import com.badlogic.gdx.math.Vector3;
-import com.etheller.warsmash.viewer5.handlers.mdx.Light.Type;
+import com.etheller.warsmash.viewer5.handlers.mdx.Type;
 
 public class StaticSceneLightInstance implements SceneLightInstance {
 	private final Type type;

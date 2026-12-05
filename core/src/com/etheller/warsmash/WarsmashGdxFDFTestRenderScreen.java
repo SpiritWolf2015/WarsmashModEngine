@@ -29,7 +29,7 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.etheller.warsmash.datasources.DataSource;
 import com.etheller.warsmash.parsers.fdf.GameUI;
-import com.etheller.warsmash.parsers.jass.Jass2.RootFrameListener;
+import com.etheller.warsmash.parsers.jass.RootFrameListener;
 import com.etheller.warsmash.units.DataTable;
 import com.etheller.warsmash.util.DataSourceFileHandle;
 import com.etheller.warsmash.util.ImageUtils;
@@ -64,7 +64,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 	private DataSource codebase;
 	MdxViewer viewer;
 	private MdxModel model;
-	private CameraManager cameraManager;
+	private WarsmashGdxFDFTestRenderScreenCameraManager2 cameraManager;
 	private final Rectangle tempRect = new Rectangle();
 
 	// libGDX stuff
@@ -150,7 +150,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 			this.solidGreenTexture = ImageUtils.getAnyExtensionTexture(this.viewer.dataSource,
 					"ReplaceableTextures\\TeamColor\\TeamColor06.blp");
 
-			this.cameraManager = new CameraManager();
+			this.cameraManager = new WarsmashGdxFDFTestRenderScreenCameraManager2(this);
 			this.cameraManager.setupCamera(this.scene);
 
 			LOGGER.info("Loaded");
@@ -169,7 +169,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 			this.menuUI = new TestUI(this.viewer.dataSource, this.uiViewport, this.uiScene, this.viewer, this.game,
 					this, this.warsmashIni, new WarsmashGdxFDFTestRenderScreenRootFrameListener(this, musicSLK), this.finalFileToLoad);
 
-			final ModelInstance libgdxContentInstance = new LibGDXContentLayerModel(null, this.viewer, "",
+			final ModelInstance libgdxContentInstance = new WarsmashGdxFDFTestRenderScreenLibGDXContentLayerModel2(this, null, this.viewer, "",
 					PathSolver.DEFAULT, "").addInstance();
 			libgdxContentInstance.setLocation(0f, 0f, -0.5f);
 			libgdxContentInstance.setScene(this.uiScene);
@@ -446,11 +446,11 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 	}
 
 	private final int frame = 0;
-	private MdxComplexInstance mainInstance;
+	 MdxComplexInstance mainInstance;
 	MdxModel mainModel;
 	com.etheller.warsmash.viewer5.handlers.mdx.Camera modelCamera;
-	private final float[] cameraPositionTemp = new float[3];
-	private final float[] cameraTargetTemp = new float[3];
+	 final float[] cameraPositionTemp = new float[3];
+	 final float[] cameraTargetTemp = new float[3];
 	private final boolean firstFrame = true;
 	Scene scene;
 
@@ -514,111 +514,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 
 	}
 
-	class CameraManager {
-		private CanvasProvider canvas;
-		private Camera camera;
-		private float moveSpeed;
-		private float rotationSpeed;
-		private float zoomFactor;
-		private float horizontalAngle;
-		private float verticalAngle;
-		private float distance;
-		private Vector3 position;
-		private Vector3 target;
-		private Vector3 worldUp;
-		private Vector3 vecHeap;
-		private Vector3 vecHeap2;
-		private Quaternion quatHeap;
-		private Quaternion quatHeap2;
 
-		// An orbit camera setup example.
-		// Left mouse button controls the orbit itself.
-		// The right mouse button allows to move the camera and the point it's looking
-		// at on the XY plane.
-		// Scrolling zooms in and out.
-		void setupCamera(final Scene scene) {
-			this.canvas = scene.viewer.canvas;
-			this.camera = scene.camera;
-			this.moveSpeed = 2;
-			this.rotationSpeed = (float) (Math.PI / 180);
-			this.zoomFactor = 0.1f;
-			this.horizontalAngle = (float) (Math.PI / 2);
-			this.verticalAngle = (float) (Math.PI / 4);
-			this.distance = 500;
-			this.position = new Vector3();
-			this.target = new Vector3(0, 0, 50);
-			this.worldUp = new Vector3(0, 0, 1);
-			this.vecHeap = new Vector3();
-			this.vecHeap2 = new Vector3();
-			this.quatHeap = new Quaternion();
-			this.quatHeap2 = new Quaternion();
-
-			updateCamera();
-
-//		cameraUpdate();
-		}
-
-		private void updateCamera() {
-			// Limit the vertical angle so it doesn't flip.
-			// Since the camera uses a quaternion, flips don't matter to it, but this feels
-			// better.
-			this.verticalAngle = (float) Math.min(Math.max(0.01, this.verticalAngle), Math.PI - 0.01);
-
-			this.quatHeap.idt();
-			this.quatHeap.setFromAxisRad(0, 0, 1, this.horizontalAngle);
-			this.quatHeap2.idt();
-			this.quatHeap2.setFromAxisRad(1, 0, 0, this.verticalAngle);
-			this.quatHeap.mul(this.quatHeap2);
-
-			this.position.set(0, 0, 1);
-			this.quatHeap.transform(this.position);
-			this.position.scl(this.distance);
-			this.position = this.position.add(this.target);
-			if (WarsmashGdxFDFTestRenderScreen.this.modelCamera != null) {
-				WarsmashGdxFDFTestRenderScreen.this.modelCamera.getPositionTranslation(
-						WarsmashGdxFDFTestRenderScreen.this.cameraPositionTemp,
-						WarsmashGdxFDFTestRenderScreen.this.mainInstance.sequence,
-						WarsmashGdxFDFTestRenderScreen.this.mainInstance.frame,
-						WarsmashGdxFDFTestRenderScreen.this.mainInstance.counter);
-				WarsmashGdxFDFTestRenderScreen.this.modelCamera.getTargetTranslation(
-						WarsmashGdxFDFTestRenderScreen.this.cameraTargetTemp,
-						WarsmashGdxFDFTestRenderScreen.this.mainInstance.sequence,
-						WarsmashGdxFDFTestRenderScreen.this.mainInstance.frame,
-						WarsmashGdxFDFTestRenderScreen.this.mainInstance.counter);
-
-				this.position.set(WarsmashGdxFDFTestRenderScreen.this.modelCamera.position);
-				this.target.set(WarsmashGdxFDFTestRenderScreen.this.modelCamera.targetPosition);
-//				this.vecHeap2.set(this.target);
-//				this.vecHeap2.sub(this.position);
-//				this.vecHeap.set(this.vecHeap2);
-//				this.vecHeap.crs(this.worldUp);
-//				this.vecHeap.crs(this.vecHeap2);
-//				this.vecHeap.nor();
-//				this.vecHeap.scl(this.camera.rect.height / 2f);
-//				this.position.add(this.vecHeap);
-
-				this.position.add(WarsmashGdxFDFTestRenderScreen.this.cameraPositionTemp[0],
-						WarsmashGdxFDFTestRenderScreen.this.cameraPositionTemp[1],
-						WarsmashGdxFDFTestRenderScreen.this.cameraPositionTemp[2]);
-				this.target.add(WarsmashGdxFDFTestRenderScreen.this.cameraTargetTemp[0],
-						WarsmashGdxFDFTestRenderScreen.this.cameraTargetTemp[1],
-						WarsmashGdxFDFTestRenderScreen.this.cameraTargetTemp[2]);
-				this.camera.perspective(WarsmashGdxFDFTestRenderScreen.this.modelCamera.fieldOfView * 0.6f,
-						this.camera.rect.width / this.camera.rect.height,
-						WarsmashGdxFDFTestRenderScreen.this.modelCamera.nearClippingPlane,
-						WarsmashGdxFDFTestRenderScreen.this.modelCamera.farClippingPlane);
-			}
-			else {
-				this.camera.perspective(70, this.camera.getAspect(), 100, 5000);
-			}
-
-			this.camera.moveToAndFace(this.position, this.target, this.worldUp);
-		}
-
-//	private void cameraUpdate() {
-//
-//	}
-	}
 
 	public DataSource getCodebase() {
 		return this.codebase;
@@ -687,7 +583,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 		return false;
 	}
 
-	private void renderLibGDXContent() {
+	 void renderLibGDXContent() {
 
 		Gdx.gl30.glDisable(GL30.GL_SCISSOR_TEST);
 
@@ -707,96 +603,9 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 		Gdx.gl30.glBindVertexArray(WarsmashGdxGame.VAO);
 	}
 
-	private class LibGDXContentLayerModelInstance extends ModelInstance {
 
-		public LibGDXContentLayerModelInstance(final Model model) {
-			super(model);
-		}
 
-		@Override
-		public void updateAnimations(final float dt) {
 
-		}
-
-		@Override
-		public void clearEmittedObjects() {
-
-		}
-
-		@Override
-		protected void updateLights(final Scene scene2) {
-
-		}
-
-		@Override
-		public void renderOpaque(final Matrix4 mvp) {
-
-		}
-
-		@Override
-		public void renderTranslucent() {
-			renderLibGDXContent();
-		}
-
-		@Override
-		public void load() {
-		}
-
-		@Override
-		protected RenderBatch getBatch(final TextureMapper textureMapper2) {
-			throw new UnsupportedOperationException("NOT API");
-		}
-
-		@Override
-		public void setReplaceableTexture(final int replaceableTextureId, final String replaceableTextureFile) {
-
-		}
-
-		@Override
-		public boolean isBatched() {
-			return super.isBatched();
-		}
-
-		@Override
-		protected void removeLights(final Scene scene2) {
-			// TODO Auto-generated method stub
-
-		}
-
-		@Override
-		public void setReplaceableTextureHD(final int replaceableTextureId, final String replaceableTextureFile) {
-			// TODO Auto-generated method stub
-
-		}
-
-	}
-
-	private class LibGDXContentLayerModel extends Model {
-
-		public LibGDXContentLayerModel(final ModelHandler handler, final ModelViewer viewer, final String extension,
-				final PathSolver pathSolver, final String fetchUrl) {
-			super(handler, viewer, extension, pathSolver, fetchUrl);
-			this.ok = true;
-		}
-
-		@Override
-		protected ModelInstance createInstance(final int type) {
-			return new LibGDXContentLayerModelInstance(this);
-		}
-
-		@Override
-		protected void lateLoad() {
-		}
-
-		@Override
-		protected void load(final InputStream src, final Object options) {
-		}
-
-		@Override
-		protected void error(final Exception e) {
-		}
-
-	}
 
 	@Override
 	public void hide() {

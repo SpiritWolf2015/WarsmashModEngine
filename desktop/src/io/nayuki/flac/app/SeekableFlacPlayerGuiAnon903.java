@@ -25,9 +25,9 @@ import io.nayuki.flac.common.StreamInfo;
 import io.nayuki.flac.decode.FlacDecoder;
 
 public class SeekableFlacPlayerGuiAnon903 extends MouseMotionAdapter {
-	private final SeekableFlacPlayerGui.AudioPlayerGui outer;
+	private final AudioPlayerGui outer;
 
-	public SeekableFlacPlayerGuiAnon903(final SeekableFlacPlayerGui.AudioPlayerGui outer) {
+	public SeekableFlacPlayerGuiAnon903(final AudioPlayerGui outer) {
 		this.outer = outer;
 	}
 

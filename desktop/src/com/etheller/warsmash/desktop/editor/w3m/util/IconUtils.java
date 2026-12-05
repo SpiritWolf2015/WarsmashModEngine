@@ -10,8 +10,8 @@ import com.etheller.warsmash.datasources.DataSource;
 import com.etheller.warsmash.units.DataTable;
 import com.etheller.warsmash.units.Element;
 import com.etheller.warsmash.units.StandardObjectData;
-import com.etheller.warsmash.units.manager.MutableObjectData.MutableGameObject;
-import com.etheller.warsmash.units.manager.MutableObjectData.WorldEditorDataType;
+import com.etheller.warsmash.units.manager.MutableObjectDataMutableGameObject;
+import com.etheller.warsmash.units.manager.MutableObjectDataWorldEditorDataType;
 import com.etheller.warsmash.util.ImageUtils;
 import com.etheller.warsmash.util.War3ID;
 
@@ -57,7 +57,7 @@ public final class IconUtils {
 	}
 
 	public static BufferedImage getIcon(final DataSource dataSource, final StandardObjectData standardObjectData,
-			final MutableGameObject gameObject, final WorldEditorDataType worldEditorDataType) {
+			final MutableObjectDataMutableGameObject gameObject, final MutableObjectDataWorldEditorDataType worldEditorDataType) {
 		String iconPath;
 				{
 			final Object _sw166 = worldEditorDataType;

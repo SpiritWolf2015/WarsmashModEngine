@@ -19,7 +19,7 @@ import com.etheller.warsmash.datasources.DataSource;
 import com.etheller.warsmash.parsers.fdf.GameUI;
 import com.etheller.warsmash.parsers.fdf.datamodel.FramePoint;
 
-public class ListBoxFrameAnon201 implements ListBoxFrame.ListBoxSelelectionListener {
+public class ListBoxFrameAnon201 implements ListBoxFrameListBoxSelelectionListener {
 
 	public ListBoxFrameAnon201() {
 	}

@@ -521,9 +521,7 @@ public final class War3ObjectDataChangeset {
 		}
 	}
 
-	public static enum CollisionHandling {
-		CREATE_NEW_ID, REPLACE, MERGE;
-	}
+
 
 	public void merge(final War3ObjectDataChangeset obj, final CollisionHandling collisionHandling) {
 		mergetable(this.original, this.custom, obj.original, collisionHandling);

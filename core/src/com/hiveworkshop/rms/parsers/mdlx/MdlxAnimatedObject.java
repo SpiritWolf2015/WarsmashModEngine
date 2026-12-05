@@ -82,25 +82,5 @@ public abstract class MdlxAnimatedObject implements MdlxChunk, MdlxBlock {
 	 *
 	 * @author micro
 	 */
-	private static final class TransformedAnimatedBlockIterator implements Iterator<String> {
-		private final Iterator<String> delegate;
 
-		public TransformedAnimatedBlockIterator(final Iterator<String> delegate) {
-			this.delegate = delegate;
-		}
-
-		@Override
-		public boolean hasNext() {
-			return this.delegate.hasNext();
-		}
-
-		@Override
-		public String next() {
-			final String token = this.delegate.next();
-			if (token.equals(MdlUtils.TOKEN_STATIC) && hasNext()) {
-				return MdlUtils.TOKEN_STATIC + " " + this.delegate.next();
-			}
-			return token;
-		}
-	}
 }

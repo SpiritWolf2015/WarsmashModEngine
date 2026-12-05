@@ -1,6 +1,6 @@
 package com.etheller.warsmash.viewer5;
 
-import com.etheller.warsmash.viewer5.AudioContext.Listener;
+import com.etheller.warsmash.viewer5.Listener;
 
 public abstract class AudioPanner {
 	public Listener listener;

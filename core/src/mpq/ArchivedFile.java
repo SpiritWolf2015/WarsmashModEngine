@@ -33,7 +33,7 @@ public class ArchivedFile implements Serializable {
 	public final int key;
 	public final byte compression;
 	
-	public ArchivedFile( MPQArchive archive, HashLookup search, BlockTable.Entry file ) throws MPQException{
+	public ArchivedFile( MPQArchive archive, HashLookup search, BlockTableEntry file ) throws MPQException{
 		// *** load simple values
 		compressedSize = file.compressedSize;
 		fileSize = file.fileSize;

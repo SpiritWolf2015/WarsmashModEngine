@@ -82,14 +82,5 @@ public class Light extends GenericObject {
 		return this.getScalarValue(out, AnimationMap.KLAV.getWar3id(), sequence, frame, counter, 1);
 	}
 
-	public static enum Type {
-		// Omnidirectional light used for in-game sun
-		OMNIDIRECTIONAL,
-		// Directional light used for torches in the game world, and similar objects
-		// that "glow"
-		DIRECTIONAL,
-		// Directional ambient light used for torches in the game world, and similar
-		// objects that "glow"
-		AMBIENT;
-	}
+
 }

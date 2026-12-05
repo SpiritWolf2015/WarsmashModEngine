@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.mdx;
+import com.hiveworkshop.rms.parsers.mdlx.MdlxLayerFilterMode2;
 
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.glutils.ShaderProgram;
@@ -30,7 +31,7 @@ public class Layer extends AnimatedObject {
 	public Layer(final MdxModel model, final MdlxLayer layer, final int layerId, final int priorityPlane) {
 		super(model, layer);
 
-		final MdlxLayer.FilterMode filterMode = layer.getFilterMode();
+		final MdlxLayerFilterMode2 filterMode = layer.getFilterMode();
 		final int textureAnimationId = layer.getTextureAnimationId();
 		final GL20 gl = model.viewer.gl;
 
@@ -50,8 +51,8 @@ public class Layer extends AnimatedObject {
 		this.noDepthTest = flags & 0x40;
 		this.noDepthSet = flags & 0x80;
 
-		this.depthMaskValue = ((filterMode == MdlxLayer.FilterMode.NONE)
-				|| (filterMode == MdlxLayer.FilterMode.TRANSPARENT));
+		this.depthMaskValue = ((filterMode == MdlxLayerFilterMode2.NONE)
+				|| (filterMode == MdlxLayerFilterMode2.TRANSPARENT));
 
 		this.blendSrc = 0;
 		this.blendDst = 0;

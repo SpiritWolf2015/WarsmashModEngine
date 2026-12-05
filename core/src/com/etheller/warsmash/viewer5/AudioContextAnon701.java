@@ -1,7 +1,7 @@
 package com.etheller.warsmash.viewer5;
 
 
-public class AudioContextAnon701 implements AudioContext.Listener {
+public class AudioContextAnon701 implements Listener {
 
 	public AudioContextAnon701() {
 	}

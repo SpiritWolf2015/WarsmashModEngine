@@ -20,7 +20,7 @@ import com.etheller.warsmash.datasources.DataSource;
 import com.etheller.warsmash.parsers.fdf.GameUI;
 import com.etheller.warsmash.parsers.fdf.datamodel.FramePoint;
 
-public class ListBoxFrame extends ControlFrame implements ScrollBarFrame.ScrollBarChangeListener {
+public class ListBoxFrame extends ControlFrame implements ScrollBarFrameScrollBarChangeListener {
 	// TODO where are these colors in the UI definition files?
 	public static final Color SELECT_COLOR = Color.BLUE;
 	public static final Color MOUSE_OVER_HIGHLIGHT_COLOR = new Color(0.3f, 0.3f, 1.0f, 0.25f);
@@ -38,7 +38,7 @@ public class ListBoxFrame extends ControlFrame implements ScrollBarFrame.ScrollB
 	private GameUI gameUI;
 	private Viewport viewport;
 	private ScrollBarFrame scrollBarFrame;
-	private ListBoxSelelectionListener selectionListener = ListBoxSelelectionListener.DO_NOTHING;
+	private ListBoxFrameListBoxSelelectionListener selectionListener = ListBoxFrameListBoxSelelectionListener.DO_NOTHING;
 
 	private final DataSource dataSource;
 
@@ -362,7 +362,7 @@ public class ListBoxFrame extends ControlFrame implements ScrollBarFrame.ScrollB
 		return super.getFrameChildUnderMouse(screenX, screenY);
 	}
 
-	public void setSelectionListener(final ListBoxSelelectionListener selectionListener) {
+	public void setSelectionListener(final ListBoxFrameListBoxSelelectionListener selectionListener) {
 		this.selectionListener = selectionListener;
 	}
 
@@ -371,9 +371,5 @@ public class ListBoxFrame extends ControlFrame implements ScrollBarFrame.ScrollB
 		updateUI(gameUI, uiViewport);
 	}
 
-	public interface ListBoxSelelectionListener {
-		void onSelectionChanged(int newSelectedIndex, String newSelectedItem);
 
-		ListBoxSelelectionListener DO_NOTHING = new ListBoxFrameAnon201();
-	}
 }

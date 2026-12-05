@@ -15,7 +15,7 @@ import java.util.Locale;
 import java.util.Map;
 
 import com.hiveworkshop.blizzard.casc.io.WarcraftIIICASC;
-import com.hiveworkshop.blizzard.casc.io.WarcraftIIICASC.FileSystem;
+import com.hiveworkshop.blizzard.casc.io.WarcraftIIICASCFileSystem;
 import com.hiveworkshop.json.JSONArray;
 import com.hiveworkshop.json.JSONObject;
 import com.hiveworkshop.json.JSONTokener;
@@ -23,7 +23,7 @@ import com.hiveworkshop.json.JSONTokener;
 public class CascDataSource implements DataSource {
 	private final String[] prefixes;
 	private WarcraftIIICASC warcraftIIICASC;
-	private FileSystem rootFileSystem;
+	private WarcraftIIICASCFileSystem rootFileSystem;
 	private List<String> listFile;
 	private Map<String, String> fileAliases;
 

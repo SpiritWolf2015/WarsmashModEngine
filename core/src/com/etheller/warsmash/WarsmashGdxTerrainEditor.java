@@ -51,7 +51,7 @@ public class WarsmashGdxTerrainEditor extends ApplicationAdapter implements Inpu
 
 	private ShapeRenderer shapeRenderer;
 	private Scene previewScene;
-	private final List<Message> errorMessages = new LinkedList<>();
+	private final List<WarsmashGdxTerrainEditorMessage> errorMessages = new LinkedList<>();
 	private BitmapFont defaultFont;
 	private GameCameraManager cameraManager;
 
@@ -194,11 +194,11 @@ public class WarsmashGdxTerrainEditor extends ApplicationAdapter implements Inpu
 		this.uiViewport.apply();
 		this.batch.setProjectionMatrix(this.uiCamera.combined);
 		this.batch.begin();
-		final Iterator<Message> errorMessageIterator = this.errorMessages.iterator();
+		final Iterator<WarsmashGdxTerrainEditorMessage> errorMessageIterator = this.errorMessages.iterator();
 		final long nowTime = TimeUtils.millis();
 		int messageIndex = 0;
 		while (errorMessageIterator.hasNext()) {
-			final Message errorMessage = errorMessageIterator.next();
+			final WarsmashGdxTerrainEditorMessage errorMessage = errorMessageIterator.next();
 			if ((nowTime - errorMessage.time) >= 30000) {
 				errorMessageIterator.remove();
 			}
@@ -315,15 +315,7 @@ public class WarsmashGdxTerrainEditor extends ApplicationAdapter implements Inpu
 		return false;
 	}
 
-	private static class Message {
-		private final float time;
-		private final String text;
 
-		public Message(final float time, final String text) {
-			this.time = time;
-			this.text = text;
-		}
-	}
 
 	@Override
 	public void pause() {

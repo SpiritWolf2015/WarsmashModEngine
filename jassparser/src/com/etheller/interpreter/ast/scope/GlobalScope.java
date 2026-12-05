@@ -716,39 +716,9 @@ public final class GlobalScope {
 		}
 	}
 
-	private static interface QueuedCallback {
-		void fire(GlobalScope globalScope);
-	}
 
-	private static final class QueuedTrigger implements QueuedCallback {
-		private final TriggerBooleanExpression filter;
-		private final TriggerExecutionScope filterScope;
-		private final Trigger trigger;
-		private final TriggerExecutionScope evaluateScope;
-		private final TriggerExecutionScope executeScope;
 
-		public QueuedTrigger(final TriggerBooleanExpression filter, final TriggerExecutionScope filterScope,
-				final Trigger trigger, final TriggerExecutionScope evaluateScope,
-				final TriggerExecutionScope executeScope) {
-			this.filter = filter;
-			this.filterScope = filterScope;
-			this.trigger = trigger;
-			this.evaluateScope = evaluateScope;
-			this.executeScope = executeScope;
-		}
 
-		@Override
-		public void fire(final GlobalScope globalScope) {
-			if (this.filter != null) {
-				if (!this.filter.evaluate(globalScope, this.filterScope)) {
-					return;
-				}
-			}
-			if (this.trigger.evaluate(globalScope, this.evaluateScope)) {
-				this.trigger.execute(globalScope, this.executeScope);
-			}
-		}
-	}
 
 	public HandleJassType getHandleType(final String typeName) {
 		// TODO avoid cast

@@ -150,61 +150,6 @@ public final class SeekableFlacPlayerGui {
 	
 	/*---- User interface classes ----*/
 	
-	static final class AudioPlayerGui {
-		
-		/*-- Fields --*/
-		
-		public Listener listener;
-		private JSlider slider;
-		private BasicSliderUI sliderUi;
-		
-		
-		/*-- Constructor --*/
-		
-		public AudioPlayerGui(String windowTitle) {
-			// Create and configure slider
-			slider = new JSlider(SwingConstants.HORIZONTAL, 0, 10000, 0);
-			sliderUi = new MetalSliderUI();
-			slider.setUI(sliderUi);
-			slider.setPreferredSize(new Dimension(800, 50));
-			slider.addMouseListener(new SeekableFlacPlayerGuiAnon904(this, listener, slider));
-			slider.addMouseMotionListener(new SeekableFlacPlayerGuiAnon903(this));
-			
-			// Create and configure frame (window)
-			JFrame frame = new JFrame(windowTitle);
-			frame.add(slider);
-			frame.pack();
-			frame.addWindowListener(new SeekableFlacPlayerGuiAnon902(listener));
-			frame.setResizable(false);
-			frame.setVisible(true);
-		}
-		
-		
-		/*-- Methods --*/
-		
-		public void setPosition(double t) {
-			if (Double.isNaN(t))
-				return;
-			final double val = Math.max(Math.min(t, 1), 0);
-			SwingUtilities.invokeLater(new SeekableFlacPlayerGuiAnon901(slider, val));
-		}
-		
-		
-		void moveSlider(MouseEvent ev) {
-			slider.setValue(sliderUi.valueForXPosition(ev.getX()));
-		}
-		
-		
-		/*-- Helper interface --*/
-		
-		public interface Listener {
-			
-			public void seekRequested(double t);  // 0.0 <= t <= 1.0
-			
-			public void windowClosing();
-			
-		}
-		
-	}
+
 	
 }

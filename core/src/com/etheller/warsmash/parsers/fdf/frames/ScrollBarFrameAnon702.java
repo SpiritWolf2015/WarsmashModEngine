@@ -8,7 +8,7 @@ import com.etheller.warsmash.parsers.fdf.GameUI;
 import com.etheller.warsmash.parsers.fdf.datamodel.FramePoint;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.command.ClickableFrame;
 
-public class ScrollBarFrameAnon702 implements GlueButtonFrame.ButtonListener {
+public class ScrollBarFrameAnon702 implements GlueButtonFrameButtonListener {
 	private final ScrollBarFrame outer;
 
 	public ScrollBarFrameAnon702(final ScrollBarFrame outer) {

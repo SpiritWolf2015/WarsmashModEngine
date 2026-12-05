@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.mountainking;
+import com.etheller.warsmash.viewer5.handlers.w3x.SecondaryTag;
 
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens;
@@ -33,7 +34,7 @@ public class CBuffAvatar extends CBuffTimed {
 			attack.setTemporaryDamageBonus(attack.getTemporaryDamageBonus() + this.damageBonus);
 		}
 		unit.setMagicImmune(true);
-		if (unit.getUnitAnimationListener().addSecondaryTag(AnimationTokens.SecondaryTag.ALTERNATE)) {
+		if (unit.getUnitAnimationListener().addSecondaryTag(SecondaryTag.ALTERNATE)) {
 			unit.getUnitAnimationListener().forceResetCurrentAnimation();
 		}
 	}
@@ -46,7 +47,7 @@ public class CBuffAvatar extends CBuffTimed {
 			attack.setTemporaryDamageBonus(attack.getTemporaryDamageBonus() - this.damageBonus);
 		}
 		unit.setMagicImmune(false);
-		if (unit.getUnitAnimationListener().removeSecondaryTag(AnimationTokens.SecondaryTag.ALTERNATE)) {
+		if (unit.getUnitAnimationListener().removeSecondaryTag(SecondaryTag.ALTERNATE)) {
 			unit.getUnitAnimationListener().forceResetCurrentAnimation();
 		}
 	}

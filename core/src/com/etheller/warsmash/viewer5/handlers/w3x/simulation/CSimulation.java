@@ -31,11 +31,11 @@ import com.etheller.warsmash.units.DataTable;
 import com.etheller.warsmash.units.ObjectData;
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.util.WarsmashConstants;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.PrimaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.SequenceUtils;
 import com.etheller.warsmash.viewer5.handlers.w3x.TextTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid.RemovablePathingMapInstance;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGridRemovablePathingMapInstance;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbility;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting.AbilityPointTarget;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting.AbilityTarget;
@@ -86,6 +86,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.SimulationRend
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.SimulationRenderController;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.TextTagConfigType;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.command.CommandErrorListener;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.MovementType;
 
 public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 	private static final Logger LOGGER = LogManager.getLogger(CSimulation.class);
@@ -299,7 +300,7 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 	}
 
 	public CDestructable internalCreateDestructable(final War3ID typeId, final float x, final float y,
-			final RemovablePathingMapInstance pathingInstance, final RemovablePathingMapInstance pathingInstanceDeath) {
+			final PathingGridRemovablePathingMapInstance pathingInstance, final PathingGridRemovablePathingMapInstance pathingInstanceDeath) {
 		final CDestructable dest = this.destructableData.create(this, typeId, x, y, this.handleIdAllocator,
 				pathingInstance, pathingInstanceDeath);
 		this.handleIdToDestructable.put(dest.getHandleId(), dest);
@@ -481,7 +482,7 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 
 	public void findNaiveSlowPath(final CUnit ignoreIntersectionsWithThisUnit,
 			final CUnit ignoreIntersectionsWithThisSecondUnit, final float startX, final float startY,
-			final Point2D.Float goal, final PathingGrid.MovementType movementType, final float collisionSize,
+			final Point2D.Float goal, final MovementType movementType, final float collisionSize,
 			final boolean allowSmoothing, final CBehaviorMove queueItem) {
 		final int playerIndex = queueItem.getUnit().getPlayerIndex();
 		this.pathfindingProcessors[playerIndex].findNaiveSlowPath(ignoreIntersectionsWithThisUnit,
@@ -1046,26 +1047,9 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 		return this.ownedTreeSet.contains(tree);
 	}
 
-	public static interface TimeOfDayEvent {
-		public void fire();
 
-		public boolean isMatching(double timeOfDayBefore);
-	}
 
-	static final class TimeOfDayVariableEvent extends VariableEvent implements TimeOfDayEvent {
-		private final GlobalScope globalScope;
 
-		public TimeOfDayVariableEvent(final Trigger trigger, final CLimitOp limitOp, final double doubleValue,
-				final GlobalScope globalScope) {
-			super(trigger, limitOp, doubleValue);
-			this.globalScope = globalScope;
-		}
-
-		@Override
-		public void fire() {
-			this.fire(this.globalScope);
-		}
-	}
 
 	public RemovableTriggerEvent registerEventPlayerDefeat(final GlobalScope globalScope, final Trigger whichTrigger,
 			final CPlayerJass whichPlayer) {

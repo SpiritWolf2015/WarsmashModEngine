@@ -12,7 +12,7 @@ import com.etheller.warsmash.parsers.fdf.GameUI;
 import com.etheller.warsmash.parsers.fdf.datamodel.FramePoint;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.command.FocusableFrame;
 
-public class EditBoxFrameAnon203 implements EditBoxFrame.CharacterFilter {
+public class EditBoxFrameAnon203 implements CharacterFilter {
 	private final EditBoxFrame outer;
 
 	public EditBoxFrameAnon203(final EditBoxFrame outer) {

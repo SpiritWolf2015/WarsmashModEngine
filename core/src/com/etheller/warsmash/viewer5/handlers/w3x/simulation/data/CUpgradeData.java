@@ -33,6 +33,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.upgrade.CUpgradeEff
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.upgrade.CUpgradeEffectMovementSpeedPcnt;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.upgrade.CUpgradeEffectSpellLevel;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.upgrade.CUpgradeEffectTechMaxAllowed;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.UpgradeLevel;
 
 public class CUpgradeData {
 	private static final Logger LOGGER = LogManager.getLogger(CUpgradeData.class);
@@ -260,7 +261,7 @@ public class CUpgradeData {
 
 			final boolean transferWithUnitOwnership = upgradeType.getFieldAsBoolean(TRANSFER_WITH_UNIT_OWNERSHIP, 0);
 
-			final List<CUpgradeType.UpgradeLevel> upgradeLevels = new ArrayList<>();
+			final List<UpgradeLevel> upgradeLevels = new ArrayList<>();
 			for (int i = 0; i < levelCount; i++) {
 				String suffix = "";
 				if (i > 0) {
@@ -271,7 +272,7 @@ public class CUpgradeData {
 				final List<CUnitTypeRequirement> tierRequirements = CUnitData.parseRequirements(requirementsTierString,
 						requirementsLevelsString);
 				final String levelName = upgradeType.getFieldAsString(NAME, i);
-				upgradeLevels.add(new CUpgradeType.UpgradeLevel(levelName, tierRequirements));
+				upgradeLevels.add(new UpgradeLevel(levelName, tierRequirements));
 			}
 
 			upgradeTypeInstance = new CUpgradeType(typeId, upgradeEffects, appliesToAllUnits, upgradeClass, goldBase,

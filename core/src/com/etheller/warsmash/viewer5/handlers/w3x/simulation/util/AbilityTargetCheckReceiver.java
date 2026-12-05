@@ -10,12 +10,8 @@ public interface AbilityTargetCheckReceiver<TARGET_TYPE> {
 
 	void targetCheckFailed(String commandStringErrorKey);
 
-	public static enum TeamType {
-		ALLIED, ENEMY, PLAYER_UNITS, CONTROL, NEUTRAL;
-	}
 
-	public static enum TargetType {
-		UNIT, POINT, UNIT_OR_POINT, NO_TARGET
-	}
+
+
 
 }

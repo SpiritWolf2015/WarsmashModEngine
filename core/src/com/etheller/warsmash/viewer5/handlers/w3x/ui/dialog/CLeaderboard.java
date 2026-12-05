@@ -21,15 +21,5 @@ public class CLeaderboard {
 		this.leaderboardFrame.setVisible(flag);
 	}
 
-	private static final class LeaderboardItem {
-		private final String label;
-		private final int value;
-		private final int playerIndex;
 
-		public LeaderboardItem(String label, int value, int playerIndex) {
-			this.label = label;
-			this.value = value;
-			this.playerIndex = playerIndex;
-		}
-	}
 }

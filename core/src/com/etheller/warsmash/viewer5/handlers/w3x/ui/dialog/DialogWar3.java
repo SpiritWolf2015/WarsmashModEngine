@@ -84,24 +84,7 @@ public class DialogWar3 {
 		this.dialogWar3.setVisible(true);
 	}
 
-	public static interface DialogWar3Listener {
-		void yes();
 
-		void no();
-	}
 
-	public static enum DialogIcon {
-		ERROR("UI\\Widgets\\Glues\\dialogbox-error.blp"), MESSAGE("UI\\Widgets\\Glues\\dialogbox-message.blp"),
-		QUESTION("UI\\Widgets\\Glues\\dialogbox-question.blp");
 
-		private String path;
-
-		private DialogIcon(final String path) {
-			this.path = path;
-		}
-
-		public String getPath() {
-			return this.path;
-		}
-	}
 }

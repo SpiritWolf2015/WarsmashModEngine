@@ -15,12 +15,12 @@ public class CUpgradeEffectMovementSpeedPcnt implements CUpgradeEffect {
 	@Override
 	public void apply(CSimulation simulation, CUnit unit, int level) {
 		unit.setSpeed(unit.getSpeed()
-				+ StrictMath.round(unit.getUnitType().getSpeed() * Util.levelValue(base, mod, level - 1)));
+				+ StrictMath.round(unit.getUnitType().getSpeed() * CUpgradeEffectUtil.levelValue(base, mod, level - 1)));
 	}
 
 	@Override
 	public void unapply(CSimulation simulation, CUnit unit, int level) {
 		unit.setSpeed(unit.getSpeed()
-				- StrictMath.round(unit.getUnitType().getSpeed() * Util.levelValue(base, mod, level - 1)));
+				- StrictMath.round(unit.getUnitType().getSpeed() * CUpgradeEffectUtil.levelValue(base, mod, level - 1)));
 	}
 }

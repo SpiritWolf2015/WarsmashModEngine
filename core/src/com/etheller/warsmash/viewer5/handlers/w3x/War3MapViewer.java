@@ -62,7 +62,7 @@ import com.etheller.warsmash.units.GameObject;
 import com.etheller.warsmash.units.ObjectData;
 import com.etheller.warsmash.units.StandardObjectData;
 import com.etheller.warsmash.units.custom.WTS;
-import com.etheller.warsmash.units.manager.MutableObjectData.WorldEditorDataType;
+import com.etheller.warsmash.units.manager.MutableObjectDataWorldEditorDataType;
 import com.etheller.warsmash.util.MappedData;
 import com.etheller.warsmash.util.Quadtree;
 import com.etheller.warsmash.util.QuadtreeIntersector;
@@ -87,21 +87,21 @@ import com.etheller.warsmash.viewer5.handlers.AbstractMdxModelViewer;
 import com.etheller.warsmash.viewer5.handlers.mdx.Attachment;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxComplexInstance;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxHandler;
-import com.etheller.warsmash.viewer5.handlers.mdx.MdxHandler.ShaderEnvironmentType;
+import com.etheller.warsmash.viewer5.handlers.mdx.ShaderEnvironmentType;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxModel;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxNode;
 import com.etheller.warsmash.viewer5.handlers.mdx.SequenceLoopMode;
 import com.etheller.warsmash.viewer5.handlers.tga.TgaFile;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.SecondaryTag;
-import com.etheller.warsmash.viewer5.handlers.w3x.SplatModel.SplatMover;
+import com.etheller.warsmash.viewer5.handlers.w3x.SecondaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.SplatMover;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.BuildingShadow;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.GroundTexture;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid.PathingType;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid.RemovablePathingMapInstance;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingType;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGridRemovablePathingMapInstance;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.RenderCorner;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.Terrain;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.Terrain.Splat;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.Splat;
 import com.etheller.warsmash.viewer5.handlers.w3x.lightning.LightningEffectModel;
 import com.etheller.warsmash.viewer5.handlers.w3x.lightning.LightningEffectModelHandler;
 import com.etheller.warsmash.viewer5.handlers.w3x.lightning.LightningEffectNode;
@@ -232,7 +232,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 	public DataTable uiSoundsTable;
 	private DataTable lightningDataTable;
 	private Map<War3ID, LightningEffectModel> lightningTypeToModel;
-	private MdxComplexInstance confirmationInstance;
+	 MdxComplexInstance confirmationInstance;
 	public MdxComplexInstance dncUnit;
 	public MdxComplexInstance dncTerrain;
 	public MdxComplexInstance dncTarget;
@@ -244,7 +244,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 
 	private final DynamicShadowManager dynamicShadowManager = new DynamicShadowManager();
 
-	private final Random seededRandom = new Random(1337L);
+	 final Random seededRandom = new Random(1337L);
 
 	private final Map<String, BufferedImage> filePathToPathingMap = new HashMap<>();
 
@@ -263,11 +263,11 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 
 	KeyedSounds uiSounds;
 	int localPlayerIndex;
-	private final SettableCommandErrorListener commandErrorListener;
+	 final SettableCommandErrorListener commandErrorListener;
 
 	public final List<TextTag> textTags = new ArrayList<>();
 
-	private final War3MapConfig mapConfig;
+	 final War3MapConfig mapConfig;
 
 	private GameTurnManager gameTurnManager;
 
@@ -458,7 +458,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 		return new TextTagConfig(color, velocity, lifetime, fadeStart, height);
 	}
 
-	private void loadLightningData(final WorldEditStrings worldEditStrings) throws IOException {
+	 void loadLightningData(final WorldEditStrings worldEditStrings) throws IOException {
 		this.lightningDataTable = new DataTable(worldEditStrings);
 		try (InputStream slkStream = this.dataSource.getResourceAsStream("Splats\\LightningData.slk")) {
 			this.lightningDataTable.readSLK(slkStream);
@@ -536,13 +536,13 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 		}
 	}
 
-	public MapLoader createMapLoader(final War3Map war3Map, final War3MapW3i w3iFile, final int localPlayerIndex)
+	public War3MapViewerMapLoader createMapLoader(final War3Map war3Map, final War3MapW3i w3iFile, final int localPlayerIndex)
 			throws IOException {
 		this.localPlayerIndex = localPlayerIndex;
 		this.mapMpq = war3Map;
 		this.lastLoadedMapInformation = w3iFile;
 
-		return new MapLoader(war3Map, w3iFile, localPlayerIndex);
+		return new War3MapViewerMapLoader(this, war3Map, w3iFile, localPlayerIndex);
 	}
 
 	public SimulationRenderComponentLightning createLightning(final War3ID lightningId,
@@ -644,7 +644,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 		return loadPathingTexture(row.getFieldAsString(DESTRUCTABLE_PATHING_DEATH, 0));
 	}
 
-	private void loadSounds() {
+	 void loadSounds() {
 		this.uiSounds = new KeyedSounds(this.uiSoundsTable, this.mapMpq);
 	}
 
@@ -679,12 +679,12 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 		fogGpuUpdateTimer.start(this.simulation);
 	}
 
-	private void loadDoodadsAndDestructibles(final Warcraft3MapRuntimeObjectData modifications,
+	 void loadDoodadsAndDestructibles(final Warcraft3MapRuntimeObjectData modifications,
 			final War3MapW3i w3iFile) throws IOException {
 		applyModificationFile(this.doodadsData, this.doodadMetaData, modifications.getDoodads(),
-				WorldEditorDataType.DOODADS);
+				MutableObjectDataWorldEditorDataType.DOODADS);
 		applyModificationFile(this.doodadsData, this.destructableMetaData, modifications.getDestructibles(),
-				WorldEditorDataType.DESTRUCTIBLES);
+				MutableObjectDataWorldEditorDataType.DESTRUCTIBLES);
 
 		final War3MapDoo doo = this.mapMpq.readDoodads(w3iFile);
 
@@ -782,8 +782,8 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 			final int doodadVariation, final float[] location, final float facingRadians, final short lifePercent,
 			final float[] scale) {
 		BuildingShadow destructableShadow = null;
-		RemovablePathingMapInstance destructablePathing = null;
-		RemovablePathingMapInstance destructablePathingDeath = null;
+		PathingGridRemovablePathingMapInstance destructablePathing = null;
+		PathingGridRemovablePathingMapInstance destructablePathingDeath = null;
 		final MdxModel model = getDoodadModel(doodadVariation, row);
 
 		final String portraitModelPath = row.readSLKTag("portraitmodel");
@@ -927,7 +927,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 	}
 
 	private void applyModificationFile(final MappedData doodadsData2, final MappedData doodadMetaData2,
-			final ObjectData destructibles, final WorldEditorDataType dataType) {
+			final ObjectData destructibles, final MutableObjectDataWorldEditorDataType dataType) {
 		// TODO condense ported MappedData from Ghostwolf and MutableObjectData from
 		// Retera
 
@@ -1156,7 +1156,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 				if (instance instanceof MdxComplexInstance) {
 					final MdxComplexInstance mdxComplexInstance = (MdxComplexInstance) instance;
 					if ((mdxComplexInstance.sequence == -1) || (mdxComplexInstance.sequenceEnded
-							&& ((item.getAnimation() != AnimationTokens.PrimaryTag.DEATH)
+							&& ((item.getAnimation() != PrimaryTag.DEATH)
 									|| (((MdxModel) mdxComplexInstance.model).sequences.get(mdxComplexInstance.sequence)
 											.getFlags() == 0)))) {
 						SequenceUtils.randomSequence(mdxComplexInstance, item.getAnimation(), SequenceUtils.EMPTY,
@@ -1274,7 +1274,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 			return;
 		}
 
-		final Map<String, Terrain.Splat> splats = new HashMap<String, Terrain.Splat>();
+		final Map<String, Splat> splats = new HashMap<String, Splat>();
 		for (final RenderWidget unit : units) {
 			if (unit.getSelectionScale() > 0) {
 				String allyKey = "n:";
@@ -1332,7 +1332,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 			}
 			this.selected.add(unit);
 		}
-		for (final Map.Entry<String, Terrain.Splat> entry : splats.entrySet()) {
+		for (final Map.Entry<String, Splat> entry : splats.entrySet()) {
 			final String path = entry.getKey();
 			String filePath = path.substring(2);
 			if (filePath.endsWith(":abovewater")) {
@@ -1396,7 +1396,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 	}
 
 	public void showUnitMouseOverHighlight(final RenderWidget unit) {
-		final Map<String, Terrain.Splat> splats = new HashMap<String, Terrain.Splat>();
+		final Map<String, Splat> splats = new HashMap<String, Splat>();
 		if (unit.getSelectionScale() > 0) {
 			String allyKey = "n:";
 			final float selectionSize = unit.getSelectionScale();
@@ -1452,7 +1452,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 			}
 		}
 		this.mouseHighlightWidgets.add(unit);
-		for (final Map.Entry<String, Terrain.Splat> entry : splats.entrySet()) {
+		for (final Map.Entry<String, Splat> entry : splats.entrySet()) {
 			final String path = entry.getKey();
 			String filePath = path.substring(2);
 			if (filePath.endsWith(":abovewater")) {
@@ -1596,77 +1596,24 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 		return entity;
 	}
 
-	private static final class MappedDataCallbackImplementation implements LoadGenericCallback {
-		@Override
-		public Object call(final InputStream data) {
-			final StringBuilder stringBuilder = new StringBuilder();
-			try (BufferedReader reader = new BufferedReader(new InputStreamReader(data, "utf-8"))) {
-				String line;
-				while ((line = reader.readLine()) != null) {
-					stringBuilder.append(line);
-					stringBuilder.append("\n");
-				}
-			}
-			catch (final UnsupportedEncodingException e) {
-				throw new RuntimeException(e);
-			}
-			catch (final IOException e) {
-				throw new RuntimeException(e);
-			}
-			return new MappedData(stringBuilder.toString());
-		}
-	}
 
-	private static final class StringDataCallbackImplementation implements LoadGenericCallback {
-		@Override
-		public Object call(final InputStream data) {
-			if (data == null) {
-				LOGGER.error("data null");
-			}
-			final StringBuilder stringBuilder = new StringBuilder();
-			try (BufferedReader reader = new BufferedReader(new InputStreamReader(data, "utf-8"))) {
-				String line;
-				while ((line = reader.readLine()) != null) {
-					stringBuilder.append(line);
-					stringBuilder.append("\n");
-				}
-			}
-			catch (final UnsupportedEncodingException e) {
-				throw new RuntimeException(e);
-			}
-			catch (final IOException e) {
-				throw new RuntimeException(e);
-			}
-			return stringBuilder.toString();
-		}
-	}
 
-	private static final class StreamDataCallbackImplementation implements LoadGenericCallback {
-		@Override
-		public Object call(final InputStream data) {
-			return data;
-		}
-	}
 
-	public static final class SolverParams {
-		public char tileset;
-		public boolean reforged;
-		public boolean hd;
-	}
 
-	public static final class CliffInfo {
-		public List<float[]> locations = new ArrayList<>();
-		public List<Integer> textures = new ArrayList<>();
-	}
+
+
+
+
+
 
 	private static final int MAXIMUM_ACCEPTED = 1 << 30;
 	float selectionCircleScaleFactor;
-	private DataTable worldEditData;
-	private WorldEditStrings worldEditStrings;
+	 DataTable worldEditData;
+	 WorldEditStrings worldEditStrings;
 	Warcraft3MapRuntimeObjectData allObjectData;
 	AbilityDataUI abilityDataUI;
 	public int imageWalkableZOffset;
-	private WTS preloadedWTS;
+	 WTS preloadedWTS;
 
 	private Color selectionCircleColorFriend;
 
@@ -1699,17 +1646,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 		SequenceUtils.randomStandSequence(instance);
 	}
 
-	private static final class SelectionCircleSize {
-		private final float size;
-		private final String texture;
-		private final String textureDotted;
 
-		public SelectionCircleSize(final float size, final String texture, final String textureDotted) {
-			this.size = size;
-			this.texture = texture;
-			this.textureDotted = textureDotted;
-		}
-	}
 
 	public void setDayNightModels(final String terrainDNCFile, final String unitDNCFile) {
 		final MdxModel terrainDNCModel = loadModelMdx(terrainDNCFile);
@@ -1831,73 +1768,11 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 		return damagedWidget;
 	}
 
-	private static final class QuadtreeIntersectorFindsWalkableRenderHeight
-			implements QuadtreeIntersector<MdxComplexInstance> {
-		private float z;
-		private final Ray ray = new Ray();
-		private final Vector3 intersection = new Vector3();
 
-		private QuadtreeIntersectorFindsWalkableRenderHeight reset(final float x, final float y) {
-			this.z = -Float.MAX_VALUE;
-			this.ray.set(x, y, 4096, 0, 0, -8192);
-			return this;
-		}
 
-		@Override
-		public boolean onIntersect(final MdxComplexInstance intersectingObject) {
-			if (intersectingObject.intersectRayWithCollision(this.ray, this.intersection, true, true)) {
-				this.z = Math.max(this.z, this.intersection.z);
-			}
-			return false;
-		}
-	}
 
-	private static final class QuadtreeIntersectorFindsHighestWalkable
-			implements QuadtreeIntersector<MdxComplexInstance> {
-		private float z;
-		private final Ray ray = new Ray();
-		private final Vector3 intersection = new Vector3();
-		private MdxComplexInstance highestInstance;
 
-		private QuadtreeIntersectorFindsHighestWalkable reset(final float x, final float y) {
-			this.z = -Float.MAX_VALUE;
-			this.ray.set(x, y, 4096, 0, 0, -8192);
-			this.highestInstance = null;
-			return this;
-		}
 
-		@Override
-		public boolean onIntersect(final MdxComplexInstance intersectingObject) {
-			if (intersectingObject.intersectRayWithCollision(this.ray, this.intersection, true, true)) {
-				if (this.intersection.z > this.z) {
-					this.z = this.intersection.z;
-					this.highestInstance = intersectingObject;
-				}
-			}
-			return false;
-		}
-	}
-
-	private static final class QuadtreeIntersectorFindsHitPoint implements QuadtreeIntersector<MdxComplexInstance> {
-		private Ray ray;
-		private final Vector3 intersection = new Vector3();
-		private boolean found;
-
-		private QuadtreeIntersectorFindsHitPoint reset(final Ray ray) {
-			this.ray = ray;
-			this.found = false;
-			return this;
-		}
-
-		@Override
-		public boolean onIntersect(final MdxComplexInstance intersectingObject) {
-			if (intersectingObject.intersectRayWithCollision(this.ray, this.intersection, true, true)) {
-				this.found = true;
-				return true;
-			}
-			return false;
-		}
-	}
 
 	public void add(final TextTag textTag) {
 		this.textTags.add(textTag);
@@ -2362,245 +2237,9 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 		return (byte) ((prevValue + (appliedMagnitude * (delta < 0 ? -1 : 1))) & 0xFF);
 	}
 
-	public final class MapLoader {
-		private final LinkedList<LoadMapTask> loadMapTasks = new LinkedList<>();
-		private int startingTaskCount;
 
-		private char tileset;
-		private DataSource tilesetSource;
 
-		private War3MapW3e terrainData;
 
-		private War3MapWpm terrainPathing;
-
-		private final War3Map war3Map;
-		private final War3MapW3i w3iFile;
-		final int localPlayerIndex;
-		private final PathSolver wc3PathSolver;
-
-		MapLoader(final War3Map war3Map, final War3MapW3i w3iFile, final int localPlayerIndex) {
-			this.war3Map = war3Map;
-			this.w3iFile = w3iFile;
-			this.localPlayerIndex = localPlayerIndex;
-			final PathSolver wc3PathSolver = War3MapViewer.this.wc3PathSolver;
-			this.wc3PathSolver = wc3PathSolver;
-
-			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 1));
-
-			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 2));
-			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 3));
-			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 4));
-
-			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 5));
-
-			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 6));
-
-			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 7));
-
-			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 8));
-
-			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 9));
-
-			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 10));
-
-			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 11));
-			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 12));
-
-			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 13));
-
-			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 14));
-
-			this.loadMapTasks.add(new War3MapViewerMapLoaderTask(this, 15));
-
-			this.startingTaskCount = this.loadMapTasks.size();
-		}
-
-		public boolean process() throws IOException {
-			final LoadMapTask nextTask = this.loadMapTasks.pollFirst();
-			nextTask.run();
-			return this.loadMapTasks.isEmpty();
-		}
-
-		public void addLoadTask(final LoadMapTask task) {
-			this.loadMapTasks.add(task);
-		}
-
-		public float getCompletionRatio() {
-			return 1.0f - (this.loadMapTasks.size() / (float) this.startingTaskCount);
-		}
-	
-	void runTask1() throws IOException {
-
-				this.tileset = 'A';
-				this.tileset = this.w3iFile.getTileset();
-				int gameDataSet = this.w3iFile.getGameDataSet();
-
-				try {
-					// Slightly complex. Here's the theory:
-					// 1.) Copy map into RAM
-					// 2.) Setup a Data Source that will read assets
-					// from either the map or the game, giving the map priority.
-					SeekableByteChannel sbc;
-					final DataSource compoundDataSource = this.war3Map.getCompoundDataSource();
-					final List<DataSource> dataSources = new ArrayList<>();
-					dataSources.add(compoundDataSource);
-					if (WarsmashConstants.FIX_FLAT_FILES_TILESET_LOADING) {
-						dataSources.add(new SubdirDataSource(compoundDataSource, this.tileset + ".mpq/"));
-					}
-					else {
-						try (InputStream mapStream = compoundDataSource.getResourceAsStream(this.tileset + ".mpq")) {
-							if (mapStream == null) {
-								dataSources.add(new SubdirDataSource(compoundDataSource, this.tileset + ".mpq/"));
-								dataSources.add(new SubdirDataSource(compoundDataSource,
-										"_tilesets/" + this.tileset + ".w3mod/"));
-							}
-							else {
-								final byte[] mapData = IOUtils.toByteArray(mapStream);
-								sbc = new SeekableInMemoryByteChannel(mapData);
-								final DataSource internalMpqContentsDataSource = new MpqDataSource(new MPQArchive(sbc),
-										sbc);
-								dataSources.add(internalMpqContentsDataSource);
-							}
-						}
-						catch (final IOException exc) {
-							dataSources.add(new SubdirDataSource(compoundDataSource, this.tileset + ".mpq/"));
-							dataSources.add(
-									new SubdirDataSource(compoundDataSource, "_tilesets/" + this.tileset + ".w3mod/"));
-						}
-					}
-					if (gameDataSet <= 0) {
-						gameDataSet = this.w3iFile.hasFlag(War3MapW3iFlags.MELEE_MAP) ? 2 : 1;
-					}
-					if (gameDataSet == 1) {
-						// Custom data
-						dataSources.add(new SubdirDataSource(compoundDataSource,
-								"Custom_V" + WarsmashConstants.GAME_VERSION + "\\"));
-					}
-					else {
-						// Melee data
-						dataSources.add(new SubdirDataSource(compoundDataSource,
-								"Melee_V" + WarsmashConstants.GAME_VERSION + "\\"));
-					}
-					this.tilesetSource = new CompoundDataSource(dataSources);
-				}
-				catch (final MPQException e) {
-					throw new RuntimeException(e);
-				}
-				}
-
-	void runTask2() throws IOException {
-
-				setDataSource(this.tilesetSource);
-				War3MapViewer.this.mapMpq.setDataSource(this.tilesetSource);
-				}
-
-	void runTask3() throws IOException {
-
-				War3MapViewer.this.worldEditStrings = new WorldEditStrings(War3MapViewer.this.dataSource);
-				}
-
-	void runTask4() throws IOException {
-
-				loadSLKs(War3MapViewer.this.worldEditStrings);
-				}
-
-	void runTask5() throws IOException {
-
-				War3MapViewer.this.solverParams.tileset = Character.toLowerCase(this.tileset);
-				}
-
-	void runTask6() throws IOException {
-
-				this.terrainData = War3MapViewer.this.mapMpq.readEnvironment();
-				}
-
-	void runTask7() throws IOException {
-
-				this.terrainPathing = War3MapViewer.this.mapMpq.readPathing();
-				}
-
-	void runTask8() throws IOException {
-
-				War3MapViewer.this.terrain = new Terrain(this.terrainData, this.terrainPathing, this.w3iFile,
-						War3MapViewer.this.webGL, War3MapViewer.this.dataSource, War3MapViewer.this.worldEditStrings,
-						War3MapViewer.this, War3MapViewer.this.worldEditData);
-				}
-
-	void runTask9() throws IOException {
-
-				final float[] centerOffset = this.terrainData.getCenterOffset();
-				final int[] mapSize = this.terrainData.getMapSize();
-
-				War3MapViewer.this.terrainReady = true;
-				War3MapViewer.this.anyReady = true;
-				War3MapViewer.this.cliffsReady = true;
-
-				// Override the grid based on the map.
-				War3MapViewer.this.worldScene.grid = new Grid(centerOffset[0], centerOffset[1],
-						(mapSize[0] * 128) - 128, (mapSize[1] * 128) - 128, 16 * 128, 16 * 128);
-				}
-
-	void runTask10() throws IOException {
-
-				final MdxModel confirmation = (MdxModel) load("UI\\Feedback\\Confirmation\\Confirmation.mdx",
-						PathSolver.DEFAULT, null);
-				War3MapViewer.this.confirmationInstance = (MdxComplexInstance) confirmation.addInstance();
-				War3MapViewer.this.confirmationInstance
-						.setSequenceLoopMode(SequenceLoopMode.NEVER_LOOP_AND_HIDE_WHEN_DONE);
-				War3MapViewer.this.confirmationInstance.setSequence(0);
-				War3MapViewer.this.confirmationInstance.setScene(War3MapViewer.this.worldScene);
-				}
-
-	void runTask11() throws IOException {
-
-				if (War3MapViewer.this.preloadedWTS != null) {
-					War3MapViewer.this.allObjectData = War3MapViewer.this.mapMpq
-							.readModifications(War3MapViewer.this.preloadedWTS);
-				}
-				else {
-					War3MapViewer.this.allObjectData = War3MapViewer.this.mapMpq.readModifications();
-				}
-				}
-
-	void runTask12() throws IOException {
-
-				War3MapViewer.this.simulation = new CSimulation(War3MapViewer.this.mapConfig, this.w3iFile.getVersion(),
-						War3MapViewer.this.miscData, War3MapViewer.this.allObjectData.getUnits(),
-						War3MapViewer.this.allObjectData.getItems(),
-						War3MapViewer.this.allObjectData.getDestructibles(),
-						War3MapViewer.this.allObjectData.getAbilities(), War3MapViewer.this.allObjectData.getUpgrades(),
-						War3MapViewer.this.allObjectData.getStandardUpgradeEffectMeta(),
-						new War3MapViewerSimulationRenderController(War3MapViewer.this, this), War3MapViewer.this.terrain.pathingGrid, War3MapViewer.this.terrain.getEntireMap(),
-						War3MapViewer.this.seededRandom, War3MapViewer.this.commandErrorListener);
-				}
-
-	void runTask13() throws IOException {
-
-				War3MapViewer.this.walkableObjectsTree = new Quadtree<>(War3MapViewer.this.terrain.getEntireMap());
-				if (War3MapViewer.this.doodadsAndDestructiblesLoaded) {
-					loadDoodadsAndDestructibles(War3MapViewer.this.allObjectData, this.w3iFile);
-				}
-				else {
-					throw new IllegalStateException(
-							"transcription of JS has not loaded a map and has no JS async promises");
-				}
-				}
-
-	void runTask14() throws IOException {
-
-				loadSounds();
-				}
-
-	void runTask15() throws IOException {
-
-				War3MapViewer.this.terrain.createWaves();
-				}
-
-	}
-
-public static interface LoadMapTask {
-		void run() throws IOException;
-	}
 
 	public float getElapsedSecondsForRender(final CTimer timer) {
 		return Math.min(timer.getElapsed(this.simulation) + this.updateTime, timer.getTimeoutTime());

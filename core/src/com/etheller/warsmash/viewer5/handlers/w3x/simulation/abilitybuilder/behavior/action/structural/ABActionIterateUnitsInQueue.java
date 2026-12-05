@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.action.structural;
+import com.etheller.warsmash.parsers.jass.JassTextGeneratorUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,18 +44,18 @@ public class ABActionIterateUnitsInQueue implements ABAction {
 		final String groupExpression = this.queue.generateJassEquivalent(jassTextGenerator);
 
 		final StringBuilder sb = new StringBuilder();
-		JassTextGenerator.Util.indent(indent, sb);
+		JassTextGeneratorUtil.indent(indent, sb);
 		sb.append("set ");
 		sb.append(loopIndexVarName);
 		sb.append("= 0");
 		jassTextGenerator.println(sb.toString());
 
-		JassTextGenerator.Util.indent(indent, sb);
+		JassTextGeneratorUtil.indent(indent, sb);
 		sb.append("loop");
 		jassTextGenerator.println(sb.toString());
 		final int childIndent = indent + 1;
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(childIndent, sb);
+		JassTextGeneratorUtil.indent(childIndent, sb);
 		sb.append("exitwhen ");
 		sb.append(loopIndexVarName);
 		sb.append(" >= GroupGetSize(");
@@ -63,7 +64,7 @@ public class ABActionIterateUnitsInQueue implements ABAction {
 		jassTextGenerator.println(sb.toString());
 
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(childIndent, sb);
+		JassTextGeneratorUtil.indent(childIndent, sb);
 		sb.append("call SetLocalStoreUnitHandle(" + jassTextGenerator.getTriggerLocalStore()
 				+ ", AB_LOCAL_STORE_KEY_ENUMUNIT + I2S(" + jassTextGenerator.getCastId() + "), " + "GroupGetUnitAt("
 				+ loopIndexVarName + ")" + ")");
@@ -73,7 +74,7 @@ public class ABActionIterateUnitsInQueue implements ABAction {
 		}
 
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(childIndent, sb);
+		JassTextGeneratorUtil.indent(childIndent, sb);
 		sb.append("if ");
 		sb.append(jassTextGenerator.getUserDataExpr("AB_LOCAL_STORE_KEY_BREAK", JassTextGeneratorType.Boolean));
 		sb.append(" then");
@@ -81,22 +82,22 @@ public class ABActionIterateUnitsInQueue implements ABAction {
 
 		final int breakBranchIndent = childIndent + 1;
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(breakBranchIndent, sb);
+		JassTextGeneratorUtil.indent(breakBranchIndent, sb);
 		sb.append("call FlushChildLocalStore(" + jassTextGenerator.getTriggerLocalStore()
 				+ ", AB_LOCAL_STORE_KEY_BREAK)");
 		jassTextGenerator.println(sb.toString());
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(breakBranchIndent, sb);
+		JassTextGeneratorUtil.indent(breakBranchIndent, sb);
 		sb.append("exitwhen true // break");
 		jassTextGenerator.println(sb.toString());
 
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(childIndent, sb);
+		JassTextGeneratorUtil.indent(childIndent, sb);
 		sb.append("endif");
 		jassTextGenerator.println(sb.toString());
 
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(childIndent, sb);
+		JassTextGeneratorUtil.indent(childIndent, sb);
 		sb.append("set ");
 		sb.append(loopIndexVarName);
 		sb.append(" = ");
@@ -105,12 +106,12 @@ public class ABActionIterateUnitsInQueue implements ABAction {
 		jassTextGenerator.println(sb.toString());
 
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(indent, sb);
+		JassTextGeneratorUtil.indent(indent, sb);
 		sb.append("endloop");
 		jassTextGenerator.println(sb.toString());
 
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(indent, sb);
+		JassTextGeneratorUtil.indent(indent, sb);
 		sb.append("call FlushChildLocalStore(" + jassTextGenerator.getTriggerLocalStore()
 				+ ", AB_LOCAL_STORE_KEY_ENUMUNIT + I2S(" + jassTextGenerator.getCastId() + "))");
 		jassTextGenerator.println(sb.toString());

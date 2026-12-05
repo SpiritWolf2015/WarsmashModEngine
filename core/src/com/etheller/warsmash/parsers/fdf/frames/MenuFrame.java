@@ -17,7 +17,7 @@ import com.etheller.warsmash.parsers.fdf.datamodel.TextJustify;
 public class MenuFrame extends AbstractUIFrame {
 
 	private UIFrame controlBackdrop;
-	private MenuClickListener onClick;
+	private MenuFrameMenuClickListener onClick;
 	private final List<MenuItem> menuItems;
 	private float itemHeight;
 	private float border;
@@ -67,13 +67,11 @@ public class MenuFrame extends AbstractUIFrame {
 		}
 	}
 
-	public void setOnClick(final MenuClickListener onClick) {
+	public void setOnClick(final MenuFrameMenuClickListener onClick) {
 		this.onClick = onClick;
 	}
 
-	public interface MenuClickListener {
-		void onClick(int button, int menuItemIndex);
-	}
+
 
 	public void add(final MenuItem menuItem) {
 		this.menuItems.add(menuItem);

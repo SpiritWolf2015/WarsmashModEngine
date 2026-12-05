@@ -4,9 +4,9 @@ import java.awt.image.BufferedImage;
 import java.util.EnumSet;
 
 import com.badlogic.gdx.math.Vector3;
-import com.etheller.warsmash.units.manager.MutableObjectData.WorldEditorDataType;
+import com.etheller.warsmash.units.manager.MutableObjectDataWorldEditorDataType;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxModel;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.SecondaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.SecondaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.UnitSoundset;
 
 public class RenderUnitType implements RenderWidgetType {
@@ -167,7 +167,7 @@ public class RenderUnitType implements RenderWidgetType {
 	}
 
 	@Override
-	public WorldEditorDataType getType() {
-		return WorldEditorDataType.UNITS;
+	public MutableObjectDataWorldEditorDataType getType() {
+		return MutableObjectDataWorldEditorDataType.UNITS;
 	}
 }

@@ -4,8 +4,9 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.ne
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.CAbilitySpell;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.definitions.impl.CAbilityTypeDefinitionSpellBase;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.definitions.impl.AbilityConstructor;
 
-public class CAbilityDataFactory_CAbilityFactory implements CAbilityTypeDefinitionSpellBase.AbilityConstructor {
+public class CAbilityDataFactory_CAbilityFactory implements AbilityConstructor {
 	@Override
 	public CAbilitySpell create(final int handleId, final War3ID alias) {
 		return new CAbilityFactory(handleId, alias, alias);

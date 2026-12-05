@@ -106,7 +106,7 @@ public class LocalIndexFile {
 	}
 
 	public IndexEntry getEntry(final byte[] key) {
-		for (final LocalIndexFile.IndexEntry indexEntry : entries) {
+		for (final IndexEntry indexEntry : entries) {
 			if (ReteraCASCUtils.arraysEquals(indexEntry.key, 0, entryKeyLength, key, 0, entryKeyLength)) {
 				return indexEntry;
 			}
@@ -131,41 +131,5 @@ public class LocalIndexFile {
 		return (int) (dataOffset >>> dataFileSizeBits);
 	}
 
-	public static class IndexEntry {
-		private byte[] key;
-		private long dataOffset;
-		private long fileSize;
 
-		@Override
-		public String toString() {
-			final StringBuilder builder = new StringBuilder();
-			builder.append("IndexEntry{key=0x");
-			Hex.stringBufferAppendHex(builder, key);
-			builder.append(", dataOffset=");
-			builder.append(dataOffset);
-			builder.append(", fileSize=");
-			builder.append(fileSize);
-			builder.append("}");
-
-			return builder.toString();
-		}
-
-		public long getDataOffset() {
-			return dataOffset;
-		}
-
-		public long getFileSize() {
-			return fileSize;
-		}
-
-		public String getKeyString() {
-			final StringBuilder builder = new StringBuilder();
-			Hex.stringBufferAppendHex(builder, key);
-			return builder.toString();
-		}
-
-		public boolean compareKey(final byte[] otherKey) {
-			return ReteraCASCUtils.arraysEquals(key, 0, key.length, otherKey, 0, key.length);
-		}
-	}
 }

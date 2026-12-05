@@ -1,4 +1,5 @@
 package com.etheller.warsmash.desktop.editor.mdx.ui;
+import com.etheller.warsmash.desktop.editor.mdx.listeners.YseraGUIListenerYseraGUINotifier;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -31,7 +32,7 @@ public class YseraPanel extends JPanel {
 	private static final Quaternion IDENTITY = new Quaternion();
 	final WarsmashPreviewApplication warsmashPreviewApplication;
 	final JFileChooser userFileChooser = new JFileChooser();
-	final YseraGUIListener.YseraGUINotifier notifier = new YseraGUIListener.YseraGUINotifier();
+	final YseraGUIListenerYseraGUINotifier notifier = new YseraGUIListenerYseraGUINotifier();
 
 	MdlxModel model;
 
@@ -80,88 +81,5 @@ public class YseraPanel extends JPanel {
 		return jMenuBar;
 	}
 
-	private static final class CameraMouseHandler implements InputProcessor {
-		private int lastX, lastY;
-		private final Vector3 screenDimension = new Vector3();
-		private int button;
-		private final WarsmashPreviewApplication warsmashPreviewApplication;
 
-		public CameraMouseHandler(final WarsmashPreviewApplication warsmashPreviewApplication) {
-			this.warsmashPreviewApplication = warsmashPreviewApplication;
-		}
-
-		@Override
-		public boolean keyDown(final int keycode) {
-			// TODO Auto-generated method stub
-			return false;
-		}
-
-		@Override
-		public boolean keyUp(final int keycode) {
-			// TODO Auto-generated method stub
-			return false;
-		}
-
-		@Override
-		public boolean keyTyped(final char character) {
-			// TODO Auto-generated method stub
-			return false;
-		}
-
-		@Override
-		public boolean touchDown(final int screenX, final int screenY, final int pointer, final int button) {
-			this.lastX = screenX;
-			this.lastY = screenY;
-			this.button = button;
-			return false;
-		}
-
-		@Override
-		public boolean touchUp(final int screenX, final int screenY, final int pointer, final int button) {
-			// TODO Auto-generated method stub
-			return false;
-		}
-
-		@Override
-		public boolean touchDragged(final int screenX, final int screenY, final int pointer) {
-			final int newX = screenX;
-			final int newY = screenY;
-			final int dx = newX - this.lastX;
-			final int dy = newY - this.lastY;
-			final PortraitCameraManager cameraManager = this.warsmashPreviewApplication.getCameraManager();
-			if (this.button == Input.Buttons.RIGHT) {
-				this.screenDimension.set(-1, 0, 0);
-				this.screenDimension.unrotate(cameraManager.camera.viewProjectionMatrix);
-				cameraManager.target.add(this.screenDimension.nor().scl(dx * 5));
-				this.screenDimension.set(0, 1, 0);
-				this.screenDimension.unrotate(cameraManager.camera.viewProjectionMatrix);
-				cameraManager.target.add(this.screenDimension.nor().scl(dy * 5));
-			}
-			else if (this.button == Input.Buttons.LEFT) {
-				cameraManager.horizontalAngle -= Math.toRadians(dx);
-				cameraManager.verticalAngle -= Math.toRadians(dy);
-			}
-			this.lastX = newX;
-			this.lastY = newY;
-			return false;
-		}
-
-		@Override
-		public boolean mouseMoved(final int screenX, final int screenY) {
-			// TODO Auto-generated method stub
-			return false;
-		}
-
-		@Override
-		public boolean scrolled(final float amountX, final float amountY) {
-			final PortraitCameraManager cameraManager = this.warsmashPreviewApplication.getCameraManager();
-			cameraManager.distance += amountY * 100;
-			return false;
-		}
-
-		@Override
-		public boolean touchCancelled(final int screenX, final int screenY, final int pointer, final int button) {
-			return false;
-		}
-	}
 }

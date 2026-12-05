@@ -59,26 +59,7 @@ public class CRegionManager {
 		}
 	}
 
-	private static final class RegionChecker implements QuadtreeIntersector<CRegion> {
-		private CRegionEnumFunction delegate;
-		private boolean includesComplex = false;
 
-		public RegionChecker reset(final CRegionEnumFunction delegate) {
-			this.delegate = delegate;
-			return this;
-		}
-
-		@Override
-		public boolean onIntersect(final CRegion intersectingObject) {
-			if (intersectingObject.isComplexRegion()) {
-				this.includesComplex = true;
-				// handle this type of region differently
-				return false;
-			}
-			return this.delegate.call(intersectingObject);
-		}
-
-	}
 
 	public void addComplexRegionCells(final CRegion region, final Rectangle currentBounds) {
 		final int minX = this.pathingGrid.getCellX(currentBounds.x);

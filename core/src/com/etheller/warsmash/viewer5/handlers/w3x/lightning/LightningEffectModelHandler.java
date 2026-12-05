@@ -31,10 +31,5 @@ public class LightningEffectModelHandler extends ModelHandler {
 				params.getPathSolver(), params.getFetchUrl());
 	}
 
-	public static final class Shaders {
-		private Shaders() {
-		}
 
-		public static ShaderProgram simple;
-	}
 }

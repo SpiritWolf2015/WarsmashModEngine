@@ -232,11 +232,5 @@ public class EditBoxFrame extends AbstractRenderableFrame implements FocusableFr
 		this.filter = new EditBoxFrameAnon203(this);
 	}
 
-	public static interface CharacterFilter {
-		boolean allow(char character);
 
-		CharacterFilter DEFAULT = new EditBoxFrameAnon202();
-
-		CharacterFilter ACCOUNT = new EditBoxFrameAnon201();
-	}
 }

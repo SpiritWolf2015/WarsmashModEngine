@@ -190,8 +190,5 @@ public class CItemData {
 		return itemsOfClass.get(seededRandom.nextInt(itemsOfClass.size()));
 	}
 
-	private static final class RandomItemSet {
-		private final List<War3ID> unclassifiedItems = new ArrayList<>();
-		private final Map<CItemTypeJass, List<War3ID>> classificationToItems = new HashMap<>();
-	}
+
 }

@@ -10,7 +10,7 @@ import com.etheller.warsmash.datasources.DataSource;
 import com.etheller.warsmash.parsers.fdf.GameUI;
 import com.etheller.warsmash.parsers.fdf.frames.ListBoxFrame;
 import com.etheller.warsmash.parsers.fdf.frames.SimpleFrame;
-import com.etheller.warsmash.parsers.fdf.frames.ListBoxFrame.ListBoxSelelectionListener;
+import com.etheller.warsmash.parsers.fdf.frames.ListBoxFrameListBoxSelelectionListener;
 import com.etheller.warsmash.util.ListItemEnum;
 
 public class MapListContainer {
@@ -39,7 +39,7 @@ public class MapListContainer {
 		this.mapListContainer.add(this.mapListBox);
 	}
 
-	public void addSelectionListener(final ListBoxSelelectionListener listener) {
+	public void addSelectionListener(final ListBoxFrameListBoxSelelectionListener listener) {
 		this.mapListBox.setSelectionListener(listener);
 	}
 

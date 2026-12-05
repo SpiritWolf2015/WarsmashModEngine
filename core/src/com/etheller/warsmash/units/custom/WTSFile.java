@@ -20,11 +20,7 @@ public class WTSFile implements WTS {
 	private final InputStream source;
 	private final Map<Integer, String> trigStrings = new Hashtable<>();
 
-	private static enum ParseState {
-		NEXT_TRIGSTR,
-		START_OF_DATA,
-		END_OF_DATA;
-	}
+
 
 	private void parse() throws IOException {
 		final BufferedReader sourceReader = new BufferedReader(

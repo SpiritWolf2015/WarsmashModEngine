@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.environment;
+import com.etheller.warsmash.viewer5.handlers.w3x.UberSplat;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -38,7 +39,7 @@ import com.etheller.warsmash.parsers.w3x.wpm.War3MapWpm;
 import com.etheller.warsmash.units.DataTable;
 import com.etheller.warsmash.units.Element;
 import com.etheller.warsmash.util.ImageUtils;
-import com.etheller.warsmash.util.ImageUtils.AnyExtensionImage;
+import com.etheller.warsmash.util.AnyExtensionImage;
 import com.etheller.warsmash.util.RenderMathUtils;
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.util.WorldEditStrings;
@@ -51,7 +52,7 @@ import com.etheller.warsmash.viewer5.gl.Extensions;
 import com.etheller.warsmash.viewer5.gl.WebGL;
 import com.etheller.warsmash.viewer5.handlers.w3x.DynamicShadowManager;
 import com.etheller.warsmash.viewer5.handlers.w3x.SplatModel;
-import com.etheller.warsmash.viewer5.handlers.w3x.SplatModel.SplatMover;
+import com.etheller.warsmash.viewer5.handlers.w3x.SplatMover;
 import com.etheller.warsmash.viewer5.handlers.w3x.Variations;
 import com.etheller.warsmash.viewer5.handlers.w3x.W3xSceneLightManager;
 import com.etheller.warsmash.viewer5.handlers.w3x.W3xShaders;
@@ -416,11 +417,11 @@ public class Terrain {
 
 		updateGroundHeights(new Rectangle(0, 0, width - 1, height - 1));
 
-		this.groundShader = webGL.createShaderProgram(TerrainShaders.Terrain.vert(), TerrainShaders.Terrain.frag);
-		this.cliffShader = webGL.createShaderProgram(TerrainShaders.Cliffs.vert(), TerrainShaders.Cliffs.frag);
-		this.waterShader = webGL.createShaderProgram(TerrainShaders.Water.vert(), TerrainShaders.Water.frag);
+		this.groundShader = webGL.createShaderProgram(TerrainShadersTerrain.vert(), TerrainShadersTerrain.frag);
+		this.cliffShader = webGL.createShaderProgram(Cliffs.vert(), Cliffs.frag);
+		this.waterShader = webGL.createShaderProgram(Water.vert(), Water.frag);
 
-		this.uberSplatShader = webGL.createShaderProgram(W3xShaders.UberSplat.vert(), W3xShaders.UberSplat.frag);
+		this.uberSplatShader = webGL.createShaderProgram(UberSplat.vert(), UberSplat.frag);
 
 		// TODO collision bodies (?)
 
@@ -1419,23 +1420,7 @@ public class Terrain {
 	private final Rectangle entireMapRectangle;
 	private final float[] defaultCameraBounds;
 
-	private static final class UnloadedTexture {
-		private final int width;
-		private final int height;
-		private final Buffer data;
-		private final String cliffModelDir;
-		private final String rampModelDir;
 
-		public UnloadedTexture(final int width, final int height, final Buffer data, final String cliffModelDir,
-				final String rampModelDir) {
-			this.width = width;
-			this.height = height;
-			this.data = data;
-			this.cliffModelDir = cliffModelDir;
-			this.rampModelDir = rampModelDir;
-		}
-
-	}
 
 	public float getGroundHeight(final float x, final float y) {
 		final float userCellSpaceX = (x - this.centerOffset[0]) / 128.0f;
@@ -1526,12 +1511,7 @@ public class Terrain {
 		return this.waterHeightOffset * 128.0f;
 	}
 
-	public static final class Splat {
-		public List<float[]> locations = new ArrayList<>();
-		public List<Consumer<SplatMover>> unitMapping = new ArrayList<>();
-		public float opacity = 1;
-		public boolean aboveWater = false;
-	}
+
 
 	public void loadSplats() throws IOException {
 		for (final Map.Entry<String, Splat> entry : this.splats.entrySet()) {
@@ -1584,87 +1564,9 @@ public class Terrain {
 		return splatModel.add(x, y, x2, y2, zDepthUpward, this.centerOffset);
 	}
 
-	public static final class SoftwareGroundMesh {
-		public final float[] vertices;
-		public final int[] indices;
 
-		private SoftwareGroundMesh(final float[] groundHeights, final float[] groundCornerHeights,
-				final float[] centerOffset, final int columns, final int rows) {
-			this.vertices = new float[(columns - 1) * (rows - 1) * Shapes.INSTANCE.quadVertices.length * 3];
-			this.indices = new int[(columns - 1) * (rows - 1) * Shapes.INSTANCE.quadIndices.length * 3];
-			for (int y = 0; y < (rows - 1); y++) {
-				for (int x = 0; x < (columns - 1); x++) {
-					final int instanceId = (y * (columns - 1)) + x;
-					for (int vertexId = 0; vertexId < Shapes.INSTANCE.quadVertices.length; vertexId++) {
-						final float vPositionX = Shapes.INSTANCE.quadVertices[vertexId][0];
-						final float vPositionY = Shapes.INSTANCE.quadVertices[vertexId][1];
-						final int groundCornerHeightIndex = (int) (((vPositionY + y) * columns) + (vPositionX + x));
-						final float height = groundCornerHeights[groundCornerHeightIndex];
-						this.vertices[(instanceId * 4 * 3) + (vertexId * 3)] = ((vPositionX + x) * 128f)
-								+ centerOffset[0];
-						this.vertices[(instanceId * 4 * 3) + (vertexId * 3) + 1] = ((vPositionY + y) * 128f)
-								+ centerOffset[1];
-						this.vertices[(instanceId * 4 * 3) + (vertexId * 3) + 2] = height * 128f;
-					}
-					for (int triangle = 0; triangle < Shapes.INSTANCE.quadIndices.length; triangle++) {
-						for (int vertexId = 0; vertexId < Shapes.INSTANCE.quadIndices[triangle].length; vertexId++) {
-							final int vertexIndex = Shapes.INSTANCE.quadIndices[triangle][vertexId];
-							final int indexValue = vertexIndex + (instanceId * 4);
-							if ((indexValue * 3) >= this.vertices.length) {
-								throw new IllegalStateException();
-							}
-							this.indices[(instanceId * 2 * 3) + (triangle * 3) + vertexId] = indexValue;
-						}
-					}
-				}
-			}
-		}
-	}
 
-	public static final class SoftwareWaterAndGroundMesh {
-		public final float[] vertices;
-		public final int[] indices;
 
-		private SoftwareWaterAndGroundMesh(final float waterHeightOffset, final float[] groundCornerHeights,
-				final float[] waterHeights, final byte[] waterExistsData, final float[] centerOffset, final int columns,
-				final int rows) {
-			this.vertices = new float[(columns - 1) * (rows - 1) * Shapes.INSTANCE.quadVertices.length * 3];
-			this.indices = new int[(columns - 1) * (rows - 1) * Shapes.INSTANCE.quadIndices.length * 3];
-			for (int y = 0; y < (rows - 1); y++) {
-				for (int x = 0; x < (columns - 1); x++) {
-					final int instanceId = (y * (columns - 1)) + x;
-					for (int vertexId = 0; vertexId < Shapes.INSTANCE.quadVertices.length; vertexId++) {
-						final float vPositionX = Shapes.INSTANCE.quadVertices[vertexId][0];
-						final float vPositionY = Shapes.INSTANCE.quadVertices[vertexId][1];
-						final int groundCornerHeightIndex = (int) (((vPositionY + y) * columns) + (vPositionX + x));
-						final float height;
-						if (waterExistsData[groundCornerHeightIndex] != 0) {
-							height = Math.max(groundCornerHeights[groundCornerHeightIndex],
-									waterHeights[groundCornerHeightIndex] + waterHeightOffset);
-						}
-						else {
-							height = groundCornerHeights[groundCornerHeightIndex];
-						}
-						this.vertices[(instanceId * 4 * 3) + (vertexId * 3)] = ((vPositionX + x) * 128f)
-								+ centerOffset[0];
-						this.vertices[(instanceId * 4 * 3) + (vertexId * 3) + 1] = ((vPositionY + y) * 128f)
-								+ centerOffset[1];
-						this.vertices[(instanceId * 4 * 3) + (vertexId * 3) + 2] = height * 128f;
-					}
-					for (int triangle = 0; triangle < Shapes.INSTANCE.quadIndices.length; triangle++) {
-						for (int vertexId = 0; vertexId < Shapes.INSTANCE.quadIndices[triangle].length; vertexId++) {
-							final int vertexIndex = Shapes.INSTANCE.quadIndices[triangle][vertexId];
-							final int indexValue = vertexIndex + (instanceId * 4);
-							if ((indexValue * 3) >= this.vertices.length) {
-								throw new IllegalStateException();
-							}
-							this.indices[(instanceId * 2 * 3) + (triangle * 3) + vertexId] = indexValue;
-						}
-					}
-				}
-			}
-		}
-	}
 
 	public boolean inPlayableArea(float x, float y) {
 		x = (x - this.centerOffset[0]) / 128.0f;

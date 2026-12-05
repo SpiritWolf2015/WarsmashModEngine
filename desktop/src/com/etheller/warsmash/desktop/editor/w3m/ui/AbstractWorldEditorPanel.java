@@ -104,16 +104,7 @@ public abstract class AbstractWorldEditorPanel extends JPanel {
 	protected abstract void createWindowSpecificToolbarButtons(WorldEditArt worldEditArt, DataTable worldEditorData,
 			JToolBar toolBar);
 
-	public static final class ToolbarButtonAction extends AbstractAction {
-		private ToolbarButtonAction(final String name, final Icon icon) {
-			super(name, icon);
-		}
 
-		@Override
-		public void actionPerformed(final ActionEvent e) {
-
-		}
-	}
 
 	public static JButton makeButton(final WorldEditArt worldEditArt, final DataTable worldEditorData,
 			final JToolBar toolBar, final String actionName, final String iconKey, final String tooltipKey) {

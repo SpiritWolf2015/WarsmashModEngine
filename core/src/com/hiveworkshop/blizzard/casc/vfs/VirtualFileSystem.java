@@ -33,159 +33,7 @@ public final class VirtualFileSystem {
 	 * <p>
 	 * Can be used to fetch the data of a file.
 	 */
-	public final class PathResult {
-		private final PathNode node;
-		private final byte[][] pathFragments;
 
-		/**
-		 * Internal constructor for path results.
-		 *
-		 * @param node          Resolved node.
-		 * @param pathFragments Path of resolved node.
-		 */
-		private PathResult(final PathNode node, final byte[][] pathFragments) {
-			this.node = node;
-			this.pathFragments = pathFragments;
-		}
-
-		/**
-		 * Returns true if this file completely exists in storage.
-		 * <p>
-		 * The virtual file system structure lists all files, even ones that may not be
-		 * in storage. Only files that are in storage can have their file buffer read.
-		 * <p>
-		 * If this result is not a file then it exists in storage as it has no storage
-		 * footprint.
-		 *
-		 * @return True if the file exists in storage.
-		 */
-		public boolean existsInStorage() {
-			boolean exists = true;
-
-			if (isFile()) {
-				final FileNode fileNode = (FileNode) node;
-				final int fileReferenceCount = fileNode.getFileReferenceCount();
-				for (int fileReferenceIndex = 0; fileReferenceIndex < fileReferenceCount; fileReferenceIndex += 1) {
-					final StorageReference fileReference = fileNode.getFileReference(fileReferenceIndex);
-					exists = exists && storage.hasBanks(fileReference.getEncodingKey());
-				}
-			}
-
-			return exists;
-		}
-
-		/**
-		 * Get the size of the file in bytes.
-		 * <p>
-		 * If this result is not a file a value of 0 is returned.
-		 *
-		 * @return File size in bytes.
-		 */
-		public long getFileSize() {
-			long size = 0L;
-
-			if (isFile()) {
-				final FileNode fileNode = (FileNode) node;
-				final int fileReferenceCount = fileNode.getFileReferenceCount();
-				for (int fileReferenceIndex = 0; fileReferenceIndex < fileReferenceCount; fileReferenceIndex += 1) {
-					final StorageReference fileReference = fileNode.getFileReference(fileReferenceIndex);
-					size = Math.max(size, fileReference.getOffset() + fileReference.getSize());
-				}
-			}
-
-			return size;
-		}
-
-		public String getPath() throws CharacterCodingException {
-			return convertPathFragments(pathFragments);
-		}
-
-		public byte[][] getPathFragments() {
-			return pathFragments;
-		}
-
-		public boolean isFile() {
-			return node instanceof FileNode;
-		}
-
-		/**
-		 * Returns if this path result represents a TVFS file node used by this file
-		 * system.
-		 * <p>
-		 * Such nodes logically act as folders in the file path but also contain file
-		 * data used by this file system. Such behaviour may be incompatible with
-		 * standard file systems which do not support both a folder and file at the same
-		 * path.
-		 * <p>
-		 * Results that are not files cannot be a TVFS file.
-		 *
-		 * @return If this node is a TVFS file used by this file system.
-		 */
-		public boolean isTVFS() {
-			if (!isFile()) {
-				return false;
-			}
-
-			final FileNode fileNode = (FileNode) node;
-			final StorageReference fileReference = fileNode.getFileReference(0);
-			return tvfsStorageReferences.containsKey(fileReference.getEncodingKey());
-		}
-
-		/**
-		 * Fully read this file into the specified destination buffer. If no buffer is
-		 * specified a new one will be allocated.
-		 * <p>
-		 * The specified buffer must have at least getFileSize bytes remaining.
-		 *
-		 * @param destBuffer Buffer to be written to.
-		 * @return Buffer that was written to.
-		 * @throws IOException      If an error occurs during reading.
-		 * @throws OutOfMemoryError If no buffer is specified and the file is too big
-		 *                          for a single buffer.
-		 */
-		public ByteBuffer readFile(ByteBuffer destBuffer) throws IOException {
-			if (!isFile()) {
-				throw new FileNotFoundException("result is not a file");
-			}
-
-			final long fileSize = getFileSize();
-			if (fileSize > Integer.MAX_VALUE) {
-				throw new OutOfMemoryError("file too big to process");
-			}
-
-			if (destBuffer == null) {
-				destBuffer = ByteBuffer.allocate((int) fileSize);
-			} else if (destBuffer.remaining() < fileSize) {
-				throw new BufferOverflowException();
-			}
-
-			final ByteBuffer fileBuffer = destBuffer.slice();
-
-			final FileNode fileNode = (FileNode) node;
-			final int fileReferenceCount = fileNode.getFileReferenceCount();
-			for (int fileReferenceIndex = 0; fileReferenceIndex < fileReferenceCount; fileReferenceIndex += 1) {
-				final StorageReference fileReference = fileNode.getFileReference(fileReferenceIndex);
-
-				final long logicalSize = fileReference.getSize();
-				if (logicalSize != fileReference.getActualSize()) {
-					throw new MalformedCASCStructureException("inconsistent size");
-				}
-				final long logicalOffset = fileReference.getOffset();
-
-				final BankStream bankStream = storage.getBanks(fileReference.getEncodingKey());
-				// TODO test if compressed and logical sizes match stored sizes.
-
-				fileBuffer.limit((int) (logicalOffset + logicalSize));
-				fileBuffer.position((int) logicalOffset);
-				while (bankStream.hasNextBank()) {
-					bankStream.getBank(fileBuffer);
-				}
-			}
-
-			destBuffer.position(destBuffer.position() + (int) fileSize);
-			return destBuffer;
-		}
-	}
 
 	/**
 	 * VFS storage reference key prefix.
@@ -337,7 +185,7 @@ public final class VirtualFileSystem {
 	/**
 	 * Local CASC storage. Used to retrieve file data.
 	 */
-	private final Storage storage;
+	 final Storage storage;
 
 	/**
 	 * Decoder used to load TVFS files in the TVFS tree.
@@ -361,7 +209,7 @@ public final class VirtualFileSystem {
 	 * Map of all TVFS files used by the TVFS file tree. Keys that are not in this
 	 * map are treated as leaf files rather than a nested TVFS file.
 	 */
-	private final TreeMap<Key, com.hiveworkshop.blizzard.casc.StorageReference> tvfsStorageReferences = new TreeMap<>();
+	 final TreeMap<Key, com.hiveworkshop.blizzard.casc.StorageReference> tvfsStorageReferences = new TreeMap<>();
 
 	/**
 	 * Construct a TVFS file system from a CASC local storage and build
@@ -430,8 +278,8 @@ public final class VirtualFileSystem {
 	 * @throws IOException If an exception is thrown when loading a TVFS file or
 	 *                     decoding path fragments into a path string.
 	 */
-	public List<PathResult> getAllFiles() throws IOException {
-		final ArrayList<PathResult> pathStringList = new ArrayList<PathResult>();
+	public List<VirtualFileSystemPathResult> getAllFiles() throws IOException {
+		final ArrayList<VirtualFileSystemPathResult> pathStringList = new ArrayList<VirtualFileSystemPathResult>();
 
 		final int rootCount = tvfsRoot.getRootNodeCount();
 		for (int rootIndex = 0; rootIndex < rootCount; rootIndex += 1) {
@@ -451,7 +299,7 @@ public final class VirtualFileSystem {
 	 * @param currentNode         The child node to process.
 	 * @throws IOException If an exception occurs when processing the node.
 	 */
-	private void recursiveFilePathRetrieve(final byte[][] parentPathFragments, final ArrayList<PathResult> resultList,
+	private void recursiveFilePathRetrieve(final byte[][] parentPathFragments, final ArrayList<VirtualFileSystemPathResult> resultList,
 			final PathNode currentNode) throws IOException {
 		byte[][] currentPathFragments = parentPathFragments;
 
@@ -517,7 +365,7 @@ public final class VirtualFileSystem {
 					}
 				}
 
-				resultList.add(new PathResult(currentNode, currentPathFragments));
+				resultList.add(new VirtualFileSystemPathResult(this, currentNode, currentPathFragments));
 			}
 		} else {
 			throw new IllegalArgumentException("unsupported node type");
@@ -632,7 +480,7 @@ public final class VirtualFileSystem {
 	 *                               fragments.
 	 *
 	 */
-	public PathResult resolvePath(final byte[][] pathFragments) throws IOException {
+	public VirtualFileSystemPathResult resolvePath(final byte[][] pathFragments) throws IOException {
 		if (pathFragments.length == 0) {
 			throw new IllegalArgumentException("pathFragments.length must be greater than 0");
 		}
@@ -646,7 +494,7 @@ public final class VirtualFileSystem {
 			throw new FileNotFoundException("path not in storage");
 		}
 
-		return new PathResult(result, pathFragments);
+		return new VirtualFileSystemPathResult(this, result, pathFragments);
 	}
 
 	/**

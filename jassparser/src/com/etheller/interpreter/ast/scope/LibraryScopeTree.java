@@ -83,32 +83,7 @@ public class LibraryScopeTree {
 		return last.namespace;
 	}
 
-	private static final class Node {
-		private final String namespace;
-		private final String fullyQualifiedPublicName;
-		private final List<String> prefixes;
 
-		public Node(final String namespace, final String fullyQualifiedPublicName) {
-			this.namespace = namespace;
-			this.fullyQualifiedPublicName = fullyQualifiedPublicName;
-			this.prefixes = new ArrayList<>();
-			// check for private
-			this.prefixes.add(getPrivatePrefix());
-			// check for public
-			this.prefixes.add(getPublicPrefix());
-		}
 
-		public String getPrivatePrefix() {
-			return this.fullyQualifiedPublicName + this.namespace.hashCode() + "__";
-		}
 
-		public String getPublicPrefix() {
-			return this.fullyQualifiedPublicName + "_";
-		}
-	}
-
-	public static interface ScopeTreeHandler<T> {
-		// return non-null to interrupt
-		public T identifier(String identifier);
-	}
 }

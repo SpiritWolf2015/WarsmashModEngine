@@ -6,7 +6,7 @@ import javax.swing.UIManager;
 import com.etheller.warsmash.desktop.DesktopLauncher;
 import com.etheller.warsmash.desktop.editor.mdx.ui.YseraFrame;
 import com.etheller.warsmash.units.DataTable;
-import com.etheller.warsmash.viewer5.handlers.mdx.MdxHandler.ShaderEnvironmentType;
+import com.etheller.warsmash.viewer5.handlers.mdx.ShaderEnvironmentType;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxViewer;
 
 public class MdxEditorMain {

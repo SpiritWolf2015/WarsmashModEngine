@@ -15,6 +15,6 @@ public class MdlxGenericObjectIterable implements Iterable<String> {
 
 	@Override
 	public Iterator<String> iterator() {
-		return new MdlxGenericObject.WrappedMdlTokenIterator(this.object.readAnimatedBlock(this.stream), this.object, this.stream);
+		return new WrappedMdlTokenIterator(this.object.readAnimatedBlock(this.stream), this.object, this.stream);
 	}
 }

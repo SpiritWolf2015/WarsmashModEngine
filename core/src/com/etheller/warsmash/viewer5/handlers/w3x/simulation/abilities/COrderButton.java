@@ -118,15 +118,5 @@ public class COrderButton extends CExtensibleHandleAbstract {
 		this.autoCastActive = autoCastActive;
 	}
 
-	public static enum JassOrderButtonType {
-		INSTANT_NO_TARGET,
-		UNIT_TARGET,
-		POINT_TARGET,
-		UNIT_OR_POINT_TARGET,
-		INSTANT_NO_TARGET_NO_INTERRUPT,
-		PASSIVE,
-		MENU;
 
-		public static JassOrderButtonType[] VALUES = values();
-	}
 }

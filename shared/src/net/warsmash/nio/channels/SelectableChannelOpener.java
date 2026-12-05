@@ -28,12 +28,12 @@ public class SelectableChannelOpener implements ChannelOpener {
 	private static final Logger LOGGER = LogManager.getLogger(SelectableChannelOpener.class);
 
 
-	private Selector selector;
-	private int openChannelCount;
+	 Selector selector;
+	 int openChannelCount;
 	private final ChannelListener channelListener;
 
 	public SelectableChannelOpener() {
-		this.channelListener = new ClosedChannelListenerImpl();
+		this.channelListener = new SelectableChannelOpenerClosedChannelListenerImpl(this);
 	}
 
 	private void ensureSelectorOpen() throws IOException {
@@ -134,24 +134,5 @@ public class SelectableChannelOpener implements ChannelOpener {
 		}
 	}
 
-	private final class ClosedChannelListenerImpl implements ChannelListener {
-		@Override
-		public void channelClosed() {
-			SelectableChannelOpener.this.openChannelCount--;
-			if (SelectableChannelOpener.this.openChannelCount == 0) {
-				try {
-					SelectableChannelOpener.this.selector.close();
-				}
-				catch (final IOException e) {
-					throw new RuntimeException(e);
-				}
-				SelectableChannelOpener.this.selector = null;
-			}
-		}
 
-		@Override
-		public void channelOpened() {
-			SelectableChannelOpener.this.openChannelCount++;
-		}
-	}
 }

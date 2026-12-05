@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import com.etheller.warsmash.viewer5.handlers.EmitterObject;
-import com.etheller.warsmash.viewer5.handlers.mdx.MdxHandler.ShaderEnvironmentType;
+import com.etheller.warsmash.viewer5.handlers.mdx.ShaderEnvironmentType;
 
 public class SetupGroupsAnon901 implements Comparator {
 

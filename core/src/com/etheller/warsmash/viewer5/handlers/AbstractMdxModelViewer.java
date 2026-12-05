@@ -5,7 +5,7 @@ import com.etheller.warsmash.util.StringBundle;
 import com.etheller.warsmash.viewer5.CanvasProvider;
 import com.etheller.warsmash.viewer5.ModelViewer;
 import com.etheller.warsmash.viewer5.PathSolver;
-import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer.SolverParams;
+import com.etheller.warsmash.viewer5.handlers.w3x.SolverParams;
 
 public abstract class AbstractMdxModelViewer extends ModelViewer {
 	public PathSolver wc3PathSolver = PathSolver.DEFAULT;

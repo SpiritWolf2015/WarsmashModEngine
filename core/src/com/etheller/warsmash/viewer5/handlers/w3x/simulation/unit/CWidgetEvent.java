@@ -49,34 +49,5 @@ public class CWidgetEvent extends RemovableTriggerEvent {
 				this.trigger, scope, scope);
 	}
 
-	private static final class ScopeBuilder implements AbilityTargetVisitor<CommonTriggerExecutionScope> {
-		public static final ScopeBuilder INSTANCE = new ScopeBuilder();
-		private TriggerExecutionScope parentScope;
 
-		public ScopeBuilder reset(final TriggerExecutionScope parentScope) {
-			this.parentScope = parentScope;
-			return this;
-		}
-
-		@Override
-		public CommonTriggerExecutionScope accept(final AbilityPointTarget target) {
-			throw new IllegalStateException("what?");
-		}
-
-		@Override
-		public CommonTriggerExecutionScope accept(final CUnit target) {
-			return CommonTriggerExecutionScope.filterScope(this.parentScope, target);
-		}
-
-		@Override
-		public CommonTriggerExecutionScope accept(final CDestructable target) {
-			return CommonTriggerExecutionScope.filterScope(this.parentScope, target);
-		}
-
-		@Override
-		public CommonTriggerExecutionScope accept(final CItem target) {
-			return CommonTriggerExecutionScope.filterScope(this.parentScope, target);
-		}
-
-	}
 }

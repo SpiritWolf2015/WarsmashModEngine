@@ -338,7 +338,7 @@ public class MdxComplexInstance extends ModelInstance {
 			// Incoming messy code for optimizations!
 			if (nodeVisible) {
 				boolean wasDirty = false;
-				final GenericObject.Variants variants = genericObject.variants;
+				final GenericObjectVariants variants = genericObject.variants;
 				final Vector3 localLocation = node.localLocation;
 				final Quaternion localRotation = node.localRotation;
 				final Quaternion overrideWorldRotation = node.overrideWorldRotation;

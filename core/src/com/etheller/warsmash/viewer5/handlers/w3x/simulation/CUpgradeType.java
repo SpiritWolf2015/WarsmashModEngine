@@ -116,23 +116,7 @@ public class CUpgradeType {
 		return lumberBase + (lumberIncrement * unlockedCount);
 	}
 
-	public static final class UpgradeLevel {
-		private final String name;
-		private final List<CUnitTypeRequirement> requirements;
 
-		public UpgradeLevel(String name, List<CUnitTypeRequirement> requirements) {
-			this.name = name;
-			this.requirements = requirements;
-		}
-
-		public String getName() {
-			return name;
-		}
-
-		public List<CUnitTypeRequirement> getRequirements() {
-			return requirements;
-		}
-	}
 
 	public void apply(CSimulation simulation, CUnit unit, int i) {
 		for (CUpgradeEffect upgradeEffect : getUpgradeEffects()) {

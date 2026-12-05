@@ -19,7 +19,7 @@ public class Geoset {
 	public int vertices;
 	public int elements;
 	public GeosetAnimation geosetAnimation;
-	public Variants variants;
+	public GeosetVariants variants;
 	public boolean hasAlphaAnim;
 	public boolean hasColorAnim;
 	public boolean hasObjectAnim;
@@ -55,7 +55,7 @@ public class Geoset {
 			}
 		}
 
-		final Variants variants = new Variants(model.getSequences().size());
+		final GeosetVariants variants = new GeosetVariants(model.getSequences().size());
 
 		final GeosetAnimation geosetAnimation = this.geosetAnimation;
 		boolean hasAlphaAnim = false;
@@ -157,16 +157,5 @@ public class Geoset {
 		shader.setVertexAttribute("a_weights", 4, GL20.GL_UNSIGNED_BYTE, true, 8, this.skinOffset + 4);
 	}
 
-	private static final class Variants {
-		private final boolean[] alpha;
-		private final boolean[] color;
-		private final boolean[] object;
 
-		public Variants(final int size) {
-			this.alpha = new boolean[size];
-			this.color = new boolean[size];
-			this.object = new boolean[size];
-		}
-
-	}
 }

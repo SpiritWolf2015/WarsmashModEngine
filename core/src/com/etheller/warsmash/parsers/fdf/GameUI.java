@@ -53,7 +53,7 @@ import com.etheller.warsmash.parsers.fdf.frames.GlueButtonFrame;
 import com.etheller.warsmash.parsers.fdf.frames.GlueTextButtonFrame;
 import com.etheller.warsmash.parsers.fdf.frames.ListBoxFrame;
 import com.etheller.warsmash.parsers.fdf.frames.MenuFrame;
-import com.etheller.warsmash.parsers.fdf.frames.MenuFrame.MenuClickListener;
+import com.etheller.warsmash.parsers.fdf.frames.MenuFrameMenuClickListener;
 import com.etheller.warsmash.parsers.fdf.frames.PopupMenuFrame;
 import com.etheller.warsmash.parsers.fdf.frames.ScrollBarFrame;
 import com.etheller.warsmash.parsers.fdf.frames.SetPoint;
@@ -78,7 +78,7 @@ import com.etheller.warsmash.viewer5.handlers.AbstractMdxModelViewer;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxModel;
 import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.command.FocusableFrame;
-import com.hiveworkshop.rms.parsers.mdlx.MdlxLayer.FilterMode;
+import com.hiveworkshop.rms.parsers.mdlx.MdlxLayerFilterMode2;
 
 public final class GameUI extends AbstractUIFrame implements UIFrame {
 	private static final Logger LOGGER = LogManager.getLogger(GameUI.class);
@@ -331,7 +331,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 	}
 
 	public TextureFrame createTextureFrame(final String name, final UIFrame parent, final boolean decorateFileNames,
-			final Vector4Definition texCoord, final FilterMode filterMode) {
+			final Vector4Definition texCoord, final MdlxLayerFilterMode2 filterMode) {
 		final FilterModeTextureFrame textureFrame = new FilterModeTextureFrame(name, parent, decorateFileNames,
 				texCoord);
 		textureFrame.setFilterMode(filterMode);
@@ -1358,10 +1358,10 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 											parent, inDecorateFileNames || frameDefinition.has("DecorateFileNames"), null);
 									textureFrame.setTexture(highlightAlphaFile, this);
 									if ("ADD".equals(highlightAlphaMode)) {
-										textureFrame.setFilterMode(FilterMode.ADDALPHA);
+										textureFrame.setFilterMode(MdlxLayerFilterMode2.ADDALPHA);
 									}
 									else if ("BLEND".equals(highlightAlphaMode)) {
-										textureFrame.setFilterMode(FilterMode.BLEND);
+										textureFrame.setFilterMode(MdlxLayerFilterMode2.BLEND);
 									}
 									return textureFrame;
 								}
@@ -1486,7 +1486,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 								if ((alphaMode != null) && alphaMode.equals("ADD")) {
 									final FilterModeTextureFrame filterModeTextureFrame = new FilterModeTextureFrame(
 											frameDefinition.getName(), parent, decorateFileNames, texCoord);
-									filterModeTextureFrame.setFilterMode(FilterMode.ADDALPHA);
+									filterModeTextureFrame.setFilterMode(MdlxLayerFilterMode2.ADDALPHA);
 									textureFrame = filterModeTextureFrame;
 								}
 								else {

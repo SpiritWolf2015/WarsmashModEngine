@@ -1,6 +1,6 @@
 package com.etheller.interpreter.ast.scope;
 
-import com.etheller.interpreter.ast.scope.LibraryScopeTree.ScopeTreeHandler;
+import com.etheller.interpreter.ast.scope.ScopeTreeHandler;
 import com.etheller.interpreter.ast.value.JassType;
 
 public class GlobalScopeTypeLookup implements ScopeTreeHandler<JassType> {

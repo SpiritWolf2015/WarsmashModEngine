@@ -291,7 +291,7 @@ public abstract class OpenALMusic implements Music {
 
 	/**
 	 * By default, does just the same as reset(). Used to add special behaviour in
-	 * Ogg.Music.
+	 * OggMusic.
 	 */
 	protected void loop() {
 		reset();

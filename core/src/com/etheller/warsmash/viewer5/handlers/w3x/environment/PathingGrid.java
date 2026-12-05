@@ -32,10 +32,10 @@ public class PathingGrid {
 	}
 
 	private final short[] pathingGrid;
-	private final short[] dynamicPathingOverlay; // for buildings and trees
+	 final short[] dynamicPathingOverlay; // for buildings and trees
 	private final int[] pathingGridSizes;
 	private final float[] centerOffset;
-	private final List<RemovablePathingMapInstance> dynamicPathingInstances;
+	 final List<PathingGridRemovablePathingMapInstance> dynamicPathingInstances;
 
 	public PathingGrid(final War3MapWpm terrainPathing, final float[] centerOffset) {
 		this.centerOffset = centerOffset;
@@ -48,7 +48,7 @@ public class PathingGrid {
 	// this blit function is basically copied from HiveWE, maybe remember to mention
 	// that in credits as well:
 	// https://github.com/stijnherfst/HiveWE/blob/master/Base/PathingMap.cpp
-	private void blitPathingOverlayTexture(final float positionX, final float positionY, final int rotationInput,
+	 void blitPathingOverlayTexture(final float positionX, final float positionY, final int rotationInput,
 			final BufferedImage pathingTextureTga, boolean blocksVision) {
 		final int rotation = (rotationInput + 450) % 360;
 		final int divW = ((rotation % 180) != 0) ? pathingTextureTga.getHeight() : pathingTextureTga.getWidth();
@@ -202,18 +202,18 @@ public class PathingGrid {
 		return true;
 	}
 
-	public RemovablePathingMapInstance blitRemovablePathingOverlayTexture(final float positionX, final float positionY,
+	public PathingGridRemovablePathingMapInstance blitRemovablePathingOverlayTexture(final float positionX, final float positionY,
 			final int rotationInput, final BufferedImage pathingTextureTga) {
-		final RemovablePathingMapInstance removablePathingMapInstance = new RemovablePathingMapInstance(positionX,
+		final PathingGridRemovablePathingMapInstance removablePathingMapInstance = new PathingGridRemovablePathingMapInstance(this, positionX,
 				positionY, rotationInput, pathingTextureTga);
 		removablePathingMapInstance.blit();
 		this.dynamicPathingInstances.add(removablePathingMapInstance);
 		return removablePathingMapInstance;
 	}
 
-	public RemovablePathingMapInstance createRemovablePathingOverlayTexture(final float positionX,
+	public PathingGridRemovablePathingMapInstance createRemovablePathingOverlayTexture(final float positionX,
 			final float positionY, final int rotationInput, final BufferedImage pathingTextureTga) {
-		return new RemovablePathingMapInstance(positionX, positionY, rotationInput, pathingTextureTga);
+		return new PathingGridRemovablePathingMapInstance(this, positionX, positionY, rotationInput, pathingTextureTga);
 	}
 
 	public int getWidth() {
@@ -426,181 +426,11 @@ public class PathingGrid {
 		return isCellBlockVision(getCellX(x), getCellY(y));
 	}
 
-	public static final class PathingFlags {
-		public static short UNWALKABLE = 0x2;
-		public static short UNFLYABLE = 0x4;
-		public static short UNBUILDABLE = 0x8;
-		public static short BLOCKVISION = 0x10;
-		public static short BLIGHTED = 0x20;
-		public static short UNSWIMABLE = 0x40; // PROBABLY, didn't confirm this flag value is accurate
-		public static short BOUDNARY = 0xF0;
 
-		public static boolean isPathingFlag(final short pathingValue, final int flag) {
-			return (pathingValue & flag) != 0;
-		}
 
-		public static boolean isPathingFlag(final short pathingValue, final CBuildingPathingType pathingType) {
-						{
-				final Object _sw54 = pathingType;
-					if ((((Enum<?>) _sw54).name().equals("BLIGHTED"))) {
 
-										return PathingFlags.isPathingFlag(pathingValue, PathingFlags.BLIGHTED);
 
-					}
-					else if ((((Enum<?>) _sw54).name().equals("UNAMPH"))) {
 
-										return PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNWALKABLE)
-												&& PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNSWIMABLE);
 
-					}
-					else if ((((Enum<?>) _sw54).name().equals("UNBUILDABLE"))) {
 
-										return PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNBUILDABLE);
-
-					}
-					else if ((((Enum<?>) _sw54).name().equals("UNFLOAT"))) {
-
-										return PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNSWIMABLE);
-
-					}
-					else if ((((Enum<?>) _sw54).name().equals("UNFLYABLE"))) {
-
-										return PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNFLYABLE);
-
-					}
-					else if ((((Enum<?>) _sw54).name().equals("UNWALKABLE"))) {
-
-										return PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNWALKABLE);
-
-					}
-					else if ((((Enum<?>) _sw54).name().equals("BLOCKVISION"))) {
-
-										return PathingFlags.isPathingFlag(pathingValue, PathingFlags.BLOCKVISION);
-
-					}
-					else {
-
-										return false;
-
-					}
-			}
-		}
-
-		private PathingFlags() {
-		}
-	}
-
-	public static enum MovementType {
-		FOOT("foot") {
-			@Override
-			public boolean isPathable(final short pathingValue) {
-				return !PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNWALKABLE);
-			}
-		},
-		FOOT_NO_COLLISION("") {
-			@Override
-			public boolean isPathable(final short pathingValue) {
-				return !PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNWALKABLE);
-			}
-		},
-		HORSE("horse") {
-			@Override
-			public boolean isPathable(final short pathingValue) {
-				return !PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNWALKABLE);
-			}
-		},
-		FLY("fly") {
-			@Override
-			public boolean isPathable(final short pathingValue) {
-				return !PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNFLYABLE);
-			}
-		},
-		HOVER("hover") {
-			@Override
-			public boolean isPathable(final short pathingValue) {
-				return !PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNWALKABLE);
-			}
-		},
-		FLOAT("float") {
-			@Override
-			public boolean isPathable(final short pathingValue) {
-				return !PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNSWIMABLE);
-			}
-		},
-		AMPHIBIOUS("amph") {
-			@Override
-			public boolean isPathable(final short pathingValue) {
-				return !PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNWALKABLE)
-						|| !PathingFlags.isPathingFlag(pathingValue, PathingFlags.UNSWIMABLE);
-			}
-		},
-		DISABLED("") {
-			@Override
-			public boolean isPathable(final short pathingValue) {
-				return true;
-			}
-		};
-
-		private final String typeKey;
-
-		// TODO windwalk pathing type can walk through units but not through items
-
-		private MovementType(final String typeKey) {
-			this.typeKey = typeKey;
-		}
-
-		public abstract boolean isPathable(short pathingValue);
-	}
-
-	public static enum PathingType {
-		WALKABLE(PathingFlags.UNWALKABLE),
-		FLYABLE(PathingFlags.UNFLYABLE),
-		BUILDABLE(PathingFlags.UNBUILDABLE),
-		SWIMMABLE(PathingFlags.UNSWIMABLE);
-
-		private final int preventionFlag;
-
-		private PathingType(final int preventionFlag) {
-			this.preventionFlag = preventionFlag;
-		}
-	}
-
-	public final class RemovablePathingMapInstance {
-		private final float positionX;
-		private final float positionY;
-		private final int rotationInput;
-		private final BufferedImage pathingTextureTga;
-		private boolean blocksVision = false;
-
-		public RemovablePathingMapInstance(final float positionX, final float positionY, final int rotationInput,
-				final BufferedImage pathingTextureTga) {
-			this.positionX = positionX;
-			this.positionY = positionY;
-			this.rotationInput = rotationInput;
-			this.pathingTextureTga = pathingTextureTga;
-		}
-
-		private void blit() {
-			blitPathingOverlayTexture(this.positionX, this.positionY, this.rotationInput, this.pathingTextureTga,
-					this.blocksVision);
-		}
-
-		public void remove() {
-			PathingGrid.this.dynamicPathingInstances.remove(this);
-			Arrays.fill(PathingGrid.this.dynamicPathingOverlay, (short) 0);
-			for (final RemovablePathingMapInstance instance : PathingGrid.this.dynamicPathingInstances) {
-				instance.blit();
-			}
-		}
-
-		public void add() {
-			PathingGrid.this.dynamicPathingInstances.add(this);
-			blit();
-		}
-
-		public void setBlocksVision(boolean flag) {
-			this.blocksVision = flag;
-			blit();
-		}
-	}
 }

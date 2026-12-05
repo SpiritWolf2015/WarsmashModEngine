@@ -1,6 +1,6 @@
 package com.etheller.interpreter.ast.scope;
 
-import com.etheller.interpreter.ast.scope.LibraryScopeTree.ScopeTreeHandler;
+import com.etheller.interpreter.ast.scope.ScopeTreeHandler;
 
 public class GlobalScopeQualifiedPrimitiveType implements ScopeTreeHandler<String> {
 	private final GlobalScope globalScope;

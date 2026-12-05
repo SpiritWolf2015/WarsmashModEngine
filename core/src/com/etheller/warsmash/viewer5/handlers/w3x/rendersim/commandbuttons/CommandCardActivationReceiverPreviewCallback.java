@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.rendersim.commandbuttons;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.UpgradeLevel;
 
 import com.etheller.warsmash.parsers.fdf.datamodel.FrameTemplateEnvironment;
 import com.etheller.warsmash.util.War3ID;
@@ -67,7 +68,7 @@ public final class CommandCardActivationReceiverPreviewCallback implements Abili
 		else {
 			final CUpgradeType upgradeType = this.upgradeData.getType(type);
 			if (upgradeType != null) {
-				final CUpgradeType.UpgradeLevel upgradeLevel = upgradeType.getLevel(level - 1);
+				final UpgradeLevel upgradeLevel = upgradeType.getLevel(level - 1);
 				if (upgradeLevel != null) {
 					requirementString = upgradeLevel.getName();
 				}

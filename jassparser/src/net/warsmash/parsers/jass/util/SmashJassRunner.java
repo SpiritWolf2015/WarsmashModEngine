@@ -32,15 +32,7 @@ public class SmashJassRunner {
 
 	public static final boolean REPORT_SYNTAX_ERRORS = true;
 
-	static class SleepingData {
-		JassThread thread;
-		long wakeTime;
 
-		public SleepingData(final JassThread thread, final long wakeTime) {
-			this.thread = thread;
-			this.wakeTime = wakeTime;
-		}
-	}
 
 	public static void main(final String[] args) {
 		if (args.length < 1) {

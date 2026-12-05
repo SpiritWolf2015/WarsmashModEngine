@@ -9,11 +9,11 @@ import com.etheller.warsmash.parsers.fdf.datamodel.Vector4Definition;
 import com.etheller.warsmash.viewer5.Scene;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxGeoset;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxLayer;
-import com.hiveworkshop.rms.parsers.mdlx.MdlxLayer.FilterMode;
+import com.hiveworkshop.rms.parsers.mdlx.MdlxLayerFilterMode2;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxMaterial;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxModel;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxTexture;
-import com.hiveworkshop.rms.parsers.mdlx.MdlxTexture.WrapMode;
+import com.hiveworkshop.rms.parsers.mdlx.MdlxTextureWrapMode;
 
 public class SmartBackdropFrame extends SpriteFrame {
 	private final boolean decorateFileNames;
@@ -58,7 +58,7 @@ public class SmartBackdropFrame extends SpriteFrame {
 	private int generateMaterial(final MdlxModel model, final String path, final boolean wrap) {
 		final MdlxTexture edgeFileReference = new MdlxTexture();
 		if (wrap) {
-			edgeFileReference.setWrapMode(WrapMode.REPEAT_BOTH);
+			edgeFileReference.setWrapMode(MdlxTextureWrapMode.REPEAT_BOTH);
 		}
 		edgeFileReference.setPath(path);
 		final int textureId = model.getTextures().size();
@@ -66,7 +66,7 @@ public class SmartBackdropFrame extends SpriteFrame {
 		final MdlxMaterial edgeFileMaterial = new MdlxMaterial();
 		final MdlxLayer edgeFileMaterialLayer = new MdlxLayer();
 		edgeFileMaterialLayer.setAlpha(1.0f);
-		edgeFileMaterialLayer.setFilterMode(FilterMode.BLEND);
+		edgeFileMaterialLayer.setFilterMode(MdlxLayerFilterMode2.BLEND);
 		edgeFileMaterialLayer.setTextureId(textureId);
 		edgeFileMaterial.getLayers().add(edgeFileMaterialLayer);
 		final int materialId = model.getMaterials().size();

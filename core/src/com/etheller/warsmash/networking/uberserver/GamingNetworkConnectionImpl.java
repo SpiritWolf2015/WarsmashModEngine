@@ -14,7 +14,7 @@ import net.warsmash.uberserver.GamingNetwork;
 import net.warsmash.uberserver.GamingNetworkClientToServerWriter;
 import net.warsmash.uberserver.GamingNetworkConnection;
 import net.warsmash.uberserver.GamingNetworkServerToClientListener;
-import net.warsmash.uberserver.GamingNetworkServerToClientListener.GamingNetworkServerToClientNotifier;
+import net.warsmash.uberserver.GamingNetworkServerToClientNotifier;
 import net.warsmash.uberserver.HostedGameVisibility;
 import net.warsmash.uberserver.LobbyGameSpeed;
 import net.warsmash.uberserver.LobbyPlayerType;

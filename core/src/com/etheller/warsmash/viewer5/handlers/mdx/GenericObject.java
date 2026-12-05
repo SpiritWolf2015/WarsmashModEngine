@@ -33,7 +33,7 @@ public class GenericObject extends AnimatedObject implements GenericIndexed {
 	public final int modelSpace;
 	public final int xYQuad;
 	public final boolean anyBillboarding;
-	public final Variants variants;
+	public final GenericObjectVariants variants;
 	public final boolean hasTranslationAnim;
 	public final boolean hasRotationAnim;
 	public final boolean hasScaleAnim;
@@ -85,7 +85,7 @@ public class GenericObject extends AnimatedObject implements GenericIndexed {
 		}
 		this.parentId = parentId;
 
-		final Variants variants = new Variants(model.getSequences().size());
+		final GenericObjectVariants variants = new GenericObjectVariants(model.getSequences().size());
 
 		boolean hasTranslationAnim = false;
 		boolean hasRotationAnim = false;
@@ -149,19 +149,7 @@ public class GenericObject extends AnimatedObject implements GenericIndexed {
 		return this.isVariant(AnimationMap.KGSC.getWar3id(), sequence);
 	}
 
-	public static final class Variants {
-		boolean[] translation;
-		boolean[] rotation;
-		boolean[] scale;
-		boolean[] generic;
 
-		public Variants(final int sequencesCount) {
-			this.translation = new boolean[sequencesCount];
-			this.rotation = new boolean[sequencesCount];
-			this.scale = new boolean[sequencesCount];
-			this.generic = new boolean[sequencesCount];
-		}
-	}
 
 	@Override
 	public int getIndex() {

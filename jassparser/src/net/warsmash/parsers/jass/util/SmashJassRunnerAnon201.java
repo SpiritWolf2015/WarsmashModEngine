@@ -25,9 +25,9 @@ import com.etheller.interpreter.ast.value.visitor.StringJassValueVisitor;
 import net.warsmash.parsers.jass.SmashJassParser;
 
 public class SmashJassRunnerAnon201 implements JassFunction {
-	private final List<SmashJassRunner.SleepingData> sleepingThreadData;
+	private final List<SleepingData> sleepingThreadData;
 
-	public SmashJassRunnerAnon201(final List<SmashJassRunner.SleepingData> sleepingThreadData) {
+	public SmashJassRunnerAnon201(final List<SleepingData> sleepingThreadData) {
 		this.sleepingThreadData = sleepingThreadData;
 	}
 
@@ -37,7 +37,7 @@ public class SmashJassRunnerAnon201 implements JassFunction {
 				final JassThread currentThread = globalScope.getCurrentThread();
 				currentThread.setSleeping(true);
 				this.sleepingThreadData
-						.add(new SmashJassRunner.SleepingData(currentThread, System.currentTimeMillis() + (long) (sleepTime * 1000.0)));
+						.add(new SleepingData(currentThread, System.currentTimeMillis() + (long) (sleepTime * 1000.0)));
 				return null;
 				}
 }

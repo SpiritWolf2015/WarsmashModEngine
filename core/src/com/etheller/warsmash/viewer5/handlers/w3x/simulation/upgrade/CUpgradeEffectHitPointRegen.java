@@ -15,12 +15,12 @@ public class CUpgradeEffectHitPointRegen implements CUpgradeEffect {
 	@Override
 	public void apply(CSimulation simulation, CUnit unit, int level) {
 		unit.setLifeRegenBonus(
-				unit.getLifeRegenBonus() + (Util.levelValue(base, mod, level - 1) * unit.getUnitType().getLifeRegen()));
+				unit.getLifeRegenBonus() + (CUpgradeEffectUtil.levelValue(base, mod, level - 1) * unit.getUnitType().getLifeRegen()));
 	}
 
 	@Override
 	public void unapply(CSimulation simulation, CUnit unit, int level) {
 		unit.setLifeRegenBonus(
-				unit.getLifeRegenBonus() - (Util.levelValue(base, mod, level - 1) * unit.getUnitType().getLifeRegen()));
+				unit.getLifeRegenBonus() - (CUpgradeEffectUtil.levelValue(base, mod, level - 1) * unit.getUnitType().getLifeRegen()));
 	}
 }

@@ -8,7 +8,7 @@ import java.util.List;
 
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid.MovementType;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.MovementType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.hero.CPrimaryAttribute;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CDefenseType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CRegenType;
@@ -37,7 +37,7 @@ public class CUnitType {
 	private final War3ID defaultAutocastAbility;
 	private final List<War3ID> abilityList;
 	private final boolean building;
-	private final PathingGrid.MovementType movementType;
+	private final MovementType movementType;
 	private final float defaultFlyingHeight;
 	private final float collisionSize;
 	private final EnumSet<CUnitClassification> classifications;
@@ -283,7 +283,7 @@ public class CUnitType {
 		return this.defaultFlyingHeight;
 	}
 
-	public PathingGrid.MovementType getMovementType() {
+	public MovementType getMovementType() {
 		return this.movementType;
 	}
 

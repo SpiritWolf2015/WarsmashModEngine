@@ -12,13 +12,13 @@ import com.etheller.warsmash.datasources.DataSource;
 import com.etheller.warsmash.units.DataTable;
 import com.etheller.warsmash.units.ObjectData;
 import com.etheller.warsmash.units.StandardObjectData;
-import com.etheller.warsmash.units.StandardObjectData.WarcraftData;
+import com.etheller.warsmash.units.WarcraftData;
 import com.etheller.warsmash.units.collapsed.CollapsedObjectData;
 import com.etheller.warsmash.units.custom.ObjectDataChangeEntry;
 import com.etheller.warsmash.units.custom.WTS;
 import com.etheller.warsmash.units.custom.WTSFile;
 import com.etheller.warsmash.units.custom.War3ObjectDataChangeset;
-import com.etheller.warsmash.units.manager.MutableObjectData.WorldEditorDataType;
+import com.etheller.warsmash.units.manager.MutableObjectDataWorldEditorDataType;
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.util.WorldEditStrings;
 import com.google.common.io.LittleEndianDataInputStream;
@@ -33,7 +33,7 @@ public final class Warcraft3MapRuntimeObjectData {
 	private final ObjectData upgrades;
 	private final DataTable standardUpgradeEffectMeta;
 	private final List<ObjectData> datas;
-	private transient Map<WorldEditorDataType, ObjectData> typeToData = new HashMap<>();
+	private transient Map<MutableObjectDataWorldEditorDataType, ObjectData> typeToData = new HashMap<>();
 	private final WTS wts;
 
 	public Warcraft3MapRuntimeObjectData(final ObjectData units, final ObjectData items, final ObjectData destructibles,
@@ -49,25 +49,25 @@ public final class Warcraft3MapRuntimeObjectData {
 		this.standardUpgradeEffectMeta = standardUpgradeEffectMeta;
 		this.datas = new ArrayList<>();
 		this.datas.add(units);
-		this.typeToData.put(WorldEditorDataType.UNITS, units);
+		this.typeToData.put(MutableObjectDataWorldEditorDataType.UNITS, units);
 		this.datas.add(items);
-		this.typeToData.put(WorldEditorDataType.ITEM, items);
+		this.typeToData.put(MutableObjectDataWorldEditorDataType.ITEM, items);
 		this.datas.add(destructibles);
-		this.typeToData.put(WorldEditorDataType.DESTRUCTIBLES, destructibles);
+		this.typeToData.put(MutableObjectDataWorldEditorDataType.DESTRUCTIBLES, destructibles);
 		this.datas.add(doodads);
-		this.typeToData.put(WorldEditorDataType.DOODADS, doodads);
+		this.typeToData.put(MutableObjectDataWorldEditorDataType.DOODADS, doodads);
 		this.datas.add(abilities);
-		this.typeToData.put(WorldEditorDataType.ABILITIES, abilities);
+		this.typeToData.put(MutableObjectDataWorldEditorDataType.ABILITIES, abilities);
 		this.datas.add(buffs);
-		this.typeToData.put(WorldEditorDataType.BUFFS_EFFECTS, buffs);
+		this.typeToData.put(MutableObjectDataWorldEditorDataType.BUFFS_EFFECTS, buffs);
 		this.datas.add(upgrades);
-		this.typeToData.put(WorldEditorDataType.UPGRADES, upgrades);
+		this.typeToData.put(MutableObjectDataWorldEditorDataType.UPGRADES, upgrades);
 		for (final ObjectData data : this.datas) {
 		}
 		this.wts = wts;
 	}
 
-	public ObjectData getDataByType(final WorldEditorDataType type) {
+	public ObjectData getDataByType(final MutableObjectDataWorldEditorDataType type) {
 		return this.typeToData.get(type);
 	}
 
@@ -274,19 +274,19 @@ public final class Warcraft3MapRuntimeObjectData {
 		}
 
 		final WorldEditStrings worldEditStrings = standardObjectData.getWorldEditStrings();
-		CollapsedObjectData.apply(worldEditStrings, WorldEditorDataType.UNITS, standardUnits, standardUnitMeta,
+		CollapsedObjectData.apply(worldEditStrings, MutableObjectDataWorldEditorDataType.UNITS, standardUnits, standardUnitMeta,
 				unitChangeset);
-		CollapsedObjectData.apply(worldEditStrings, WorldEditorDataType.ITEM, standardItems, standardUnitMeta,
+		CollapsedObjectData.apply(worldEditStrings, MutableObjectDataWorldEditorDataType.ITEM, standardItems, standardUnitMeta,
 				itemChangeset);
-		CollapsedObjectData.apply(worldEditStrings, WorldEditorDataType.DOODADS, standardDoodads, standardDoodadMeta,
+		CollapsedObjectData.apply(worldEditStrings, MutableObjectDataWorldEditorDataType.DOODADS, standardDoodads, standardDoodadMeta,
 				doodadChangeset);
-		CollapsedObjectData.apply(worldEditStrings, WorldEditorDataType.DESTRUCTIBLES, standardDestructables,
+		CollapsedObjectData.apply(worldEditStrings, MutableObjectDataWorldEditorDataType.DESTRUCTIBLES, standardDestructables,
 				standardDestructableMeta, destructableChangeset);
-		CollapsedObjectData.apply(worldEditStrings, WorldEditorDataType.ABILITIES, abilities, abilityMeta,
+		CollapsedObjectData.apply(worldEditStrings, MutableObjectDataWorldEditorDataType.ABILITIES, abilities, abilityMeta,
 				abilityChangeset);
-		CollapsedObjectData.apply(worldEditStrings, WorldEditorDataType.BUFFS_EFFECTS, standardAbilityBuffs,
+		CollapsedObjectData.apply(worldEditStrings, MutableObjectDataWorldEditorDataType.BUFFS_EFFECTS, standardAbilityBuffs,
 				standardAbilityBuffMeta, buffChangeset);
-		CollapsedObjectData.apply(worldEditStrings, WorldEditorDataType.UPGRADES, standardUpgrades, standardUpgradeMeta,
+		CollapsedObjectData.apply(worldEditStrings, MutableObjectDataWorldEditorDataType.UPGRADES, standardUpgrades, standardUpgradeMeta,
 				upgradeChangeset);
 
 		return new Warcraft3MapRuntimeObjectData(standardUnits, standardItems, standardDestructables, standardDoodads,

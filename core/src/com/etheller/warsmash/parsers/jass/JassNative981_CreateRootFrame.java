@@ -79,15 +79,15 @@ import com.etheller.warsmash.parsers.jass.triggers.TriggerCondition;
 import com.etheller.warsmash.parsers.jass.triggers.UnitGroup;
 import com.etheller.warsmash.units.Element;
 import com.etheller.warsmash.units.GameObject;
-import com.etheller.warsmash.units.manager.MutableObjectData.WorldEditorDataType;
+import com.etheller.warsmash.units.manager.MutableObjectDataWorldEditorDataType;
 import com.etheller.warsmash.util.RawcodeUtils;
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.util.WarsmashConstants;
 import com.etheller.warsmash.viewer5.Bounds;
 import com.etheller.warsmash.viewer5.Scene;
 import com.etheller.warsmash.viewer5.handlers.mdx.Sequence;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.PrimaryTag;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.SecondaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.SecondaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.TextTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.UnitSound;
 import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
@@ -115,7 +115,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbility;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbilityCategory;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbilityDisableType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.COrderButton;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.COrderButton.JassOrderButtonType;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.JassOrderButtonType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.GetAbilityByRawcodeVisitor;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.autocast.AutocastType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.generic.CBuff;
@@ -255,15 +255,15 @@ import net.warsmash.parsers.jass.SmashJassParser;
 import static com.etheller.warsmash.parsers.jass.Jass2.nullable;
 
 public class JassNative981_CreateRootFrame implements JassFunction {
-	private final Jass2.JUIEnvironment outer;
+	private final JUIEnvironment outer;
 	private final DataSource dataSource;
 	private final HandleJassType frameHandleType;
-	private final Jass2.RootFrameListener rootFrameListener;
+	private final RootFrameListener rootFrameListener;
 	private final Scene uiScene;
 	private final Viewport uiViewport;
 	private final War3MapViewer war3MapViewer;
 
-	public JassNative981_CreateRootFrame(final DataSource dataSource, final HandleJassType frameHandleType, final Jass2.RootFrameListener rootFrameListener, final Scene uiScene, final Viewport uiViewport, final War3MapViewer war3MapViewer, final Jass2.JUIEnvironment outer) {
+	public JassNative981_CreateRootFrame(final DataSource dataSource, final HandleJassType frameHandleType, final RootFrameListener rootFrameListener, final Scene uiScene, final Viewport uiViewport, final War3MapViewer war3MapViewer, final JUIEnvironment outer) {
 		this.outer = outer;
 		this.dataSource = dataSource;
 		this.frameHandleType = frameHandleType;

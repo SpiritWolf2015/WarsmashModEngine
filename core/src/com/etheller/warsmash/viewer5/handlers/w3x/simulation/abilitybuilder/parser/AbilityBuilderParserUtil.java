@@ -57,7 +57,5 @@ public class AbilityBuilderParserUtil {
 		}
 	}
 
-	public static interface AbilityBuilderFileListener {
-		void callback(AbilityBuilderParser behavior);
-	}
+
 }

@@ -31,7 +31,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.upgrade.C
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.buff.ABBuff;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.buff.ABTimedInstantTransformationBuff;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.buff.ABTimedTransformationBuff;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.handler.TransformationHandler.OnTransformationActions;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.handler.OnTransformationActions;
 
 public class GetInstantTransformationBuffVisitor implements CAbilityVisitor<ABBuff> {
 	private static final GetInstantTransformationBuffVisitor INSTANCE = new GetInstantTransformationBuffVisitor();

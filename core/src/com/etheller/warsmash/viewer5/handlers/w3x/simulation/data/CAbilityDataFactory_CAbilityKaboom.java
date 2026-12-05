@@ -94,8 +94,9 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.type
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.CAbilitySpell;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.definitions.impl.CAbilityTypeDefinitionSpellBase;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.definitions.impl.AbilityConstructor;
 
-public class CAbilityDataFactory_CAbilityKaboom implements CAbilityTypeDefinitionSpellBase.AbilityConstructor {
+public class CAbilityDataFactory_CAbilityKaboom implements AbilityConstructor {
 	@Override
 	public CAbilitySpell create(final int handleId, final War3ID alias) {
 		return new CAbilityKaboom(handleId, alias);

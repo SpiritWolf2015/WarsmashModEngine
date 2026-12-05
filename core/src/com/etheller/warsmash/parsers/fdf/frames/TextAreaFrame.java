@@ -12,7 +12,7 @@ import com.etheller.warsmash.parsers.fdf.GameUI;
 import com.etheller.warsmash.parsers.fdf.datamodel.FramePoint;
 import com.etheller.warsmash.parsers.fdf.datamodel.TextJustify;
 
-public class TextAreaFrame extends ControlFrame implements ScrollBarFrame.ScrollBarChangeListener {
+public class TextAreaFrame extends ControlFrame implements ScrollBarFrameScrollBarChangeListener {
 	// TODO where are these colors in the UI definition files?
 	private final List<String> listItems = new ArrayList<>();
 	private final List<StringFrame> stringFrames = new ArrayList<>();

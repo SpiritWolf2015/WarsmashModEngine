@@ -1,6 +1,5 @@
 package mpq;
 
-import mpq.data.BlockTableEntry;
 
 public class BlockTable {
 	public static final int FLAG_IMPLODE = 0x00000100;
@@ -13,14 +12,14 @@ public class BlockTable {
 	public static final int FLAG_SECTOR_CRC = 0x04000000;
 	public static final int FLAG_EXISTS = 0x80000000;
 	
-	private Entry[] tableArray;
+	private BlockTableEntry[] tableArray;
 	
 	// raw constructor, expects all entries to be non-null.
-	public BlockTable(Entry[] entries){
+	public BlockTable(BlockTableEntry[] entries){
 		tableArray = entries;
 	}
 	
-	public Entry lookupEntry(int entry){
+	public BlockTableEntry lookupEntry(int entry){
 		return tableArray[entry];
 	}
 		
@@ -37,42 +36,5 @@ public class BlockTable {
 	}
 	
 	
-	public static class Entry{
-		public long filePosition;
-		public int compressedSize;
-		public int fileSize;
-		public int flags;
-		
-		public Entry(BlockTableEntry source){
-			filePosition = source.getFilePosition();
-			compressedSize = source.getCompressedSize();
-			fileSize = source.getFileSize();
-			flags = source.getFlags();
-		}
-		
-		// raw constructor for data field
-		public Entry(){
-		}
 
-		public int getFilePosition() {
-			return (int) filePosition;
-		}
-
-		public int getCompressedSize() {
-			return compressedSize;
-		}
-
-		public int getFileSize() {
-			return fileSize;
-		}
-
-		public int getFlags() {
-			return flags;
-		}
-		
-		public boolean hasFlag(int flag){
-			return (flags & flag) != 0;
-		}
-		
-	}
 }

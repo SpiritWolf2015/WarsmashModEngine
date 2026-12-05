@@ -14,11 +14,11 @@ public class CUpgradeEffectHitPoints implements CUpgradeEffect {
 
 	@Override
 	public void apply(CSimulation simulation, CUnit unit, int level) {
-		unit.addMaxLifeRelative(simulation, Util.levelValue(base, mod, level - 1));
+		unit.addMaxLifeRelative(simulation, CUpgradeEffectUtil.levelValue(base, mod, level - 1));
 	}
 
 	@Override
 	public void unapply(CSimulation simulation, CUnit unit, int level) {
-		unit.addMaxLifeRelative(simulation, -Util.levelValue(base, mod, level - 1));
+		unit.addMaxLifeRelative(simulation, -CUpgradeEffectUtil.levelValue(base, mod, level - 1));
 	}
 }

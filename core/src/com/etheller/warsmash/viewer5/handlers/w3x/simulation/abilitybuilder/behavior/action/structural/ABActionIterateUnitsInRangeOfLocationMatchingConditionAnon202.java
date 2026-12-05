@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.action.structural;
+import com.etheller.warsmash.parsers.jass.JassTextGeneratorUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,14 +28,14 @@ public class ABActionIterateUnitsInRangeOfLocationMatchingConditionAnon202 imple
 	@Override
 	public void generateJassEquivalent(int indent, final JassTextGenerator jassTextGenerator) {
 					final StringBuilder sb = new StringBuilder();
-					JassTextGenerator.Util.indent(indent, sb);
+					JassTextGeneratorUtil.indent(indent, sb);
 					sb.append("SetLocalStoreUnitHandle(" + jassTextGenerator.getTriggerLocalStore()
 							+ ", AB_LOCAL_STORE_KEY_MATCHINGUNIT + I2S(" + jassTextGenerator.getCastId() + "), "
 							+ "GetFilterUnit()" + ")");
 					jassTextGenerator.println(sb.toString());
 
 					sb.setLength(0);
-					JassTextGenerator.Util.indent(indent, sb);
+					JassTextGeneratorUtil.indent(indent, sb);
 					sb.append("if not ");
 					sb.append(this.outer.condition
 							.generateJassEquivalent(jassTextGenerator));
@@ -42,12 +43,12 @@ public class ABActionIterateUnitsInRangeOfLocationMatchingConditionAnon202 imple
 					jassTextGenerator.println(sb.toString());
 
 					sb.setLength(0);
-					JassTextGenerator.Util.indent(indent + 1, sb);
+					JassTextGeneratorUtil.indent(indent + 1, sb);
 					sb.append("return false");
 					jassTextGenerator.println(sb.toString());
 
 					sb.setLength(0);
-					JassTextGenerator.Util.indent(indent, sb);
+					JassTextGeneratorUtil.indent(indent, sb);
 					sb.append("endif");
 					jassTextGenerator.println(sb.toString());
 					}

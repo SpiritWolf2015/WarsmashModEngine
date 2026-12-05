@@ -7,7 +7,7 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import com.etheller.warsmash.parsers.fdf.GameUI;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.command.ClickableFrame;
 
-public class GlueButtonFrameAnon701 implements GlueButtonFrame.ButtonListener {
+public class GlueButtonFrameAnon701 implements GlueButtonFrameButtonListener {
 
 	public GlueButtonFrameAnon701() {
 	}

@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.action.structural;
+import com.etheller.warsmash.parsers.jass.JassTextGeneratorUtil;
 
 import java.util.List;
 import java.util.Map;
@@ -85,7 +86,7 @@ public class ABActionPeriodicExecute implements ABAction {
 		}
 
 		final StringBuilder sb = new StringBuilder();
-		JassTextGenerator.Util.indent(indent, sb);
+		JassTextGeneratorUtil.indent(indent, sb);
 		sb.append("if PeriodicExecuteAU(");
 		sb.append(jassTextGenerator.getTriggerLocalStore());
 		sb.append(", ");
@@ -103,7 +104,7 @@ public class ABActionPeriodicExecute implements ABAction {
 			}
 		}
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(indent, sb);
+		JassTextGeneratorUtil.indent(indent, sb);
 		sb.append("endif");
 		jassTextGenerator.println(sb.toString());
 	}

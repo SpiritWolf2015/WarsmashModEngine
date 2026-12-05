@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.uberserver;
+import net.warsmash.uberserver.GamingNetworkServerToClientListenerProtocol2;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -35,13 +36,13 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 
 	@Override
 	public void handshakeAccepted() {
-		beginMessage(Protocol.HANDSHAKE_ACCEPTED, 0);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.HANDSHAKE_ACCEPTED, 0);
 		send();
 	}
 
 	@Override
 	public void handshakeDenied(final HandshakeDeniedReason reason) {
-		beginMessage(Protocol.HANDSHAKE_DENIED, 4);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.HANDSHAKE_DENIED, 4);
 		this.writeBuffer.putInt(reason.ordinal());
 		send();
 
@@ -49,13 +50,13 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 
 	@Override
 	public void accountCreationOk() {
-		beginMessage(Protocol.ACCOUNT_CREATION_OK, 0);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.ACCOUNT_CREATION_OK, 0);
 		send();
 	}
 
 	@Override
 	public void accountCreationFailed(final AccountCreationFailureReason reason) {
-		beginMessage(Protocol.ACCOUNT_CREATION_FAILED, 4);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.ACCOUNT_CREATION_FAILED, 4);
 		this.writeBuffer.putInt(reason.ordinal());
 		send();
 	}
@@ -66,7 +67,7 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 			welcomeMessage = welcomeMessage.substring(0, GamingNetwork.MESSAGE_MAX_LENGTH);
 		}
 		final byte[] bytes = welcomeMessage.getBytes();
-		beginMessage(Protocol.LOGIN_OK, 8 + 4 + bytes.length);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.LOGIN_OK, 8 + 4 + bytes.length);
 		this.writeBuffer.putLong(sessionToken);
 		this.writeBuffer.putInt(bytes.length);
 		this.writeBuffer.put(bytes);
@@ -75,7 +76,7 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 
 	@Override
 	public void loginFailed(final LoginFailureReason loginFailureReason) {
-		beginMessage(Protocol.LOGIN_FAILED, 4);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.LOGIN_FAILED, 4);
 		this.writeBuffer.putInt(loginFailureReason.ordinal());
 		send();
 	}
@@ -86,7 +87,7 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 			channelName = channelName.substring(0, GamingNetwork.CHANNEL_NAME_MAX_LENGTH);
 		}
 		final byte[] bytes = channelName.getBytes(Charset.forName("utf-8"));
-		beginMessage(Protocol.JOINED_CHANNEL, 4 + bytes.length);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.JOINED_CHANNEL, 4 + bytes.length);
 		this.writeBuffer.putInt(bytes.length);
 		this.writeBuffer.put(bytes);
 		send();
@@ -94,7 +95,7 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 
 	@Override
 	public void badSession() {
-		beginMessage(Protocol.BAD_SESSION, 0);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.BAD_SESSION, 0);
 		send();
 	}
 
@@ -108,7 +109,7 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 		}
 		final byte[] userNameBytes = userName.getBytes();
 		final byte[] messageBytes = message.getBytes(Charset.forName("utf-8"));
-		beginMessage(Protocol.CHANNEL_MESSAGE, 4 + userNameBytes.length + 4 + messageBytes.length);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.CHANNEL_MESSAGE, 4 + userNameBytes.length + 4 + messageBytes.length);
 		this.writeBuffer.putInt(userNameBytes.length);
 		this.writeBuffer.put(userNameBytes);
 		this.writeBuffer.putInt(messageBytes.length);
@@ -126,7 +127,7 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 		}
 		final byte[] userNameBytes = userName.getBytes();
 		final byte[] messageBytes = message.getBytes(Charset.forName("utf-8"));
-		beginMessage(Protocol.CHANNEL_EMOTE, 4 + userNameBytes.length + 4 + messageBytes.length);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.CHANNEL_EMOTE, 4 + userNameBytes.length + 4 + messageBytes.length);
 		this.writeBuffer.putInt(userNameBytes.length);
 		this.writeBuffer.put(userNameBytes);
 		this.writeBuffer.putInt(messageBytes.length);
@@ -136,7 +137,7 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 
 	@Override
 	public void beginGamesList() {
-		beginMessage(Protocol.BEGIN_GAMES_LIST, 0);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.BEGIN_GAMES_LIST, 0);
 		send();
 	}
 
@@ -146,7 +147,7 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 			gameName = gameName.substring(0, GamingNetwork.CHANNEL_NAME_MAX_LENGTH);
 		}
 		final byte[] gameNameBytes = gameName.getBytes();
-		beginMessage(Protocol.GAMES_LIST_ITEM, 4 + gameNameBytes.length + 4 + 4);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.GAMES_LIST_ITEM, 4 + gameNameBytes.length + 4 + 4);
 		this.writeBuffer.putInt(gameNameBytes.length);
 		this.writeBuffer.put(gameNameBytes);
 		this.writeBuffer.putInt(openSlots);
@@ -156,7 +157,7 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 
 	@Override
 	public void endGamesList() {
-		beginMessage(Protocol.END_GAMES_LIST, 0);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.END_GAMES_LIST, 0);
 		send();
 	}
 
@@ -170,7 +171,7 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 			mapName = mapName.substring(0, GamingNetwork.MAP_NAME_MAX_LENGTH);
 		}
 		final byte[] mapNameBytes = mapName.getBytes(Charset.forName("utf-8"));
-		beginMessage(Protocol.JOINED_GAME, 4 + bytes.length + 4 + mapNameBytes.length + 8);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.JOINED_GAME, 4 + bytes.length + 4 + mapNameBytes.length + 8);
 		this.writeBuffer.putInt(bytes.length);
 		this.writeBuffer.put(bytes);
 		this.writeBuffer.putInt(mapNameBytes.length);
@@ -181,7 +182,7 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 
 	@Override
 	public void joinGameFailed(final JoinGameFailureReason joinGameFailureReason) {
-		beginMessage(Protocol.JOIN_GAME_FAILED, 4);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.JOIN_GAME_FAILED, 4);
 		this.writeBuffer.putInt(joinGameFailureReason.ordinal());
 		send();
 	}
@@ -193,14 +194,14 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 
 	@Override
 	public void gameCreationFailed(final GameCreationFailureReason reason) {
-		beginMessage(Protocol.GAME_CREATION_FAILED, 4);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.GAME_CREATION_FAILED, 4);
 		this.writeBuffer.putInt(reason.ordinal());
 		send();
 	}
 
 	@Override
 	public void gameCreationOk() {
-		beginMessage(Protocol.GAME_CREATION_OK, 0);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.GAME_CREATION_OK, 0);
 		send();
 	}
 
@@ -210,7 +211,7 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 			userName = userName.substring(0, GamingNetwork.USERNAME_MAX_LENGTH);
 		}
 		final byte[] userNameBytes = userName.getBytes();
-		beginMessage(Protocol.CHANNEL_SERVER_MESSAGE, 4 + userNameBytes.length + 4);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.CHANNEL_SERVER_MESSAGE, 4 + userNameBytes.length + 4);
 		this.writeBuffer.putInt(userNameBytes.length);
 		this.writeBuffer.put(userNameBytes);
 		this.writeBuffer.putInt(messageType.ordinal());
@@ -219,13 +220,13 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 
 	@Override
 	public void beginSendMap() {
-		beginMessage(Protocol.BEGIN_SEND_MAP, 0);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.BEGIN_SEND_MAP, 0);
 		send();
 	}
 
 	@Override
 	public void sendMapData(final int sequenceNumber, final ByteBuffer data) {
-		beginMessage(Protocol.SEND_MAP_DATA, 4 + data.remaining());
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.SEND_MAP_DATA, 4 + data.remaining());
 		this.writeBuffer.putInt(sequenceNumber);
 		this.writeBuffer.put(data);
 		send();
@@ -233,14 +234,14 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 
 	@Override
 	public void endSendMap(final int sequenceNumber) {
-		beginMessage(Protocol.END_SEND_MAP, 4);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.END_SEND_MAP, 4);
 		this.writeBuffer.putInt(sequenceNumber);
 		send();
 	}
 
 	@Override
 	public void serverErrorMessage(final ServerErrorMessageType messageType) {
-		beginMessage(Protocol.SERVER_ERROR_MESSAGE, 4);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.SERVER_ERROR_MESSAGE, 4);
 		this.writeBuffer.putInt(messageType.ordinal());
 		send();
 	}
@@ -251,7 +252,7 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 			userName = userName.substring(0, GamingNetwork.USERNAME_MAX_LENGTH);
 		}
 		final byte[] userNameBytes = userName.getBytes();
-		beginMessage(Protocol.GAME_LOBBY_SET_PLAYER, 4 + 4 + userNameBytes.length);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.GAME_LOBBY_SET_PLAYER, 4 + 4 + userNameBytes.length);
 		this.writeBuffer.putInt(slot);
 		this.writeBuffer.putInt(userNameBytes.length);
 		this.writeBuffer.put(userNameBytes);
@@ -261,7 +262,7 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 
 	@Override
 	public void gameLobbySlotSetPlayerType(final int slot, final LobbyPlayerType playerType) {
-		beginMessage(Protocol.GAME_LOBBY_SET_PLAYER_TYPE, 4 + 4);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.GAME_LOBBY_SET_PLAYER_TYPE, 4 + 4);
 		this.writeBuffer.putInt(slot);
 		this.writeBuffer.putInt(playerType.ordinal());
 		send();
@@ -269,7 +270,7 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 
 	@Override
 	public void gameLobbySlotSetPlayerRace(final int slot, final int raceItemIndex) {
-		beginMessage(Protocol.GAME_LOBBY_SET_PLAYER_RACE, 4 + 4);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.GAME_LOBBY_SET_PLAYER_RACE, 4 + 4);
 		this.writeBuffer.putInt(slot);
 		this.writeBuffer.putInt(raceItemIndex);
 		send();
@@ -278,7 +279,7 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 	@Override
 	public void gameLobbyStartGame(final byte[] hostIpAddressBytes, final short hostUdpPort,
 			final int yourServerPlayerSlot) {
-		beginMessage(Protocol.GAME_LOBBY_START_GAME, 4 + hostIpAddressBytes.length + 2 + 4);
+		beginMessage(GamingNetworkServerToClientListenerProtocol2.GAME_LOBBY_START_GAME, 4 + hostIpAddressBytes.length + 2 + 4);
 		this.writeBuffer.putInt(hostIpAddressBytes.length);
 		this.writeBuffer.put(hostIpAddressBytes);
 		this.writeBuffer.putShort(hostUdpPort);

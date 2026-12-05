@@ -83,14 +83,14 @@ public class OpenALAudio implements Audio {
 		this.deviceBufferSize = deviceBufferSize;
 		this.deviceBufferCount = deviceBufferCount;
 
-		registerSound("ogg", Ogg.Sound.class);
-		registerMusic("ogg", Ogg.Music.class);
-		registerSound("wav", Wav.Sound.class);
-		registerMusic("wav", Wav.Music.class);
-		registerSound("mp3", Mp3.Sound.class);
-		registerMusic("mp3", Mp3.Music.class);
-		registerSound("flac", Flac.Sound.class);
-		registerMusic("flac", Flac.Music.class);
+		registerSound("ogg", OggSound.class);
+		registerMusic("ogg", OggMusic.class);
+		registerSound("wav", WavSound.class);
+		registerMusic("wav", WavMusic.class);
+		registerSound("mp3", Mp3Sound.class);
+		registerMusic("mp3", Mp3Music.class);
+		registerSound("flac", FlacSound.class);
+		registerMusic("flac", FlacMusic.class);
 
 		try {
 			AL.create();

@@ -20,6 +20,7 @@
  */
 
 package io.nayuki.flac.app;
+import io.nayuki.flac.encode.SearchOptions;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -140,7 +141,7 @@ public final class EncodeWavToFlac {
 			info.write(true, out);
 			
 			// Encode all frames
-			new FlacEncoder(info, samples, 4096, SubframeEncoder.SearchOptions.SUBSET_BEST, out);
+			new FlacEncoder(info, samples, 4096, SearchOptions.SUBSET_BEST, out);
 			out.flush();
 			
 			// Rewrite the stream info metadata block, which is

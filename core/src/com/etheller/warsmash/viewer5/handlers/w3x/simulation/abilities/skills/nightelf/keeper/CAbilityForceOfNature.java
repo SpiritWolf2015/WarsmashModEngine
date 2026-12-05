@@ -22,7 +22,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.CommandStringE
 
 public class CAbilityForceOfNature extends CAbilityPointTargetSpellBase {
 
-	private final AnyMatchingDestFinder anyMatchingDestFinder;
+	private final CAbilityForceOfNatureAnyMatchingDestFinder anyMatchingDestFinder;
 	private int numberOfSummonedUnits;
 	private War3ID summonedUnitId;
 	private War3ID buffId;
@@ -30,7 +30,7 @@ public class CAbilityForceOfNature extends CAbilityPointTargetSpellBase {
 
 	public CAbilityForceOfNature(final int handleId, final War3ID alias) {
 		super(handleId, alias);
-		this.anyMatchingDestFinder = new AnyMatchingDestFinder();
+		this.anyMatchingDestFinder = new CAbilityForceOfNatureAnyMatchingDestFinder(this);
 	}
 
 	@Override
@@ -85,24 +85,5 @@ public class CAbilityForceOfNature extends CAbilityPointTargetSpellBase {
 		return false;
 	}
 
-	private class AnyMatchingDestFinder implements CDestructableEnumFunction {
-		private CSimulation game;
-		private CUnit unit;
-		private boolean foundMatch = false;
 
-		public AnyMatchingDestFinder reset(final CSimulation game, final CUnit unit) {
-			this.game = game;
-			this.unit = unit;
-			this.foundMatch = false;
-			return this;
-		}
-
-		@Override
-		public boolean call(final CDestructable enumDest) {
-			if (enumDest.canBeTargetedBy(this.game, this.unit, getTargetsAllowed())) {
-				this.foundMatch = true;
-			}
-			return this.foundMatch;
-		}
-	}
 }

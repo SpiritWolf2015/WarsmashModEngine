@@ -25,9 +25,9 @@ import io.nayuki.flac.common.StreamInfo;
 import io.nayuki.flac.decode.FlacDecoder;
 
 public class SeekableFlacPlayerGuiAnon902 extends WindowAdapter {
-	private final SeekableFlacPlayerGui.AudioPlayerGui.Listener listener;
+	private final AudioPlayerGuiListener listener;
 
-	public SeekableFlacPlayerGuiAnon902(final SeekableFlacPlayerGui.AudioPlayerGui.Listener listener) {
+	public SeekableFlacPlayerGuiAnon902(final AudioPlayerGuiListener listener) {
 		this.listener = listener;
 	}
 

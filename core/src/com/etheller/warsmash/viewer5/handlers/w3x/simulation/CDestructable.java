@@ -7,8 +7,8 @@ import java.util.List;
 
 import com.badlogic.gdx.math.Rectangle;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid.RemovablePathingMapInstance;
-import com.etheller.warsmash.viewer5.handlers.w3x.rendersim.RenderWidget.UnitAnimationListenerImpl;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGridRemovablePathingMapInstance;
+import com.etheller.warsmash.viewer5.handlers.w3x.rendersim.UnitAnimationListenerImpl;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.generic.CDestructableBuff;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting.AbilityTargetVisitor;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CAttackType;
@@ -21,8 +21,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.CommandStringE
 public class CDestructable extends CWidget {
 
 	private final CDestructableType destType;
-	private final RemovablePathingMapInstance pathingInstance;
-	private final RemovablePathingMapInstance pathingInstanceDeath;
+	private final PathingGridRemovablePathingMapInstance pathingInstance;
+	private final PathingGridRemovablePathingMapInstance pathingInstanceDeath;
 	private UnitAnimationListenerImpl unitAnimationListenerImpl;
 	private boolean invulnerable;
 	private boolean blighted;
@@ -31,8 +31,8 @@ public class CDestructable extends CWidget {
 	private List<CDestructableBuff> buffs;
 
 	public CDestructable(final int handleId, final float x, final float y, final float life,
-			final CDestructableType destTypeInstance, final RemovablePathingMapInstance pathingInstance,
-			final RemovablePathingMapInstance pathingInstanceDeath) {
+			final CDestructableType destTypeInstance, final PathingGridRemovablePathingMapInstance pathingInstance,
+			final PathingGridRemovablePathingMapInstance pathingInstanceDeath) {
 		super(handleId, x, y, life);
 		this.destType = destTypeInstance;
 		this.pathingInstance = pathingInstance;

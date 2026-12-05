@@ -18,10 +18,10 @@ import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CDestructable;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CItem;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CPlayerStateListener;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CPlayerStateListener.CPlayerStateNotifier;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CPlayerStateNotifier;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit.QueueItemType;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.QueueItemType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnitType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUpgradeType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CWidget;
@@ -34,6 +34,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.COrderTarget
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.vision.CFogModifier;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.vision.CPlayerFogOfWar;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.JassGameEventsWar3;
+import com.etheller.warsmash.parsers.jass.scope.PlayerEventScopeBuilder;
+import com.etheller.warsmash.parsers.jass.scope.UnitEventScopeBuilder;
 
 public class CPlayer extends CBasePlayer {
 	private final CRace race;
@@ -317,7 +319,7 @@ public class CPlayer extends CBasePlayer {
 	}
 
 	private void firePlayerUnitEvents(final CUnit hero,
-			final CommonTriggerExecutionScope.UnitEventScopeBuilder eventScopeBuilder,
+			final UnitEventScopeBuilder eventScopeBuilder,
 			final JassGameEventsWar3 eventType) {
 		final List<CPlayerEvent> eventList = getEventList(eventType);
 		if (eventList != null) {
@@ -327,7 +329,7 @@ public class CPlayer extends CBasePlayer {
 		}
 	}
 
-	public void firePlayerEvents(final CommonTriggerExecutionScope.PlayerEventScopeBuilder eventScopeBuilder,
+	public void firePlayerEvents(final PlayerEventScopeBuilder eventScopeBuilder,
 			final JassGameEventsWar3 eventType) {
 		final List<CPlayerEvent> eventList = getEventList(eventType);
 		if (eventList != null) {

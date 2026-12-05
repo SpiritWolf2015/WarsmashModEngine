@@ -123,24 +123,20 @@ public class Storage implements AutoCloseable {
 			}
 		}
 
-		class IndexFileNameMeta {
-			private Path filePath;
-			private int index;
-			private long version;
-		}
 
-		final HashMap<Integer, ArrayList<IndexFileNameMeta>> metaMap = new HashMap<Integer, ArrayList<IndexFileNameMeta>>(
+
+		final HashMap<Integer, ArrayList<StorageIndexFileNameMeta>> metaMap = new HashMap<Integer, ArrayList<StorageIndexFileNameMeta>>(
 				INDEX_COUNT);
 
 		for (final Path indexFile : indexFiles) {
 			final String fileName = indexFile.getFileName().toString();
 
-			final IndexFileNameMeta fileMeta = new IndexFileNameMeta();
+			final StorageIndexFileNameMeta fileMeta = new StorageIndexFileNameMeta();
 			fileMeta.filePath = indexFile;
 			fileMeta.index = Integer.parseUnsignedInt(fileName.substring(0, 2), 16);
 			fileMeta.version = Long.parseUnsignedLong(fileName.substring(2, 10), 16);
 
-			ArrayList<IndexFileNameMeta> bucketList = metaMap.get(fileMeta.index);
+			ArrayList<StorageIndexFileNameMeta> bucketList = metaMap.get(fileMeta.index);
 			if (bucketList == null) {
 				bucketList = new ArrayList<>();
 				metaMap.put(fileMeta.index, bucketList);
@@ -151,16 +147,16 @@ public class Storage implements AutoCloseable {
 
 		
 		for (int index = 0; index < indicies.length; index += 1) {
-			final ArrayList<IndexFileNameMeta> bucketList = metaMap.get(index);
+			final ArrayList<StorageIndexFileNameMeta> bucketList = metaMap.get(index);
 			if (bucketList == null) {
 				throw new MalformedCASCStructureException("storage index file missing");
 			}
 
 			for (int i = 1; i < bucketList.size(); i += 1) {
-					final IndexFileNameMeta fileMeta = bucketList.get(i);
+					final StorageIndexFileNameMeta fileMeta = bucketList.get(i);
 					int j = i - 1;
 					while (j >= 0) {
-						final IndexFileNameMeta otherMeta = bucketList.get(j);
+						final StorageIndexFileNameMeta otherMeta = bucketList.get(j);
 						int versionDiff = (int) (otherMeta.version - fileMeta.version);
 						if (!useOld) {
 							versionDiff = -versionDiff;
@@ -174,7 +170,7 @@ public class Storage implements AutoCloseable {
 					bucketList.set(j + 1, fileMeta);
 				}
 
-			final IndexFileNameMeta fileMeta = bucketList.get(0);
+			final StorageIndexFileNameMeta fileMeta = bucketList.get(0);
 			idxVersions[index] = fileMeta.version;
 			indicies[index] = new IndexFile(loadFileFully(fileMeta.filePath));
 		}

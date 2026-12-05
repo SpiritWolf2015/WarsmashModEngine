@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.action.structural;
+import com.etheller.warsmash.parsers.jass.JassTextGeneratorUtil;
 
 import java.util.List;
 import java.util.Map;
@@ -33,7 +34,7 @@ public class ABActionIf implements ABAction {
 	@Override
 	public void generateJassEquivalent(final int indent, final JassTextGenerator jassTextGenerator) {
 		final StringBuilder sb = new StringBuilder();
-		JassTextGenerator.Util.indent(indent, sb);
+		JassTextGeneratorUtil.indent(indent, sb);
 		sb.append("if ");
 		sb.append(this.condition.generateJassEquivalent(jassTextGenerator));
 		sb.append(" then");
@@ -46,7 +47,7 @@ public class ABActionIf implements ABAction {
 		}
 		if (this.elseActions != null) {
 			sb.setLength(0);
-			JassTextGenerator.Util.indent(indent, sb);
+			JassTextGeneratorUtil.indent(indent, sb);
 			sb.append("else");
 			jassTextGenerator.println(sb.toString());
 			for (final ABAction action : this.elseActions) {
@@ -54,7 +55,7 @@ public class ABActionIf implements ABAction {
 			}
 		}
 		sb.setLength(0);
-		JassTextGenerator.Util.indent(indent, sb);
+		JassTextGeneratorUtil.indent(indent, sb);
 		sb.append("endif");
 		jassTextGenerator.println(sb.toString());
 	}

@@ -47,19 +47,5 @@ public interface JassTextGenerator {
 
 	void println(String line);
 
-	class Util {
-		public static void indent(final int indent, final StringBuilder sb) {
-			for (int i = 0, l = indent * 4; i < l; i++) {
-				sb.append(' ');
-			}
-		}
 
-		public static String getUserData(final String key) {
-			return "GetSpellUserData(GetSpellAbility())." + key;
-		}
-
-		public static String setUserData(final String key, final String value) {
-			return "set GetSpellUserData(GetSpellAbility())." + key + " = " + value;
-		}
-	}
 }

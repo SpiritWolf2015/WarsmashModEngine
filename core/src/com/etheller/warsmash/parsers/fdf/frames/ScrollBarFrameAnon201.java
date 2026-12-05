@@ -8,7 +8,7 @@ import com.etheller.warsmash.parsers.fdf.GameUI;
 import com.etheller.warsmash.parsers.fdf.datamodel.FramePoint;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.command.ClickableFrame;
 
-public class ScrollBarFrameAnon201 implements ScrollBarFrame.ScrollBarChangeListener {
+public class ScrollBarFrameAnon201 implements ScrollBarFrameScrollBarChangeListener {
 
 	public ScrollBarFrameAnon201() {
 	}

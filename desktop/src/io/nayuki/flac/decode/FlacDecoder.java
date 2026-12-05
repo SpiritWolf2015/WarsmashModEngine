@@ -20,6 +20,7 @@
  */
 
 package io.nayuki.flac.decode;
+import io.nayuki.flac.common.SeekPoint;
 
 import java.io.File;
 import java.io.IOException;
@@ -219,7 +220,7 @@ public final class FlacDecoder implements AutoCloseable {
 		long samplePos = 0;
 		long filePos = 0;
 		if (this.seekTable != null) {
-			for (final SeekTable.SeekPoint p : this.seekTable.points) {
+			for (final SeekPoint p : this.seekTable.points) {
 				if (p.sampleOffset <= pos) {
 					samplePos = p.sampleOffset;
 					filePos = p.fileOffset;

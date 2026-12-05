@@ -38,7 +38,7 @@ public class Trigger implements CHandle {
 
 	public int addAction(final CodeJassValue function) {
 		final int index = this.actions.size();
-		this.actions.add(new JassThreadActionFunc(function));
+		this.actions.add(new TriggerJassThreadActionFunc(this, function));
 		return index;
 	}
 
@@ -125,22 +125,7 @@ public class Trigger implements CHandle {
 		return this.handleId;
 	}
 
-	private final class JassThreadActionFunc implements JassFunction {
-		private final CodeJassValue codeJassValue;
 
-		public JassThreadActionFunc(final CodeJassValue codeJassValue) {
-			this.codeJassValue = codeJassValue;
-		}
-
-		@Override
-		public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
-				final TriggerExecutionScope triggerScope) {
-			final JassThread triggerThread = globalScope.createThread(this.codeJassValue, triggerScope);
-			globalScope.queueThread(triggerThread);
-			return null;
-		}
-
-	}
 
 	public TriggerExecutionScope getTriggerExecutionScope() {
 		return this.triggerExecutionScope;

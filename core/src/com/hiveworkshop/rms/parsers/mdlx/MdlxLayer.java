@@ -9,50 +9,9 @@ import com.hiveworkshop.rms.util.BinaryReader;
 import com.hiveworkshop.rms.util.BinaryWriter;
 
 public class MdlxLayer extends MdlxAnimatedObject {
-	public enum FilterMode {
-		NONE("None"),
-		TRANSPARENT("Transparent"),
-		BLEND("Blend"),
-		ADDITIVE("Additive"),
-		ADDALPHA("AddAlpha"),
-		MODULATE("Modulate"),
-		MODULATE2X("Modulate2x");
 
-		String token;
 
-		FilterMode(final String token) {
-			this.token = token;
-		}
-
-		public static FilterMode fromId(final int id) {
-			return values()[id];
-		}
-
-		public static int nameToId(final String name) {
-			for (final FilterMode mode : values()) {
-				if (mode.token.equals(name)) {
-					return mode.ordinal();
-				}
-			}
-			return -1;
-		}
-
-		public static FilterMode nameToFilter(final String name) {
-			for (final FilterMode mode : values()) {
-				if (mode.token.equals(name)) {
-					return mode;
-				}
-			}
-			return null;
-		}
-
-		@Override
-		public String toString() {
-			return this.token;
-		}
-	}
-
-	public FilterMode filterMode = FilterMode.NONE;
+	public MdlxLayerFilterMode2 filterMode = MdlxLayerFilterMode2.NONE;
 	public int flags = 0;
 	public int textureId = -1;
 	public int textureAnimationId = -1;
@@ -80,7 +39,7 @@ public class MdlxLayer extends MdlxAnimatedObject {
 		final int position = reader.position();
 		final long size = reader.readUInt32();
 
-		this.filterMode = FilterMode.fromId(reader.readInt32());
+		this.filterMode = MdlxLayerFilterMode2.fromId(reader.readInt32());
 		this.flags = reader.readInt32(); // UInt32 in JS
 		this.textureId = reader.readInt32();
 		this.textureAnimationId = reader.readInt32();
@@ -134,7 +93,7 @@ public class MdlxLayer extends MdlxAnimatedObject {
 				do {
 					if (((MdlUtils.TOKEN_FILTER_MODE.equals(_sw146)))) {
 
-										this.filterMode = FilterMode.fromId(FilterMode.nameToId(stream.read()));
+										this.filterMode = MdlxLayerFilterMode2.fromId(MdlxLayerFilterMode2.nameToId(stream.read()));
 										break;
 
 					}
@@ -361,7 +320,7 @@ public class MdlxLayer extends MdlxAnimatedObject {
 		return byteLength;
 	}
 
-	public FilterMode getFilterMode() {
+	public MdlxLayerFilterMode2 getFilterMode() {
 		return this.filterMode;
 	}
 
@@ -401,7 +360,7 @@ public class MdlxLayer extends MdlxAnimatedObject {
 		return this.fresnelTeamColor;
 	}
 
-	public void setFilterMode(final FilterMode filterMode) {
+	public void setFilterMode(final MdlxLayerFilterMode2 filterMode) {
 		this.filterMode = filterMode;
 	}
 

@@ -13,7 +13,7 @@ import com.hiveworkshop.blizzard.casc.info.Info;
 import com.hiveworkshop.blizzard.casc.nio.MalformedCASCStructureException;
 import com.hiveworkshop.blizzard.casc.storage.Storage;
 import com.hiveworkshop.blizzard.casc.vfs.VirtualFileSystem;
-import com.hiveworkshop.blizzard.casc.vfs.VirtualFileSystem.PathResult;
+import com.hiveworkshop.blizzard.casc.vfs.VirtualFileSystemPathResult;
 
 /**
  * A convenient access to locally stored Warcraft III data files. Intended for
@@ -23,108 +23,7 @@ public class WarcraftIIICASC implements AutoCloseable {
 	/**
 	 * File system view for accessing files from file paths.
 	 */
-	public class FileSystem {
-		/**
-		 * Private constructor, currently not used.
-		 */
-		private FileSystem() {
 
-		}
-
-		/**
-		 * Enumerate all file paths contained in this file system.
-		 * <p>
-		 * This operation might be quite slow.
-		 *
-		 * @return A list containing all file paths contained in this file system.
-		 * @throws IOException In an exception occurs when resolving files.
-		 */
-		public List<String> enumerateFiles() throws IOException {
-			final List<PathResult> pathResults = vfs.getAllFiles();
-			final ArrayList<String> filePathStrings = new ArrayList<String>(pathResults.size());
-
-			for (final PathResult pathResult : pathResults) {
-				filePathStrings.add(pathResult.getPath());
-			}
-
-			return filePathStrings;
-		}
-
-		/**
-		 * Test if the specified file path is a file.
-		 *
-		 * @param filePath Path of file to test.
-		 * @return True if path represents a file, otherwise false.
-		 * @throws IOException In an exception occurs when resolving files.
-		 */
-		public boolean isFile(final String filePath) throws IOException {
-			final byte[][] pathFragments = VirtualFileSystem.convertFilePath(filePath);
-			try {
-				final PathResult resolveResult = vfs.resolvePath(pathFragments);
-				return resolveResult.isFile();
-			} catch (final FileNotFoundException e) {
-				return false;
-			}
-		}
-
-		/**
-		 * Test if the specified file path is available from local storage.
-		 *
-		 * @param filePath Path of file to test.
-		 * @return True if path represents a file inside local storage, otherwise false.
-		 * @throws IOException In an exception occurs when resolving files.
-		 */
-		public boolean isFileAvailable(final String filePath) throws IOException {
-			final byte[][] pathFragments = VirtualFileSystem.convertFilePath(filePath);
-			final PathResult resolveResult = vfs.resolvePath(pathFragments);
-			return resolveResult.existsInStorage();
-		}
-
-		/**
-		 * Test if the specified file path is a nested file system.
-		 * <p>
-		 * If true a file system can be resolved from the file path which files can be
-		 * resolved from more efficiently than from higher up file systems.
-		 * <p>
-		 * Support for this feature is not yet implemented. Please resolve everything
-		 * from the root.
-		 *
-		 * @param filePath Path of file to test.
-		 * @return True if file is a nested file system, otherwise false.
-		 * @throws IOException In an exception occurs when resolving files.
-		 */
-		public boolean isNestedFileSystem(final String filePath) throws IOException {
-			final byte[][] pathFragments = VirtualFileSystem.convertFilePath(filePath);
-			try {
-				final PathResult resolveResult = vfs.resolvePath(pathFragments);
-				return resolveResult.isTVFS();
-			} catch (final FileNotFoundException e) {
-				return false;
-			}
-		}
-
-		/**
-		 * Fully read the file at the specified file path into memory.
-		 *
-		 * @param filePath File path of file to read.
-		 * @return Buffer containing file data.
-		 * @throws IOException If an error occurs when reading the file.
-		 */
-		public ByteBuffer readFileData(final String filePath) throws IOException {
-			final byte[][] pathFragments = VirtualFileSystem.convertFilePath(filePath);
-			final PathResult resolveResult = vfs.resolvePath(pathFragments);
-
-			if (!resolveResult.isFile()) {
-				throw new FileNotFoundException("the specified file path does not resolve to a file");
-			} else if (!resolveResult.existsInStorage()) {
-				throw new FileNotFoundException("the specified file is not in local storage");
-			}
-
-			final ByteBuffer fileBuffer = resolveResult.readFile(null);
-			fileBuffer.flip();
-			return fileBuffer;
-		}
-	}
 
 	/**
 	 * Name of the CASC data folder used by Warcraft III.
@@ -159,7 +58,7 @@ public class WarcraftIIICASC implements AutoCloseable {
 	/**
 	 * TVFS file system to resolve file paths.
 	 */
-	private final VirtualFileSystem vfs;
+	 final VirtualFileSystem vfs;
 
 	/**
 	 * Construct an interface to the CASC local storage used by Warcraft III. Can be
@@ -285,7 +184,7 @@ public class WarcraftIIICASC implements AutoCloseable {
 	 *
 	 * @return Root file system containing all files.
 	 */
-	public FileSystem getRootFileSystem() {
-		return new FileSystem();
+	public WarcraftIIICASCFileSystem getRootFileSystem() {
+		return new WarcraftIIICASCFileSystem(this);
 	}
 }

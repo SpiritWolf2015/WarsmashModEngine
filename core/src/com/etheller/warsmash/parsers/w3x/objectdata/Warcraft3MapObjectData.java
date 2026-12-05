@@ -11,13 +11,13 @@ import java.util.Map.Entry;
 import com.etheller.warsmash.datasources.DataSource;
 import com.etheller.warsmash.units.DataTable;
 import com.etheller.warsmash.units.StandardObjectData;
-import com.etheller.warsmash.units.StandardObjectData.WarcraftData;
+import com.etheller.warsmash.units.WarcraftData;
 import com.etheller.warsmash.units.custom.ObjectDataChangeEntry;
 import com.etheller.warsmash.units.custom.WTS;
 import com.etheller.warsmash.units.custom.WTSFile;
 import com.etheller.warsmash.units.custom.War3ObjectDataChangeset;
 import com.etheller.warsmash.units.manager.MutableObjectData;
-import com.etheller.warsmash.units.manager.MutableObjectData.WorldEditorDataType;
+import com.etheller.warsmash.units.manager.MutableObjectDataWorldEditorDataType;
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.util.WorldEditStrings;
 import com.google.common.io.LittleEndianDataInputStream;
@@ -32,7 +32,7 @@ public final class Warcraft3MapObjectData {
 	private final MutableObjectData upgrades;
 	private final DataTable standardUpgradeEffectMeta;
 	private final List<MutableObjectData> datas;
-	private transient Map<WorldEditorDataType, MutableObjectData> typeToData = new HashMap<>();
+	private transient Map<MutableObjectDataWorldEditorDataType, MutableObjectData> typeToData = new HashMap<>();
 	private final WTS wts;
 
 	public Warcraft3MapObjectData(final MutableObjectData units, final MutableObjectData items,
@@ -61,7 +61,7 @@ public final class Warcraft3MapObjectData {
 		this.wts = wts;
 	}
 
-	public MutableObjectData getDataByType(final WorldEditorDataType type) {
+	public MutableObjectData getDataByType(final MutableObjectDataWorldEditorDataType type) {
 		return this.typeToData.get(type);
 	}
 
@@ -267,20 +267,20 @@ public final class Warcraft3MapObjectData {
 		}
 
 		final WorldEditStrings worldEditStrings = standardObjectData.getWorldEditStrings();
-		final MutableObjectData unitData = new MutableObjectData(worldEditStrings, WorldEditorDataType.UNITS,
+		final MutableObjectData unitData = new MutableObjectData(worldEditStrings, MutableObjectDataWorldEditorDataType.UNITS,
 				standardUnits, standardUnitMeta, unitChangeset);
-		final MutableObjectData itemData = new MutableObjectData(worldEditStrings, WorldEditorDataType.ITEM,
+		final MutableObjectData itemData = new MutableObjectData(worldEditStrings, MutableObjectDataWorldEditorDataType.ITEM,
 				standardItems, standardUnitMeta, itemChangeset);
-		final MutableObjectData doodadData = new MutableObjectData(worldEditStrings, WorldEditorDataType.DOODADS,
+		final MutableObjectData doodadData = new MutableObjectData(worldEditStrings, MutableObjectDataWorldEditorDataType.DOODADS,
 				standardDoodads, standardDoodadMeta, doodadChangeset);
 		final MutableObjectData destructableData = new MutableObjectData(worldEditStrings,
-				WorldEditorDataType.DESTRUCTIBLES, standardDestructables, standardDestructableMeta,
+				MutableObjectDataWorldEditorDataType.DESTRUCTIBLES, standardDestructables, standardDestructableMeta,
 				destructableChangeset);
-		final MutableObjectData abilityData = new MutableObjectData(worldEditStrings, WorldEditorDataType.ABILITIES,
+		final MutableObjectData abilityData = new MutableObjectData(worldEditStrings, MutableObjectDataWorldEditorDataType.ABILITIES,
 				abilities, abilityMeta, abilityChangeset);
-		final MutableObjectData buffData = new MutableObjectData(worldEditStrings, WorldEditorDataType.BUFFS_EFFECTS,
+		final MutableObjectData buffData = new MutableObjectData(worldEditStrings, MutableObjectDataWorldEditorDataType.BUFFS_EFFECTS,
 				standardAbilityBuffs, standardAbilityBuffMeta, buffChangeset);
-		final MutableObjectData upgradeData = new MutableObjectData(worldEditStrings, WorldEditorDataType.UPGRADES,
+		final MutableObjectData upgradeData = new MutableObjectData(worldEditStrings, MutableObjectDataWorldEditorDataType.UPGRADES,
 				standardUpgrades, standardUpgradeMeta, upgradeChangeset);
 
 		return new Warcraft3MapObjectData(unitData, itemData, destructableData, doodadData, abilityData, buffData,

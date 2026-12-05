@@ -6,7 +6,7 @@ import java.util.Set;
 import com.badlogic.gdx.math.Rectangle;
 import com.etheller.warsmash.util.Quadtree;
 import com.etheller.warsmash.util.QuadtreeIntersector;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid.MovementType;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.MovementType;
 
 public class CWorldCollision {
 	private static final float MINIMUM_COLLISION_SIZE = 0.001f /* THIS IS TO STOP QUADTREE FROM BUSTING */;
@@ -388,104 +388,13 @@ public class CWorldCollision {
 		}
 	}
 
-	private static final class AnyUnitExceptTwoIntersector implements QuadtreeIntersector<CUnit> {
-		private CUnit firstUnit;
-		private CUnit secondUnit;
-		private boolean forConstruction;
 
-		public AnyUnitExceptTwoIntersector reset(final CUnit firstUnit, final CUnit secondUnit,
-				final boolean forConstruction) {
-			this.firstUnit = firstUnit;
-			this.secondUnit = secondUnit;
-			this.forConstruction = forConstruction;
-			return this;
-		}
 
-		@Override
-		public boolean onIntersect(final CUnit intersectingObject) {
-			if (intersectingObject.isHidden()
-					|| MovementType.FOOT_NO_COLLISION.equals(intersectingObject.getMovementType())
-					|| (this.forConstruction && intersectingObject.isNoBuildingCollision())
-					|| (!this.forConstruction && intersectingObject.isNoUnitCollision())) {
-				return false;
-			}
-			return (intersectingObject != this.firstUnit) && (intersectingObject != this.secondUnit);
-		}
-	}
 
-	private static final class EachUnitOnlyOnceIntersector implements QuadtreeIntersector<CUnit> {
-		private CUnitEnumFunction consumerDelegate;
-		private final Set<CUnit> intersectedUnits = new HashSet<>();
-		private boolean done;
 
-		public EachUnitOnlyOnceIntersector reset(final CUnitEnumFunction consumerDelegate) {
-			this.consumerDelegate = consumerDelegate;
-			this.intersectedUnits.clear();
-			this.done = false;
-			return this;
-		}
 
-		@Override
-		public boolean onIntersect(final CUnit intersectingObject) {
-			if (intersectingObject.isHidden()) {
-				return false;
-			}
-			if (this.done) {
-				// This check is because we may use the intersector for multiple intersect
-				// calls, see "enumUnitsInRect" and how it uses this intersector first on the
-				// ground unit layer, then the flying unit layer, without recycling
-				return true;
-			}
-			if (this.intersectedUnits.add(intersectingObject)) {
-				this.done = this.consumerDelegate.call(intersectingObject);
-				return this.done;
-			}
-			return false;
-		}
-	}
 
-	private static final class DestructableEnumIntersector implements QuadtreeIntersector<CDestructable> {
-		private CDestructableEnumFunction consumerDelegate;
 
-		public DestructableEnumIntersector reset(final CDestructableEnumFunction consumerDelegate) {
-			this.consumerDelegate = consumerDelegate;
-			return this;
-		}
 
-		@Override
-		public boolean onIntersect(final CDestructable intersectingObject) {
-//			if (intersectingObject.isHidden()) { // at time of writing CDestructable did not have isHidden(), uncomment when available
-//				return false;
-//			}
-			return this.consumerDelegate.call(intersectingObject);
-		}
-	}
 
-	private static final class ItemEnumIntersector implements QuadtreeIntersector<CItem> {
-		private CItemEnumFunction consumerDelegate;
-
-		public ItemEnumIntersector reset(final CItemEnumFunction consumerDelegate) {
-			this.consumerDelegate = consumerDelegate;
-			return this;
-		}
-
-		@Override
-		public boolean onIntersect(final CItem intersectingObject) {
-			if (intersectingObject.isHidden()) {
-				return false;
-			}
-			return this.consumerDelegate.call(intersectingObject);
-		}
-	}
-
-	private static final class ItemEnumIntersectorBoolean implements QuadtreeIntersector<CItem> {
-
-		@Override
-		public boolean onIntersect(final CItem intersectingObject) {
-			if (intersectingObject.isHidden()) {
-				return false;
-			}
-			return true;
-		}
-	}
 }

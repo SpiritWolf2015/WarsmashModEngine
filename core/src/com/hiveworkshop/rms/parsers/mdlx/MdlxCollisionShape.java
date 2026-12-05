@@ -7,34 +7,9 @@ import com.hiveworkshop.rms.util.BinaryReader;
 import com.hiveworkshop.rms.util.BinaryWriter;
 
 public class MdlxCollisionShape extends MdlxGenericObject {
-	public enum Type {
-		BOX,
-		PLANE,
-		SPHERE,
-		CYLINDER;
 
-		private static final Type[] VALUES = values();
 
-		private final boolean boundsRadius;
-
-		Type() {
-			this.boundsRadius = false;
-		}
-
-		Type(final boolean boundsRadius) {
-			this.boundsRadius = boundsRadius;
-		}
-
-		public boolean isBoundsRadius() {
-			return this.boundsRadius;
-		}
-
-		public static Type from(final int index) {
-			return VALUES[index];
-		}
-	}
-
-	public MdlxCollisionShape.Type type = Type.SPHERE;
+	public MdlxCollisionShapeType2 type = MdlxCollisionShapeType2.SPHERE;
 	public final float[][] vertices = { new float[3], new float[3] };
 	public float boundsRadius = 0;
 
@@ -46,14 +21,14 @@ public class MdlxCollisionShape extends MdlxGenericObject {
 	public void readMdx(final BinaryReader reader, final int version) {
 		super.readMdx(reader, version);
 
-		this.type = MdlxCollisionShape.Type.from(reader.readInt32());
+		this.type = MdlxCollisionShapeType2.from(reader.readInt32());
 		reader.readFloat32Array(this.vertices[0]);
 
-		if (this.type != Type.SPHERE) {
+		if (this.type != MdlxCollisionShapeType2.SPHERE) {
 			reader.readFloat32Array(this.vertices[1]);
 		}
 
-		if ((this.type == Type.SPHERE) || (this.type == Type.CYLINDER)) {
+		if ((this.type == MdlxCollisionShapeType2.SPHERE) || (this.type == MdlxCollisionShapeType2.CYLINDER)) {
 			this.boundsRadius = reader.readFloat32();
 		}
 	}
@@ -65,11 +40,11 @@ public class MdlxCollisionShape extends MdlxGenericObject {
 		writer.writeInt32(this.type.ordinal());
 		writer.writeFloat32Array(this.vertices[0]);
 
-		if (this.type != MdlxCollisionShape.Type.SPHERE) {
+		if (this.type != MdlxCollisionShapeType2.SPHERE) {
 			writer.writeFloat32Array(this.vertices[1]);
 		}
 
-		if ((this.type == Type.SPHERE) || (this.type == Type.CYLINDER)) {
+		if ((this.type == MdlxCollisionShapeType2.SPHERE) || (this.type == MdlxCollisionShapeType2.CYLINDER)) {
 			writer.writeFloat32(this.boundsRadius);
 		}
 	}
@@ -81,25 +56,25 @@ public class MdlxCollisionShape extends MdlxGenericObject {
 				final Object _sw142 = token;
 					if ((MdlUtils.TOKEN_BOX.equals(_sw142))) {
 
-										this.type = Type.BOX;
+										this.type = MdlxCollisionShapeType2.BOX;
 
 
 					}
 					else if ((MdlUtils.TOKEN_PLANE.equals(_sw142))) {
 
-										this.type = Type.PLANE;
+										this.type = MdlxCollisionShapeType2.PLANE;
 
 
 					}
 					else if ((MdlUtils.TOKEN_SPHERE.equals(_sw142))) {
 
-										this.type = Type.SPHERE;
+										this.type = MdlxCollisionShapeType2.SPHERE;
 
 
 					}
 					else if ((MdlUtils.TOKEN_CYLINDER.equals(_sw142))) {
 
-										this.type = Type.CYLINDER;
+										this.type = MdlxCollisionShapeType2.CYLINDER;
 
 
 					}
@@ -192,18 +167,18 @@ public class MdlxCollisionShape extends MdlxGenericObject {
 	public long getByteLength(final int version) {
 		long size = 16 + super.getByteLength(version);
 
-		if (this.type != Type.SPHERE) {
+		if (this.type != MdlxCollisionShapeType2.SPHERE) {
 			size += 12;
 		}
 
-		if ((this.type == Type.SPHERE) || (this.type == Type.CYLINDER)) {
+		if ((this.type == MdlxCollisionShapeType2.SPHERE) || (this.type == MdlxCollisionShapeType2.CYLINDER)) {
 			size += 4;
 		}
 
 		return size;
 	}
 
-	public MdlxCollisionShape.Type getType() {
+	public MdlxCollisionShapeType2 getType() {
 		return this.type;
 	}
 
@@ -215,7 +190,7 @@ public class MdlxCollisionShape extends MdlxGenericObject {
 		return this.boundsRadius;
 	}
 
-	public void setType(final MdlxCollisionShape.Type type) {
+	public void setType(final MdlxCollisionShapeType2 type) {
 		this.type = type;
 	}
 

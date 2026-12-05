@@ -16,7 +16,7 @@ public class CUpgradeEffectManaPoints implements CUpgradeEffect {
 	public void apply(CSimulation simulation, CUnit unit, int level) {
 		float mana = unit.getMana();
 		int maximumMana = unit.getMaximumMana();
-		unit.setMaximumMana(maximumMana + Util.levelValue(base, mod, level - 1));
+		unit.setMaximumMana(maximumMana + CUpgradeEffectUtil.levelValue(base, mod, level - 1));
 		unit.setMana((mana / maximumMana) * unit.getMaximumMana());
 	}
 
@@ -24,7 +24,7 @@ public class CUpgradeEffectManaPoints implements CUpgradeEffect {
 	public void unapply(CSimulation simulation, CUnit unit, int level) {
 		float mana = unit.getMana();
 		int maximumMana = unit.getMaximumMana();
-		unit.setMaximumMana(maximumMana - Util.levelValue(base, mod, level - 1));
+		unit.setMaximumMana(maximumMana - CUpgradeEffectUtil.levelValue(base, mod, level - 1));
 		unit.setMana((mana / maximumMana) * unit.getMaximumMana());
 	}
 }

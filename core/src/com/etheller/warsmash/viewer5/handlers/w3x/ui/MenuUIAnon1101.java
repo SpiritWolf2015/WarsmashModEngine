@@ -44,14 +44,14 @@ import com.etheller.warsmash.parsers.fdf.frames.EditBoxFrame;
 import com.etheller.warsmash.parsers.fdf.frames.GlueButtonFrame;
 import com.etheller.warsmash.parsers.fdf.frames.GlueTextButtonFrame;
 import com.etheller.warsmash.parsers.fdf.frames.ListBoxFrame;
-import com.etheller.warsmash.parsers.fdf.frames.ListBoxFrame.ListBoxSelelectionListener;
+import com.etheller.warsmash.parsers.fdf.frames.ListBoxFrameListBoxSelelectionListener;
 import com.etheller.warsmash.parsers.fdf.frames.SetPoint;
 import com.etheller.warsmash.parsers.fdf.frames.SimpleFrame;
 import com.etheller.warsmash.parsers.fdf.frames.SpriteFrame;
 import com.etheller.warsmash.parsers.fdf.frames.StringFrame;
 import com.etheller.warsmash.parsers.fdf.frames.UIFrame;
 import com.etheller.warsmash.parsers.jass.Jass2;
-import com.etheller.warsmash.parsers.jass.Jass2.RootFrameListener;
+import com.etheller.warsmash.parsers.jass.RootFrameListener;
 import com.etheller.warsmash.parsers.w3x.War3Map;
 import com.etheller.warsmash.parsers.w3x.objectdata.Warcraft3MapObjectData;
 import com.etheller.warsmash.parsers.w3x.w3i.War3MapW3i;
@@ -66,11 +66,11 @@ import com.etheller.warsmash.util.WorldEditStrings;
 import com.etheller.warsmash.viewer5.FogSettings;
 import com.etheller.warsmash.viewer5.Scene;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxViewer;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens.PrimaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.SequenceUtils;
 import com.etheller.warsmash.viewer5.handlers.w3x.UnitSound;
 import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
-import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer.MapLoader;
+import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewerMapLoader;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.ai.AIDifficulty;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.config.CBasePlayer;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.config.War3MapConfig;
@@ -126,7 +126,7 @@ public class MenuUIAnon1101 implements BattleNetUIActionListener {
 						this.outer.battleNetUI.hide();
 						this.outer.battleNetUI.getDoors().setSequence(PrimaryTag.DEATH);
 						this.outer.menuScreen.unAlternateModelBackToNormal();
-						this.outer.menuState = MenuUI.MenuState.LEAVING_BATTLE_NET;
+						this.outer.menuState = MenuState.LEAVING_BATTLE_NET;
 						this.outer.gamingNetworkConnection.userRequestDisconnect();
 					}
 
@@ -161,7 +161,7 @@ public class MenuUIAnon1101 implements BattleNetUIActionListener {
 						this.outer.battleNetUI.hide();
 						this.outer.playCurrentBattleNetGlueSpriteDeath();
 						this.outer.glueSpriteLayerCenter.setSequence("Death");
-						this.outer.menuState = MenuUI.MenuState.LEAVING_BATTLE_NET_FROM_LOGGED_IN;
+						this.outer.menuState = MenuState.LEAVING_BATTLE_NET_FROM_LOGGED_IN;
 						this.outer.gamingNetworkConnection.userRequestDisconnect();
 					}
 
@@ -173,7 +173,7 @@ public class MenuUIAnon1101 implements BattleNetUIActionListener {
 						if (insideTopBarMode) {
 							this.outer.glueSpriteLayerCenter.setSequence("Death");
 						}
-						this.outer.menuState = MenuUI.MenuState.GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU;
+						this.outer.menuState = MenuState.GOING_TO_BATTLE_NET_CUSTOM_GAME_MENU;
 						if (this.outer.gameListQueryTask != null) {
 							this.outer.gameListQueryTask.cancel();
 						}
@@ -190,15 +190,15 @@ public class MenuUIAnon1101 implements BattleNetUIActionListener {
 						this.outer.battleNetUI.hideCurrentScreen();
 						this.outer.playCurrentBattleNetGlueSpriteDeath();
 						if (this.outer.battleNetUI.getCurrentChannel() == null) {
-							this.outer.menuState = MenuUI.MenuState.GOING_TO_BATTLE_NET_WELCOME;
+							this.outer.menuState = MenuState.GOING_TO_BATTLE_NET_WELCOME;
 						}
 						else {
 							final boolean insideTopBarMode = this.outer.isInsideTopBarMode();
 							if (insideTopBarMode) {
-								this.outer.menuState = MenuUI.MenuState.GOING_TO_BATTLE_NET_CHAT_CHANNEL;
+								this.outer.menuState = MenuState.GOING_TO_BATTLE_NET_CHAT_CHANNEL;
 							}
 							else {
-								this.outer.menuState = MenuUI.MenuState.GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE;
+								this.outer.menuState = MenuState.GOING_TO_BATTLE_NET_CHAT_CHANNEL_FROM_OUTSIDE;
 							}
 						}
 					}
@@ -250,7 +250,7 @@ public class MenuUIAnon1101 implements BattleNetUIActionListener {
 					public void showChannelChooserPanel() {
 						this.outer.battleNetUI.hideCurrentScreen();
 						this.outer.playCurrentBattleNetGlueSpriteDeath();
-						this.outer.menuState = MenuUI.MenuState.GOING_TO_BATTLE_NET_CHANNEL_MENU;
+						this.outer.menuState = MenuState.GOING_TO_BATTLE_NET_CHANNEL_MENU;
 
 					}
 
@@ -258,7 +258,7 @@ public class MenuUIAnon1101 implements BattleNetUIActionListener {
 					public void showCreateGameMenu() {
 						this.outer.battleNetUI.hideCurrentScreen();
 						this.outer.playCurrentBattleNetGlueSpriteDeath();
-						this.outer.menuState = MenuUI.MenuState.GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU;
+						this.outer.menuState = MenuState.GOING_TO_BATTLE_NET_CREATE_CUSTOM_GAME_MENU;
 					}
 
 					@Override

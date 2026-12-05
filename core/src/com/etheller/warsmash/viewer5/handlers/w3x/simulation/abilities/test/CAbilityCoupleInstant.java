@@ -25,10 +25,10 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.CommandStringE
 public class CAbilityCoupleInstant extends AbstractGenericSingleIconNoSmartActiveAbility {
 
 	private War3ID resultingUnitType;
-	private War3ID partnerUnitType;
+	 War3ID partnerUnitType;
 	private boolean moveToPartner;
 	private float castRange;
-	private float area;
+	 float area;
 	private EnumSet<CTargetType> targetsAllowed;
 	private CBehaviorCoupleInstant behaviorCoupleInstant;
 	private int goldCost;
@@ -95,7 +95,7 @@ public class CAbilityCoupleInstant extends AbstractGenericSingleIconNoSmartActiv
 
 	@Override
 	public CBehavior beginNoTarget(final CSimulation game, final CUnit caster, final int orderId) {
-		final PossiblePairFinderEnum possiblePairFinder = new PossiblePairFinderEnum(caster);
+		final CAbilityCoupleInstantPossiblePairFinderEnum possiblePairFinder = new CAbilityCoupleInstantPossiblePairFinderEnum(this, caster);
 		game.getWorldCollision().enumUnitsInRect(
 				new Rectangle(caster.getX() - this.area, caster.getY() - this.area, this.area * 2, this.area * 2),
 				possiblePairFinder);
@@ -168,39 +168,7 @@ public class CAbilityCoupleInstant extends AbstractGenericSingleIconNoSmartActiv
 		return this.lumberCost;
 	}
 
-	private final class PossiblePairFinderEnum implements CUnitEnumFunction {
-		private final CUnit unit;
-		private CUnit pairMatchFound = null;
-		private CAbilityCoupleInstant pairMatchAbility;
 
-		private PossiblePairFinderEnum(final CUnit unit) {
-			this.unit = unit;
-		}
-
-		@Override
-		public boolean call(final CUnit otherUnit) {
-			if (otherUnit.getPlayerIndex() == this.unit.getPlayerIndex()) {
-				for (final CAbility ability : otherUnit.getAbilities()) {
-					if (ability instanceof CAbilityCoupleInstant) {
-						final CAbilityCoupleInstant otherCoupleInstant = (CAbilityCoupleInstant) ability;
-						if (otherCoupleInstant.partnerUnitType.equals(this.unit.getTypeId())) {
-							if (CAbilityCoupleInstant.this.partnerUnitType.equals(otherUnit.getTypeId())) {
-								// we're a pair, make sure other unit is not already actively pairing
-								if (!(otherUnit.getCurrentBehavior() instanceof CBehaviorCoupleInstant)) {
-									if (otherUnit.distance(this.unit) <= CAbilityCoupleInstant.this.area) {
-										this.pairMatchFound = otherUnit;
-										this.pairMatchAbility = otherCoupleInstant;
-										break;
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-			return this.pairMatchFound != null;
-		}
-	}
 
 	@Override
 	public int getUIGoldCost() {

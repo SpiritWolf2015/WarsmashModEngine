@@ -2,11 +2,11 @@ package com.etheller.warsmash.viewer5.handlers.w3x;
 
 import java.io.IOException;
 
-public class War3MapViewerMapLoaderTask implements War3MapViewer.LoadMapTask {
-	private final War3MapViewer.MapLoader loader;
+public class War3MapViewerMapLoaderTask implements LoadMapTask {
+	private final War3MapViewerMapLoader loader;
 	private final int index;
 
-	public War3MapViewerMapLoaderTask(final War3MapViewer.MapLoader loader, final int index) {
+	public War3MapViewerMapLoaderTask(final War3MapViewerMapLoader loader, final int index) {
 		this.loader = loader;
 		this.index = index;
 	}
