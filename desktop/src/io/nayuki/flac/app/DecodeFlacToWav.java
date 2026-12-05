@@ -20,6 +20,9 @@
  */
 
 package io.nayuki.flac.app;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.BufferedOutputStream;
 import java.io.DataOutputStream;
@@ -46,11 +49,13 @@ import io.nayuki.flac.decode.FlacDecoder;
  * </ul>
  */
 public final class DecodeFlacToWav {
+	private static final Logger LOGGER = LogManager.getLogger(DecodeFlacToWav.class);
+
 	
 	public static void main(String[] args) throws IOException {
 		// Handle command line arguments
 		if (args.length != 2) {
-			System.err.println("Usage: java DecodeFlacToWav InFile.flac OutFile.wav");
+			LOGGER.error("Usage: java DecodeFlacToWav InFile.flac OutFile.wav");
 			System.exit(1);
 			return;
 		}
@@ -81,7 +86,7 @@ public final class DecodeFlacToWav {
 		// Check audio MD5 hash
 		byte[] expectHash = streamInfo.md5Hash;
 		if (Arrays.equals(expectHash, new byte[16]))
-			System.err.println("Warning: MD5 hash field was blank");
+			LOGGER.error("Warning: MD5 hash field was blank");
 		else if (!Arrays.equals(StreamInfo.getMd5Hash(samples, streamInfo.sampleDepth), expectHash))
 			throw new DataFormatException("MD5 hash check failed");
 		// Else the hash check passed

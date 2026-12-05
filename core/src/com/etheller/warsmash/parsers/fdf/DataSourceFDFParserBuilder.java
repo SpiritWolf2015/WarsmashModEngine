@@ -1,4 +1,7 @@
 package com.etheller.warsmash.parsers.fdf;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 
@@ -14,6 +17,8 @@ import com.etheller.warsmash.fdfparser.FDFParser;
 import com.etheller.warsmash.fdfparser.FDFParserBuilder;
 
 public class DataSourceFDFParserBuilder implements FDFParserBuilder {
+	private static final Logger LOGGER = LogManager.getLogger(DataSourceFDFParserBuilder.class);
+
 	private final DataSource dataSource;
 
 	public DataSourceFDFParserBuilder(final DataSource dataSource) {
@@ -39,7 +44,7 @@ public class DataSourceFDFParserBuilder implements FDFParserBuilder {
 					sourceName = String.format("%s:%d:%d: ", sourceName, line, charPositionInLine);
 				}
 
-				System.err.println(sourceName + "line " + line + ":" + charPositionInLine + " " + msg);
+				LOGGER.error(sourceName + "line " + line + ":" + charPositionInLine + " " + msg);
 			}
 		};
 		fdfParser.addErrorListener(errorListener);

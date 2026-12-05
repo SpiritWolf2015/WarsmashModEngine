@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,6 +20,8 @@ import com.etheller.warsmash.viewer5.gl.Extensions;
 import com.etheller.warsmash.viewer5.handlers.w3x.rendersim.RenderUnit;
 
 public final class UnitSound {
+	private static final Logger LOGGER = LogManager.getLogger(UnitSound.class);
+
 	private static final UnitSound SILENT = new UnitSound(0, 0, 0, 0, 0, 0, false);
 
 	private final List<Sound> sounds = new ArrayList<>();
@@ -80,7 +85,7 @@ public final class UnitSound {
 				newSound = Gdx.audio.newSound(new DataSourceFileHandle(dataSource, filePath + ".wav"));
 			}
 			catch (final Exception exc) {
-				exc.printStackTrace();
+				LOGGER.catching(exc);
 			}
 		}
 		else if (dataSource.has(filePath + ".mp3")) {
@@ -88,7 +93,7 @@ public final class UnitSound {
 				newSound = Gdx.audio.newSound(new DataSourceFileHandle(dataSource, filePath + ".mp3"));
 			}
 			catch (final Exception exc) {
-				exc.printStackTrace();
+				LOGGER.catching(exc);
 			}
 		}
 		return newSound;

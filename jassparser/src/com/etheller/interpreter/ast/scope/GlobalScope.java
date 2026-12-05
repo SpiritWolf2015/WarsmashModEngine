@@ -1,4 +1,7 @@
 package com.etheller.interpreter.ast.scope;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -57,6 +60,8 @@ import com.etheller.interpreter.ast.value.visitor.HandleTypeSuperTypeLoadingVisi
 import com.etheller.interpreter.ast.value.visitor.JassTypeGettingValueVisitor;
 
 public final class GlobalScope {
+	private static final Logger LOGGER = LogManager.getLogger(GlobalScope.class);
+
 	public static final String INIT_GLOBALS_AUTOGEN_FXN_NAME = "{init-globals}";
 	public static final String KEYWORD_THIS = "this";
 	public static final String KEYWORD_THISTYPE = "thistype";
@@ -461,7 +466,7 @@ public final class GlobalScope {
 				JassType jassType = this.types.get(type);
 				if (jassType == null) {
 					if (JassSettings.CONTINUE_EXECUTING_ON_ERROR) {
-						System.err.println(
+						LOGGER.error(
 								"Generating stub declaration for type " + type + " because it does not exist natively");
 						jassType = registerHandleType(type);
 					}
@@ -552,10 +557,10 @@ public final class GlobalScope {
 				final JassValue argument = arguments.get(i);
 				if (!parameter.matchesType(argument)) {
 					if ((parameter == null) || (argument == null)) {
-						System.err.println(
+						LOGGER.error(
 								"We called some Jass function with incorrect argument types, and the types were null!!!");
 					}
-					System.err.println(
+					LOGGER.error(
 							parameter.getType() + " != " + argument.visit(JassTypeGettingValueVisitor.getInstance()));
 					throw new RuntimeException(
 							"Invalid type " + argument.visit(JassTypeGettingValueVisitor.getInstance()).getName()

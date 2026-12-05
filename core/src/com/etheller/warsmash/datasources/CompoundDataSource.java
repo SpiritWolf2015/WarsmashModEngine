@@ -1,4 +1,7 @@
 package com.etheller.warsmash.datasources;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.File;
 import java.io.IOException;
@@ -13,6 +16,8 @@ import java.util.Map;
 import java.util.Set;
 
 public class CompoundDataSource implements DataSource {
+	private static final Logger LOGGER = LogManager.getLogger(CompoundDataSource.class);
+
 	private final List<DataSource> mpqList = new ArrayList<>();
 
 	public CompoundDataSource(final List<DataSource> dataSources) {
@@ -42,7 +47,7 @@ public class CompoundDataSource implements DataSource {
 		}
 		catch (final IOException e) {
 			// TODO Auto-generated catch block
-			e.printStackTrace();
+			LOGGER.catching(e);
 		}
 		return null;
 	}
@@ -60,7 +65,7 @@ public class CompoundDataSource implements DataSource {
 		}
 		catch (final IOException e) {
 			// TODO Auto-generated catch block
-			e.printStackTrace();
+			LOGGER.catching(e);
 		}
 		return null;
 	}
@@ -78,7 +83,7 @@ public class CompoundDataSource implements DataSource {
 		}
 		catch (final IOException e) {
 			// TODO Auto-generated catch block
-			e.printStackTrace();
+			LOGGER.catching(e);
 		}
 		return null;
 	}
@@ -96,7 +101,7 @@ public class CompoundDataSource implements DataSource {
 		}
 		catch (final IOException e) {
 			// TODO Auto-generated catch block
-			e.printStackTrace();
+			LOGGER.catching(e);
 		}
 		return null;
 	}
@@ -121,10 +126,10 @@ public class CompoundDataSource implements DataSource {
 				dataSource.close();
 			}
 			catch (final NullPointerException e) {
-				e.printStackTrace();
+				LOGGER.catching(e);
 			}
 			catch (final IOException e) {
-				e.printStackTrace();
+				LOGGER.catching(e);
 			}
 		}
 		this.cache.clear();

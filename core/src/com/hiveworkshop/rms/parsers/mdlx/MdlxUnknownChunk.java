@@ -1,15 +1,20 @@
 package com.hiveworkshop.rms.parsers.mdlx;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import com.etheller.warsmash.util.War3ID;
 import com.hiveworkshop.rms.util.BinaryReader;
 import com.hiveworkshop.rms.util.BinaryWriter;
 
 public class MdlxUnknownChunk implements MdlxChunk {
+	private static final Logger LOGGER = LogManager.getLogger(MdlxUnknownChunk.class);
+
 	public final short[] chunk;
 	public final War3ID tag;
 
 	public MdlxUnknownChunk(final BinaryReader reader, final long size, final War3ID tag) {
-		System.err.println("Loading unknown chunk: " + tag);
+		LOGGER.error("Loading unknown chunk: " + tag);
 		this.chunk = reader.readUInt8Array((int) size);
 		this.tag = tag;
 	}

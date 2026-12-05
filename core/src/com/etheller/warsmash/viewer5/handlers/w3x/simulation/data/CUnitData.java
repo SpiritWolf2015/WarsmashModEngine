@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.data;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
@@ -63,6 +66,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CPlayer;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.SimulationRenderController;
 
 public class CUnitData {
+	private static final Logger LOGGER = LogManager.getLogger(CUnitData.class);
+
 	private static final String MANA_INITIAL_AMOUNT = "mana0"; // replaced from 'umpi'
 	private static final String MANA_MAXIMUM = "manaN"; // replaced from 'umpm'
 	private static final String MANA_REGEN = "regenMana"; // replaced from 'umpr'
@@ -614,7 +619,7 @@ public class CUnitData {
 						range, rangeMotionBuffer, showUI, targetsAllowed, weaponSound, weaponType));
 			}
 			catch (final Exception exc) {
-				System.err.println("Attack 1 failed to parse with: " + exc.getClass() + ":" + exc.getMessage());
+				LOGGER.error("Attack 1 failed to parse with: " + exc.getClass() + ":" + exc.getMessage());
 			}
 			try {
 				// attack two
@@ -678,7 +683,7 @@ public class CUnitData {
 						range, rangeMotionBuffer, showUI, targetsAllowed, weaponSound, weaponType));
 			}
 			catch (final Exception exc) {
-				System.err.println("Attack 2 failed to parse with: " + exc.getClass() + ":" + exc.getMessage());
+				LOGGER.error("Attack 2 failed to parse with: " + exc.getClass() + ":" + exc.getMessage());
 			}
 			final List<CUnitAttack> enabledAttacks = getEnabledAttacks(attacks, attacksEnabled);
 			final int deathType = unitType.getFieldAsInteger(DEATH_TYPE, 0);
@@ -1057,7 +1062,7 @@ public class CUnitData {
 		if (typeId == null) {
 			// VERY inefficient, but this is a crazy system anyway, they should not be using
 			// this!
-			System.err.println(
+			LOGGER.error(
 					"We are doing a highly inefficient lookup for a non-cached unit type based on its legacy string ID that I am pretty sure is not used by modding community: "
 							+ jassLegacyName);
 			for (final String key : this.unitData.keySet()) {

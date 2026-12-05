@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.mdx;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -30,6 +33,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.DynamicShadowManager;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxGeoset;
 
 public class MdxComplexInstance extends ModelInstance {
+	private static final Logger LOGGER = LogManager.getLogger(MdxComplexInstance.class);
+
 	private static final float[] visibilityHeap = new float[1];
 	private static final float[] translationHeap = new float[3];
 	private static final float[] rotationHeap = new float[4];
@@ -847,8 +852,8 @@ public class MdxComplexInstance extends ModelInstance {
 		}
 		else {
 			if (((MdxModel) this.model).sequences.isEmpty()) {
-				System.err.println("Printing diagnostics for corrupted state MdxComplexInstance (about to crash)");
-				System.err.println("Model name: " + ((MdxModel) this.model).name);
+				LOGGER.error("Printing diagnostics for corrupted state MdxComplexInstance (about to crash)");
+				LOGGER.error("Model name: " + ((MdxModel) this.model).name);
 			}
 			final Bounds sequenceBounds = ((MdxModel) this.model).sequences.get(this.sequence).getBounds();
 			if (sequenceBounds.r == 0) {

@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
@@ -135,6 +138,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.ResourceType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.SimulationRenderComponent;
 
 public class CUnit extends CWidget {
+	private static final Logger LOGGER = LogManager.getLogger(CUnit.class);
+
 	private static final int CHEESY_UNIQUE_NUMBER = 1337;
 
 	private static RegionCheckerImpl regionCheckerImpl = new RegionCheckerImpl();
@@ -487,9 +492,9 @@ public class CUnit extends CWidget {
 				buffKeyMap.get(buff.getStackingKey()).remove(buff);
 			}
 			catch (final Exception e) {
-				System.err.println(e.getLocalizedMessage());
-				System.err.println(e.getStackTrace().toString());
-				System.err.println("From: " + getTypeId().asStringValue());
+				LOGGER.error(e.getLocalizedMessage());
+				LOGGER.error(e.getStackTrace().toString());
+				LOGGER.error("From: " + getTypeId().asStringValue());
 			}
 
 			buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.RNGDATK);
@@ -497,9 +502,9 @@ public class CUnit extends CWidget {
 				buffKeyMap.get(buff.getStackingKey()).remove(buff);
 			}
 			catch (final Exception e) {
-				System.err.println(e.getLocalizedMessage());
-				System.err.println(e.getStackTrace().toString());
-				System.err.println("From: " + getTypeId().asStringValue());
+				LOGGER.error(e.getLocalizedMessage());
+				LOGGER.error(e.getStackTrace().toString());
+				LOGGER.error("From: " + getTypeId().asStringValue());
 			}
 		}
 		else if (buff.getBuffType() == NonStackingStatBuffType.ALLATKPCT) {
@@ -509,9 +514,9 @@ public class CUnit extends CWidget {
 				buffKeyMap.get(buff.getStackingKey()).remove(buff);
 			}
 			catch (final Exception e) {
-				System.err.println(e.getLocalizedMessage());
-				System.err.println(e.getStackTrace().toString());
-				System.err.println("From: " + getTypeId().asStringValue());
+				LOGGER.error(e.getLocalizedMessage());
+				LOGGER.error(e.getStackTrace().toString());
+				LOGGER.error("From: " + getTypeId().asStringValue());
 			}
 
 			buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.RNGDATKPCT);
@@ -519,9 +524,9 @@ public class CUnit extends CWidget {
 				buffKeyMap.get(buff.getStackingKey()).remove(buff);
 			}
 			catch (final Exception e) {
-				System.err.println(e.getLocalizedMessage());
-				System.err.println(e.getStackTrace().toString());
-				System.err.println("From: " + getTypeId().asStringValue());
+				LOGGER.error(e.getLocalizedMessage());
+				LOGGER.error(e.getStackTrace().toString());
+				LOGGER.error("From: " + getTypeId().asStringValue());
 			}
 		}
 		else {
@@ -530,9 +535,9 @@ public class CUnit extends CWidget {
 				buffKeyMap.get(buff.getStackingKey()).remove(buff);
 			}
 			catch (final Exception e) {
-				System.err.println(e.getLocalizedMessage());
-				System.err.println(e.getStackTrace().toString());
-				System.err.println("From: " + getTypeId().asStringValue());
+				LOGGER.error(e.getLocalizedMessage());
+				LOGGER.error(e.getStackTrace().toString());
+				LOGGER.error("From: " + getTypeId().asStringValue());
 			}
 		}
 		computeDerivedFields(buff.getBuffType());
@@ -2061,7 +2066,7 @@ public class CUnit extends CWidget {
 							}
 							else {
 								this.queuedUnitFoodPaid = true;
-								System.err.println(
+								LOGGER.error(
 										"Unpaid food for non unit queue item ???? Attempting to correct this by setting paid=true");
 							}
 						}

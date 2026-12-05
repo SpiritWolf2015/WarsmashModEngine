@@ -1,4 +1,7 @@
 package com.etheller.warsmash.parsers.fdf;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -78,6 +81,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.ui.command.FocusableFrame;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxLayer.FilterMode;
 
 public final class GameUI extends AbstractUIFrame implements UIFrame {
+	private static final Logger LOGGER = LogManager.getLogger(GameUI.class);
+
 	private static final boolean SHOW_BLACKNESS_BEHIND_DIALOGS = false;
 	public static final boolean DEBUG = false;
 	public static final boolean DEBUG_LOG = false;
@@ -225,7 +230,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 		final DataSourceFDFParserBuilder dataSourceFDFParserBuilder = new DataSourceFDFParserBuilder(this.dataSource);
 		final FrameDefinitionVisitor fdfVisitor = new FrameDefinitionVisitor(this.templates,
 				dataSourceFDFParserBuilder);
-		System.err.println("Loading TOC file: " + tocFilePath);
+		LOGGER.error("Loading TOC file: " + tocFilePath);
 		try (BufferedReader reader = new BufferedReader(
 				new InputStreamReader(this.dataSource.getResourceAsStream(tocFilePath)))) {
 			String line;
@@ -235,7 +240,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 				fdfVisitor.visit(firstFileParser.program());
 				tocLines++;
 			}
-			System.out.println("TOC file loaded " + tocLines + " lines");
+			LOGGER.info("TOC file loaded " + tocLines + " lines");
 		}
 	}
 
@@ -1390,7 +1395,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 				final boolean decorateFileNames = frameDefinition.has("DecorateFileNames") || inDecorateFileNames;
 				String edgeFileString = frameDefinition.getString("BackdropEdgeFile");
 				if (DEBUG_LOG) {
-					System.out.println(frameDefinition.getName() + " wants edge file: " + edgeFileString);
+					LOGGER.info(frameDefinition.getName() + " wants edge file: " + edgeFileString);
 				}
 				if (decorateFileNames && (edgeFileString != null)) {
 					edgeFileString = trySkinField(edgeFileString);
@@ -1401,7 +1406,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 				final Texture background = backgroundString == null ? null : loadTexture(backgroundString);
 				final Texture edgeFile = edgeFileString == null ? null : loadTexture(edgeFileString);
 				if (DEBUG_LOG) {
-					System.out.println(frameDefinition.getName() + " got edge file: " + edgeFile);
+					LOGGER.info(frameDefinition.getName() + " got edge file: " + edgeFile);
 				}
 
 				final BackdropFrame backdropFrame = new BackdropFrame(frameDefinition.getName(), parent,
@@ -1516,7 +1521,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 				final UIFrame otherFrameByName = getFrameByName(setPointDefinition.getOther(),
 						0 /* TODO: createContext */);
 				if (otherFrameByName == null) {
-					System.err.println("Failing to pin " + frameDefinition.getName() + " to "
+					LOGGER.error("Failing to pin " + frameDefinition.getName() + " to "
 							+ setPointDefinition.getOther() + " because it was null!");
 					if (PIN_FAIL_IS_FATAL) {
 						throw new IllegalStateException("Failing to pin " + frameDefinition.getName() + " to "

@@ -1,4 +1,7 @@
 package com.etheller.warsmash.networking;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
@@ -15,6 +18,8 @@ import net.warsmash.networking.udp.OrderedUdpServer;
 import net.warsmash.uberserver.GamingNetwork;
 
 public class WarsmashServer implements ClientToServerListener {
+	private static final Logger LOGGER = LogManager.getLogger(WarsmashServer.class);
+
 	private static final boolean VERBOSE_LOGGING = false;
 	private static final int MAGIC_DELAY_OFFSET = 4; // 4
 	private final OrderedUdpServer udpServer;
@@ -55,7 +60,7 @@ public class WarsmashServer implements ClientToServerListener {
 	}
 
 	private void startTurn() {
-		System.out.println("sending finishedTurn " + this.currentTurnTick);
+		LOGGER.info("sending finishedTurn " + this.currentTurnTick);
 		WarsmashServer.this.writer.finishedTurn(this.currentTurnTick);
 		WarsmashServer.this.writer.send();
 		this.currentTurnTick++;
@@ -67,13 +72,13 @@ public class WarsmashServer implements ClientToServerListener {
 			this.socketAddressesKnown.add(sourceAddress);
 			return permittedSlot;
 		}
-		System.err.println("received bad session token during game: " + sessionToken);
+		LOGGER.error("received bad session token during game: " + sessionToken);
 		return -1;
 	}
 
 	@Override
 	public void joinGame(final SocketAddress sourceAddress, final long sessionToken) {
-		System.out.println("joinGame " + sourceAddress);
+		LOGGER.info("joinGame " + sourceAddress);
 		final int playerIndex = getPlayerIndex(sourceAddress, sessionToken);
 		if (playerIndex == -1) {
 			return;
@@ -90,7 +95,7 @@ public class WarsmashServer implements ClientToServerListener {
 	@Override
 	public void issueTargetOrder(final SocketAddress sourceAddress, final long sessionToken, final int unitHandleId,
 			final int abilityHandleId, final int orderId, final int targetHandleId, final boolean queue) {
-		System.out.println("issueTargetOrder from " + sourceAddress);
+		LOGGER.info("issueTargetOrder from " + sourceAddress);
 		final int playerIndex = getPlayerIndex(sourceAddress, sessionToken);
 		if (playerIndex == -1) {
 			return;
@@ -108,7 +113,7 @@ public class WarsmashServer implements ClientToServerListener {
 	@Override
 	public void issuePointOrder(final SocketAddress sourceAddress, final long sessionToken, final int unitHandleId,
 			final int abilityHandleId, final int orderId, final float x, final float y, final boolean queue) {
-		System.out.println("issuePointOrder from " + sourceAddress);
+		LOGGER.info("issuePointOrder from " + sourceAddress);
 		final int playerIndex = getPlayerIndex(sourceAddress, sessionToken);
 		if (playerIndex == -1) {
 			return;
@@ -127,7 +132,7 @@ public class WarsmashServer implements ClientToServerListener {
 	public void issueDropItemAtPointOrder(final SocketAddress sourceAddress, final long sessionToken,
 			final int unitHandleId, final int abilityHandleId, final int orderId, final int targetHandleId,
 			final float x, final float y, final boolean queue) {
-		System.out.println("issueDropItemAtPointOrder from " + sourceAddress);
+		LOGGER.info("issueDropItemAtPointOrder from " + sourceAddress);
 		final int playerIndex = getPlayerIndex(sourceAddress, sessionToken);
 		if (playerIndex == -1) {
 			return;
@@ -146,7 +151,7 @@ public class WarsmashServer implements ClientToServerListener {
 	public void issueDropItemAtTargetOrder(final SocketAddress sourceAddress, final long sessionToken,
 			final int unitHandleId, final int abilityHandleId, final int orderId, final int targetHandleId,
 			final int targetHeroHandleId, final boolean queue) {
-		System.out.println("issueDropItemAtTargetOrder from " + sourceAddress);
+		LOGGER.info("issueDropItemAtTargetOrder from " + sourceAddress);
 		final int playerIndex = getPlayerIndex(sourceAddress, sessionToken);
 		if (playerIndex == -1) {
 			return;
@@ -164,7 +169,7 @@ public class WarsmashServer implements ClientToServerListener {
 	@Override
 	public void issueImmediateOrder(final SocketAddress sourceAddress, final long sessionToken, final int unitHandleId,
 			final int abilityHandleId, final int orderId, final boolean queue) {
-		System.out.println("issueImmediateOrder from " + sourceAddress);
+		LOGGER.info("issueImmediateOrder from " + sourceAddress);
 		final int playerIndex = getPlayerIndex(sourceAddress, sessionToken);
 		if (playerIndex == -1) {
 			return;
@@ -182,7 +187,7 @@ public class WarsmashServer implements ClientToServerListener {
 	@Override
 	public void unitCancelTrainingItem(final SocketAddress sourceAddress, final long sessionToken,
 			final int unitHandleId, final int cancelIndex) {
-		System.out.println("unitCancelTrainingItem from " + sourceAddress);
+		LOGGER.info("unitCancelTrainingItem from " + sourceAddress);
 		final int playerIndex = getPlayerIndex(sourceAddress, sessionToken);
 		if (playerIndex == -1) {
 			return;
@@ -198,7 +203,7 @@ public class WarsmashServer implements ClientToServerListener {
 
 	@Override
 	public void issueGuiPlayerEvent(final SocketAddress sourceAddress, final long sessionToken, final int eventId) {
-		System.out.println("issueGuiPlayerEvent from " + sourceAddress);
+		LOGGER.info("issueGuiPlayerEvent from " + sourceAddress);
 		final int playerIndex = getPlayerIndex(sourceAddress, sessionToken);
 		if (playerIndex == -1) {
 			return;
@@ -216,7 +221,7 @@ public class WarsmashServer implements ClientToServerListener {
 	public void finishedTurn(final SocketAddress sourceAddress, final long sessionToken, final int clientGameTurnTick) {
 		final int gameTurnTick = clientGameTurnTick + MAGIC_DELAY_OFFSET;
 		if (VERBOSE_LOGGING) {
-			System.out.println("finishedTurn(" + gameTurnTick + ") from " + sourceAddress);
+			LOGGER.info("finishedTurn(" + gameTurnTick + ") from " + sourceAddress);
 		}
 		if (!this.gameStarted) {
 			throw new IllegalStateException(
@@ -246,7 +251,7 @@ public class WarsmashServer implements ClientToServerListener {
 			final long currentTimeMillis = System.currentTimeMillis();
 			if ((currentTimeMillis - this.lastServerHeartbeatTime) > 3000) {
 				// 3 seconds of frame skipping, make sure we keep in contact with client
-				System.out.println("sending server heartbeat()");
+				LOGGER.info("sending server heartbeat()");
 				WarsmashServer.this.writer.heartbeat();
 				WarsmashServer.this.writer.send();
 				this.lastServerHeartbeatTime = currentTimeMillis;
@@ -274,7 +279,7 @@ public class WarsmashServer implements ClientToServerListener {
 			scanner.close();
 		}
 		catch (final IOException e) {
-			e.printStackTrace();
+			LOGGER.catching(e);
 		}
 	}
 }

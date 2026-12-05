@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.data;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -15,6 +18,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.item.CItemTypeJass;
 
 public class CItemData {
+	private static final Logger LOGGER = LogManager.getLogger(CItemData.class);
+
 	private static final String ABILITY_LIST = "abilList"; // replaced from 'iabi'
 	private static final String COOLDOWN_GROUP = "cooldownID"; // replaced from 'icid'
 	private static final String IGNORE_COOLDOWN = "ignoreCD"; // replaced from 'iicd'
@@ -173,12 +178,12 @@ public class CItemData {
 	public War3ID chooseRandomItem(final CItemTypeJass itemClass, final int level, final Random seededRandom) {
 		final RandomItemSet randomItemSet = this.levelToRandomChoices.get(level);
 		if (randomItemSet == null) {
-			System.err.println("chooseRandomItem: no item set: " + level);
+			LOGGER.error("chooseRandomItem: no item set: " + level);
 			return null;
 		}
 		final List<War3ID> itemsOfClass = randomItemSet.classificationToItems.get(itemClass);
 		if (itemsOfClass == null) {
-			System.err.println(
+			LOGGER.error(
 					"chooseRandomItem: no items of class: " + itemsOfClass + " from " + itemClass + " " + level);
 			return null;
 		}

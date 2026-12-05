@@ -1,4 +1,7 @@
 package com.etheller.interpreter.ast.function;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -12,6 +15,8 @@ import com.etheller.interpreter.ast.type.JassTypeToken;
 import com.etheller.interpreter.ast.value.JassType;
 
 public class JassNativeManager {
+	private static final Logger LOGGER = LogManager.getLogger(JassNativeManager.class);
+
 	private final Map<String, JassFunction> nameToNativeCode;
 	private final Set<String> registeredNativeNames = new HashSet<>();
 
@@ -27,7 +32,7 @@ public class JassNativeManager {
 			final List<JassParameterDefinition> parameterDefinitions, final JassTypeToken returnTypeToken,
 			final Scope globals) {
 		if (this.registeredNativeNames.contains(name)) {
-			System.err.println("Native already registered: " + name);
+			LOGGER.error("Native already registered: " + name);
 			return;
 //			throw new RuntimeException("Native already registered: " + name);
 		}

@@ -1,10 +1,15 @@
 package com.etheller.warsmash.networking;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.nio.ByteBuffer;
 
 import net.warsmash.networking.udp.OrderedUdpClientListener;
 
 public class WarsmashClientParser implements OrderedUdpClientListener {
+	private static final Logger LOGGER = LogManager.getLogger(WarsmashClientParser.class);
+
 	private final ServerToClientListener listener;
 
 	public WarsmashClientParser(final ServerToClientListener listener) {
@@ -25,7 +30,7 @@ public class WarsmashClientParser implements OrderedUdpClientListener {
 				if (length > buffer.remaining()) {
 					// this packet is junk to us, so we will skip and continue (drop system will
 					// handle it)
-					System.err.println("Got mismatched protocol length " + length + " > " + buffer.remaining() + "!!");
+					LOGGER.error("Got mismatched protocol length " + length + " > " + buffer.remaining() + "!!");
 				}
 				final int protocol = buffer.getInt();
 				switch (protocol) {
@@ -118,7 +123,7 @@ public class WarsmashClientParser implements OrderedUdpClientListener {
 				}
 
 				default:
-					System.err.println("Got unknown protocol: " + protocol);
+					LOGGER.error("Got unknown protocol: " + protocol);
 					break;
 				}
 			}

@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.data;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -32,6 +35,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.upgrade.CUpgradeEff
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.upgrade.CUpgradeEffectTechMaxAllowed;
 
 public class CUpgradeData {
+	private static final Logger LOGGER = LogManager.getLogger(CUpgradeData.class);
+
 	private static final String APPLIES_TO_ALL_UNITS = "global"; // replaced from 'glob'
 	private static final String CLASS = "class"; // replaced from 'gcls'
 	private static final String GOLD_BASE = "goldbase"; // replaced from 'gglb'
@@ -172,13 +177,13 @@ public class CUpgradeData {
 						upgradeEffects.add(new CUpgradeEffectDefenseUpgradeBonus());
 						break;
 					default:
-						System.err.println("No such UpgradeEffect: " + effectIdString);
+						LOGGER.error("No such UpgradeEffect: " + effectIdString);
 						break;
 					}
 				}
 				else {
 					if (!"_".equals(effectIdString)) {
-						System.err.println("Not 4 len: " + effectIdString);
+						LOGGER.error("Not 4 len: " + effectIdString);
 					}
 				}
 			}

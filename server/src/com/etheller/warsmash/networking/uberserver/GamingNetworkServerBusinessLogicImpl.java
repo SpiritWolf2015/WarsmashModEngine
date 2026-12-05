@@ -1,4 +1,7 @@
 package com.etheller.warsmash.networking.uberserver;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.File;
 import java.io.IOException;
@@ -27,6 +30,8 @@ import net.warsmash.map.NetMapDownloader;
 import net.warsmash.uberserver.*;
 
 public class GamingNetworkServerBusinessLogicImpl {
+	private static final Logger LOGGER = LogManager.getLogger(GamingNetworkServerBusinessLogicImpl.class);
+
 	private final Set<AcceptedGameListKey> acceptedGames;
 	private final UserManager userManager;
 	private final String welcomeMessage;
@@ -125,8 +130,8 @@ public class GamingNetworkServerBusinessLogicImpl {
 			tracker.killedSession(addressString, currentSession.getUser());
 		}
 		catch (final Exception exc) {
-			System.err.println("Exception while killing session for user: " + exc);
-			exc.printStackTrace();
+			LOGGER.error("Exception while killing session for user: " + exc);
+			LOGGER.catching(exc);
 		}
 	}
 
@@ -263,13 +268,13 @@ public class GamingNetworkServerBusinessLogicImpl {
 				final HostedGame hostedGame = this.nameLowerCaseToGame.get(session.currentGameName);
 				if (hostedGame.isMapFullyLoaded()) {
 					// easy case: send map
-					System.err.println(session.getUser().getUsername() + " - sending map");
+					LOGGER.error(session.getUser().getUsername() + " - sending map");
 					hostedGame.sendMap(connectionContext);
 					hostedGame.resendLobby(connectionContext);
 					tracker.sentMap(connectionContext.getAddressString(), session.getUser());
 				}
 				else {
-					System.err.println(
+					LOGGER.error(
 							session.getUser().getUsername() + " - waiting for map because server wasn't ready");
 					hostedGame.addPlayerAwaitingMap(session);
 					tracker.subscribedForMap(connectionContext.getAddressString(), session.getUser());
@@ -658,7 +663,7 @@ public class GamingNetworkServerBusinessLogicImpl {
 					session.mostRecentConnectionContext.channelMessage(sourceUserName, message);
 				}
 				catch (final Exception exc) {
-					exc.printStackTrace();
+					LOGGER.catching(exc);
 				}
 			}
 		}
@@ -669,7 +674,7 @@ public class GamingNetworkServerBusinessLogicImpl {
 					session.mostRecentConnectionContext.channelEmote(sourceUserName, message);
 				}
 				catch (final Exception exc) {
-					exc.printStackTrace();
+					LOGGER.catching(exc);
 				}
 			}
 		}
@@ -852,7 +857,7 @@ public class GamingNetworkServerBusinessLogicImpl {
 						session.mostRecentConnectionContext.channelMessage(sourceUserName, message);
 					}
 					catch (final Exception exc) {
-						exc.printStackTrace();
+						LOGGER.catching(exc);
 					}
 				}
 			}
@@ -866,7 +871,7 @@ public class GamingNetworkServerBusinessLogicImpl {
 						session.mostRecentConnectionContext.channelEmote(sourceUserName, message);
 					}
 					catch (final Exception exc) {
-						exc.printStackTrace();
+						LOGGER.catching(exc);
 					}
 				}
 			}
@@ -880,7 +885,7 @@ public class GamingNetworkServerBusinessLogicImpl {
 						session.mostRecentConnectionContext.channelServerMessage(sourceUserName, message);
 					}
 					catch (final Exception exc) {
-						exc.printStackTrace();
+						LOGGER.catching(exc);
 					}
 				}
 			}
@@ -975,7 +980,7 @@ public class GamingNetworkServerBusinessLogicImpl {
 				this.warsmashGameServer = new WarsmashServer(0, sessionTokenToSlot);
 			}
 			catch (final IOException e) {
-				e.printStackTrace();
+				LOGGER.catching(e);
 			}
 			if (this.warsmashGameServer != null) {
 				this.warsmashGameServer.startThread();
@@ -986,11 +991,11 @@ public class GamingNetworkServerBusinessLogicImpl {
 						localHost = getLocalHost();
 					}
 					catch (final SocketException e) {
-						e.printStackTrace();
+						LOGGER.catching(e);
 						return;
 					}
 					if(localHost == null) {
-						System.err.println("Unable to find local host address in GamingNetworkServerBusinessLogicImpl!!!");
+						LOGGER.error("Unable to find local host address in GamingNetworkServerBusinessLogicImpl!!!");
 						return;
 					}
 					final byte[] bytes = localHost.getAddress();
@@ -1002,7 +1007,7 @@ public class GamingNetworkServerBusinessLogicImpl {
 								session.mostRecentConnectionContext.gameLobbyStartGame(bytes, port, i);
 							}
 							catch (final Exception exc) {
-								exc.printStackTrace();
+								LOGGER.catching(exc);
 							}
 						}
 					}

@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.data;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.HashMap;
 import java.util.Map;
@@ -92,6 +95,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.pars
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.types.definitions.impl.CAbilityTypeDefinitionAbilityTemplateBuilder;
 
 public class CAbilityData {
+	private static final Logger LOGGER = LogManager.getLogger(CAbilityData.class);
+
 
 	private final ObjectData abilityData;
 	private Map<War3ID, CAbilityType<?>> aliasToAbilityType = new HashMap<>();
@@ -278,9 +283,9 @@ public class CAbilityData {
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AOww"),
 				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityWhirlWind(handleId, alias)));
 
-		System.err.println("========================================================================");
-		System.err.println("Starting to load ability builder");
-		System.err.println("========================================================================");
+		LOGGER.error("========================================================================");
+		LOGGER.error("Starting to load ability builder");
+		LOGGER.error("========================================================================");
 
 		if (true) {
 			AbilityBuilderParserUtil.loadAbilityBuilderFiles(behavior -> {
@@ -300,9 +305,9 @@ public class CAbilityData {
 			});
 		}
 
-		System.err.println("========================================================================");
-		System.err.println("registered abilities");
-		System.err.println("========================================================================");
+		LOGGER.error("========================================================================");
+		LOGGER.error("registered abilities");
+		LOGGER.error("========================================================================");
 
 	}
 

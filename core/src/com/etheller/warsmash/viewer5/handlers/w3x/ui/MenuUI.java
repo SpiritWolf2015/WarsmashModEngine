@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.ui;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.File;
 import java.io.IOException;
@@ -114,6 +117,8 @@ import net.warsmash.uberserver.LoginFailureReason;
 import net.warsmash.uberserver.ServerErrorMessageType;
 
 public class MenuUI {
+	private static final Logger LOGGER = LogManager.getLogger(MenuUI.class);
+
 	private static final Vector2 screenCoordsVector = new Vector2();
 	private static boolean ENABLE_NOT_YET_IMPLEMENTED_BUTTONS = false;
 
@@ -267,7 +272,7 @@ public class MenuUI {
 				this.musicSLK.readSLK(miscDataTxtStream);
 			}
 			catch (final IOException e) {
-				e.printStackTrace();
+				LOGGER.catching(e);
 			}
 		}
 		this.miscData = new DataTable(this.worldEditStrings);
@@ -275,7 +280,7 @@ public class MenuUI {
 			this.miscData.readTXT(miscDataTxtStream, true);
 		}
 		catch (final IOException e) {
-			e.printStackTrace();
+			LOGGER.catching(e);
 		}
 		final Element zFogElement = this.miscData.get("MenuZFog");
 		if (zFogElement != null) {
@@ -292,7 +297,7 @@ public class MenuUI {
 				Gdx.app.postRunnable(new Runnable() {
 					@Override
 					public void run() {
-						System.err.println("Disconnected from server...");
+						LOGGER.error("Disconnected from server...");
 						MenuUI.this.battleNetConnectDialog.setVisible(false);
 						setMainMenuButtonsEnabled(true);
 						MenuUI.this.dialog.showError("ERROR_ID_DISCONNECT", null);
@@ -480,7 +485,7 @@ public class MenuUI {
 							if (!(mapNameLower.endsWith(".w3m") || mapNameLower.endsWith(".w3x")
 									|| mapNameLower.endsWith(".wsm"))) {
 								// error, not a map file
-								System.err.println("ERROR!!! NOT A MAP FILE: " + mapName);
+								LOGGER.error("ERROR!!! NOT A MAP FILE: " + mapName);
 								gamingNetworkConnection
 										.leaveGame(MenuUI.this.battleNetUI.getGamingNetworkSessionToken());
 								currentNetGameMapLookup = null;
@@ -504,7 +509,7 @@ public class MenuUI {
 										}
 									}
 									catch (final Exception e) {
-										e.printStackTrace();
+										LOGGER.catching(e);
 									}
 									final int dotIndex = mapFileLookupName.lastIndexOf('.');
 									mapLookupFile = new File(mapFileLookupName.substring(0, dotIndex) + "~"
@@ -590,7 +595,7 @@ public class MenuUI {
 
 			@Override
 			public void gameCreationOk() {
-				System.out.println("NOTE: Server says we created a game OK");
+				LOGGER.info("NOTE: Server says we created a game OK");
 				// NOTE: immediately following this the server should tell us we joined a game
 				Gdx.app.postRunnable(new Runnable() {
 					@Override
@@ -657,7 +662,7 @@ public class MenuUI {
 				Gdx.app.postRunnable(new Runnable() {
 					@Override
 					public void run() {
-						System.out.println("receiving map: " + sequenceNumber + ", " + gdxThreadBuffer.remaining());
+						LOGGER.info("receiving map: " + sequenceNumber + ", " + gdxThreadBuffer.remaining());
 						netMapDownloader.receive(sequenceNumber, gdxThreadBuffer);
 					}
 				});
@@ -668,7 +673,7 @@ public class MenuUI {
 				Gdx.app.postRunnable(new Runnable() {
 					@Override
 					public void run() {
-						System.out.println("receiving map finishing: " + sequenceNumber);
+						LOGGER.info("receiving map finishing: " + sequenceNumber);
 						final long checksum = netMapDownloader.finish(sequenceNumber);
 						if (currentNetGameMapLookup instanceof CurrentNetGameMapLookupFile) {
 							if ((checksum == lastJoinGameChecksum) && netMapDownloader.isSequenceNumberingOK()) {
@@ -693,7 +698,7 @@ public class MenuUI {
 				Gdx.app.postRunnable(new Runnable() {
 					@Override
 					public void run() {
-						System.err.println("gameLobbySlotSetPlayerType " + slot + " " + playerType);
+						LOGGER.error("gameLobbySlotSetPlayerType " + slot + " " + playerType);
 						MenuUI.this.battleNetUI.gameLobbySlotSetPlayerType(slot, playerType);
 					}
 				});
@@ -704,7 +709,7 @@ public class MenuUI {
 				Gdx.app.postRunnable(new Runnable() {
 					@Override
 					public void run() {
-						System.err.println("gameLobbySlotSetPlayer " + slot + " " + userName);
+						LOGGER.error("gameLobbySlotSetPlayer " + slot + " " + userName);
 						MenuUI.this.battleNetUI.gameLobbySlotSetPlayer(slot, userName);
 					}
 				});
@@ -715,7 +720,7 @@ public class MenuUI {
 				Gdx.app.postRunnable(new Runnable() {
 					@Override
 					public void run() {
-						System.err.println("gameLobbySlotSetPlayerRace " + slot + " " + raceItemIndex);
+						LOGGER.error("gameLobbySlotSetPlayerRace " + slot + " " + raceItemIndex);
 						MenuUI.this.battleNetUI.gameLobbySlotSetPlayerRace(slot, raceItemIndex);
 					}
 				});
@@ -1140,7 +1145,7 @@ public class MenuUI {
 								this.lastMapListMap.close();
 							}
 							catch (final IOException e) {
-								e.printStackTrace();
+								LOGGER.catching(e);
 							}
 							this.lastMapListMap = map;
 						}
@@ -1184,7 +1189,7 @@ public class MenuUI {
 						MenuUI.this.currentMapConfig = war3MapConfig;
 					}
 					catch (final IOException e) {
-						e.printStackTrace();
+						LOGGER.catching(e);
 					}
 				}
 			}
@@ -1328,7 +1333,7 @@ public class MenuUI {
 									loadAndCacheMapConfigs(mission.getMapFilename());
 								}
 								catch (final IOException e) {
-									e.printStackTrace();
+									LOGGER.catching(e);
 								}
 								int localPlayerIndex = -1;
 								for (int i = 0; i < WarsmashConstants.MAX_PLAYERS; i++) {
@@ -1628,7 +1633,7 @@ public class MenuUI {
 			this.mainMenuGlueScreenLoop = this.uiSounds.getSound(glueLoopField);
 		}
 		catch (final Exception exc) {
-			exc.printStackTrace();
+			LOGGER.catching(exc);
 			this.mainMenuGlueScreenLoop = new UnitSound(0, 0, 0, 0, 0, 0, false);
 		}
 		this.glueScreenLoop = this.mainMenuGlueScreenLoop;
@@ -1722,7 +1727,7 @@ public class MenuUI {
 			loadAndCacheMapConfigs(mapFilename);
 		}
 		catch (final IOException e) {
-			e.printStackTrace();
+			LOGGER.catching(e);
 		}
 
 		MenuUI.this.campaignMenu.setVisible(false);
@@ -1870,7 +1875,7 @@ public class MenuUI {
 									try {
 										final InetAddress byAddress = InetAddress
 												.getByAddress(this.beginGameInformation.hostInetAddress);
-										System.err.println("Connecting to address: " + byAddress);
+										LOGGER.error("Connecting to address: " + byAddress);
 										warsmashClient = new WarsmashClient(byAddress,
 												this.beginGameInformation.hostUdpPort, this.loadingMap.viewer,
 												this.beginGameInformation.sessionToken,
@@ -2315,7 +2320,7 @@ public class MenuUI {
 			}
 		}
 		catch (final IOException e) {
-			e.printStackTrace();
+			LOGGER.catching(e);
 		}
 		this.uiSounds = new KeyedSounds(this.uiSoundsTable, this.dataSource);
 	}

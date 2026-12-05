@@ -1,4 +1,7 @@
 package com.etheller.warsmash.networking;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 import java.net.InetAddress;
@@ -17,6 +20,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CPlayerUnit
 import net.warsmash.networking.udp.OrderedUdpClient;
 
 public class WarsmashClient implements ServerToClientListener, GameTurnManager {
+	private static final Logger LOGGER = LogManager.getLogger(WarsmashClient.class);
+
 	private final OrderedUdpClient udpClient;
 	private final War3MapViewer game;
 	private final Map<Integer, CPlayerUnitOrderExecutor> indexToExecutor = new HashMap<>();
@@ -50,7 +55,7 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 
 	@Override
 	public void acceptJoin(final int playerIndex) {
-		System.err.println("acceptJoin " + playerIndex);
+		LOGGER.error("acceptJoin " + playerIndex);
 		this.game.setLocalPlayerServerSlot(playerIndex);
 	}
 
@@ -74,7 +79,7 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 					executor.issueTargetOrder(unitHandleId, abilityHandleId, orderId, targetHandleId, queue);
 				}
 				else {
-					System.err.println("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
+					LOGGER.error("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
 							+ WarsmashClient.this.latestLocallyRequestedTurn);
 				}
 			}
@@ -102,7 +107,7 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 					;
 				}
 				else {
-					System.err.println("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
+					LOGGER.error("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
 							+ WarsmashClient.this.latestLocallyRequestedTurn);
 				}
 			}
@@ -132,7 +137,7 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 							queue);
 				}
 				else {
-					System.err.println("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
+					LOGGER.error("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
 							+ WarsmashClient.this.latestLocallyRequestedTurn);
 				}
 			}
@@ -161,7 +166,7 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 							targetHeroHandleId, queue);
 				}
 				else {
-					System.err.println("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
+					LOGGER.error("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
 							+ WarsmashClient.this.latestLocallyRequestedTurn);
 				}
 			}
@@ -188,7 +193,7 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 					executor.issueImmediateOrder(unitHandleId, abilityHandleId, orderId, queue);
 				}
 				else {
-					System.err.println("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
+					LOGGER.error("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
 							+ WarsmashClient.this.latestLocallyRequestedTurn);
 				}
 			}
@@ -214,7 +219,7 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 					executor.unitCancelTrainingItem(unitHandleId, cancelIndex);
 				}
 				else {
-					System.err.println("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
+					LOGGER.error("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
 							+ WarsmashClient.this.latestLocallyRequestedTurn);
 				}
 			}
@@ -240,7 +245,7 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 					executor.issueGuiPlayerEvent(eventId);
 				}
 				else {
-					System.err.println("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
+					LOGGER.error("Turn tick system mismatch: " + currentServerTurnInProgress + " < "
 							+ WarsmashClient.this.latestLocallyRequestedTurn);
 				}
 			}
@@ -250,7 +255,7 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 	@Override
 	public void finishedTurn(final int gameTurnTick) {
 		if (WarsmashConstants.VERBOSE_LOGGING) {
-			System.out.println("finishedTurn " + gameTurnTick);
+			LOGGER.info("finishedTurn " + gameTurnTick);
 		}
 		Gdx.app.postRunnable(new Runnable() {
 			@Override
@@ -263,7 +268,7 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 	@Override
 	public void turnCompleted(final int gameTurnTick) {
 		if (WarsmashConstants.VERBOSE_LOGGING) {
-			System.out.println("turnCompleted " + gameTurnTick);
+			LOGGER.info("turnCompleted " + gameTurnTick);
 		}
 		this.writer.finishedTurn(gameTurnTick);
 		this.writer.send();
@@ -273,7 +278,7 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 			this.queuedMessages.poll().run();
 		}
 		if (!this.queuedMessages.isEmpty()) {
-			System.out.println("stopped with " + this.queuedMessages.peek().messageTurnTick + " != "
+			LOGGER.info("stopped with " + this.queuedMessages.peek().messageTurnTick + " != "
 					+ this.latestLocallyRequestedTurn);
 		}
 	}
@@ -301,7 +306,7 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 		// will let the middle layer UDP system know to re-request any lost packets
 		// based
 		// on the heartbeat seq no. But at app layer, here, we can ignore it.
-		System.out.println("got heartbeat() from server");
+		LOGGER.info("got heartbeat() from server");
 	}
 
 	@Override

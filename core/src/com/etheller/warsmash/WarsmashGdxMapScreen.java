@@ -1,4 +1,7 @@
 package com.etheller.warsmash;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -59,6 +62,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.ui.WarsmashUI;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.toggle.MeleeToggleUI;
 
 public class WarsmashGdxMapScreen implements InputProcessor, Screen {
+	private static final Logger LOGGER = LogManager.getLogger(WarsmashGdxMapScreen.class);
+
 	public static final boolean ENABLE_AUDIO = true;
 	private final War3MapViewer viewer;
 	private final Rectangle tempRect = new Rectangle();
@@ -110,7 +115,7 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 		Gdx.gl30.glBindVertexArray(WarsmashGdxGame.VAO);
 
 		final String renderer = Gdx.gl.glGetString(GL20.GL_RENDERER);
-		System.err.println("Renderer: " + renderer);
+		LOGGER.error("Renderer: " + renderer);
 
 		final Element cameraData = this.viewer.miscData.get("Camera");
 		Element cameraListenerData = this.viewer.miscData.get("Listener");
@@ -129,7 +134,7 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 					cameraListenerData.getFieldFloatValue("ListenerAOA", i));
 		}
 
-		System.out.println("Loaded");
+		LOGGER.info("Loaded");
 		Gdx.gl30.glClearColor(0.0f, 0.0f, 0.0f, 1); // TODO remove white background
 		Gdx.gl30.glEnable(GL30.GL_SCISSOR_TEST);
 

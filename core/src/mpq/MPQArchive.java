@@ -1,4 +1,7 @@
 package mpq;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -13,7 +16,9 @@ import mpq.data.RawArrays;
 import mpq.data.UserDataHeader;
 import mpq.util.Cryption;
 
-public class MPQArchive {	
+public class MPQArchive {
+	private static final Logger LOGGER = LogManager.getLogger(MPQArchive.class);
+	
 	private long archiveOffset;
 	private short blockShift;
 	private HashTable hashTable;
@@ -116,7 +121,7 @@ public class MPQArchive {
 		// *** decompress hashtable
 		if( csize < rsize ){
 			buffer = new Compression().blockDecompressAny(buffer, ByteBuffer.allocate(rsize));
-			if( buffer.limit() != buffer.capacity() ) System.err.println("hashtable decompressed size did not match expected size");
+			if( buffer.limit() != buffer.capacity() ) LOGGER.error("hashtable decompressed size did not match expected size");
 		}
 		
 		// *** deserialize hashtable
@@ -170,7 +175,7 @@ public class MPQArchive {
 			return;
 		// blocktable size clamp
 		}else if( btsize > 1 << 20 || btsize < 0 ){
-			System.err.println("blocktable is stupidly large ( " + btsize + " ) so was clamped to " + (1 << 20));
+			LOGGER.error("blocktable is stupidly large ( " + btsize + " ) so was clamped to " + (1 << 20));
 			btsize = 1 << 20;
 		}
 		
@@ -189,7 +194,7 @@ public class MPQArchive {
 		// *** decompress blocktable
 		if( csize < rsize ){
 			buffer = new Compression().blockDecompressAny(buffer, ByteBuffer.allocate(rsize));
-			if( buffer.limit() != buffer.capacity() ) System.err.println("blocktable decompressed size did not match expected size");
+			if( buffer.limit() != buffer.capacity() ) LOGGER.error("blocktable decompressed size did not match expected size");
 		}
 		
 		// *** deserialize blocktable
@@ -220,7 +225,7 @@ public class MPQArchive {
 			// decompress high blocktable
 			if( chsize < rhsize ){
 				buffer = new Compression().blockDecompressAny(buffer, ByteBuffer.allocate(rhsize));
-				if( buffer.limit() != buffer.capacity() ) System.err.println("high blocktable decompressed size did not match expected size");
+				if( buffer.limit() != buffer.capacity() ) LOGGER.error("high blocktable decompressed size did not match expected size");
 			}
 			
 			// deserialize high blocktable
@@ -247,7 +252,7 @@ public class MPQArchive {
 		// *** deserialize archive components
 		deserializeHashTable(in, archiveheader);
 		deserializeBlockTable(in, archiveheader);
-		if( version >= 2 ) System.err.println("het and bet tables not supported");
+		if( version >= 2 ) LOGGER.error("het and bet tables not supported");
 	}
 	
 	public MPQArchive(SeekableByteChannel in) throws MPQException, IOException{

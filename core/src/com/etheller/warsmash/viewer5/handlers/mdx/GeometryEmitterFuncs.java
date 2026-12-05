@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.mdx;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.nio.ByteBuffer;
 import java.nio.FloatBuffer;
@@ -37,6 +40,8 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxParticleEmitter2.HeadOrTail;
 //}
 //
 public class GeometryEmitterFuncs {
+	private static final Logger LOGGER = LogManager.getLogger(GeometryEmitterFuncs.class);
+
 	public static final int BYTES_PER_OBJECT = 60;
 	public static final int FLOATS_PER_OBJECT = BYTES_PER_OBJECT >> 2;
 
@@ -340,7 +345,7 @@ public class GeometryEmitterFuncs {
 			final IVec3 normal = object.normal;
 
 			if (floatView.limit() < (p0Offset + 11)) {
-				System.err.println(
+				LOGGER.error(
 						"FloatView has a limit of " + floatView.limit() + " which is not large enough. Aborting");
 				continue;
 			}

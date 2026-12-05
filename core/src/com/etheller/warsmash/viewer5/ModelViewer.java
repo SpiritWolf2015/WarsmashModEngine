@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -21,6 +24,8 @@ import com.etheller.warsmash.viewer5.handlers.ResourceHandler;
 import com.etheller.warsmash.viewer5.handlers.ResourceHandlerConstructionParams;
 
 public abstract class ModelViewer {
+	private static final Logger LOGGER = LogManager.getLogger(ModelViewer.class);
+
 	public DataSource dataSource;
 	public final CanvasProvider canvas;
 	public List<Resource> resources;
@@ -154,7 +159,7 @@ public abstract class ModelViewer {
 					finalSrc = ddsPath;
 				}
 				else {
-					System.err.println("Attempting to load non-existant file: " + finalSrc);
+					LOGGER.error("Attempting to load non-existant file: " + finalSrc);
 				}
 			}
 			extension = solved.getExtension();
@@ -361,7 +366,7 @@ public abstract class ModelViewer {
 	}
 
 	private void onResourceLoadError() {
-		System.err.println("error, this, InvalidHandler, FailedToLoad");
+		LOGGER.error("error, this, InvalidHandler, FailedToLoad");
 	}
 
 	public abstract SceneLightManager createLightManager(boolean simple);

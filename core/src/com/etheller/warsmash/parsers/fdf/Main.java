@@ -1,4 +1,7 @@
 package com.etheller.warsmash.parsers.fdf;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -14,11 +17,13 @@ import com.etheller.warsmash.parsers.fdf.datamodel.FrameDefinition;
 import com.etheller.warsmash.parsers.fdf.datamodel.FrameTemplateEnvironment;
 
 public class Main {
+	private static final Logger LOGGER = LogManager.getLogger(Main.class);
+
 	public static final boolean REPORT_SYNTAX_ERRORS = true;
 
 	public static void main(final String[] args) {
 		if (args.length < 1) {
-			System.err.println("Usage: <Filename>");
+			LOGGER.error("Usage: <Filename>");
 			return;
 		}
 		try {
@@ -44,11 +49,11 @@ public class Main {
 			}
 
 			final FrameDefinition bnetChat = templates.getFrame("ConsoleUI");
-			System.out.println("Value of ConsoleUI: " + bnetChat);
+			LOGGER.info("Value of ConsoleUI: " + bnetChat);
 		}
 		catch (final Exception exc) {
-			exc.printStackTrace();
-			System.err.println(exc.getMessage());
+			LOGGER.catching(exc);
+			LOGGER.error(exc.getMessage());
 		}
 	}
 

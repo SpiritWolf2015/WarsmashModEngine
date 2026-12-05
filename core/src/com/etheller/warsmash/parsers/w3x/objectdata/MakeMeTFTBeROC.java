@@ -1,4 +1,7 @@
 package com.etheller.warsmash.parsers.w3x.objectdata;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -14,6 +17,8 @@ import com.etheller.warsmash.util.War3ID;
 import com.google.common.io.LittleEndianDataOutputStream;
 
 public class MakeMeTFTBeROC {
+	private static final Logger LOGGER = LogManager.getLogger(MakeMeTFTBeROC.class);
+
 
 	public static void main(final String[] args) {
 
@@ -38,7 +43,7 @@ public class MakeMeTFTBeROC {
 				final MutableGameObject reignOfChaosUnit = reignOfChaosUnitData.getUnits().get(unitId);
 				final MutableGameObject frozenThroneEquivalentUnit = frozenThroneUnitData.getUnits().get(unitId);
 				if (frozenThroneEquivalentUnit == null) {
-					System.err.println("No TFT equivalent for: " + reignOfChaosUnit.getName());
+					LOGGER.error("No TFT equivalent for: " + reignOfChaosUnit.getName());
 					continue;
 				}
 				final ObjectData metaDataSlk = reignOfChaosUnitData.getUnits().getSourceSLKMetaData();
@@ -91,7 +96,7 @@ public class MakeMeTFTBeROC {
 
 		}
 		catch (final IOException e) {
-			e.printStackTrace();
+			LOGGER.catching(e);
 		}
 	}
 

@@ -1,4 +1,7 @@
 package net.warsmash.networking.udp;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
@@ -13,6 +16,8 @@ import java.util.Iterator;
 import java.util.Set;
 
 public class UdpServer implements Runnable {
+	private static final Logger LOGGER = LogManager.getLogger(UdpServer.class);
+
 
 	private final Selector selector;
 	private boolean running;
@@ -36,7 +41,7 @@ public class UdpServer implements Runnable {
 			return ((InetSocketAddress) this.channel.getLocalAddress());
 		}
 		catch (final Exception exc) {
-			exc.printStackTrace();
+			LOGGER.catching(exc);
 			return null;
 		}
 	}
@@ -80,8 +85,8 @@ public class UdpServer implements Runnable {
 				}
 			}
 			catch (final IOException e) {
-				System.err.println("Error reading from channel:");
-				e.printStackTrace();
+				LOGGER.error("Error reading from channel:");
+				LOGGER.catching(e);
 			}
 		}
 	}

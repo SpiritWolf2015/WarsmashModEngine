@@ -1,4 +1,7 @@
 package com.etheller.warsmash.desktop.editor.w3m.ui.editors.terrain;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -38,6 +41,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer.MapLoader;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.config.War3MapConfig;
 
 public class TerrainEditorPanel extends AbstractWorldEditorPanel {
+	private static final Logger LOGGER = LogManager.getLogger(TerrainEditorPanel.class);
+
 	private final JFileChooser userFileChooser = new JFileChooser();
 	private final WarsmashGdxTerrainEditor warsmashGdxTerrainEditor;
 	private final DataSource dataSource;
@@ -89,7 +94,7 @@ public class TerrainEditorPanel extends AbstractWorldEditorPanel {
 					if (userResult == JFileChooser.APPROVE_OPTION) {
 						final File selectedFile = TerrainEditorPanel.this.userFileChooser.getSelectedFile();
 						if (selectedFile != null) {
-							System.out.println("selected file: " + selectedFile);
+							LOGGER.info("selected file: " + selectedFile);
 
 							final GameTurnManager turnManager = GameTurnManager.PAUSED;
 							Gdx.app.postRunnable(new Runnable() {
@@ -116,7 +121,7 @@ public class TerrainEditorPanel extends AbstractWorldEditorPanel {
 										final War3MapW3i mapInfo = map.readMapInformation();
 										final MapLoader mapLoader = viewer.createMapLoader(map, mapInfo, 0);
 										while (!mapLoader.process()) {
-											System.out.println(mapLoader.getCompletionRatio());
+											LOGGER.info(mapLoader.getCompletionRatio());
 										}
 										final Element unitLights = worldEditData.get("UnitLights");
 										final Element terrainLights = worldEditData.get("TerrainLights");
@@ -124,11 +129,11 @@ public class TerrainEditorPanel extends AbstractWorldEditorPanel {
 										final String unitLightString = unitLights.getField(tilesetString);
 										final String terrainLightString = unitLights.getField(tilesetString);
 										viewer.setDayNightModels(terrainLightString, unitLightString);
-										System.out.println("map loader finished");
+										LOGGER.info("map loader finished");
 										TerrainEditorPanel.this.warsmashGdxTerrainEditor.loadViewer(viewer);
 									}
 									catch (final IOException exc) {
-										exc.printStackTrace();
+										LOGGER.catching(exc);
 										SwingUtilities.invokeLater(new Runnable() {
 											@Override
 											public void run() {
@@ -142,7 +147,7 @@ public class TerrainEditorPanel extends AbstractWorldEditorPanel {
 					}
 				}
 				catch (final Exception exc) {
-					exc.printStackTrace();
+					LOGGER.catching(exc);
 					ExceptionPopup.display(exc);
 				}
 			}

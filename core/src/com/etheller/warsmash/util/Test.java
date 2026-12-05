@@ -1,4 +1,7 @@
 package com.etheller.warsmash.util;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -12,6 +15,8 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxModel;
 import com.hiveworkshop.rms.parsers.mdlx.util.MdxUtils;
 
 public class Test {
+	private static final Logger LOGGER = LogManager.getLogger(Test.class);
+
 
 	public static void main(final String[] args) {
 		final File mdxFile = new File("C:\\Users\\micro\\Downloads\\DrunkSnake\\NagaTridentyr.mdx");
@@ -25,10 +30,10 @@ public class Test {
 			}
 		}
 		catch (final FileNotFoundException e) {
-			e.printStackTrace();
+			LOGGER.catching(e);
 		}
 		catch (final IOException e) {
-			e.printStackTrace();
+			LOGGER.catching(e);
 		}
 	}
 

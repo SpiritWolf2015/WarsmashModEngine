@@ -1,4 +1,7 @@
 package com.etheller.warsmash.desktop.editor.abilitybuilder;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
@@ -14,6 +17,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.core
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.parser.AbilityBuilderConfiguration;
 
 public class AbilityBuilderConfigTree extends JTree {
+	private static final Logger LOGGER = LogManager.getLogger(AbilityBuilderConfigTree.class);
+
 	private DefaultMutableTreeNode root;
 	private DefaultMutableTreeNode extraTargetConditionsNode;
 	private DefaultMutableTreeNode extraAutoTargetConditionsNode;
@@ -77,7 +82,7 @@ public class AbilityBuilderConfigTree extends JTree {
 						}
 					}
 				} catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
-					e.printStackTrace();
+					LOGGER.catching(e);
 				}
 			}
 			if (name.startsWith("getExtra")) {
@@ -92,7 +97,7 @@ public class AbilityBuilderConfigTree extends JTree {
 						}
 					}
 				} catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
-					e.printStackTrace();
+					LOGGER.catching(e);
 				}
 			}
 		}
@@ -125,7 +130,7 @@ public class AbilityBuilderConfigTree extends JTree {
 						}
 					}
 				} catch (IllegalArgumentException | IllegalAccessException e) {
-					e.printStackTrace();
+					LOGGER.catching(e);
 				}
 			}
 			if (ABAction.class.isAssignableFrom(field.getType())
@@ -138,7 +143,7 @@ public class AbilityBuilderConfigTree extends JTree {
 						generateInto(nodeForField, fieldValue);
 					}
 				} catch (IllegalArgumentException | IllegalAccessException e) {
-					e.printStackTrace();
+					LOGGER.catching(e);
 				}
 			}
 		}
@@ -191,7 +196,7 @@ public class AbilityBuilderConfigTree extends JTree {
 					Object fieldValue = field.get(action);
 					sb.append(describe(fieldValue));
 				} catch (IllegalArgumentException | IllegalAccessException e) {
-					e.printStackTrace();
+					LOGGER.catching(e);
 				}
 				first = false;
 			}

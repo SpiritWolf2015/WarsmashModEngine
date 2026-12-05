@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.environment;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -57,6 +60,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CFogMaskSettings;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.vision.CPlayerFogOfWar;
 
 public class Terrain {
+	private static final Logger LOGGER = LogManager.getLogger(Terrain.class);
+
 	public static final float CELL_SIZE = 128f;
 	private static final String[] colorTags = { "R", "G", "B", "A" };
 	private static final float[] sizeHeap = new float[2];
@@ -265,7 +270,7 @@ public class Terrain {
 		for (final War3ID cliffTile : w3eFile.getCliffTiles()) {
 			final Element cliffInfo = this.cliffTable.get(cliffTile.asStringValue());
 			if (cliffInfo == null) {
-				System.err.println("Missing cliff type: " + cliffTile.asStringValue());
+				LOGGER.error("Missing cliff type: " + cliffTile.asStringValue());
 				continue;
 			}
 			final String texDir = cliffInfo.getField("texDir");
@@ -386,7 +391,7 @@ public class Terrain {
 						fileName + (i < 10 ? "0" : "") + Integer.toString(i) + texturesExt, "water texture");
 				final BufferedImage image = imageInfo.getImageData();
 				if ((image.getWidth() != 128) || (image.getHeight() != 128)) {
-					System.err.println(
+					LOGGER.error(
 							"Odd water texture size detected of " + image.getWidth() + " x " + image.getHeight());
 					waterImageDimension = image.getWidth();
 				}
@@ -763,9 +768,9 @@ public class Terrain {
 	}
 
 	public void logRomp(final int x, final int y) {
-		System.out.println("romp: " + this.corners[x][y].romp);
-		System.out.println("ramp: " + this.corners[x][y].isRamp());
-		System.out.println("cliff: " + this.corners[x][y].cliff);
+		LOGGER.info("romp: " + this.corners[x][y].romp);
+		LOGGER.info("ramp: " + this.corners[x][y].isRamp());
+		LOGGER.info("cliff: " + this.corners[x][y].cliff);
 	}
 
 	public void updateGroundTextures(final Rectangle area) {

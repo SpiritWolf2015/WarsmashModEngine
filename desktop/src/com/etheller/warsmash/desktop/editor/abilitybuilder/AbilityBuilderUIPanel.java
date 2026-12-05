@@ -1,4 +1,7 @@
 package com.etheller.warsmash.desktop.editor.abilitybuilder;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -28,6 +31,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.pars
 import com.google.gson.Gson;
 
 public class AbilityBuilderUIPanel extends JPanel {
+	private static final Logger LOGGER = LogManager.getLogger(AbilityBuilderUIPanel.class);
+
 	private final JFileChooser jsonFileChooser = new JFileChooser(new File("abilityBehaviors"));
 	private final Gson gson = AbilityBuilderGsonBuilder.create();
 	private DefaultListModel<AbilityBuilderConfiguration> idsListModel;
@@ -92,18 +97,18 @@ public class AbilityBuilderUIPanel extends JPanel {
 					AbilityBuilderParserUtil.loadAbilityBuilderFile(gson, selectedFile, behavior -> {
 						if (behavior.getType() == AbilityBuilderType.TEMPLATE) {
 							for (AbilityBuilderDupe dupe : behavior.getIds()) {
-								System.out.println("template: " + dupe.getId());
+								LOGGER.info("template: " + dupe.getId());
 								idsListModel.addElement(new AbilityBuilderConfiguration(behavior, dupe));
 							}
 						} else {
 							for (AbilityBuilderDupe dupe : behavior.getIds()) {
-								System.out.println("non-template: " + dupe.getId());
+								LOGGER.info("non-template: " + dupe.getId());
 								idsListModel.addElement(new AbilityBuilderConfiguration(behavior, dupe));
 							}
 						}
 					});
 				} catch (Exception exc) {
-					exc.printStackTrace();
+					LOGGER.catching(exc);
 				}
 			}
 		}

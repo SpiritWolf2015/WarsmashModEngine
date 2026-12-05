@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.environment;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
@@ -16,6 +19,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.pathing.CBuildingPa
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.vision.CPlayerFogOfWar;
 
 public class PathingGrid {
+	private static final Logger LOGGER = LogManager.getLogger(PathingGrid.class);
+
 	public static final BufferedImage BLANK_PATHING = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
 	private static final Map<String, MovementType> movetpToMovementType = new HashMap<>();
 	static {
@@ -146,22 +151,22 @@ public class PathingGrid {
 				(positionY - (height / 2)) + offsetY, width, height);
 		if (cWorldCollision.intersectsAnythingOtherThan(pathingMapRectangle, unitToExcludeFromCollisionChecks,
 				MovementType.AMPHIBIOUS, true)) {
-			System.out.println("intersects amph unit");
+			LOGGER.info("intersects amph unit");
 			anyPathingTypesInRegion |= PathingFlags.UNBUILDABLE | PathingFlags.UNWALKABLE | PathingFlags.UNSWIMABLE;
 		}
 		if (cWorldCollision.intersectsAnythingOtherThan(pathingMapRectangle, unitToExcludeFromCollisionChecks,
 				MovementType.FLOAT, true)) {
-			System.out.println("intersects float unit");
+			LOGGER.info("intersects float unit");
 			anyPathingTypesInRegion |= PathingFlags.UNSWIMABLE;
 		}
 		if (cWorldCollision.intersectsAnythingOtherThan(pathingMapRectangle, unitToExcludeFromCollisionChecks,
 				MovementType.FLY, true)) {
-			System.out.println("intersects fly unit");
+			LOGGER.info("intersects fly unit");
 			anyPathingTypesInRegion |= PathingFlags.UNFLYABLE;
 		}
 		if (cWorldCollision.intersectsAnythingOtherThan(pathingMapRectangle, unitToExcludeFromCollisionChecks,
 				MovementType.FOOT, true)) {
-			System.out.println("intersects foot unit");
+			LOGGER.info("intersects foot unit");
 			anyPathingTypesInRegion |= PathingFlags.UNBUILDABLE | PathingFlags.UNWALKABLE;
 		}
 		for (final CBuildingPathingType pathingType : preventPathingTypes) {

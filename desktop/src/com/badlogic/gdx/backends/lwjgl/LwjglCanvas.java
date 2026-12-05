@@ -15,6 +15,9 @@
  ******************************************************************************/
 
 package com.badlogic.gdx.backends.lwjgl;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.awt.Canvas;
 import java.awt.Cursor;
@@ -53,6 +56,8 @@ import com.etheller.warsmash.audio.OpenALAudio;
  * @author Nathan Sweet
  */
 public class LwjglCanvas implements Application {
+	private static final Logger LOGGER = LogManager.getLogger(LwjglCanvas.class);
+
 	static boolean isWindows = System.getProperty("os.name").contains("Windows");
 
 	LwjglGraphics graphics;
@@ -318,7 +323,7 @@ public class LwjglCanvas implements Application {
 	}
 
 	protected void exception(final Throwable ex) {
-		ex.printStackTrace();
+		LOGGER.catching(ex);
 		stop();
 	}
 

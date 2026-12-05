@@ -1,4 +1,7 @@
 package mpq;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -8,6 +11,8 @@ import mpq.compression.Compression;
 import mpq.util.Cryption;
 
 public class ArchivedFileExtractor {
+	private static final Logger LOGGER = LogManager.getLogger(ArchivedFileExtractor.class);
+
 	private Compression decompress = new Compression();
 	
 	public ByteBuffer readBlock(ByteBuffer bufferold, SeekableByteChannel in, ArchivedFile file, int block) throws IOException, MPQException{
@@ -44,7 +49,7 @@ public class ArchivedFileExtractor {
 		// *** CRC check goes here
 		if( file.blockChecksums != null ){
 			// TODO add support for CRC
-			System.err.println("block sector CRC validation currently not supported");
+			LOGGER.error("block sector CRC validation currently not supported");
 		}
 				
 		// *** decompress if required

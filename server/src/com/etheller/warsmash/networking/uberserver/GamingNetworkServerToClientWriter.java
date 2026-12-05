@@ -1,4 +1,7 @@
 package com.etheller.warsmash.networking.uberserver;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.net.SocketAddress;
 import java.nio.ByteBuffer;
@@ -10,6 +13,8 @@ import net.warsmash.nio.channels.WritableSocketOutput;
 import net.warsmash.uberserver.*;
 
 public class GamingNetworkServerToClientWriter extends AbstractWriter implements GamingNetworkClientConnectionContext {
+	private static final Logger LOGGER = LogManager.getLogger(GamingNetworkServerToClientWriter.class);
+
 	private final String addressString;
 
 	public GamingNetworkServerToClientWriter(final WritableSocketOutput writableOutput) {
@@ -18,7 +23,7 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 		try {
 			remoteAddress = writableOutput.getRemoteAddress();
 		} catch (Exception exc) {
-			exc.printStackTrace();
+			LOGGER.catching(exc);
 			remoteAddress = null;
 		}
 		if (remoteAddress != null) {

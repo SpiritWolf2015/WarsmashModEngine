@@ -1,4 +1,7 @@
 package net.warsmash.nio.channels.tcp;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
@@ -15,6 +18,8 @@ import net.warsmash.nio.channels.WritableSocketOutput;
 import net.warsmash.nio.util.ExceptionListener;
 
 public class TCPClientKeyAttachment implements KeyAttachment, WritableSocketOutput {
+	private static final Logger LOGGER = LogManager.getLogger(TCPClientKeyAttachment.class);
+
 	private static final int MAX_MAP_SIZE_ROUGHLY = 256 * 1024 * 1024;
 	private TCPClientParser parser;
 	private final Selector selector;
@@ -89,7 +94,7 @@ public class TCPClientKeyAttachment implements KeyAttachment, WritableSocketOutp
 						final int r = this.writeBuffer.remaining();
 						this.channel.write(this.writeBuffer);
 						final int r2 = this.writeBuffer.remaining();
-						System.err.println("wrote queued " + (r - r2));
+						LOGGER.error("wrote queued " + (r - r2));
 					}
 					catch (final Exception e) {
 						this.parser.disconnected();
@@ -154,7 +159,7 @@ public class TCPClientKeyAttachment implements KeyAttachment, WritableSocketOutp
 	}
 
 	private void putDataInWriteBuffer(final ByteBuffer data) {
-		System.err.println("queueing write of " + data.remaining());
+		LOGGER.error("queueing write of " + data.remaining());
 		if (this.writeBuffer.remaining() >= data.remaining()) {
 			this.writeBuffer.put(data);
 		}

@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.rendersim;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.awt.image.BufferedImage;
 import java.util.EnumSet;
@@ -18,6 +21,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.MdxAssetLoader;
 import com.etheller.warsmash.viewer5.handlers.w3x.UnitSoundset;
 
 public class RenderUnitTypeData extends RenderWidgetTypeData<RenderUnitType> {
+	private static final Logger LOGGER = LogManager.getLogger(RenderUnitTypeData.class);
+
 	private static final String UNIT_FILE = "file"; // replaced from 'umdl'
 	private static final String UNIT_PATHING = "pathTex"; // replaced from 'upat'
 	private static final String UNIT_SPECIAL = "Specialart"; // replaced from 'uspa'
@@ -94,7 +99,7 @@ public class RenderUnitTypeData extends RenderWidgetTypeData<RenderUnitType> {
 				specialArtModel = this.mapViewer.loadModelMdx(unitSpecialArtPath);
 			}
 			catch (final Exception exc) {
-				exc.printStackTrace();
+				LOGGER.catching(exc);
 				specialArtModel = null;
 			}
 		}

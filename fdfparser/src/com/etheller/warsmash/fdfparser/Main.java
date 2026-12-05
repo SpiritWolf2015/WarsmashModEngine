@@ -1,4 +1,7 @@
 package com.etheller.warsmash.fdfparser;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import org.antlr.v4.runtime.BaseErrorListener;
 import org.antlr.v4.runtime.RecognitionException;
@@ -8,11 +11,13 @@ import com.etheller.warsmash.parsers.fdf.datamodel.FrameDefinition;
 import com.etheller.warsmash.parsers.fdf.datamodel.FrameTemplateEnvironment;
 
 public class Main {
+	private static final Logger LOGGER = LogManager.getLogger(Main.class);
+
 	public static final boolean REPORT_SYNTAX_ERRORS = true;
 
 	public static void main(final String[] args) {
 		if (args.length < 1) {
-			System.err.println("Usage: <Filename>");
+			LOGGER.error("Usage: <Filename>");
 			return;
 		}
 		try {
@@ -29,7 +34,7 @@ public class Main {
 						sourceName = String.format("%s:%d:%d: ", sourceName, line, charPositionInLine);
 					}
 
-					System.err.println(sourceName + "line " + line + ":" + charPositionInLine + " " + msg);
+					LOGGER.error(sourceName + "line " + line + ":" + charPositionInLine + " " + msg);
 				}
 			};
 			final FrameTemplateEnvironment templates = new FrameTemplateEnvironment();
@@ -38,10 +43,10 @@ public class Main {
 			final FDFParser firstFileParser = testFDFParserBuilder.build(args[0]);
 			fdfVisitor.visit(firstFileParser.program());
 			final FrameDefinition bnetChat = templates.getFrame("BattleNetTextAreaTemplate");
-			System.out.println("Value of BattleNetTextAreaTemplate: " + bnetChat);
+			LOGGER.info("Value of BattleNetTextAreaTemplate: " + bnetChat);
 		}
 		catch (final Exception exc) {
-			System.err.println(exc.getMessage());
+			LOGGER.error(exc.getMessage());
 		}
 	}
 

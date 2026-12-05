@@ -1,4 +1,7 @@
 package mpq;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 import java.io.Serializable;
@@ -9,6 +12,8 @@ import mpq.data.RawArrays;
 import mpq.util.Cryption;
 
 public class ArchivedFile implements Serializable {
+	private static final Logger LOGGER = LogManager.getLogger(ArchivedFile.class);
+
 	private static final long serialVersionUID = 5033693351138253083L;
 	
 	// CRC is Adler?
@@ -106,8 +111,8 @@ public class ArchivedFile implements Serializable {
 		if( blockOffsets[0] >= 0 && blockOffsets[0] < blockOffsets.length * 4 ||
 				blockOffsets[0] < 0 && blockOffsets[blockOffsets.length - 1] > 0 ) throw new MPQException("block sector intersects sector offset table");
 		else if( blockOffsets[0] < 0 || blockOffsets[0] > blockOffsets.length * 4 ) 
-			System.err.printf("block at %X has detached sectors starting at %X (%d bytes from end of sector table)%n",
-					fileOffset, fileOffset + blockOffsets[0], blockOffsets[0] - blockOffsets.length * 4);
+			LOGGER.error(String.format("block at %X has detached sectors starting at %X (%d bytes from end of sector table)%n",
+					fileOffset, fileOffset + blockOffsets[0], blockOffsets[0] - blockOffsets.length * 4));
 		if( fileOffset + blockOffsets[0] < 0 || fileOffset + blockOffsets[blockOffsets.length - 1] > in.size() )
 			throw new MPQException("block sector located outside channel");
 		for( int i = 1, prevoff = blockOffsets[0] ; i < blockOffsets.length ; i+= 1){
@@ -118,7 +123,7 @@ public class ArchivedFile implements Serializable {
 		
 		// load CRC sector if present
 		if( hasFlag(BlockTable.FLAG_SECTOR_CRC) && blockOffsets[blockOffsets.length - 1] != blockOffsets[blockOffsets.length - 2] ){
-			System.err.println("block sector CRC reading currently not supported");
+			LOGGER.error("block sector CRC reading currently not supported");
 		}
 		
 		ready = true;

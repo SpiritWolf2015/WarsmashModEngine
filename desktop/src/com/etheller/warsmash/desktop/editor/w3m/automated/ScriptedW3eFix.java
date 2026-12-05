@@ -1,4 +1,7 @@
 package com.etheller.warsmash.desktop.editor.w3m.automated;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -14,6 +17,8 @@ import com.google.common.io.LittleEndianDataInputStream;
 import com.google.common.io.LittleEndianDataOutputStream;
 
 public class ScriptedW3eFix {
+	private static final Logger LOGGER = LogManager.getLogger(ScriptedW3eFix.class);
+
 	public static void main(String[] args) {
 		Set<Double> numbers = new HashSet<>();
 		try (FileInputStream stream = new FileInputStream(
@@ -34,10 +39,10 @@ public class ScriptedW3eFix {
 //				}
 			}
 		} catch (FileNotFoundException e) {
-			e.printStackTrace();
+			LOGGER.catching(e);
 		} catch (IOException e) {
-			e.printStackTrace();
+			LOGGER.catching(e);
 		}
-		System.out.println(numbers);
+		LOGGER.info(numbers);
 	}
 }

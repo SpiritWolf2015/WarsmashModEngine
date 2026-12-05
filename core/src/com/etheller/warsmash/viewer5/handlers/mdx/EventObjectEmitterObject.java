@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.mdx;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -25,6 +28,8 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxEventObject;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxParticleEmitter2;
 
 public class EventObjectEmitterObject extends GenericObject implements EmitterObject {
+	private static final Logger LOGGER = LogManager.getLogger(EventObjectEmitterObject.class);
+
 	private static final class LoadGenericSoundCallback implements LoadGenericCallback {
 		private final String filename;
 
@@ -46,7 +51,7 @@ public class EventObjectEmitterObject extends GenericObject implements EmitterOb
 				return Gdx.audio.newSound(temp);
 			}
 			else {
-				System.err.println("Warning: missing sound file: " + this.filename);
+				LOGGER.error("Warning: missing sound file: " + this.filename);
 				return null;
 			}
 		}
@@ -315,13 +320,13 @@ public class EventObjectEmitterObject extends GenericObject implements EmitterOb
 								final GenericResource genericResource = viewer.loadGeneric(pathString,
 										FetchDataTypeName.ARRAY_BUFFER, new LoadGenericSoundCallback(pathString));
 								if (genericResource == null) {
-									System.err.println("Null sound: " + fileNames[i]);
+									LOGGER.error("Null sound: " + fileNames[i]);
 								}
 								resources[i] = genericResource;
 							}
 							catch (final Exception exc) {
-								System.err.println("Failed to load sound: " + path);
-								exc.printStackTrace();
+								LOGGER.error("Failed to load sound: " + path);
+								LOGGER.catching(exc);
 							}
 						}
 
@@ -336,11 +341,11 @@ public class EventObjectEmitterObject extends GenericObject implements EmitterOb
 				}
 			}
 			else {
-				System.err.println("Unknown event object type: " + this.type + this.id);
+				LOGGER.error("Unknown event object type: " + this.type + this.id);
 			}
 		}
 		else {
-			System.err.println("Unknown event object ID: " + this.type + this.id);
+			LOGGER.error("Unknown event object ID: " + this.type + this.id);
 		}
 	}
 

@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.ui.menu;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.awt.Desktop;
 import java.io.File;
@@ -53,6 +56,8 @@ import net.warsmash.uberserver.LobbyGameSpeed;
 import net.warsmash.uberserver.LobbyPlayerType;
 
 public class BattleNetUI {
+	private static final Logger LOGGER = LogManager.getLogger(BattleNetUI.class);
+
 	private final GameUI rootFrame;
 	private final Viewport uiViewport;
 	private final Scene uiScene;
@@ -262,7 +267,7 @@ public class BattleNetUI {
 						success = true;
 					}
 					catch (final Exception e) {
-						e.printStackTrace();
+						LOGGER.catching(e);
 					}
 				}
 				if (!success) {
@@ -536,7 +541,7 @@ public class BattleNetUI {
 						BattleNetUI.this.customCreateCurrentMap = map;
 					}
 					catch (final Exception exc) {
-						exc.printStackTrace();
+						LOGGER.catching(exc);
 						actionListener.showError("NETERROR_MAPLOADERROR");
 					}
 				}
@@ -898,7 +903,7 @@ public class BattleNetUI {
 			setGameChatroomMap(map, mapInfo, war3MapConfig);
 		}
 		catch (final IOException e) {
-			e.printStackTrace();
+			LOGGER.catching(e);
 			this.actionListener.showError("NETERROR_MAPFILEREAD");
 		}
 
@@ -956,7 +961,7 @@ public class BattleNetUI {
 		if (this.gameChatroomServerSlotToMapSlot != null) {
 			final int mapSlot = this.gameChatroomServerSlotToMapSlot.get(slot, -1);
 			if (mapSlot != -1) {
-				System.err.println("mapSlot got mapping " + mapSlot + " for " + slot);
+				LOGGER.error("mapSlot got mapping " + mapSlot + " for " + slot);
 				final CBasePlayer player = this.gameChatroomMapConfig.getPlayer(mapSlot);
 				switch (playerType) {
 				case OPEN:
@@ -994,12 +999,12 @@ public class BattleNetUI {
 						this.gameChatroomMapConfig, this.gameChatroomMapInfo);
 			}
 			else {
-				System.err.println(
+				LOGGER.error(
 						"gameLobbySlotSetPlayerType(" + slot + "," + playerType + ") failed, no such map slot");
 			}
 		}
 		else {
-			System.err.println(
+			LOGGER.error(
 					"gameLobbySlotSetPlayerType(" + slot + "," + playerType + ") failed, no ServerSlotToMapSlot");
 		}
 	}
@@ -1008,18 +1013,18 @@ public class BattleNetUI {
 		if (this.gameChatroomServerSlotToMapSlot != null) {
 			final int mapSlot = this.gameChatroomServerSlotToMapSlot.get(slot, -1);
 			if (mapSlot != -1) {
-				System.err.println("mapSlot got mapping " + mapSlot + " for " + slot);
+				LOGGER.error("mapSlot got mapping " + mapSlot + " for " + slot);
 				final CBasePlayer player = this.gameChatroomMapConfig.getPlayer(mapSlot);
 				player.setName(userName);
 				this.gameChatroomTeamSetupPane.notifyPlayerDataUpdated(mapSlot, this.rootFrame, this.uiViewport,
 						this.gameChatroomMapConfig, this.gameChatroomMapInfo);
 			}
 			else {
-				System.err.println("gameLobbySlotSetPlayer(" + slot + "," + userName + ") failed, no such map slot");
+				LOGGER.error("gameLobbySlotSetPlayer(" + slot + "," + userName + ") failed, no such map slot");
 			}
 		}
 		else {
-			System.err.println("gameLobbySlotSetPlayer(" + slot + "," + userName + ") failed, no ServerSlotToMapSlot");
+			LOGGER.error("gameLobbySlotSetPlayer(" + slot + "," + userName + ") failed, no ServerSlotToMapSlot");
 		}
 	}
 
@@ -1027,7 +1032,7 @@ public class BattleNetUI {
 		if (this.gameChatroomServerSlotToMapSlot != null) {
 			final int mapSlot = this.gameChatroomServerSlotToMapSlot.get(slot, -1);
 			if (mapSlot != -1) {
-				System.err.println("mapSlot got mapping " + mapSlot + " for " + slot);
+				LOGGER.error("mapSlot got mapping " + mapSlot + " for " + slot);
 				final CBasePlayer player = this.gameChatroomMapConfig.getPlayer(mapSlot);
 				if (raceItemIndex == 0) {
 					player.setRacePref(WarsmashConstants.RACE_MANAGER.getRandomRacePreference());
@@ -1042,12 +1047,12 @@ public class BattleNetUI {
 						this.gameChatroomMapConfig, this.gameChatroomMapInfo);
 			}
 			else {
-				System.err.println(
+				LOGGER.error(
 						"gameLobbySlotSetPlayerRace(" + slot + "," + raceItemIndex + ") failed, no such map slot");
 			}
 		}
 		else {
-			System.err.println(
+			LOGGER.error(
 					"gameLobbySlotSetPlayerRace(" + slot + "," + raceItemIndex + ") failed, no ServerSlotToMapSlot");
 		}
 	}

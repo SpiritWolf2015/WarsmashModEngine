@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.lightning;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
@@ -12,6 +15,8 @@ import java.nio.ByteOrder;
 import java.nio.ShortBuffer;
 
 public class LightningEffectModel extends Model<LightningEffectModelHandler> {
+	private static final Logger LOGGER = LogManager.getLogger(LightningEffectModel.class);
+
 	private final War3ID typeId;
 	private final String textureFilePath;
 	private final float avgSegLen;
@@ -110,7 +115,7 @@ public class LightningEffectModel extends Model<LightningEffectModelHandler> {
 			gl.glBindBuffer(GL20.GL_ELEMENT_ARRAY_BUFFER, elementBuffer);
 		}
 		catch (Exception exc) {
-			exc.printStackTrace();
+			LOGGER.catching(exc);
 			this.texture = (Texture) viewer.load("Textures\\white.blp", pathSolver, solverParams);
 		}
 
@@ -118,6 +123,6 @@ public class LightningEffectModel extends Model<LightningEffectModelHandler> {
 
 	@Override
 	protected void error(Exception e) {
-		e.printStackTrace();
+		LOGGER.catching(e);
 	}
 }

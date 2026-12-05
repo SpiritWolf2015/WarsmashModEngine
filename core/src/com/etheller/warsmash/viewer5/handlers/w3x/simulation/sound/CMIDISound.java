@@ -1,6 +1,11 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.sound;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 public class CMIDISound implements CSound {
+	private static final Logger LOGGER = LogManager.getLogger(CMIDISound.class);
+
 	private final String soundLabel;
 	private final int fadeInRate;
 	private final int fadeOutRate;
@@ -13,7 +18,7 @@ public class CMIDISound implements CSound {
 
 	@Override
 	public void start() {
-		System.err.println(
+		LOGGER.error(
 				"Not starting MIDI sound because we don't have a LibGDX API to play those: " + this.soundLabel);
 	}
 

@@ -1,4 +1,7 @@
 package net.warsmash.networking.udp;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -9,6 +12,8 @@ import java.util.Map;
 import java.util.Queue;
 
 public abstract class OrderedUdpCommuncation implements UdpClientListener {
+	private static final Logger LOGGER = LogManager.getLogger(OrderedUdpCommuncation.class);
+
 	private static final int MAX_STORED_SENT_DATA_SIZE = 10000;
 
 	private static final int ORDERED_UDP_MESSAGE = 'M';
@@ -89,7 +94,7 @@ public abstract class OrderedUdpCommuncation implements UdpClientListener {
 				this.delegate.cantReplay(requestedSeqNo);
 			}
 			else {
-				System.err.println("Replay requested for packet with seqNo=" + requestedSeqNo + ", we will send it!");
+				LOGGER.error("Replay requested for packet with seqNo=" + requestedSeqNo + ", we will send it!");
 				final int position = replayData.position();
 				trySend(replayData);
 				replayData.position(position);

@@ -1,4 +1,7 @@
 package com.etheller.warsmash;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -12,6 +15,8 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.glutils.ShaderProgram;
 
 public class WarsmashTestGame extends ApplicationAdapter {
+	private static final Logger LOGGER = LogManager.getLogger(WarsmashTestGame.class);
+
 	private int arrayBuffer;
 	private int elementBuffer;
 	private int VAO;
@@ -36,7 +41,7 @@ public class WarsmashTestGame extends ApplicationAdapter {
 
 		this.arrayBuffer = Gdx.gl.glGenBuffer();
 		this.elementBuffer = Gdx.gl.glGenBuffer();
-		System.out.println("arrayBuffer: " + this.arrayBuffer + ", elementBuffer: " + this.elementBuffer);
+		LOGGER.info("arrayBuffer: " + this.arrayBuffer + ", elementBuffer: " + this.elementBuffer);
 
 		Gdx.gl.glBindBuffer(GL20.GL_ARRAY_BUFFER, this.arrayBuffer);
 

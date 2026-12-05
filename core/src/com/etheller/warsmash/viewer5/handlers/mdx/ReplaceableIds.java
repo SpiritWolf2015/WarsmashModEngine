@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.mdx;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.HashMap;
 import java.util.Map;
@@ -6,6 +9,8 @@ import java.util.Map;
 import com.etheller.warsmash.util.WarsmashConstants;
 
 public class ReplaceableIds {
+	private static final Logger LOGGER = LogManager.getLogger(ReplaceableIds.class);
+
 	private static final Map<Long, String> ID_TO_STR = new HashMap<>();
 	private static final Map<Long, String> REPLACEABLE_ID_TO_STR = new HashMap<>();
 
@@ -28,7 +33,7 @@ public class ReplaceableIds {
 	}
 
 	public static void main(final String[] args) {
-		System.out.println(ID_TO_STR);
+		LOGGER.info(ID_TO_STR);
 	}
 
 	public static String getIdString(final long replaceableId) {

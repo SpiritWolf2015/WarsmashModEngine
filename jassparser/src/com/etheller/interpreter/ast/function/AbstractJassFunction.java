@@ -1,4 +1,7 @@
 package com.etheller.interpreter.ast.function;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.List;
 
@@ -17,6 +20,8 @@ import com.etheller.interpreter.ast.value.visitor.JassTypeGettingValueVisitor;
  *
  */
 public abstract class AbstractJassFunction implements JassFunction {
+	private static final Logger LOGGER = LogManager.getLogger(AbstractJassFunction.class);
+
 	protected final List<JassParameter> parameters;
 	protected final JassTypeToken returnType;
 
@@ -38,12 +43,12 @@ public abstract class AbstractJassFunction implements JassFunction {
 			final JassValue argument = arguments.get(i);
 			if (!parameter.matchesType(argument)) {
 				if ((parameter == null) || (argument == null)) {
-					System.err.println(
+					LOGGER.error(
 							"We called some Jass function with incorrect argument types, and the types were null!!!");
-					System.err.println("This is a temporary hack for tests and showcase programming solutions");
+					LOGGER.error("This is a temporary hack for tests and showcase programming solutions");
 					return null;
 				}
-				System.err.println(
+				LOGGER.error(
 						parameter.getType() + " != " + argument.visit(JassTypeGettingValueVisitor.getInstance()));
 				throw new JassException(globalScope,
 						"Invalid type " + argument.visit(JassTypeGettingValueVisitor.getInstance()).getName()

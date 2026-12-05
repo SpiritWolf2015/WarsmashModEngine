@@ -1,4 +1,7 @@
 package com.etheller.warsmash.networking.uberserver;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.net.SocketAddress;
 import java.nio.ByteBuffer;
@@ -14,6 +17,8 @@ import net.warsmash.nio.util.ExceptionListener;
 import net.warsmash.uberserver.GamingNetwork;
 
 public class TCPGamingNetworkServer {
+	private static final Logger LOGGER = LogManager.getLogger(TCPGamingNetworkServer.class);
+
 	private final ChannelOpener channelOpener;
 	private final GamingNetworkServerClientBuilder gamingNetworkServerClientBuilder;
 
@@ -28,7 +33,7 @@ public class TCPGamingNetworkServer {
 			@Override
 			public TCPClientParser onConnect(final WritableSocketOutput writableOpenedChannel,
 					final SocketAddress remoteAddress) {
-				System.out.println("Received connection from " + remoteAddress);
+				LOGGER.info("Received connection from " + remoteAddress);
 				return new TCPGamingNetworkServerClientParser(
 						TCPGamingNetworkServer.this.gamingNetworkServerClientBuilder
 								.createClient(writableOpenedChannel));
@@ -36,7 +41,7 @@ public class TCPGamingNetworkServer {
 		}, new ExceptionListener() {
 			@Override
 			public void caught(final Exception e) {
-				e.printStackTrace();
+				LOGGER.catching(e);
 			}
 		}, 8 * 1024 * 1024, ByteOrder.LITTLE_ENDIAN);
 
@@ -49,7 +54,7 @@ public class TCPGamingNetworkServer {
 
 			@Override
 			public void caught(Exception e) {
-				e.printStackTrace();
+				LOGGER.catching(e);
 			}
 		}, 8 * 1024 * 1024, ByteOrder.LITTLE_ENDIAN);
 	}

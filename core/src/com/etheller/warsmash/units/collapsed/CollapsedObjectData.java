@@ -1,4 +1,7 @@
 package com.etheller.warsmash.units.collapsed;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.List;
 import java.util.Map;
@@ -13,6 +16,8 @@ import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.util.WorldEditStrings;
 
 public class CollapsedObjectData {
+	private static final Logger LOGGER = LogManager.getLogger(CollapsedObjectData.class);
+
 
 	public static void apply(final WorldEditStrings worldEditStrings, final WorldEditorDataType worldEditorDataType,
 			final ObjectData sourceSLKData, final ObjectData sourceSLKMetaData,
@@ -43,7 +48,7 @@ public class CollapsedObjectData {
 					final List<Change> changes = changeEntry.getValue();
 					final GameObject metaDataField = sourceSLKMetaData.get(metaKey.asStringValue());
 					if (metaDataField == null) {
-						System.err.println("UNKNOWN META DATA FIELD: " + metaKey + " on " + unitId);
+						LOGGER.error("UNKNOWN META DATA FIELD: " + metaKey + " on " + unitId);
 						continue;
 					}
 					applyChange(gameObject, changes, metaDataField);
@@ -63,7 +68,7 @@ public class CollapsedObjectData {
 					final List<Change> changes = changeEntry.getValue();
 					final GameObject metaDataField = sourceSLKMetaData.get(metaKey.asStringValue());
 					if (metaDataField == null) {
-						System.err.println("UNKNOWN META DATA FIELD: " + metaKey + " on " + unitId);
+						LOGGER.error("UNKNOWN META DATA FIELD: " + metaKey + " on " + unitId);
 						continue;
 					}
 					applyChange(gameObject, changes, metaDataField);

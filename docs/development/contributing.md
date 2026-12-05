@@ -1,6 +1,6 @@
 ---
 title: 贡献指南
-last_updated: 2026-12-04
+last_updated: 2026-12-05
 status: complete
 ---
 
@@ -14,9 +14,10 @@ status: complete
 
 ## 开发环境
 
-- JDK 17（推荐 Temurin），源码仅用 Java 8 语法，见 [ADR 0002](../explanation/decisions/0002-why-java17.md)
+- **JDK 25**（`JAVA_HOME` 指向该版本），源码仅用 Java 8 语法，见 [ADR 0002](../explanation/decisions/0002-why-java17.md)
 - 根目录 `jars/` 必须存在，否则编译失败
-- Gradle 7.3.3 wrapper
+- **Gradle 9.3.0 wrapper**（随仓库提供）
+- Python 3（仅用标准库）用于运行仓库校验脚本
 
 构建与测试见 [构建与测试](build-and-test.md)。
 
@@ -25,8 +26,9 @@ status: complete
 1. 从 `main` 创建分支
 2. 改动代码与对应文档（**docs-as-code**：文档与代码同 PR 更新）
 3. 按 [代码风格](code-style.md) 检查格式与版权头
-4. 运行 `./gradlew build` 验证编译
-5. 提交 PR，说明改了什么、为什么、如何验证
+4. 运行 `python tools/check_all.py` 通过全部静态校验（ini 配置、协议定义、文档链接、版权头、`.proto`）
+5. 运行 `./gradlew build` 验证编译
+6. 提交 PR，说明改了什么、为什么、如何验证；CI 会在 PR 上自动重跑第 4、5 步（`.github/workflows/ci.yml`，Temurin 25），任一失败即阻断合并
 
 ## 文档改动
 
@@ -38,8 +40,9 @@ status: complete
 ## 已知未落地事项
 
 - `CODEOWNERS` 尚未配置
-- CI 尚未接入链接检查与 markdownlint
-- 这两项落地前，请手动检查链接有效性（见 [如何撰写文档](writing-docs.md) 末尾的校验脚本）
+- markdownlint 尚未接入
+
+CI 已接入文档链接检查、ini 配置、版权头与协议定义校验，见 [如何撰写文档](writing-docs.md) 的校验脚本一节。
 
 ## See also
 

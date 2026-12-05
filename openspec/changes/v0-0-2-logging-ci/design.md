@@ -46,6 +46,8 @@
 
 理由：保留 `setOut` 会让 log4j2 的 ConsoleAppender 在初始化时捕获已被重定向的流，文件输出既无法分级也无法滚动，且"级别与输出目标可独立配置"无法满足。这是 proposal 标注的 **BREAKING** 点：日志文件名/格式与 `-nolog` 的实现方式都变了。替代方案（只加 ConsoleAppender、保留重定向）不满足 spec 的可配置输出目标要求。
 
+实现上用 `log4j2.configurationFile` 而非 `warsmash.log.file` 作为开关：`-nolog` 时在首次 `getLogger` 之前设为 `log4j2-console.xml`（仅 ConsoleAppender），默认则自动加载 `log4j2.xml`（Console + RollingFile）。因此 `DesktopLauncher` 不能用静态 `LOGGER` 字段（会提前初始化日志系统），改为在参数解析后取局部 `Logger`；`log4j2.xml` 的 `<AppenderRef level="${sys:warsmash.file.level:-info}">` 保留单文件 appender 级别的细粒度开关。
+
 ### 4. 全量替换的映射、白名单与分批顺序
 
 - 映射：`System.out.println/print/printf` → `LOGGER.info`（高频诊断路径用 `LOGGER.debug`）；`System.err.*` → `LOGGER.error`/`warn`；`e.printStackTrace()` → `LOGGER.error("<上下文>", e)`。每个类加 `private static final Logger LOGGER = LogManager.getLogger(<类名>.class);`，保持 Java 8 语法、使用参数化日志避免字符串拼接开销。
@@ -53,6 +55,8 @@
 - 分批按调用量降序，每批独立提交验证：`:core`(297) → `:shared`(50) → `:desktop`(41) → `:jassparser`(18) → `:server`(5) → `:fdfparser`(4)。每批跑 `./gradlew build`，并用 `git diff` 检查删除行不含版权头关键词（第三方版权头集中在约 49 个文件）。
 
 理由：一次改 123 个文件无法定位回归；按模块分批可把每批的编译与版权头核对绑定在一起。
+
+三处带流参数的 `printStackTrace(ps)` / `printStackTrace(writer)` 是**功能性写入**（`ExceptionPopup` 的 Swing 弹窗文本、`JassLog` 的 `.jass.log` 文件），不是直接诊断打印，不能简单丢弃：实现改用 `LOGGER.catching` / `LOGGER.error` 记录堆栈，同时用 `Throwable.getStackTrace()` 格式化到原 `PrintStream`，保留弹窗与日志文件内容。另有两处 `new XxxException(...).printStackTrace()` 链式调用改为 `LOGGER.catching(new XxxException(...))`。`System.err.println()` 的空参调用记为 `LOGGER.info("")`，`printf` 调用包一层 `String.format(...)`。
 
 ### 5. 校验脚本只用 Python 标准库，集中在 `tools/checks/`
 

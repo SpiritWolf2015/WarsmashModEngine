@@ -1,4 +1,7 @@
 package com.etheller.interpreter.ast.execution.instruction;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import com.etheller.interpreter.ast.execution.JassThread;
 import com.etheller.interpreter.ast.expression.ArithmeticSign;
@@ -8,6 +11,8 @@ import com.etheller.interpreter.ast.value.visitor.ArithmeticJassValueVisitor;
 import com.etheller.interpreter.ast.value.visitor.ArithmeticLeftHandNullJassValueVisitor;
 
 public class ArithmeticInstruction implements JassInstruction {
+	private static final Logger LOGGER = LogManager.getLogger(ArithmeticInstruction.class);
+
 	private final ArithmeticSign arithmeticSign;
 
 	public ArithmeticInstruction(final ArithmeticSign arithmeticSign) {
@@ -34,7 +39,7 @@ public class ArithmeticInstruction implements JassInstruction {
 			}
 		}
 		catch (final ArithmeticException exception) {
-			exception.printStackTrace();
+			LOGGER.catching(exception);
 			result = IntegerJassValue.ZERO;
 		}
 		thread.stackFrame.push(result);

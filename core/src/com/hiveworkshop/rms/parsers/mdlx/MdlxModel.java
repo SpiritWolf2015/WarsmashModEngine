@@ -1,4 +1,7 @@
 package com.hiveworkshop.rms.parsers.mdlx;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
@@ -16,6 +19,8 @@ import com.hiveworkshop.rms.util.BinaryWriter;
  * and text MDL file formats.
  */
 public class MdlxModel {
+	private static final Logger LOGGER = LogManager.getLogger(MdlxModel.class);
+
 	// Below, these can't call a function on a string to make their value
 	// because
 	// switch/case statements require the value to be compile-time defined in
@@ -192,7 +197,7 @@ public class MdlxModel {
 				loadBindPoseChunk(reader, size);
 				break;
 			default:
-				System.err.println("Unknown chunk: " + new War3ID(tag));
+				LOGGER.error("Unknown chunk: " + new War3ID(tag));
 				this.unknownChunks.add(new MdlxUnknownChunk(reader, size, new War3ID(tag)));
 				break;
 			}

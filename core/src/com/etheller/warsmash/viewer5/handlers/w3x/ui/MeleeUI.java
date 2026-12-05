@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.ui;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -207,6 +210,8 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxLayer.FilterMode;
 
 public class MeleeUI implements CUnitStateListener, CommandButtonListener, CommandCardCommandListener,
 		QueueIconListener, CommandErrorListener, CPlayerStateListener, WarsmashUI, WarsmashToggleableUI {
+	private static final Logger LOGGER = LogManager.getLogger(MeleeUI.class);
+
 	private static final long WORLD_FRAME_MESSAGE_FADEOUT_MILLIS = TimeUnit.SECONDS.toMillis(9);
 	private static final long WORLD_FRAME_MESSAGE_EXPIRE_MILLIS = TimeUnit.SECONDS.toMillis(10);
 	private static final long WORLD_FRAME_MESSAGE_FADE_DURATION = WORLD_FRAME_MESSAGE_EXPIRE_MILLIS
@@ -473,7 +478,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 				this.musicSLK.readSLK(miscDataTxtStream);
 			}
 			catch (final IOException e) {
-				e.printStackTrace();
+				LOGGER.catching(e);
 			}
 		}
 
@@ -496,8 +501,8 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 						war3MapViewer.dataSource.getResourceAsStream("war3mapMap.tga")));
 			}
 			catch (final IOException e) {
-				System.err.println("Could not load minimap TGA file");
-				e.printStackTrace();
+				LOGGER.error("Could not load minimap TGA file");
+				LOGGER.catching(e);
 			}
 		}
 		else if (war3MapViewer.dataSource.has("war3mapMap.blp")) {
@@ -1198,7 +1203,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 					this.rootFrame.getSkinField("ConsoleInventoryNoCapacity"));
 		}
 		catch (final Exception exc) {
-			exc.printStackTrace();
+			LOGGER.catching(exc);
 		}
 
 		this.inventoryCover = this.rootFrame.createSimpleFrame("SmashConsoleInventoryCover", this.rootFrame, 0);

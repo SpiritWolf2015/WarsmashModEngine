@@ -1,8 +1,13 @@
 package com.etheller.warsmash.parsers.jass;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.Scanner;
 
 public class Tmpgen2 {
+	private static final Logger LOGGER = LogManager.getLogger(Tmpgen2.class);
+
 
 	public static void main(final String[] args) {
 		// final HandleJassType eventType = globals.registerHandleType("event");
@@ -12,14 +17,14 @@ public class Tmpgen2 {
 			final String line = scanner.nextLine();
 			final String[] splitLine = line.trim().split("\\s+");
 			if (line.trim().startsWith("//")) {
-				System.out.println(line);
+				LOGGER.info(line);
 			}
 			else {
 				if (splitLine.length > 3) {
-					System.out.println(splitLine[2] + ",");
+					LOGGER.info(splitLine[2] + ",");
 				}
 				else {
-					System.out.println();
+					LOGGER.info("");
 				}
 			}
 		}

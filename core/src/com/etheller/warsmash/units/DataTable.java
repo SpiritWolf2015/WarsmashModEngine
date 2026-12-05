@@ -1,4 +1,7 @@
 package com.etheller.warsmash.units;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -17,6 +20,8 @@ import java.util.Set;
 import com.etheller.warsmash.util.StringBundle;
 
 public class DataTable implements ObjectData {
+	private static final Logger LOGGER = LogManager.getLogger(DataTable.class);
+
 	public static boolean DEBUG = false;
 
 	Map<StringKey, Element> dataTable = new LinkedHashMap<>();
@@ -89,7 +94,7 @@ public class DataTable implements ObjectData {
 		final boolean first = true;
 		while ((input = reader.readLine()) != null) {
 			if (DEBUG) {
-				System.out.println(input);
+				LOGGER.info(input);
 			}
 			if (input.startsWith("//")) {
 				continue;
@@ -137,7 +142,7 @@ public class DataTable implements ObjectData {
 				}
 				if (builder.length() > 0) {
 					if (currentUnit == null) {
-						System.out.println("null for " + input);
+						LOGGER.info("null for " + input);
 					}
 					values.add(builder.toString().trim());
 				}
@@ -158,7 +163,7 @@ public class DataTable implements ObjectData {
 		Element currentUnit = null;
 		input = reader.readLine();
 		if (!input.contains("ID")) {
-			System.err.println("Formatting of SLK is unusual.");
+			LOGGER.error("Formatting of SLK is unusual.");
 		}
 		input = reader.readLine();
 		while (input.startsWith("P;") || input.startsWith("F;")) {
@@ -184,7 +189,7 @@ public class DataTable implements ObjectData {
 		int lastFieldId = 0;
 		while ((input = reader.readLine()) != null) {
 			if (DEBUG) {
-				System.out.println(input);
+				LOGGER.info(input);
 			}
 			if (input.startsWith("E")) {
 				break;
@@ -203,7 +208,7 @@ public class DataTable implements ObjectData {
 			if (input.startsWith("F;")) {
 				kInput = reader.readLine();
 				if (DEBUG) {
-					System.out.println(kInput);
+					LOGGER.info(kInput);
 				}
 			}
 			else {

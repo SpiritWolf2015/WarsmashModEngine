@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.handler;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.EnumSet;
 import java.util.List;
@@ -26,6 +29,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CPlayer;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.timers.CTimer;
 
 public class TransformationHandler {
+	private static final Logger LOGGER = LogManager.getLogger(TransformationHandler.class);
+
 
 	public static void setUnitID(final CSimulation game, final Map<String, Object> localStore, final CUnit unit,
 			final CUnitType newType, final boolean addAlternateTagAfter, final OnTransformationActions actions,
@@ -197,7 +202,7 @@ public class TransformationHandler {
 		if (newType.getTypeId().equals(unit.getTypeId())) {
 			return;
 		}
-		System.err.println("setting " + newType.getTypeId() + " on " + unit.getTypeId());
+		LOGGER.error("setting " + newType.getTypeId() + " on " + unit.getTypeId());
 		setUnitID(game, localStore, unit, newType, addAlternateTagAfter, actions, ability, false);
 		if (playMorph) {
 			TransformationHandler.playMorphAnimation(unit, addAlternateTagAfter);

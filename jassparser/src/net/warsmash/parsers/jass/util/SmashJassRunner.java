@@ -1,4 +1,7 @@
 package net.warsmash.parsers.jass.util;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.FileReader;
 import java.util.ArrayList;
@@ -25,6 +28,8 @@ import com.etheller.interpreter.ast.value.visitor.StringJassValueVisitor;
 import net.warsmash.parsers.jass.SmashJassParser;
 
 public class SmashJassRunner {
+	private static final Logger LOGGER = LogManager.getLogger(SmashJassRunner.class);
+
 	public static final boolean REPORT_SYNTAX_ERRORS = true;
 
 	static class SleepingData {
@@ -39,7 +44,7 @@ public class SmashJassRunner {
 
 	public static void main(final String[] args) {
 		if (args.length < 1) {
-			System.err.println("Usage: <JassFiles> [<AdditionaFile>...]");
+			LOGGER.error("Usage: <JassFiles> [<AdditionaFile>...]");
 			return;
 		}
 		final long start = System.currentTimeMillis();
@@ -67,7 +72,7 @@ public class SmashJassRunner {
 			public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
 					final TriggerExecutionScope triggerScope) {
 				for (final JassValue argument : arguments) {
-					System.out.println(argument.visit(StringJassValueVisitor.getInstance()));
+					LOGGER.info(argument.visit(StringJassValueVisitor.getInstance()));
 				}
 				return null;
 			}
@@ -77,7 +82,7 @@ public class SmashJassRunner {
 			public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
 					final TriggerExecutionScope triggerScope) {
 				for (final JassValue argument : arguments) {
-					System.out.println(argument.visit(StringJassValueVisitor.getInstance()));
+					LOGGER.info(argument.visit(StringJassValueVisitor.getInstance()));
 				}
 				return null;
 			}
@@ -128,7 +133,7 @@ public class SmashJassRunner {
 				}
 			}
 			catch (final Exception e) {
-				e.printStackTrace();
+				LOGGER.catching(e);
 			}
 		}
 		jassProgram.initialize();
@@ -151,7 +156,7 @@ public class SmashJassRunner {
 		while (!done);
 
 		final long end = System.currentTimeMillis();
-		System.out.println("Jass executed in: " + (end - start));
+		LOGGER.info("Jass executed in: " + (end - start));
 	}
 
 }

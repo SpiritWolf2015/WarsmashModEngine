@@ -1,15 +1,15 @@
 package com.etheller.warsmash.desktop;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import static org.lwjgl.openal.AL10.AL_ORIENTATION;
 import static org.lwjgl.openal.AL10.AL_POSITION;
 import static org.lwjgl.openal.AL10.alListener;
 
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.PrintStream;
 import java.nio.FloatBuffer;
 
 import org.lwjgl.BufferUtils;
@@ -44,8 +44,8 @@ import com.etheller.warsmash.viewer5.gl.Extensions;
 import com.etheller.warsmash.viewer5.gl.WireframeExtension;
 
 public class DesktopLauncher {
+
 	public static void main(final String[] arg) {
-		System.out.println("Warsmash engine is starting...");
 		final LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
 		config.useGL30 = true;
 		config.gles30ContextMajorVersion = 3;
@@ -81,30 +81,18 @@ public class DesktopLauncher {
 				iniPath = arg[argIndex];
 			}
 		}
-		if (!noLogs) {
-			new File("Logs").mkdir();
-			try {
-				System.setOut(new PrintStream(
-						new FileOutputStream(new File("Logs/" + System.currentTimeMillis() + ".out.log"))));
-			}
-			catch (final FileNotFoundException e) {
-				e.printStackTrace();
-			}
-			try {
-				System.setErr(new PrintStream(
-						new FileOutputStream(new File("Logs/" + System.currentTimeMillis() + ".err.log"))));
-			}
-			catch (final FileNotFoundException e) {
-				e.printStackTrace();
-			}
+		if (noLogs) {
+			System.setProperty("log4j2.configurationFile", "log4j2-console.xml");
 		}
+		final Logger logger = LogManager.getLogger(DesktopLauncher.class);
+		logger.info("Warsmash engine is starting...");
 		loadExtensions();
 		final DataTable warsmashIni = loadWarsmashIni(iniPath);
 		final Element emulatorConstants = warsmashIni.get("Emulator");
 		WarsmashConstants.loadConstants(emulatorConstants, warsmashIni);
 
 		if (fileToLoad != null) {
-			System.out.println("About to run loading file: " + fileToLoad);
+			logger.info("About to run loading file: " + fileToLoad);
 		}
 		final WarsmashGdxMultiScreenGame warsmashGdxMultiScreenGame = new WarsmashGdxMultiScreenGame();
 		new LwjglApplication(warsmashGdxMultiScreenGame, config);

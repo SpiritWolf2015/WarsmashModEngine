@@ -1,4 +1,7 @@
 package com.etheller.warsmash;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -54,6 +57,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.TestUI;
 
 public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, SingleModelScreen {
+	private static final Logger LOGGER = LogManager.getLogger(WarsmashGdxFDFTestRenderScreen.class);
+
 	private static final boolean ENABLE_AUDIO = true;
 	private DataSource codebase;
 	private MdxViewer viewer;
@@ -98,7 +103,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 			Gdx.gl30.glBindVertexArray(WarsmashGdxGame.VAO);
 
 			final String renderer = Gdx.gl.glGetString(GL20.GL_RENDERER);
-			System.err.println("Renderer: " + renderer);
+			LOGGER.error("Renderer: " + renderer);
 
 			this.codebase = WarsmashGdxMapScreen.parseDataSources(this.warsmashIni);
 			this.viewer = new MdxViewer(this.codebase, this.game, Vector3.Zero);
@@ -147,7 +152,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 			this.cameraManager = new CameraManager();
 			this.cameraManager.setupCamera(this.scene);
 
-			System.out.println("Loaded");
+			LOGGER.info("Loaded");
 			Gdx.gl30.glClearColor(0.0f, 0.0f, 0.0f, 1);
 			final DataTable musicSLK = new DataTable(StringBundle.EMPTY);
 			final String musicSLKPath = "UI\\SoundInfo\\Music.SLK";
@@ -156,7 +161,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 					musicSLK.readSLK(miscDataTxtStream);
 				}
 				catch (final IOException e) {
-					e.printStackTrace();
+					LOGGER.catching(e);
 				}
 			}
 
@@ -889,13 +894,13 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 
 	@Override
 	public void alternateModelToBattlenet() {
-		System.err.println(
+		LOGGER.error(
 				"alternateModelToBattlenet() on background not supported for FDF test render screen... TODO write better code here");
 	}
 
 	@Override
 	public void unAlternateModelBackToNormal() {
-		System.err.println(
+		LOGGER.error(
 				"alternateModelToBattlenet() on background not supported for FDF test render screen... TODO write better code here");
 	}
 }

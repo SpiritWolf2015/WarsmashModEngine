@@ -20,6 +20,9 @@
  */
 
 package io.nayuki.flac.app;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.awt.Dimension;
 import java.awt.event.MouseAdapter;
@@ -51,6 +54,8 @@ import io.nayuki.flac.decode.FlacDecoder;
  * <p>Usage: java SeekableFlacPlayerGui InFile.flac</p>
  */
 public final class SeekableFlacPlayerGui {
+	private static final Logger LOGGER = LogManager.getLogger(SeekableFlacPlayerGui.class);
+
 	
 	public static void main(String[] args) throws
 		LineUnavailableException, IOException, InterruptedException {
@@ -59,7 +64,7 @@ public final class SeekableFlacPlayerGui {
 		
 		// Handle command line arguments
 		if (args.length != 1) {
-			System.err.println("Usage: java SeekableFlacPlayerGui InFile.flac");
+			LOGGER.error("Usage: java SeekableFlacPlayerGui InFile.flac");
 			System.exit(1);
 			return;
 		}

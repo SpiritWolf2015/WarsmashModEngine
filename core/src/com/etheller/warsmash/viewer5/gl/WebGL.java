@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.gl;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.HashMap;
 import java.util.Map;
@@ -14,6 +17,8 @@ import com.etheller.warsmash.viewer5.deprecated.ShaderUnitDeprecated;
  * a utility, not a webgl
  */
 public class WebGL {
+	private static final Logger LOGGER = LogManager.getLogger(WebGL.class);
+
 	public GL20 gl;
 	public Map<Integer, ShaderUnitDeprecated> shaderUnits;
 	public Map<Integer, ShaderProgram> shaderPrograms;
@@ -72,7 +77,7 @@ public class WebGL {
 			return shaderProgram;
 		}
 		else {
-			System.err.println(shaderProgram.getLog());
+			LOGGER.error(shaderProgram.getLog());
 			if (true) {
 				throw new IllegalStateException("Bad shader");
 			}

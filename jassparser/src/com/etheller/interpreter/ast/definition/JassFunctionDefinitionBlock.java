@@ -1,4 +1,7 @@
 package com.etheller.interpreter.ast.definition;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.EnumSet;
 import java.util.List;
@@ -12,6 +15,8 @@ import com.etheller.interpreter.ast.util.JassProgram;
 import com.etheller.interpreter.ast.util.JassSettings;
 
 public class JassFunctionDefinitionBlock extends JassCodeDefinitionBlock implements JassDefinitionBlock {
+	private static final Logger LOGGER = LogManager.getLogger(JassFunctionDefinitionBlock.class);
+
 
 	public JassFunctionDefinitionBlock(final int lineNo, final String sourceFile,
 			final EnumSet<JassQualifier> qualifiers, final String name, final List<JassStatement> statements,
@@ -23,7 +28,7 @@ public class JassFunctionDefinitionBlock extends JassCodeDefinitionBlock impleme
 	public void define(final Scope scope, final JassProgram jassProgram) {
 		scope.defineFunction(getLineNo(), getSourceFile(), getName(), createCode(scope), scope);
 		if (JassSettings.LOG_FUNCTION_DEFINITIONS) {
-			System.out.println("Defining jass user function: " + this.getName());
+			LOGGER.info("Defining jass user function: " + this.getName());
 		}
 	}
 

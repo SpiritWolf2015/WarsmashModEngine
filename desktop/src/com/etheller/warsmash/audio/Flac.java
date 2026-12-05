@@ -15,6 +15,9 @@
  ******************************************************************************/
 
 package com.etheller.warsmash.audio;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.BufferedOutputStream;
 import java.io.ByteArrayInputStream;
@@ -33,6 +36,8 @@ import io.nayuki.flac.decode.DataFormatException;
 import io.nayuki.flac.decode.FlacDecoder;
 
 public class Flac {
+	private static final Logger LOGGER = LogManager.getLogger(Flac.class);
+
 	static public class Music extends OpenALMusic {
 		private WavInputStream input;
 
@@ -126,7 +131,7 @@ public class Flac {
 		// Check audio MD5 hash
 		final byte[] expectHash = streamInfo.md5Hash;
 		if (Arrays.equals(expectHash, new byte[16])) {
-			System.err.println("Warning: MD5 hash field was blank");
+			LOGGER.error("Warning: MD5 hash field was blank");
 		}
 		else if (!Arrays.equals(StreamInfo.getMd5Hash(samples, streamInfo.sampleDepth), expectHash)) {
 			throw new DataFormatException("MD5 hash check failed");

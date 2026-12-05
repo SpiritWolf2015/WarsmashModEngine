@@ -1,4 +1,7 @@
 package com.etheller.interpreter.ast.definition;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.List;
 
@@ -8,6 +11,8 @@ import com.etheller.interpreter.ast.util.JassProgram;
 import com.etheller.interpreter.ast.util.JassSettings;
 
 public class JassNativeDefinitionBlock implements JassDefinitionBlock {
+	private static final Logger LOGGER = LogManager.getLogger(JassNativeDefinitionBlock.class);
+
 	private final int lineNo;
 	private final String name;
 	private final String currentParsingFilePath;
@@ -26,7 +31,7 @@ public class JassNativeDefinitionBlock implements JassDefinitionBlock {
 	@Override
 	public void define(final Scope scope, final JassProgram jassProgram) {
 		if (JassSettings.LOG_FUNCTION_DEFINITIONS) {
-			System.out.println("Registering native: " + this.name);
+			LOGGER.info("Registering native: " + this.name);
 		}
 		jassProgram.jassNativeManager.registerNativeCode(this.lineNo, this.currentParsingFilePath, this.name,
 				this.parameters, this.returnType, scope);

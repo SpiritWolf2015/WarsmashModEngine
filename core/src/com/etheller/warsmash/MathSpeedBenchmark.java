@@ -1,6 +1,11 @@
 package com.etheller.warsmash;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 public class MathSpeedBenchmark {
+	private static final Logger LOGGER = LogManager.getLogger(MathSpeedBenchmark.class);
+
 	private static final int NUMBER_OF_ITERATIONS = 100000000;
 
 	public static void main(final String[] args) {
@@ -36,8 +41,8 @@ public class MathSpeedBenchmark {
 //		}
 		sumCosineTime = clockTime2 - clockTime1;
 		sumSquareRootTime = clockTime3 - clockTime2;
-		System.out.println("Square Root: " + sumCosineTime);
-		System.out.println("Cosine: " + sumSquareRootTime);
+		LOGGER.info("Square Root: " + sumCosineTime);
+		LOGGER.info("Cosine: " + sumSquareRootTime);
 	}
 
 	static float getRandomFloat(final float min, final float max) {

@@ -20,6 +20,9 @@
  */
 
 package io.nayuki.flac.app;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.File;
 import java.io.IOException;
@@ -94,13 +97,15 @@ import io.nayuki.flac.decode.SeekableFileFlacInput;
  *Mid-side   : ****************************** (708)</pre>
  */
 public final class ShowFlacFileStats {
+	private static final Logger LOGGER = LogManager.getLogger(ShowFlacFileStats.class);
+
 	
 	/*---- Main application function ----*/
 	
 	public static void main(String[] args) throws IOException {
 		// Handle command line arguments
 		if (args.length != 1) {
-			System.err.println("Usage: java ShowFlacFileStats InFile.flac");
+			LOGGER.error("Usage: java ShowFlacFileStats InFile.flac");
 			System.exit(1);
 			return;
 		}
@@ -250,8 +255,8 @@ public final class ShowFlacFileStats {
 			throw new IllegalArgumentException();
 		
 		final int maxBarWidth = 100;
-		System.out.printf("==================== %s ====================%n", heading);
-		System.out.println();
+		LOGGER.info(String.format("==================== %s ====================%n", heading));
+		LOGGER.info("");
 		
 		int maxLabelLen = 0;
 		for (String s : labels)
@@ -267,11 +272,11 @@ public final class ShowFlacFileStats {
 			double value = values.get(i);
 			int barWidth = (int)Math.round(value / maxValue * maxBarWidth);
 			String bar = new String(new char[barWidth]).replace((char)0, '*');
-			System.out.printf("%s%s: %s (%s)%n", label, spaces.substring(label.length()),
-				bar, (long)value == value ? Long.toString((long)value) : Double.toString(value));
+			LOGGER.info(String.format("%s%s: %s (%s)%n", label, spaces.substring(label.length()),
+				bar, (long)value == value ? Long.toString((long)value) : Double.toString(value)));
 		}
-		System.out.println();
-		System.out.println();
+		LOGGER.info("");
+		LOGGER.info("");
 	}
 	
 }

@@ -1,4 +1,7 @@
 package com.etheller.warsmash.units.custom;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -30,6 +33,8 @@ import com.google.common.io.LittleEndianDataOutputStream;
  *
  */
 public final class War3ObjectDataChangeset {
+	private static final Logger LOGGER = LogManager.getLogger(War3ObjectDataChangeset.class);
+
 	public static final int VAR_TYPE_INT = 0;
 	public static final int VAR_TYPE_REAL = 1;
 	public static final int VAR_TYPE_UNREAL = 2;
@@ -518,7 +523,7 @@ public final class War3ObjectDataChangeset {
 			if ((ccount == 0) && isOriginal) {
 				// throw new IOException("we seem to have reached the end of the stream and get
 				// zeroes");
-				System.err.println("we seem to have reached the end of the stream and get zeroes");
+				LOGGER.error("we seem to have reached the end of the stream and get zeroes");
 			}
 			if (isOriginal) {
 				debugprint("StandardUnit \"" + origid + "\" " + ccount + " {");

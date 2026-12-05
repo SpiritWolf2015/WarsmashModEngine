@@ -1,10 +1,15 @@
 package com.etheller.warsmash.viewer5;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Emitter<MODEL_INSTANCE extends ModelInstance, EMITTED_OBJECT extends EmittedObject<MODEL_INSTANCE, ? extends Emitter<MODEL_INSTANCE, EMITTED_OBJECT>>>
 		implements UpdatableObject {
+	private static final Logger LOGGER = LogManager.getLogger(Emitter.class);
+
 
 	public final MODEL_INSTANCE instance;
 	public final List<EMITTED_OBJECT> objects;
@@ -58,7 +63,7 @@ public abstract class Emitter<MODEL_INSTANCE extends ModelInstance, EMITTED_OBJE
 
 		final EMITTED_OBJECT otherObject = this.objects.get(this.alive);
 		if (object.index == -1) {
-			System.err.println("bad");
+			LOGGER.error("bad");
 		}
 		this.objects.set(object.index, otherObject);
 		this.objects.set(this.alive, object);

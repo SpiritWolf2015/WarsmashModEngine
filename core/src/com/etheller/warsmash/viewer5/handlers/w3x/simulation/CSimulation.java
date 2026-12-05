@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.awt.geom.Point2D;
 import java.awt.image.BufferedImage;
@@ -85,6 +88,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.TextTagConfigT
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.command.CommandErrorListener;
 
 public class CSimulation implements CPlayerAPI, CFogMaskSettings {
+	private static final Logger LOGGER = LogManager.getLogger(CSimulation.class);
+
 	private final CAbilityData abilityData;
 	private final CUnitData unitData;
 	private final CDestructableData destructableData;
@@ -906,7 +911,7 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 
 	public RemovableTriggerEvent registerGameEvent(final GlobalScope globalScope, final Trigger trigger,
 			final JassGameEventsWar3 gameEvent) {
-		System.err.println("Game event not yet implemented: " + gameEvent);
+		LOGGER.error("Game event not yet implemented: " + gameEvent);
 		return new RemovableTriggerEvent(trigger) {
 			@Override
 			public void remove() {
@@ -1080,12 +1085,12 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 	}
 
 	public void setAllItemTypeSlots(final int slots) {
-		System.err.println(
+		LOGGER.error(
 				"Ignoring call to set all item type slots to: " + slots + " (marketplace is not yet implemented)");
 	}
 
 	public void setAllUnitTypeSlots(final int slots) {
-		System.err.println(
+		LOGGER.error(
 				"Ignoring call to set all unit type slots to: " + slots + " (marketplace is not yet implemented)");
 	}
 

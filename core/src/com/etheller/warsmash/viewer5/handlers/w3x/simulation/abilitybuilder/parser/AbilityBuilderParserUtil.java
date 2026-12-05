@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.parser;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -9,6 +12,8 @@ import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 
 public class AbilityBuilderParserUtil {
+	private static final Logger LOGGER = LogManager.getLogger(AbilityBuilderParserUtil.class);
+
 	public static void loadAbilityBuilderFiles(final AbilityBuilderFileListener listener) {
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		try {
@@ -21,7 +26,7 @@ public class AbilityBuilderParserUtil {
 			}
 		}
 		catch (final Exception e) {
-			e.printStackTrace();
+			LOGGER.catching(e);
 		}
 	}
 
@@ -43,12 +48,12 @@ public class AbilityBuilderParserUtil {
 			}
 		}
 		catch (final JsonParseException e) {
-			System.err.println("Failed to load Ability Builder config file: " + abilityBehaviorFile.getName());
-			e.printStackTrace();
+			LOGGER.error("Failed to load Ability Builder config file: " + abilityBehaviorFile.getName());
+			LOGGER.catching(e);
 		}
 		catch (final IllegalArgumentException e) {
-			System.err.println("Failed to load Ability Builder config file: " + abilityBehaviorFile.getName());
-			e.printStackTrace();
+			LOGGER.error("Failed to load Ability Builder config file: " + abilityBehaviorFile.getName());
+			LOGGER.catching(e);
 		}
 	}
 

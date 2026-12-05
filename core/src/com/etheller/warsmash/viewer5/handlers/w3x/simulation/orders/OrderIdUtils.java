@@ -1,10 +1,15 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.lang.reflect.Field;
 import java.util.HashMap;
 import java.util.Map;
 
 public class OrderIdUtils {
+	private static final Logger LOGGER = LogManager.getLogger(OrderIdUtils.class);
+
 	private static Map<Integer, String> orderIdToString = new HashMap<>();
 	private static Map<String, Integer> stringToOrderId = new HashMap<>();
 
@@ -20,10 +25,10 @@ public class OrderIdUtils {
 				}
 			}
 			catch (final IllegalArgumentException e) {
-				e.printStackTrace();
+				LOGGER.catching(e);
 			}
 			catch (final IllegalAccessException e) {
-				e.printStackTrace();
+				LOGGER.catching(e);
 			}
 		}
 	}

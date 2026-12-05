@@ -1,4 +1,7 @@
 package com.etheller.warsmash;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -32,6 +35,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.camera.CameraRates;
 import com.etheller.warsmash.viewer5.handlers.w3x.camera.GameCameraManager;
 
 public class WarsmashGdxTerrainEditor extends ApplicationAdapter implements InputProcessor {
+	private static final Logger LOGGER = LogManager.getLogger(WarsmashGdxTerrainEditor.class);
+
 	public static final boolean ENABLE_AUDIO = true;
 	private War3MapViewer viewer;
 	private final Rectangle tempRect = new Rectangle();
@@ -84,7 +89,7 @@ public class WarsmashGdxTerrainEditor extends ApplicationAdapter implements Inpu
 
 		this.cameraManager.setupCamera(this.viewer.worldScene);
 
-		System.out.println("Loaded");
+		LOGGER.info("Loaded");
 		this.previewScene = this.viewer.addSimpleScene();
 
 		try {
@@ -107,7 +112,7 @@ public class WarsmashGdxTerrainEditor extends ApplicationAdapter implements Inpu
 		Gdx.gl30.glBindVertexArray(WarsmashGdxGame.VAO);
 
 		final String renderer = Gdx.gl.glGetString(GL20.GL_RENDERER);
-		System.err.println("Renderer: " + renderer);
+		LOGGER.error("Renderer: " + renderer);
 
 		Gdx.gl30.glClearColor(0.0f, 0.0f, 0.0f, 1); // TODO remove white background
 		Gdx.gl30.glEnable(GL30.GL_SCISSOR_TEST);

@@ -1,4 +1,7 @@
 package com.etheller.warsmash;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.InputStream;
 import java.nio.ByteBuffer;
@@ -55,6 +58,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.MenuUI;
 
 public class WarsmashGdxMenuScreen implements InputProcessor, Screen, SingleModelScreen {
+	private static final Logger LOGGER = LogManager.getLogger(WarsmashGdxMenuScreen.class);
+
 	private static final String MAPS_DOWNLOAD_DEFAULT = "Maps/Download";
 	private static final boolean ENABLE_AUDIO = true;
 	private DataSource codebase;
@@ -96,7 +101,7 @@ public class WarsmashGdxMenuScreen implements InputProcessor, Screen, SingleMode
 			Gdx.gl30.glBindVertexArray(WarsmashGdxGame.VAO);
 
 			final String renderer = Gdx.gl.glGetString(GL20.GL_RENDERER);
-			System.err.println("Renderer: " + renderer);
+			LOGGER.error("Renderer: " + renderer);
 
 			this.codebase = WarsmashGdxMapScreen.parseDataSources(this.warsmashIni);
 			this.viewer = new MdxViewer(this.codebase, this.game);
@@ -176,7 +181,7 @@ public class WarsmashGdxMenuScreen implements InputProcessor, Screen, SingleMode
 //		singleModelScene(scene, "Buildings\\Undead\\Necropolis\\Necropolis.mdx", "birth");
 //		singleModelScene(scene, "Units\\Orc\\KotoBeast\\KotoBeast.mdx", "spell slam");
 
-			System.out.println("Loaded");
+			LOGGER.info("Loaded");
 			Gdx.gl30.glClearColor(0.0f, 0.0f, 0.0f, 1);
 
 			String server;

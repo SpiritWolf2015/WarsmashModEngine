@@ -1,6 +1,6 @@
 ---
 title: 开源许可与 Fork 限制
-last_updated: 2026-12-04
+last_updated: 2026-12-05
 status: complete
 ---
 
@@ -26,6 +26,14 @@ status: complete
 | GPL-2.0 | 强 copyleft | 分发衍生作品须开源，但不覆盖"仅通过网络提供服务" |
 | GPL-3.0 | 强 copyleft | GPL-2 + 专利授权、反 tivoization |
 | **AGPL-3.0** | **最强 copyleft** | GPL-3 全部条款 **+ 第 13 条：网络交互也须提供源码** |
+
+### 引入的依赖许可
+
+| 依赖 | 许可 | 说明 |
+|---|---|---|
+| log4j2（`log4j-api` / `log4j-core`） | Apache-2.0 | v0.0.2 起用于统一日志输出 |
+
+引入 Apache-2.0 依赖不改变项目自身的 AGPL-3.0 许可，也不替换任何原有版权头；分发时仍需保留其许可与版权声明，并遵守上文「分发修改版」的第 3 条逐文件核查要求。本文仍是条款与源码事实梳理，**非法律建议**。
 
 **第 13 条（`LICENSE:540-551`）是 AGPL 与 GPL 的关键区别**：
 

@@ -1,4 +1,7 @@
 package com.etheller.warsmash.networking.udp;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 import java.net.SocketAddress;
@@ -9,6 +12,8 @@ import net.warsmash.networking.udp.UdpServerListener;
 import net.warsmash.uberserver.GamingNetwork;
 
 public class UdpServerTestMain {
+	private static final Logger LOGGER = LogManager.getLogger(UdpServerTestMain.class);
+
 
 	static UdpServer warsmashGameServer;
 
@@ -20,9 +25,9 @@ public class UdpServerTestMain {
 
 				@Override
 				public void parse(final SocketAddress sourceAddress, final ByteBuffer buffer) {
-					System.out.println("Got packet from: " + sourceAddress);
+					LOGGER.info("Got packet from: " + sourceAddress);
 					while (buffer.hasRemaining()) {
-						System.out.println("Received: " + buffer.get());
+						LOGGER.info("Received: " + buffer.get());
 					}
 					try {
 						this.sendBuffer.clear();
@@ -31,14 +36,14 @@ public class UdpServerTestMain {
 						warsmashGameServer.send(sourceAddress, this.sendBuffer);
 					}
 					catch (final IOException e) {
-						e.printStackTrace();
+						LOGGER.catching(e);
 					}
 				}
 			});
 			new Thread(warsmashGameServer).start();
 		}
 		catch (final IOException e) {
-			e.printStackTrace();
+			LOGGER.catching(e);
 		}
 	}
 

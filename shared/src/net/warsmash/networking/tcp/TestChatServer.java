@@ -1,4 +1,7 @@
 package net.warsmash.networking.tcp;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.net.SocketAddress;
 import java.nio.ByteBuffer;
@@ -14,6 +17,8 @@ import net.warsmash.nio.channels.tcp.TCPClientParser;
 import net.warsmash.nio.util.ExceptionListener;
 
 public class TestChatServer {
+	private static final Logger LOGGER = LogManager.getLogger(TestChatServer.class);
+
 	private static final int PORT = 8989;
 
 	public static void main(final String[] args) {
@@ -23,7 +28,7 @@ public class TestChatServer {
 			@Override
 			public TCPClientParser onConnect(final WritableSocketOutput writableOpenedChannel,
 					final SocketAddress remoteAddress) {
-				System.out.println("Received connection from " + remoteAddress);
+				LOGGER.info("Received connection from " + remoteAddress);
 				outputs.add(writableOpenedChannel);
 				return new TCPClientParser() {
 					@Override
@@ -43,7 +48,7 @@ public class TestChatServer {
 							output.write(
 									ByteBuffer.wrap((remoteAddress.toString() + " has left the chat.").getBytes()));
 						}
-						System.out.println("Disconnected from " + remoteAddress);
+						LOGGER.info("Disconnected from " + remoteAddress);
 					}
 				};
 			}

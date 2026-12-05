@@ -1,4 +1,7 @@
 package com.etheller.warsmash.networking.uberserver;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.net.InetSocketAddress;
 import java.nio.ByteBuffer;
@@ -18,6 +21,8 @@ import net.warsmash.uberserver.LobbyPlayerType;
 import net.warsmash.uberserver.TCPGamingNetworkServerToClientParser;
 
 public class GamingNetworkConnectionImpl implements GamingNetworkConnection {
+	private static final Logger LOGGER = LogManager.getLogger(GamingNetworkConnectionImpl.class);
+
 	private WritableOutput tcpChannel = null;
 	private final SelectableChannelOpener selectableChannelOpener;
 	private Thread networkThread;
@@ -61,8 +66,8 @@ public class GamingNetworkConnectionImpl implements GamingNetworkConnection {
 					}
 				}
 				catch (final Exception exc) {
-					System.err.println("GamingNetworkConnectionImpl network thread terminating due to exception:");
-					exc.printStackTrace();
+					LOGGER.error("GamingNetworkConnectionImpl network thread terminating due to exception:");
+					LOGGER.catching(exc);
 					stop();
 				}
 			}
@@ -192,7 +197,7 @@ public class GamingNetworkConnectionImpl implements GamingNetworkConnection {
 			return true;
 		}
 		catch (final Exception exc) {
-			exc.printStackTrace();
+			LOGGER.catching(exc);
 		}
 		return false;
 	}

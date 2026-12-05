@@ -1,4 +1,7 @@
 package com.etheller.warsmash.parsers.fdf;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -14,6 +17,8 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxModel;
 import com.hiveworkshop.rms.parsers.mdlx.util.MdxUtils;
 
 public class ModelExport {
+	private static final Logger LOGGER = LogManager.getLogger(ModelExport.class);
+
 
 	public static void main(final String[] args) {
 
@@ -31,7 +36,7 @@ public class ModelExport {
 			}
 		}
 		catch (final IOException e) {
-			e.printStackTrace();
+			LOGGER.catching(e);
 		}
 	}
 

@@ -1,4 +1,7 @@
 package com.etheller.warsmash;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -11,6 +14,8 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.GL30;
 
 public class WarsmashTestGame3 extends ApplicationAdapter {
+	private static final Logger LOGGER = LogManager.getLogger(WarsmashTestGame3.class);
+
 	private int VBO;
 	private int VAO;
 
@@ -65,7 +70,7 @@ public class WarsmashTestGame3 extends ApplicationAdapter {
 		int success = temp.get(0);
 		if (success == 0) {
 			final String infoLog = Gdx.gl30.glGetShaderInfoLog(vertexShader);
-			System.err.println(infoLog);
+			LOGGER.error(infoLog);
 			throw new IllegalStateException("bad vertex shader");
 		}
 
@@ -78,7 +83,7 @@ public class WarsmashTestGame3 extends ApplicationAdapter {
 		success = temp.get(0);
 		if (success == 0) {
 			final String infoLog = Gdx.gl30.glGetShaderInfoLog(fragmentShader);
-			System.err.println(infoLog);
+			LOGGER.error(infoLog);
 			throw new IllegalStateException("bad fragment shader");
 		}
 
@@ -93,7 +98,7 @@ public class WarsmashTestGame3 extends ApplicationAdapter {
 		success = temp.get(0);
 		if (success == 0) {
 			final String infoLog = Gdx.gl30.glGetProgramInfoLog(this.shaderProgram);
-			System.err.println(infoLog);
+			LOGGER.error(infoLog);
 			throw new IllegalStateException("bad program");
 		}
 

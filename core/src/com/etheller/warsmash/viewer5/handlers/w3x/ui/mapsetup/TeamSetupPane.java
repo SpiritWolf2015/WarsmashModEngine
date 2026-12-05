@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.ui.mapsetup;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,6 +26,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.config.War3MapConfi
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CMapControl;
 
 public class TeamSetupPane {
+	private static final Logger LOGGER = LogManager.getLogger(TeamSetupPane.class);
+
 	private final List<PlayerSlotPane> playerSlots = new ArrayList<>();
 	private final List<GlueTextButtonFrame> forceLabels = new ArrayList<>();
 	private final IntMap<PlayerSlotPane> mapSlotToPlayerSlot = new IntMap<>();
@@ -131,7 +136,7 @@ public class TeamSetupPane {
 					mapInfo.hasFlag(War3MapW3iFlags.FIXED_PLAYER_SETTINGS_FOR_CUSTOM_FORCES));
 		}
 		else {
-			System.err.println("notifyPlayerDataUpdated: doing nothing because there was no slot: " + mapPlayerSlot);
+			LOGGER.error("notifyPlayerDataUpdated: doing nothing because there was no slot: " + mapPlayerSlot);
 		}
 	}
 

@@ -1,4 +1,7 @@
 package com.etheller.warsmash.parsers.fdf.frames;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.EnumMap;
 
@@ -12,6 +15,8 @@ import com.etheller.warsmash.parsers.fdf.datamodel.AnchorDefinition;
 import com.etheller.warsmash.parsers.fdf.datamodel.FramePoint;
 
 public abstract class AbstractRenderableFrame implements UIFrame {
+	private static final Logger LOGGER = LogManager.getLogger(AbstractRenderableFrame.class);
+
 	private static final FramePoint[] LEFT_ANCHOR_PRIORITY = { FramePoint.LEFT, FramePoint.TOPLEFT,
 			FramePoint.BOTTOMLEFT };
 	private static final FramePoint[] RIGHT_ANCHOR_PRIORITY = { FramePoint.RIGHT, FramePoint.TOPRIGHT,
@@ -320,7 +325,7 @@ public abstract class AbstractRenderableFrame implements UIFrame {
 			}
 		}
 		if (DEBUG_LOG) {
-			System.out.println(getClass().getSimpleName() + ":" + this.name + ":" + hashCode()
+			LOGGER.info(getClass().getSimpleName() + ":" + this.name + ":" + hashCode()
 					+ " finishing position bounds: " + this.renderBounds);
 		}
 		innerPositionBounds(gameUI, viewport);

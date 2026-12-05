@@ -1,4 +1,7 @@
 package net.warsmash.map;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.File;
 import java.io.IOException;
@@ -8,6 +11,8 @@ import java.nio.file.StandardOpenOption;
 import java.util.zip.CRC32C;
 
 public class NetMapDownloader {
+	private static final Logger LOGGER = LogManager.getLogger(NetMapDownloader.class);
+
 	private final File mapFilePath;
 	private FileChannel mapDataFileChannel;
 	private int nextSequenceNumber = -1;
@@ -29,7 +34,7 @@ public class NetMapDownloader {
 		try {
 			if ((this.nextSequenceNumber != -1) && (this.nextSequenceNumber != sequenceNumber)) {
 				this.sequenceNumberingOK = false;
-				System.err.println(
+				LOGGER.error(
 						"Out of sequence map data: Expected " + this.nextSequenceNumber + ", got " + sequenceNumber);
 			}
 			this.mapDataFileChannel.write(data);
@@ -43,7 +48,7 @@ public class NetMapDownloader {
 	public long finish(int sequenceNumber) {
 		if ((this.nextSequenceNumber != -1) && (this.nextSequenceNumber != sequenceNumber)) {
 			this.sequenceNumberingOK = false;
-			System.err.println(
+			LOGGER.error(
 					"Out of sequence map data: Expected " + this.nextSequenceNumber + ", got " + sequenceNumber);
 		}
 		try {

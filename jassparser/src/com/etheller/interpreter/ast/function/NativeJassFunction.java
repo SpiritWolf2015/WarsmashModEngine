@@ -1,4 +1,7 @@
 package com.etheller.interpreter.ast.function;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.List;
 
@@ -10,6 +13,8 @@ import com.etheller.interpreter.ast.value.JassValue;
 import com.etheller.interpreter.ast.value.visitor.JassTypeGettingValueVisitor;
 
 public class NativeJassFunction {
+	private static final Logger LOGGER = LogManager.getLogger(NativeJassFunction.class);
+
 	private final List<JassParameter> parameters;
 	private final JassType returnType;
 	private final String name;
@@ -50,12 +55,12 @@ public class NativeJassFunction {
 			final JassValue argument = arguments.get(i);
 			if (!parameter.matchesType(argument)) {
 				if ((parameter == null) || (argument == null)) {
-					System.err.println(
+					LOGGER.error(
 							"We called some Jass function with incorrect argument types, and the types were null!!!");
-					System.err.println("This is a temporary hack for tests and showcase programming solutions");
+					LOGGER.error("This is a temporary hack for tests and showcase programming solutions");
 					return null;
 				}
-				System.err.println(
+				LOGGER.error(
 						parameter.getType() + " != " + argument.visit(JassTypeGettingValueVisitor.getInstance()));
 				throw new JassException(globalScope,
 						"Invalid type " + argument.visit(JassTypeGettingValueVisitor.getInstance()).getName()
@@ -71,7 +76,7 @@ public class NativeJassFunction {
 
 	private boolean checkNativeExists() {
 		if (this.implementation == null) {
-			System.err.println(
+			LOGGER.error(
 					"Call to native function that was declared but had no native implementation: " + this.name);
 			return false;
 //			throw new UnsupportedOperationException(

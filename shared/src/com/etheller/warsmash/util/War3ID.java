@@ -1,6 +1,11 @@
 package com.etheller.warsmash.util;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 public final class War3ID implements Comparable<War3ID> {
+	private static final Logger LOGGER = LogManager.getLogger(War3ID.class);
+
 	public static final War3ID NONE = new War3ID(0);
 	private final int value;
 
@@ -14,7 +19,7 @@ public final class War3ID implements Comparable<War3ID> {
 
 	public static War3ID fromString(String idString) {
 		if (idString.length() == 3) {
-			System.err.println(
+			LOGGER.error(
 					"Loaded custom data for the ability CURSE whose MetaData field, 'Crs', is the only 3 letter War3ID in the game. This might cause unexpected errors, so watch your % chance to miss in custom curse abilities carefully.");
 			idString += '\0';
 		}

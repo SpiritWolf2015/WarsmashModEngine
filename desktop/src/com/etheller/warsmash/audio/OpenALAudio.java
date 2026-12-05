@@ -15,6 +15,9 @@
  ******************************************************************************/
 
 package com.etheller.warsmash.audio;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import static org.lwjgl.openal.AL10.AL_BUFFER;
 import static org.lwjgl.openal.AL10.AL_NO_ERROR;
@@ -56,6 +59,8 @@ import com.badlogic.gdx.utils.ObjectMap;
 
 /** @author Nathan Sweet */
 public class OpenALAudio implements Audio {
+	private static final Logger LOGGER = LogManager.getLogger(OpenALAudio.class);
+
 	private final int deviceBufferSize;
 	private final int deviceBufferCount;
 	private IntArray idleSources, allSources;
@@ -92,7 +97,7 @@ public class OpenALAudio implements Audio {
 		}
 		catch (final LWJGLException ex) {
 			this.noDevice = true;
-			ex.printStackTrace();
+			LOGGER.catching(ex);
 			return;
 		}
 

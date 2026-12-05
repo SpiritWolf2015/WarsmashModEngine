@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.mdx;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -34,6 +37,8 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxTexture.WrapMode;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxTextureAnimation;
 
 public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
+	private static final Logger LOGGER = LogManager.getLogger(MdxModel.class);
+
 	public boolean reforged = false;
 	public boolean hd = false;
 	public SolverParams solverParams = new SolverParams();
@@ -93,7 +98,7 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 			parser = (MdlxModel) bufferOrParser;
 		}
 		else {
-			System.err.println("Wasting memory with conversion from InputStream to buffer in MdxModel");
+			LOGGER.error("Wasting memory with conversion from InputStream to buffer in MdxModel");
 			parser = new MdlxModel(ByteBuffer.wrap(IOUtils.toByteArray((InputStream) bufferOrParser)));
 		}
 
@@ -299,7 +304,7 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 			setupHierarchy(-1);
 		}
 		catch (final StackOverflowError e) {
-			System.out.println("bah");
+			LOGGER.info("bah");
 		}
 
 		// Keep a sorted array.
@@ -337,7 +342,7 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 
 	@Override
 	protected void error(final Exception e) {
-		e.printStackTrace();
+		LOGGER.catching(e);
 	}
 
 	// TODO typing

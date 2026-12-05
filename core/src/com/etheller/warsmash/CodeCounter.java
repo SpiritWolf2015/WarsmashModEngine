@@ -1,14 +1,19 @@
 package com.etheller.warsmash;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 
 public class CodeCounter {
+	private static final Logger LOGGER = LogManager.getLogger(CodeCounter.class);
+
 
 	public static void main(final String[] args) {
 		final int sourceLines = countFile(new File("src/com/etheller"));
-		System.out.println(sourceLines);
+		LOGGER.info(sourceLines);
 	}
 
 	public static int countFile(final File file) {
@@ -26,7 +31,7 @@ public class CodeCounter {
 				}
 			}
 			catch (final IOException e) {
-				e.printStackTrace();
+				LOGGER.catching(e);
 			}
 			return 0;
 		}

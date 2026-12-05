@@ -1,4 +1,7 @@
 package com.etheller.warsmash;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -20,6 +23,8 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxGeoset;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxModel;
 
 public class WarsmashTestGameAttributes2 extends ApplicationAdapter {
+	private static final Logger LOGGER = LogManager.getLogger(WarsmashTestGameAttributes2.class);
+
 	private int arrayBuffer;
 	private int elementBuffer;
 	private int VAO;
@@ -60,7 +65,7 @@ public class WarsmashTestGameAttributes2 extends ApplicationAdapter {
 
 		this.arrayBuffer = Gdx.gl.glGenBuffer();
 		this.elementBuffer = Gdx.gl.glGenBuffer();
-		System.out.println("arrayBuffer: " + this.arrayBuffer + ", elementBuffer: " + this.elementBuffer);
+		LOGGER.info("arrayBuffer: " + this.arrayBuffer + ", elementBuffer: " + this.elementBuffer);
 
 		Gdx.gl.glBindBuffer(GL20.GL_ARRAY_BUFFER, this.arrayBuffer);
 
@@ -127,7 +132,7 @@ public class WarsmashTestGameAttributes2 extends ApplicationAdapter {
 		Gdx.gl.glBufferData(GL20.GL_ELEMENT_ARRAY_BUFFER, 3 * 2, null, GL20.GL_STATIC_DRAW);
 
 		final int glGetError = Gdx.gl.glGetError();
-		System.out.println(glGetError);
+		LOGGER.info(glGetError);
 	}
 
 	@Override

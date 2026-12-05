@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.awt.image.BufferedImage;
 import java.nio.ByteBuffer;
@@ -20,6 +23,8 @@ import com.etheller.warsmash.viewer5.handlers.ResourceHandler;
  * therefore it should work here as well.
  */
 public abstract class RawOpenGLTextureResource extends Texture {
+	private static final Logger LOGGER = LogManager.getLogger(RawOpenGLTextureResource.class);
+
 	private static final int BYTES_PER_PIXEL = 4;
 	private final int target;
 	protected int handle;
@@ -44,7 +49,7 @@ public abstract class RawOpenGLTextureResource extends Texture {
 
 	@Override
 	protected void error(final Exception e) {
-		e.printStackTrace();
+		LOGGER.catching(e);
 	}
 
 	@Override

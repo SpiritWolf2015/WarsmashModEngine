@@ -1,4 +1,7 @@
 package com.hiveworkshop.blizzard.casc.trash;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.Closeable;
 import java.io.EOFException;
@@ -22,6 +25,8 @@ import com.hiveworkshop.blizzard.casc.nio.MalformedCASCStructureException;
 import com.hiveworkshop.lang.Hex;
 
 public class LocalDataFiles implements Closeable {
+	private static final Logger LOGGER = LogManager.getLogger(LocalDataFiles.class);
+
 	private static final int FRAGMENTATION_SIZE_BITS = 30;
 
 	private static final int FILE_ENTRY_HEADER_SIZE = 30;
@@ -37,7 +42,7 @@ public class LocalDataFiles implements Closeable {
 	public void mountDataFiles(final Path dataPath) throws IOException {
 		try (final DirectoryStream<Path> dataFileIterator = Files.newDirectoryStream(dataPath, "data.*")) {
 			for (final Path dataFile : dataFileIterator) {
-				System.out.println(dataFile);
+				LOGGER.info(dataFile);
 				final String fileName = dataFile.getFileName().toString();
 				final int number = Integer.parseInt(fileName.substring(5, 8));
 				dataFiles.put(number, FileChannel.open(dataFile, StandardOpenOption.READ));

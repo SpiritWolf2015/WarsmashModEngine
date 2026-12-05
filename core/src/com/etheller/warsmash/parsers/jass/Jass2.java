@@ -1,4 +1,7 @@
 package com.etheller.warsmash.parsers.jass;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -254,6 +257,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.ui.dialog.CScriptDialogButton;
 import net.warsmash.parsers.jass.SmashJassParser;
 
 public class Jass2 {
+	private static final Logger LOGGER = LogManager.getLogger(Jass2.class);
+
 	public static final boolean REPORT_SYNTAX_ERRORS = true;
 
 	public static CommonEnvironment loadCommon(final DataSource dataSource, final Viewport uiViewport,
@@ -286,7 +291,7 @@ public class Jass2 {
 							readJassFile(dataSource, jassProgramVisitor, realPath);
 						}
 						catch (final Exception e) {
-							e.printStackTrace();
+							LOGGER.catching(e);
 							JassLog.report(e);
 						}
 					}
@@ -317,7 +322,7 @@ public class Jass2 {
 			}
 		}
 		catch (final Exception e) {
-			e.printStackTrace();
+			LOGGER.catching(e);
 			JassLog.report(e);
 		}
 	}
@@ -352,7 +357,7 @@ public class Jass2 {
 							readJassFile(dataSource, jassProgramVisitor, realPath);
 						}
 						catch (final Exception e) {
-							e.printStackTrace();
+							LOGGER.catching(e);
 							JassLog.report(e);
 						}
 					}
@@ -387,7 +392,7 @@ public class Jass2 {
 				}
 			}
 			catch (final Exception e) {
-				e.printStackTrace();
+				LOGGER.catching(e);
 			}
 		}
 		try {
@@ -425,7 +430,7 @@ public class Jass2 {
 			jassProgramVisitor.getJassNativeManager().createNative("LogError",
 					(arguments, globalScope, triggerScope) -> {
 						final String stringValue = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						System.err.println(stringValue);
+						LOGGER.error(stringValue);
 						return null;
 					});
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertFramePointType",
@@ -886,7 +891,7 @@ public class Jass2 {
 					(arguments, globalScope, triggerScope) -> {
 						final List<CUnit> group = arguments.get(0)
 								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						System.err.println(
+						LOGGER.error(
 								"DestroyGroup called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
 						return null;
 					});
@@ -1537,7 +1542,7 @@ public class Jass2 {
 					(arguments, globalScope, triggerScope) -> {
 						final List<CPlayerJass> force = arguments.get(0)
 								.visit(ObjectJassValueVisitor.<List<CPlayerJass>>getInstance());
-						System.err.println(
+						LOGGER.error(
 								"DestroyForce called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
 						return null;
 					});
@@ -1681,7 +1686,7 @@ public class Jass2 {
 			jassProgramVisitor.getJassNativeManager().createNative("RemoveRect",
 					(arguments, globalScope, triggerScope) -> {
 						final Rectangle rect = arguments.get(0).visit(ObjectJassValueVisitor.<Rectangle>getInstance());
-						System.err.println(
+						LOGGER.error(
 								"RemoveRect called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
 						return null;
 					});
@@ -1842,7 +1847,7 @@ public class Jass2 {
 					(arguments, globalScope, triggerScope) -> {
 						final AbilityPointTarget whichLocation = arguments.get(0)
 								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
-						System.err.println(
+						LOGGER.error(
 								"RemoveRect called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
 						return null;
 					});
@@ -2291,10 +2296,10 @@ public class Jass2 {
 			jassProgramVisitor.getJassNativeManager().createNative("NewSoundEnvironment",
 					(arguments, globalScope, triggerScope) -> {
 						final String environmentName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						System.err.println("#########");
-						System.err.println("# Engine requested sound environment: " + environmentName);
-						System.err.println("# I don't know how to do that on LibGDX, so for now, I do nothing!");
-						System.err.println("#########");
+						LOGGER.error("#########");
+						LOGGER.error("# Engine requested sound environment: " + environmentName);
+						LOGGER.error("# I don't know how to do that on LibGDX, so for now, I do nothing!");
+						LOGGER.error("#########");
 						return null;
 					});
 			jassProgramVisitor.getJassNativeManager().createNative("CreateMIDISound",
@@ -3060,7 +3065,7 @@ public class Jass2 {
 							whichUnit.setUnitState(CommonEnvironment.this.simulation, whichUnitState, value);
 						}
 						else {
-							System.err.println("got SetUnitState(null," + whichUnitState + "," + value
+							LOGGER.error("got SetUnitState(null," + whichUnitState + "," + value
 									+ ")  call (skipping because unit is null)");
 						}
 						return null;
@@ -4108,8 +4113,8 @@ public class Jass2 {
 									war3MapViewer.solverParams);
 						}
 						catch (final Exception exc) {
-							System.err.println("Preload(\"" + filename + "\") failed!");
-							exc.printStackTrace();
+							LOGGER.error("Preload(\"" + filename + "\") failed!");
+							LOGGER.catching(exc);
 						}
 					}
 					return null;
@@ -4634,7 +4639,7 @@ public class Jass2 {
 						final CAbilityType<?> abilityTypeTmp = CommonEnvironment.this.simulation.getAbilityData()
 								.getAbilityType(rawcode);
 						if (abilityTypeTmp == null) {
-							System.err.println(
+							LOGGER.error(
 									"UnitAddAbility: The requested ability has not been programmed yet: " + rawcode);
 							return BooleanJassValue.FALSE;
 						}
@@ -4960,7 +4965,7 @@ public class Jass2 {
 						final float duration = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
 						final String message = CommonEnvironment.this.gameUI
 								.getTrigStr(arguments.get(4).visit(StringJassValueVisitor.getInstance()));
-						System.err.println("DisplayTimedTextToPlayer: " + message.replace("\\n", "\n"));
+						LOGGER.error("DisplayTimedTextToPlayer: " + message.replace("\\n", "\n"));
 						if (whichPlayer == CommonEnvironment.this.simulation
 								.getPlayer(war3MapViewer.getLocalPlayerIndex())) {
 							meleeUI.displayTimedText(x, y, duration, message);
@@ -6386,7 +6391,7 @@ public class Jass2 {
 					(arguments, globalScope, triggerScope) -> {
 						final TriggerIntegerExpression boolexpr = nullable(arguments, 0,
 								ObjectJassValueVisitor.getInstance());
-						System.err.println(
+						LOGGER.error(
 								"DestroyIntExpr called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
 						return null;
 					});
@@ -9206,9 +9211,9 @@ public class Jass2 {
 				this.jassProgramVisitor.getGlobals().queueThread(abilitiesThread);
 			}
 			catch (final Exception exc) {
-				new JassException(this.jassProgramVisitor.getGlobals(),
+				LOGGER.catching(new JassException(this.jassProgramVisitor.getGlobals(),
 						"Exception on Line " + this.jassProgramVisitor.getGlobals().getLineNumber(), exc)
-						.printStackTrace();
+						);
 			}
 			try {
 				final JassThread mainThread = this.jassProgramVisitor.getGlobals().createThread("main",
@@ -9480,7 +9485,7 @@ public class Jass2 {
 				(arguments, globalScope, triggerScope) -> {
 					final String funcName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
 					final Integer functionByName = globalScope.getUserFunctionInstructionPtr(funcName);
-					System.out.println("ExecuteFunc (\"" + funcName + "\")");
+					LOGGER.info("ExecuteFunc (\"" + funcName + "\")");
 					if (functionByName != null) {
 						// TODO below TriggerExecutionScope.EMPTY is probably not correct
 						globalScope.queueThread(globalScope.createThread(functionByName, TriggerExecutionScope.EMPTY));
@@ -9519,7 +9524,7 @@ public class Jass2 {
 				(arguments, globalScope, triggerScope) -> {
 					final BoolExprCondition condition = arguments.get(0)
 							.visit(ObjectJassValueVisitor.<BoolExprCondition>getInstance());
-					System.err.println(
+					LOGGER.error(
 							"DestroyCondition called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
 					return null;
 				});
@@ -9531,7 +9536,7 @@ public class Jass2 {
 				(arguments, globalScope, triggerScope) -> {
 					final BoolExprFilter filter = nullable(arguments, 0,
 							ObjectJassValueVisitor.<BoolExprFilter>getInstance());
-					System.err.println(
+					LOGGER.error(
 							"DestroyFilter called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
 					return null;
 				});
@@ -9539,7 +9544,7 @@ public class Jass2 {
 				(arguments, globalScope, triggerScope) -> {
 					final TriggerBooleanExpression boolexpr = nullable(arguments, 0,
 							ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-					System.err.println(
+					LOGGER.error(
 							"DestroyBoolExpr called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
 					return null;
 				});
@@ -9624,7 +9629,7 @@ public class Jass2 {
 			jassProgramVisitor.initialize();
 		}
 		catch (final Exception e) {
-			e.printStackTrace();
+			LOGGER.catching(e);
 			JassLog.report(e);
 		}
 		final Integer loadedPtr = jassProgramVisitor.getGlobals().getUserFunctionInstructionPtr(mainFunction);
@@ -10512,7 +10517,7 @@ public class Jass2 {
 					// TODO this might be wrong, or a subset of the needed return values
 					final String decoratedString = gameUI.getTemplates().getDecoratedString(key);
 					if (key.equals(decoratedString)) {
-						System.err.println("GetLocalizedString: NOT FOUND: " + key);
+						LOGGER.error("GetLocalizedString: NOT FOUND: " + key);
 					}
 					return new StringJassValue(decoratedString);
 				});
@@ -10522,7 +10527,7 @@ public class Jass2 {
 					// TODO this might be wrong, or a subset of the needed return values
 					final String decoratedString = gameUI.getTemplates().getDecoratedString(key);
 					if (key.equals(decoratedString)) {
-						System.err.println("GetLocalizedHotkey: NOT FOUND: " + key);
+						LOGGER.error("GetLocalizedHotkey: NOT FOUND: " + key);
 					}
 					return IntegerJassValue.of(decoratedString.charAt(0));
 				});

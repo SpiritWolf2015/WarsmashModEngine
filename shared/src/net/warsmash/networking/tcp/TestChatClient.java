@@ -1,4 +1,7 @@
 package net.warsmash.networking.tcp;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -13,6 +16,8 @@ import net.warsmash.nio.channels.tcp.TCPClientParser;
 import net.warsmash.nio.util.ExceptionListener;
 
 public class TestChatClient {
+	private static final Logger LOGGER = LogManager.getLogger(TestChatClient.class);
+
 	private static final int PORT = 8989;
 
 	public static void main(final String[] args) {
@@ -26,12 +31,12 @@ public class TestChatClient {
 						final byte[] bs = new byte[data.remaining()];
 						data.get(bs);
 						final String message = new String(bs);
-						System.out.println(message);
+						LOGGER.info(message);
 					}
 
 					@Override
 					public void disconnected() {
-						System.out.println("TCP disconnected!");
+						LOGGER.info("TCP disconnected!");
 					}
 				}, ExceptionListener.THROW_RUNTIME, 8 * 1024 * 1024, ByteOrder.BIG_ENDIAN);
 

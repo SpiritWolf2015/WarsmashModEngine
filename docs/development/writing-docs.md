@@ -1,6 +1,6 @@
 ---
 title: 如何撰写文档
-last_updated: 2026-12-04
+last_updated: 2026-12-05
 ---
 
 # 如何撰写文档
@@ -31,10 +31,27 @@ last_updated: 2026-12-04
 7. **多语言**：镜像主树结构，一次 PR 只改一种语言。
 8. **授权**：文档与代码分别授权，见 [LICENSE](../LICENSE) 与项目根目录 `LICENSE`。
 
-## 治理（待落地）
+## 校验脚本
+
+仓库提供统一校验入口，只需 Python 标准库：
+
+```bash
+python tools/check_all.py
+```
+
+该入口聚合 `tools/checks/` 下的检查：ini 配置、协议定义与代码常量一致性、文档相对链接、第三方版权头、`.proto` 定义与引用（无 `.proto` 时跳过）。任一检查失败即非零退出，并打印出错文件与行号。改动文档后应在提交前运行；PR 上的 CI 使用同一入口，见 [贡献指南](contributing.md)。
+
+## 治理
+
+已落地：
+
+- 文档相对链接检查（`check_doc_links.py`）
+- 第三方版权头与 ini 配置校验
+
+待落地：
 
 - `CODEOWNERS` 指定 docs owner
-- CI 跑链接检查与 markdownlint
+- markdownlint
 - 定期按 `last_updated` 审计新鲜度，过时文档主动删除
 
 ## See also

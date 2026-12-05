@@ -1,4 +1,7 @@
 package com.etheller.warsmash.parsers.jass;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.InputStreamReader;
 import java.util.Arrays;
@@ -12,6 +15,8 @@ import com.etheller.warsmash.datasources.FolderDataSourceDescriptor;
 import net.warsmash.parsers.jass.SmashJassParser;
 
 public class JassTest {
+	private static final Logger LOGGER = LogManager.getLogger(JassTest.class);
+
 	public static final boolean REPORT_SYNTAX_ERRORS = true;
 
 	public static void main(final String[] args) {
@@ -31,7 +36,7 @@ public class JassTest {
 			}
 		}
 		catch (final Exception e) {
-			e.printStackTrace();
+			LOGGER.catching(e);
 		}
 
 	}

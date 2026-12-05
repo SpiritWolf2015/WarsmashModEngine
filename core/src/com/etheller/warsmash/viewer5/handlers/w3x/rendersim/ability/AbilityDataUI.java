@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
@@ -21,6 +24,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.COrderBut
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.definitions.impl.AbilityFields;
 
 public class AbilityDataUI {
+	private static final Logger LOGGER = LogManager.getLogger(AbilityDataUI.class);
+
 	// Standard ability icon fields
 	private static final String ICON_NORMAL_XY = "Buttonpos"; // replaced from 'abpx'
 	private static final String ICON_NORMAL = "Art"; // replaced from 'aart'
@@ -497,11 +502,11 @@ public class AbilityDataUI {
 					resultStr = new String(hotkeyString.getBytes(), "utf-8");
 				}
 				catch (final UnsupportedEncodingException e) {
-					e.printStackTrace();
+					LOGGER.catching(e);
 					return '\0';
 				}
 				final char result = resultStr.charAt(0);
-				System.out.println("weird hotkey: " + result);
+				LOGGER.info("weird hotkey: " + result);
 				return result;
 			}
 		}

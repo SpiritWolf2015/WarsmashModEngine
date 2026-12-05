@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.pathing;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.awt.geom.Point2D;
 import java.util.Arrays;
@@ -17,6 +20,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CWorldCollision;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CBehaviorMove;
 
 public class CPathfindingProcessor {
+	private static final Logger LOGGER = LogManager.getLogger(CPathfindingProcessor.class);
+
 	private static final Rectangle tempRect = new Rectangle();
 	private final PathingGrid pathingGrid;
 	private final CWorldCollision worldCollision;
@@ -222,7 +227,7 @@ public class CPathfindingProcessor {
 				this.totalIterations = 0;
 				this.totalJobLoops = 0;
 				job.jobStarted = true;
-				System.out.println("starting job with smoothing=" + job.allowSmoothing);
+				LOGGER.info("starting job with smoothing=" + job.allowSmoothing);
 				workIterations += 5; // setup of job predicted cost
 				job.goalX = job.goal.x;
 				job.goalY = job.goal.y;
@@ -232,7 +237,7 @@ public class CPathfindingProcessor {
 								job.ignoreIntersectionsWithThisSecondUnit, job.movementType)) {
 					job.weightForHittingWalls = 5E2f;
 				}
-				System.out.println("beginning findNaiveSlowPath for  " + job.startX + "," + job.startY + "," + job.goalX
+				LOGGER.info("beginning findNaiveSlowPath for  " + job.startX + "," + job.startY + "," + job.goalX
 						+ "," + job.goalY);
 				if ((job.startX == job.goalX) && (job.startY == job.goalY)) {
 					job.queueItem.pathFound(Collections.emptyList(), simulation);
@@ -243,12 +248,12 @@ public class CPathfindingProcessor {
 				if (isCollisionSizeBetterSuitedForCorners(job.collisionSize)) {
 					job.searchGraph = this.cornerNodes;
 					job.gridMapping = GridMapping.CORNERS;
-					System.out.println("using corners");
+					LOGGER.info("using corners");
 				}
 				else {
 					job.searchGraph = this.nodes;
 					job.gridMapping = GridMapping.CELLS;
-					System.out.println("using cells");
+					LOGGER.info("using cells");
 				}
 				final int goalCellY = job.gridMapping.getY(this.pathingGrid, job.goalY);
 				final int goalCellX = job.gridMapping.getX(this.pathingGrid, job.goalX);
@@ -389,14 +394,14 @@ public class CPathfindingProcessor {
 							}
 						}
 						if (stepsBackward > this.pathingGridCellCount) {
-							new IllegalStateException(
+							LOGGER.catching(new IllegalStateException(
 									"PATHING SYSTEM ERROR: The path finding algorithm hit an infinite cycle at or near pt: "
 											+ current.cameFrom.point
 											+ ".\nThis means the A* search algorithm heuristic 'admissable' constraint was probably violated.\n\nUnit1:"
 											+ CUnit.maybeMeaningfulName(job.ignoreIntersectionsWithThisUnit)
 											+ "\nUnit2:"
 											+ CUnit.maybeMeaningfulName(job.ignoreIntersectionsWithThisSecondUnit))
-									.printStackTrace();
+									);
 							totalPath.clear();
 							break;
 						}
@@ -404,7 +409,7 @@ public class CPathfindingProcessor {
 					}
 					job.queueItem.pathFound(totalPath, simulation);
 					this.moveQueue.poll();
-					System.out.println("Task " + this.pathfindJobId + " took " + this.totalIterations
+					LOGGER.info("Task " + this.pathfindJobId + " took " + this.totalIterations
 							+ " iterations and " + this.totalJobLoops + " job loops!");
 					continue JobsLoop;
 				}
@@ -452,7 +457,7 @@ public class CPathfindingProcessor {
 			}
 			job.queueItem.pathFound(Collections.emptyList(), simulation);
 			this.moveQueue.poll();
-			System.out.println("Task " + this.pathfindJobId + " took " + this.totalIterations + " iterations and "
+			LOGGER.info("Task " + this.pathfindJobId + " took " + this.totalIterations + " iterations and "
 					+ this.totalJobLoops + " job loops!");
 		}
 	}

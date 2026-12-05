@@ -1,4 +1,7 @@
 package mpq.compression;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.nio.ByteBuffer;
 import java.util.zip.DataFormatException;
@@ -9,7 +12,9 @@ import mpq.compression.huffman.Huffman;
 import mpq.compression.pkware.PKException;
 import mpq.compression.pkware.PKExploder;
 
-public class Compression {	
+public class Compression {
+	private static final Logger LOGGER = LogManager.getLogger(Compression.class);
+	
 	/*static TDecompressTable dcmp_table[] =
 	{
 	    {MPQ_COMPRESSION_BZIP2,        Decompress_BZIP2},        // Decompression with Bzip2 library
@@ -165,7 +170,7 @@ public class Compression {
 			(flip ? out : in).clear();
 			flip = !flip;
 		}
-		if( (mask & FLAG_SPARSE) != 0 )	System.err.println("sparse compression flag present in mpq version that lacked support");
+		if( (mask & FLAG_SPARSE) != 0 )	LOGGER.error("sparse compression flag present in mpq version that lacked support");
 		
 		if( flip ){
 			bufferCache[size] = in;
@@ -266,11 +271,11 @@ public class Compression {
 		try {
 			pkexploderDecompress.explode(block, extra);
 		} catch (PKException e) {
-			System.err.println("pkware decompression exception: "+e.getLocalizedMessage());
+			LOGGER.error("pkware decompression exception: "+e.getLocalizedMessage());
 		}
 		
 		if( extra.position() != extra.limit() ){
-			System.err.println("a block failed exploding");
+			LOGGER.error("a block failed exploding");
 		}
 		
 		block.clear();
@@ -285,7 +290,7 @@ public class Compression {
 		byte mask = block.get();
 		
 		if( strict ){
-			System.err.println("strict compression flag mode not supported");
+			LOGGER.error("strict compression flag mode not supported");
 		}
 		
 		boolean swap = false;

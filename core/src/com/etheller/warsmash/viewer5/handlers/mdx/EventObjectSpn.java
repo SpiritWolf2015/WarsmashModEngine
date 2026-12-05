@@ -1,9 +1,14 @@
 package com.etheller.warsmash.viewer5.handlers.mdx;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import com.etheller.warsmash.viewer5.EmittedObject;
 import com.etheller.warsmash.viewer5.Scene;
 
 public class EventObjectSpn extends EmittedObject<MdxComplexInstance, EventObjectSpnEmitter> {
+	private static final Logger LOGGER = LogManager.getLogger(EventObjectSpn.class);
+
 	private final MdxComplexInstance internalInstance;
 
 	public EventObjectSpn(final EventObjectSpnEmitter emitter) {
@@ -39,7 +44,7 @@ public class EventObjectSpn extends EmittedObject<MdxComplexInstance, EventObjec
 
 		// Once the sequence finishes, this event object dies
 		if (model.getSequences().isEmpty()) {
-			System.err.println("NO SEQ FOR " + model.name);
+			LOGGER.error("NO SEQ FOR " + model.name);
 		}
 		if (instance.frame >= model.getSequences().get(0).getInterval()[1]) {
 			this.health = 0;

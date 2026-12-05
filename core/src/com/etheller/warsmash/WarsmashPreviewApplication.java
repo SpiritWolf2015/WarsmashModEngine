@@ -1,4 +1,7 @@
 package com.etheller.warsmash;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -34,6 +37,8 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxModel;
 import com.hiveworkshop.rms.parsers.mdlx.util.MdxUtils;
 
 public class WarsmashPreviewApplication extends ApplicationAdapter implements CanvasProvider {
+	private static final Logger LOGGER = LogManager.getLogger(WarsmashPreviewApplication.class);
+
 	private DataSource codebase;
 	private ModelViewer viewer;
 	private MdxModel model;
@@ -62,7 +67,7 @@ public class WarsmashPreviewApplication extends ApplicationAdapter implements Ca
 		Gdx.gl30.glBindVertexArray(VAO);
 
 		final String renderer = Gdx.gl.glGetString(GL20.GL_RENDERER);
-		System.err.println("Renderer: " + renderer);
+		LOGGER.error("Renderer: " + renderer);
 
 		this.codebase = WarsmashGdxMapScreen.parseDataSources(this.warsmashIni);
 		this.viewer = new MdxViewer(this.codebase, this, new Vector3(0.3f, 0.3f, -0.25f));
@@ -80,7 +85,7 @@ public class WarsmashPreviewApplication extends ApplicationAdapter implements Ca
 		this.cameraManager.distance = 500;
 		this.cameraManager.horizontalAngle = (float) ((Math.PI) / 2);
 
-		System.out.println("Loaded");
+		LOGGER.info("Loaded");
 		Gdx.gl30.glClearColor(0.5f, 0.5f, 0.5f, 1); // TODO remove white background
 
 		this.font = new BitmapFont();
@@ -109,7 +114,7 @@ public class WarsmashPreviewApplication extends ApplicationAdapter implements Ca
 
 		this.frame++;
 		if ((this.frame % 1000) == 0) {
-			System.out.println(Integer.toString(Gdx.graphics.getFramesPerSecond()));
+			LOGGER.info(Integer.toString(Gdx.graphics.getFramesPerSecond()));
 		}
 
 	}

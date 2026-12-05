@@ -1,8 +1,12 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.parser.template;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.unit.NonStackingStatBuffType;
 
 public enum StatBuffType {
+
 	ATK,
 	ATKSPD,
 	DEF,
@@ -15,6 +19,8 @@ public enum StatBuffType {
 	THORNS,
 	MAXHP,
 	MAXMP;
+	private static final Logger LOGGER = LogManager.getLogger(StatBuffType.class);
+
 	
 	
 	public NonStackingStatBuffType toNonStackingStatBuffType(boolean percentage) {
@@ -79,7 +85,7 @@ public enum StatBuffType {
 			return NonStackingStatBuffType.HPSTEAL;
 		case ATK:
 		default:
-			System.err.println("ERROR: Tried to convert Attack buff type with wrong function");
+			LOGGER.error("ERROR: Tried to convert Attack buff type with wrong function");
 			return null;
 		}
 	}
@@ -104,10 +110,10 @@ public enum StatBuffType {
 					return NonStackingStatBuffType.RNGDATK;
 				}
 			}
-			System.err.println("ERROR: Tried to convert Attack buff with both melee and range set to false");
+			LOGGER.error("ERROR: Tried to convert Attack buff with both melee and range set to false");
 			return null;
 		default:
-			System.err.println("ERROR: Tried to convert non-Attack buff type with wrong function");
+			LOGGER.error("ERROR: Tried to convert non-Attack buff type with wrong function");
 			return null;
 		}
 	}

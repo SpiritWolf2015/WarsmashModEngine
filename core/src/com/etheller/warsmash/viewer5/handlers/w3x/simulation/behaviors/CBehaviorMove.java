@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.awt.geom.Point2D;
 import java.awt.geom.Point2D.Float;
@@ -21,6 +24,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.pathing.CPathfindingProcessor;
 
 public class CBehaviorMove implements CBehavior {
+	private static final Logger LOGGER = LogManager.getLogger(CBehaviorMove.class);
+
 	private static boolean ALWAYS_INTERRUPT_MOVE = false;
 
 	private static final Rectangle tempRect = new Rectangle();
@@ -252,9 +257,9 @@ public class CBehaviorMove implements CBehavior {
 							return this.unit.pollNextOrderBehavior(simulation);
 						}
 						else {
-							System.out.println(this.path);
+							LOGGER.info(this.path);
 							final Float removed = this.path.remove(0);
-							System.out.println(
+							LOGGER.info(
 									"We think we reached  " + removed + " because we are at " + nextX + "," + nextY);
 							final boolean emptyPath = this.path.isEmpty();
 							if (emptyPath) {
@@ -284,8 +289,8 @@ public class CBehaviorMove implements CBehavior {
 								onMoveGiveUp(simulation);
 								return this.unit.pollNextOrderBehavior(simulation);
 							}
-							System.out.println("new target: " + currentTargetX + "," + currentTargetY);
-							System.out.println("new delta: " + deltaX + "," + deltaY);
+							LOGGER.info("new target: " + currentTargetX + "," + currentTargetY);
+							LOGGER.info("new delta: " + deltaX + "," + deltaY);
 							goalAngleRad = Math.atan2(deltaY, deltaX);
 							goalAngle = (float) Math.toDegrees(goalAngleRad);
 							if (goalAngle < 0) {
@@ -429,7 +434,7 @@ public class CBehaviorMove implements CBehavior {
 		this.path = waypoints;
 		if (this.firstPathfindJob) {
 			this.firstPathfindJob = false;
-			System.out.println("init path " + this.path);
+			LOGGER.info("init path " + this.path);
 			// check for smoothing
 			if (!this.path.isEmpty()) {
 				float lastX = startFloatingX;

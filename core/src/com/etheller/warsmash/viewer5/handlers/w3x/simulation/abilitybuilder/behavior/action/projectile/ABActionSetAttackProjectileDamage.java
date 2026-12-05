@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.action.projectile;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.Map;
 
@@ -12,6 +15,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.projectile.C
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.projectile.CProjectile;
 
 public class ABActionSetAttackProjectileDamage implements ABSingleAction {
+	private static final Logger LOGGER = LogManager.getLogger(ABActionSetAttackProjectileDamage.class);
+
 
 	private ABProjectileCallback projectile;
 	private ABFloatCallback damage;
@@ -24,7 +29,7 @@ public class ABActionSetAttackProjectileDamage implements ABSingleAction {
 
 		if ((proj != null) && (proj instanceof CAttackProjectile)) {
 			final float dm = this.damage.callback(game, caster, localStore, castId);
-			System.err.println("Setting proj damage from " + ((CAttackProjectile) proj).getDamage() + " to " + dm);
+			LOGGER.error("Setting proj damage from " + ((CAttackProjectile) proj).getDamage() + " to " + dm);
 			((CAttackProjectile) proj).setDamage(dm);
 		}
 	}

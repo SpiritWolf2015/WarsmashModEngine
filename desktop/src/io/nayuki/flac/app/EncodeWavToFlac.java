@@ -20,6 +20,9 @@
  */
 
 package io.nayuki.flac.app;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -50,11 +53,13 @@ import io.nayuki.flac.encode.SubframeEncoder;
  * </ul>
  */
 public final class EncodeWavToFlac {
+	private static final Logger LOGGER = LogManager.getLogger(EncodeWavToFlac.class);
+
 	
 	public static void main(String[] args) throws IOException {
 		// Handle command line arguments
 		if (args.length != 2) {
-			System.err.println("Usage: java EncodeWavToFlac InFile.wav OutFile.flac");
+			LOGGER.error("Usage: java EncodeWavToFlac InFile.wav OutFile.flac");
 			System.exit(1);
 			return;
 		}

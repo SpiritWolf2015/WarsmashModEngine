@@ -20,6 +20,9 @@
  */
 
 package io.nayuki.flac.encode;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -29,6 +32,8 @@ import io.nayuki.flac.common.StreamInfo;
 
 
 public final class AdvancedFlacEncoder {
+	private static final Logger LOGGER = LogManager.getLogger(AdvancedFlacEncoder.class);
+
 	
 	public AdvancedFlacEncoder(StreamInfo info, int[][] samples, int baseSize, int[] sizeMultiples, SubframeEncoder.SearchOptions opts, BitOutputStream out) throws IOException {
 		int numSamples = samples[0].length;
@@ -40,7 +45,7 @@ public final class AdvancedFlacEncoder {
 		for (int i = 0; i < encoderInfo[0].length; i++) {
 			double progress = (double)i / encoderInfo[0].length;
 			double timeRemain = (System.currentTimeMillis() - startTime) / 1000.0 / progress * (1 - progress);
-			System.err.printf("\rprogress=%.2f%%    timeRemain=%ds", progress * 100, Math.round(timeRemain));
+			LOGGER.error(String.format("\rprogress=%.2f%%    timeRemain=%ds", progress * 100, Math.round(timeRemain)));
 			
 			int pos = i * baseSize;
 			for (int j = 0; j < encoderInfo.length; j++) {
@@ -49,7 +54,7 @@ public final class AdvancedFlacEncoder {
 				encoderInfo[j][i] = FrameEncoder.computeBest(pos, subsamples, info.sampleDepth, info.sampleRate, opts);
 			}
 		}
-		System.err.println();
+		LOGGER.error("");
 		
 		// Initialize arrays to prepare for dynamic programming
 		FrameEncoder[] bestEncoders = new FrameEncoder[encoderInfo[0].length];

@@ -1,4 +1,7 @@
 package com.etheller.warsmash.desktop.editor.abilitybuilder;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -20,13 +23,15 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.pars
 import com.google.gson.Gson;
 
 public class AbilityBuilderJassBrainstorm {
+	private static final Logger LOGGER = LogManager.getLogger(AbilityBuilderJassBrainstorm.class);
+
 
 	public static void main(final String[] args) {
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		AbilityBuilderParserUtil.loadAbilityBuilderFiles(new AbilityBuilderFileListener() {
 			@Override
 			public void callback(final AbilityBuilderParser behavior) {
-				System.out.println(behavior);
+				LOGGER.info(behavior);
 				convertTheThing(behavior);
 			}
 		});
@@ -35,7 +40,7 @@ public class AbilityBuilderJassBrainstorm {
 	private static void convertTheThing(final AbilityBuilderParser behavior) {
 		if (behavior.getType() == AbilityBuilderType.TEMPLATE) {
 			for (final AbilityBuilderDupe dupe : behavior.getIds()) {
-				System.out.println("//template: " + dupe.getId());
+				LOGGER.info("//template: " + dupe.getId());
 //					idsListModel.addElement(new AbilityBuilderConfiguration(behavior, dupe));
 			}
 		}
@@ -47,7 +52,7 @@ public class AbilityBuilderJassBrainstorm {
 					generateJassForConf(dupe, abilityBuilderConfiguration);
 				}
 				catch (final Throwable exc) {
-					exc.printStackTrace();
+					LOGGER.catching(exc);
 				}
 
 //					idsListModel.addElement(new AbilityBuilderConfiguration(behavior, dupe));

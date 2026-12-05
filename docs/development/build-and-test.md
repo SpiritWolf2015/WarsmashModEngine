@@ -66,6 +66,18 @@ test { useJUnitPlatform() }
 
 注意 `core/build.gradle` 已设置 `[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'` 与 `java { sourceCompatibility = JavaVersion.VERSION_25 }`，与上述配置不冲突。
 
+## 日志
+
+启动与运行日志统一经由 log4j2，配置在 `shared/resources/log4j2.xml`（ConsoleAppender + RollingFileAppender）。`DesktopLauncher` 不再用 `System.setOut/setErr` 重定向标准流。
+
+- 默认启动：控制台输出，同时写入工作目录下的 `Logs/warsmash.log`（按大小滚动）
+- `-nolog`：切换到 `log4j2-console.xml`，只输出到控制台，不创建日志文件
+- 可用 JVM 参数 `-Dwarsmash.log.level=<级别>` 调整根级别、`-Dwarsmash.log.dir=<目录>` 调整日志目录
+
+```bash
+./gradlew desktop:runGame -Pargs="-window -nolog"
+```
+
 ## 构建前提
 
 - JDK 25（`JAVA_HOME` 指向该版本）

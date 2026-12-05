@@ -1,4 +1,7 @@
 package com.etheller.warsmash.networking;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 import java.net.InetAddress;
@@ -7,6 +10,8 @@ import net.warsmash.networking.udp.OrderedUdpClient;
 import net.warsmash.uberserver.GamingNetwork;
 
 public class WarsmashClientTestingUtility implements ServerToClientListener {
+	private static final Logger LOGGER = LogManager.getLogger(WarsmashClientTestingUtility.class);
+
 	private final OrderedUdpClient udpClient;
 	private final WarsmashClientWriter writer;
 	private int myTurn = -1;
@@ -27,15 +32,15 @@ public class WarsmashClientTestingUtility implements ServerToClientListener {
 
 	@Override
 	public void acceptJoin(final int playerIndex) {
-		System.out.println("WarsmashClientTestingUtility.acceptJoin");
-		System.out.println("playerIndex = " + playerIndex);
+		LOGGER.info("WarsmashClientTestingUtility.acceptJoin");
+		LOGGER.info("playerIndex = " + playerIndex);
 	}
 
 	@Override
 	public void issueTargetOrder(final int playerIndex, final int unitHandleId, final int abilityHandleId,
 			final int orderId, final int targetHandleId, final boolean queue) {
-		System.out.println("WarsmashClientTestingUtility.issueTargetOrder");
-		System.out.println("playerIndex = " + playerIndex + ", unitHandleId = " + unitHandleId + ", abilityHandleId = "
+		LOGGER.info("WarsmashClientTestingUtility.issueTargetOrder");
+		LOGGER.info("playerIndex = " + playerIndex + ", unitHandleId = " + unitHandleId + ", abilityHandleId = "
 				+ abilityHandleId + ", orderId = " + orderId + ", targetHandleId = " + targetHandleId + ", queue = "
 				+ queue);
 	}
@@ -43,16 +48,16 @@ public class WarsmashClientTestingUtility implements ServerToClientListener {
 	@Override
 	public void issuePointOrder(final int playerIndex, final int unitHandleId, final int abilityHandleId,
 			final int orderId, final float x, final float y, final boolean queue) {
-		System.out.println("WarsmashClientTestingUtility.issuePointOrder");
-		System.out.println("playerIndex = " + playerIndex + ", unitHandleId = " + unitHandleId + ", abilityHandleId = "
+		LOGGER.info("WarsmashClientTestingUtility.issuePointOrder");
+		LOGGER.info("playerIndex = " + playerIndex + ", unitHandleId = " + unitHandleId + ", abilityHandleId = "
 				+ abilityHandleId + ", orderId = " + orderId + ", x = " + x + ", y = " + y + ", queue = " + queue);
 	}
 
 	@Override
 	public void issueDropItemAtPointOrder(final int playerIndex, final int unitHandleId, final int abilityHandleId,
 			final int orderId, final int targetHandleId, final float x, final float y, final boolean queue) {
-		System.out.println("WarsmashClientTestingUtility.issueDropItemAtPointOrder");
-		System.out.println("playerIndex = " + playerIndex + ", unitHandleId = " + unitHandleId + ", abilityHandleId = "
+		LOGGER.info("WarsmashClientTestingUtility.issueDropItemAtPointOrder");
+		LOGGER.info("playerIndex = " + playerIndex + ", unitHandleId = " + unitHandleId + ", abilityHandleId = "
 				+ abilityHandleId + ", orderId = " + orderId + ", targetHandleId = " + targetHandleId + ", x = " + x
 				+ ", y = " + y + ", queue = " + queue);
 	}
@@ -60,8 +65,8 @@ public class WarsmashClientTestingUtility implements ServerToClientListener {
 	@Override
 	public void issueDropItemAtTargetOrder(final int playerIndex, final int unitHandleId, final int abilityHandleId,
 			final int orderId, final int targetHandleId, final int targetHeroHandleId, final boolean queue) {
-		System.out.println("WarsmashClientTestingUtility.issueDropItemAtTargetOrder");
-		System.out.println("playerIndex = " + playerIndex + ", unitHandleId = " + unitHandleId + ", abilityHandleId = "
+		LOGGER.info("WarsmashClientTestingUtility.issueDropItemAtTargetOrder");
+		LOGGER.info("playerIndex = " + playerIndex + ", unitHandleId = " + unitHandleId + ", abilityHandleId = "
 				+ abilityHandleId + ", orderId = " + orderId + ", targetHandleId = " + targetHandleId
 				+ ", targetHeroHandleId = " + targetHeroHandleId + ", queue = " + queue);
 	}
@@ -69,34 +74,34 @@ public class WarsmashClientTestingUtility implements ServerToClientListener {
 	@Override
 	public void issueImmediateOrder(final int playerIndex, final int unitHandleId, final int abilityHandleId,
 			final int orderId, final boolean queue) {
-		System.out.println("WarsmashClientTestingUtility.issueImmediateOrder");
-		System.out.println("playerIndex = " + playerIndex + ", unitHandleId = " + unitHandleId + ", abilityHandleId = "
+		LOGGER.info("WarsmashClientTestingUtility.issueImmediateOrder");
+		LOGGER.info("playerIndex = " + playerIndex + ", unitHandleId = " + unitHandleId + ", abilityHandleId = "
 				+ abilityHandleId + ", orderId = " + orderId + ", queue = " + queue);
 	}
 
 	@Override
 	public void unitCancelTrainingItem(final int playerIndex, final int unitHandleId, final int cancelIndex) {
-		System.out.println("WarsmashClientTestingUtility.unitCancelTrainingItem");
-		System.out.println(
+		LOGGER.info("WarsmashClientTestingUtility.unitCancelTrainingItem");
+		LOGGER.info(
 				"playerIndex = " + playerIndex + ", unitHandleId = " + unitHandleId + ", cancelIndex = " + cancelIndex);
 	}
 
 	@Override
 	public void issueGuiPlayerEvent(final int playerIndex, final int eventId) {
-		System.out.println("WarsmashClientTestingUtility.issueGuiPlayerEvent");
-		System.out.println("playerIndex = " + playerIndex + ", eventId = " + eventId);
+		LOGGER.info("WarsmashClientTestingUtility.issueGuiPlayerEvent");
+		LOGGER.info("playerIndex = " + playerIndex + ", eventId = " + eventId);
 	}
 
 	@Override
 	public void startGame() {
-		System.out.println("WarsmashClientTestingUtility.startGame");
-		System.out.println();
+		LOGGER.info("WarsmashClientTestingUtility.startGame");
+		LOGGER.info("");
 	}
 
 	@Override
 	public void finishedTurn(final int gameTurnTick) {
-		System.out.println("WarsmashClientTestingUtility.finishedTurn");
-		System.out.println("gameTurnTick = " + gameTurnTick);
+		LOGGER.info("WarsmashClientTestingUtility.finishedTurn");
+		LOGGER.info("gameTurnTick = " + gameTurnTick);
 
 		while (myTurn <= gameTurnTick) {
 			myTurn++;
@@ -110,8 +115,8 @@ public class WarsmashClientTestingUtility implements ServerToClientListener {
 
 	@Override
 	public void heartbeat() {
-		System.out.println("WarsmashClientTestingUtility.heartbeat");
-		System.out.println();
+		LOGGER.info("WarsmashClientTestingUtility.heartbeat");
+		LOGGER.info("");
 	}
 
 	public static void main(final String[] args) {

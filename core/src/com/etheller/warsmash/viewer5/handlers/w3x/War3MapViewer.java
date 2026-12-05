@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.awt.image.BufferedImage;
 import java.io.BufferedReader;
@@ -160,6 +163,8 @@ import mpq.MPQArchive;
 import mpq.MPQException;
 
 public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoader {
+	private static final Logger LOGGER = LogManager.getLogger(War3MapViewer.class);
+
 	private static final List<String> ORIGIN_STRING_LIST = Arrays.asList("origin");
 
 	public static int DEBUG_DEPTH = 9999;
@@ -715,7 +720,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 			String file = row.readSLKTag("file");//
 			if ("".equals(file)) {
 				final String blaBla = row.readSLKTag("file");
-				System.out.println("bla");
+				LOGGER.info("bla");
 			}
 			if (file.toLowerCase().endsWith(".mdl")) {
 				file = file.substring(0, file.length() - 4);
@@ -738,7 +743,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 							this.filePathToPathingMap.put(pathingTexture.toLowerCase(), pathingTextureImage);
 						}
 						catch (final Exception exc) {
-							exc.printStackTrace();
+							LOGGER.catching(exc);
 						}
 					}
 				}
@@ -764,7 +769,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 				this.terrain.flushRemovedTerrainCells();
 			}
 
-			System.out.println("Loading terrain doodad: " + file);
+			LOGGER.info("Loading terrain doodad: " + file);
 			this.terrainDoodads.add(new TerrainDoodad(this, model, row, doodad, pathingTextureImage));
 		}
 
@@ -1016,7 +1021,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 
 				}
 				else {
-					System.err.println("Unknown unit ID: " + unitId);
+					LOGGER.error("Unknown unit ID: " + unitId);
 				}
 			}
 			else {
@@ -1119,13 +1124,13 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 					else {
 						try (InputStream stream = this.mapMpq.getResourceAsStream(pathingTexture)) {
 							buildingPathingPixelMap = ImageIO.read(stream);
-							System.out.println("LOADING BLP PATHING: " + pathingTexture);
+							LOGGER.info("LOADING BLP PATHING: " + pathingTexture);
 						}
 					}
 					this.filePathToPathingMap.put(pathingTexture.toLowerCase(), buildingPathingPixelMap);
 				}
 				catch (final Exception exc) {
-					System.err.println("Failure to get pathing: " + exc.getClass() + ":" + exc.getMessage());
+					LOGGER.error("Failure to get pathing: " + exc.getClass() + ":" + exc.getMessage());
 				}
 			}
 		}
@@ -1334,7 +1339,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 					}
 					final float x = unit.getX();
 					final float y = unit.getY();
-					System.out.println("Selecting a unit at " + x + "," + y);
+					LOGGER.info("Selecting a unit at " + x + "," + y);
 					if (unit.isShowSelectionCircleAboveWater()) {
 						splats.get(path).aboveWater = true;
 					}
@@ -1630,7 +1635,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 		@Override
 		public Object call(final InputStream data) {
 			if (data == null) {
-				System.err.println("data null");
+				LOGGER.error("data null");
 			}
 			final StringBuilder stringBuilder = new StringBuilder();
 			try (BufferedReader reader = new BufferedReader(new InputStreamReader(data, "utf-8"))) {
@@ -2121,7 +2126,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 					throw nullPointerException;
 				}
 				else {
-					nullPointerException.printStackTrace();
+					LOGGER.catching(nullPointerException);
 				}
 			}
 			final MdxModel spawnedEffectModel = loadModelMdx(modelName);
@@ -2832,7 +2837,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 							public void removeUnit(final CUnit unit) {
 								final RenderUnit renderUnit = War3MapViewer.this.unitToRenderPeer.remove(unit);
 								if (renderUnit == null) {
-									System.err.println("Attempted to remove a null unit!");
+									LOGGER.error("Attempted to remove a null unit!");
 									return;
 								}
 								War3MapViewer.this.widgets.remove(renderUnit);

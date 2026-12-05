@@ -1,4 +1,7 @@
 package com.etheller.warsmash;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -30,6 +33,8 @@ import com.etheller.warsmash.viewer5.handlers.mdx.Sequence;
 import com.etheller.warsmash.viewer5.handlers.mdx.SequenceLoopMode;
 
 public class WarsmashGdxGame extends ApplicationAdapter implements CanvasProvider {
+	private static final Logger LOGGER = LogManager.getLogger(WarsmashGdxGame.class);
+
 	private static final boolean SPIN = false;
 	private static final boolean ADVANCE_ANIMS = true;
 	private DataSource codebase;
@@ -60,7 +65,7 @@ public class WarsmashGdxGame extends ApplicationAdapter implements CanvasProvide
 		Gdx.gl30.glBindVertexArray(VAO);
 
 		final String renderer = Gdx.gl.glGetString(GL20.GL_RENDERER);
-		System.err.println("Renderer: " + renderer);
+		LOGGER.error("Renderer: " + renderer);
 
 		this.codebase = WarsmashGdxMapScreen.parseDataSources(this.warsmashIni);
 		this.viewer = new MdxViewer(this.codebase, this, new Vector3(0.3f, 0.3f, -0.25f));
@@ -114,7 +119,7 @@ public class WarsmashGdxGame extends ApplicationAdapter implements CanvasProvide
 //		singleModelScene(scene, "Doodads\\Cinematic\\ArthasIllidanFight\\ArthasIllidanFight.mdx", "Stand");
 //		this.modelCamera = this.mainModel.cameras.get(0);
 
-		System.out.println("Loaded");
+		LOGGER.info("Loaded");
 		Gdx.gl30.glClearColor(0.5f, 0.5f, 0.5f, 1); // TODO remove white background
 
 		this.font = new BitmapFont();
@@ -390,7 +395,7 @@ public class WarsmashGdxGame extends ApplicationAdapter implements CanvasProvide
 
 		this.frame++;
 		if ((this.frame % 1000) == 0) {
-			System.out.println(Integer.toString(Gdx.graphics.getFramesPerSecond()));
+			LOGGER.info(Integer.toString(Gdx.graphics.getFramesPerSecond()));
 		}
 
 		if (ADVANCE_ANIMS && this.mainInstance.sequenceEnded) {

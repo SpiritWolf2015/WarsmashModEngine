@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.action.structural;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.List;
 import java.util.Map;
@@ -13,6 +16,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.core
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.core.ABSingleAction;
 
 public class ABActionRunSubroutine implements ABSingleAction {
+	private static final Logger LOGGER = LogManager.getLogger(ABActionRunSubroutine.class);
+
 
 	private ABStringCallback key;
 	private ABBooleanCallback instanceValue;
@@ -30,7 +35,7 @@ public class ABActionRunSubroutine implements ABSingleAction {
 			actions = (List<ABAction>) localStore.get(
 					ABLocalStoreKeys.combineSubroutineKey(this.key.callback(game, caster, localStore, castId), castId));
 		}
-		System.err.println("RUNNING SUBROUTINE: " + this.key.callback(game, caster, localStore, castId));
+		LOGGER.error("RUNNING SUBROUTINE: " + this.key.callback(game, caster, localStore, castId));
 		if (actions != null) {
 			for (final ABAction action : actions) {
 				action.runAction(game, caster, localStore, castId);

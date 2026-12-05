@@ -1,9 +1,14 @@
 package com.etheller.warsmash.viewer5;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import com.badlogic.gdx.graphics.Texture.TextureWrap;
 import com.etheller.warsmash.viewer5.handlers.ResourceHandler;
 
 public abstract class GdxTextureResource extends Texture {
+	private static final Logger LOGGER = LogManager.getLogger(GdxTextureResource.class);
+
 	private com.badlogic.gdx.graphics.Texture gdxTexture;
 
 	public GdxTextureResource(final ModelViewer viewer, final ResourceHandler handler, final String extension,
@@ -17,7 +22,7 @@ public abstract class GdxTextureResource extends Texture {
 
 	@Override
 	protected void error(final Exception e) {
-		e.printStackTrace();
+		LOGGER.catching(e);
 	}
 
 	@Override

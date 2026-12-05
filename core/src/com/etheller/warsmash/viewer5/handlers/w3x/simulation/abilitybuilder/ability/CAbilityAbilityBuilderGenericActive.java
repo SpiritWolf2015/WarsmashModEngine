@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.ability;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.util.EnumSet;
 import java.util.List;
@@ -46,6 +49,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.MeleeUIAbility
 
 public abstract class CAbilityAbilityBuilderGenericActive extends AbstractGenericSingleIconNoSmartActiveAbility
 		implements AbilityBuilderActiveAbility {
+	private static final Logger LOGGER = LogManager.getLogger(CAbilityAbilityBuilderGenericActive.class);
+
 	protected List<CAbilityTypeAbilityBuilderLevelData> levelData;
 	protected AbilityBuilderConfiguration config;
 	protected Map<String, Object> localStore;
@@ -955,7 +960,7 @@ public abstract class CAbilityAbilityBuilderGenericActive extends AbstractGeneri
 	public void activate(final CSimulation game, final CUnit caster) {
 		Boolean failed = (Boolean) this.localStore.get(ABLocalStoreKeys.FAILEDTOCAST + castId);
 		if (failed != null && failed) {
-			System.err.println("Failed to cast!");
+			LOGGER.error("Failed to cast!");
 			return;
 		}
 //		System.err.println("Activating!");
@@ -975,7 +980,7 @@ public abstract class CAbilityAbilityBuilderGenericActive extends AbstractGeneri
 	public void deactivate(final CSimulation game, final CUnit caster) {
 		Boolean failed = (Boolean) this.localStore.get(ABLocalStoreKeys.FAILEDTOCAST + castId);
 		if (failed != null && failed) {
-			System.err.println("Failed to cast!");
+			LOGGER.error("Failed to cast!");
 			return;
 		}
 //		System.err.println("Deactivating!");

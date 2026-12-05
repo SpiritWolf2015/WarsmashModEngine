@@ -1,4 +1,7 @@
 package com.etheller.warsmash.desktop.util;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 
 import java.io.IOException;
 
@@ -14,6 +17,8 @@ import com.etheller.warsmash.parsers.w3x.w3e.War3MapW3e;
 import com.etheller.warsmash.units.DataTable;
 
 public class TerrainView {
+	private static final Logger LOGGER = LogManager.getLogger(TerrainView.class);
+
 	public static void main(final String[] args) {
 		final DataTable warsmashIni = DesktopLauncher.loadWarsmashIni();
 		final DataSource dataSources = WarsmashGdxMapScreen.parseDataSources(warsmashIni);
@@ -30,7 +35,7 @@ public class TerrainView {
 			frame.setVisible(true);
 		}
 		catch (final IOException e) {
-			e.printStackTrace();
+			LOGGER.catching(e);
 		}
 	}
 }
