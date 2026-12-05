@@ -1,14 +1,19 @@
 plugins {
-    id 'org.beryx.runtime' version '1.12.5'
+    id 'org.beryx.runtime' version '2.0.1'
 }
 
-sourceCompatibility = 1.17
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
 
 sourceSets.main.java.srcDirs = [ "src/" ]
 
 project.ext.mainClassName = "com.etheller.warsmash.desktop.DesktopLauncher"
 project.ext.assetsDir = new File("../core/assets");
 
+import groovy.xml.XmlParser
+import groovy.xml.XmlNodePrinter
 import org.gradle.internal.os.OperatingSystem
 
 if(project.hasProperty("args")) {
@@ -51,7 +56,8 @@ task debug(dependsOn: classes, type: JavaExec) {
 }
 
 task dist(type: Jar) {
-    duplicatesStrategy(DuplicatesStrategy.EXCLUDE)
+    archiveFileName = 'warsmash-dist.jar'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     manifest {
         attributes 'Main-Class': project.mainClassName
     }

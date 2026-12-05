@@ -1,26 +1,36 @@
 ---
 title: 构建与测试
-last_updated: 2026-12-04
+last_updated: 2026-12-05
 status: complete
 ---
 
 # 构建与测试
 
-## 常用命令
+## 工具链
 
-所有命令在项目根目录执行。Windows 用 `gradlew.bat`，Linux/macOS 用 `./gradlew`。
+项目使用 **JDK 25** 编译与运行，构建使用 **Gradle 9.3.0 wrapper**（`gradle/wrapper/gradle-wrapper.properties`）。`JAVA_HOME` 必须指向 JDK 25；可用 `./gradlew --version` 核对 Gradle 版本与 Launcher JVM。
+
+Windows 用 `gradlew.bat`，Linux/macOS 用 `./gradlew`。所有命令在项目根目录执行。
+
+6 个模块通过 `java { sourceCompatibility = JavaVersion.VERSION_25 }` 设置编译版本；Gradle 9 已移除 `JavaPluginConvention`，不能再在顶层写 `sourceCompatibility = 1.17`。源码仍保持 **Java 8 语法**（不使用 `var`、record、文本块、switch 表达式）。
+
+## 常用命令
 
 ```bash
 ./gradlew build                 # 全项目编译
-./gradlew desktop:runGame       # 运行游戏
+./gradlew desktop:runGame       # 运行游戏（工作目录 core/assets）
 ./gradlew desktop:runViewer     # 运行 MDX 模型查看器
-./gradlew desktop:debug         # 带调试器启动游戏
+./gradlew desktop:debug         # 带调试器启动游戏（JDWP 端口 5005）
 ./gradlew desktop:runtime       # 构建发布镜像 → desktop/build/image
-./gradlew desktop:dist          # 打包单 jar
+./gradlew desktop:dist          # 打包单 jar → desktop/build/libs/warsmash-dist.jar
 ./gradlew server:run            # 运行 WarsmashServer
 ```
 
 Windows 根目录的 `welaunch.bat` 等价于 `gradlew.bat desktop:runGame -Pargs="%*"`，可双击带参启动。
+
+`desktop:runtime` 及 server 的 application 任务由 `org.beryx.runtime` **2.0.1** 插件提供；1.12.5 在 Gradle 9 / JDK 25 下会在 `desktop:jre` 失败（Groovy 4 移除了 `PluginDefaultGroovyMethods`）。
+
+`desktop:dist` 产出含 assets 的 fat jar `warsmash-dist.jar`，与常规 `desktop-1.0.jar` 分开存放，避免 Gradle 9 的任务输出校验冲突。
 
 ## 测试现状
 
@@ -54,17 +64,18 @@ test { useJUnitPlatform() }
 ./gradlew core:test --tests com.etheller.warsmash.util.QuadtreeTest   # 运行单个测试
 ```
 
-注意 `core/build.gradle` 已设置 `[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'` 与 `sourceCompatibility = 1.17`，与上述配置不冲突。
+注意 `core/build.gradle` 已设置 `[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'` 与 `java { sourceCompatibility = JavaVersion.VERSION_25 }`，与上述配置不冲突。
 
 ## 构建前提
 
-- JDK 17
+- JDK 25（`JAVA_HOME` 指向该版本）
+- Gradle 9.3.0 wrapper（随仓库提供，无需单独安装 Gradle）
 - 根目录 `jars/`（BLP 图像插件、Gson 等本地依赖）
-- 网络可访问 Maven 仓库（首次构建）
+- 网络可访问 Maven 仓库（首次构建需下载依赖）
 
 ## 生成代码
 
-`fdfparser` 与 `jassparser` 的 ANTLR 生成代码在各自 `build/generated-src`。修改 `antlr-src/*.g4` 后 Gradle 自动重新生成；不要直接编辑生成目录。详见 [ANTLR 工作流](antlr-workflow.md)。
+`fdfparser` 与 `jassparser` 的 ANTLR 生成代码在各自 `build/generated-src`。修改 `antlr-src/*.g4` 后 Gradle 自动重新生成；不要直接编辑生成目录。Gradle 9 下由 `compileJava.dependsOn generateGrammarSource` 显式保证生成先于编译。详见 [ANTLR 工作流](antlr-workflow.md)。
 
 ## See also
 

@@ -1,12 +1,31 @@
 ---
 title: JDK 25 迁移与虚拟线程评估
-last_updated: 2026-12-04
-status: complete
+last_updated: 2026-12-05
+status: implemented
 ---
 
 # JDK 25 迁移与虚拟线程评估
 
-> 说明：本文基于源码核对与公开资料（Gradle 官方兼容性矩阵、JDK 25 / JEP 491 资料）整理。结论是**技术上可行，但投入产出比低**——主要难度在构建链，不在业务代码。
+> **状态：已实施（构建链部分）**。阶段 1–2 已于 2026-12-05 完成并通过 `./gradlew build` 验证；阶段 3（虚拟线程替换）不在本次范围内，未实施。当前工具链配置以 [构建与测试](build-and-test.md) 为准。
+>
+> 下文「一～六」是升级前的评估记录，其中的版本号与风险判断描述当时的基线，不代表当前配置。
+
+## 实施结果
+
+| 评估项 | 实测结果 |
+|---|---|
+| Gradle wrapper | 7.3.3 → **9.3.0**；`./gradlew --version` 输出 Gradle 9.3.0、Launcher JVM 25.0.4、Groovy 4.0.29 |
+| 编译版本 | 6 个模块改为 `java { sourceCompatibility = JavaVersion.VERSION_25 }`；Gradle 9 移除 `JavaPluginConvention`，顶层 `sourceCompatibility = 1.17` 已不可用。源码仍为 Java 8 语法 |
+| **`org.beryx.runtime`** | **升级到 2.0.1 即兼容 Gradle 9 / JDK 25，无需移除 `desktop:runtime` 或 `server:dist`**。1.12.5 在 `desktop:jre` 抛 `org/codehaus/groovy/vmplugin/v5/PluginDefaultGroovyMethods`（Groovy 4 已移除该类）；2.0.1 下 `desktop:runtime` 成功产出 `desktop/build/image` |
+| Groovy 4 / 废弃 API | `XmlParser`、`XmlNodePrinter` 改为显式 `import groovy.xml.*`；`maven { url ... }` 与 `duplicatesStrategy(...)` 改为赋值语法；`desktop:dist` 改用独立归档名 `warsmash-dist.jar` 以满足 Gradle 9 任务输出校验 |
+| ANTLR 4.7 | **保留不升级**。JDK 25 下 `generateGrammarSource` 正常生成 FDF/JASS 解析代码；Gradle 9 需显式 `compileJava.dependsOn generateGrammarSource` |
+| XStream 1.4.19 | `InRAMUserManager` 的 `toXML` / `fromXML` 往返在 JDK 25 下正常，**不抛 `InaccessibleObjectException`，无需 `--add-opens`**，`applicationDefaultJvmArgs` 保持为空 |
+| LibGDX 1.12.1 / LWJGL native | `desktop:runGame` 在 JDK 25 下成功创建 OpenGL 3.3 core profile 上下文；地图加载仍需正版 War3 资产与测试地图 |
+| Java 8 语法约束 | 2117 个源文件扫描无 `var` / record / 文本块 / switch 表达式 |
+
+设计决策 3 的「分级处理」最终走第 1 级（升级插件），决策 5 的 `--add-opens` 未触发；`desktop:runtime` 与 `desktop:dist` 均保持可用。
+
+（以下为升级前的评估原文，结论是**技术上可行，但投入产出比低**——主要难度在构建链，不在业务代码。）
 
 ## 结论摘要
 

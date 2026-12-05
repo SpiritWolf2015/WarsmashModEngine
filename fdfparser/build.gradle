@@ -1,6 +1,12 @@
+import groovy.xml.XmlParser
+import groovy.xml.XmlNodePrinter
+
 [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
 
-sourceCompatibility = 1.17
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
 
 sourceSets.main.java.srcDirs = [ "src/", "build/generated-src" ]
 sourceSets.main.antlr.srcDirs = [ "antlr-src/" ]
@@ -28,7 +34,7 @@ task debug(dependsOn: classes, type: JavaExec) {
 }
 
 task dist(type: Jar) {
-    duplicatesStrategy(DuplicatesStrategy.EXCLUDE)
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     manifest {
         attributes 'Main-Class': project.mainClassName
     }
@@ -63,3 +69,5 @@ generateGrammarSource {
     arguments += ["-visitor", "-no-listener"]
     outputDirectory = file("build/generated-src/com/etheller/warsmash/fdfparser")
 }
+
+compileJava.dependsOn generateGrammarSource

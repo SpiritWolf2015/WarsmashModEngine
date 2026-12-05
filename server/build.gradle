@@ -1,8 +1,14 @@
 plugins {
-    id 'org.beryx.runtime' version '1.12.5'
+    id 'org.beryx.runtime' version '2.0.1'
 }
 
-sourceCompatibility = 1.17
+import groovy.xml.XmlParser
+import groovy.xml.XmlNodePrinter
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
 
 sourceSets.main.java.srcDirs = [ "src/" ]
 sourceSets.main.resources.srcDirs = [ "src/" ]
