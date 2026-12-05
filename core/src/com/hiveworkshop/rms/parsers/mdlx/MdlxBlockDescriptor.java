@@ -4,41 +4,41 @@ import com.hiveworkshop.rms.util.Descriptor;
 
 public interface MdlxBlockDescriptor<E> extends Descriptor<E> {
 
-	MdlxBlockDescriptor<MdlxAttachment> ATTACHMENT = MdlxAttachment::new;
+	MdlxBlockDescriptor<MdlxAttachment> ATTACHMENT = new MdlxAttachmentDescriptor();
 
-	MdlxBlockDescriptor<MdlxBone> BONE = MdlxBone::new;
+	MdlxBlockDescriptor<MdlxBone> BONE = new MdlxBoneDescriptor();
 
-	MdlxBlockDescriptor<MdlxCamera> CAMERA = MdlxCamera::new;
+	MdlxBlockDescriptor<MdlxCamera> CAMERA = new MdlxCameraDescriptor();
 
-	MdlxBlockDescriptor<MdlxCollisionShape> COLLISION_SHAPE = MdlxCollisionShape::new;
+	MdlxBlockDescriptor<MdlxCollisionShape> COLLISION_SHAPE = new MdlxCollisionShapeDescriptor();
 
-	MdlxBlockDescriptor<MdlxEventObject> EVENT_OBJECT = MdlxEventObject::new;
+	MdlxBlockDescriptor<MdlxEventObject> EVENT_OBJECT = new MdlxEventObjectDescriptor();
 
-	MdlxBlockDescriptor<MdlxGeoset> GEOSET = MdlxGeoset::new;
+	MdlxBlockDescriptor<MdlxGeoset> GEOSET = new MdlxGeosetDescriptor();
 
-	MdlxBlockDescriptor<MdlxGeosetAnimation> GEOSET_ANIMATION = MdlxGeosetAnimation::new;
+	MdlxBlockDescriptor<MdlxGeosetAnimation> GEOSET_ANIMATION = new MdlxGeosetAnimationDescriptor();
 
-	MdlxBlockDescriptor<MdlxHelper> HELPER = MdlxHelper::new;
+	MdlxBlockDescriptor<MdlxHelper> HELPER = new MdlxHelperDescriptor();
 
-	MdlxBlockDescriptor<MdlxLight> LIGHT = MdlxLight::new;
+	MdlxBlockDescriptor<MdlxLight> LIGHT = new MdlxLightDescriptor();
 
-	MdlxBlockDescriptor<MdlxLayer> LAYER = MdlxLayer::new;
+	MdlxBlockDescriptor<MdlxLayer> LAYER = new MdlxLayerDescriptor();
 
-	MdlxBlockDescriptor<MdlxMaterial> MATERIAL = MdlxMaterial::new;
+	MdlxBlockDescriptor<MdlxMaterial> MATERIAL = new MdlxMaterialDescriptor();
 
-	MdlxBlockDescriptor<MdlxParticleEmitter> PARTICLE_EMITTER = MdlxParticleEmitter::new;
+	MdlxBlockDescriptor<MdlxParticleEmitter> PARTICLE_EMITTER = new MdlxParticleEmitterDescriptor();
 
-	MdlxBlockDescriptor<MdlxParticleEmitter2> PARTICLE_EMITTER2 = MdlxParticleEmitter2::new;
+	MdlxBlockDescriptor<MdlxParticleEmitter2> PARTICLE_EMITTER2 = new MdlxParticleEmitter2Descriptor();
 
-	MdlxBlockDescriptor<MdlxParticleEmitterPopcorn> PARTICLE_EMITTER_POPCORN = MdlxParticleEmitterPopcorn::new;
+	MdlxBlockDescriptor<MdlxParticleEmitterPopcorn> PARTICLE_EMITTER_POPCORN = new MdlxParticleEmitterPopcornDescriptor();
 
-	MdlxBlockDescriptor<MdlxRibbonEmitter> RIBBON_EMITTER = MdlxRibbonEmitter::new;
+	MdlxBlockDescriptor<MdlxRibbonEmitter> RIBBON_EMITTER = new MdlxRibbonEmitterDescriptor();
 
-	MdlxBlockDescriptor<MdlxSequence> SEQUENCE = MdlxSequence::new;
+	MdlxBlockDescriptor<MdlxSequence> SEQUENCE = new MdlxSequenceDescriptor();
 
-	MdlxBlockDescriptor<MdlxTexture> TEXTURE = MdlxTexture::new;
+	MdlxBlockDescriptor<MdlxTexture> TEXTURE = new MdlxTextureDescriptor();
 
-	MdlxBlockDescriptor<MdlxTextureAnimation> TEXTURE_ANIMATION = MdlxTextureAnimation::new;
+	MdlxBlockDescriptor<MdlxTextureAnimation> TEXTURE_ANIMATION = new MdlxTextureAnimationDescriptor();
 
-	MdlxBlockDescriptor<MdlxFaceEffect> FACE_EFFECT = MdlxFaceEffect::new;
+	MdlxBlockDescriptor<MdlxFaceEffect> FACE_EFFECT = new MdlxFaceEffectDescriptor();
 }

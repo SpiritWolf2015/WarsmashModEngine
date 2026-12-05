@@ -257,7 +257,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.ui.dialog.CScriptDialogButton;
 import net.warsmash.parsers.jass.SmashJassParser;
 
 public class Jass2 {
-	private static final Logger LOGGER = LogManager.getLogger(Jass2.class);
+	static final Logger LOGGER = LogManager.getLogger(Jass2.class);
 
 	public static final boolean REPORT_SYNTAX_ERRORS = true;
 
@@ -410,9 +410,9 @@ public class Jass2 {
 		void onCreate(GameUI rootFrame);
 	}
 
-	private static final class JUIEnvironment {
-		private GameUI gameUI;
-		private Element skin;
+	static final class JUIEnvironment {
+		GameUI gameUI;
+		Element skin;
 
 		public JUIEnvironment(final JassProgram jassProgramVisitor, final DataSource dataSource,
 				final Viewport uiViewport, final Scene uiScene, final War3MapViewer war3MapViewer,
@@ -428,142 +428,35 @@ public class Jass2 {
 			final HandleJassType filterType = globals.registerHandleType("filterfunc");
 			final HandleJassType eventidType = globals.registerHandleType("eventid");
 			jassProgramVisitor.getJassNativeManager().createNative("LogError",
-					(arguments, globalScope, triggerScope) -> {
-						final String stringValue = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						LOGGER.error(stringValue);
-						return null;
-					});
+					new JassNative983_LogError());
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertFramePointType",
-					(arguments, globalScope, triggerScope) -> {
-						final int value = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(framePointType, FramePoint.values()[value]);
-					});
+					new JassNative982_ConvertFramePointType(framePointType));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateRootFrame",
-					(arguments, globalScope, triggerScope) -> {
-						final String skinArg = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						final GameSkin skin = GameUI.loadSkin(dataSource, skinArg);
-						final GameUI gameUI = new GameUI(dataSource, skin, uiViewport, uiScene, war3MapViewer, 0,
-								war3MapViewer.getAllObjectData().getWts());
-						JUIEnvironment.this.gameUI = gameUI;
-						JUIEnvironment.this.skin = skin.getSkin();
-						rootFrameListener.onCreate(gameUI);
-						return new HandleJassValue(frameHandleType, gameUI);
-					});
+					new JassNative981_CreateRootFrame(dataSource, frameHandleType, rootFrameListener, uiScene, uiViewport, war3MapViewer, JUIEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("LoadTOCFile",
-					(arguments, globalScope, triggerScope) -> {
-						final String tocFileName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						try {
-							JUIEnvironment.this.gameUI.loadTOCFile(tocFileName);
-						}
-						catch (final IOException e) {
-							throw new RuntimeException(e);
-						}
-						return BooleanJassValue.TRUE;
-					});
+					new JassNative980_LoadTOCFile(JUIEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateSimpleFrame",
-					(arguments, globalScope, triggerScope) -> {
-						final String templateName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						final UIFrame ownerFrame = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<UIFrame>getInstance());
-						final int createContext = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						final UIFrame simpleFrame = JUIEnvironment.this.gameUI.createSimpleFrame(templateName,
-								ownerFrame, createContext);
-						return new HandleJassValue(frameHandleType, simpleFrame);
-					});
+					new JassNative979_CreateSimpleFrame(frameHandleType, JUIEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateFrame",
-					(arguments, globalScope, triggerScope) -> {
-						final String templateName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						final UIFrame ownerFrame = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<UIFrame>getInstance());
-						final int priority = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						final int createContext = arguments.get(3).visit(IntegerJassValueVisitor.getInstance());
-						final UIFrame simpleFrame = JUIEnvironment.this.gameUI.createFrame(templateName, ownerFrame,
-								priority, createContext);
-						return new HandleJassValue(frameHandleType, simpleFrame);
-					});
+					new JassNative978_CreateFrame(frameHandleType, JUIEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetFrameByName",
-					(arguments, globalScope, triggerScope) -> {
-						final String templateName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						final int createContext = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final UIFrame simpleFrame = JUIEnvironment.this.gameUI.getFrameByName(templateName,
-								createContext);
-						return new HandleJassValue(frameHandleType, simpleFrame);
-					});
+					new JassNative977_GetFrameByName(frameHandleType, JUIEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("FrameSetAnchor",
-					(arguments, globalScope, triggerScope) -> {
-						final UIFrame frame = arguments.get(0).visit(ObjectJassValueVisitor.<UIFrame>getInstance());
-						final FramePoint framePoint = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<FramePoint>getInstance());
-						final double x = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final double y = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-
-						frame.addAnchor(new AnchorDefinition(framePoint, GameUI.convertX(uiViewport, (float) x),
-								GameUI.convertY(uiViewport, (float) y)));
-						return null;
-					});
+					new JassNative976_FrameSetAnchor(uiViewport));
 			jassProgramVisitor.getJassNativeManager().createNative("FrameSetAbsPoint",
-					(arguments, globalScope, triggerScope) -> {
-						final UIFrame frame = arguments.get(0).visit(ObjectJassValueVisitor.<UIFrame>getInstance());
-						final FramePoint framePoint = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<FramePoint>getInstance());
-						final double x = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final double y = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-						frame.setFramePointX(framePoint, GameUI.convertX(uiViewport, (float) x));
-						frame.setFramePointY(framePoint, GameUI.convertY(uiViewport, (float) y));
-						return null;
-					});
+					new JassNative975_FrameSetAbsPoint(uiViewport));
 			jassProgramVisitor.getJassNativeManager().createNative("FrameSetPoint",
-					(arguments, globalScope, triggerScope) -> {
-						final UIFrame frame = arguments.get(0).visit(ObjectJassValueVisitor.<UIFrame>getInstance());
-						final FramePoint framePoint = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<FramePoint>getInstance());
-						final UIFrame otherFrame = arguments.get(2)
-								.visit(ObjectJassValueVisitor.<UIFrame>getInstance());
-						final FramePoint otherPoint = arguments.get(3)
-								.visit(ObjectJassValueVisitor.<FramePoint>getInstance());
-						final double x = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final double y = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-
-						frame.addSetPoint(new SetPoint(framePoint, otherFrame, otherPoint,
-								GameUI.convertX(uiViewport, (float) x), GameUI.convertY(uiViewport, (float) y)));
-						return null;
-					});
+					new JassNative974_FrameSetPoint(uiViewport));
 			jassProgramVisitor.getJassNativeManager().createNative("FrameSetText",
-					(arguments, globalScope, triggerScope) -> {
-						final StringFrame frame = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<StringFrame>getInstance());
-						final String text = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-
-						JUIEnvironment.this.gameUI.setText(frame, text);
-						return null;
-					});
+					new JassNative973_FrameSetText(JUIEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("FrameSetTextColor",
-					(arguments, globalScope, triggerScope) -> {
-						final StringFrame frame = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<StringFrame>getInstance());
-						final int colorInt = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						frame.setColor(new Color(colorInt));
-						return null;
-					});
+					new JassNative972_FrameSetTextColor());
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertColor",
-					(arguments, globalScope, triggerScope) -> {
-						final int a = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final int r = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final int g = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						final int b = arguments.get(3).visit(IntegerJassValueVisitor.getInstance());
-						return IntegerJassValue.of(a | (b << 8) | (g << 16) | (r << 24));
-					});
+					new JassNative971_ConvertColor());
 			jassProgramVisitor.getJassNativeManager().createNative("FramePositionBounds",
-					(arguments, globalScope, triggerScope) -> {
-						final UIFrame frame = arguments.get(0).visit(ObjectJassValueVisitor.<UIFrame>getInstance());
-						frame.positionBounds(JUIEnvironment.this.gameUI, uiViewport);
-						return null;
-					});
+					new JassNative970_FramePositionBounds(uiViewport, JUIEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SkinGetField",
-					(arguments, globalScope, triggerScope) -> {
-						final String fieldName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						return new StringJassValue(JUIEnvironment.this.skin.getField(fieldName));
-					});
+					new JassNative969_SkinGetField(JUIEnvironment.this));
 			setupTriggerAPI(jassProgramVisitor, triggerType, triggerActionType, triggerConditionType, boolExprType,
 					conditionFuncType, filterType, eventidType);
 		}
@@ -571,10 +464,10 @@ public class Jass2 {
 
 	public static final class CommonEnvironment {
 
-		private GameUI gameUI;
-		private Element skin;
+		GameUI gameUI;
+		Element skin;
 		private final JassProgram jassProgramVisitor;
-		private CSimulation simulation;
+		CSimulation simulation;
 
 		private CommonEnvironment(final JassProgram jassProgramVisitor, final DataSource dataSource,
 				final Viewport uiViewport, final Scene uiScene, final War3MapViewer war3MapViewer,
@@ -740,68 +633,20 @@ public class Jass2 {
 					itemtypeType, attacktypeType, damagetypeType, weapontypeType, soundtypeType, pathingtypeType);
 
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertOrderButtonType",
-					(arguments, globalScope, triggerScope) -> {
-						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(orderbuttontypeType, COrderButton.JassOrderButtonType.VALUES[i]);
-					});
+					new JassNative968_ConvertOrderButtonType(orderbuttontypeType));
 
-			jassProgramVisitor.getJassNativeManager().createNative("UnitId", (arguments, globalScope, triggerScope) -> {
-				final String idString = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-				final CUnitType unitTypeTmp = CommonEnvironment.this.simulation.getUnitData()
-						.getUnitTypeByJassLegacyName(idString);
-				return IntegerJassValue.of((unitTypeTmp == null) ? 0 : unitTypeTmp.getTypeId().getValue());
-			});
+			jassProgramVisitor.getJassNativeManager().createNative("UnitId", new JassNative967_UnitId(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("UnitId2String",
-					(arguments, globalScope, triggerScope) -> {
-						final Integer id = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final War3ID war3id = new War3ID(id);
-						final CUnitType unitTypeTmp = CommonEnvironment.this.simulation.getUnitData()
-								.getUnitType(war3id);
-						return unitTypeTmp == null ? JassType.STRING.getNullValue()
-								: new StringJassValue(unitTypeTmp.getLegacyName());
-					});
+					new JassNative966_UnitId2String(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("AbilityId",
-					(arguments, globalScope, triggerScope) -> {
-						return IntegerJassValue.of(0);
-					});
+					new JassNative965_AbilityId());
 			jassProgramVisitor.getJassNativeManager().createNative("AbilityId2String",
-					(arguments, globalScope, triggerScope) -> {
-						return new StringJassValue("");
-					});
+					new JassNative964_AbilityId2String());
 			jassProgramVisitor.getJassNativeManager().createNative("GetObjectName",
-					(arguments, globalScope, triggerScope) -> {
-						final Integer id = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final War3ID war3id = new War3ID(id);
-						final CUnitType unitTypeTmp = CommonEnvironment.this.simulation.getUnitData()
-								.getUnitType(war3id);
-						if (unitTypeTmp != null) {
-							return new StringJassValue(unitTypeTmp.getName());
-						}
-						// TODO for now this looks in the ability editor data, not the fast symbol table
-						// layer on top, because the layer on top forgot to have a name value...
-						final GameObject abilityEditorData = war3MapViewer.getAllObjectData().getAbilities()
-								.get(war3id);
-						if (abilityEditorData != null) {
-							return new StringJassValue(abilityEditorData.getName());
-						}
-						final ItemUI itemUI = war3MapViewer.getAbilityDataUI().getItemUI(war3id);
-						if (itemUI != null) {
-							return new StringJassValue(itemUI.getName());
-						}
-						final CDestructableType destructableTypeTmp = CommonEnvironment.this.simulation
-								.getDestructableData().getUnitType(war3id);
-						if (destructableTypeTmp != null) {
-							return new StringJassValue(destructableTypeTmp.getName());
-						}
-						return new StringJassValue("");
-					});
+					new JassNative963_GetObjectName(war3MapViewer, CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitName",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichWidget = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						return whichWidget == null ? JassType.STRING.getNullValue()
-								: new StringJassValue(whichWidget.getUnitType().getName());
-					});
+					new JassNative962_GetUnitName());
 			registerConversionAndStringNatives(jassProgramVisitor, war3MapViewer.getGameUI());
 			final War3MapConfig mapConfig = war3MapViewer.getMapConfig();
 			registerConfigNatives(jassProgramVisitor, mapConfig, startlocprioType, gametypeType, placementType,
@@ -811,69 +656,24 @@ public class Jass2 {
 			// ============================================================================
 			// Timer API
 			//
-			final JassFunction createTimerFxn = (arguments, globalScope, triggerScope) -> {
-				return new HandleJassValue(timerType,
-						new CTimerJass(CommonEnvironment.this.simulation.getHandleIdAllocator().createId()));
-			};
+			final JassFunction createTimerFxn = new JassNative961_GetUnitName(timerType, CommonEnvironment.this);
 			jassProgramVisitor.getJassNativeManager().createNative("CreateTimer", createTimerFxn);
 			timerType.setConstructorNative(new HandleJassTypeConstructor("CreateTimer"));
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyTimer",
-					(arguments, globalScope, triggerScope) -> {
-						final CTimer timer = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						CommonEnvironment.this.simulation.unregisterTimer(timer);
-						return null;
-					});
+					new JassNative960_DestroyTimer(CommonEnvironment.this));
 			timerType.setDestructorNative(new HandleJassTypeConstructor("DestroyTimer"));
 			jassProgramVisitor.getJassNativeManager().createNative("TimerStart",
-					(arguments, globalScope, triggerScope) -> {
-						final CTimerJassBase timer = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final Double timeout = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-						final boolean periodic = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						final CodeJassValue handlerFunc = nullable(arguments, 3, CodeJassValueVisitor.getInstance());
-						if ((timer != null) && !timer.isRunning()) {
-							timer.setTimeoutTime(timeout.floatValue());
-							timer.setRepeats(periodic);
-							timer.setHandlerFunc(handlerFunc);
-							timer.start(CommonEnvironment.this.simulation);
-						}
-						return null;
-					});
+					new JassNative959_TimerStart(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("TimerGetElapsed",
-					(arguments, globalScope, triggerScope) -> {
-						final CTimer timer = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (timer == null) {
-							return RealJassValue.ZERO;
-						}
-						return RealJassValue.of(timer.getElapsed(CommonEnvironment.this.simulation));
-					});
+					new JassNative958_TimerGetElapsed(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("TimerGetRemaining",
-					(arguments, globalScope, triggerScope) -> {
-						final CTimer timer = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (timer == null) {
-							return RealJassValue.ZERO;
-						}
-						return RealJassValue.of(timer.getRemaining(CommonEnvironment.this.simulation));
-					});
+					new JassNative957_TimerGetRemaining(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("TimerGetTimeout",
-					(arguments, globalScope, triggerScope) -> {
-						final CTimer timer = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (timer == null) {
-							return RealJassValue.ZERO;
-						}
-						return RealJassValue.of(timer.getTimeoutTime());
-					});
+					new JassNative956_TimerGetTimeout());
 			jassProgramVisitor.getJassNativeManager().createNative("PauseTimer",
-					(arguments, globalScope, triggerScope) -> {
-						final CTimer timer = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						timer.pause(CommonEnvironment.this.simulation);
-						return null;
-					});
+					new JassNative955_PauseTimer(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("ResumeTimer",
-					(arguments, globalScope, triggerScope) -> {
-						final CTimer timer = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						timer.resume(CommonEnvironment.this.simulation);
-						return null;
-					});
+					new JassNative954_ResumeTimer(CommonEnvironment.this));
 
 			// ============================================================================
 			// Group API
@@ -888,850 +688,119 @@ public class Jass2 {
 				}
 			});
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyGroup",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						LOGGER.error(
-								"DestroyGroup called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
-						return null;
-					});
+					new JassNative953_DestroyGroup());
 			jassProgramVisitor.getJassNativeManager().createNative("GroupAddUnit",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = nullable(arguments, 0,
-								ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final CUnit whichUnit = arguments.get(1).visit(ObjectJassValueVisitor.<CUnit>getInstance());
-						if (group != null && whichUnit != null) {
-							if (!group.contains(whichUnit)) {
-								group.add(whichUnit);
-							}
-						}
-						return null;
-					});
+					new JassNative952_GroupAddUnit());
 			jassProgramVisitor.getJassNativeManager().createNative("GroupRemoveUnit",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final CUnit whichUnit = arguments.get(1).visit(ObjectJassValueVisitor.<CUnit>getInstance());
-						group.remove(whichUnit);
-						return null;
-					});
-			final JassFunction groupAddGroupFast = (arguments, globalScope, triggerScope) -> {
-				final List<CUnit> group = arguments.get(0).visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-				final List<CUnit> addGroup = arguments.get(1).visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-				// TODO: this is not fast. This is slow. use HashSet<Unit> to be fast.
-				for (final CUnit unit : addGroup) {
-					if (!group.contains(unit)) {
-						group.add(unit);
-					}
-				}
-				return null;
-			};
+					new JassNative951_GroupRemoveUnit());
+			final JassFunction groupAddGroupFast = new JassNative950_GroupRemoveUnit();
 			jassProgramVisitor.getJassNativeManager().createNative("BlzGroupAddGroupFast", groupAddGroupFast);
 			jassProgramVisitor.getJassNativeManager().createNative("GroupAddGroupFast", groupAddGroupFast);
-			final JassFunction groupRemoveGroupFast = (arguments, globalScope, triggerScope) -> {
-				final List<CUnit> group = arguments.get(0).visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-				final List<CUnit> removeGroup = arguments.get(1)
-						.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-				group.removeAll(removeGroup);
-				return null;
-			};
+			final JassFunction groupRemoveGroupFast = new JassNative949_GroupAddGroupFast();
 			jassProgramVisitor.getJassNativeManager().createNative("BlzGroupRemoveGroupFast", groupRemoveGroupFast);
 			jassProgramVisitor.getJassNativeManager().createNative("GroupRemoveGroupFast", groupRemoveGroupFast);
 			jassProgramVisitor.getJassNativeManager().createNative("GroupClear",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						group.clear();
-						return null;
-					});
-			final JassFunction groupGetSize = (arguments, globalScope, triggerScope) -> {
-				final List<CUnit> group = arguments.get(0).visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-				return IntegerJassValue.of(group.size());
-			};
+					new JassNative948_GroupClear());
+			final JassFunction groupGetSize = new JassNative947_GroupClear();
 			jassProgramVisitor.getJassNativeManager().createNative("BlzGroupGetSize", groupGetSize);
 			jassProgramVisitor.getJassNativeManager().createNative("GroupGetSize", groupGetSize);
-			final JassFunction groupGetUnitAt = (arguments, globalScope, triggerScope) -> {
-				final List<CUnit> group = arguments.get(0).visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-				final int index = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-				return new HandleJassValue(unitType, group.get(index));
-			};
+			final JassFunction groupGetUnitAt = new JassNative946_GroupGetSize(unitType);
 			jassProgramVisitor.getJassNativeManager().createNative("BlzGroupUnitAt", groupGetUnitAt);
 			jassProgramVisitor.getJassNativeManager().createNative("GroupUnitAt", groupGetUnitAt);
 			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsOfType",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final String unitname = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						final TriggerBooleanExpression filter = nullable(arguments, 2,
-								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-						for (final CUnit unit : CommonEnvironment.this.simulation.getUnits()) {
-							if (unitname.equals(unit.getUnitType().getLegacyName())) {
-								if ((filter == null) || filter.evaluate(globalScope,
-										CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-									// TODO the trigger scope for evaluation here might need to be a clean one?
-									group.add(unit);
-								}
-							}
-						}
-						return null;
-					});
+					new JassNative945_GroupEnumUnitsOfType(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsOfPlayer",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final CPlayerJass player = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-						final TriggerBooleanExpression filter = nullable(arguments, 2,
-								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-						for (final CUnit unit : CommonEnvironment.this.simulation.getUnits()) {
-							if (unit.getPlayerIndex() == player.getId()) {
-								if ((filter == null) || filter.evaluate(globalScope,
-										CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-									// TODO the trigger scope for evaluation here might need to be a clean one?
-									group.add(unit);
-								}
-							}
-						}
-						return null;
-					});
+					new JassNative944_GroupEnumUnitsOfPlayer(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("IssuePointOrderLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichUnit == null) {
-							return BooleanJassValue.FALSE;
-						}
-						final String orderString = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						final AbilityPointTarget whichLocation = arguments.get(2)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final CPlayerUnitOrderExecutor defaultPlayerUnitOrderExecutor = CommonEnvironment.this.simulation
-								.getDefaultPlayerUnitOrderExecutor(whichUnit.getPlayerIndex());
-						final BooleanAbilityActivationReceiver activationReceiver = BooleanAbilityActivationReceiver.INSTANCE;
-						final int orderId = OrderIdUtils.getOrderId(orderString);
-						int abilityHandleId = 0;
-						AbilityPointTarget targetAsPoint = new AbilityPointTarget(whichLocation.x, whichLocation.y);
-						for (final CAbility ability : whichUnit.getAbilities()) {
-							ability.checkCanUse(CommonEnvironment.this.simulation, whichUnit, orderId,
-									activationReceiver);
-							if (activationReceiver.isOk()) {
-								final PointAbilityTargetCheckReceiver targetReceiver = PointAbilityTargetCheckReceiver.INSTANCE;
-								ability.checkCanTarget(CommonEnvironment.this.simulation, whichUnit, orderId,
-										targetAsPoint, targetReceiver.reset());
-								if (targetReceiver.getTarget() != null) {
-									targetAsPoint = targetReceiver.getTarget();
-									abilityHandleId = ability.getHandleId();
-								}
-							}
-						}
-						if (abilityHandleId != 0) {
-							defaultPlayerUnitOrderExecutor.issuePointOrder(whichUnit.getHandleId(), abilityHandleId,
-									orderId, targetAsPoint.x, targetAsPoint.y, false);
-						}
-						return BooleanJassValue.of(abilityHandleId != 0);
-					});
-			final JassFunction issuePointOrderById = (arguments, globalScope, triggerScope) -> {
-				final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-				if (whichUnit == null) {
-					return BooleanJassValue.FALSE;
-				}
-				final int orderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-				final double whichLocationX = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-				final double whichLocationY = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-				final CPlayerUnitOrderExecutor defaultPlayerUnitOrderExecutor = CommonEnvironment.this.simulation
-						.getDefaultPlayerUnitOrderExecutor(whichUnit.getPlayerIndex());
-				final BooleanAbilityActivationReceiver activationReceiver = BooleanAbilityActivationReceiver.INSTANCE;
-				int abilityHandleId = 0;
-				AbilityPointTarget targetAsPoint = new AbilityPointTarget((float) whichLocationX,
-						(float) whichLocationY);
-				for (final CAbility ability : whichUnit.getAbilities()) {
-					ability.checkCanUse(CommonEnvironment.this.simulation, whichUnit, orderId, activationReceiver);
-					if (activationReceiver.isOk()) {
-						final PointAbilityTargetCheckReceiver targetReceiver = PointAbilityTargetCheckReceiver.INSTANCE;
-						ability.checkCanTarget(CommonEnvironment.this.simulation, whichUnit, orderId, targetAsPoint,
-								targetReceiver.reset());
-						if (targetReceiver.getTarget() != null) {
-							targetAsPoint = targetReceiver.getTarget();
-							abilityHandleId = ability.getHandleId();
-						}
-					}
-				}
-				if (abilityHandleId != 0) {
-					defaultPlayerUnitOrderExecutor.issuePointOrder(whichUnit.getHandleId(), abilityHandleId, orderId,
-							targetAsPoint.x, targetAsPoint.y, false);
-				}
-				return BooleanJassValue.of(abilityHandleId != 0);
-			};
+					new JassNative943_IssuePointOrderLoc(CommonEnvironment.this));
+			final JassFunction issuePointOrderById = new JassNative942_IssuePointOrderLoc(CommonEnvironment.this);
 			jassProgramVisitor.getJassNativeManager().createNative("IssuePointOrderById", issuePointOrderById);
 			// TODO if BuildOrderById is actually different from PointOrderById then this
 			// needs to be fixed:
 			jassProgramVisitor.getJassNativeManager().createNative("IssueBuildOrderById", issuePointOrderById);
 			jassProgramVisitor.getJassNativeManager().createNative("IssueTargetOrder",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichUnit == null) {
-							return BooleanJassValue.FALSE;
-						}
-						final String orderString = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						CWidget whichTarget = arguments.get(2).visit(ObjectJassValueVisitor.getInstance());
-						final CPlayerUnitOrderExecutor defaultPlayerUnitOrderExecutor = CommonEnvironment.this.simulation
-								.getDefaultPlayerUnitOrderExecutor(whichUnit.getPlayerIndex());
-						final BooleanAbilityActivationReceiver activationReceiver = BooleanAbilityActivationReceiver.INSTANCE;
-						final int orderId = OrderIdUtils.getOrderId(orderString);
-						int abilityHandleId = 0;
-						for (final CAbility ability : whichUnit.getAbilities()) {
-							ability.checkCanUse(CommonEnvironment.this.simulation, whichUnit, orderId,
-									activationReceiver);
-							if (activationReceiver.isOk()) {
-								final CWidgetAbilityTargetCheckReceiver targetReceiver = CWidgetAbilityTargetCheckReceiver.INSTANCE;
-								ability.checkCanTarget(CommonEnvironment.this.simulation, whichUnit, orderId,
-										whichTarget, targetReceiver.reset());
-								if (targetReceiver.getTarget() != null) {
-									whichTarget = targetReceiver.getTarget();
-									abilityHandleId = ability.getHandleId();
-								}
-							}
-						}
-						if (abilityHandleId != 0) {
-							defaultPlayerUnitOrderExecutor.issueTargetOrder(whichUnit.getHandleId(), abilityHandleId,
-									orderId, whichTarget.getHandleId(), false);
-						}
-						return BooleanJassValue.of(abilityHandleId != 0);
-					});
+					new JassNative941_IssueTargetOrder(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("IssueTargetOrderById",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichUnit == null) {
-							return BooleanJassValue.FALSE;
-						}
-						final int orderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						CWidget whichTarget = arguments.get(2).visit(ObjectJassValueVisitor.getInstance());
-						final CPlayerUnitOrderExecutor defaultPlayerUnitOrderExecutor = CommonEnvironment.this.simulation
-								.getDefaultPlayerUnitOrderExecutor(whichUnit.getPlayerIndex());
-						final BooleanAbilityActivationReceiver activationReceiver = BooleanAbilityActivationReceiver.INSTANCE;
-						int abilityHandleId = 0;
-						for (final CAbility ability : whichUnit.getAbilities()) {
-							ability.checkCanUse(CommonEnvironment.this.simulation, whichUnit, orderId,
-									activationReceiver);
-							if (activationReceiver.isOk()) {
-								final CWidgetAbilityTargetCheckReceiver targetReceiver = CWidgetAbilityTargetCheckReceiver.INSTANCE;
-								ability.checkCanTarget(CommonEnvironment.this.simulation, whichUnit, orderId,
-										whichTarget, targetReceiver.reset());
-								if (targetReceiver.getTarget() != null) {
-									whichTarget = targetReceiver.getTarget();
-									abilityHandleId = ability.getHandleId();
-								}
-							}
-						}
-						if (abilityHandleId != 0) {
-							defaultPlayerUnitOrderExecutor.issueTargetOrder(whichUnit.getHandleId(), abilityHandleId,
-									orderId, whichTarget.getHandleId(), false);
-						}
-						return BooleanJassValue.of(abilityHandleId != 0);
-					});
+					new JassNative940_IssueTargetOrderById(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("IssueImmediateOrder",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (whichUnit == null) {
-							return BooleanJassValue.FALSE;
-						}
-						final String orderString = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						final CPlayerUnitOrderExecutor defaultPlayerUnitOrderExecutor = CommonEnvironment.this.simulation
-								.getDefaultPlayerUnitOrderExecutor(whichUnit.getPlayerIndex());
-						final BooleanAbilityActivationReceiver activationReceiver = BooleanAbilityActivationReceiver.INSTANCE;
-						final int orderId = OrderIdUtils.getOrderId(orderString);
-						int abilityHandleId = 0;
-						for (final CAbility ability : whichUnit.getAbilities()) {
-							ability.checkCanUse(CommonEnvironment.this.simulation, whichUnit, orderId,
-									activationReceiver);
-							if (activationReceiver.isOk()) {
-								final BooleanAbilityTargetCheckReceiver<Void> targetReceiver = BooleanAbilityTargetCheckReceiver
-										.<Void>getInstance();
-								ability.checkCanTargetNoTarget(CommonEnvironment.this.simulation, whichUnit, orderId,
-										targetReceiver.reset());
-								if (targetReceiver.isTargetable()) {
-									abilityHandleId = ability.getHandleId();
-								}
-							}
-						}
-						defaultPlayerUnitOrderExecutor.issueImmediateOrder(whichUnit.getHandleId(), abilityHandleId,
-								orderId, false);
-						return BooleanJassValue.of(abilityHandleId != 0);
-					});
+					new JassNative939_IssueImmediateOrder(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("IssueImmediateOrderById",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (whichUnit == null) {
-							return BooleanJassValue.FALSE;
-						}
-						final int orderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final CPlayerUnitOrderExecutor defaultPlayerUnitOrderExecutor = CommonEnvironment.this.simulation
-								.getDefaultPlayerUnitOrderExecutor(whichUnit.getPlayerIndex());
-						final BooleanAbilityActivationReceiver activationReceiver = BooleanAbilityActivationReceiver.INSTANCE;
-						int abilityHandleId = 0;
-						for (final CAbility ability : whichUnit.getAbilities()) {
-							ability.checkCanUse(CommonEnvironment.this.simulation, whichUnit, orderId,
-									activationReceiver);
-							if (activationReceiver.isOk()) {
-								final BooleanAbilityTargetCheckReceiver<Void> targetReceiver = BooleanAbilityTargetCheckReceiver
-										.<Void>getInstance();
-								ability.checkCanTargetNoTarget(CommonEnvironment.this.simulation, whichUnit, orderId,
-										targetReceiver.reset());
-								if (targetReceiver.isTargetable()) {
-									abilityHandleId = ability.getHandleId();
-								}
-							}
-						}
-						defaultPlayerUnitOrderExecutor.issueImmediateOrder(whichUnit.getHandleId(), abilityHandleId,
-								orderId, false);
-						return BooleanJassValue.of(abilityHandleId != 0);
-					});
+					new JassNative938_IssueImmediateOrderById(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("UnitDamageTarget",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final CWidget target = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						final double amount = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final boolean attack = arguments.get(3).visit(BooleanJassValueVisitor.getInstance());
-						final boolean ranged = arguments.get(4).visit(BooleanJassValueVisitor.getInstance());
-						CAttackType attackType = nullable(arguments, 5, ObjectJassValueVisitor.getInstance());
-						CDamageType damageType = nullable(arguments, 6, ObjectJassValueVisitor.getInstance());
-						CWeaponSoundTypeJass weaponType = nullable(arguments, 7, ObjectJassValueVisitor.getInstance());
-						if (whichUnit != null) {
-							if (target != null) {
-								if (attackType == null) {
-									attackType = CAttackType.UNKNOWN;
-								}
-								if (weaponType == null) {
-									weaponType = CWeaponSoundTypeJass.WHOKNOWS;
-								}
-								if (damageType == null) {
-									damageType = CDamageType.UNKNOWN;
-								}
-								target.damage(CommonEnvironment.this.simulation, whichUnit, attack, ranged, attackType,
-										damageType, weaponType.name(), (float) amount);
-								return BooleanJassValue.TRUE;
-							}
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative937_UnitDamageTarget(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsOfTypeCounted",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final String unitname = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						final TriggerBooleanExpression filter = nullable(arguments, 2,
-								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-						final Integer countLimit = arguments.get(3).visit(IntegerJassValueVisitor.getInstance());
-						int count = 0;
-						for (final CUnit unit : CommonEnvironment.this.simulation.getUnits()) {
-							if (unitname.equals(unit.getUnitType().getLegacyName())) {
-								if ((filter == null) || filter.evaluate(globalScope,
-										CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-									// TODO the trigger scope for evaluation here might need to be a clean one?
-									group.add(unit);
-									count++;
-									if (count >= countLimit) {
-										break;
-									}
-								}
-							}
-						}
-						return null;
-					});
+					new JassNative936_GroupEnumUnitsOfTypeCounted(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsInRect",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final Rectangle rect = nullable(arguments, 1, ObjectJassValueVisitor.<Rectangle>getInstance());
-						if (rect != null) {
-							final TriggerBooleanExpression filter = nullable(arguments, 2,
-									ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-							// TODO: maybe change so that calling corpse function here as well is not needed
-							CommonEnvironment.this.simulation.getWorldCollision().enumUnitsInRect(rect, (unit) -> {
-								if ((filter == null) || filter.evaluate(globalScope,
-										CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-									// TODO the trigger scope for evaluation here might need to be a clean one?
-									group.add(unit);
-								}
-								return false;
-							});
-						}
-						return null;
-					});
+					new JassNative935_GroupEnumUnitsInRect(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsInRectCounted",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final Rectangle rect = arguments.get(1).visit(ObjectJassValueVisitor.<Rectangle>getInstance());
-						final TriggerBooleanExpression filter = nullable(arguments, 2,
-								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-						final Integer countLimit = arguments.get(3).visit(IntegerJassValueVisitor.getInstance());
-						CommonEnvironment.this.simulation.getWorldCollision().enumUnitsOrCorpsesInRect(rect,
-								new CUnitEnumFunction() {
-									int count = 0;
-
-									@Override
-									public boolean call(final CUnit unit) {
-										if ((filter == null) || filter.evaluate(globalScope,
-												CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-											// TODO the trigger scope for evaluation here might need to be a clean one?
-											group.add(unit);
-											this.count++;
-											if (this.count >= countLimit) {
-												return true;
-											}
-										}
-										return false;
-									}
-								});
-						return null;
-					});
+					new JassNative934_GroupEnumUnitsInRectCounted(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsInRange",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final float x = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float radius = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final TriggerBooleanExpression filter = nullable(arguments, 4,
-								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-						CommonEnvironment.this.simulation.getWorldCollision().enumUnitsOrCorpsesInRange(x, y, radius,
-								(unit) -> {
-									if (unit.distance(x, y) <= radius) {
-										if ((filter == null) || filter.evaluate(globalScope,
-												CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-											// TODO the trigger scope for evaluation here might need to be a clean one?
-											group.add(unit);
-										}
-									}
-									return false;
-								});
-						return null;
-					});
+					new JassNative933_GroupEnumUnitsInRange(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsInRangeOfLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final AbilityPointTarget whichLocation = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
-						final float x = whichLocation.x;
-						final float y = whichLocation.y;
-						final float radius = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final TriggerBooleanExpression filter = nullable(arguments, 3,
-								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-
-						CommonEnvironment.this.simulation.getWorldCollision().enumUnitsOrCorpsesInRange(x, y, radius,
-								(unit) -> {
-									if (unit.distance(x, y) <= radius) {
-										if ((filter == null) || filter.evaluate(globalScope,
-												CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-											// TODO the trigger scope for evaluation here might need to be a clean one?
-											group.add(unit);
-										}
-									}
-									return false;
-								});
-						return null;
-					});
+					new JassNative932_GroupEnumUnitsInRangeOfLoc(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsInRangeCounted",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final float x = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float radius = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final TriggerBooleanExpression filter = nullable(arguments, 4,
-								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-						final Integer countLimit = arguments.get(5).visit(IntegerJassValueVisitor.getInstance());
-						CommonEnvironment.this.simulation.getWorldCollision().enumUnitsOrCorpsesInRange(x, y, radius,
-								new CUnitEnumFunction() {
-									int count = 0;
-
-									@Override
-									public boolean call(final CUnit unit) {
-										if (unit.distance(x, y) <= radius) {
-											if ((filter == null) || filter.evaluate(globalScope,
-													CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-												// TODO the trigger scope for evaluation here might need to be a clean
-												// one?
-												group.add(unit);
-												this.count++;
-												if (this.count >= countLimit) {
-													return true;
-												}
-											}
-										}
-										return false;
-									}
-								});
-						return null;
-					});
+					new JassNative931_GroupEnumUnitsInRangeCounted(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsInRangeOfLocCounted",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final AbilityPointTarget whichLocation = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
-						final float x = whichLocation.x;
-						final float y = whichLocation.y;
-						final float radius = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final TriggerBooleanExpression filter = nullable(arguments, 3,
-								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-						final Integer countLimit = arguments.get(4).visit(IntegerJassValueVisitor.getInstance());
-						CommonEnvironment.this.simulation.getWorldCollision().enumUnitsOrCorpsesInRange(x, y, radius,
-								new CUnitEnumFunction() {
-									int count = 0;
-
-									@Override
-									public boolean call(final CUnit unit) {
-										if (unit.distance(x, y) <= radius) {
-											if ((filter == null) || filter.evaluate(globalScope,
-													CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-												// TODO the trigger scope for evaluation here might need to be a
-												// clean one?
-												group.add(unit);
-												this.count++;
-												if (this.count >= countLimit) {
-													return true;
-												}
-											}
-										}
-										return false;
-									}
-								});
-						return null;
-					});
+					new JassNative930_GroupEnumUnitsInRangeOfLocCounted(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GroupImmediateOrder",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final String order = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						final int orderId = OrderIdUtils.getOrderId(order);
-						boolean success = true;
-						for (final CUnit unit : group) {
-							success &= unit.order(CommonEnvironment.this.simulation, orderId, null);
-						}
-						return BooleanJassValue.of(success);
-					});
+					new JassNative929_GroupImmediateOrder(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GroupImmediateOrderById",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final int order = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						boolean success = true;
-						for (final CUnit unit : group) {
-							success &= unit.order(CommonEnvironment.this.simulation, order, null);
-						}
-						return BooleanJassValue.of(success);
-					});
+					new JassNative928_GroupImmediateOrderById(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GroupPointOrder",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final String order = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						final Double x = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final Double y = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-						final AbilityPointTarget target = new AbilityPointTarget(x.floatValue(), y.floatValue());
-						final int orderId = OrderIdUtils.getOrderId(order);
-						boolean success = true;
-						for (final CUnit unit : group) {
-							success &= unit.order(CommonEnvironment.this.simulation, orderId, target);
-						}
-						return BooleanJassValue.of(success);
-					});
+					new JassNative927_GroupPointOrder(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GroupPointOrderLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final String order = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						final AbilityPointTarget whichLocation = arguments.get(2)
-								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
-						final AbilityPointTarget target = new AbilityPointTarget(whichLocation.x, whichLocation.y);
-						final int orderId = OrderIdUtils.getOrderId(order);
-						boolean success = true;
-						for (final CUnit unit : group) {
-							success &= unit.order(CommonEnvironment.this.simulation, orderId, target);
-						}
-						return BooleanJassValue.of(success);
-					});
+					new JassNative926_GroupPointOrderLoc(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GroupPointOrderById",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final int orderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final Double x = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final Double y = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-						final AbilityPointTarget target = new AbilityPointTarget(x.floatValue(), y.floatValue());
-						boolean success = true;
-						for (final CUnit unit : group) {
-							success &= unit.order(CommonEnvironment.this.simulation, orderId, target);
-						}
-						return BooleanJassValue.of(success);
-					});
+					new JassNative925_GroupPointOrderById(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GroupPointOrderByIdLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final int orderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final AbilityPointTarget whichLocation = arguments.get(2)
-								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
-						final AbilityPointTarget target = new AbilityPointTarget(whichLocation.x, whichLocation.y);
-						boolean success = true;
-						for (final CUnit unit : group) {
-							success &= unit.order(CommonEnvironment.this.simulation, orderId, target);
-						}
-						return BooleanJassValue.of(success);
-					});
+					new JassNative924_GroupPointOrderByIdLoc(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GroupTargetOrder",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final String order = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						final CWidget target = arguments.get(2).visit(ObjectJassValueVisitor.<CWidget>getInstance());
-						final int orderId = OrderIdUtils.getOrderId(order);
-						boolean success = true;
-						for (final CUnit unit : group) {
-							success &= unit.order(CommonEnvironment.this.simulation, orderId, target);
-						}
-						return BooleanJassValue.of(success);
-					});
+					new JassNative923_GroupTargetOrder(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GroupTargetOrderById",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						final int orderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final CWidget target = arguments.get(2).visit(ObjectJassValueVisitor.<CWidget>getInstance());
-						boolean success = true;
-						for (final CUnit unit : group) {
-							success &= unit.order(CommonEnvironment.this.simulation, orderId, target);
-						}
-						return BooleanJassValue.of(success);
-					});
+					new JassNative922_GroupTargetOrderById(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("ForGroup",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (group != null) {
-							final CodeJassValue callback = arguments.get(1).visit(CodeJassValueVisitor.getInstance());
-							try {
-								for (final CUnit unit : group) {
-									globalScope.runThreadUntilCompletion(globalScope.createThread(callback,
-											CommonTriggerExecutionScope.enumScope(triggerScope, unit)));
-								}
-							}
-							catch (final Exception e) {
-								throw new JassException(globalScope, "Exception during ForGroup", e);
-							}
-						}
-						return null;
-					});
+					new JassNative921_ForGroup());
 			jassProgramVisitor.getJassNativeManager().createNative("FirstOfGroup",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						if (group.isEmpty()) {
-							return unitType.getNullValue();
-						}
-						return new HandleJassValue(unitType, group.get(0));
-					});
+					new JassNative920_FirstOfGroup(unitType));
 			// ============================================================================
 			// Force API
 			//
 			jassProgramVisitor.getJassNativeManager().createNative("CreateForce",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(forceType, new ArrayList<CPlayerJass>());
-					});
+					new JassNative919_CreateForce(forceType));
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyForce",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CPlayerJass> force = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CPlayerJass>>getInstance());
-						LOGGER.error(
-								"DestroyForce called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
-						return null;
-					});
+					new JassNative918_DestroyForce());
 			jassProgramVisitor.getJassNativeManager().createNative("ForceAddPlayer",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CPlayerJass> force = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CPlayerJass>>getInstance());
-						final CPlayerJass player = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-						if (force == null) {
-							throw new JassException(globalScope, "force is null", new NullPointerException());
-						}
-						force.add(player);
-						return null;
-					});
+					new JassNative917_ForceAddPlayer());
 			jassProgramVisitor.getJassNativeManager().createNative("ForceRemovePlayer",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CPlayerJass> force = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CPlayerJass>>getInstance());
-						final CPlayerJass player = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-						force.remove(player);
-						return null;
-					});
+					new JassNative916_ForceRemovePlayer());
 			jassProgramVisitor.getJassNativeManager().createNative("ForceClear",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CPlayerJass> force = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CPlayerJass>>getInstance());
-						force.clear();
-						return null;
-					});
+					new JassNative915_ForceClear());
 			jassProgramVisitor.getJassNativeManager().createNative("ForceEnumPlayers",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CPlayerJass> force = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CPlayerJass>>getInstance());
-						final TriggerBooleanExpression filter = nullable(arguments, 1,
-								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-						for (int i = 0; i < WarsmashConstants.MAX_PLAYERS; i++) {
-							final CPlayerJass jassPlayer = CommonEnvironment.this.simulation.getPlayer(i);
-							if ((filter == null) || filter.evaluate(globalScope,
-									CommonTriggerExecutionScope.filterScope(triggerScope, jassPlayer))) {
-								force.add(jassPlayer);
-							}
-						}
-						return null;
-					});
+					new JassNative914_ForceEnumPlayers(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("ForceEnumPlayersCounted",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CPlayerJass> force = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CPlayerJass>>getInstance());
-						final TriggerBooleanExpression filter = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-						final Integer countLimit = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						int count = 0;
-						for (int i = 0; (i < WarsmashConstants.MAX_PLAYERS) && (count < countLimit); i++) {
-							final CPlayerJass jassPlayer = CommonEnvironment.this.simulation.getPlayer(i);
-							if (filter.evaluate(globalScope,
-									CommonTriggerExecutionScope.filterScope(triggerScope, jassPlayer))) {
-								force.add(jassPlayer);
-								count++;
-							}
-						}
-						return null;
-					});
+					new JassNative913_ForceEnumPlayersCounted(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("ForceEnumAllies",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CPlayerJass> force = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CPlayerJass>>getInstance());
-						final CPlayerJass player = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-						final TriggerBooleanExpression filter = nullable(arguments, 2,
-								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-						for (int i = 0; i < WarsmashConstants.MAX_PLAYERS; i++) {
-							final CPlayerJass jassPlayer = CommonEnvironment.this.simulation.getPlayer(i);
-							if (player.hasAlliance(i, CAllianceType.PASSIVE)) {
-								if ((filter == null) || filter.evaluate(globalScope,
-										CommonTriggerExecutionScope.filterScope(triggerScope, jassPlayer))) {
-									force.add(jassPlayer);
-								}
-							}
-						}
-						return null;
-					});
+					new JassNative912_ForceEnumAllies(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("ForceEnumEnemies",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CPlayerJass> force = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CPlayerJass>>getInstance());
-						final CPlayerJass player = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-						final TriggerBooleanExpression filter = nullable(arguments, 2,
-								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-						for (int i = 0; i < WarsmashConstants.MAX_PLAYERS; i++) {
-							final CPlayerJass jassPlayer = CommonEnvironment.this.simulation.getPlayer(i);
-							if (!player.hasAlliance(i, CAllianceType.PASSIVE)) {
-								if ((filter != null) && filter.evaluate(globalScope,
-										CommonTriggerExecutionScope.filterScope(triggerScope, jassPlayer))) {
-									force.add(jassPlayer);
-								}
-							}
-						}
-						return null;
-					});
+					new JassNative911_ForceEnumEnemies(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("ForForce",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CPlayerJass> force = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<List<CPlayerJass>>getInstance());
-						final CodeJassValue callback = arguments.get(1).visit(CodeJassValueVisitor.getInstance());
-						try {
-							for (final CPlayerJass player : force) {
-								globalScope.runThreadUntilCompletion(globalScope.createThread(callback,
-										CommonTriggerExecutionScope.enumScope(triggerScope, player)));
-							}
-						}
-						catch (final Exception e) {
-							throw new JassException(globalScope, "Exception during ForForce", e);
-						}
-						return null;
-					});
+					new JassNative910_ForForce());
 			// ============================================================================
 			// Region and Location API
 			//
-			jassProgramVisitor.getJassNativeManager().createNative("Rect", (arguments, globalScope, triggerScope) -> {
-				final float minx = arguments.get(0).visit(RealJassValueVisitor.getInstance()).floatValue();
-				final float miny = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-				final float maxx = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-				final float maxy = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
-				return new HandleJassValue(rectType, new Rectangle(minx, miny, maxx - minx, maxy - miny));
-			});
+			jassProgramVisitor.getJassNativeManager().createNative("Rect", new JassNative909_Rect(rectType));
 			jassProgramVisitor.getJassNativeManager().createNative("RectFromLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityPointTarget min = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
-						final AbilityPointTarget max = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
-						final float minx = min.x;
-						final float miny = min.y;
-						final float maxx = max.x;
-						final float maxy = max.y;
-						return new HandleJassValue(rectType, new Rectangle(minx, miny, maxx - minx, maxy - miny));
-					});
+					new JassNative908_RectFromLoc(rectType));
 			jassProgramVisitor.getJassNativeManager().createNative("RemoveRect",
-					(arguments, globalScope, triggerScope) -> {
-						final Rectangle rect = arguments.get(0).visit(ObjectJassValueVisitor.<Rectangle>getInstance());
-						LOGGER.error(
-								"RemoveRect called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
-						return null;
-					});
+					new JassNative907_RemoveRect());
 			jassProgramVisitor.getJassNativeManager().createNative("SetRect",
-					(arguments, globalScope, triggerScope) -> {
-						final Rectangle rect = arguments.get(0).visit(ObjectJassValueVisitor.<Rectangle>getInstance());
-						final float minx = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float miny = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float maxx = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float maxy = arguments.get(4).visit(RealJassValueVisitor.getInstance()).floatValue();
-						rect.set(minx, miny, maxx - minx, maxy - miny);
-						return null;
-					});
+					new JassNative906_SetRect());
 			jassProgramVisitor.getJassNativeManager().createNative("SetRectFromLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final Rectangle rect = arguments.get(0).visit(ObjectJassValueVisitor.<Rectangle>getInstance());
-						final AbilityPointTarget min = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
-						final AbilityPointTarget max = arguments.get(2)
-								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
-						final float minx = min.x;
-						final float miny = min.y;
-						final float maxx = max.x;
-						final float maxy = max.y;
-						rect.set(minx, miny, maxx - minx, maxy - miny);
-						return null;
-					});
+					new JassNative905_SetRectFromLoc());
 			jassProgramVisitor.getJassNativeManager().createNative("MoveRectTo",
-					(arguments, globalScope, triggerScope) -> {
-						final Rectangle rect = arguments.get(0).visit(ObjectJassValueVisitor.<Rectangle>getInstance());
-						final float newCenterX = arguments.get(1).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final float newCenterY = arguments.get(2).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						rect.setCenter(newCenterX, newCenterY);
-						return null;
-					});
+					new JassNative904_MoveRectTo());
 			jassProgramVisitor.getJassNativeManager().createNative("MoveRectToLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final Rectangle rect = arguments.get(0).visit(ObjectJassValueVisitor.<Rectangle>getInstance());
-						final AbilityPointTarget newCenterLoc = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
-						rect.setCenter(newCenterLoc.x, newCenterLoc.y);
-						return null;
-					});
+					new JassNative903_MoveRectToLoc());
 			jassProgramVisitor.getJassNativeManager().createNative("GetRectCenterX", new JassFunction() {
 				Vector2 centerHeap = new Vector2();
 
@@ -1759,1665 +828,398 @@ public class Jass2 {
 				}
 			});
 			jassProgramVisitor.getJassNativeManager().createNative("GetRectMinX",
-					(arguments, globalScope, triggerScope) -> {
-						final Rectangle rect = arguments.get(0).visit(ObjectJassValueVisitor.<Rectangle>getInstance());
-						return RealJassValue.of(rect.getX());
-					});
+					new JassNative902_GetRectMinX());
 			jassProgramVisitor.getJassNativeManager().createNative("GetRectMinY",
-					(arguments, globalScope, triggerScope) -> {
-						final Rectangle rect = arguments.get(0).visit(ObjectJassValueVisitor.<Rectangle>getInstance());
-						return RealJassValue.of(rect.getY());
-					});
+					new JassNative901_GetRectMinY());
 			jassProgramVisitor.getJassNativeManager().createNative("GetRectMaxX",
-					(arguments, globalScope, triggerScope) -> {
-						final Rectangle rect = arguments.get(0).visit(ObjectJassValueVisitor.<Rectangle>getInstance());
-						return RealJassValue.of(rect.getX() + rect.getWidth());
-					});
+					new JassNative900_GetRectMaxX());
 			jassProgramVisitor.getJassNativeManager().createNative("GetRectMaxY",
-					(arguments, globalScope, triggerScope) -> {
-						final Rectangle rect = arguments.get(0).visit(ObjectJassValueVisitor.<Rectangle>getInstance());
-						return RealJassValue.of(rect.getY() + rect.getHeight());
-					});
+					new JassNative899_GetRectMaxY());
 			jassProgramVisitor.getJassNativeManager().createNative("CreateRegion",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(regionType, new CRegion());
-					});
+					new JassNative898_CreateRegion(regionType));
 			jassProgramVisitor.getJassNativeManager().createNative("RemoveRegion",
-					(arguments, globalScope, triggerScope) -> {
-						final CRegion region = arguments.get(0).visit(ObjectJassValueVisitor.<CRegion>getInstance());
-						region.remove(CommonEnvironment.this.simulation.getRegionManager());
-						return null;
-					});
+					new JassNative897_RemoveRegion(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("RegionAddRect",
-					(arguments, globalScope, triggerScope) -> {
-						final CRegion region = arguments.get(0).visit(ObjectJassValueVisitor.<CRegion>getInstance());
-						final Rectangle rect = arguments.get(1).visit(ObjectJassValueVisitor.<Rectangle>getInstance());
-						region.addRect(rect, CommonEnvironment.this.simulation.getRegionManager());
-						return null;
-					});
+					new JassNative896_RegionAddRect(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("RegionClearRect",
-					(arguments, globalScope, triggerScope) -> {
-						final CRegion region = arguments.get(0).visit(ObjectJassValueVisitor.<CRegion>getInstance());
-						final Rectangle rect = arguments.get(1).visit(ObjectJassValueVisitor.<Rectangle>getInstance());
-						region.clearRect(rect, CommonEnvironment.this.simulation.getRegionManager());
-						return null;
-					});
+					new JassNative895_RegionClearRect(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("RegionAddCell",
-					(arguments, globalScope, triggerScope) -> {
-						final CRegion region = arguments.get(0).visit(ObjectJassValueVisitor.<CRegion>getInstance());
-						final float x = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						region.addCell(x, y, CommonEnvironment.this.simulation.getRegionManager());
-						return null;
-					});
+					new JassNative894_RegionAddCell(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("RegionAddCellAtLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final CRegion region = arguments.get(0).visit(ObjectJassValueVisitor.<CRegion>getInstance());
-						final AbilityPointTarget whichLocation = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
-						region.addCell(whichLocation.x, whichLocation.y,
-								CommonEnvironment.this.simulation.getRegionManager());
-						return null;
-					});
+					new JassNative893_RegionAddCellAtLoc(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("RegionClearCell",
-					(arguments, globalScope, triggerScope) -> {
-						final CRegion region = arguments.get(0).visit(ObjectJassValueVisitor.<CRegion>getInstance());
-						final float x = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						region.clearCell(x, y, CommonEnvironment.this.simulation.getRegionManager());
-						return null;
-					});
+					new JassNative892_RegionClearCell(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("RegionClearCellAtLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final CRegion region = arguments.get(0).visit(ObjectJassValueVisitor.<CRegion>getInstance());
-						final AbilityPointTarget whichLocation = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
-						region.clearCell(whichLocation.x, whichLocation.y,
-								CommonEnvironment.this.simulation.getRegionManager());
-						return null;
-					});
+					new JassNative891_RegionClearCellAtLoc(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("Location",
-					(arguments, globalScope, triggerScope) -> {
-						final float x = arguments.get(0).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						return new HandleJassValue(locationType,
-								new LocationJass(x, y, this.simulation.getHandleIdAllocator().createId()));
-					});
+					new JassNative890_Location(locationType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("RemoveLocation",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityPointTarget whichLocation = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
-						LOGGER.error(
-								"RemoveRect called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
-						return null;
-					});
+					new JassNative889_RemoveLocation());
 			jassProgramVisitor.getJassNativeManager().createNative("MoveLocation",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityPointTarget whichLocation = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
-						final float x = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						whichLocation.x = x;
-						whichLocation.y = y;
-						return null;
-					});
+					new JassNative888_MoveLocation());
 			jassProgramVisitor.getJassNativeManager().createNative("GetLocationX",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityPointTarget whichLocation = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						if (whichLocation == null) {
-							return RealJassValue.ZERO;
-						}
-						return RealJassValue.of(whichLocation.x);
-					});
+					new JassNative887_GetLocationX());
 			jassProgramVisitor.getJassNativeManager().createNative("GetLocationY",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityPointTarget whichLocation = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						if (whichLocation == null) {
-							return RealJassValue.ZERO;
-						}
-						return RealJassValue.of(whichLocation.y);
-					});
+					new JassNative886_GetLocationY());
 			jassProgramVisitor.getJassNativeManager().createNative("GetLocationZ",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityPointTarget whichLocation = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
-						return RealJassValue
-								.of(war3MapViewer.terrain.getGroundHeight(whichLocation.x, whichLocation.y));
-					});
+					new JassNative885_GetLocationZ(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("IsUnitInRegion",
-					(arguments, globalScope, triggerScope) -> {
-						final CRegion whichRegion = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<CRegion>getInstance());
-						final CUnit whichUnit = arguments.get(1).visit(ObjectJassValueVisitor.<CUnit>getInstance());
-						return BooleanJassValue.of(whichUnit.isInRegion(whichRegion));
-					});
+					new JassNative884_IsUnitInRegion());
 			jassProgramVisitor.getJassNativeManager().createNative("IsPointInRegion",
-					(arguments, globalScope, triggerScope) -> {
-						final CRegion whichRegion = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<CRegion>getInstance());
-						final float x = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						return BooleanJassValue
-								.of(whichRegion.contains(x, y, CommonEnvironment.this.simulation.getRegionManager()));
-					});
+					new JassNative883_IsPointInRegion(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("IsLocationInRegion",
-					(arguments, globalScope, triggerScope) -> {
-						final CRegion whichRegion = arguments.get(0)
-								.visit(ObjectJassValueVisitor.<CRegion>getInstance());
-						final AbilityPointTarget whichLocation = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
-						return BooleanJassValue.of(whichRegion.contains(whichLocation.x, whichLocation.y,
-								CommonEnvironment.this.simulation.getRegionManager()));
-					});
+					new JassNative882_IsLocationInRegion(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetWorldBounds",
-					(arguments, globalScope, triggerScope) -> {
-						final float worldMinX = CommonEnvironment.this.simulation.getPathingGrid().getWorldX(0) - 16f;
-						final float worldMinY = CommonEnvironment.this.simulation.getPathingGrid().getWorldY(0) - 16f;
-						final float worldMaxX = CommonEnvironment.this.simulation.getPathingGrid()
-								.getWorldX(CommonEnvironment.this.simulation.getPathingGrid().getWidth() - 1) + 16f;
-						final float worldMaxY = CommonEnvironment.this.simulation.getPathingGrid()
-								.getWorldY(CommonEnvironment.this.simulation.getPathingGrid().getHeight() - 1) + 16f;
-						return new HandleJassValue(rectType,
-								new Rectangle(worldMinX, worldMinY, worldMaxX - worldMinX, worldMaxY - worldMinY));
-					});
+					new JassNative881_GetWorldBounds(rectType, CommonEnvironment.this));
 			// ============================================================================
 			// Native trigger interface
 			//
 			setupTriggerAPI(jassProgramVisitor, triggerType, triggeractionType, triggerconditionType, boolexprType,
 					conditionfuncType, filterfuncType, eventidType);
 			jassProgramVisitor.getJassNativeManager().createNative("GetFilterUnit",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(unitType,
-								((CommonTriggerExecutionScope) triggerScope).getFilterUnit());
-					});
+					new JassNative880_GetFilterUnit(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetEnumUnit",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(unitType,
-								((CommonTriggerExecutionScope) triggerScope).getEnumUnit());
-					});
+					new JassNative879_GetEnumUnit(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetFilterDestructable",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(destructableType,
-								((CommonTriggerExecutionScope) triggerScope).getFilterDestructable());
-					});
+					new JassNative878_GetFilterDestructable(destructableType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetEnumDestructable",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(destructableType,
-								((CommonTriggerExecutionScope) triggerScope).getEnumDestructable());
-					});
+					new JassNative877_GetEnumDestructable(destructableType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetFilterItem",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(itemType,
-								((CommonTriggerExecutionScope) triggerScope).getFilterItem());
-					});
+					new JassNative876_GetFilterItem(itemType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetEnumItem",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(itemType,
-								((CommonTriggerExecutionScope) triggerScope).getEnumItem());
-					});
+					new JassNative875_GetEnumItem(itemType));
 
 			// ============================================================================
 			// Trigger Game Event API
 			// ============================================================================
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterVariableEvent",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-						final String varName = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						final CLimitOp limitOp = arguments.get(2).visit(ObjectJassValueVisitor.<CLimitOp>getInstance());
-						final Double limitval = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-						final RemovableTriggerEvent event = globalScope.registerVariableEvent(trigger, varName, limitOp,
-								limitval.doubleValue());
-						return new HandleJassValue(eventType, event);
-					});
+					new JassNative874_TriggerRegisterVariableEvent(eventType));
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterTimerEvent",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-						final Double timeout = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-						final Boolean periodic = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						final CTimerNativeEvent timer = new CTimerNativeEvent(globalScope, trigger);
-						timer.setRepeats(periodic.booleanValue());
-						timer.setTimeoutTime(timeout.floatValue());
-						timer.start(CommonEnvironment.this.simulation);
-						return new HandleJassValue(eventType, new RemovableTriggerEvent(trigger) {
-							@Override
-							public void remove() {
-								CommonEnvironment.this.simulation.unregisterTimer(timer);
-							}
-						});
-					});
+					new JassNative873_TriggerRegisterTimerEvent(eventType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterTimerExpireEvent",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CTimerJassBase timer = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						timer.addEvent(trigger);
-						return new HandleJassValue(eventType, new RemovableTriggerEvent(trigger) {
-							@Override
-							public void remove() {
-								timer.removeEvent(trigger);
-							}
-						});
-					});
+					new JassNative872_TriggerRegisterTimerExpireEvent(eventType));
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterGameStateEvent",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-						final CGameState whichState = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<CGameState>getInstance());
-						final CLimitOp opcode = arguments.get(2).visit(ObjectJassValueVisitor.<CLimitOp>getInstance());
-						final Double limitval = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						if (whichState != CGameState.TIME_OF_DAY) {
-							// TODO not yet impl
-							throw new UnsupportedOperationException(
-									"Not yet implemented: TriggerRegisterGameStateEvent");
-						}
-						return new HandleJassValue(eventType, CommonEnvironment.this.simulation
-								.registerTimeOfDayEvent(globalScope, trigger, opcode, limitval.doubleValue()));
-					});
+					new JassNative871_TriggerRegisterGameStateEvent(eventType, CommonEnvironment.this));
 			if (JassSettings.CONTINUE_EXECUTING_ON_ERROR) {
 				jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterUnitStateEvent",
-						(arguments, globalScope, triggerScope) -> {
-							return eventType.getNullValue();
-						});
+						new JassNative870_TriggerRegisterUnitStateEvent(eventType));
 			}
 			jassProgramVisitor.getJassNativeManager().createNative("DialogCreate",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(dialogType, meleeUI.createScriptDialog(globalScope));
-					});
+					new JassNative869_DialogCreate(dialogType, meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("DialogDestroy",
-					(arguments, globalScope, triggerScope) -> {
-						final CScriptDialog dialog = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						meleeUI.destroyDialog(dialog);
-						return null;
-					});
+					new JassNative868_DialogDestroy(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("DialogClear",
-					(arguments, globalScope, triggerScope) -> {
-						final CScriptDialog dialog = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						meleeUI.clearDialog(dialog);
-						return null;
-					});
+					new JassNative867_DialogClear(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("DialogSetMessage",
-					(arguments, globalScope, triggerScope) -> {
-						final CScriptDialog dialog = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final String messageText = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						dialog.setTitle(CommonEnvironment.this.gameUI, messageText);
-						return null;
-					});
+					new JassNative866_DialogSetMessage(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("DialogAddButton",
-					(arguments, globalScope, triggerScope) -> {
-						final CScriptDialog dialog = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final String buttonText = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						final int hotkeyInt = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						meleeUI.createScriptDialogButton(dialog, buttonText, (char) hotkeyInt);
-						return null;
-					});
+					new JassNative865_DialogAddButton(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("DialogDisplay",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayerJass player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CScriptDialog whichDialog = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						if (player.getId() == war3MapViewer.getLocalPlayerIndex()) {
-							whichDialog.setVisible(flag);
-						}
-						return null;
-					});
+					new JassNative864_DialogDisplay(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterDialogEvent",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CScriptDialog dialog = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						if (dialog == null) {
-							return eventType.getNullValue();
-						}
-						return new HandleJassValue(eventType, dialog.addEvent(trigger));
-					});
+					new JassNative863_TriggerRegisterDialogEvent(eventType));
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterDialogButtonEvent",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CScriptDialogButton dialogButton = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						if (dialogButton == null) {
-							return eventType.getNullValue();
-						}
-						return new HandleJassValue(eventType, dialogButton.addEvent(trigger));
-					});
+					new JassNative862_TriggerRegisterDialogButtonEvent(eventType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetEventGameState",
-					(arguments, globalScope, triggerScope) -> {
-						throw new UnsupportedOperationException("Not yet implemented: GetEventGameState");
-					});
+					new JassNative861_GetEventGameState());
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterGameEvent",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-						final JassGameEventsWar3 gameEvent = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return new HandleJassValue(eventType,
-								CommonEnvironment.this.simulation.registerGameEvent(globalScope, trigger, gameEvent));
-					});
+					new JassNative860_TriggerRegisterGameEvent(eventType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetWinningPlayer",
-					(arguments, globalScope, triggerScope) -> {
-						throw new UnsupportedOperationException("Not yet implemented: GetWinningPlayer");
-					});
+					new JassNative859_GetWinningPlayer());
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterEnterRegion",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-						final CRegion region = arguments.get(1).visit(ObjectJassValueVisitor.<CRegion>getInstance());
-						final TriggerBooleanExpression boolexpr = nullable(arguments, 2,
-								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-						return new HandleJassValue(eventType,
-								region.add(new CRegionTriggerEnter(globalScope, trigger, boolexpr)));
-					});
+					new JassNative858_TriggerRegisterEnterRegion(eventType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetTriggeringRegion",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(regionType,
-								((CommonTriggerExecutionScope) triggerScope).getTriggeringRegion());
-					});
+					new JassNative857_GetTriggeringRegion(regionType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetEnteringUnit",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(unitType,
-								((CommonTriggerExecutionScope) triggerScope).getEnteringUnit());
-					});
+					new JassNative856_GetEnteringUnit(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterLeaveRegion",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-						final CRegion region = arguments.get(1).visit(ObjectJassValueVisitor.<CRegion>getInstance());
-						final TriggerBooleanExpression boolexpr = nullable(arguments, 2,
-								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-						return new HandleJassValue(eventType,
-								region.add(new CRegionTriggerLeave(globalScope, trigger, boolexpr)));
-					});
+					new JassNative855_TriggerRegisterLeaveRegion(eventType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetLeavingUnit",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(unitType,
-								((CommonTriggerExecutionScope) triggerScope).getLeavingUnit());
-					});
+					new JassNative854_GetLeavingUnit(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterTrackableHitEvent",
-					(arguments, globalScope, triggerScope) -> {
-						throw new UnsupportedOperationException(
-								"TriggerRegisterTrackableHitEvent not yet implemented ???");
-						// dont feel like implementing this atm, although it probably wouldnt be that
-						// hard to do
-					});
+					new JassNative853_TriggerRegisterTrackableHitEvent());
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterTrackableTrackEvent",
-					(arguments, globalScope, triggerScope) -> {
-						throw new UnsupportedOperationException(
-								"TriggerRegisterTrackableTrackEvent not yet implemented ???");
-					});
+					new JassNative852_TriggerRegisterTrackableTrackEvent());
 			jassProgramVisitor.getJassNativeManager().createNative("GetTriggeringTrackable",
-					(arguments, globalScope, triggerScope) -> {
-						throw new UnsupportedOperationException("GetTriggeringTrackable not yet implemented ???");
-					});
+					new JassNative851_GetTriggeringTrackable());
 			jassProgramVisitor.getJassNativeManager().createNative("GetClickedButton",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(buttonType,
-								((CommonTriggerExecutionScope) triggerScope).getClickedButton());
-					});
+					new JassNative850_GetClickedButton(buttonType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetClickedDialog",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(dialogType,
-								((CommonTriggerExecutionScope) triggerScope).getClickedDialog());
-					});
+					new JassNative849_GetClickedDialog(dialogType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetTournamentFinishSoonTimeRemaining",
-					(arguments, globalScope, triggerScope) -> {
-						throw new UnsupportedOperationException(
-								"GetTournamentFinishSoonTimeRemaining not yet implemented ???");
-					});
+					new JassNative848_GetTournamentFinishSoonTimeRemaining());
 			jassProgramVisitor.getJassNativeManager().createNative("GetTournamentFinishNowRule",
-					(arguments, globalScope, triggerScope) -> {
-						throw new UnsupportedOperationException("GetTournamentFinishNowRule not yet implemented ???");
-					});
+					new JassNative847_GetTournamentFinishNowRule());
 			jassProgramVisitor.getJassNativeManager().createNative("GetTournamentFinishNowPlayer",
-					(arguments, globalScope, triggerScope) -> {
-						throw new UnsupportedOperationException("GetTournamentFinishNowPlayer not yet implemented ???");
-					});
+					new JassNative846_GetTournamentFinishNowPlayer());
 			jassProgramVisitor.getJassNativeManager().createNative("GetTournamentScore",
-					(arguments, globalScope, triggerScope) -> {
-						throw new UnsupportedOperationException("GetTournamentScore not yet implemented ???");
-					});
+					new JassNative845_GetTournamentScore());
 			jassProgramVisitor.getJassNativeManager().createNative("GetSaveBasicFilename",
-					(arguments, globalScope, triggerScope) -> {
-						throw new UnsupportedOperationException("GetSaveBasicFilename not yet implemented ???");
-					});
+					new JassNative844_GetSaveBasicFilename());
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterPlayerEvent",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger whichTrigger = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CPlayerJass whichPlayer = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						if (whichPlayer == null) {
-							return eventType.getNullValue();
-						}
-						final JassGameEventsWar3 whichPlayerEvent = arguments.get(2)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return new HandleJassValue(eventType,
-								whichPlayer.addEvent(globalScope, whichTrigger, whichPlayerEvent));
-					});
+					new JassNative843_TriggerRegisterPlayerEvent(eventType));
 			// TODO past this point things are inconsistent about ordering
 			jassProgramVisitor.getJassNativeManager().createNative("EnumDestructablesInRect",
-					(arguments, globalScope, triggerScope) -> {
-						final Rectangle rect = arguments.get(0).visit(ObjectJassValueVisitor.<Rectangle>getInstance());
-						final TriggerBooleanExpression filter = nullable(arguments, 1,
-								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-						final CodeJassValue actionFunc = nullable(arguments, 2, CodeJassValueVisitor.getInstance());
-						CommonEnvironment.this.simulation.getWorldCollision().enumDestructablesInRect(rect, (unit) -> {
-							if ((filter == null) || filter.evaluate(globalScope,
-									CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-								globalScope.runThreadUntilCompletion(globalScope.createThread(actionFunc,
-										CommonTriggerExecutionScope.enumScope(triggerScope, unit)));
-							}
-							return false;
-						});
-						return null;
-					});
+					new JassNative842_EnumDestructablesInRect(CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("GetCameraMargin",
-					(arguments, globalScope, triggerScope) -> {
-						final int whichMargin = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final Rectangle playableMapArea = war3MapViewer.terrain.getPlayableMapArea();
-												{
-							final Object _sw18 = whichMargin;
-								if ((((Number) _sw18).intValue() == 0)) {
-									// CAMERA_MARGIN_LEFT
-																return RealJassValue
-																		.of(war3MapViewer.terrain.getDefaultCameraBounds()[0] - playableMapArea.x);
-
-								}
-								else if ((((Number) _sw18).intValue() == 1)) {
-									// CAMERA_MARGIN_RIGHT
-																return RealJassValue.of((playableMapArea.x + playableMapArea.width)
-																		- war3MapViewer.terrain.getDefaultCameraBounds()[2]);
-
-								}
-								else if ((((Number) _sw18).intValue() == 2)) {
-									// CAMERA_MARGIN_TOP
-																return RealJassValue.of((playableMapArea.y + playableMapArea.height)
-																		- war3MapViewer.terrain.getDefaultCameraBounds()[3]);
-
-								}
-								else if ((((Number) _sw18).intValue() == 3)) {
-									// CAMERA_MARGIN_BOTTOM
-																return RealJassValue
-																		.of(war3MapViewer.terrain.getDefaultCameraBounds()[1] - playableMapArea.y);
-
-								}
-								else {
-
-																throw new IllegalArgumentException(
-																		"Must input one of these constants: [CAMERA_MARGIN_LEFT, CAMERA_MARGIN_RIGHT, CAMERA_MARGIN_TOP, CAMERA_MARGIN_BOTTOM]");
-
-								}
-						}
-					});
+					new JassNative841_GetCameraMargin(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("GetCameraBoundMinX",
-					(arguments, globalScope, triggerScope) -> {
-						return RealJassValue.of(meleeUI.getCameraManager().getCameraBounds().getX());
-					});
+					new JassNative840_GetCameraBoundMinX(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("GetCameraBoundMinY",
-					(arguments, globalScope, triggerScope) -> {
-						return RealJassValue.of(meleeUI.getCameraManager().getCameraBounds().getY());
-					});
+					new JassNative839_GetCameraBoundMinY(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("GetCameraBoundMaxX",
-					(arguments, globalScope, triggerScope) -> {
-						final Rectangle cameraBounds = meleeUI.getCameraManager().getCameraBounds();
-						return RealJassValue.of(cameraBounds.getX() + cameraBounds.getWidth());
-					});
+					new JassNative838_GetCameraBoundMaxX(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("GetCameraBoundMaxY",
-					(arguments, globalScope, triggerScope) -> {
-						final Rectangle cameraBounds = meleeUI.getCameraManager().getCameraBounds();
-						return RealJassValue.of(cameraBounds.getY() + cameraBounds.getHeight());
-					});
+					new JassNative837_GetCameraBoundMaxY(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("SetCameraBounds",
-					(arguments, globalScope, triggerScope) -> {
-						final double x1 = arguments.get(0).visit(RealJassValueVisitor.getInstance());
-						final double y1 = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-						final double x2 = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final double y2 = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-						final double x3 = arguments.get(4).visit(RealJassValueVisitor.getInstance());
-						final double y3 = arguments.get(5).visit(RealJassValueVisitor.getInstance());
-						final double x4 = arguments.get(6).visit(RealJassValueVisitor.getInstance());
-						final double y4 = arguments.get(7).visit(RealJassValueVisitor.getInstance());
-						final float left = (float) Math.min(Math.min(x1, x2), Math.min(x3, x4));
-						final float bottom = (float) Math.min(Math.min(y1, y2), Math.min(y3, y4));
-						final float right = (float) Math.max(Math.max(x1, x2), Math.max(x3, x4));
-						final float top = (float) Math.max(Math.max(y1, y2), Math.max(y3, y4));
-						meleeUI.getCameraManager()
-								.setCameraBounds(new Rectangle(left, bottom, right - left, top - bottom));
-						return null;
-					});
+					new JassNative836_SetCameraBounds(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("SetDayNightModels",
-					(arguments, globalScope, triggerScope) -> {
-						final String terrainDNCFile = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						final String unitDNCFile = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						war3MapViewer.setDayNightModels(terrainDNCFile, unitDNCFile);
-						return null;
-					});
+					new JassNative835_SetDayNightModels(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetTerrainFogEx",
-					(arguments, globalScope, triggerScope) -> {
-						final Integer fogStyle = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final Double start = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-						final Double end = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final Double density = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-						final Double r = arguments.get(4).visit(RealJassValueVisitor.getInstance());
-						final Double g = arguments.get(5).visit(RealJassValueVisitor.getInstance());
-						final Double b = arguments.get(6).visit(RealJassValueVisitor.getInstance());
-						war3MapViewer.worldScene.fogSettings.color = new Color(r.floatValue(), g.floatValue(),
-								b.floatValue(), 1.0f);
-						war3MapViewer.worldScene.fogSettings.density = density.floatValue();
-						war3MapViewer.worldScene.fogSettings.start = start.floatValue();
-						war3MapViewer.worldScene.fogSettings.end = end.floatValue();
-						war3MapViewer.worldScene.fogSettings.setStyleByIndex(fogStyle + 1);
-						return null;
-					});
+					new JassNative834_SetTerrainFogEx(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("ResetTerrainFog",
-					(arguments, globalScope, triggerScope) -> {
-						war3MapViewer.resetTerrainFog();
-						return null;
-					});
+					new JassNative833_ResetTerrainFog(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("NewSoundEnvironment",
-					(arguments, globalScope, triggerScope) -> {
-						final String environmentName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						LOGGER.error("#########");
-						LOGGER.error("# Engine requested sound environment: " + environmentName);
-						LOGGER.error("# I don't know how to do that on LibGDX, so for now, I do nothing!");
-						LOGGER.error("#########");
-						return null;
-					});
+					new JassNative832_NewSoundEnvironment());
 			jassProgramVisitor.getJassNativeManager().createNative("CreateMIDISound",
-					(arguments, globalScope, triggerScope) -> {
-						final String soundLabel = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						final int fadeInRate = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final int fadeOutRate = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(soundType, new CMIDISound(soundLabel, fadeInRate, fadeOutRate));
-					});
+					new JassNative831_CreateMIDISound(soundType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetFloatGameState",
-					(arguments, globalScope, triggerScope) -> {
-						final CGameState gameState = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-												{
-							final Object _sw17 = gameState;
-								if ((((Enum<?>) _sw17).name().equals("TIME_OF_DAY"))) {
-
-																return RealJassValue.of(CommonEnvironment.this.simulation.getGameTimeOfDay());
-
-								}
-						}
-						throw new IllegalArgumentException("Not a float game state: " + gameState);
-					});
+					new JassNative830_GetFloatGameState(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetIntegerGameState",
-					(arguments, globalScope, triggerScope) -> {
-						final CGameState gameState = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-												{
-							final Object _sw16 = gameState;
-								if ((((Enum<?>) _sw16).name().equals("DISCONNECTED")) || (((Enum<?>) _sw16).name().equals("DIVINE_INTERVENTION"))) {
-
-																return IntegerJassValue.of(0); // TODO
-
-								}
-						}
-						throw new IllegalArgumentException("Not an integer game state: " + gameState);
-					});
+					new JassNative829_GetIntegerGameState());
 			jassProgramVisitor.getJassNativeManager().createNative("SetFloatGameState",
-					(arguments, globalScope, triggerScope) -> {
-						final CGameState gameState = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final float value = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-												{
-							final Object _sw15 = gameState;
-								if ((((Enum<?>) _sw15).name().equals("TIME_OF_DAY"))) {
-
-																CommonEnvironment.this.simulation.setGameTimeOfDay(value);
-																return null;
-
-								}
-						}
-						throw new IllegalArgumentException("Not a float game state: " + gameState);
-					});
+					new JassNative828_SetFloatGameState(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("StartSound",
-					(arguments, globalScope, triggerScope) -> {
-						final CSound soundHandle = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (soundHandle != null) {
-							soundHandle.start();
-						}
-						return null;
-					});
+					new JassNative827_StartSound());
 			jassProgramVisitor.getJassNativeManager().createNative("SetMapMusic",
-					(arguments, globalScope, triggerScope) -> {
-						final String musicName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						final boolean random = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						final int index = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-
-						final String musicField = CommonEnvironment.this.gameUI.trySkinField(musicName);
-						meleeUI.setMapMusic(musicField, random, index);
-						return null;
-					});
+					new JassNative826_SetMapMusic(meleeUI, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("PlayMusic",
-					(arguments, globalScope, triggerScope) -> {
-						final String musicName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-
-						final String musicField = CommonEnvironment.this.gameUI.trySkinField(musicName);
-						meleeUI.playMusic(musicField, true, 0);
-						return null;
-					});
+					new JassNative825_PlayMusic(meleeUI, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("PlayMusicEx",
-					(arguments, globalScope, triggerScope) -> {
-						final String musicName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						final int frommsecs = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final int fadeInMSecs = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-
-						final String musicField = CommonEnvironment.this.gameUI.trySkinField(musicName);
-						meleeUI.playMusicEx(musicField, true, 0, frommsecs, fadeInMSecs);
-						return null;
-					});
+					new JassNative824_PlayMusicEx(meleeUI, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("StopMusic",
-					(arguments, globalScope, triggerScope) -> {
-						final boolean fadeOut = arguments.get(0).visit(BooleanJassValueVisitor.getInstance());
-						meleeUI.stopMusic(fadeOut);
-						return null;
-					});
+					new JassNative823_StopMusic(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("ResumeMusic",
-					(arguments, globalScope, triggerScope) -> {
-						final boolean fadeOut = arguments.get(0).visit(BooleanJassValueVisitor.getInstance());
-						meleeUI.resumeMusic();
-						return null;
-					});
+					new JassNative822_ResumeMusic(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("PlayThematicMusic",
-					(arguments, globalScope, triggerScope) -> {
-						final String musicName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						final String musicField = CommonEnvironment.this.gameUI.trySkinField(musicName);
-						meleeUI.playMusic(musicField, true, 0);
-						return null;
-					});
+					new JassNative821_PlayThematicMusic(meleeUI, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("PlayThematicMusicEx",
-					(arguments, globalScope, triggerScope) -> {
-						final String musicName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						final String musicField = CommonEnvironment.this.gameUI.trySkinField(musicName);
-						final int frommsecs = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						meleeUI.playMusicEx(musicField, true, 0, frommsecs, -1);
-						return null;
-					});
+					new JassNative820_PlayThematicMusicEx(meleeUI, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("EndThematicMusic",
-					(arguments, globalScope, triggerScope) -> {
-						meleeUI.stopMusic(false);
-						meleeUI.playMapMusic();
-						return null;
-					});
+					new JassNative819_EndThematicMusic(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("SetMusicVolume",
-					(arguments, globalScope, triggerScope) -> {
-						final int volume = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						meleeUI.setMusicVolume(volume);
-						return null;
-					});
+					new JassNative818_SetMusicVolume(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("SetMusicPlayPosition",
-					(arguments, globalScope, triggerScope) -> {
-						final int millisecs = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						meleeUI.setMusicPlayPosition(millisecs);
-						return null;
-					});
+					new JassNative817_SetMusicPlayPosition(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("SetThematicMusicPlayPosition",
-					(arguments, globalScope, triggerScope) -> {
-						final int millisecs = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						meleeUI.setMusicPlayPosition(millisecs);
-						return null;
-					});
+					new JassNative816_SetThematicMusicPlayPosition(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("GetSoundDuration",
-					(arguments, globalScope, triggerScope) -> {
-						final CSound sound = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of((int) (sound.getPredictedDuration() * 1000)); // PRONE TO DESYNC (?)
-					});
+					new JassNative815_GetSoundDuration());
 
 			// text tags
 			jassProgramVisitor.getJassNativeManager().createNative("CreateTextTag",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(texttagType, CommonEnvironment.this.simulation.createTextTag());
-					});
+					new JassNative814_CreateTextTag(texttagType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyTextTag",
-					(arguments, globalScope, triggerScope) -> {
-						final TextTag textTag = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (textTag != null) {
-							this.simulation.destroyTextTag(textTag);
-						}
-						return null;
-					});
+					new JassNative813_DestroyTextTag(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagText",
-					(arguments, globalScope, triggerScope) -> {
-						final TextTag textTag = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						String textValue = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						textValue = war3MapViewer.getGameUI().getTrigStr(textValue);
-						final float height = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						if (textTag != null) {
-							textTag.setText(textValue);
-							textTag.setFontHeight(height);
-						}
-						return null;
-					});
+					new JassNative812_SetTextTagText(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagPos",
-					(arguments, globalScope, triggerScope) -> {
-						final TextTag textTag = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final float x = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float heightOffset = arguments.get(3).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						if (textTag != null) {
-							textTag.setPosition(x, y, war3MapViewer.terrain.getGroundHeight(x, y) + heightOffset);
-						}
-						return null;
-					});
+					new JassNative811_SetTextTagPos(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagPosUnit",
-					(arguments, globalScope, triggerScope) -> {
-						final TextTag textTag = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final CUnit whichUnit = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						final float heightOffset = arguments.get(2).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						if ((textTag != null) && (whichUnit != null)) {
-							final float x = whichUnit.getX();
-							final float y = whichUnit.getY();
-							final float flyHeight = whichUnit.getFlyHeight();
-							// NOTE: lep jassdoc on github says that the below sum also adds max Z extent of
-							// whichUnit model, but according to their notes that value changes from
-							// bloodlust but not SetUnitScale, some crazy bugs, we are not reproducing those
-							// at the moment
-							final RenderUnit renderPeer = war3MapViewer.getRenderPeer(whichUnit);
-							final Bounds bounds = renderPeer.instance.getBounds();
-							float estimatedBoundsMaxZ = 0;
-							if (bounds != null) {
-								estimatedBoundsMaxZ = bounds.getEstimatedMaxZ();
-							}
-							textTag.setPosition(x, y, war3MapViewer.terrain.getGroundHeight(x, y) + flyHeight
-									+ estimatedBoundsMaxZ + heightOffset);
-						}
-						return null;
-					});
+					new JassNative810_SetTextTagPosUnit(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagColor",
-					(arguments, globalScope, triggerScope) -> {
-						final TextTag textTag = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final int red = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final int green = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						final int blue = arguments.get(3).visit(IntegerJassValueVisitor.getInstance());
-						final int alpha = arguments.get(4).visit(IntegerJassValueVisitor.getInstance());
-						if (textTag != null) {
-							textTag.setColor(red, green, blue, alpha);
-						}
-						return null;
-					});
+					new JassNative809_SetTextTagColor());
 			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagVelocity",
-					(arguments, globalScope, triggerScope) -> {
-						final TextTag textTag = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final float xVelocity = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float yVelocity = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						if (textTag != null) {
-							textTag.setVelocity(xVelocity, yVelocity);
-						}
-						return null;
-					});
+					new JassNative808_SetTextTagVelocity());
 			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagVisibility",
-					(arguments, globalScope, triggerScope) -> {
-						final TextTag textTag = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final boolean visiblity = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						if (textTag != null) {
-							textTag.setVisible(visiblity);
-						}
-						return null;
-					});
+					new JassNative807_SetTextTagVisibility());
 			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagSuspended",
-					(arguments, globalScope, triggerScope) -> {
-						final TextTag textTag = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						if (textTag != null) {
-							textTag.setSuspended(flag);
-						}
-						return null;
-					});
+					new JassNative806_SetTextTagSuspended());
 			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagPermanent",
-					(arguments, globalScope, triggerScope) -> {
-						final TextTag textTag = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						if (textTag != null) {
-							textTag.setPermanent(flag);
-						}
-						return null;
-					});
+					new JassNative805_SetTextTagPermanent());
 			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagAge",
-					(arguments, globalScope, triggerScope) -> {
-						final TextTag textTag = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final float age = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						if (textTag != null) {
-							textTag.setLifetime(age);
-						}
-						return null;
-					});
+					new JassNative804_SetTextTagAge());
 			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagLifespan",
-					(arguments, globalScope, triggerScope) -> {
-						final TextTag textTag = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final float lifespan = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						if (textTag != null) {
-							textTag.setLifetimeDuration(lifespan);
-						}
-						return null;
-					});
+					new JassNative803_SetTextTagLifespan());
 			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagFadepoint",
-					(arguments, globalScope, triggerScope) -> {
-						final TextTag textTag = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final float fadepoint = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						if (textTag != null) {
-							textTag.setFadeStart(fadepoint);
-						}
-						return null;
-					});
+					new JassNative802_SetTextTagFadepoint());
 
 			jassProgramVisitor.getJassNativeManager().createNative("CreateItem",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final double x = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-						final double y = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						return new HandleJassValue(itemType, CommonEnvironment.this.simulation
-								.createItem(new War3ID(rawcode), (float) x, (float) y));
-					});
+					new JassNative801_CreateItem(itemType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("BlzCreateItemWithSkin",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final double x = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-						final double y = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						return new HandleJassValue(itemType, CommonEnvironment.this.simulation
-								.createItem(new War3ID(rawcode), (float) x, (float) y));
-					});
+					new JassNative800_BlzCreateItemWithSkin(itemType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("RemoveItem",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichItem = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (whichItem != null) {
-							CommonEnvironment.this.simulation.removeItem(whichItem);
-							meleeUI.removedItem(whichItem);
-						}
-						return null;
-					});
+					new JassNative799_RemoveItem(meleeUI, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetItemPlayer",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichItem = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichItem == null) {
-							return IntegerJassValue.of(0);
-						}
-						final CUnit containedUnit = whichItem.getContainedUnit();
-						if (containedUnit != null) {
-							return new HandleJassValue(playerType,
-									this.simulation.getPlayer(containedUnit.getPlayerIndex()));
-						}
-						return playerType.getNullValue();
-					});
+					new JassNative798_GetItemPlayer(playerType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetItemTypeId",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichItem = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichItem == null) {
-							return IntegerJassValue.of(0);
-						}
-						return IntegerJassValue.of(whichItem.getTypeId().getValue());
-					});
+					new JassNative797_GetItemTypeId());
 			jassProgramVisitor.getJassNativeManager().createNative("GetItemX",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return RealJassValue.of(whichWidget.getX());
-					});
+					new JassNative796_GetItemX());
 			jassProgramVisitor.getJassNativeManager().createNative("GetItemY",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return RealJassValue.of(whichWidget.getY());
-					});
+					new JassNative795_GetItemY());
 			jassProgramVisitor.getJassNativeManager().createNative("SetItemPosition",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final float x = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						whichWidget.setPointAndCheckUnstuck(x, y, this.simulation);
-						return null;
-					});
+					new JassNative794_SetItemPosition(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetItemDropOnDeath",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						whichWidget.setDropOnDeath(flag);
-						return null;
-					});
+					new JassNative793_SetItemDropOnDeath());
 			jassProgramVisitor.getJassNativeManager().createNative("SetItemDroppable",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						whichWidget.setDroppable(flag);
-						return null;
-					});
+					new JassNative792_SetItemDroppable());
 			jassProgramVisitor.getJassNativeManager().createNative("SetItemPawnable",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						whichWidget.setPawnable(flag);
-						return null;
-					});
+					new JassNative791_SetItemPawnable());
 			jassProgramVisitor.getJassNativeManager().createNative("SetItemInvulnerable",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						whichWidget.setInvulernable(flag);
-						return null;
-					});
+					new JassNative790_SetItemInvulnerable());
 			jassProgramVisitor.getJassNativeManager().createNative("IsItemInvulnerable",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichItem = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichItem == null) {
-							return BooleanJassValue.FALSE;
-						}
-						return BooleanJassValue.of(whichItem.isInvulnerable());
-					});
+					new JassNative789_IsItemInvulnerable());
 			jassProgramVisitor.getJassNativeManager().createNative("SetItemVisible",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						whichWidget.setHidden(!flag);
-						return null;
-					});
+					new JassNative788_SetItemVisible());
 			jassProgramVisitor.getJassNativeManager().createNative("IsItemVisible",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichItem = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichItem == null) {
-							return BooleanJassValue.FALSE;
-						}
-						return BooleanJassValue.of(!whichItem.isHidden());
-					});
+					new JassNative787_IsItemVisible());
 			jassProgramVisitor.getJassNativeManager().createNative("IsItemPowerup",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichItem = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichItem == null) {
-							return BooleanJassValue.FALSE;
-						}
-						return BooleanJassValue.of(whichItem.getItemType().isUseAutomaticallyWhenAcquired());
-					});
+					new JassNative786_IsItemPowerup());
 			jassProgramVisitor.getJassNativeManager().createNative("IsItemSellable",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichItem = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichItem == null) {
-							return BooleanJassValue.FALSE;
-						}
-						return BooleanJassValue.of(whichItem.getItemType().isSellable());
-					});
+					new JassNative785_IsItemSellable());
 			jassProgramVisitor.getJassNativeManager().createNative("IsItemPawnable",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichItem = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichItem == null) {
-							return BooleanJassValue.FALSE;
-						}
-						return BooleanJassValue.of(whichItem.getItemType().isPawnable());
-					});
+					new JassNative784_IsItemPawnable());
 			jassProgramVisitor.getJassNativeManager().createNative("IsItemIdPowerup",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final CItemType itemClass = this.simulation.getItemData().getItemType(new War3ID(rawcode));
-						if (itemClass == null) {
-							return BooleanJassValue.FALSE;
-						}
-						return BooleanJassValue.of(itemClass.isUseAutomaticallyWhenAcquired());
-					});
+					new JassNative783_IsItemIdPowerup(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("IsItemIdSellable",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final CItemType itemClass = this.simulation.getItemData().getItemType(new War3ID(rawcode));
-						if (itemClass == null) {
-							return BooleanJassValue.FALSE;
-						}
-						return BooleanJassValue.of(itemClass.isSellable());
-					});
+					new JassNative782_IsItemIdSellable(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("IsItemIdPawnable",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final CItemType itemClass = this.simulation.getItemData().getItemType(new War3ID(rawcode));
-						if (itemClass == null) {
-							return BooleanJassValue.FALSE;
-						}
-						return BooleanJassValue.of(itemClass.isPawnable());
-					});
+					new JassNative781_IsItemIdPawnable(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("IsItemIdPerishable",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final CItemType itemClass = this.simulation.getItemData().getItemType(new War3ID(rawcode));
-						if (itemClass == null) {
-							return BooleanJassValue.FALSE;
-						}
-						return BooleanJassValue.of(itemClass.isPerishable());
-					});
+					new JassNative780_IsItemIdPerishable(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("EnumItemsInRect",
-					(arguments, globalScope, triggerScope) -> {
-						final Rectangle rect = arguments.get(0).visit(ObjectJassValueVisitor.<Rectangle>getInstance());
-						final TriggerBooleanExpression filter = nullable(arguments, 1,
-								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-						final CodeJassValue actionFunc = nullable(arguments, 2, CodeJassValueVisitor.getInstance());
-						CommonEnvironment.this.simulation.getWorldCollision().enumItemsInRect(rect, (unit) -> {
-							if ((filter == null) || filter.evaluate(globalScope,
-									CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-								globalScope.runThreadUntilCompletion(globalScope.createThread(actionFunc,
-										CommonTriggerExecutionScope.enumScope(triggerScope, unit)));
-							}
-							return false;
-						});
-						return null;
-					});
+					new JassNative779_EnumItemsInRect(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetItemLevel",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichItem = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichItem == null) {
-							return IntegerJassValue.of(0);
-						}
-						return IntegerJassValue.of(whichItem.getItemType().getLevel());
-					});
+					new JassNative778_GetItemLevel());
 			jassProgramVisitor.getJassNativeManager().createNative("GetItemType",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichItem = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichItem == null) {
-							return itemtypeType.getNullValue();
-						}
-						return new HandleJassValue(itemtypeType, whichItem.getItemType().getItemClass());
-					});
+					new JassNative777_GetItemType(itemtypeType));
 			jassProgramVisitor.getJassNativeManager().createNative("SetItemDropID",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichItem = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int unitId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						if (whichItem != null) {
-							whichItem.setDropId(new War3ID(unitId));
-						}
-						return null;
-					});
+					new JassNative776_SetItemDropID());
 			jassProgramVisitor.getJassNativeManager().createNative("GetItemDropID",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichItem = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichItem == null) {
-							return IntegerJassValue.of(0);
-						}
-						return IntegerJassValue.of(whichItem.getDropId().getValue());
-					});
+					new JassNative775_GetItemDropID());
 			jassProgramVisitor.getJassNativeManager().createNative("GetItemName",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichItem = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichItem == null) {
-							return JassType.STRING.getNullValue();
-						}
-						final ItemUI itemUI = war3MapViewer.getAbilityDataUI().getItemUI(whichItem.getTypeId());
-						return new StringJassValue(itemUI.getName());
-					});
+					new JassNative774_GetItemName(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("GetItemCharges",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichItem = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichItem == null) {
-							return IntegerJassValue.of(0);
-						}
-						return IntegerJassValue.of(whichItem.getCharges());
-					});
+					new JassNative773_GetItemCharges());
 			jassProgramVisitor.getJassNativeManager().createNative("SetItemCharges",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichItem = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int charges = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						if (whichItem != null) {
-							whichItem.setCharges(charges);
-						}
-						return null;
-					});
+					new JassNative772_SetItemCharges());
 			jassProgramVisitor.getJassNativeManager().createNative("GetItemUserData",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichItem = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichItem == null) {
-							return IntegerJassValue.of(0);
-						}
-						return IntegerJassValue.of(whichItem.getUserData());
-					});
+					new JassNative771_GetItemUserData());
 			jassProgramVisitor.getJassNativeManager().createNative("SetItemUserData",
-					(arguments, globalScope, triggerScope) -> {
-						final CItem whichItem = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int value = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						if (whichItem != null) {
-							whichItem.setUserData(value);
-						}
-						return null;
-					});
+					new JassNative770_SetItemUserData());
 			jassProgramVisitor.getJassNativeManager().createNative("UnitAddItemById",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int rawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-
-						final CItem newItem = CommonEnvironment.this.simulation.createItem(new War3ID(rawcode),
-								unit.getX(), unit.getY());
-						final CAbilityInventory inventoryData = unit.getInventoryData();
-						if (inventoryData != null) {
-							inventoryData.giveItem(CommonEnvironment.this.simulation, unit, newItem, false);
-						}
-						return new HandleJassValue(itemType, newItem);
-					});
+					new JassNative769_UnitAddItemById(itemType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("UnitAddItemToSlotById",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int rawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final int slot = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-
-						final CItem newItem = CommonEnvironment.this.simulation.createItem(new War3ID(rawcode),
-								unit.getX(), unit.getY());
-						final CAbilityInventory inventoryData = unit.getInventoryData();
-						if (inventoryData != null) {
-							inventoryData.giveItem(CommonEnvironment.this.simulation, unit, newItem, slot, false);
-						}
-
-						return new HandleJassValue(itemType, newItem);
-					});
+					new JassNative768_UnitAddItemToSlotById(itemType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("ChooseRandomItem",
-					(arguments, globalScope, triggerScope) -> {
-						final int level = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final War3ID randomItemId = CommonEnvironment.this.simulation.getItemData()
-								.chooseRandomItem(level, CommonEnvironment.this.simulation.getSeededRandom());
-						return IntegerJassValue.of(randomItemId == null ? 0 : randomItemId.getValue());
-					});
+					new JassNative767_ChooseRandomItem(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("ChooseRandomItemEx",
-					(arguments, globalScope, triggerScope) -> {
-						final CItemTypeJass whichType = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int level = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final War3ID randomItemId = CommonEnvironment.this.simulation.getItemData().chooseRandomItem(
-								whichType, level, CommonEnvironment.this.simulation.getSeededRandom());
-						return IntegerJassValue.of(randomItemId == null ? 0 : randomItemId.getValue());
-					});
+					new JassNative766_ChooseRandomItemEx(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateDestructable",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final float x = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float facing = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float scale = arguments.get(4).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final int variation = arguments.get(5).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(destructableType, CommonEnvironment.this.simulation
-								.createDestructable(new War3ID(rawcode), x, y, facing, scale, variation));
-					});
+					new JassNative765_CreateDestructable(destructableType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("BlzCreateDestructableWithSkin",
-					(arguments, globalScope, triggerScope) -> {
-						int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final float x = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float facing = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float scale = arguments.get(4).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final int variation = arguments.get(5).visit(IntegerJassValueVisitor.getInstance());
-						final int skinId = arguments.get(6).visit(IntegerJassValueVisitor.getInstance());
-						if (skinId != rawcode) {
-							// throw new IllegalStateException("Our engine does not support
-							// DestructableSkinID != DestructableID (skinId="+ new War3ID(skinId) + ",
-							// destId=" + new War3ID(rawcode) + ")");
-							rawcode = skinId;
-						}
-						return new HandleJassValue(destructableType, CommonEnvironment.this.simulation
-								.createDestructable(new War3ID(rawcode), x, y, facing, scale, variation));
-					});
+					new JassNative764_BlzCreateDestructableWithSkin(destructableType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateDestructableZ",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final float x = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float z = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float facing = arguments.get(4).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float scale = arguments.get(5).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final int variation = arguments.get(6).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(destructableType, CommonEnvironment.this.simulation
-								.createDestructableZ(new War3ID(rawcode), x, y, z, facing, scale, variation));
-					});
+					new JassNative763_CreateDestructableZ(destructableType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("KillDestructable",
-					(arguments, globalScope, triggerScope) -> {
-						final CDestructable dest = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						dest.setLife(CommonEnvironment.this.simulation, 0f);
-						return null;
-					});
+					new JassNative762_KillDestructable(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("RemoveDestructable",
-					(arguments, globalScope, triggerScope) -> {
-						final CDestructable dest = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						dest.setLife(CommonEnvironment.this.simulation, 0f);
-						this.simulation.removeDestructable(dest);
-						return null;
-					});
+					new JassNative761_RemoveDestructable(CommonEnvironment.this));
 
-			final JassFunction createUnitFxn = (arguments, globalScope, triggerScope) -> {
-				final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-				final int rawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-				final double x = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-				final double y = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-				final double facing = arguments.get(4).visit(RealJassValueVisitor.getInstance());
-				final War3ID rawcodeId = new War3ID(rawcode);
-				final CUnit newUnit = CommonEnvironment.this.simulation.createUnitSimple(rawcodeId, player.getId(),
-						(float) x, (float) y, (float) facing);
-				player.addTechtreeUnlocked(this.simulation, rawcodeId);
-				return new HandleJassValue(unitType, newUnit);
-			};
+			final JassFunction createUnitFxn = new JassNative760_RemoveDestructable(unitType, CommonEnvironment.this);
 			jassProgramVisitor.getJassNativeManager().createNative("CreateUnit", createUnitFxn);
 			unitType.setConstructorNative(new HandleJassTypeConstructor("CreateUnit"));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateUnitByName",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final String legacyName = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						final double x = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final double y = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-						final double facing = arguments.get(4).visit(RealJassValueVisitor.getInstance());
-						final CUnitType unitTypeByJassLegacyName = this.simulation.getUnitData()
-								.getUnitTypeByJassLegacyName(legacyName);
-						final CUnit newUnit = CommonEnvironment.this.simulation.createUnitSimple(
-								unitTypeByJassLegacyName.getTypeId(), player.getId(), (float) x, (float) y,
-								(float) facing);
-						player.addTechtreeUnlocked(this.simulation, unitTypeByJassLegacyName.getTypeId());
-						return new HandleJassValue(unitType, newUnit);
-					});
+					new JassNative759_CreateUnitByName(unitType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateUnitAtLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int rawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final AbilityPointTarget whichLocation = nullable(arguments, 2,
-								ObjectJassValueVisitor.getInstance());
-						final float facing = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final War3ID rawcodeId = new War3ID(rawcode);
-						final float x = whichLocation == null ? 0 : (float) whichLocation.x;
-						final float y = whichLocation == null ? 0 : (float) whichLocation.y;
-						final CUnit newUnit = CommonEnvironment.this.simulation.createUnitSimple(rawcodeId,
-								player.getId(), x, y, facing);
-						player.addTechtreeUnlocked(this.simulation, rawcodeId);
-						return new HandleJassValue(unitType, newUnit);
-					});
+					new JassNative758_CreateUnitAtLoc(unitType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateUnitAtLocByName",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final String legacyName = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						final AbilityPointTarget whichLocation = nullable(arguments, 2,
-								ObjectJassValueVisitor.getInstance());
-						final float facing = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final CUnitType unitTypeByJassLegacyName = this.simulation.getUnitData()
-								.getUnitTypeByJassLegacyName(legacyName);
-						final float x = whichLocation == null ? 0 : (float) whichLocation.x;
-						final float y = whichLocation == null ? 0 : (float) whichLocation.y;
-						final CUnit newUnit = CommonEnvironment.this.simulation
-								.createUnitSimple(unitTypeByJassLegacyName.getTypeId(), player.getId(), x, y, facing);
-						player.addTechtreeUnlocked(this.simulation, unitTypeByJassLegacyName.getTypeId());
-						return new HandleJassValue(unitType, newUnit);
-					});
+					new JassNative757_CreateUnitAtLocByName(unitType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateCorpse",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int rawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final double x = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final double y = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-						final double facing = arguments.get(4).visit(RealJassValueVisitor.getInstance());
-						final War3ID rawcodeId = new War3ID(rawcode);
-						final CUnit newUnit = CommonEnvironment.this.simulation.createUnitSimple(rawcodeId,
-								player.getId(), (float) x, (float) y, (float) facing);
-						newUnit.kill(this.simulation);
-						return new HandleJassValue(unitType, newUnit);
-					});
+					new JassNative756_CreateCorpse(unitType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("BlzCreateUnitWithSkin",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						int rawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final double x = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final double y = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-						final double facing = arguments.get(4).visit(RealJassValueVisitor.getInstance());
-						final int skinId = arguments.get(5).visit(IntegerJassValueVisitor.getInstance());
-						final War3ID rawcodeId = new War3ID(rawcode);
-						final CUnit newUnit = CommonEnvironment.this.simulation.createUnitSimple(rawcodeId,
-								player.getId(), (float) x, (float) y, (float) facing);
-						if (skinId != rawcode) {
-							// throw new IllegalStateException("Our engine does not support UnitSkinID !=
-							// UnitID (skinId=" + new War3ID(skinId) + ", unitId=" + new War3ID(rawcode) +
-							// ")");
-							rawcode = skinId;
-						}
-						return new HandleJassValue(unitType, newUnit);
-					});
+					new JassNative755_BlzCreateUnitWithSkin(unitType, CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("KillUnit",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (whichUnit != null) {
-							whichUnit.kill(CommonEnvironment.this.simulation);
-						}
-						return null;
-					});
+					new JassNative754_KillUnit(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("RemoveUnit",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (whichUnit != null) {
-							CommonEnvironment.this.simulation.removeUnit(whichUnit);
-							meleeUI.removedUnit(whichUnit);
-						}
-						return null;
-					});
+					new JassNative753_RemoveUnit(meleeUI, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("ShowUnit",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final boolean show = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						if (whichUnit != null) {
-							whichUnit.setHidden(!show);
-						}
-						return null;
-					});
+					new JassNative752_ShowUnit());
 
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitState",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final CUnitState whichUnitState = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						final float value = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						if (whichUnit != null) {
-							whichUnit.setUnitState(CommonEnvironment.this.simulation, whichUnitState, value);
-						}
-						else {
-							LOGGER.error("got SetUnitState(null," + whichUnitState + "," + value
-									+ ")  call (skipping because unit is null)");
-						}
-						return null;
-					});
+					new JassNative751_SetUnitState(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitX",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final float positionX = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						if (whichUnit != null) {
-							whichUnit.setX(positionX, this.simulation.getWorldCollision(),
-									this.simulation.getRegionManager());
-						}
-						return null;
-					});
+					new JassNative750_SetUnitX(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitY",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final float positionX = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						if (whichUnit != null) {
-							whichUnit.setY(positionX, this.simulation.getWorldCollision(),
-									this.simulation.getRegionManager());
-						}
-						return null;
-					});
+					new JassNative749_SetUnitY(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitPosition",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final double positionX = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-						final double positionY = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						if (whichUnit != null) {
-							whichUnit.setPointAndCheckUnstuck((float) positionX, (float) positionY,
-									CommonEnvironment.this.simulation);
-						}
-						return null;
-					});
+					new JassNative748_SetUnitPosition(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitPositionLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final AbilityPointTarget positionLoc = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						if (whichUnit != null) {
-							whichUnit.setPointAndCheckUnstuck(positionLoc.x, positionLoc.y,
-									CommonEnvironment.this.simulation);
-						}
-						return null;
-					});
+					new JassNative747_SetUnitPositionLoc(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitFacing",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final double facing = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-						whichUnit.setFacing((float) facing);
-						return null;
-					});
+					new JassNative746_SetUnitFacing());
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitFacingTimed",
-					(arguments, globalScope, triggerScope) -> {
-						// TODO this needs to apply the time delay
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final double facing = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-						whichUnit.setFacing((float) facing);
-						return null;
-					});
+					new JassNative745_SetUnitFacingTimed());
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitMoveSpeed",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final double newSpeed = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-						whichUnit.setSpeed((int) newSpeed);
-						return null;
-					});
+					new JassNative744_SetUnitMoveSpeed());
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitFlyHeight",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final float newHeight = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						// TODO rate
-						final double rate = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						whichUnit.setFlyHeight(newHeight);
-						return null;
-					});
+					new JassNative743_SetUnitFlyHeight());
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitTurnSpeed",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final float newSpeed = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						whichUnit.setTurnRate(newSpeed);
-						return null;
-					});
+					new JassNative742_SetUnitTurnSpeed());
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitPropWindow",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final float newAngle = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						whichUnit.setPropWindow(newAngle);
-						return null;
-					});
+					new JassNative741_SetUnitPropWindow());
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitAcquireRange",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final double range = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-						unit.setAcquisitionRange((float) range);
-						return null;
-					});
+					new JassNative740_SetUnitAcquireRange());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitAcquireRange",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (unit != null) {
-							return RealJassValue.of(unit.getAcquisitionRange());
-						}
-						return RealJassValue.ZERO;
-					});
+					new JassNative739_GetUnitAcquireRange());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitTurnSpeed",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (unit != null) {
-							return RealJassValue.of(unit.getTurnRate());
-						}
-						return RealJassValue.ZERO;
-					});
+					new JassNative738_GetUnitTurnSpeed());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitPropWindow",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (unit != null) {
-							return RealJassValue.of(unit.getPropWindow());
-						}
-						return RealJassValue.ZERO;
-					});
+					new JassNative737_GetUnitPropWindow());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitFlyHeight",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (unit != null) {
-							return RealJassValue.of(unit.getFlyHeight());
-						}
-						return RealJassValue.ZERO;
-					});
+					new JassNative736_GetUnitFlyHeight());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitDefaultAcquireRange",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (unit != null) {
-							return RealJassValue.of(unit.getUnitType().getDefaultAcquisitionRange());
-						}
-						return RealJassValue.ZERO;
-					});
+					new JassNative735_GetUnitDefaultAcquireRange());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitDefaultTurnSpeed",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (unit != null) {
-							return RealJassValue.of(unit.getUnitType().getTurnRate());
-						}
-						return RealJassValue.ZERO;
-					});
+					new JassNative734_GetUnitDefaultTurnSpeed());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitDefaultPropWindow",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (unit != null) {
-							return RealJassValue.of(unit.getUnitType().getPropWindow());
-						}
-						return RealJassValue.ZERO;
-					});
+					new JassNative733_GetUnitDefaultPropWindow());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitDefaultFlyHeight",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (unit != null) {
-							return RealJassValue.of(unit.getUnitType().getDefaultFlyingHeight());
-						}
-						return RealJassValue.ZERO;
-					});
+					new JassNative732_GetUnitDefaultFlyHeight());
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitOwner",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CPlayer whichPlayer = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						final boolean changeColor = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-
-						whichUnit.setPlayerIndex(CommonEnvironment.this.simulation, whichPlayer.getId(), changeColor);
-						return null;
-					});
+					new JassNative731_SetUnitOwner(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitColor",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CPlayerColor whichPlayerColor = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final RenderUnit renderPeer = war3MapViewer.getRenderPeer(whichUnit);
-						renderPeer.setPlayerColor(whichPlayerColor.ordinal());
-						return null;
-					});
+					new JassNative730_SetUnitColor(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitScale",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final float scaleX = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float scaleY = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float scaleZ = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final RenderUnit renderPeer = war3MapViewer.getRenderPeer(whichUnit);
-						renderPeer.instance.setUniformScale(scaleX);
-						return null;
-					});
+					new JassNative729_SetUnitScale(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitTimeScale",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final float timeScale = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final RenderUnit renderPeer = war3MapViewer.getRenderPeer(whichUnit);
-						renderPeer.instance.setAnimationSpeed(timeScale);
-						return null;
-					});
+					new JassNative728_SetUnitTimeScale(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitBlendTime",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final float blendTime = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final RenderUnit renderPeer = war3MapViewer.getRenderPeer(whichUnit);
-						renderPeer.instance.setBlendTime(blendTime);
-						return null;
-					});
+					new JassNative727_SetUnitBlendTime(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitVertexColor",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int red = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final int green = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						final int blue = arguments.get(3).visit(IntegerJassValueVisitor.getInstance());
-						final int alpha = arguments.get(4).visit(IntegerJassValueVisitor.getInstance());
-						final RenderUnit renderPeer = war3MapViewer.getRenderPeer(whichUnit);
-						renderPeer.setVertexColoring(war3MapViewer, red / 255f, green / 255f, blue / 255f,
-								alpha / 255f);
-						return null;
-					});
+					new JassNative726_SetUnitVertexColor(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("QueueUnitAnimation",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final String whichAnimation = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						final RenderUnit renderPeer = war3MapViewer.getRenderPeer(whichUnit);
-						if (renderPeer != null) {
-							renderPeer.queueAnimation(whichAnimation);
-						}
-						return null;
-					});
+					new JassNative725_QueueUnitAnimation(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitAnimation",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final String whichAnimation = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						final RenderUnit renderPeer = war3MapViewer.getRenderPeer(whichUnit);
-						if (renderPeer != null) {
-							renderPeer.playAnimation(whichAnimation);
-						}
-						return null;
-					});
+					new JassNative724_SetUnitAnimation(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitAnimationByIndex",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int whichAnimation = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final RenderUnit renderPeer = war3MapViewer.getRenderPeer(whichUnit);
-						if (renderPeer != null) {
-							renderPeer.playAnimation(whichAnimation);
-						}
-						return null;
-					});
+					new JassNative723_SetUnitAnimationByIndex(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitAnimationWithRarity",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final String whichAnimation = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						final CRarityControl rarityControl = nullable(arguments, 2,
-								ObjectJassValueVisitor.getInstance());
-						final RenderUnit renderPeer = war3MapViewer.getRenderPeer(whichUnit);
-						if (renderPeer != null) {
-							renderPeer.playAnimationWithRarity(whichAnimation, rarityControl);
-						}
-						return null;
-					});
+					new JassNative722_SetUnitAnimationWithRarity(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("AddUnitAnimationProperties",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final String animProperties = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						final boolean add = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						final RenderUnit renderPeer = war3MapViewer.getRenderPeer(whichUnit);
-						if (renderPeer != null) {
-							renderPeer.addAnimationProperties(animProperties, add);
-						}
-						return null;
-					});
+					new JassNative721_AddUnitAnimationProperties(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitLookAt",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final String boneNameString = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						final CUnit lookAtTarget = arguments.get(2).visit(ObjectJassValueVisitor.getInstance());
-						final float offsetX = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float offsetY = arguments.get(4).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float offsetZ = arguments.get(5).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final RenderUnit renderPeer = war3MapViewer.getRenderPeer(whichUnit);
-						final RenderUnit renderPeerTarget = war3MapViewer.getRenderPeer(lookAtTarget);
-						if ((renderPeer != null) && (renderPeerTarget != null)) {
-							renderPeer.lockTargetFacing(boneNameString, renderPeerTarget, offsetX, offsetY, offsetZ);
-						}
-						return null;
-					});
+					new JassNative720_SetUnitLookAt(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("ResetUnitLookAt",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final RenderUnit renderPeer = war3MapViewer.getRenderPeer(whichUnit);
-						if (renderPeer != null) {
-							renderPeer.resetLookAt();
-						}
-						return null;
-					});
+					new JassNative719_ResetUnitLookAt(war3MapViewer));
 
 			jassProgramVisitor.getJassNativeManager().createNative("CreateBlightedGoldmine",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final double x = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-						final double y = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final double facing = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-						final War3ID blightedMineRawcode = War3ID.fromString("ugol");
-						final War3ID goldMineRawcode = War3ID.fromString("ngol");
-						player.addTechtreeUnlocked(this.simulation, blightedMineRawcode);
-						final CUnit blightedMine = CommonEnvironment.this.simulation.createUnitSimple(
-								blightedMineRawcode, player.getId(), (float) x, (float) y, (float) facing);
-						final CUnit goldMine = CommonEnvironment.this.simulation.createUnitSimple(goldMineRawcode,
-								WarsmashConstants.MAX_PLAYERS - 1, (float) x, (float) y, (float) facing);
-						goldMine.setHidden(true);
-						for (final CAbility ability : blightedMine.getAbilities()) {
-							if (ability instanceof CAbilityBlightedGoldMine) {
-								((CAbilityBlightedGoldMine) ability).setParentMine(goldMine,
-										goldMine.getGoldMineData());
-							}
-						}
-						return new HandleJassValue(unitType, blightedMine);
-					});
+					new JassNative718_CreateBlightedGoldmine(unitType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetResourceAmount",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int resourceAmount = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						whichUnit.setGold(resourceAmount);
-						return null;
-					});
+					new JassNative717_SetResourceAmount());
 			jassProgramVisitor.getJassNativeManager().createNative("AddResourceAmount",
 					(final List<JassValue> arguments, final GlobalScope globalScope,
 							final TriggerExecutionScope triggerScope) -> {
@@ -3427,708 +1229,134 @@ public class Jass2 {
 						return null;
 					});
 			jassProgramVisitor.getJassNativeManager().createNative("GetResourceAmount",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(whichUnit.getGold());
-					});
+					new JassNative716_GetResourceAmount());
 			jassProgramVisitor.getJassNativeManager().createNative("WaygateGetDestinationX",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (whichUnit != null) {
-							final CAbilityWayGate wayGateAbility = whichUnit
-									.getFirstAbilityOfType(CAbilityWayGate.class);
-							if (wayGateAbility != null) {
-								return RealJassValue.of(wayGateAbility.getDestination().x);
-							}
-						}
-						return RealJassValue.ZERO;
-					});
+					new JassNative715_WaygateGetDestinationX());
 			jassProgramVisitor.getJassNativeManager().createNative("WaygateGetDestinationY",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (whichUnit != null) {
-							final CAbilityWayGate wayGateAbility = whichUnit
-									.getFirstAbilityOfType(CAbilityWayGate.class);
-							if (wayGateAbility != null) {
-								return RealJassValue.of(wayGateAbility.getDestination().y);
-							}
-						}
-						return RealJassValue.ZERO;
-					});
+					new JassNative714_WaygateGetDestinationY());
 			jassProgramVisitor.getJassNativeManager().createNative("WaygateSetDestination",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final float x = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						if (whichUnit != null) {
-							final CAbilityWayGate wayGateAbility = whichUnit
-									.getFirstAbilityOfType(CAbilityWayGate.class);
-							if (wayGateAbility != null) {
-								wayGateAbility.setDestination(new AbilityPointTarget(x, y));
-							}
-						}
-						return null;
-					});
+					new JassNative713_WaygateSetDestination());
 			jassProgramVisitor.getJassNativeManager().createNative("WaygateActivate",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (whichUnit != null) {
-							final CAbilityWayGate wayGateAbility = whichUnit
-									.getFirstAbilityOfType(CAbilityWayGate.class);
-							if (wayGateAbility != null) {
-								wayGateAbility.setGateEnabled(true);
-								whichUnit.getUnitAnimationListener().addSecondaryTag(SecondaryTag.ALTERNATE);
-								whichUnit.getUnitAnimationListener().forceResetCurrentAnimation();
-							}
-						}
-						return null;
-					});
+					new JassNative712_WaygateActivate());
 			jassProgramVisitor.getJassNativeManager().createNative("WaygateIsActive",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (whichUnit != null) {
-							final CAbilityWayGate wayGateAbility = whichUnit
-									.getFirstAbilityOfType(CAbilityWayGate.class);
-							if (wayGateAbility != null) {
-								return BooleanJassValue.of(wayGateAbility.isGateEnabled());
-							}
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative711_WaygateIsActive());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitState",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final CUnitState whichUnitState = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						if (whichUnit == null) {
-							return RealJassValue.ZERO;
-						}
-						return RealJassValue
-								.of(whichUnit.getUnitState(CommonEnvironment.this.simulation, whichUnitState));
-					});
+					new JassNative710_GetUnitState(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("AddHeroXP",
-					(arguments, globalScope, triggerScope) -> {
-						// Todo add showEyeCandy boolean and update addXp fn and upstream fns to make
-						// hero level up fx suppressable
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int xp = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final boolean showEyeCandy = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						final CAbilityHero heroData = whichUnit.getHeroData();
-						if (heroData != null) {
-							heroData.addXp(CommonEnvironment.this.simulation, whichUnit, xp, showEyeCandy);
-						}
-						return null;
-					});
+					new JassNative709_AddHeroXP(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetHeroXP",
-					(arguments, globalScope, triggerScope) -> {
-						// Todo add showEyeCandy boolean and update addXp fn and upstream fns to make
-						// hero level up fx suppressable
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int xp = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final boolean showEyeCandy = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						final CAbilityHero heroData = whichUnit.getHeroData();
-						if (heroData != null) {
-							heroData.setXp(CommonEnvironment.this.simulation, whichUnit, xp, showEyeCandy);
-						}
-						return null;
-					});
+					new JassNative708_SetHeroXP(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetHeroLevel",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int level = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final boolean fx = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						final CAbilityHero heroData = whichUnit.getHeroData();
-						if (heroData != null) {
-							heroData.setHeroLevel(CommonEnvironment.this.simulation, whichUnit, level, fx);
-						}
-						return null;
-					});
+					new JassNative707_SetHeroLevel(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SelectHeroSkill",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int skill = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final CAbilityHero heroData = whichUnit.getHeroData();
-						if (heroData != null) {
-							heroData.selectHeroSkill(this.simulation, whichUnit, new War3ID(skill));
-						}
-						return null;
-					});
+					new JassNative706_SelectHeroSkill(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetHeroStr",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int str = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final boolean permanent = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						final CAbilityHero heroData = whichUnit.getHeroData();
-						if (heroData != null) {
-							if (permanent) {
-								heroData.setStrengthBase(CommonEnvironment.this.simulation, whichUnit, str);
-							} // Todo add else case to handle non-permanent
-						}
-						return null;
-					});
+					new JassNative705_SetHeroStr(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetHeroAgi",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int agi = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final boolean permanent = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						final CAbilityHero heroData = whichUnit.getHeroData();
-						if (heroData != null) {
-							if (permanent) {
-								heroData.setAgilityBase(CommonEnvironment.this.simulation, whichUnit, agi);
-							} // Todo add else case to handle non-permanent
-						}
-						return null;
-					});
+					new JassNative704_SetHeroAgi(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetHeroInt",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int intelligence = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final boolean permanent = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						final CAbilityHero heroData = whichUnit.getHeroData();
-						if (heroData != null) {
-							if (permanent) {
-								heroData.setIntelligenceBase(CommonEnvironment.this.simulation, whichUnit,
-										intelligence);
-							} // Todo add else case to handle non-permanent
-						}
-						return null;
-					});
+					new JassNative703_SetHeroInt(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("IsUnitType",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (whichUnit != null) {
-							final CUnitTypeJass whichUnitType = arguments.get(1)
-									.visit(ObjectJassValueVisitor.getInstance());
-							return BooleanJassValue.of(whichUnit.isUnitType(whichUnitType));
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative702_IsUnitType());
 			jassProgramVisitor.getJassNativeManager().createNative("SetPlayerState",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CPlayerState whichPlayerState = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final int value = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						player.setPlayerState(CommonEnvironment.this.simulation, whichPlayerState, value);
-						return null;
-					});
+					new JassNative701_SetPlayerState(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("RemovePlayer",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if ((player.getSlotState() == CPlayerSlotState.PLAYING)
-								&& (player.getId() != war3MapViewer.getLocalPlayerIndex())) {
-							player.setSlotState(CPlayerSlotState.LEFT);
-							player.firePlayerEvents(CommonTriggerExecutionScope::triggerPlayerScope,
-									JassGameEventsWar3.EVENT_PLAYER_LEAVE);
-						}
-						return null;
-					});
+					new JassNative700_RemovePlayer(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("GetPlayerState",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CPlayerState whichPlayerState = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue
-								.of(player.getPlayerState(CommonEnvironment.this.simulation, whichPlayerState));
-					});
+					new JassNative699_GetPlayerState(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitFoodUsed",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(whichUnit != null ? whichUnit.getFoodUsed() : 0);
-					});
+					new JassNative698_GetUnitFoodUsed());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitFoodMade",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(whichUnit != null ? whichUnit.getFoodMade() : 0);
-					});
+					new JassNative697_GetUnitFoodMade());
 			jassProgramVisitor.getJassNativeManager().createNative("GetFoodMade",
-					(arguments, globalScope, triggerScope) -> {
-						final Integer id = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final War3ID war3id = new War3ID(id);
-						final CUnitType t = CommonEnvironment.this.simulation.getUnitData().getUnitType(war3id);
-						return IntegerJassValue.of(t != null ? t.getFoodMade() : 0);
-					});
+					new JassNative696_GetFoodMade(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetFoodUsed",
-					(arguments, globalScope, triggerScope) -> {
-						final Integer id = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final War3ID war3id = new War3ID(id);
-						final CUnitType t = CommonEnvironment.this.simulation.getUnitData().getUnitType(war3id);
-						return IntegerJassValue.of(t != null ? t.getFoodUsed() : 0);
-					});
+					new JassNative695_GetFoodUsed(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitFacing",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						return RealJassValue.of(whichUnit != null ? whichUnit.getFacing() : 0.0);
-					});
+					new JassNative694_GetUnitFacing());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitMoveSpeed",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						return RealJassValue.of(whichUnit != null ? whichUnit.getSpeed() : 0.0);
-					});
+					new JassNative693_GetUnitMoveSpeed());
 			jassProgramVisitor.getJassNativeManager().createNative("IsUnitRace",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final CRace whichRace = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-
-						if (whichUnit != null) {
-							final CUnitType t = whichUnit.getUnitType();
-
-							return new BooleanJassValue(t.getRace().equals(whichRace));
-						}
-
-						return JassType.BOOLEAN.getNullValue();
-					});
-			jassProgramVisitor.getJassNativeManager().createNative("IsUnit", (arguments, globalScope, triggerScope) -> {
-				final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-				final CUnit whichSpecifiedUnit = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-
-				if ((whichUnit != null) && (whichSpecifiedUnit != null)) {
-					return new BooleanJassValue(whichUnit.getHandleId() == whichSpecifiedUnit.getHandleId());
-				}
-
-				return JassType.BOOLEAN.getNullValue();
-			});
+					new JassNative692_IsUnitRace());
+			jassProgramVisitor.getJassNativeManager().createNative("IsUnit", new JassNative691_IsUnit());
 			jassProgramVisitor.getJassNativeManager().createNative("IsUnitInRange",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final CUnit otherUnit = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						final Double distance = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-
-						if ((whichUnit != null) && (otherUnit != null) && (distance != null)
-								&& (whichUnit.distance(otherUnit.getX(), otherUnit.getY()) <= distance)) {
-							return new BooleanJassValue(true);
-						}
-
-						return JassType.BOOLEAN.getNullValue();
-					});
+					new JassNative690_IsUnitInRange());
 			jassProgramVisitor.getJassNativeManager().createNative("IsUnitInRangeXY",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final Double x = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						final Double y = arguments.get(2).visit(ObjectJassValueVisitor.getInstance());
-						final Double distance = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-
-						if ((whichUnit != null) && (x != null) && (y != null) && (distance != null)
-								&& (whichUnit.distance(x, y) <= distance)) {
-							return new BooleanJassValue(true);
-						}
-
-						return JassType.BOOLEAN.getNullValue();
-					});
+					new JassNative689_IsUnitInRangeXY());
 			jassProgramVisitor.getJassNativeManager().createNative("IsUnitInRangeLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final AbilityPointTarget whichLocation = nullable(arguments, 1,
-								ObjectJassValueVisitor.getInstance());
-						final Double distance = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-
-						if ((whichUnit != null) && (whichLocation != null) && (distance != null)
-								&& (whichUnit.distance(whichLocation.x, whichLocation.y) <= distance)) {
-							return new BooleanJassValue(true);
-						}
-
-						return JassType.BOOLEAN.getNullValue();
-					});
+					new JassNative688_IsUnitInRangeLoc());
 
 			// Bit Operations
 			jassProgramVisitor.getJassNativeManager().createNative("BlzBitOr",
-					(arguments, globalScope, triggerScope) -> {
-						final Integer x = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final Integer y = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-
-						return IntegerJassValue.of(x | y);
-					});
+					new JassNative687_BlzBitOr());
 			jassProgramVisitor.getJassNativeManager().createNative("BlzBitAnd",
-					(arguments, globalScope, triggerScope) -> {
-						final Integer x = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final Integer y = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-
-						return IntegerJassValue.of(x & y);
-					});
+					new JassNative686_BlzBitAnd());
 			jassProgramVisitor.getJassNativeManager().createNative("BlzBitXor",
-					(arguments, globalScope, triggerScope) -> {
-						final Integer x = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final Integer y = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-
-						return IntegerJassValue.of(x ^ y);
-					});
+					new JassNative685_BlzBitXor());
 			jassProgramVisitor.getJassNativeManager().createNative("GetPlayerTechResearched",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int techIdRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final boolean specificOnly = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						return BooleanJassValue.of(player.getTechtreeUnlocked(new War3ID(techIdRawcode)) > 0);
-					});
+					new JassNative684_GetPlayerTechResearched());
 			jassProgramVisitor.getJassNativeManager().createNative("GetPlayerTechCount",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final int techIdRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final boolean specificOnly = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						if (player != null) {
-							return IntegerJassValue.of(player.getTechtreeUnlocked(new War3ID(techIdRawcode)));
-						}
-						return IntegerJassValue.ZERO;
-					});
+					new JassNative683_GetPlayerTechCount());
 			jassProgramVisitor.getJassNativeManager().createNative("SetPlayerTechResearched",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int techIdRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final int setToLevel = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						final War3ID techIdRawcodeId = new War3ID(techIdRawcode);
-						final CUpgradeType upgradeType = CommonEnvironment.this.simulation.getUpgradeData()
-								.getType(techIdRawcodeId);
-						if (upgradeType != null) {
-							player.setTechResearched(CommonEnvironment.this.simulation, techIdRawcodeId, setToLevel);
-						}
-						return null;
-					});
+					new JassNative682_SetPlayerTechResearched(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("AddPlayerTechResearched",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int techIdRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final int levels = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						final War3ID techIdRawcodeId = new War3ID(techIdRawcode);
-						final CUpgradeType upgradeType = CommonEnvironment.this.simulation.getUpgradeData()
-								.getType(techIdRawcodeId);
-						if (upgradeType != null) {
-							player.addTechResearched(CommonEnvironment.this.simulation, techIdRawcodeId, levels);
-						}
-						return null;
-					});
+					new JassNative681_AddPlayerTechResearched(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetPlayerTechMaxAllowed",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int techIdRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final int maximum = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						player.setTechtreeMaxAllowed(new War3ID(techIdRawcode), maximum);
-						return null;
-					});
+					new JassNative680_SetPlayerTechMaxAllowed());
 			jassProgramVisitor.getJassNativeManager().createNative("GetPlayerTechMaxAllowed",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int techIdRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						return IntegerJassValue.of(player.getTechtreeMaxAllowed(new War3ID(techIdRawcode)));
-					});
+					new JassNative679_GetPlayerTechMaxAllowed());
 			jassProgramVisitor.getJassNativeManager().createNative("SetPlayerAbilityAvailable",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int abilityIdRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final boolean enabled = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						player.setAbilityEnabled(this.simulation, new War3ID(abilityIdRawcode), enabled);
-						return null;
-					});
+					new JassNative678_SetPlayerAbilityAvailable(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetFogStateRect",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CFogState whichState = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						final Rectangle whichRect = arguments.get(2).visit(ObjectJassValueVisitor.getInstance());
-						final boolean sharedVision = arguments.get(3).visit(BooleanJassValueVisitor.getInstance());
-
-						final PathingGrid pathingGrid = this.simulation.getPathingGrid();
-						if (sharedVision) {
-							for (int playerIndex = 0; playerIndex < WarsmashConstants.MAX_PLAYERS; playerIndex++) {
-								if (player.hasAlliance(playerIndex, CAllianceType.SHARED_VISION)
-										|| player.hasAlliance(playerIndex, CAllianceType.SHARED_VISION_FORCED)) {
-									final CPlayer alliedPlayer = this.simulation.getPlayer(playerIndex);
-									alliedPlayer.getFogOfWar().setFogStateRect(pathingGrid, whichRect, whichState);
-								}
-							}
-						}
-						else {
-							player.getFogOfWar().setFogStateRect(pathingGrid, whichRect, whichState);
-						}
-
-						return null;
-					});
+					new JassNative677_SetFogStateRect(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetFogStateRadius",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CFogState whichState = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						final float centerX = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float centerY = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float radius = arguments.get(4).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final boolean sharedVision = arguments.get(5).visit(BooleanJassValueVisitor.getInstance());
-
-						final PathingGrid pathingGrid = this.simulation.getPathingGrid();
-						if (sharedVision) {
-							for (int playerIndex = 0; playerIndex < WarsmashConstants.MAX_PLAYERS; playerIndex++) {
-								if (player.hasAlliance(playerIndex, CAllianceType.SHARED_VISION)
-										|| player.hasAlliance(playerIndex, CAllianceType.SHARED_VISION_FORCED)) {
-									final CPlayer alliedPlayer = this.simulation.getPlayer(playerIndex);
-									alliedPlayer.getFogOfWar().setFogStateRadius(pathingGrid, centerX, centerY, radius,
-											whichState);
-								}
-							}
-						}
-						else {
-							player.getFogOfWar().setFogStateRadius(pathingGrid, centerX, centerY, radius, whichState);
-						}
-
-						return null;
-					});
+					new JassNative676_SetFogStateRadius(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetFogStateRadiusLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CFogState whichState = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						final AbilityPointTarget center = arguments.get(2).visit(ObjectJassValueVisitor.getInstance());
-						final float radius = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final boolean sharedVision = arguments.get(4).visit(BooleanJassValueVisitor.getInstance());
-
-						final float centerX = center.x;
-						final float centerY = center.y;
-
-						final PathingGrid pathingGrid = this.simulation.getPathingGrid();
-						if (sharedVision) {
-							for (int playerIndex = 0; playerIndex < WarsmashConstants.MAX_PLAYERS; playerIndex++) {
-								if (player.hasAlliance(playerIndex, CAllianceType.SHARED_VISION)
-										|| player.hasAlliance(playerIndex, CAllianceType.SHARED_VISION_FORCED)) {
-									final CPlayer alliedPlayer = this.simulation.getPlayer(playerIndex);
-									alliedPlayer.getFogOfWar().setFogStateRadius(pathingGrid, centerX, centerY, radius,
-											whichState);
-								}
-							}
-						}
-						else {
-							player.getFogOfWar().setFogStateRadius(pathingGrid, centerX, centerY, radius, whichState);
-						}
-
-						return null;
-					});
+					new JassNative675_SetFogStateRadiusLoc(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("FogMaskEnable",
-					(arguments, globalScope, triggerScope) -> {
-						final boolean enable = arguments.get(0).visit(BooleanJassValueVisitor.getInstance());
-						this.simulation.setFogMaskEnabled(enable);
-						return null;
-					});
+					new JassNative674_FogMaskEnable(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("FogEnable",
-					(arguments, globalScope, triggerScope) -> {
-						final boolean enable = arguments.get(0).visit(BooleanJassValueVisitor.getInstance());
-						this.simulation.setFogEnabled(enable);
-						return null;
-					});
+					new JassNative673_FogEnable(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("IsFogEnabled",
-					(arguments, globalScope, triggerScope) -> {
-						return BooleanJassValue.of(this.simulation.isFogEnabled());
-					});
+					new JassNative672_IsFogEnabled(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("IsFogMaskEnabled",
-					(arguments, globalScope, triggerScope) -> {
-						return BooleanJassValue.of(this.simulation.isFogMaskEnabled());
-					});
+					new JassNative671_IsFogMaskEnabled(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateFogModifierRect",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CFogState whichState = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						final Rectangle whichRect = arguments.get(2).visit(ObjectJassValueVisitor.getInstance());
-						// TODO share vision thing will be busted after change of player alliance
-						final boolean sharedVision = arguments.get(3).visit(BooleanJassValueVisitor.getInstance());
-						final boolean afterUnits = arguments.get(4).visit(BooleanJassValueVisitor.getInstance());
-
-						final CRectFogModifier fogModifier = new CRectFogModifier(whichState, whichRect);
-						fogModifier.setEnabled(false);
-						if (sharedVision) {
-							final List<CFogModifierJass> modifiers = new ArrayList<>();
-							for (int playerIndex = 0; playerIndex < WarsmashConstants.MAX_PLAYERS; playerIndex++) {
-								if (player.hasAlliance(playerIndex, CAllianceType.SHARED_VISION)
-										|| player.hasAlliance(playerIndex, CAllianceType.SHARED_VISION_FORCED)) {
-									final CPlayer alliedPlayer = this.simulation.getPlayer(playerIndex);
-									alliedPlayer.addFogModifer(this.simulation, fogModifier, afterUnits);
-									modifiers.add(new CFogModifierJassSingle(alliedPlayer.getId(), fogModifier));
-								}
-							}
-							return new HandleJassValue(fogmodifierType, new CFogModifierJassMulti(modifiers));
-						}
-						else {
-							player.addFogModifer(this.simulation, fogModifier, afterUnits);
-							return new HandleJassValue(fogmodifierType,
-									new CFogModifierJassSingle(player.getId(), fogModifier));
-						}
-					});
+					new JassNative670_CreateFogModifierRect(fogmodifierType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateFogModifierRadius",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CFogState whichState = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						final float centerX = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float centerY = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float radius = arguments.get(4).visit(RealJassValueVisitor.getInstance()).floatValue();
-						// TODO share vision thing will be busted after change of player alliance
-						final boolean sharedVision = arguments.get(5).visit(BooleanJassValueVisitor.getInstance());
-						final boolean afterUnits = arguments.get(6).visit(BooleanJassValueVisitor.getInstance());
-
-						final CCircleFogModifier fogModifier = new CCircleFogModifier(whichState, radius, centerX,
-								centerY);
-						fogModifier.setEnabled(false);
-						if (sharedVision) {
-							final List<CFogModifierJass> modifiers = new ArrayList<>();
-							for (int playerIndex = 0; playerIndex < WarsmashConstants.MAX_PLAYERS; playerIndex++) {
-								if (player.hasAlliance(playerIndex, CAllianceType.SHARED_VISION)
-										|| player.hasAlliance(playerIndex, CAllianceType.SHARED_VISION_FORCED)) {
-									final CPlayer alliedPlayer = this.simulation.getPlayer(playerIndex);
-									alliedPlayer.addFogModifer(this.simulation, fogModifier, afterUnits);
-									modifiers.add(new CFogModifierJassSingle(alliedPlayer.getId(), fogModifier));
-								}
-							}
-							return new HandleJassValue(fogmodifierType, new CFogModifierJassMulti(modifiers));
-						}
-						else {
-							player.addFogModifer(this.simulation, fogModifier, afterUnits);
-							return new HandleJassValue(fogmodifierType,
-									new CFogModifierJassSingle(player.getId(), fogModifier));
-						}
-					});
+					new JassNative669_CreateFogModifierRadius(fogmodifierType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateFogModifierRadiusLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CFogState whichState = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						final AbilityPointTarget center = arguments.get(2).visit(ObjectJassValueVisitor.getInstance());
-						final float radius = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
-						// TODO share vision thing will be busted after change of player alliance
-						final boolean sharedVision = arguments.get(4).visit(BooleanJassValueVisitor.getInstance());
-						final boolean afterUnits = arguments.get(5).visit(BooleanJassValueVisitor.getInstance());
-						final float centerX = center.x;
-						final float centerY = center.y;
-
-						final CCircleFogModifier fogModifier = new CCircleFogModifier(whichState, radius, centerX,
-								centerY);
-						fogModifier.setEnabled(false);
-						if (sharedVision) {
-							final List<CFogModifierJass> modifiers = new ArrayList<>();
-							for (int playerIndex = 0; playerIndex < WarsmashConstants.MAX_PLAYERS; playerIndex++) {
-								if (player.hasAlliance(playerIndex, CAllianceType.SHARED_VISION)
-										|| player.hasAlliance(playerIndex, CAllianceType.SHARED_VISION_FORCED)) {
-									final CPlayer alliedPlayer = this.simulation.getPlayer(playerIndex);
-									alliedPlayer.addFogModifer(this.simulation, fogModifier, afterUnits);
-									modifiers.add(new CFogModifierJassSingle(alliedPlayer.getId(), fogModifier));
-								}
-							}
-							return new HandleJassValue(fogmodifierType, new CFogModifierJassMulti(modifiers));
-						}
-						else {
-							player.addFogModifer(this.simulation, fogModifier, afterUnits);
-							return new HandleJassValue(fogmodifierType,
-									new CFogModifierJassSingle(player.getId(), fogModifier));
-						}
-					});
+					new JassNative668_CreateFogModifierRadiusLoc(fogmodifierType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyFogModifier",
-					(arguments, globalScope, triggerScope) -> {
-						final CFogModifierJass modifier = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						modifier.destroy(this.simulation);
-						return null;
-					});
+					new JassNative667_DestroyFogModifier(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("FogModifierStart",
-					(arguments, globalScope, triggerScope) -> {
-						final CFogModifierJass modifier = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						modifier.setEnabled(true);
-						return null;
-					});
+					new JassNative666_FogModifierStart());
 			jassProgramVisitor.getJassNativeManager().createNative("FogModifierStop",
-					(arguments, globalScope, triggerScope) -> {
-						final CFogModifierJass modifier = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						modifier.setEnabled(false);
-						return null;
-					});
+					new JassNative665_FogModifierStop());
 			jassProgramVisitor.getJassNativeManager().createNative("GetTerrainCliffLevel",
-					(arguments, globalScope, triggerScope) -> {
-						final float x = arguments.get(0).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final int layerHeight = war3MapViewer.terrain.getCorner(x, y).getLayerHeight();
-						return IntegerJassValue.of(layerHeight);
-					});
+					new JassNative664_GetTerrainCliffLevel(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetWaterBaseColor",
-					(arguments, globalScope, triggerScope) -> {
-						final int red = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final int green = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final int blue = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						final int alpha = arguments.get(3).visit(IntegerJassValueVisitor.getInstance());
-						war3MapViewer.terrain.setWaterBaseColor(red / 255f, green / 255f, blue / 255f, alpha / 255f);
-						return null;
-					});
+					new JassNative663_SetWaterBaseColor(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateSoundFromLabel",
-					(arguments, globalScope, triggerScope) -> {
-						final String soundLabel = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						final boolean looping = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						final boolean is3D = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						final boolean stopWhenOutOfRange = arguments.get(3)
-								.visit(BooleanJassValueVisitor.getInstance());
-						final int fadeInRate = arguments.get(4).visit(IntegerJassValueVisitor.getInstance());
-						final int fadeOutRate = arguments.get(5).visit(IntegerJassValueVisitor.getInstance());
-						final UnitSound sound = war3MapViewer.getUiSounds().getSound(soundLabel);
-						return new HandleJassValue(soundType,
-								new CSoundFromLabel(sound,
-										is3D ? war3MapViewer.worldScene.audioContext
-												: meleeUI.getUiScene().audioContext,
-										looping, is3D, stopWhenOutOfRange, fadeInRate, fadeOutRate));
-					});
+					new JassNative662_CreateSoundFromLabel(meleeUI, soundType, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateSound",
-					(arguments, globalScope, triggerScope) -> {
-						final String fileName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						final boolean looping = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						final boolean is3D = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						final boolean stopWhenOutOfRange = arguments.get(3)
-								.visit(BooleanJassValueVisitor.getInstance());
-						final int fadeInRate = arguments.get(4).visit(IntegerJassValueVisitor.getInstance());
-						final int fadeOutRate = arguments.get(5).visit(IntegerJassValueVisitor.getInstance());
-						final String eaxSetting = arguments.get(6).visit(StringJassValueVisitor.getInstance());
-						final Sound newSound = UnitSound.createSound(war3MapViewer.mapMpq, fileName);
-						return new HandleJassValue(soundType,
-								new CSoundFilename(newSound,
-										is3D ? war3MapViewer.worldScene.audioContext
-												: meleeUI.getUiScene().audioContext,
-										looping, stopWhenOutOfRange, fadeInRate, fadeOutRate, eaxSetting));
-					});
+					new JassNative661_CreateSound(meleeUI, soundType, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetSoundParamsFromLabel",
-					(arguments, globalScope, triggerScope) -> {
-						final CSoundFilename sound = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final String soundLabel = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						return null;
-					});
+					new JassNative660_SetSoundParamsFromLabel());
 			jassProgramVisitor.getJassNativeManager().createNative("VersionGet",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(versionType, CVersion.VALUES[WarsmashConstants.GAME_VERSION]);
-					});
+					new JassNative659_VersionGet(versionType));
 			jassProgramVisitor.getJassNativeManager().createNative("SetAllItemTypeSlots",
-					(arguments, globalScope, triggerScope) -> {
-						final int slots = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						CommonEnvironment.this.simulation.setAllItemTypeSlots(slots);
-						return null;
-					});
+					new JassNative658_SetAllItemTypeSlots(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetAllUnitTypeSlots",
-					(arguments, globalScope, triggerScope) -> {
-						final int slots = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						CommonEnvironment.this.simulation.setAllItemTypeSlots(slots);
-						return null;
-					});
+					new JassNative657_SetAllUnitTypeSlots(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterPlayerUnitEvent",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger whichTrigger = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CPlayer whichPlayer = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						final JassGameEventsWar3 whichPlayerEvent = arguments.get(2)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final TriggerBooleanExpression filter = nullable(arguments, 3,
-								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-						return new HandleJassValue(eventType,
-								whichPlayer.addUnitEvent(globalScope, whichTrigger, whichPlayerEvent, filter));
-					});
+					new JassNative656_TriggerRegisterPlayerUnitEvent(eventType));
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerEvaluate",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger whichTrigger = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichTrigger == null) {
-							return BooleanJassValue.FALSE;
-						}
-						return BooleanJassValue.of(whichTrigger.evaluate(globalScope,
-								new CommonTriggerExecutionScope(whichTrigger, triggerScope)));
-					});
+					new JassNative655_TriggerEvaluate());
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerExecute",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger whichTrigger = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						whichTrigger.execute(globalScope, new CommonTriggerExecutionScope(whichTrigger, triggerScope));
-						return null;
-					});
+					new JassNative654_TriggerExecute());
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerExecuteWait",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger whichTrigger = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						whichTrigger.setWaitOnSleeps(true);
-						whichTrigger.execute(globalScope, new CommonTriggerExecutionScope(whichTrigger, triggerScope));
-						return null;
-					});
+					new JassNative653_TriggerExecuteWait());
 			jassProgramVisitor.getJassNativeManager().createNative("Preload", new JassFunction() {
 				@Override
 				public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
@@ -4156,1234 +1384,282 @@ public class Jass2 {
 				}
 			});
 			jassProgramVisitor.getJassNativeManager().createNative("Preloader",
-					(arguments, globalScope, triggerScope) -> {
-						final String filename = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						doPreloadScript(dataSource, uiViewport, uiScene, war3MapViewer, filename, meleeUI,
-								originalFiles, jassProgramVisitor, "PreloadFiles");
-						return null;
-					});
+					new JassNative652_Preloader(dataSource, jassProgramVisitor, meleeUI, originalFiles, uiScene, uiViewport, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateTimerDialog",
-					(arguments, globalScope, triggerScope) -> {
-						final CTimer timer = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						return new HandleJassValue(timerdialogType, meleeUI.createTimerDialog(timer));
-					});
+					new JassNative651_CreateTimerDialog(meleeUI, timerdialogType));
 			jassProgramVisitor.getJassNativeManager().createNative("IsPlayerObserver",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (player == null) {
-							return BooleanJassValue.FALSE;
-						}
-						return BooleanJassValue.of(player.isObserver());
-					});
+					new JassNative650_IsPlayerObserver());
 			jassProgramVisitor.getJassNativeManager().createNative("SetSoundParamsFromLabel",
-					(arguments, globalScope, triggerScope) -> {
-						final CSoundFilename sound = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final String soundLabel = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						// TODO NYI
-						return null;
-					});
+					new JassNative649_SetSoundParamsFromLabel());
 			jassProgramVisitor.getJassNativeManager().createNative("SetSoundDuration",
-					(arguments, globalScope, triggerScope) -> {
-						final CSoundFilename sound = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int duration = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						// TODO NYI
-						return null;
-					});
+					new JassNative648_SetSoundDuration());
 			jassProgramVisitor.getJassNativeManager().createNative("SetSoundPitch",
-					(arguments, globalScope, triggerScope) -> {
-						final CSoundFilename sound = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final float pitch = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						// TODO NYI
-						return null;
-					});
+					new JassNative647_SetSoundPitch());
 			jassProgramVisitor.getJassNativeManager().createNative("SetSoundVolume",
-					(arguments, globalScope, triggerScope) -> {
-						final CSoundFilename sound = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int volume = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						// TODO NYI
-						return null;
-					});
+					new JassNative646_SetSoundVolume());
 			jassProgramVisitor.getJassNativeManager().createNative("AddWeatherEffect",
-					(arguments, globalScope, triggerScope) -> {
-						final Rectangle where = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int effectId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						// TODO NYI
-						return null;
-					});
+					new JassNative645_AddWeatherEffect());
 			jassProgramVisitor.getJassNativeManager().createNative("EnableWeatherEffect",
-					(arguments, globalScope, triggerScope) -> {
-						final Rectangle where = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final boolean enable = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						// TODO NYI
-						return null;
-					});
+					new JassNative644_EnableWeatherEffect());
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterDeathEvent",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger whichTrigger = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CWidget whichWidget = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						return new HandleJassValue(eventType, whichWidget.addDeathEvent(globalScope, whichTrigger));
-					});
+					new JassNative643_TriggerRegisterDeathEvent(eventType));
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterUnitEvent",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger whichTrigger = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CUnit whichWidget = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						final JassGameEventsWar3 whichPlayerEvent = arguments.get(2)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return new HandleJassValue(eventType,
-								whichWidget.addEvent(globalScope, whichTrigger, whichPlayerEvent));
-					});
+					new JassNative642_TriggerRegisterUnitEvent(eventType));
 			jassProgramVisitor.getJassNativeManager().createNative("IsUnitHidden",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (unit == null) {
-							return BooleanJassValue.TRUE; // TODO this is a workaround, probably
-						}
-						return BooleanJassValue.of(unit.isHidden());
-					});
+					new JassNative641_IsUnitHidden());
 			jassProgramVisitor.getJassNativeManager().createNative("PauseUnit",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						unit.setPaused(flag);
-						return null;
-					});
+					new JassNative640_PauseUnit());
 			jassProgramVisitor.getJassNativeManager().createNative("SetPlayerHandicapXP",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final float handicap = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						player.setHandicapXP(handicap);
-						return null;
-					});
+					new JassNative639_SetPlayerHandicapXP());
 			jassProgramVisitor.getJassNativeManager().createNative("GetChangingUnit",
-					(arguments, globalScope, triggerScope) -> {
-						// TODO this is supposed to have some magic nonsense going on where apparently
-						// EVENT_WIDGET_DEATH
-						// assigns to the return value of this and fires itself upon changing owner!!??
-						return unitType.getNullValue();
-					});
+					new JassNative638_GetChangingUnit(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetChangingUnitPrevOwner",
-					(arguments, globalScope, triggerScope) -> {
-						// TODO this is supposed to have some magic nonsense going on where apparently
-						// EVENT_WIDGET_DEATH
-						// assigns to the return value of this and fires itself upon changing owner!!??
-						return playerType.getNullValue();
-					});
+					new JassNative637_GetChangingUnitPrevOwner(playerType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetWidgetX",
-					(arguments, globalScope, triggerScope) -> {
-						final CWidget whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return RealJassValue.of(whichWidget.getX());
-					});
+					new JassNative636_GetWidgetX());
 			jassProgramVisitor.getJassNativeManager().createNative("GetWidgetY",
-					(arguments, globalScope, triggerScope) -> {
-						final CWidget whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return RealJassValue.of(whichWidget.getY());
-					});
+					new JassNative635_GetWidgetY());
 			jassProgramVisitor.getJassNativeManager().createNative("GetDestructableX",
-					(arguments, globalScope, triggerScope) -> {
-						final CWidget whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return RealJassValue.of(whichWidget.getX());
-					});
+					new JassNative634_GetDestructableX());
 			jassProgramVisitor.getJassNativeManager().createNative("GetDestructableY",
-					(arguments, globalScope, triggerScope) -> {
-						final CWidget whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return RealJassValue.of(whichWidget.getY());
-					});
+					new JassNative633_GetDestructableY());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitX",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichWidget = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						return RealJassValue.of(whichWidget == null ? 0 : whichWidget.getX());
-					});
+					new JassNative632_GetUnitX());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitY",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichWidget = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						return RealJassValue.of(whichWidget == null ? 0 : whichWidget.getY());
-					});
+					new JassNative631_GetUnitY());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitPointValue",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(whichWidget.getUnitType().getPointValue());
-					});
+					new JassNative630_GetUnitPointValue());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitPointValueByType",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return IntegerJassValue.of(CommonEnvironment.this.simulation.getUnitData()
-								.getUnitType(new War3ID(rawcode)).getPointValue());
-					});
+					new JassNative629_GetUnitPointValueByType(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichWidget = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (whichWidget == null) {
-							return new HandleJassValue(locationType,
-									new LocationJass(0, 0, this.simulation.getHandleIdAllocator().createId()));
-						}
-						return new HandleJassValue(locationType, new LocationJass(whichWidget.getX(),
-								whichWidget.getY(), this.simulation.getHandleIdAllocator().createId()));
-					});
+					new JassNative628_GetUnitLoc(locationType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitAbilityLevel",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int rawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						if (whichWidget == null) {
-							return IntegerJassValue.ZERO;
-						}
-						final CAbility ability = whichWidget
-								.getAbility(GetAbilityByRawcodeVisitor.getInstance().reset(new War3ID(rawcode)));
-						// TODO below code is very stupid!!
-						return IntegerJassValue.of(ability == null ? 0 : 1);
-					});
+					new JassNative627_GetUnitAbilityLevel());
 			jassProgramVisitor.getJassNativeManager().createNative("IncUnitAbilityLevel",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int rawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final War3ID war3id = new War3ID(rawcode);
-						final CLevelingAbility ability = whichWidget
-								.getAbility(GetAbilityByRawcodeVisitor.getInstance().reset(war3id));
-						if (ability == null) {
-							whichWidget.add(CommonEnvironment.this.simulation,
-									CommonEnvironment.this.simulation.getAbilityData().createAbility(war3id,
-											CommonEnvironment.this.simulation.getHandleIdAllocator().createId()));
-							// TODO below code is very stupid!!
-							return IntegerJassValue.of(1);
-						}
-						else {
-							final int newLevel = ability.getLevel() + 1;
-							ability.setLevel(CommonEnvironment.this.simulation, whichWidget, newLevel);
-							return IntegerJassValue.of(newLevel);
-						}
-					});
+					new JassNative626_IncUnitAbilityLevel(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitAbilityLevel",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int rawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final int newLevel = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						final War3ID war3id = new War3ID(rawcode);
-						final CLevelingAbility ability = whichUnit
-								.getAbility(GetAbilityByRawcodeVisitor.getInstance().reset(war3id));
-						if (ability != null) {
-							ability.setLevel(CommonEnvironment.this.simulation, whichUnit, newLevel);
-							return IntegerJassValue.of(newLevel);
-						}
-						return IntegerJassValue.of(newLevel);
-					});
+					new JassNative625_SetUnitAbilityLevel(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetAbilityLevel",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CLevelingAbility whichAbility = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final int newLevel = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						if (whichAbility != null) {
-							whichAbility.setLevel(CommonEnvironment.this.simulation, whichUnit, newLevel);
-							return IntegerJassValue.of(newLevel);
-						}
-						return IntegerJassValue.of(newLevel);
-					});
+					new JassNative624_SetAbilityLevel(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityLevel",
-					(arguments, globalScope, triggerScope) -> {
-						final CLevelingAbility whichAbility = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(whichAbility.getLevel());
-					});
+					new JassNative623_GetAbilityLevel());
 			jassProgramVisitor.getJassNativeManager().createNative("GetPlayerHandicap",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer whichPlayer = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return RealJassValue.of(whichPlayer.getHandicap());
-					});
+					new JassNative622_GetPlayerHandicap());
 			jassProgramVisitor.getJassNativeManager().createNative("GetHandleId",
-					(arguments, globalScope, triggerScope) -> {
-						final CHandle whichHandle = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichHandle == null) {
-							return IntegerJassValue.ZERO;
-						}
-						return IntegerJassValue.of(whichHandle.getHandleId());
-					});
+					new JassNative621_GetHandleId());
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerSleepAction",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger triggeringTrigger = triggerScope.getTriggeringTrigger();
-						if ((triggeringTrigger == null) || triggeringTrigger.isWaitOnSleeps()) {
-							final Double seconds = arguments.get(0).visit(RealJassValueVisitor.getInstance());
-							final JassThread currentThread = globalScope.getCurrentThread();
-							if (currentThread != null) {
-								currentThread.setSleeping(true);
-								final CTimerSleepAction timer = new CTimerSleepAction(currentThread);
-								timer.setRepeats(false);
-								timer.setTimeoutTime(seconds.floatValue());
-								timer.start(this.simulation);
-							}
-							else {
-								throw new JassException(globalScope,
-										"Needs to sleep " + seconds + " but no thread was found", null);
-							}
-						}
-						return null;
-					});
+					new JassNative620_TriggerSleepAction(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerWaitForSound",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger triggeringTrigger = triggerScope.getTriggeringTrigger();
-						if ((triggeringTrigger == null) || triggeringTrigger.isWaitOnSleeps()) {
-							final CSound sound = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-							final float offset = arguments.get(1).visit(RealJassValueVisitor.getInstance())
-									.floatValue();
-							float seconds = 0;
-							if (sound != null) {
-								seconds = sound.getRemainingTimeToPlayOnTheDesyncLocalComputer() - offset; // PRONE TO
-																											// DESYNC
-																											// (?)
-							}
-							final JassThread currentThread = globalScope.getCurrentThread();
-							if (currentThread != null) {
-								currentThread.setSleeping(true);
-								final CTimerSleepAction timer = new CTimerSleepAction(currentThread);
-								timer.setRepeats(false);
-								timer.setTimeoutTime(seconds);
-								timer.start(this.simulation);
-							}
-							else {
-								throw new JassException(globalScope,
-										"Needs to sleep " + seconds + " but no thread was found", null);
-							}
-						}
-						return null;
-					});
+					new JassNative619_TriggerWaitForSound(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("AddSpecialEffectTarget",
-					(arguments, globalScope, triggerScope) -> {
-						final String modelName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						final CWidget targetWidget = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						final String attachPointName = arguments.get(2).visit(StringJassValueVisitor.getInstance());
-						return new HandleJassValue(effectType,
-								war3MapViewer.addSpecialEffectTarget(modelName, targetWidget, attachPointName));
-					});
+					new JassNative618_AddSpecialEffectTarget(effectType, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("AddSpecialEffectLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final String modelName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						final AbilityPointTarget positionLoc = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return new HandleJassValue(effectType, war3MapViewer.addSpecialEffect(modelName, positionLoc.x,
-								positionLoc.y, 0 /* facing */));
-					});
+					new JassNative617_AddSpecialEffectLoc(effectType, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("AddSpecialEffect",
-					(arguments, globalScope, triggerScope) -> {
-						final String modelName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						final float x = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						return new HandleJassValue(effectType,
-								war3MapViewer.addSpecialEffect(modelName, x, y, 0 /* facing */));
-					});
+					new JassNative616_AddSpecialEffect(effectType, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("AddSpellEffectById",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final CEffectType whichEffectType = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final double x = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final double y = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-						return new HandleJassValue(effectType, war3MapViewer.spawnSpellEffectEx((float) x, (float) y,
-								0 /* facing */, new War3ID(rawcode), whichEffectType, 0));
-					});
+					new JassNative615_AddSpellEffectById(effectType, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("AddSpellEffectTargetById",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final CEffectType whichEffectType = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final CWidget target = arguments.get(2).visit(ObjectJassValueVisitor.getInstance());
-						final String attachmentPoint = nullable(arguments, 3, StringJassValueVisitor.getInstance());
-						if (attachmentPoint != null) {
-							return new HandleJassValue(effectType, war3MapViewer.spawnSpellEffectOnUnitEx(target,
-									new War3ID(rawcode), whichEffectType, 0, attachmentPoint));
-						}
-						else {
-							return new HandleJassValue(effectType, war3MapViewer.spawnSpellEffectOnUnitEx(target,
-									new War3ID(rawcode), whichEffectType, 0));
-						}
-					});
+					new JassNative614_AddSpellEffectTargetById(effectType, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("AddSpellEffectByIdLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final CEffectType whichEffectType = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final AbilityPointTarget loc = arguments.get(2).visit(ObjectJassValueVisitor.getInstance());
-						final float x = loc.x;
-						final float y = loc.y;
-						return new HandleJassValue(effectType, war3MapViewer.spawnSpellEffectEx(x, y, 0 /* facing */,
-								new War3ID(rawcode), whichEffectType, 0));
-					});
+					new JassNative613_AddSpellEffectByIdLoc(effectType, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("AddLightning",
-					(arguments, globalScope, triggerScope) -> {
-						final String rawcode = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						final double x = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final double y = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-						final double x2 = arguments.get(4).visit(RealJassValueVisitor.getInstance());
-						final double y2 = arguments.get(5).visit(RealJassValueVisitor.getInstance());
-						return new HandleJassValue(lightningType,
-								war3MapViewer.createLightning(War3ID.fromString(rawcode), (float) x, (float) y,
-										war3MapViewer.terrain.getGroundHeight((float) x, (float) y), (float) x2,
-										(float) y2, war3MapViewer.terrain.getGroundHeight((float) x2, (float) y2)));
-					});
+					new JassNative612_AddLightning(lightningType, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("AddLightningEx",
-					(arguments, globalScope, triggerScope) -> {
-						final String rawcode = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-						final double x = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final double y = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-						final double z = arguments.get(4).visit(RealJassValueVisitor.getInstance());
-						final double x2 = arguments.get(5).visit(RealJassValueVisitor.getInstance());
-						final double y2 = arguments.get(6).visit(RealJassValueVisitor.getInstance());
-						final double z2 = arguments.get(7).visit(RealJassValueVisitor.getInstance());
-						return new HandleJassValue(lightningType,
-								war3MapViewer.createLightning(War3ID.fromString(rawcode), (float) x, (float) y,
-										(float) z, (float) x2, (float) y2, (float) z2));
-					});
+					new JassNative611_AddLightningEx(lightningType, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("MoveLightning",
-					(arguments, globalScope, triggerScope) -> {
-						final SimulationRenderComponentLightningMovable lightning = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final double x = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final double y = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-						final double x2 = arguments.get(4).visit(RealJassValueVisitor.getInstance());
-						final double y2 = arguments.get(5).visit(RealJassValueVisitor.getInstance());
-						if ((lightning != null) && !lightning.isRemoved()) {
-							lightning.move((float) x, (float) y, (float) x2, (float) y2);
-							return BooleanJassValue.TRUE;
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative610_MoveLightning());
 			jassProgramVisitor.getJassNativeManager().createNative("MoveLightningEx",
-					(arguments, globalScope, triggerScope) -> {
-						final SimulationRenderComponentLightningMovable lightning = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final double x = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final double y = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-						final double z = arguments.get(4).visit(RealJassValueVisitor.getInstance());
-						final double x2 = arguments.get(5).visit(RealJassValueVisitor.getInstance());
-						final double y2 = arguments.get(6).visit(RealJassValueVisitor.getInstance());
-						final double z2 = arguments.get(7).visit(RealJassValueVisitor.getInstance());
-						if ((lightning != null) && !lightning.isRemoved()) {
-							lightning.move((float) x, (float) y, (float) z, (float) x2, (float) y2, (float) z2);
-							return BooleanJassValue.TRUE;
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative609_MoveLightningEx());
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyLightning",
-					(arguments, globalScope, triggerScope) -> {
-						final SimulationRenderComponentLightning lightning = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						BooleanJassValue wasRemoved = BooleanJassValue.FALSE;
-						if ((lightning != null) && !lightning.isRemoved()) {
-							lightning.remove();
-							wasRemoved = BooleanJassValue.TRUE;
-						}
-						return wasRemoved;
-					});
+					new JassNative608_DestroyLightning());
 			jassProgramVisitor.getJassNativeManager().createNative("SetLightningColor",
-					(arguments, globalScope, triggerScope) -> {
-						final SimulationRenderComponentLightningMovable lightning = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final double r = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-						final double g = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final double b = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-						final double a = arguments.get(4).visit(RealJassValueVisitor.getInstance());
-						if ((lightning != null) && !lightning.isRemoved()) {
-							lightning.setColor((float) r, (float) g, (float) b, (float) a);
-							return BooleanJassValue.TRUE;
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative607_SetLightningColor());
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityEffectById",
-					(arguments, globalScope, triggerScope) -> {
-						final int abilityRawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final CEffectType artType = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						final int index = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						return StringJassValue.of(war3MapViewer
-								.getEffectAttachmentUI(new War3ID(abilityRawcode), artType, index).getModelPath());
-					});
+					new JassNative606_GetAbilityEffectById(war3MapViewer));
 
 			jassProgramVisitor.getJassNativeManager().createNative("BlzSetUnitFacingEx",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final double facing = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-						whichUnit.setFacing((float) facing);
-						war3MapViewer.getRenderPeer(whichUnit).setFacing((float) facing);
-						return null;
-					});
+					new JassNative605_BlzSetUnitFacingEx(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyEffect",
-					(arguments, globalScope, triggerScope) -> {
-						final RenderSpellEffect fx = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (fx != null) {
-							fx.setKillWhenDone(true);
-						}
-						return null;
-					});
+					new JassNative604_DestroyEffect());
 			jassProgramVisitor.getJassNativeManager().createNative("SetDestructableInvulnerable",
-					(arguments, globalScope, triggerScope) -> {
-						final CDestructable whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						whichWidget.setInvulnerable(flag);
-						return null;
-					});
+					new JassNative603_SetDestructableInvulnerable());
 			jassProgramVisitor.getJassNativeManager().createNative("SuspendTimeOfDay",
-					(arguments, globalScope, triggerScope) -> {
-						final boolean flag = arguments.get(0).visit(BooleanJassValueVisitor.getInstance());
-						CommonEnvironment.this.simulation.setTimeOfDaySuspended(flag);
-						return null;
-					});
+					new JassNative602_SuspendTimeOfDay(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("UnitAddItem",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CItem whichItem = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						final CAbilityInventory inventoryData = whichUnit.getInventoryData();
-						if (inventoryData != null) {
-							inventoryData.giveItem(CommonEnvironment.this.simulation, whichUnit, whichItem, false);
-						}
-						return null;
-					});
+					new JassNative601_UnitAddItem(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("UnitRemoveItem",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CItem whichItem = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						final CAbilityInventory inventoryData = whichUnit.getInventoryData();
-						if (inventoryData != null) {
-							inventoryData.dropItem(this.simulation, whichUnit, whichItem, whichUnit.getX(),
-									whichUnit.getY(), true);
-						}
-						return null;
-					});
+					new JassNative600_UnitRemoveItem(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("UnitAddType",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CUnitTypeJass whichClassification = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(whichUnit.addUnitType(this.simulation, whichClassification));
-					});
+					new JassNative599_UnitAddType(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("UnitRemoveType",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CUnitTypeJass whichClassification = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(whichUnit.removeUnitType(this.simulation, whichClassification));
-					});
+					new JassNative598_UnitRemoveType(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("UnitAddAbility",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int abilityId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final War3ID rawcode = new War3ID(abilityId);
-						final CAbilityType<?> abilityTypeTmp = CommonEnvironment.this.simulation.getAbilityData()
-								.getAbilityType(rawcode);
-						if (abilityTypeTmp == null) {
-							LOGGER.error(
-									"UnitAddAbility: The requested ability has not been programmed yet: " + rawcode);
-							return BooleanJassValue.FALSE;
-						}
-						final CLevelingAbility existingAbility = whichUnit
-								.getAbility(GetAbilityByRawcodeVisitor.getInstance().reset(rawcode));
-						if (existingAbility != null) {
-							return BooleanJassValue.FALSE;
-						}
-						final CAbility ability = abilityTypeTmp
-								.createAbility(CommonEnvironment.this.simulation.getHandleIdAllocator().createId());
-						whichUnit.add(CommonEnvironment.this.simulation, ability);
-						return BooleanJassValue.TRUE;
-					});
+					new JassNative597_UnitAddAbility(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("UnitRemoveAbility",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int abilityId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final War3ID rawcode = new War3ID(abilityId);
-
-						final CAbility abil = whichUnit
-								.getAbility(GetAbilityByRawcodeVisitor.getInstance().reset(rawcode));
-						if (abil != null) {
-							whichUnit.remove(this.simulation, abil);
-							return BooleanJassValue.TRUE;
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative596_UnitRemoveAbility(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("UnitItemInSlot",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int whichSlot = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						if (whichUnit == null) {
-							return new HandleJassValue(itemType, null);
-						}
-						final CAbilityInventory inventoryData = whichUnit.getInventoryData();
-						if (inventoryData != null) {
-							return new HandleJassValue(itemType, inventoryData.getItemInSlot(whichSlot));
-						}
-						return new HandleJassValue(itemType, null);
-					});
+					new JassNative595_UnitItemInSlot(itemType));
 			jassProgramVisitor.getJassNativeManager().createNative("SetCameraTargetController",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final float xoffset = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float yoffset = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final boolean inheritOrientation = arguments.get(3)
-								.visit(BooleanJassValueVisitor.getInstance());
-						meleeUI.getCameraManager().setTargetController(war3MapViewer.getRenderPeer(whichUnit), xoffset,
-								yoffset, inheritOrientation);
-						return null;
-					});
+					new JassNative594_SetCameraTargetController(meleeUI, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetCameraPosition",
-					(arguments, globalScope, triggerScope) -> {
-						final float x = arguments.get(0).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						meleeUI.getCameraManager().target.x = x;
-						meleeUI.getCameraManager().target.y = y;
-						return null;
-					});
+					new JassNative593_SetCameraPosition(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("PanCameraTo",
-					(arguments, globalScope, triggerScope) -> {
-						final float x = arguments.get(0).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						meleeUI.getCameraManager().panTo(x, y);
-						return null;
-					});
+					new JassNative592_PanCameraTo(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("PanCameraToTimed",
-					(arguments, globalScope, triggerScope) -> {
-						final float x = arguments.get(0).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float duration = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						meleeUI.getCameraManager().panToTimed(x, y, duration);
-						return null;
-					});
+					new JassNative591_PanCameraToTimed(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("PanCameraToWithZ",
-					(arguments, globalScope, triggerScope) -> {
-						final float x = arguments.get(0).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float zOffsetDest = arguments.get(2).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						meleeUI.getCameraManager().panTo(x, y);
-						meleeUI.getCameraManager().setTargetZOffset(zOffsetDest);
-						return null;
-					});
+					new JassNative590_PanCameraToWithZ(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("PanCameraToTimedWithZ",
-					(arguments, globalScope, triggerScope) -> {
-						final float x = arguments.get(0).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float zOffsetDest = arguments.get(2).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final float duration = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
-						meleeUI.getCameraManager().panToTimed(x, y, duration);
-						meleeUI.getCameraManager().setTargetZOffset(zOffsetDest, duration);
-						return null;
-					});
+					new JassNative589_PanCameraToTimedWithZ(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateCameraSetup",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(camerasetupType, new CustomCameraSetup(0, 0, 0, 0, 0, 0, 100, 0));
-					});
+					new JassNative588_CreateCameraSetup(camerasetupType));
 			jassProgramVisitor.getJassNativeManager().createNative("CameraSetupGetField",
-					(arguments, globalScope, triggerScope) -> {
-						final CustomCameraSetup cameraSetup = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final CCameraField cameraField = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						if ((cameraSetup != null) && (cameraField != null)) {
-							return RealJassValue.of(cameraSetup.getField(cameraField));
-						}
-						return RealJassValue.of(0.0f);
-					});
+					new JassNative587_CameraSetupGetField());
 			jassProgramVisitor.getJassNativeManager().createNative("CameraSetupSetField",
-					(arguments, globalScope, triggerScope) -> {
-						final CustomCameraSetup cameraSetup = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final CCameraField cameraField = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						final float fieldValue = arguments.get(2).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						if ((cameraSetup != null) && (cameraField != null)) {
-							cameraSetup.setField(cameraField, fieldValue);
-						}
-						return null;
-					});
+					new JassNative586_CameraSetupSetField());
 			jassProgramVisitor.getJassNativeManager().createNative("CameraSetupSetDestPosition",
-					(arguments, globalScope, triggerScope) -> {
-						final CustomCameraSetup cameraSetup = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final float x = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						if (cameraSetup != null) {
-							cameraSetup.setDestPositionX(x);
-							cameraSetup.setDestPositionY(y);
-						}
-						return null;
-					});
+					new JassNative585_CameraSetupSetDestPosition());
 			jassProgramVisitor.getJassNativeManager().createNative("CameraSetupGetDestPositionLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final CustomCameraSetup cameraSetup = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						if (cameraSetup != null) {
-							return new HandleJassValue(locationType, new LocationJass(cameraSetup.getDestPositionX(),
-									cameraSetup.getDestPositionY(), this.simulation.getHandleIdAllocator().createId()));
-						}
-						return locationType.getNullValue();
-					});
+					new JassNative584_CameraSetupGetDestPositionLoc(locationType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CameraSetupGetDestPositionX",
-					(arguments, globalScope, triggerScope) -> {
-						final CustomCameraSetup cameraSetup = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						if (cameraSetup != null) {
-							return RealJassValue.of(cameraSetup.getDestPositionX());
-						}
-						return RealJassValue.ZERO;
-					});
+					new JassNative583_CameraSetupGetDestPositionX());
 			jassProgramVisitor.getJassNativeManager().createNative("CameraSetupGetDestPositionY",
-					(arguments, globalScope, triggerScope) -> {
-						final CustomCameraSetup cameraSetup = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						if (cameraSetup != null) {
-							return RealJassValue.of(cameraSetup.getDestPositionY());
-						}
-						return RealJassValue.ZERO;
-					});
+					new JassNative582_CameraSetupGetDestPositionY());
 			jassProgramVisitor.getJassNativeManager().createNative("CameraSetupApply",
-					(arguments, globalScope, triggerScope) -> {
-						final CustomCameraSetup cameraSetup = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final boolean doPan = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						final boolean panTimed = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						meleeUI.getCameraManager().applyCameraSetup(cameraSetup, doPan, panTimed);
-						return null;
-					});
+					new JassNative581_CameraSetupApply(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("CameraSetupApplyWithZ",
-					(arguments, globalScope, triggerScope) -> {
-						final CustomCameraSetup cameraSetup = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final float zOffset = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						meleeUI.getCameraManager().applyCameraSetup(cameraSetup, true, true);
-						meleeUI.getCameraManager().setTargetZOffset(zOffset);
-						return null;
-					});
+					new JassNative580_CameraSetupApplyWithZ(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("CameraSetupApplyForceDuration",
-					(arguments, globalScope, triggerScope) -> {
-						final CustomCameraSetup cameraSetup = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final boolean doPan = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						final float forceDuration = arguments.get(2).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						meleeUI.getCameraManager().applyCameraSetupForceDuration(cameraSetup, doPan, forceDuration);
-						return null;
-					});
+					new JassNative579_CameraSetupApplyForceDuration(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("CameraSetupApplyForceDurationWithZ",
-					(arguments, globalScope, triggerScope) -> {
-						final CustomCameraSetup cameraSetup = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final float zOffset = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float forceDuration = arguments.get(2).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						meleeUI.getCameraManager().applyCameraSetupForceDuration(cameraSetup, true, forceDuration);
-						meleeUI.getCameraManager().setTargetZOffset(zOffset, forceDuration);
-						return null;
-					});
+					new JassNative578_CameraSetupApplyForceDurationWithZ(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("ResetToGameCamera",
-					(arguments, globalScope, triggerScope) -> {
-						final float forceDuration = arguments.get(0).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						meleeUI.getCameraManager().resetToGameCamera(forceDuration);
-						return null;
-					});
+					new JassNative577_ResetToGameCamera(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("LeaderboardGetItemCount",
-					(arguments, globalScope, triggerScope) -> {
-						// TODO NYI
-						return IntegerJassValue.of(0);
-					});
+					new JassNative576_LeaderboardGetItemCount());
 			jassProgramVisitor.getJassNativeManager().createNative("LeaderboardGetPlayerIndex",
-					(arguments, globalScope, triggerScope) -> {
-						// TODO NYI
-						return IntegerJassValue.of(0);
-					});
+					new JassNative575_LeaderboardGetPlayerIndex());
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitInvulnerable",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						if (whichUnit != null) {
-							whichUnit.setInvulnerable(flag);
-						}
-						return null;
-					});
+					new JassNative574_SetUnitInvulnerable());
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitExploded",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						whichUnit.setExplodesOnDeath(flag);
-						return null;
-					});
+					new JassNative573_SetUnitExploded());
 			jassProgramVisitor.getJassNativeManager().createNative("GetTriggerWidget",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(widgetType,
-								((CommonTriggerExecutionScope) triggerScope).getTriggerWidget());
-					});
+					new JassNative572_GetTriggerWidget(widgetType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetPlayerRace",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer whichPlayer = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichPlayer == null) {
-							return raceType.getNullValue();
-						}
-						return new HandleJassValue(raceType, whichPlayer.getRace());
-					});
+					new JassNative571_GetPlayerRace(raceType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitUserData",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichUnit == null) {
-							return IntegerJassValue.ZERO;
-						}
-						return IntegerJassValue.of(whichUnit.getTriggerEditorCustomValue());
-					});
+					new JassNative570_GetUnitUserData());
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitUserData",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int data = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						if (whichUnit != null) {
-							whichUnit.setTriggerEditorCustomValue(data);
-						}
-						return null;
-					});
+					new JassNative569_SetUnitUserData());
 			jassProgramVisitor.getJassNativeManager().createNative("GetDestructableLife",
-					(arguments, globalScope, triggerScope) -> {
-						final CDestructable whichDestructable = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						if (whichDestructable == null) {
-							return RealJassValue.ZERO;
-						}
-						return RealJassValue.of(whichDestructable.getLife());
-					});
+					new JassNative568_GetDestructableLife());
 			jassProgramVisitor.getJassNativeManager().createNative("SetDestructableLife",
-					(arguments, globalScope, triggerScope) -> {
-						final CDestructable whichDestructable = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final float life = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						if (whichDestructable == null) {
-							return RealJassValue.ZERO;
-						}
-						whichDestructable.setLife(this.simulation, life);
-						return null;
-					});
+					new JassNative567_SetDestructableLife(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetDestructableMaxLife",
-					(arguments, globalScope, triggerScope) -> {
-						final CDestructable whichDestructable = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						if (whichDestructable == null) {
-							return RealJassValue.ZERO;
-						}
-						return RealJassValue.of(whichDestructable.getMaxLife());
-					});
+					new JassNative566_GetDestructableMaxLife());
 			jassProgramVisitor.getJassNativeManager().createNative("SetDestructableAnimation",
-					(arguments, globalScope, triggerScope) -> {
-						final CDestructable whichDestructable = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final String animation = CommonEnvironment.this.gameUI
-								.getTrigStr(arguments.get(1).visit(StringJassValueVisitor.getInstance()));
-						final RenderDestructable renderPeer = war3MapViewer.getRenderPeer(whichDestructable);
-						renderPeer.setAnimation(animation);
-						return null;
-					});
+					new JassNative565_SetDestructableAnimation(war3MapViewer, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("DestructableRestoreLife",
-					(arguments, globalScope, triggerScope) -> {
-						final CDestructable whichDestructable = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final float life = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final boolean birth = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						// TODO this "restore" function, is it a summation or assignment below???
-						// Guessing assign is OK
-						whichDestructable.setLife(CommonEnvironment.this.simulation, life);
-						if (!birth) {
-							final RenderDestructable renderPeer = war3MapViewer.getRenderPeer(whichDestructable);
-							renderPeer.notifyLifeRestored();
-						} // else birth plays automatically
-						return null;
-					});
+					new JassNative564_DestructableRestoreLife(war3MapViewer, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("DisplayTimedTextToPlayer",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer whichPlayer = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final float x = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float duration = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final String message = CommonEnvironment.this.gameUI
-								.getTrigStr(arguments.get(4).visit(StringJassValueVisitor.getInstance()));
-						LOGGER.error("DisplayTimedTextToPlayer: " + message.replace("\\n", "\n"));
-						if (whichPlayer == CommonEnvironment.this.simulation
-								.getPlayer(war3MapViewer.getLocalPlayerIndex())) {
-							meleeUI.displayTimedText(x, y, duration, message);
-						}
-						return null;
-					});
+					new JassNative563_DisplayTimedTextToPlayer(meleeUI, war3MapViewer, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("DisplayTextToPlayer",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer whichPlayer = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final float x = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final String message = CommonEnvironment.this.gameUI
-								.getTrigStr(arguments.get(3).visit(StringJassValueVisitor.getInstance()));
-						if (whichPlayer == CommonEnvironment.this.simulation
-								.getPlayer(war3MapViewer.getLocalPlayerIndex())) {
-							meleeUI.displayTimedText(x, y, (message.length() / 6) + 5, message);
-						}
-						return null;
-					});
+					new JassNative562_DisplayTextToPlayer(meleeUI, war3MapViewer, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("ClearTextMessages",
-					(arguments, globalScope, triggerScope) -> {
-						meleeUI.clearTextMessages();
-						return null;
-					});
+					new JassNative561_ClearTextMessages(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("ShowInterface",
-					(arguments, globalScope, triggerScope) -> {
-						final boolean show = arguments.get(0).visit(BooleanJassValueVisitor.getInstance());
-						final float fadeDuration = arguments.get(1).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						meleeUI.showInterface(show, fadeDuration);
-						return null;
-					});
+					new JassNative560_ShowInterface(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("EnableUserControl",
-					(arguments, globalScope, triggerScope) -> {
-						final boolean value = arguments.get(0).visit(BooleanJassValueVisitor.getInstance());
-						meleeUI.enableUserControl(value);
-						return null;
-					});
+					new JassNative559_EnableUserControl(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("SetCinematicScene",
-					(arguments, globalScope, triggerScope) -> {
-						final int portraitUnitId = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final CPlayerColor color = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						String speakerTitle = nullable(arguments, 2, StringJassValueVisitor.getInstance());
-						String text = nullable(arguments, 3, StringJassValueVisitor.getInstance());
-						final float sceneDuration = arguments.get(4).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final float voiceoverDuration = arguments.get(5).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-
-						speakerTitle = this.gameUI.getTrigStr(speakerTitle);
-						text = this.gameUI.getTrigStr(text);
-
-						meleeUI.setCinematicScene(portraitUnitId, color, speakerTitle, text, sceneDuration,
-								voiceoverDuration);
-						return null;
-					});
+					new JassNative558_SetCinematicScene(meleeUI, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("EndCinematicScene",
-					(arguments, globalScope, triggerScope) -> {
-						meleeUI.endCinematicScene();
-						return null;
-					});
+					new JassNative557_EndCinematicScene(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("ForceCinematicSubtitles",
-					(arguments, globalScope, triggerScope) -> {
-						final boolean value = arguments.get(0).visit(BooleanJassValueVisitor.getInstance());
-						meleeUI.forceCinematicSubtitles(value);
-						return null;
-					});
+					new JassNative556_ForceCinematicSubtitles(meleeUI));
 			jassProgramVisitor.getJassNativeManager().createNative("IsPlayerInForce",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer whichPlayer = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final List<CPlayerJass> force = arguments.get(1)
-								.visit(ObjectJassValueVisitor.<List<CPlayerJass>>getInstance());
-						return BooleanJassValue.of(force.contains(whichPlayer));
-					});
+					new JassNative555_IsPlayerInForce());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitTypeId",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (whichUnit == null) {
-							return IntegerJassValue.of(0);
-						}
-						return IntegerJassValue.of(whichUnit.getTypeId().getValue());
-					});
+					new JassNative554_GetUnitTypeId());
 			jassProgramVisitor.getJassNativeManager().createNative("GetOwningPlayer",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						if (whichUnit == null) {
-							return playerType.getNullValue();
-						}
-						return new HandleJassValue(playerType,
-								CommonEnvironment.this.simulation.getPlayer(whichUnit.getPlayerIndex()));
-					});
+					new JassNative553_GetOwningPlayer(playerType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetFilterPlayer",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(playerType,
-								((CommonTriggerExecutionScope) triggerScope).getFilterPlayer());
-					});
+					new JassNative552_GetFilterPlayer(playerType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetDyingUnit",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(unitType,
-								((CommonTriggerExecutionScope) triggerScope).getDyingUnit());
-					});
+					new JassNative551_GetDyingUnit(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetAttacker",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(unitType,
-								((CommonTriggerExecutionScope) triggerScope).getAttacker());
-					});
+					new JassNative550_GetAttacker(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetKillingUnit",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(unitType,
-								((CommonTriggerExecutionScope) triggerScope).getKillingUnit());
-					});
+					new JassNative549_GetKillingUnit(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetTriggerUnit",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(unitType,
-								((CommonTriggerExecutionScope) triggerScope).getTriggeringUnit());
-					});
+					new JassNative548_GetTriggerUnit(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetTriggerPlayer",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(playerType,
-								((CommonTriggerExecutionScope) triggerScope).getTriggeringPlayer());
-					});
+					new JassNative547_GetTriggerPlayer(playerType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetTriggerDestructable",
-					(arguments, globalScope, triggerScope) -> {
-						final CWidget triggerWidget = ((CommonTriggerExecutionScope) triggerScope).getTriggerWidget();
-						if (triggerWidget instanceof CDestructable) {
-							return new HandleJassValue(destructableType, triggerWidget);
-						}
-						else {
-							return new HandleJassValue(destructableType, null);
-						}
-					});
+					new JassNative546_GetTriggerDestructable(destructableType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderedUnit",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(unitType,
-								((CommonTriggerExecutionScope) triggerScope).getOrderedUnit());
-					});
+					new JassNative545_GetOrderedUnit(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetManipulatedItem",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(itemType,
-								((CommonTriggerExecutionScope) triggerScope).getManipulatedItem());
-					});
+					new JassNative544_GetManipulatedItem(itemType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetManipulatingUnit",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(unitType,
-								((CommonTriggerExecutionScope) triggerScope).getManipulatingUnit());
-					});
+					new JassNative543_GetManipulatingUnit(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetIssuedOrderId",
-					(arguments, globalScope, triggerScope) -> {
-						return IntegerJassValue.of(((CommonTriggerExecutionScope) triggerScope).getIssuedOrderId());
-					});
+					new JassNative542_GetIssuedOrderId());
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderPointX",
-					(arguments, globalScope, triggerScope) -> {
-						return RealJassValue.of(((CommonTriggerExecutionScope) triggerScope).getOrderPointX());
-					});
+					new JassNative541_GetOrderPointX());
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderPointY",
-					(arguments, globalScope, triggerScope) -> {
-						return RealJassValue.of(((CommonTriggerExecutionScope) triggerScope).getOrderPointY());
-					});
+					new JassNative540_GetOrderPointY());
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderPointLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final CommonTriggerExecutionScope commonTriggerExecutionScope = (CommonTriggerExecutionScope) triggerScope;
-						final LocationJass jassLocation = new LocationJass(commonTriggerExecutionScope.getOrderPointX(),
-								commonTriggerExecutionScope.getOrderPointY(),
-								this.simulation.getHandleIdAllocator().createId());
-						return new HandleJassValue(locationType, jassLocation);
-					});
+					new JassNative539_GetOrderPointLoc(locationType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderTarget",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(widgetType,
-								((CommonTriggerExecutionScope) triggerScope).getOrderTarget());
-					});
+					new JassNative538_GetOrderTarget(widgetType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderTargetDestructable",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(destructableType,
-								((CommonTriggerExecutionScope) triggerScope).getOrderTargetDestructable());
-					});
+					new JassNative537_GetOrderTargetDestructable(destructableType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderTargetItem",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(itemType,
-								((CommonTriggerExecutionScope) triggerScope).getOrderTargetItem());
-					});
+					new JassNative536_GetOrderTargetItem(itemType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderTargetUnit",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(unitType,
-								((CommonTriggerExecutionScope) triggerScope).getOrderTargetUnit());
-					});
+					new JassNative535_GetOrderTargetUnit(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetSpellAbilityUnit",
-					(arguments, globalScope, triggerScope) -> {
-						if (!(triggerScope instanceof CommonTriggerExecutionScope)) {
-							return unitType.getNullValue();
-						}
-						return new HandleJassValue(unitType,
-								((CommonTriggerExecutionScope) triggerScope).getSpellAbilityUnit());
-					});
+					new JassNative534_GetSpellAbilityUnit(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetSpellTargetUnit",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(unitType,
-								((CommonTriggerExecutionScope) triggerScope).getSpellTargetUnit());
-					});
+					new JassNative533_GetSpellTargetUnit(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetSpellTargetPoint",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityPointTarget spellTargetPoint = ((CommonTriggerExecutionScope) triggerScope)
-								.getSpellTargetPoint();
-						final LocationJass jassLocation = new LocationJass(spellTargetPoint.x, spellTargetPoint.y,
-								this.simulation.getHandleIdAllocator().createId());
-						return new HandleJassValue(locationType, jassLocation);
-					});
+					new JassNative532_GetSpellTargetPoint(locationType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetSpellTargetX",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityPointTarget spellTargetPoint = ((CommonTriggerExecutionScope) triggerScope)
-								.getSpellTargetPoint();
-						return RealJassValue.of(spellTargetPoint.x);
-					});
+					new JassNative531_GetSpellTargetX());
 			jassProgramVisitor.getJassNativeManager().createNative("GetSpellTargetY",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityPointTarget spellTargetPoint = ((CommonTriggerExecutionScope) triggerScope)
-								.getSpellTargetPoint();
-						return RealJassValue.of(spellTargetPoint.y);
-					});
+					new JassNative530_GetSpellTargetY());
 			jassProgramVisitor.getJassNativeManager().createNative("GetSpellTargetLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityPointTarget spellTargetPoint = ((CommonTriggerExecutionScope) triggerScope)
-								.getSpellTargetPoint();
-						return new HandleJassValue(locationType, new LocationJass(spellTargetPoint.x,
-								spellTargetPoint.y, this.simulation.getHandleIdAllocator().createId()));
-					});
+					new JassNative529_GetSpellTargetLoc(locationType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetSpellAbilityId",
-					(arguments, globalScope, triggerScope) -> {
-						final War3ID spellAbilityId = ((CommonTriggerExecutionScope) triggerScope).getSpellAbilityId();
-						return IntegerJassValue.of(spellAbilityId == null ? 0 : spellAbilityId.getValue());
-					});
+					new JassNative528_GetSpellAbilityId());
 			jassProgramVisitor.getJassNativeManager().createNative("GetEnumPlayer",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(playerType,
-								((CommonTriggerExecutionScope) triggerScope).getEnumPlayer());
-					});
+					new JassNative527_GetEnumPlayer(playerType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetConstructedStructure",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(unitType,
-								((CommonTriggerExecutionScope) triggerScope).getConstructedStructure());
-					});
+					new JassNative526_GetConstructedStructure(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetResearchingUnit",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(unitType,
-								((CommonTriggerExecutionScope) triggerScope).getResearchingUnit());
-					});
+					new JassNative525_GetResearchingUnit(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetResearched",
-					(arguments, globalScope, triggerScope) -> {
-						return IntegerJassValue.of(((CommonTriggerExecutionScope) triggerScope).getResearched());
-					});
+					new JassNative524_GetResearched());
 			jassProgramVisitor.getJassNativeManager().createNative("GetTrainedUnit",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(unitType,
-								((CommonTriggerExecutionScope) triggerScope).getTrainedUnit());
-					});
+					new JassNative523_GetTrainedUnit(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetTrainedUnitType",
-					(arguments, globalScope, triggerScope) -> {
-						return IntegerJassValue.of(((CommonTriggerExecutionScope) triggerScope).getTrainedUnitType());
-					});
+					new JassNative522_GetTrainedUnitType());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitRallyPoint",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						float x, y;
-						if (whichUnit != null) {
-							final AbilityTarget rallyPoint = whichUnit.getRallyPoint();
-							if (rallyPoint != null) {
-								x = rallyPoint.getX();
-								y = rallyPoint.getY();
-							}
-							else {
-								x = y = 0;
-							}
-						}
-						else {
-							x = y = 0;
-						}
-						return new HandleJassValue(locationType,
-								new LocationJass(x, y, this.simulation.getHandleIdAllocator().createId()));
-					});
+					new JassNative521_GetUnitRallyPoint(locationType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitRallyUnit",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						HandleJassValue rallyUnit;
-						if (whichUnit != null) {
-							final AbilityTarget rallyPoint = whichUnit.getRallyPoint();
-							if (rallyPoint != null) {
-								rallyUnit = rallyPoint.visit(new AbilityTargetVisitor<HandleJassValue>() {
-									@Override
-									public HandleJassValue accept(final AbilityPointTarget target) {
-										return unitType.getNullValue();
-									}
-
-									@Override
-									public HandleJassValue accept(final CUnit target) {
-										return new HandleJassValue(unitType, target);
-									}
-
-									@Override
-									public HandleJassValue accept(final CDestructable target) {
-										return unitType.getNullValue();
-									}
-
-									@Override
-									public HandleJassValue accept(final CItem target) {
-										return unitType.getNullValue();
-									}
-								});
-							}
-							else {
-								rallyUnit = unitType.getNullValue();
-							}
-						}
-						else {
-							rallyUnit = unitType.getNullValue();
-						}
-						return rallyUnit;
-					});
+					new JassNative520_GetUnitRallyUnit(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitRallyDestructable",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						HandleJassValue rallyDest;
-						if (whichUnit != null) {
-							final AbilityTarget rallyPoint = whichUnit.getRallyPoint();
-							if (rallyPoint != null) {
-								rallyDest = rallyPoint.visit(new AbilityTargetVisitor<HandleJassValue>() {
-									@Override
-									public HandleJassValue accept(final AbilityPointTarget target) {
-										return destructableType.getNullValue();
-									}
-
-									@Override
-									public HandleJassValue accept(final CUnit target) {
-										return destructableType.getNullValue();
-									}
-
-									@Override
-									public HandleJassValue accept(final CDestructable target) {
-										return new HandleJassValue(destructableType, target);
-									}
-
-									@Override
-									public HandleJassValue accept(final CItem target) {
-										return destructableType.getNullValue();
-									}
-								});
-							}
-							else {
-								rallyDest = destructableType.getNullValue();
-							}
-						}
-						else {
-							rallyDest = destructableType.getNullValue();
-						}
-						return rallyDest;
-					});
+					new JassNative519_GetUnitRallyDestructable(destructableType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitCurrentOrder",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						int orderId;
-						if ((whichUnit != null) && (whichUnit.getCurrentOrder() != null)) {
-							orderId = whichUnit.getCurrentOrder().getOrderId();
-						}
-						else {
-							orderId = 0;
-						}
-						return IntegerJassValue.of(orderId);
-					});
+					new JassNative518_GetUnitCurrentOrder());
 			jassProgramVisitor.getJassNativeManager().createNative("SetBlightLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer whichPlayer = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final AbilityPointTarget whichLocation = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final float radius = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final boolean addBlight = arguments.get(3).visit(BooleanJassValueVisitor.getInstance());
-						final float whichLocationX = whichLocation.x;
-						final float whichLocationY = whichLocation.y;
-						war3MapViewer.setBlight(whichLocationX, whichLocationY, radius, addBlight);
-						return null;
-					});
+					new JassNative517_SetBlightLoc(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("GetLocalPlayer",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(playerType,
-								CommonEnvironment.this.simulation.getPlayer(war3MapViewer.getLocalPlayerIndex()));
-					});
+					new JassNative516_GetLocalPlayer(playerType, war3MapViewer, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("IsUnitInGroup",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.<CUnit>getInstance());
-						final List<CUnit> group = nullable(arguments, 1,
-								ObjectJassValueVisitor.<List<CUnit>>getInstance());
-						return BooleanJassValue.of((whichUnit != null) && (group != null) && group.contains(whichUnit));
-					});
+					new JassNative515_IsUnitInGroup());
 
 			// Patch 1.23+ crap
 			// jassProgramVisitor.getJassNativeManager().createNative("InitHashtable", new
@@ -5396,9 +1672,7 @@ public class Jass2 {
 			// }
 			// });
 			jassProgramVisitor.getJassNativeManager().createNative("InitHashtable",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(hashtableType, new CHashtable());
-					});
+					new JassNative514_InitHashtable(hashtableType));
 			jassProgramVisitor.getJassNativeManager().createNative("SaveInteger", new SaveHashtableValueFunc());
 			jassProgramVisitor.getJassNativeManager().createNative("SaveReal", new SaveHashtableValueFunc());
 			jassProgramVisitor.getJassNativeManager().createNative("SaveBoolean", new SaveHashtableValueFunc());
@@ -5553,1085 +1827,271 @@ public class Jass2 {
 					new HaveSavedHashtableValueFunc(agentType));
 
 			jassProgramVisitor.getJassNativeManager().createNative("GetExpiredTimer",
-					(arguments, globalScope, triggerScope) -> {
-						if (triggerScope instanceof CommonTriggerExecutionScope) {
-							return new HandleJassValue(timerType,
-									((CommonTriggerExecutionScope) triggerScope).getExpiringTimer());
-						}
-						else {
-							return new HandleJassValue(timerType, null);
-						}
-					});
+					new JassNative513_GetExpiredTimer(timerType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetPlayerStructureCount",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer whichPlayer = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final boolean includeIncomplete = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						final List<CUnit> units = CommonEnvironment.this.simulation.getUnits();
-						int count = 0;
-						for (final CUnit unit : units) {
-							if (unit.getPlayerIndex() == whichPlayer.getId()) {
-								if (includeIncomplete || !unit.isConstructing()) {
-									count++;
-								}
-							}
-						}
-						return IntegerJassValue.of(count);
-					});
+					new JassNative512_GetPlayerStructureCount(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetPlayerTypedUnitCount",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayer whichPlayer = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final String legacySystemUnitTypeName = arguments.get(1)
-								.visit(StringJassValueVisitor.getInstance());
-						final boolean includeIncomplete = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						final boolean includeUpgrades = arguments.get(3).visit(BooleanJassValueVisitor.getInstance());
-						final List<CUnit> units = CommonEnvironment.this.simulation.getUnits();
-						int count = 0;
-						// TODO includeUpgrades is NYI!!
-						for (final CUnit unit : units) {
-							if (unit.getPlayerIndex() == whichPlayer.getId()) {
-								if (legacySystemUnitTypeName.equals(unit.getUnitType().getLegacyName())) {
-									if ((includeIncomplete || !unit.isConstructing())
-											&& (includeUpgrades || !unit.isUpgrading())) {
-										// TODO this might not actually be what includeUpgrades means, it probably means
-										// to include higher tier of hall when asked for lower tier type ID
-										count++;
-									}
-								}
-							}
-						}
-						return IntegerJassValue.of(count);
-					});
+					new JassNative511_GetPlayerTypedUnitCount(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("IsUnitEnemy",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CPlayer whichPlayer = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						if ((whichUnit == null) || (whichPlayer == null)) {
-							return BooleanJassValue.FALSE;
-						}
-						return BooleanJassValue.of(!whichUnit.isUnitAlly(whichPlayer));
-					});
+					new JassNative510_IsUnitEnemy());
 			jassProgramVisitor.getJassNativeManager().createNative("IsUnitAlly",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CPlayer whichPlayer = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						if ((whichUnit == null) || (whichPlayer == null)) {
-							return BooleanJassValue.FALSE;
-						}
-						return BooleanJassValue.of(whichUnit.isUnitAlly(whichPlayer));
-					});
+					new JassNative509_IsUnitAlly());
 			jassProgramVisitor.getJassNativeManager().createNative("IsNoVictoryCheat",
-					(arguments, globalScope, triggerScope) -> {
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative508_IsNoVictoryCheat());
 			jassProgramVisitor.getJassNativeManager().createNative("IsNoDefeatCheat",
-					(arguments, globalScope, triggerScope) -> {
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative507_IsNoDefeatCheat());
 
 			// Warsmash Ability API
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitMoveFollowBehavior",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final int highlightOrderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final CWidget whichFollowTarget = nullable(arguments, 2, ObjectJassValueVisitor.getInstance());
-						if (unit == null) {
-							return null;
-						}
-						return new HandleJassValue(abilitybehaviorType,
-								unit.getFollowBehavior().reset(this.simulation, highlightOrderId, whichFollowTarget));
-					});
+					new JassNative506_GetUnitMoveFollowBehavior(abilitybehaviorType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitMovePointBehavior",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final int highlightOrderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final double targetX = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						final double targetY = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-						if (unit == null) {
-							return null;
-						}
-						return new HandleJassValue(abilitybehaviorType, unit.getMoveBehavior().reset(highlightOrderId,
-								new AbilityPointTarget((float) targetX, (float) targetY)));
-					});
+					new JassNative505_GetUnitMovePointBehavior(abilitybehaviorType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitMovePointBehaviorLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final int highlightOrderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final AbilityPointTarget target = arguments.get(2).visit(ObjectJassValueVisitor.getInstance());
-						if (unit == null) {
-							return null;
-						}
-
-						return new HandleJassValue(abilitybehaviorType, unit.getMoveBehavior().reset(highlightOrderId,
-								new AbilityPointTarget(target.x, target.y)));
-					});
+					new JassNative504_GetUnitMovePointBehaviorLoc(abilitybehaviorType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitAttackMovePointBehavior",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final double targetX = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-						final double targetY = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-						if (unit == null) {
-							return null;
-						}
-						return new HandleJassValue(abilitybehaviorType, unit.getAttackMoveBehavior()
-								.reset(new AbilityPointTarget((float) targetX, (float) targetY)));
-					});
+					new JassNative503_GetUnitAttackMovePointBehavior(abilitybehaviorType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitAttackMovePointBehaviorLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final AbilityPointTarget target = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						if (unit == null) {
-							return null;
-						}
-						return new HandleJassValue(abilitybehaviorType,
-								unit.getAttackMoveBehavior().reset(new AbilityPointTarget(target.x, target.y)));
-					});
+					new JassNative502_GetUnitAttackMovePointBehaviorLoc(abilitybehaviorType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitAttackWidgetBehavior",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final int highlightOrderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final int whichUnitAttackIndex = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						final CWidget target = nullable(arguments, 3, ObjectJassValueVisitor.getInstance());
-						if (unit == null) {
-							return null;
-						}
-						return new HandleJassValue(abilitybehaviorType,
-								unit.getAttackBehavior().reset(this.simulation, highlightOrderId,
-										unit.getCurrentAttacks().get(whichUnitAttackIndex), target, false,
-										CBehaviorAttackListener.DO_NOTHING));
-					});
+					new JassNative501_GetUnitAttackWidgetBehavior(abilitybehaviorType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitAttackGroundBehavior",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final int highlightOrderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final int whichUnitAttackIndex = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						final double targetX = arguments.get(3).visit(RealJassValueVisitor.getInstance());
-						final double targetY = arguments.get(4).visit(RealJassValueVisitor.getInstance());
-						if (unit == null) {
-							return null;
-						}
-						return new HandleJassValue(abilitybehaviorType,
-								unit.getAttackBehavior().reset(this.simulation, highlightOrderId,
-										unit.getCurrentAttacks().get(whichUnitAttackIndex),
-										new AbilityPointTarget((float) targetX, (float) targetY), false,
-										CBehaviorAttackListener.DO_NOTHING));
-					});
+					new JassNative500_GetUnitAttackGroundBehavior(abilitybehaviorType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitAttackGroundBehaviorLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final int highlightOrderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final int whichUnitAttackIndex = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						final AbilityPointTarget target = arguments.get(3).visit(ObjectJassValueVisitor.getInstance());
-						if (unit == null) {
-							return null;
-						}
-						return new HandleJassValue(abilitybehaviorType, unit.getAttackBehavior().reset(this.simulation,
-								highlightOrderId, unit.getCurrentAttacks().get(whichUnitAttackIndex),
-								new AbilityPointTarget(target.x, target.y), false, CBehaviorAttackListener.DO_NOTHING));
-					});
+					new JassNative499_GetUnitAttackGroundBehaviorLoc(abilitybehaviorType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("UnitPollNextOrderBehavior",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return new HandleJassValue(abilitybehaviorType,
-								whichUnit.pollNextOrderBehavior(CommonEnvironment.this.simulation));
-					});
+					new JassNative498_UnitPollNextOrderBehavior(abilitybehaviorType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateAbilityBehavior",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(abilitybehaviorType, new CBehaviorJass(globalScope));
-					});
+					new JassNative497_CreateAbilityBehavior(abilitybehaviorType));
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyAbilityBehavior",
-					(arguments, globalScope, triggerScope) -> {
-						return null;
-					});
+					new JassNative496_DestroyAbilityBehavior());
 			abilitybehaviorType.setConstructorNative(new HandleJassTypeConstructor("CreateAbilityBehavior"));
 			abilitybehaviorType.setDestructorNative(new HandleJassTypeConstructor("DestroyAbilityBehavior"));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateRangedBehavior",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(rangedbehaviorType, new CRangedBehaviorJass(globalScope));
-					});
+					new JassNative495_CreateRangedBehavior(rangedbehaviorType));
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyRangedBehavior",
-					(arguments, globalScope, triggerScope) -> {
-						return null;
-					});
+					new JassNative494_DestroyRangedBehavior());
 			rangedbehaviorType.setConstructorNative(new HandleJassTypeConstructor("CreateRangedBehavior"));
 			rangedbehaviorType.setDestructorNative(new HandleJassTypeConstructor("DestroyRangedBehavior"));
 
 			jassProgramVisitor.getJassNativeManager().createNative("CreateAbstractRangedBehavior",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						return new HandleJassValue(abstractrangedbehaviorType,
-								new CAbstractRangedBehaviorJass(unit, globalScope));
-					});
+					new JassNative493_CreateAbstractRangedBehavior(abstractrangedbehaviorType));
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyAbstractRangedBehavior",
-					(arguments, globalScope, triggerScope) -> {
-						return null;
-					});
+					new JassNative492_DestroyAbstractRangedBehavior());
 			abstractrangedbehaviorType
 					.setConstructorNative(new HandleJassTypeConstructor("CreateAbstractRangedBehavior"));
 			abstractrangedbehaviorType
 					.setDestructorNative(new HandleJassTypeConstructor("DestroyAbstractRangedBehavior"));
 			jassProgramVisitor.getJassNativeManager().createNative("AbstractRangedBehaviorResetI",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbstractRangedBehaviorJass whichBehavior = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final AbilityTarget target = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						return new HandleJassValue(abilitybehaviorType,
-								whichBehavior.resetNative(this.simulation, target));
-					});
+					new JassNative491_AbstractRangedBehaviorResetI(abilitybehaviorType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("AbstractRangedBehaviorResetII",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbstractRangedBehaviorJass whichBehavior = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final AbilityTarget target = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						final boolean disableCollision = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						return new HandleJassValue(abilitybehaviorType,
-								whichBehavior.resetNative(this.simulation, target, disableCollision));
-					});
+					new JassNative490_AbstractRangedBehaviorResetII(abilitybehaviorType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetRangedBehaviorTarget",
-					(arguments, globalScope, triggerScope) -> {
-						final CBehavior whichBehavior = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						return new HandleJassValue(abilitytargetType,
-								whichBehavior.visit(BehaviorTargetVisitor.INSTANCE));
-					});
+					new JassNative489_GetRangedBehaviorTarget(abilitytargetType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbstractRangedBehaviorSourceUnit",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbstractRangedBehaviorJass whichBehavior = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						return new HandleJassValue(unitType, whichBehavior.getUnit());
-					});
+					new JassNative488_GetAbstractRangedBehaviorSourceUnit(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("UnitCanReach",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit source = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final AbilityTarget target = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						final float radius = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						if (target == null) {
-							return BooleanJassValue.FALSE;
-						}
-						return BooleanJassValue.of(source.canReach(target, radius));
-					});
+					new JassNative487_UnitCanReach());
 
 			jassProgramVisitor.getJassNativeManager().createNative("CreateBehaviorExpr",
-					(arguments, globalScope, triggerScope) -> {
-						final CodeJassValue func = arguments.get(0).visit(CodeJassValueVisitor.getInstance());
-						return new HandleJassValue(behaviorexprType, new CodeJassValueBehaviorExpr(func));
-					});
+					new JassNative486_CreateBehaviorExpr(behaviorexprType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetSpellAbilityOrderId",
-					(arguments, globalScope, triggerScope) -> {
-						return IntegerJassValue
-								.of(((CommonTriggerExecutionScope) triggerScope).getSpellAbilityOrderId());
-					});
+					new JassNative485_GetSpellAbilityOrderId());
 			jassProgramVisitor.getJassNativeManager().createNative("GetSpellAbilityOrderButton",
-					(arguments, globalScope, triggerScope) -> {
-						return IntegerJassValue
-								.of(((CommonTriggerExecutionScope) triggerScope).getSpellAbilityOrderId());
-					});
+					new JassNative484_GetSpellAbilityOrderButton());
 			jassProgramVisitor.getJassNativeManager().createNative("GetSpellTargetType",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(orderbuttontypeType,
-								((CommonTriggerExecutionScope) triggerScope).getSpellAbilityTargetType());
-					});
+					new JassNative483_GetSpellTargetType(orderbuttontypeType));
 			jassProgramVisitor.getJassNativeManager().createNative("RegisterAbilityType",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final CAbilityTypeJassDefinition whichAbilityType = nullable(arguments, 1,
-								ObjectJassValueVisitor.getInstance());
-						CommonEnvironment.this.simulation.getAbilityData().registerJassType(new War3ID(rawcode),
-								whichAbilityType);
-						return null;
-					});
+					new JassNative482_RegisterAbilityType(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("RegisterAbilityStructType",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final StaticStructTypeJassValue whichAbilityType = nullable(arguments, 1,
-								StaticStructTypeJassValueVisitor.getInstance());
-						final War3ID codeId = new War3ID(rawcode);
-						CommonEnvironment.this.simulation.getAbilityData().registerJassType(codeId,
-								new CAbilityTypeJassDefinition(globalScope, whichAbilityType));
-						return null;
-					});
+					new JassNative481_RegisterAbilityStructType(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitIconUI",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(iconuiType,
-								war3MapViewer.getAbilityDataUI().getUnitUI(new War3ID(rawcode)));
-					});
+					new JassNative480_GetUnitIconUI(iconuiType, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityOnIconUI",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final int level = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(iconuiType,
-								war3MapViewer.getAbilityDataUI().getUI(new War3ID(rawcode)).getOnIconUI(level));
-					});
+					new JassNative479_GetAbilityOnIconUI(iconuiType, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityOffIconUI",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final int level = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(iconuiType,
-								war3MapViewer.getAbilityDataUI().getUI(new War3ID(rawcode)).getOffIconUI(level));
-					});
+					new JassNative478_GetAbilityOffIconUI(iconuiType, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityLearnIconUI",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(iconuiType,
-								war3MapViewer.getAbilityDataUI().getUI(new War3ID(rawcode)).getLearnIconUI());
-					});
+					new JassNative477_GetAbilityLearnIconUI(iconuiType, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("GetItemIconUI",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(iconuiType,
-								war3MapViewer.getAbilityDataUI().getItemUI(new War3ID(rawcode)));
-					});
+					new JassNative476_GetItemIconUI(iconuiType, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateOrderButton",
-					(arguments, globalScope, triggerScope) -> {
-						final JassOrderButtonType type = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int orderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final CAbilityOrderButtonJass javaValue = new CAbilityOrderButtonJass(
-								this.simulation.getHandleIdAllocator().createId(), orderId);
-						javaValue.setType(type);
-						war3MapViewer.getAbilityDataUI().createRenderPeer(javaValue);
-						return new HandleJassValue(orderbuttonType, javaValue);
-					});
+					new JassNative475_CreateOrderButton(orderbuttonType, war3MapViewer, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyOrderButton",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						war3MapViewer.getAbilityDataUI().removeRenderPeer(orderCommandCard);
-						return null;
-					});
+					new JassNative474_DestroyOrderButton(war3MapViewer));
 			orderbuttonType.setConstructorNative(new HandleJassTypeConstructor("CreateOrderButton"));
 			orderbuttonType.setDestructorNative(new HandleJassTypeConstructor("DestroyOrderButton"));
 			jassProgramVisitor.getJassNativeManager().createNative("AbilityAddOrderButton",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbilityJass abilityTypeTmp = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final CAbilityOrderButtonJass commandCard = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						abilityTypeTmp.addJassOrder(commandCard);
-						return null;
-					});
+					new JassNative473_AbilityAddOrderButton());
 			jassProgramVisitor.getJassNativeManager().createNative("AbilityRemoveOrderButton",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbilityJass abilityTypeTmp = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final CAbilityOrderButtonJass commandCard = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						abilityTypeTmp.removeJassOrder(commandCard);
-						return null;
-					});
+					new JassNative472_AbilityRemoveOrderButton());
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonAutoCastOrderId",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final int autoCastOrderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						orderCommandCard.setAutoCastOrderId(autoCastOrderId);
-						return null;
-					});
+					new JassNative471_SetOrderButtonAutoCastOrderId());
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonUnAutoCastOrderId",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final int autoCastUnOrderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						orderCommandCard.setAutoCastUnOrderId(autoCastUnOrderId);
-						return null;
-					});
+					new JassNative470_SetOrderButtonUnAutoCastOrderId());
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonContainerMenuOrderId",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final int orderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						orderCommandCard.setContainerMenuOrderId(orderId);
-						return null;
-					});
+					new JassNative469_SetOrderButtonContainerMenuOrderId());
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonDisabled",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final boolean disabled = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						orderCommandCard.setDisabled(disabled);
-						return null;
-					});
+					new JassNative468_SetOrderButtonDisabled());
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonManaCost",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final int manaCost = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						orderCommandCard.setManaCost(manaCost);
-						return null;
-					});
+					new JassNative467_SetOrderButtonManaCost());
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonGoldCost",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final int goldCost = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						orderCommandCard.setGoldCost(goldCost);
-						return null;
-					});
+					new JassNative466_SetOrderButtonGoldCost());
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonLumberCost",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final int lumberCost = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						orderCommandCard.setLumberCost(lumberCost);
-						return null;
-					});
+					new JassNative465_SetOrderButtonLumberCost());
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonFoodCost",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final int foodCost = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						orderCommandCard.setFoodCost(foodCost);
-						return null;
-					});
+					new JassNative464_SetOrderButtonFoodCost());
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonCharges",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final int charges = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						orderCommandCard.setCharges(charges);
-						return null;
-					});
+					new JassNative463_SetOrderButtonCharges());
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonAutoCastActive",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final boolean active = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						orderCommandCard.setAutoCastActive(active);
-						return null;
-					});
+					new JassNative462_SetOrderButtonAutoCastActive());
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonHidden",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final boolean hidden = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-//						orderCommandCard.setHidden(hidden);
-						throw new UnsupportedOperationException();
-					});
+					new JassNative461_SetOrderButtonHidden());
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonIconPath",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final String iconPath = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						final AbilityDataUI abilityDataUI = war3MapViewer.getAbilityDataUI();
-						final OrderButtonUI peer = abilityDataUI.getRenderPeer(orderCommandCard);
-						peer.setIcon(this.gameUI.loadTexture(iconPath));
-						peer.setIconDisabled(this.gameUI
-								.loadTexture(AbilityDataUI.disable(iconPath, abilityDataUI.getDisabledPrefix())));
-						return null;
-					});
+					new JassNative460_SetOrderButtonIconPath(war3MapViewer, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonButtonPositionX",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final int buttonPosX = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard).setButtonPositionX(buttonPosX);
-						return null;
-					});
+					new JassNative459_SetOrderButtonButtonPositionX(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonButtonPositionY",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final int buttonPosY = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard).setButtonPositionY(buttonPosY);
-						return null;
-					});
+					new JassNative458_SetOrderButtonButtonPositionY(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonToolTip",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final String tip = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard).setTip(tip);
-						return null;
-					});
+					new JassNative457_SetOrderButtonToolTip(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonUberTip",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final String uberTip = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard).setUberTip(uberTip);
-						return null;
-					});
+					new JassNative456_SetOrderButtonUberTip(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonHotKey",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final String hotkeyString = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard)
-								.setHotkey(hotkeyString.charAt(0));
-						return null;
-					});
+					new JassNative455_SetOrderButtonHotKey(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonByIconUI",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final IconUI theIconUi = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard).setFromIconUI(theIconUi);
-						return null;
-					});
+					new JassNative454_SetOrderButtonByIconUI(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonPreviewBuildUnitId",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final int unitId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard)
-								.setPreviewBuildUnitId(new War3ID(unitId));
-						return null;
-					});
+					new JassNative453_SetOrderButtonPreviewBuildUnitId(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("SetOrderButtonAOE",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final double radius = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-						war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard)
-								.setMouseTargetRadius((float) radius);
-						return null;
-					});
+					new JassNative452_SetOrderButtonAOE(war3MapViewer));
 
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderButtonOrderId",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(orderCommandCard.getOrderId());
-					});
+					new JassNative451_GetOrderButtonOrderId());
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderButtonAutoCastOrderId",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(orderCommandCard.getAutoCastOrderId());
-					});
+					new JassNative450_GetOrderButtonAutoCastOrderId());
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderButtonUnAutoCastOrderId",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(orderCommandCard.getAutoCastUnOrderId());
-					});
+					new JassNative449_GetOrderButtonUnAutoCastOrderId());
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderButtonContainerMenuOrderId",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(orderCommandCard.getContainerMenuOrderId());
-					});
+					new JassNative448_GetOrderButtonContainerMenuOrderId());
 			jassProgramVisitor.getJassNativeManager().createNative("IsOrderButtonDisabled",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(orderCommandCard.isDisabled());
-					});
+					new JassNative447_IsOrderButtonDisabled());
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderButtonManaCost",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(orderCommandCard.getManaCost());
-					});
+					new JassNative446_GetOrderButtonManaCost());
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderButtonGoldCost",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(orderCommandCard.getGoldCost());
-					});
+					new JassNative445_GetOrderButtonGoldCost());
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderButtonLumberCost",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(orderCommandCard.getLumberCost());
-					});
+					new JassNative444_GetOrderButtonLumberCost());
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderButtonFoodCost",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(orderCommandCard.getFoodCost());
-					});
+					new JassNative443_GetOrderButtonFoodCost());
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderButtonCharges",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(orderCommandCard.getCharges());
-					});
+					new JassNative442_GetOrderButtonCharges());
 			jassProgramVisitor.getJassNativeManager().createNative("IsOrderButtonAutoCastActive",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(orderCommandCard.isAutoCastActive());
-					});
+					new JassNative441_IsOrderButtonAutoCastActive());
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderButtonButtonPositionX",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(
-								war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard).getButtonPositionX());
-					});
+					new JassNative440_GetOrderButtonButtonPositionX(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderButtonButtonPositionY",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(
-								war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard).getButtonPositionY());
-					});
+					new JassNative439_GetOrderButtonButtonPositionY(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderButtonToolTip",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return StringJassValue
-								.of(war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard).getTip());
-					});
+					new JassNative438_GetOrderButtonToolTip(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderButtonUberTip",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return StringJassValue
-								.of(war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard).getUberTip());
-					});
+					new JassNative437_GetOrderButtonUberTip(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderButtonHotKey",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return StringJassValue.of(String
-								.valueOf(war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard).getHotkey()));
-					});
+					new JassNative436_GetOrderButtonHotKey(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderButtonPreviewBuildUnitId",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard)
-								.getPreviewBuildUnitId().getValue());
-					});
+					new JassNative435_GetOrderButtonPreviewBuildUnitId(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("GetOrderButtonAOE",
-					(arguments, globalScope, triggerScope) -> {
-						final COrderButton orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return RealJassValue.of(war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard)
-								.getMouseTargetRadius());
-					});
+					new JassNative434_GetOrderButtonAOE(war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("FailUsableCheckOnRequirement",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbilityOrderButtonJass orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final int techId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final int techLevel = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						orderCommandCard.getUsableReceiver().missingRequirement(new War3ID(techId), techLevel);
-						return null;
-					});
+					new JassNative433_FailUsableCheckOnRequirement());
 			jassProgramVisitor.getJassNativeManager().createNative("FailUsableCheckOnHeroLevelRequirement",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbilityOrderButtonJass orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final int heroLevel = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						orderCommandCard.getUsableReceiver().missingHeroLevelRequirement(heroLevel);
-						return null;
-					});
+					new JassNative432_FailUsableCheckOnHeroLevelRequirement());
 			jassProgramVisitor.getJassNativeManager().createNative("FailUsableCheckOnCooldown",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbilityOrderButtonJass orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final float cooldownRemaining = arguments.get(1).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final float cooldown = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						orderCommandCard.getUsableReceiver().cooldownNotYetReady(cooldownRemaining, cooldown);
-						return null;
-					});
+					new JassNative431_FailUsableCheckOnCooldown());
 			jassProgramVisitor.getJassNativeManager().createNative("FailUsableCheckWithMessage",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbilityOrderButtonJass orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final String message = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						orderCommandCard.getUsableReceiver().activationCheckFailed(message);
-						return null;
-					});
+					new JassNative430_FailUsableCheckWithMessage());
 			jassProgramVisitor.getJassNativeManager().createNative("FailTargetCheckWithMessage",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbilityOrderButtonJass orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final String message = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-						orderCommandCard.getTargetReceiver().targetCheckFailed(message);
-						return null;
-					});
+					new JassNative429_FailTargetCheckWithMessage());
 			jassProgramVisitor.getJassNativeManager().createNative("PassTargetCheck",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbilityOrderButtonJass orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final Object finalizedTarget = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						orderCommandCard.getTargetReceiver().targetOk(finalizedTarget);
-						return null;
-					});
+					new JassNative428_PassTargetCheck());
 			jassProgramVisitor.getJassNativeManager().createNative("PassUsableCheck",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbilityOrderButtonJass orderCommandCard = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						orderCommandCard.getUsableReceiver().useOk();
-						return null;
-					});
+					new JassNative427_PassUsableCheck());
 
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertAbilityCategory",
-					(arguments, globalScope, triggerScope) -> {
-						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(abilitycategoryType, CAbilityCategory.VALUES[i]);
-					});
+					new JassNative426_ConvertAbilityCategory(abilitycategoryType));
 
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertBehaviorCategory",
-					(arguments, globalScope, triggerScope) -> {
-						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(behaviorcategoryType, CBehaviorCategory.VALUES[i]);
-					});
+					new JassNative425_ConvertBehaviorCategory(behaviorcategoryType));
 
 			jassProgramVisitor.getJassNativeManager().createNative("CreateHandleList",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(handlelistType,
-								new HandleList(this.simulation.getHandleIdAllocator().createId()));
-					});
+					new JassNative424_CreateHandleList(handlelistType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("HandleListAdd",
-					(arguments, globalScope, triggerScope) -> {
-						final HandleList whichList = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final JassValue x = arguments.get(1);
-						if (whichList != null) {
-							whichList.add(x);
-						}
-						return null;
-					});
+					new JassNative423_HandleListAdd());
 			jassProgramVisitor.getJassNativeManager().createNative("HandleListRemove",
-					(arguments, globalScope, triggerScope) -> {
-						final HandleList whichList = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final JassValue x = arguments.get(1);
-						if (whichList != null) {
-							return BooleanJassValue.of(whichList.remove(x));
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative422_HandleListRemove());
 			jassProgramVisitor.getJassNativeManager().createNative("HandleListSize",
-					(arguments, globalScope, triggerScope) -> {
-						final HandleList whichList = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (whichList != null) {
-							return IntegerJassValue.of(whichList.size());
-						}
-						return IntegerJassValue.ZERO;
-					});
+					new JassNative421_HandleListSize());
 			jassProgramVisitor.getJassNativeManager().createNative("HandleListGet",
-					(arguments, globalScope, triggerScope) -> {
-						final HandleList whichList = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final int x = nullable(arguments, 1, IntegerJassValueVisitor.getInstance());
-						if (whichList != null) {
-							return whichList.get(x);
-						}
-						return handleType.getNullValue();
-					});
+					new JassNative420_HandleListGet(handleType));
 
 			jassProgramVisitor.getJassNativeManager().createNative("CreateStringList",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(stringlistType,
-								new StringList(this.simulation.getHandleIdAllocator().createId()));
-					});
+					new JassNative419_CreateStringList(stringlistType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("StringListAdd",
-					(arguments, globalScope, triggerScope) -> {
-						final StringList whichList = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final StringJassValue x = nullable(arguments, 1, WrappedStringJassValueVisitor.getInstance());
-						if (whichList != null) {
-							whichList.add(x);
-						}
-						return null;
-					});
+					new JassNative418_StringListAdd());
 			jassProgramVisitor.getJassNativeManager().createNative("StringListRemove",
-					(arguments, globalScope, triggerScope) -> {
-						final StringList whichList = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final StringJassValue x = nullable(arguments, 1, WrappedStringJassValueVisitor.getInstance());
-						if (whichList != null) {
-							return BooleanJassValue.of(whichList.remove(x));
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative417_StringListRemove());
 			jassProgramVisitor.getJassNativeManager().createNative("StringListSize",
-					(arguments, globalScope, triggerScope) -> {
-						final StringList whichList = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (whichList != null) {
-							return IntegerJassValue.of(whichList.size());
-						}
-						return IntegerJassValue.ZERO;
-					});
+					new JassNative416_StringListSize());
 			jassProgramVisitor.getJassNativeManager().createNative("StringListGet",
-					(arguments, globalScope, triggerScope) -> {
-						final StringList whichList = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final int x = nullable(arguments, 1, IntegerJassValueVisitor.getInstance());
-						if (whichList != null) {
-							return whichList.get(x);
-						}
-						return PrimitiveJassType.STRING.getNullValue();
-					});
+					new JassNative415_StringListGet());
 			// Script file natives
 			jassProgramVisitor.getJassNativeManager().createNative("LoadScriptFile",
-					(arguments, globalScope, triggerScope) -> {
-						final String filePath = nullable(arguments, 0, StringJassValueVisitor.getInstance());
-						String funcToCall = "main";
-						if (arguments.size() > 1) {
-							final String mainFunction = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-							if (mainFunction != null) {
-								funcToCall = mainFunction;
-							}
-						}
-						if (filePath != null) {
-							doPreloadScript(dataSource, uiViewport, uiScene, war3MapViewer, filePath, meleeUI,
-									originalFiles, jassProgramVisitor, funcToCall);
-						}
-						return null;
-					});
+					new JassNative414_LoadScriptFile(dataSource, jassProgramVisitor, meleeUI, originalFiles, uiScene, uiViewport, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("ForFiles",
-					(arguments, globalScope, triggerScope) -> {
-						final String directoryPath = nullable(arguments, 0, StringJassValueVisitor.getInstance());
-						final CodeJassValue callback = nullable(arguments, 1, CodeJassValueVisitor.getInstance());
-
-						if (directoryPath == null) {
-							return null;
-						}
-						final String lowerCaseDirectoryPath = directoryPath.toLowerCase(Locale.US);
-						final String lowerCaseDirectoryPathLinux = directoryPath.toLowerCase(Locale.US).replace("\\",
-								"/");
-
-						final Collection<String> listfile = dataSource.getListfile();
-						final Map<String, String> fixedListfile = new HashMap<>();
-						for (final String path : listfile) {
-							fixedListfile.put(path.toLowerCase(Locale.US), path);
-						}
-						for (final Map.Entry<String, String> pathAndPath : fixedListfile.entrySet()) {
-							final String lowerCasePath = pathAndPath.getKey();
-							final String realPath = pathAndPath.getValue();
-							if (lowerCasePath.startsWith(lowerCaseDirectoryPath)
-									|| lowerCasePath.startsWith(lowerCaseDirectoryPathLinux)) {
-								try {
-									globalScope.runThreadUntilCompletion(globalScope.createThread(callback,
-											CommonTriggerExecutionScope.enumFileScope(triggerScope, realPath)));
-								}
-								catch (final Exception e) {
-									throw new JassException(globalScope, "Exception during ForFiles", e);
-								}
-							}
-						}
-
-						return null;
-					});
+					new JassNative413_ForFiles(dataSource));
 			jassProgramVisitor.getJassNativeManager().createNative("GetEnumFilePath",
-					(arguments, globalScope, triggerScope) -> {
-						return new StringJassValue(((CommonTriggerExecutionScope) triggerScope).getEnumFilePath());
-					});
+					new JassNative412_GetEnumFilePath());
 
 			// Ability Builder from jass natives:
 			jassProgramVisitor.getJassNativeManager().createNative("IntExpr",
-					(arguments, globalScope, triggerScope) -> {
-						final CodeJassValue func = arguments.get(0).visit(CodeJassValueVisitor.getInstance());
-						return new HandleJassValue(intexprType, new IntExpr(func));
-					});
+					new JassNative411_IntExpr(intexprType));
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyIntExpr",
-					(arguments, globalScope, triggerScope) -> {
-						final TriggerIntegerExpression boolexpr = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						LOGGER.error(
-								"DestroyIntExpr called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
-						return null;
-					});
+					new JassNative410_DestroyIntExpr());
 
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertTargetType",
-					(arguments, globalScope, triggerScope) -> {
-						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(targettypeType, CTargetType.VALUES[i]);
-					});
+					new JassNative409_ConvertTargetType(targettypeType));
 
 			jassProgramVisitor.getJassNativeManager().createNative("AbilityTypeLevelDataAddTargetAllowed",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CAbilityTypeAbilityBuilderLevelData> levelData = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final int level = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final CTargetType targetType = nullable(arguments, 2, ObjectJassValueVisitor.getInstance());
-						if ((levelData != null) && (targetType != null)) {
-							final EnumSet<CTargetType> targetsAllowed = levelData.get(level).getTargetsAllowed();
-							targetsAllowed.add(targetType);
-						}
-						return null;
-					});
+					new JassNative408_AbilityTypeLevelDataAddTargetAllowed());
 			jassProgramVisitor.getJassNativeManager().createNative("AbilityTypeLevelDataRemoveTargetAllowed",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CAbilityTypeAbilityBuilderLevelData> levelData = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final int level = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final CTargetType targetType = nullable(arguments, 2, ObjectJassValueVisitor.getInstance());
-						if ((levelData != null) && (targetType != null)) {
-							final EnumSet<CTargetType> targetsAllowed = levelData.get(level).getTargetsAllowed();
-							targetsAllowed.remove(targetType);
-						}
-						return null;
-					});
+					new JassNative407_AbilityTypeLevelDataRemoveTargetAllowed());
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertDataFieldLetter",
-					(arguments, globalScope, triggerScope) -> {
-						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(datafieldletterType, DataFieldLetter.VALUES[i]);
-					});
+					new JassNative406_ConvertDataFieldLetter(datafieldletterType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityTypeLevelDataReal",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CAbilityTypeAbilityBuilderLevelData> levelData = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final int level = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final DataFieldLetter dataField = nullable(arguments, 2, ObjectJassValueVisitor.getInstance());
-						if ((levelData != null) && (dataField != null)) {
-							final String data = levelData.get(level).getData().get(dataField.getIndex());
-							if (data.equals("-") || data.isEmpty()) {
-								return JassType.REAL.getNullValue();
-							}
-							return RealJassValue.of(Float.parseFloat(data));
-						}
-						return JassType.REAL.getNullValue();
-					});
+					new JassNative405_GetAbilityTypeLevelDataReal());
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityTypeLevelDataInteger",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CAbilityTypeAbilityBuilderLevelData> levelData = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final int level = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final DataFieldLetter dataField = nullable(arguments, 2, ObjectJassValueVisitor.getInstance());
-						if ((levelData != null) && (dataField != null)) {
-							final String data = levelData.get(level).getData().get(dataField.getIndex());
-							if (data.equals("-") || data.isEmpty()) {
-								return JassType.INTEGER.getNullValue();
-							}
-							return IntegerJassValue.of(Integer.parseInt(data));
-						}
-						return JassType.INTEGER.getNullValue();
-					});
+					new JassNative404_GetAbilityTypeLevelDataInteger());
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityTypeLevelDataAsID",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CAbilityTypeAbilityBuilderLevelData> levelData = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final int level = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final DataFieldLetter dataField = nullable(arguments, 2, ObjectJassValueVisitor.getInstance());
-						if ((levelData != null) && (dataField != null)) {
-							final String data = levelData.get(level).getData().get(dataField.getIndex());
-							if (data.equals("-") || data.isEmpty()) {
-								return JassType.INTEGER.getNullValue();
-							}
-							return IntegerJassValue.of(War3ID.fromString(data).getValue());
-						}
-						return JassType.INTEGER.getNullValue();
-					});
+					new JassNative403_GetAbilityTypeLevelDataAsID());
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityTypeLevelDataBoolean",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CAbilityTypeAbilityBuilderLevelData> levelData = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final int level = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final DataFieldLetter dataField = nullable(arguments, 2, ObjectJassValueVisitor.getInstance());
-						if ((levelData != null) && (dataField != null)) {
-							final String data = levelData.get(level).getData().get(dataField.getIndex());
-							if (data.equals("-") || data.isEmpty()) {
-								return JassType.BOOLEAN.getNullValue();
-							}
-							return BooleanJassValue.of(Integer.parseInt(data) == 1);
-						}
-						return JassType.BOOLEAN.getNullValue();
-					});
+					new JassNative402_GetAbilityTypeLevelDataBoolean());
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityTypeLevelDataString",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CAbilityTypeAbilityBuilderLevelData> levelData = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final int level = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final DataFieldLetter dataField = nullable(arguments, 2, ObjectJassValueVisitor.getInstance());
-						if ((levelData != null) && (dataField != null)) {
-							final String data = levelData.get(level).getData().get(dataField.getIndex());
-							if (data.isEmpty()) {
-								return JassType.STRING.getNullValue();
-							}
-							return StringJassValue.of(data);
-						}
-						return JassType.STRING.getNullValue();
-					});
+					new JassNative401_GetAbilityTypeLevelDataString());
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityTypeLevelDataFirstBuffId",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CAbilityTypeAbilityBuilderLevelData> levelData = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final int level = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						if (levelData != null) {
-
-							final List<War3ID> buffs = levelData.get(level).getBuffs();
-							if ((buffs != null) && !buffs.isEmpty()) {
-								return IntegerJassValue.of(buffs.get(0).getValue());
-							}
-						}
-						return JassType.INTEGER.getNullValue();
-					});
+					new JassNative400_GetAbilityTypeLevelDataFirstBuffId());
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityTypeLevelDataDurationNormal",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CAbilityTypeAbilityBuilderLevelData> levelData = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final int level = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						if (levelData != null) {
-							return RealJassValue.of(levelData.get(level).getDurationNormal());
-						}
-						return JassType.REAL.getNullValue();
-					});
+					new JassNative399_GetAbilityTypeLevelDataDurationNormal());
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityTypeLevelDataDurationHero",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CAbilityTypeAbilityBuilderLevelData> levelData = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final int level = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						if (levelData != null) {
-							return RealJassValue.of(levelData.get(level).getDurationHero());
-						}
-						return JassType.REAL.getNullValue();
-					});
+					new JassNative398_GetAbilityTypeLevelDataDurationHero());
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityTypeLevelDataCastTime",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CAbilityTypeAbilityBuilderLevelData> levelData = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final int level = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						if (levelData != null) {
-							return RealJassValue.of(levelData.get(level).getCastTime());
-						}
-						return JassType.REAL.getNullValue();
-					});
+					new JassNative397_GetAbilityTypeLevelDataCastTime());
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityTypeLevelUnitID",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CAbilityTypeAbilityBuilderLevelData> levelData = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final int level = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						if (levelData != null) {
-							final War3ID data = levelData.get(level).getUnitId();
-							if (data != null) {
-								return IntegerJassValue.of(data.getValue());
-							}
-						}
-						return JassType.INTEGER.getNullValue();
-					});
+					new JassNative396_GetAbilityTypeLevelUnitID());
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityUserDataString",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbility abilityFromHandle = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						if (abilityFromHandle instanceof AbilityBuilderAbility) {
-							final AbilityBuilderAbility ability = (AbilityBuilderAbility) abilityFromHandle;
-							final Map<String, Object> localStore = ability.getLocalStore();
-							final Object object = localStore.get(childKey);
-							if (object != null) {
-								return new StringJassValue((String) object);
-							}
-						}
-						return JassType.STRING.getNullValue();
-					});
+					new JassNative395_GetAbilityUserDataString());
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityUserDataInteger",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbility abilityFromHandle = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						if (abilityFromHandle instanceof AbilityBuilderAbility) {
-							final AbilityBuilderAbility ability = (AbilityBuilderAbility) abilityFromHandle;
-							final Map<String, Object> localStore = ability.getLocalStore();
-							final Object object = localStore.get(childKey);
-							if (object != null) {
-								return IntegerJassValue.of((Integer) object);
-							}
-						}
-						return IntegerJassValue.ZERO;
-					});
+					new JassNative394_GetAbilityUserDataInteger());
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityUserDataBoolean",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbility abilityFromHandle = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						if (abilityFromHandle instanceof AbilityBuilderAbility) {
-							final AbilityBuilderAbility ability = (AbilityBuilderAbility) abilityFromHandle;
-							final Map<String, Object> localStore = ability.getLocalStore();
-							final Object object = localStore.get(childKey);
-							if (object != null) {
-								return BooleanJassValue.of((Boolean) object);
-							}
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative393_GetAbilityUserDataBoolean());
 			registerAbilityUserDataHandleNatives(jassProgramVisitor, abilitytypeleveldataType, "AbilityTypeLevelData");
 			registerAbilityUserDataHandleNatives(jassProgramVisitor, abilityType, "Ability");
 			registerAbilityUserDataHandleNatives(jassProgramVisitor, buffType, "Buff");
@@ -6648,2544 +2108,586 @@ public class Jass2 {
 			registerAbilityUserDataHandleNatives(jassProgramVisitor, localstoreType, "LocalStore");
 			// TODO below is overwriting what already exists
 			jassProgramVisitor.getJassNativeManager().createNative("GetLocalStoreLocationHandle",
-					(arguments, globalScope, triggerScope) -> {
-						final Map<String, Object> localStore = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						Object object = localStore.get(childKey);
-						if (object != null) {
-							if (object instanceof AbilityPointTarget) {
-								final AbilityPointTarget apt = (AbilityPointTarget) object;
-								object = new LocationJass(apt.x, apt.y,
-										this.simulation.getHandleIdAllocator().createId());
-							}
-							return new HandleJassValue(locationType, object);
-						}
-						return locationType.getNullValue();
-					});
+					new JassNative392_GetLocalStoreLocationHandle(locationType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetLocalStoreHandle",
-					(arguments, globalScope, triggerScope) -> {
-						final Map<String, Object> localStore = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final Object unwrappedHandleUnderlyingJavaObject = nullable(arguments, 2,
-								ObjectJassValueVisitor.getInstance());
-						final Object object = localStore.put(childKey, unwrappedHandleUnderlyingJavaObject);
-						return BooleanJassValue.of(object != null);
-					});
+					new JassNative391_SetLocalStoreHandle());
 			jassProgramVisitor.getJassNativeManager().createNative("SetAbilityUserDataString",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbility abilityFromHandle = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final String value = nullable(arguments, 2, StringJassValueVisitor.getInstance());
-						if (abilityFromHandle instanceof AbilityBuilderAbility) {
-							final AbilityBuilderAbility ability = (AbilityBuilderAbility) abilityFromHandle;
-							final Map<String, Object> localStore = ability.getLocalStore();
-							final Object object = localStore.put(childKey, value);
-							return BooleanJassValue.of(object != null);
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative390_SetAbilityUserDataString());
 			jassProgramVisitor.getJassNativeManager().createNative("SetAbilityUserDataInteger",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbility abilityFromHandle = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final Integer value = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						if (abilityFromHandle instanceof AbilityBuilderAbility) {
-							final AbilityBuilderAbility ability = (AbilityBuilderAbility) abilityFromHandle;
-							final Map<String, Object> localStore = ability.getLocalStore();
-							final Object object = localStore.put(childKey, value);
-							return BooleanJassValue.of(object != null);
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative389_SetAbilityUserDataInteger());
 			jassProgramVisitor.getJassNativeManager().createNative("SetAbilityUserDataBoolean",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbility abilityFromHandle = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final Boolean value = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						if (abilityFromHandle instanceof AbilityBuilderAbility) {
-							final AbilityBuilderAbility ability = (AbilityBuilderAbility) abilityFromHandle;
-							final Map<String, Object> localStore = ability.getLocalStore();
-							final Object object = localStore.put(childKey, value);
-							return BooleanJassValue.of(object != null);
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative388_SetAbilityUserDataBoolean());
 			jassProgramVisitor.getJassNativeManager().createNative("HasAbilityUserData",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbility abilityFromHandle = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						if (abilityFromHandle instanceof AbilityBuilderAbility) {
-							final AbilityBuilderAbility ability = (AbilityBuilderAbility) abilityFromHandle;
-							final Map<String, Object> localStore = ability.getLocalStore();
-							return BooleanJassValue.of(localStore.containsKey(childKey));
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative387_HasAbilityUserData());
 			jassProgramVisitor.getJassNativeManager().createNative("FlushParentAbilityUserData",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbility abilityFromHandle = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (abilityFromHandle instanceof AbilityBuilderAbility) {
-							final AbilityBuilderAbility ability = (AbilityBuilderAbility) abilityFromHandle;
-							if (ability != null) {
-								final Map<String, Object> localStore = ability.getLocalStore();
-								localStore.clear();
-							}
-						}
-						return null;
-					});
+					new JassNative386_FlushParentAbilityUserData());
 			jassProgramVisitor.getJassNativeManager().createNative("FlushChildAbilityUserData",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbility abilityFromHandle = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						if (abilityFromHandle instanceof AbilityBuilderAbility) {
-							final AbilityBuilderAbility ability = (AbilityBuilderAbility) abilityFromHandle;
-							final Map<String, Object> localStore = ability.getLocalStore();
-							return BooleanJassValue.of(localStore.remove(childKey) != null);
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative385_FlushChildAbilityUserData());
 
 			// ===== local store =====
 			jassProgramVisitor.getJassNativeManager().createNative("CreateLocalStore",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(localstoreType, new HashMap<String, Object>());
-					});
+					new JassNative384_CreateLocalStore(localstoreType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetLocalStoreString",
-					(arguments, globalScope, triggerScope) -> {
-						final Map<String, Object> localStore = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final Object object = localStore.get(childKey);
-						if (object != null) {
-							return new StringJassValue((String) object);
-						}
-						return JassType.STRING.getNullValue();
-					});
+					new JassNative383_GetLocalStoreString());
 			jassProgramVisitor.getJassNativeManager().createNative("GetLocalStoreInteger",
-					(arguments, globalScope, triggerScope) -> {
-						final Map<String, Object> localStore = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final Object object = localStore.get(childKey);
-						if (object != null) {
-							if (object instanceof War3ID) {
-								return IntegerJassValue.of(((War3ID) object).getValue());
-							}
-							return IntegerJassValue.of((Integer) object);
-						}
-						return IntegerJassValue.ZERO;
-					});
+					new JassNative382_GetLocalStoreInteger());
 			jassProgramVisitor.getJassNativeManager().createNative("GetLocalStoreReal",
-					(arguments, globalScope, triggerScope) -> {
-						final Map<String, Object> localStore = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final Object object = localStore.get(childKey);
-						if (object != null) {
-							return RealJassValue.of(((Number) object).doubleValue());
-						}
-						return IntegerJassValue.ZERO;
-					});
+					new JassNative381_GetLocalStoreReal());
 			jassProgramVisitor.getJassNativeManager().createNative("GetLocalStoreCode",
-					(arguments, globalScope, triggerScope) -> {
-						final Map<String, Object> localStore = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final Object object = localStore.get(childKey);
-						if (object instanceof CodeJassValue) {
-							return (CodeJassValue) object;
-						}
-						return JassType.CODE.getNullValue();
-					});
+					new JassNative380_GetLocalStoreCode());
 			jassProgramVisitor.getJassNativeManager().createNative("GetLocalStoreBoolean",
-					(arguments, globalScope, triggerScope) -> {
-						final Map<String, Object> localStore = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final Object object = localStore.get(childKey);
-						if (object != null) {
-							return BooleanJassValue.of((Boolean) object);
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative379_GetLocalStoreBoolean());
 			jassProgramVisitor.getJassNativeManager().createNative("SetLocalStoreString",
-					(arguments, globalScope, triggerScope) -> {
-						final Map<String, Object> localStore = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final String value = nullable(arguments, 2, StringJassValueVisitor.getInstance());
-						final Object object = localStore.put(childKey, value);
-						return BooleanJassValue.of(object != null);
-					});
+					new JassNative378_SetLocalStoreString());
 			jassProgramVisitor.getJassNativeManager().createNative("SetLocalStoreInteger",
-					(arguments, globalScope, triggerScope) -> {
-						final Map<String, Object> localStore = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final Integer value = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						final Object object = localStore.put(childKey, value);
-						return BooleanJassValue.of(object != null);
-					});
+					new JassNative377_SetLocalStoreInteger());
 			jassProgramVisitor.getJassNativeManager().createNative("SetLocalStoreReal",
-					(arguments, globalScope, triggerScope) -> {
-						final Map<String, Object> localStore = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final float value = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final Object object = localStore.put(childKey, value);
-						return BooleanJassValue.of(object != null);
-					});
+					new JassNative376_SetLocalStoreReal());
 			jassProgramVisitor.getJassNativeManager().createNative("SetLocalStoreBoolean",
-					(arguments, globalScope, triggerScope) -> {
-						final Map<String, Object> localStore = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final Boolean value = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						final Object object = localStore.put(childKey, value);
-						return BooleanJassValue.of(object != null);
-					});
+					new JassNative375_SetLocalStoreBoolean());
 			jassProgramVisitor.getJassNativeManager().createNative("SetLocalStoreCode",
-					(arguments, globalScope, triggerScope) -> {
-						final Map<String, Object> localStore = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final CodeJassValue value = arguments.get(2).visit(CodeJassValueVisitor.getInstance());
-						final Object object = localStore.put(childKey, value);
-						return BooleanJassValue.of(object != null);
-					});
+					new JassNative374_SetLocalStoreCode());
 			jassProgramVisitor.getJassNativeManager().createNative("LocalStoreContainsKey",
-					(arguments, globalScope, triggerScope) -> {
-						final Map<String, Object> localStore = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						return BooleanJassValue.of(localStore.containsKey(childKey));
-					});
+					new JassNative373_LocalStoreContainsKey());
 
-			final JassFunction flushParentLocalStore = (arguments, globalScope, triggerScope) -> {
-				final Map<String, Object> localStore = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-				localStore.clear();
-				return null;
-			};
+			final JassFunction flushParentLocalStore = new JassNative372_LocalStoreContainsKey();
 			jassProgramVisitor.getJassNativeManager().createNative("FlushParentLocalStore", flushParentLocalStore);
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyLocalStore", flushParentLocalStore);
 			jassProgramVisitor.getJassNativeManager().createNative("FlushChildLocalStore",
-					(arguments, globalScope, triggerScope) -> {
-						final Map<String, Object> localStore = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						return BooleanJassValue.of(localStore.remove(childKey) != null);
-					});
+					new JassNative371_FlushChildLocalStore());
 
 			jassProgramVisitor.getJassNativeManager().createNative("LocalStoreCleanUpCastInstance",
-					(arguments, globalScope, triggerScope) -> {
-						final Map<String, Object> localStore = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final int castId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final Set<String> keySet = new HashSet<>(localStore.keySet());
-						for (final String key : keySet) {
-							if (key.contains("#" + castId)) {
-								localStore.remove(key);
-							}
-						}
-						return null;
-					});
+					new JassNative370_LocalStoreCleanUpCastInstance());
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityLocalStore",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbility abilityFromHandle = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (abilityFromHandle instanceof AbilityBuilderAbility) {
-							final AbilityBuilderAbility ability = (AbilityBuilderAbility) abilityFromHandle;
-							final Map<String, Object> localStore = ability.getLocalStore();
-							return new HandleJassValue(localstoreType, localStore);
-						}
-						return localstoreType.getNullValue();
-					});
+					new JassNative369_GetAbilityLocalStore(localstoreType));
 
 			jassProgramVisitor.getJassNativeManager().createNative("GetTriggerLocalStore",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(localstoreType,
-								((CommonTriggerExecutionScope) triggerScope).getTriggerLocalStore());
-					});
+					new JassNative368_GetTriggerLocalStore(localstoreType));
 			// ==== end of local store ====
 
 			// Ability Builder Configuration
 			jassProgramVisitor.getJassNativeManager().createNative("CreateAbilityBuilderConfiguration",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration emptyConfiguration = new AbilityBuilderConfiguration(
-								new AbilityBuilderParser(), new AbilityBuilderDupe());
-						return new HandleJassValue(abilitybuilderconfigurationType, emptyConfiguration);
-					});
+					new JassNative367_CreateAbilityBuilderConfiguration(abilitybuilderconfigurationType));
 
 			jassProgramVisitor.getJassNativeManager().createNative("SetABConfCastId",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String castId = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-
-						abConf.setCastId(castId);
-						return null;
-					});
+					new JassNative366_SetABConfCastId());
 			jassProgramVisitor.getJassNativeManager().createNative("SetABConfUncastId",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String castId = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-
-						abConf.setUncastId(castId);
-						return null;
-					});
+					new JassNative365_SetABConfUncastId());
 			jassProgramVisitor.getJassNativeManager().createNative("SetABConfAutoCastOnId",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String castId = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-
-						abConf.setAutoCastOnId(castId);
-						return null;
-					});
+					new JassNative364_SetABConfAutoCastOnId());
 			jassProgramVisitor.getJassNativeManager().createNative("SetABConfAutoCastOffId",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String castId = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-
-						abConf.setAutoCastOffId(castId);
-						return null;
-					});
+					new JassNative363_SetABConfAutoCastOffId());
 			jassProgramVisitor.getJassNativeManager().createNative("SetABConfAutoCastType",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final AutocastType whichAutocastType = nullable(arguments, 1,
-								ObjectJassValueVisitor.getInstance());
-
-						abConf.setAutoCastType(whichAutocastType);
-						return null;
-					});
+					new JassNative362_SetABConfAutoCastType());
 			jassProgramVisitor.getJassNativeManager().createNative("SetABConfType",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final AbilityBuilderType whichType = nullable(arguments, 1,
-								ObjectJassValueVisitor.getInstance());
-
-						abConf.setType(whichType);
-						return null;
-					});
+					new JassNative361_SetABConfType());
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertAutocastType",
-					(arguments, globalScope, triggerScope) -> {
-						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(autocasttypeType, AutocastType.VALUES[i]);
-					});
+					new JassNative360_ConvertAutocastType(autocasttypeType));
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertABConfType",
-					(arguments, globalScope, triggerScope) -> {
-						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(abconftypeType, AbilityBuilderType.VALUES[i]);
-					});
+					new JassNative359_ConvertABConfType(abconftypeType));
 			// ==Begin section of generated code (these were all the same and not created
 			// manually)===
 			jassProgramVisitor.getJassNativeManager().createNative("AddABConfAddAbilityAction",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final CodeJassValue callback = nullable(arguments, 1, CodeJassValueVisitor.getInstance());
-						if ((abConf != null) && (callback != null)) {
-							List<ABAction> list = abConf.getOnAddAbility();
-							if (list == null) {
-								list = new ArrayList<>();
-								abConf.setOnAddAbility(list);
-							}
-							list.add(new ABActionJass(callback));
-						}
-						return null;
-					});
+					new JassNative358_AddABConfAddAbilityAction());
 
 			jassProgramVisitor.getJassNativeManager().createNative("AddABConfAddDisabledAbilityAction",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final CodeJassValue callback = nullable(arguments, 1, CodeJassValueVisitor.getInstance());
-						if ((abConf != null) && (callback != null)) {
-							List<ABAction> list = abConf.getOnAddDisabledAbility();
-							if (list == null) {
-								list = new ArrayList<>();
-								abConf.setOnAddDisabledAbility(list);
-							}
-							list.add(new ABActionJass(callback));
-						}
-						return null;
-					});
+					new JassNative357_AddABConfAddDisabledAbilityAction());
 
 			jassProgramVisitor.getJassNativeManager().createNative("AddABConfRemoveAbilityAction",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final CodeJassValue callback = nullable(arguments, 1, CodeJassValueVisitor.getInstance());
-						if ((abConf != null) && (callback != null)) {
-							List<ABAction> list = abConf.getOnRemoveAbility();
-							if (list == null) {
-								list = new ArrayList<>();
-								abConf.setOnRemoveAbility(list);
-							}
-							list.add(new ABActionJass(callback));
-						}
-						return null;
-					});
+					new JassNative356_AddABConfRemoveAbilityAction());
 
 			jassProgramVisitor.getJassNativeManager().createNative("AddABConfRemoveDisabledAbilityAction",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final CodeJassValue callback = nullable(arguments, 1, CodeJassValueVisitor.getInstance());
-						if ((abConf != null) && (callback != null)) {
-							List<ABAction> list = abConf.getOnRemoveDisabledAbility();
-							if (list == null) {
-								list = new ArrayList<>();
-								abConf.setOnRemoveDisabledAbility(list);
-							}
-							list.add(new ABActionJass(callback));
-						}
-						return null;
-					});
+					new JassNative355_AddABConfRemoveDisabledAbilityAction());
 
 			jassProgramVisitor.getJassNativeManager().createNative("AddABConfDeathPreCastAction",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final CodeJassValue callback = nullable(arguments, 1, CodeJassValueVisitor.getInstance());
-						if ((abConf != null) && (callback != null)) {
-							List<ABAction> list = abConf.getOnDeathPreCast();
-							if (list == null) {
-								list = new ArrayList<>();
-								abConf.setOnDeathPreCast(list);
-							}
-							list.add(new ABActionJass(callback));
-						}
-						return null;
-					});
+					new JassNative354_AddABConfDeathPreCastAction());
 
 			jassProgramVisitor.getJassNativeManager().createNative("AddABConfCancelPreCastAction",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final CodeJassValue callback = nullable(arguments, 1, CodeJassValueVisitor.getInstance());
-						if ((abConf != null) && (callback != null)) {
-							List<ABAction> list = abConf.getOnCancelPreCast();
-							if (list == null) {
-								list = new ArrayList<>();
-								abConf.setOnCancelPreCast(list);
-							}
-							list.add(new ABActionJass(callback));
-						}
-						return null;
-					});
+					new JassNative353_AddABConfCancelPreCastAction());
 
 			jassProgramVisitor.getJassNativeManager().createNative("AddABConfOrderIssuedAction",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final CodeJassValue callback = nullable(arguments, 1, CodeJassValueVisitor.getInstance());
-						if ((abConf != null) && (callback != null)) {
-							List<ABAction> list = abConf.getOnOrderIssued();
-							if (list == null) {
-								list = new ArrayList<>();
-								abConf.setOnOrderIssued(list);
-							}
-							list.add(new ABActionJass(callback));
-						}
-						return null;
-					});
+					new JassNative352_AddABConfOrderIssuedAction());
 
 			jassProgramVisitor.getJassNativeManager().createNative("AddABConfActivateAction",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final CodeJassValue callback = nullable(arguments, 1, CodeJassValueVisitor.getInstance());
-						if ((abConf != null) && (callback != null)) {
-							List<ABAction> list = abConf.getOnActivate();
-							if (list == null) {
-								list = new ArrayList<>();
-								abConf.setOnActivate(list);
-							}
-							list.add(new ABActionJass(callback));
-						}
-						return null;
-					});
+					new JassNative351_AddABConfActivateAction());
 
 			jassProgramVisitor.getJassNativeManager().createNative("AddABConfDeactivateAction",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final CodeJassValue callback = nullable(arguments, 1, CodeJassValueVisitor.getInstance());
-						if ((abConf != null) && (callback != null)) {
-							List<ABAction> list = abConf.getOnDeactivate();
-							if (list == null) {
-								list = new ArrayList<>();
-								abConf.setOnDeactivate(list);
-							}
-							list.add(new ABActionJass(callback));
-						}
-						return null;
-					});
+					new JassNative350_AddABConfDeactivateAction());
 
 			jassProgramVisitor.getJassNativeManager().createNative("AddABConfLevelChangeAction",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final CodeJassValue callback = nullable(arguments, 1, CodeJassValueVisitor.getInstance());
-						if ((abConf != null) && (callback != null)) {
-							List<ABAction> list = abConf.getOnLevelChange();
-							if (list == null) {
-								list = new ArrayList<>();
-								abConf.setOnLevelChange(list);
-							}
-							list.add(new ABActionJass(callback));
-						}
-						return null;
-					});
+					new JassNative349_AddABConfLevelChangeAction());
 
 			jassProgramVisitor.getJassNativeManager().createNative("AddABConfBeginCastingAction",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final CodeJassValue callback = nullable(arguments, 1, CodeJassValueVisitor.getInstance());
-						if ((abConf != null) && (callback != null)) {
-							List<ABAction> list = abConf.getOnBeginCasting();
-							if (list == null) {
-								list = new ArrayList<>();
-								abConf.setOnBeginCasting(list);
-							}
-							list.add(new ABActionJass(callback));
-						}
-						return null;
-					});
+					new JassNative348_AddABConfBeginCastingAction());
 
 			jassProgramVisitor.getJassNativeManager().createNative("AddABConfEndCastingAction",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final CodeJassValue callback = nullable(arguments, 1, CodeJassValueVisitor.getInstance());
-						if ((abConf != null) && (callback != null)) {
-							List<ABAction> list = abConf.getOnEndCasting();
-							if (list == null) {
-								list = new ArrayList<>();
-								abConf.setOnEndCasting(list);
-							}
-							list.add(new ABActionJass(callback));
-						}
-						return null;
-					});
+					new JassNative347_AddABConfEndCastingAction());
 
 			jassProgramVisitor.getJassNativeManager().createNative("AddABConfChannelTickAction",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final CodeJassValue callback = nullable(arguments, 1, CodeJassValueVisitor.getInstance());
-						if ((abConf != null) && (callback != null)) {
-							List<ABAction> list = abConf.getOnChannelTick();
-							if (list == null) {
-								list = new ArrayList<>();
-								abConf.setOnChannelTick(list);
-							}
-							list.add(new ABActionJass(callback));
-						}
-						return null;
-					});
+					new JassNative346_AddABConfChannelTickAction());
 
 			jassProgramVisitor.getJassNativeManager().createNative("AddABConfEndChannelAction",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final CodeJassValue callback = nullable(arguments, 1, CodeJassValueVisitor.getInstance());
-						if ((abConf != null) && (callback != null)) {
-							List<ABAction> list = abConf.getOnEndChannel();
-							if (list == null) {
-								list = new ArrayList<>();
-								abConf.setOnEndChannel(list);
-							}
-							list.add(new ABActionJass(callback));
-						}
-						return null;
-					});
+					new JassNative345_AddABConfEndChannelAction());
 			// ==== end section of generated code ===
 
 			jassProgramVisitor.getJassNativeManager().createNative("RegisterABConf",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final AbilityBuilderConfiguration abConf = nullable(arguments, 1,
-								ObjectJassValueVisitor.getInstance());
-						this.simulation.getAbilityData().registerAbilityBuilderType(new War3ID(rawcode), abConf);
-						return null;
-					});
+					new JassNative344_RegisterABConf(CommonEnvironment.this));
 
-			final JassFunction createAbilityFxn = (arguments, globalScope, triggerScope) -> {
-				final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-				final CAbility ability = this.simulation.getAbilityData().getAbilityType(new War3ID(rawcode))
-						.createAbility(this.simulation.getHandleIdAllocator().createId());
-				return new HandleJassValue(abilityType, ability);
-			};
+			final JassFunction createAbilityFxn = new JassNative343_RegisterABConf(abilityType, CommonEnvironment.this);
 			jassProgramVisitor.getJassNativeManager().createNative("CreateAbility", createAbilityFxn);
 
-			final JassFunction createJassAbilityFxn = (arguments, globalScope, triggerScope) -> {
-				final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-				final CAbility ability = new CAbilityJass(this.simulation.getHandleIdAllocator().createId(),
-						new War3ID(rawcode), globalScope);
-				return new HandleJassValue(abilityType, ability);
-			};
+			final JassFunction createJassAbilityFxn = new JassNative342_CreateAbility(abilityType, CommonEnvironment.this);
 			jassProgramVisitor.getJassNativeManager().createNative("CreateJassAbility", createJassAbilityFxn);
 			abilityType.setConstructorNative(new HandleJassTypeConstructor("CreateJassAbility"));
 
-			final JassFunction createJassBuffFxn = (arguments, globalScope, triggerScope) -> {
-				final int codeId = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-				final int aliasId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-				final CBuffJass ability = new CBuffJass(this.simulation.getHandleIdAllocator().createId(),
-						new War3ID(codeId), new War3ID(aliasId), globalScope);
-				return new HandleJassValue(buffType, ability);
-			};
+			final JassFunction createJassBuffFxn = new JassNative341_CreateJassAbility(buffType, CommonEnvironment.this);
 			jassProgramVisitor.getJassNativeManager().createNative("CreateJassBuff", createJassBuffFxn);
 			buffType.setConstructorNative(new HandleJassTypeConstructor("CreateJassBuff"));
 
-			final JassFunction getUnitAbilityByIndex = (arguments, globalScope, triggerScope) -> {
-				final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-				final int whichAbilityIndex = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-
-				final List<CAbility> abilities = whichUnit.getAbilities();
-				return new HandleJassValue(abilityType,
-						(whichAbilityIndex < abilities.size()) ? abilities.get(whichAbilityIndex) : null);
-			};
+			final JassFunction getUnitAbilityByIndex = new JassNative340_CreateJassBuff(abilityType);
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitAbilityByIndex", getUnitAbilityByIndex);
 			jassProgramVisitor.getJassNativeManager().createNative("BlzGetUnitAbilityByIndex", getUnitAbilityByIndex);
-			final JassFunction getUnitAbilityById = (arguments, globalScope, triggerScope) -> {
-				final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-				final int whichAbilityId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-
-				return new HandleJassValue(abilityType, whichUnit
-						.getAbility(GetAbilityByRawcodeVisitor.getInstance().reset(new War3ID(whichAbilityId))));
-			};
+			final JassFunction getUnitAbilityById = new JassNative339_BlzGetUnitAbilityByIndex(abilityType);
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitAbility", getUnitAbilityById);
 			jassProgramVisitor.getJassNativeManager().createNative("BlzGetUnitAbility", getUnitAbilityById);
 
 			jassProgramVisitor.getJassNativeManager().createNative("AddUnitAbility",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CAbility ability = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						unit.add(this.simulation, ability);
-						return null;
-					});
+					new JassNative338_AddUnitAbility(CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("RemoveUnitAbility",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CAbility ability = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						if (ability instanceof CBuff) {
-							// NOTE: Retera writing this native, but I was not author of
-							// the remove(CBuff) function being independent from remove(CAbility).
-							// The difference is probably dumb.
-							unit.remove(this.simulation, (CBuff) ability);
-						}
-						else {
-							unit.remove(this.simulation, ability);
-						}
-						return null;
-					});
+					new JassNative337_RemoveUnitAbility(CommonEnvironment.this));
 
-			final JassFunction getAbilityAliasId = (arguments, globalScope, triggerScope) -> {
-				final CAbility ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-				return IntegerJassValue.of(ability.getAlias().getValue());
-			};
+			final JassFunction getAbilityAliasId = new JassNative336_RemoveUnitAbility();
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityAliasId", getAbilityAliasId);
 			jassProgramVisitor.getJassNativeManager().createNative("BlzGetAbilityId", getAbilityAliasId);
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityCodeId",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbility ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(ability.getCode().getValue());
-					});
+					new JassNative335_GetAbilityCodeId());
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityLevel",
-					(arguments, globalScope, triggerScope) -> {
-						final CLevelingAbility ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(ability.getLevel());
-					});
+					new JassNative334_GetAbilityLevel());
 
 			jassProgramVisitor.getJassNativeManager().createNative("SetAbilityIconShowing",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbility ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						ability.setIconShowing(flag);
-						return null;
-					});
+					new JassNative333_SetAbilityIconShowing());
 
 			jassProgramVisitor.getJassNativeManager().createNative("SetAbilityPermanent",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbility ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						ability.setPermanent(flag);
-						return null;
-					});
+					new JassNative332_SetAbilityPermanent());
 			jassProgramVisitor.getJassNativeManager().createNative("SetAbilityPhysical",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbilityJass ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						ability.setPhysical(flag);
-						return null;
-					});
+					new JassNative331_SetAbilityPhysical());
 			jassProgramVisitor.getJassNativeManager().createNative("SetAbilityUniversal",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbilityJass ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						ability.setUniversal(flag);
-						return null;
-					});
+					new JassNative330_SetAbilityUniversal());
 
 			jassProgramVisitor.getJassNativeManager().createNative("IsAbilityPermanent",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbility ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(ability.isPermanent());
-					});
+					new JassNative329_IsAbilityPermanent());
 			jassProgramVisitor.getJassNativeManager().createNative("IsAbilityPhysical",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbilityJass ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(ability.isPhysical());
-					});
+					new JassNative328_IsAbilityPhysical());
 			jassProgramVisitor.getJassNativeManager().createNative("IsAbilityUniversal",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbilityJass ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(ability.isUniversal());
-					});
+					new JassNative327_IsAbilityUniversal());
 
 			jassProgramVisitor.getJassNativeManager().createNative("SetAbilityEnabledWhileUpgrading",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbilityJass ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						ability.setEnabledWhileUpgrading(flag);
-						return null;
-					});
+					new JassNative326_SetAbilityEnabledWhileUpgrading());
 			jassProgramVisitor.getJassNativeManager().createNative("SetAbilityEnabledWhileUnderConstruction",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbilityJass ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						ability.setEnabledWhileUnderConstruction(flag);
-						return null;
-					});
+					new JassNative325_SetAbilityEnabledWhileUnderConstruction());
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterOnTick",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						this.simulation.registerOnTickEvent(trigger);
-						return new HandleJassValue(eventType, new RemovableTriggerEvent(trigger) {
-							@Override
-							public void remove() {
-								CommonEnvironment.this.simulation.unregisterOnTickEvent(trigger);
-							}
-						});
-					});
+					new JassNative324_TriggerRegisterOnTick(eventType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterOnUnitTick",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CUnit unit = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						unit.registerOnTickEvent(trigger);
-						return new HandleJassValue(eventType, new RemovableTriggerEvent(trigger) {
-							@Override
-							public void remove() {
-								unit.unregisterOnTickEvent(trigger);
-							}
-						});
-					});
+					new JassNative323_TriggerRegisterOnUnitTick(eventType));
 			jassProgramVisitor.getJassNativeManager().createNative("ShowInterfaceError",
-					(arguments, globalScope, triggerScope) -> {
-						final CPlayerJass whichPlayer = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final String text = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						if ((whichPlayer != null) && (text != null)) {
-							this.simulation.getCommandErrorListener().showInterfaceError(whichPlayer.getId(), text);
-						}
-						return null;
-					});
+					new JassNative322_ShowInterfaceError(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("RemoveTriggerEvent",
-					(arguments, globalScope, triggerScope) -> {
-						final Trigger whichTrigger = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final RemovableTriggerEvent evt = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						if (whichTrigger != null) {
-							whichTrigger.removeEvent(evt);
-						}
-						return null;
-					});
+					new JassNative321_RemoveTriggerEvent());
 
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertAbilityDisableType",
-					(arguments, globalScope, triggerScope) -> {
-						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(abilitydisabletypeType, CAbilityDisableType.VALUES[i]);
-					});
+					new JassNative320_ConvertAbilityDisableType(abilitydisabletypeType));
 			jassProgramVisitor.getJassNativeManager().createNative("SetAbilityDisabled",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CAbility ability = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						CAbilityDisableType disableType = nullable(arguments, 3, ObjectJassValueVisitor.getInstance());
-						if (disableType == null) {
-							disableType = CAbilityDisableType.TRIGGER;
-						}
-						ability.setDisabled(flag, disableType);
-						unit.checkDisabledAbilities(this.simulation, flag);
-						return null;
-					});
+					new JassNative319_SetAbilityDisabled(CommonEnvironment.this));
 
-			final JassFunction endUnitAbilityCooldown = (arguments, globalScope, triggerScope) -> {
-				final CUnit theUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-				final int aliasId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-				final AbilityBuilderAbility abil = theUnit
-						.getAbility(GetABAbilityByRawcodeVisitor.getInstance().reset(new War3ID(aliasId)));
-				if (abil != null) {
-					abil.resetCooldown(this.simulation, theUnit);
-				}
-				return null;
-			};
+			final JassFunction endUnitAbilityCooldown = new JassNative318_SetAbilityDisabled(CommonEnvironment.this);
 			jassProgramVisitor.getJassNativeManager().createNative("EndUnitAbilityCooldown", endUnitAbilityCooldown);
 			jassProgramVisitor.getJassNativeManager().createNative("BlzEndUnitAbilityCooldown", endUnitAbilityCooldown);
 
 			jassProgramVisitor.getJassNativeManager().createNative("EndAbilityCooldown",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final AbilityBuilderAbility ability = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						ability.resetCooldown(this.simulation, unit);
-						return null;
-					});
+					new JassNative317_EndAbilityCooldown(CommonEnvironment.this));
 
-			final JassFunction startUnitAbilityCooldown = (arguments, globalScope, triggerScope) -> {
-				final CUnit theUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-				final int aliasIdRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-				final float cooldown = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-				final War3ID aliasId = new War3ID(aliasIdRawcode);
-				theUnit.beginCooldown(this.simulation, aliasId, cooldown);
-				return null;
-			};
+			final JassFunction startUnitAbilityCooldown = new JassNative316_EndAbilityCooldown(CommonEnvironment.this);
 			jassProgramVisitor.getJassNativeManager().createNative("StartUnitAbilityCooldown",
 					startUnitAbilityCooldown);
 			jassProgramVisitor.getJassNativeManager().createNative("BlzStartUnitAbilityCooldown",
 					startUnitAbilityCooldown);
 
 			jassProgramVisitor.getJassNativeManager().createNative("StartUnitAbilityDefaultCooldown",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit theUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int aliasIdRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final War3ID aliasId = new War3ID(aliasIdRawcode);
-						final AbilityBuilderAbility abil = theUnit
-								.getAbility(GetABAbilityByRawcodeVisitor.getInstance().reset(aliasId));
-						if (abil != null) {
-							abil.startCooldown(this.simulation, theUnit);
-						}
-						return null;
-					});
+					new JassNative315_StartUnitAbilityDefaultCooldown(CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("StartAbilityDefaultCooldown",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CAbility ability = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						if (ability instanceof AbilityBuilderAbility) {
-							final AbilityBuilderAbility abilityBuilderAbility = (AbilityBuilderAbility) ability;
-							abilityBuilderAbility.startCooldown(this.simulation, unit);
-						}
-						return null;
-					});
+					new JassNative314_StartAbilityDefaultCooldown(CommonEnvironment.this));
 
-			final JassFunction getUnitAbilityCooldownRemaining = (arguments, globalScope, triggerScope) -> {
-				final CUnit theUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-				final int aliasIdRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-				final War3ID aliasId = new War3ID(aliasIdRawcode);
-				return RealJassValue.of(theUnit.getCooldownRemainingTicks(this.simulation, aliasId)
-						* WarsmashConstants.SIMULATION_STEP_TIME);
-			};
+			final JassFunction getUnitAbilityCooldownRemaining = new JassNative313_StartAbilityDefaultCooldown(CommonEnvironment.this);
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitAbilityCooldownRemaining",
 					getUnitAbilityCooldownRemaining);
 			jassProgramVisitor.getJassNativeManager().createNative("BlzGetUnitAbilityCooldownRemaining",
 					getUnitAbilityCooldownRemaining);
 
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitAbilityCooldownLengthDisplay",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit theUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final int aliasIdRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final War3ID aliasId = new War3ID(aliasIdRawcode);
-						return RealJassValue.of(theUnit.getCooldownLengthDisplayTicks(this.simulation, aliasId)
-								* WarsmashConstants.SIMULATION_STEP_TIME);
-					});
+					new JassNative312_GetUnitAbilityCooldownLengthDisplay(CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("GetTriggerCastId",
-					(arguments, globalScope, triggerScope) -> {
-						return IntegerJassValue.of(((CommonTriggerExecutionScope) triggerScope).getTriggerCastId());
-					});
+					new JassNative311_GetTriggerCastId());
 
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityItem",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbility ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return new HandleJassValue(itemType, ability.getItem());
-					});
+					new JassNative310_GetAbilityItem(itemType));
 
 			jassProgramVisitor.getJassNativeManager().createNative("AbilityActivate",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final AbilityBuilderActiveAbility ability = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						ability.activate(this.simulation, unit);
-						return null;
-					});
+					new JassNative309_AbilityActivate(CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("AbilityDeactivate",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final AbilityBuilderActiveAbility ability = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						ability.deactivate(this.simulation, unit);
-						return null;
-					});
+					new JassNative308_AbilityDeactivate(CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("IsToggleAbilityActive",
-					(arguments, globalScope, triggerScope) -> {
-						final GenericSingleIconActiveAbility ability = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(ability.isToggleOn());
-					});
+					new JassNative307_IsToggleAbilityActive());
 
 			jassProgramVisitor.getJassNativeManager().createNative("SetAbilityCastRange",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityBuilderActiveAbility ability = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final float range = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						ability.setCastRange(range);
-						return null;
-					});
+					new JassNative306_SetAbilityCastRange());
 			// projectile api
 			jassProgramVisitor.getJassNativeManager().createNative("CreateLocationTargetedCollisionProjectile",
-					(arguments, globalScope, triggerScope) -> {
-						int argIndex = 0;
-						final CUnit casterUnit = nullable(arguments, argIndex++, ObjectJassValueVisitor.getInstance());
-						final Map<String, Object> localStore = nullable(arguments, argIndex++,
-								ObjectJassValueVisitor.getInstance());
-						final int castId = arguments.get(argIndex++).visit(IntegerJassValueVisitor.getInstance());
-
-						final CUnit sourceUnit = nullable(arguments, argIndex++, ObjectJassValueVisitor.getInstance());
-						final AbilityPointTarget sourceLocation = nullable(arguments, argIndex++,
-								ObjectJassValueVisitor.getInstance());
-						final AbilityPointTarget targetLocation = nullable(arguments, argIndex++,
-								ObjectJassValueVisitor.getInstance());
-						final int projectileRawcode = arguments.get(argIndex++)
-								.visit(IntegerJassValueVisitor.getInstance());
-						final float speed = arguments.get(argIndex++).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final boolean homing = arguments.get(argIndex++).visit(BooleanJassValueVisitor.getInstance());
-						final CodeJassValue onLaunchAction = nullable(arguments, argIndex++,
-								CodeJassValueVisitor.getInstance());
-						final CodeJassValue onPreHitsAction = nullable(arguments, argIndex++,
-								CodeJassValueVisitor.getInstance());
-						final TriggerBooleanExpression canHitTarget = nullable(arguments, argIndex++,
-								ObjectJassValueVisitor.getInstance());
-						final CodeJassValue onHitAction = nullable(arguments, argIndex++,
-								CodeJassValueVisitor.getInstance());
-						final int maxHits = arguments.get(9).visit(IntegerJassValueVisitor.getInstance());
-						final int hitsPerTarget = arguments.get(argIndex++)
-								.visit(IntegerJassValueVisitor.getInstance());
-						final float startingRadius = arguments.get(argIndex++).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final float endingRadius = arguments.get(argIndex++).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final float collisionInterval = arguments.get(argIndex++)
-								.visit(RealJassValueVisitor.getInstance()).floatValue();
-						final boolean provideCounts = arguments.get(argIndex++)
-								.visit(BooleanJassValueVisitor.getInstance());
-
-						final War3ID projectileId = new War3ID(projectileRawcode);
-
-						final AbilityPointTarget target = new AbilityPointTarget(targetLocation.x, targetLocation.y);
-
-						final ABCollisionProjectileListener listener = new ABCollisionProjectileListener(
-								ABActionJass.wrap(onLaunchAction), ABActionJass.wrap(onPreHitsAction),
-								ABConditionJass.wrap(canHitTarget), ABActionJass.wrap(onHitAction), casterUnit,
-								localStore, castId);
-
-						final CProjectile proj = this.simulation.createCollisionProjectile(sourceUnit, projectileId,
-								sourceLocation.getX(), sourceLocation.getY(), (float) sourceUnit.angleTo(target), speed,
-								homing, target, maxHits, hitsPerTarget, startingRadius, endingRadius, collisionInterval,
-								listener, provideCounts);
-						return new HandleJassValue(projectileType, proj);
-					});
+					new JassNative305_CreateLocationTargetedCollisionProjectil(projectileType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateLocationTargetedProjectile",
-					(arguments, globalScope, triggerScope) -> {
-						int argIndex = 0;
-						final CUnit casterUnit = nullable(arguments, argIndex++, ObjectJassValueVisitor.getInstance());
-						final Map<String, Object> localStore = nullable(arguments, argIndex++,
-								ObjectJassValueVisitor.getInstance());
-						final int castId = arguments.get(argIndex++).visit(IntegerJassValueVisitor.getInstance());
-
-						final CUnit sourceUnit = nullable(arguments, argIndex++, ObjectJassValueVisitor.getInstance());
-						final AbilityPointTarget sourceLocation = nullable(arguments, argIndex++,
-								ObjectJassValueVisitor.getInstance());
-						final AbilityPointTarget targetLocation = nullable(arguments, argIndex++,
-								ObjectJassValueVisitor.getInstance());
-						final int projectileRawcode = arguments.get(argIndex++)
-								.visit(IntegerJassValueVisitor.getInstance());
-						final float speed = arguments.get(argIndex++).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final boolean homing = arguments.get(argIndex++).visit(BooleanJassValueVisitor.getInstance());
-						final CodeJassValue onLaunchAction = nullable(arguments, argIndex++,
-								CodeJassValueVisitor.getInstance());
-						final CodeJassValue onHitAction = nullable(arguments, argIndex++,
-								CodeJassValueVisitor.getInstance());
-
-						final War3ID projectileId = new War3ID(projectileRawcode);
-
-						final AbilityPointTarget target = new AbilityPointTarget(targetLocation.x, targetLocation.y);
-
-						final CAbilityProjectileListener listener = new ABProjectileListener(
-								ABActionJass.wrap(onLaunchAction), ABActionJass.wrap(onHitAction), casterUnit,
-								localStore, castId);
-
-						final CProjectile proj = this.simulation.createProjectile(sourceUnit, projectileId,
-								sourceLocation.getX(), sourceLocation.getY(), (float) sourceUnit.angleTo(target), speed,
-								homing, target, listener);
-
-						return new HandleJassValue(projectileType, proj);
-					});
+					new JassNative304_CreateLocationTargetedProjectile(projectileType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateLocationTargetedPseudoProjectile",
-					(arguments, globalScope, triggerScope) -> {
-						int argIndex = 0;
-						final CUnit casterUnit = nullable(arguments, argIndex++, ObjectJassValueVisitor.getInstance());
-						final Map<String, Object> localStore = nullable(arguments, argIndex++,
-								ObjectJassValueVisitor.getInstance());
-						final int castId = arguments.get(argIndex++).visit(IntegerJassValueVisitor.getInstance());
-
-						final CUnit sourceUnit = nullable(arguments, argIndex++, ObjectJassValueVisitor.getInstance());
-						final AbilityPointTarget sourceLocation = nullable(arguments, argIndex++,
-								ObjectJassValueVisitor.getInstance());
-						final AbilityPointTarget targetLocation = nullable(arguments, argIndex++,
-								ObjectJassValueVisitor.getInstance());
-						final int projectileRawcode = arguments.get(argIndex++)
-								.visit(IntegerJassValueVisitor.getInstance());
-						final CEffectType whichEffectType = nullable(arguments, argIndex++,
-								ObjectJassValueVisitor.getInstance());
-						final int whichEffectTypeIndex = arguments.get(argIndex++)
-								.visit(IntegerJassValueVisitor.getInstance());
-						final float speed = arguments.get(argIndex++).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final boolean homing = arguments.get(argIndex++).visit(BooleanJassValueVisitor.getInstance());
-						final CodeJassValue onLaunchAction = nullable(arguments, argIndex++,
-								CodeJassValueVisitor.getInstance());
-						final CodeJassValue onPreHitsAction = nullable(arguments, argIndex++,
-								CodeJassValueVisitor.getInstance());
-						final TriggerBooleanExpression canHitTarget = nullable(arguments, argIndex++,
-								ObjectJassValueVisitor.getInstance());
-						final CodeJassValue onHitAction = nullable(arguments, argIndex++,
-								CodeJassValueVisitor.getInstance());
-						final int maxHits = arguments.get(9).visit(IntegerJassValueVisitor.getInstance());
-						final int hitsPerTarget = arguments.get(argIndex++)
-								.visit(IntegerJassValueVisitor.getInstance());
-						final float startingRadius = arguments.get(argIndex++).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final float endingRadius = arguments.get(argIndex++).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final float projectileStepInterval = arguments.get(argIndex++)
-								.visit(RealJassValueVisitor.getInstance()).floatValue();
-						final int projectileArtSkip = arguments.get(argIndex++)
-								.visit(IntegerJassValueVisitor.getInstance());
-						final boolean provideCounts = arguments.get(argIndex++)
-								.visit(BooleanJassValueVisitor.getInstance());
-
-						final War3ID projectileId = new War3ID(projectileRawcode);
-
-						final AbilityPointTarget target = new AbilityPointTarget(targetLocation.x, targetLocation.y);
-
-						final ABCollisionProjectileListener listener = new ABCollisionProjectileListener(
-								ABActionJass.wrap(onLaunchAction), ABActionJass.wrap(onPreHitsAction),
-								ABConditionJass.wrap(canHitTarget), ABActionJass.wrap(onHitAction), casterUnit,
-								localStore, castId);
-
-						final CProjectile proj = this.simulation.createPseudoProjectile(sourceUnit, projectileId,
-								whichEffectType, whichEffectTypeIndex, sourceLocation.getX(), sourceLocation.getY(),
-								(float) sourceUnit.angleTo(target), speed, projectileStepInterval, projectileArtSkip,
-								homing, target, maxHits, hitsPerTarget, startingRadius, endingRadius, listener,
-								provideCounts);
-
-						return new HandleJassValue(projectileType, proj);
-					});
+					new JassNative303_CreateLocationTargetedPseudoProjectile(projectileType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateUnitTargetedCollisionProjectile",
-					(arguments, globalScope, triggerScope) -> {
-						int argIndex = 0;
-						final CUnit casterUnit = nullable(arguments, argIndex++, ObjectJassValueVisitor.getInstance());
-						final Map<String, Object> localStore = nullable(arguments, argIndex++,
-								ObjectJassValueVisitor.getInstance());
-						final int castId = arguments.get(argIndex++).visit(IntegerJassValueVisitor.getInstance());
-
-						final CUnit sourceUnit = nullable(arguments, argIndex++, ObjectJassValueVisitor.getInstance());
-						final AbilityPointTarget sourceLocation = nullable(arguments, argIndex++,
-								ObjectJassValueVisitor.getInstance());
-						final CUnit target = nullable(arguments, argIndex++, ObjectJassValueVisitor.getInstance());
-						final int projectileRawcode = arguments.get(argIndex++)
-								.visit(IntegerJassValueVisitor.getInstance());
-						final float speed = arguments.get(argIndex++).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final boolean homing = arguments.get(argIndex++).visit(BooleanJassValueVisitor.getInstance());
-						final CodeJassValue onLaunchAction = nullable(arguments, argIndex++,
-								CodeJassValueVisitor.getInstance());
-						final CodeJassValue onPreHitsAction = nullable(arguments, argIndex++,
-								CodeJassValueVisitor.getInstance());
-						final TriggerBooleanExpression canHitTarget = nullable(arguments, argIndex++,
-								ObjectJassValueVisitor.getInstance());
-						final CodeJassValue onHitAction = nullable(arguments, argIndex++,
-								CodeJassValueVisitor.getInstance());
-						final int maxHits = arguments.get(9).visit(IntegerJassValueVisitor.getInstance());
-						final int hitsPerTarget = arguments.get(argIndex++)
-								.visit(IntegerJassValueVisitor.getInstance());
-						final float startingRadius = arguments.get(argIndex++).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final float endingRadius = arguments.get(argIndex++).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final float collisionInterval = arguments.get(argIndex++)
-								.visit(RealJassValueVisitor.getInstance()).floatValue();
-						final boolean provideCounts = arguments.get(argIndex++)
-								.visit(BooleanJassValueVisitor.getInstance());
-
-						final War3ID projectileId = new War3ID(projectileRawcode);
-
-						final ABCollisionProjectileListener listener = new ABCollisionProjectileListener(
-								ABActionJass.wrap(onLaunchAction), ABActionJass.wrap(onPreHitsAction),
-								ABConditionJass.wrap(canHitTarget), ABActionJass.wrap(onHitAction), casterUnit,
-								localStore, castId);
-
-						final CProjectile proj = this.simulation.createCollisionProjectile(sourceUnit, projectileId,
-								sourceLocation.getX(), sourceLocation.getY(), (float) sourceUnit.angleTo(target), speed,
-								homing, target, maxHits, hitsPerTarget, startingRadius, endingRadius, collisionInterval,
-								listener, provideCounts);
-						return new HandleJassValue(projectileType, proj);
-					});
+					new JassNative302_CreateUnitTargetedCollisionProjectile(projectileType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateUnitTargetedProjectile",
-					(arguments, globalScope, triggerScope) -> {
-						int argIndex = 0;
-						final CUnit casterUnit = nullable(arguments, argIndex++, ObjectJassValueVisitor.getInstance());
-						final Map<String, Object> localStore = nullable(arguments, argIndex++,
-								ObjectJassValueVisitor.getInstance());
-						final int castId = arguments.get(argIndex++).visit(IntegerJassValueVisitor.getInstance());
-
-						final CUnit sourceUnit = nullable(arguments, argIndex++, ObjectJassValueVisitor.getInstance());
-						final AbilityPointTarget sourceLocation = nullable(arguments, argIndex++,
-								ObjectJassValueVisitor.getInstance());
-						final CUnit targetUnit = nullable(arguments, argIndex++, ObjectJassValueVisitor.getInstance());
-						final int projectileRawcode = arguments.get(argIndex++)
-								.visit(IntegerJassValueVisitor.getInstance());
-						final float speed = arguments.get(argIndex++).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final boolean homing = arguments.get(argIndex++).visit(BooleanJassValueVisitor.getInstance());
-						final CodeJassValue onLaunchAction = nullable(arguments, argIndex++,
-								CodeJassValueVisitor.getInstance());
-						final CodeJassValue onHitAction = nullable(arguments, argIndex++,
-								CodeJassValueVisitor.getInstance());
-
-						final War3ID projectileId = new War3ID(projectileRawcode);
-
-						final ABProjectileListener listener = new ABProjectileListener(
-								ABActionJass.wrap(onLaunchAction), ABActionJass.wrap(onHitAction), casterUnit,
-								localStore, castId);
-
-						final CProjectile proj = this.simulation.createProjectile(sourceUnit, projectileId,
-								sourceLocation.getX(), sourceLocation.getY(), (float) sourceUnit.angleTo(targetUnit),
-								speed, homing, targetUnit, listener);
-						return new HandleJassValue(projectileType, proj);
-					});
+					new JassNative301_CreateUnitTargetedProjectile(projectileType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetAttackProjectileDamage",
-					(arguments, globalScope, triggerScope) -> {
-						final CProjectile projectile = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final float damage = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-
-						if (projectile instanceof CAttackProjectile) {
-							((CAttackProjectile) projectile).setDamage(damage);
-						}
-
-						return null;
-					});
+					new JassNative300_SetAttackProjectileDamage());
 			jassProgramVisitor.getJassNativeManager().createNative("SetProjectileDone",
-					(arguments, globalScope, triggerScope) -> {
-						final CProjectile projectile = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final boolean done = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-
-						projectile.setDone(done);
-						return null;
-					});
+					new JassNative299_SetProjectileDone());
 			jassProgramVisitor.getJassNativeManager().createNative("SetProjectileReflected",
-					(arguments, globalScope, triggerScope) -> {
-						final CProjectile projectile = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final boolean reflected = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-
-						projectile.setReflected(reflected);
-						return null;
-					});
+					new JassNative298_SetProjectileReflected());
 			jassProgramVisitor.getJassNativeManager().createNative("SetProjectileTargetUnit",
-					(arguments, globalScope, triggerScope) -> {
-						final CProjectile projectile = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final CUnit target = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-
-						projectile.setTarget(target);
-						return null;
-					});
+					new JassNative297_SetProjectileTargetUnit());
 			jassProgramVisitor.getJassNativeManager().createNative("SetProjectileTargetLoc",
-					(arguments, globalScope, triggerScope) -> {
-						final CProjectile projectile = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final AbilityPointTarget target = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-
-						projectile.setTarget(new AbilityPointTarget(target.x, target.y));
-						return null;
-					});
+					new JassNative296_SetProjectileTargetLoc());
 			jassProgramVisitor.getJassNativeManager().createNative("IsProjectileReflected",
-					(arguments, globalScope, triggerScope) -> {
-						final CProjectile projectile = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-
-						return BooleanJassValue.of(projectile.isReflected());
-					});
+					new JassNative295_IsProjectileReflected());
 			jassProgramVisitor.getJassNativeManager().createNative("GetProjectileX",
-					(arguments, globalScope, triggerScope) -> {
-						final CProjectile projectile = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-
-						return RealJassValue.of(projectile.getX());
-					});
+					new JassNative294_GetProjectileX());
 			jassProgramVisitor.getJassNativeManager().createNative("GetProjectileY",
-					(arguments, globalScope, triggerScope) -> {
-						final CProjectile projectile = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-
-						return RealJassValue.of(projectile.getY());
-					});
+					new JassNative293_GetProjectileY());
 			jassProgramVisitor.getJassNativeManager().createNative("GetProjectileSource",
-					(arguments, globalScope, triggerScope) -> {
-						final CProjectile projectile = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-
-						return new HandleJassValue(unitType, projectile.getSource());
-					});
+					new JassNative292_GetProjectileSource(unitType));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateJassProjectile",
-					(arguments, globalScope, triggerScope) -> {
-						int argIndex = 0;
-						final CUnit casterUnit = nullable(arguments, argIndex++, ObjectJassValueVisitor.getInstance());
-
-						final int projectileRawcode = arguments.get(argIndex++)
-								.visit(IntegerJassValueVisitor.getInstance());
-
-						final float launchX = arguments.get(argIndex++).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final float launchY = arguments.get(argIndex++).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final float launchFacing = arguments.get(argIndex++).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final float speed = arguments.get(argIndex++).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final boolean homing = arguments.get(argIndex++).visit(BooleanJassValueVisitor.getInstance());
-
-						final AbilityTarget target = nullable(arguments, argIndex++,
-								ObjectJassValueVisitor.getInstance());
-
-						final CProjectile proj = this.simulation.createProjectile(casterUnit,
-								new War3ID(projectileRawcode), launchX, launchY, launchFacing, speed, homing, target);
-
-						return new HandleJassValue(projectileType, proj);
-					});
+					new JassNative291_CreateJassProjectile(projectileType, CommonEnvironment.this));
 			projectileType.setConstructorNative(new HandleJassTypeConstructor("CreateJassProjectile"));
 			projectileType.setDestructorNative(new HandleJassTypeConstructor("SetProjectileDone"));
 
 			// buff api
 			jassProgramVisitor.getJassNativeManager().createNative("AddUnitNonStackingDisplayBuff",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final String stackingKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final CBuff buff = arguments.get(2).visit(ObjectJassValueVisitor.getInstance());
-						unit.addNonStackingDisplayBuff(this.simulation, stackingKey, buff);
-						return null;
-					});
+					new JassNative290_AddUnitNonStackingDisplayBuff(CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("RemoveUnitNonStackingDisplayBuff",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final String stackingKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final CBuff buff = arguments.get(2).visit(ObjectJassValueVisitor.getInstance());
-						unit.removeNonStackingDisplayBuff(this.simulation, stackingKey, buff);
-						return null;
-					});
+					new JassNative289_RemoveUnitNonStackingDisplayBuff(CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("CreatePassiveBuff",
-					(arguments, globalScope, triggerScope) -> {
-						final int buffRawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final boolean showIcon = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						final CodeJassValue onAddAction = nullable(arguments, 2, CodeJassValueVisitor.getInstance());
-						final CodeJassValue onRemoveAction = nullable(arguments, 3, CodeJassValueVisitor.getInstance());
-						final CEffectType artType = nullable(arguments, 4, ObjectJassValueVisitor.getInstance());
-						final boolean showFx = arguments.get(5).visit(BooleanJassValueVisitor.getInstance());
-						final boolean playSfx = arguments.get(6).visit(BooleanJassValueVisitor.getInstance());
-						final Map<String, Object> localStore = nullable(arguments, 7,
-								ObjectJassValueVisitor.getInstance());
-						final int castId = arguments.get(8).visit(IntegerJassValueVisitor.getInstance());
-
-						final ABPermanentPassiveBuff ability = new ABPermanentPassiveBuff(
-								CommonEnvironment.this.simulation.getHandleIdAllocator().createId(),
-								new War3ID(buffRawcode), localStore, ABActionJass.wrap(onAddAction),
-								ABActionJass.wrap(onRemoveAction), showIcon, castId);
-						if (artType != null) {
-							ability.setArtType(artType);
-						}
-						ability.setShowFx(showFx);
-						ability.setPlaySfx(playSfx);
-
-						return new HandleJassValue(buffType, ability);
-					});
+					new JassNative288_CreatePassiveBuff(buffType, CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("CreateTargetingBuff",
-					(arguments, globalScope, triggerScope) -> {
-						final int buffRawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-
-						final CBuff ability = new ABTargetingBuff(
-								CommonEnvironment.this.simulation.getHandleIdAllocator().createId(),
-								new War3ID(buffRawcode));
-
-						return new HandleJassValue(buffType, ability);
-					});
+					new JassNative287_CreateTargetingBuff(buffType, CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("CreateTimedArtBuff",
-					(arguments, globalScope, triggerScope) -> {
-						final int buffRawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final float duration = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final boolean showIcon = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						final CEffectType artType = nullable(arguments, 3, ObjectJassValueVisitor.getInstance());
-
-						final ABTimedArtBuff ability = new ABTimedArtBuff(
-								this.simulation.getHandleIdAllocator().createId(), new War3ID(buffRawcode), duration,
-								showIcon);
-						if (artType != null) {
-							ability.setArtType(artType);
-						}
-
-						return new HandleJassValue(buffType, ability);
-					});
+					new JassNative286_CreateTimedArtBuff(buffType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateTimedBuff",
-					(arguments, globalScope, triggerScope) -> {
-						final int buffRawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final float duration = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final boolean showTimedLifeBar = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						final CodeJassValue onAddAction = nullable(arguments, 3, CodeJassValueVisitor.getInstance());
-						final CodeJassValue onRemoveAction = nullable(arguments, 4, CodeJassValueVisitor.getInstance());
-						final CodeJassValue onExpireAction = nullable(arguments, 5, CodeJassValueVisitor.getInstance());
-						final boolean showIcon = arguments.get(6).visit(BooleanJassValueVisitor.getInstance());
-						final CEffectType artType = nullable(arguments, 7, ObjectJassValueVisitor.getInstance());
-						final Map<String, Object> localStore = nullable(arguments, 8,
-								ObjectJassValueVisitor.getInstance());
-						final int castId = arguments.get(9).visit(IntegerJassValueVisitor.getInstance());
-
-						final ABTimedBuff ability = new ABTimedBuff(this.simulation.getHandleIdAllocator().createId(),
-								new War3ID(buffRawcode), duration, showTimedLifeBar, localStore,
-								ABActionJass.wrap(onAddAction), ABActionJass.wrap(onRemoveAction),
-								ABActionJass.wrap(onExpireAction), showIcon, castId);
-						ability.setArtType(artType);
-
-						return new HandleJassValue(buffType, ability);
-					});
+					new JassNative285_CreateTimedBuff(buffType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateTimedLifeBuff",
-					(arguments, globalScope, triggerScope) -> {
-						final int buffRawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final float duration = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final boolean explode = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-
-						final CBuffTimedLife ability = new CBuffTimedLife(
-								this.simulation.getHandleIdAllocator().createId(), new War3ID(buffRawcode), duration,
-								explode);
-
-						return new HandleJassValue(buffType, ability);
-					});
+					new JassNative284_CreateTimedLifeBuff(buffType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateTimedTargetingBuff",
-					(arguments, globalScope, triggerScope) -> {
-						final int buffRawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final float duration = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-
-						final CBuff ability = new ABTimedTargetingBuff(
-								this.simulation.getHandleIdAllocator().createId(), new War3ID(buffRawcode), duration);
-
-						return new HandleJassValue(buffType, ability);
-					});
+					new JassNative283_CreateTimedTargetingBuff(buffType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateTimedTickingBuff",
-					(arguments, globalScope, triggerScope) -> {
-						final int buffRawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final float duration = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final boolean showTimedLifeBar = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						final CodeJassValue onAddAction = nullable(arguments, 3, CodeJassValueVisitor.getInstance());
-						final CodeJassValue onRemoveAction = nullable(arguments, 4, CodeJassValueVisitor.getInstance());
-						final CodeJassValue onExpireAction = nullable(arguments, 5, CodeJassValueVisitor.getInstance());
-						final CodeJassValue onTickAction = nullable(arguments, 6, CodeJassValueVisitor.getInstance());
-						final boolean showIcon = arguments.get(7).visit(BooleanJassValueVisitor.getInstance());
-						final CEffectType artType = nullable(arguments, 8, ObjectJassValueVisitor.getInstance());
-						final Map<String, Object> localStore = nullable(arguments, 9,
-								ObjectJassValueVisitor.getInstance());
-						final int castId = arguments.get(10).visit(IntegerJassValueVisitor.getInstance());
-
-						final ABTimedTickingBuff ability = new ABTimedTickingBuff(
-								this.simulation.getHandleIdAllocator().createId(), new War3ID(buffRawcode), duration,
-								showTimedLifeBar, localStore, ABActionJass.wrap(onAddAction),
-								ABActionJass.wrap(onRemoveAction), ABActionJass.wrap(onExpireAction),
-								ABActionJass.wrap(onTickAction), showIcon, castId);
-						ability.setArtType(artType);
-
-						return new HandleJassValue(buffType, ability);
-					});
+					new JassNative282_CreateTimedTickingBuff(buffType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateTimedTickingPausedBuff",
-					(arguments, globalScope, triggerScope) -> {
-						final int buffRawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final float duration = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final boolean showTimedLifeBar = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						final CodeJassValue onAddAction = nullable(arguments, 3, CodeJassValueVisitor.getInstance());
-						final CodeJassValue onRemoveAction = nullable(arguments, 4, CodeJassValueVisitor.getInstance());
-						final CodeJassValue onExpireAction = nullable(arguments, 5, CodeJassValueVisitor.getInstance());
-						final CodeJassValue onTickAction = nullable(arguments, 6, CodeJassValueVisitor.getInstance());
-						final boolean showIcon = arguments.get(7).visit(BooleanJassValueVisitor.getInstance());
-						final CEffectType artType = nullable(arguments, 8, ObjectJassValueVisitor.getInstance());
-						final Map<String, Object> localStore = nullable(arguments, 9,
-								ObjectJassValueVisitor.getInstance());
-						final int castId = arguments.get(10).visit(IntegerJassValueVisitor.getInstance());
-
-						final ABTimedTickingPausedBuff ability = new ABTimedTickingPausedBuff(
-								this.simulation.getHandleIdAllocator().createId(), new War3ID(buffRawcode), duration,
-								showTimedLifeBar, localStore, ABActionJass.wrap(onAddAction),
-								ABActionJass.wrap(onRemoveAction), ABActionJass.wrap(onExpireAction),
-								ABActionJass.wrap(onTickAction), showIcon, castId);
-						ability.setArtType(artType);
-
-						return new HandleJassValue(buffType, ability);
-					});
+					new JassNative281_CreateTimedTickingPausedBuff(buffType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateTimedTickingPostDeathBuff",
-					(arguments, globalScope, triggerScope) -> {
-						final int buffRawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final float duration = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final boolean showTimedLifeBar = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						final CodeJassValue onAddAction = nullable(arguments, 3, CodeJassValueVisitor.getInstance());
-						final CodeJassValue onRemoveAction = nullable(arguments, 4, CodeJassValueVisitor.getInstance());
-						final CodeJassValue onExpireAction = nullable(arguments, 5, CodeJassValueVisitor.getInstance());
-						final CodeJassValue onTickAction = nullable(arguments, 6, CodeJassValueVisitor.getInstance());
-						final boolean showIcon = arguments.get(7).visit(BooleanJassValueVisitor.getInstance());
-						final CEffectType artType = nullable(arguments, 8, ObjectJassValueVisitor.getInstance());
-						final Map<String, Object> localStore = nullable(arguments, 9,
-								ObjectJassValueVisitor.getInstance());
-						final int castId = arguments.get(10).visit(IntegerJassValueVisitor.getInstance());
-
-						final ABTimedTickingPostDeathBuff ability = new ABTimedTickingPostDeathBuff(
-								this.simulation.getHandleIdAllocator().createId(), new War3ID(buffRawcode), duration,
-								showTimedLifeBar, localStore, ABActionJass.wrap(onAddAction),
-								ABActionJass.wrap(onRemoveAction), ABActionJass.wrap(onExpireAction),
-								ABActionJass.wrap(onTickAction), showIcon, castId);
-						ability.setArtType(artType);
-
-						return new HandleJassValue(buffType, ability);
-					});
+					new JassNative280_CreateTimedTickingPostDeathBuff(buffType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateStunBuff",
-					(arguments, globalScope, triggerScope) -> {
-						final int buffRawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final float duration = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-
-						final CBuffStun ability = new CBuffStun(this.simulation.getHandleIdAllocator().createId(),
-								new War3ID(buffRawcode), duration);
-						return new HandleJassValue(buffType, ability);
-					});
+					new JassNative279_CreateStunBuff(buffType, CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("AddDestructableBuff",
-					(arguments, globalScope, triggerScope) -> {
-						final CDestructable unit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CDestructableBuff buff = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						unit.add(this.simulation, buff);
-						return null;
-					});
+					new JassNative278_AddDestructableBuff(CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("RemoveDestructableBuff",
-					(arguments, globalScope, triggerScope) -> {
-						final CDestructable unit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final CDestructableBuff buff = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						unit.remove(this.simulation, buff);
-						return null;
-					});
+					new JassNative277_RemoveDestructableBuff(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateDestructableBuff",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit casterUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final int buffRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final int level = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						final Map<String, Object> localStore = nullable(arguments, 3,
-								ObjectJassValueVisitor.getInstance());
-						final CodeJassValue onAddAction = nullable(arguments, 4, CodeJassValueVisitor.getInstance());
-						final CodeJassValue onRemoveAction = nullable(arguments, 5, CodeJassValueVisitor.getInstance());
-						final CodeJassValue onDeathAction = nullable(arguments, 6, CodeJassValueVisitor.getInstance());
-						final int castId = arguments.get(7).visit(IntegerJassValueVisitor.getInstance());
-
-						final CDestructableBuff ability = new ABDestructableBuff(
-								this.simulation.getHandleIdAllocator().createId(), new War3ID(buffRawcode), level,
-								localStore, ABActionJass.wrap(onAddAction), ABActionJass.wrap(onRemoveAction),
-								ABActionJass.wrap(onDeathAction), castId, casterUnit);
-
-						return new HandleJassValue(destructablebuffType, ability);
-					});
+					new JassNative276_CreateDestructableBuff(destructablebuffType, CommonEnvironment.this));
 
 			// abtimeofdayeventType
 			jassProgramVisitor.getJassNativeManager().createNative("CreateABTimeOfDayEvent",
-					(arguments, globalScope, triggerScope) -> {
-						final CodeJassValue actions = nullable(arguments, 0, CodeJassValueVisitor.getInstance());
-						final float startTime = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final float endTime = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final String equalityId = nullable(arguments, 3, StringJassValueVisitor.getInstance());
-						final CUnit casterUnit = nullable(arguments, 4, ObjectJassValueVisitor.getInstance());
-						final Map<String, Object> localStore = nullable(arguments, 5,
-								ObjectJassValueVisitor.getInstance());
-						final int castId = arguments.get(6).visit(IntegerJassValueVisitor.getInstance());
-
-						final ABTimeOfDayEvent abTimeOfDayEvent = new ABTimeOfDayEvent(this.simulation, casterUnit,
-								localStore, castId, ABActionJass.wrap(actions), startTime, endTime, equalityId);
-
-						return new HandleJassValue(abtimeofdayeventType, abTimeOfDayEvent);
-					});
+					new JassNative275_CreateABTimeOfDayEvent(abtimeofdayeventType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("RegisterABTimeOfDayEvent",
-					(arguments, globalScope, triggerScope) -> {
-						final ABTimeOfDayEvent event = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (event != null) {
-							this.simulation.registerTimeOfDayEvent(event);
-						}
-						return null;
-					});
+					new JassNative274_RegisterABTimeOfDayEvent(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("RegisterABTimeOfDayEvent",
-					(arguments, globalScope, triggerScope) -> {
-						final ABTimeOfDayEvent event = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (event != null) {
-							if (!this.simulation.isTimeOfDayEventRegistered(event)) {
-								this.simulation.registerTimeOfDayEvent(event);
-							}
-						}
-						return null;
-					});
+					new JassNative273_RegisterABTimeOfDayEvent(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("UnregisterABTimeOfDayEvent",
-					(arguments, globalScope, triggerScope) -> {
-						final ABTimeOfDayEvent event = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (event != null) {
-							this.simulation.unregisterTimeOfDayEvent(event);
-						}
-						return null;
-					});
+					new JassNative272_UnregisterABTimeOfDayEvent(CommonEnvironment.this));
 
 			// AB floating text
 			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagCentered",
-					(arguments, globalScope, triggerScope) -> {
-						final TextTag textTag = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						if (textTag != null) {
-							textTag.setCentered(flag);
-						}
-						return null;
-					});
+					new JassNative271_SetTextTagCentered());
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertTextTagConfigType",
-					(arguments, globalScope, triggerScope) -> {
-						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(texttagconfigtypeType, TextTagConfigType.VALUES[i]);
-					});
+					new JassNative270_ConvertTextTagConfigType(texttagconfigtypeType));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateTextTagFromConfig",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit sourceUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						TextTagConfigType configType = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						String textValue = nullable(arguments, 2, StringJassValueVisitor.getInstance());
-
-						if (sourceUnit != null) {
-							if (configType == null) {
-								configType = TextTagConfigType.GOLD;
-							}
-							if (textValue == null) {
-								textValue = "(null)";
-							}
-							return new HandleJassValue(texttagType, CommonEnvironment.this.simulation
-									.spawnTextTag(sourceUnit, sourceUnit.getPlayerIndex(), configType, textValue));
-						}
-						return texttagType.getNullValue();
-
-					});
+					new JassNative269_CreateTextTagFromConfig(texttagType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateIntTextTagFromConfig",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit sourceUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						TextTagConfigType configType = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						final int intValue = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-
-						if (sourceUnit != null) {
-							if (configType == null) {
-								configType = TextTagConfigType.GOLD;
-							}
-							return new HandleJassValue(texttagType, CommonEnvironment.this.simulation
-									.spawnTextTag(sourceUnit, sourceUnit.getPlayerIndex(), configType, intValue));
-						}
-						return texttagType.getNullValue();
-
-					});
+					new JassNative268_CreateIntTextTagFromConfig(texttagType, CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("SetFalseTimeOfDay",
-					(arguments, globalScope, triggerScope) -> {
-						final int hour = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						final int minute = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						final float duration = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-
-						this.simulation.addFalseTimeOfDay(hour, minute, duration);
-						return null;
-					});
+					new JassNative267_SetFalseTimeOfDay(CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("GetGameTurnTick",
-					(arguments, globalScope, triggerScope) -> {
-						return IntegerJassValue.of(this.simulation.getGameTurnTick());
-					});
+					new JassNative266_GetGameTurnTick(CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("GetSimulationStepTime",
-					(arguments, globalScope, triggerScope) -> {
-						return RealJassValue.of(WarsmashConstants.SIMULATION_STEP_TIME);
-					});
+					new JassNative265_GetSimulationStepTime());
 
 			// SLK and game objects
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertWorldEditorDataType",
-					(arguments, globalScope, triggerScope) -> {
-						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(worldeditordatatypeType, WorldEditorDataType.VALUES[i]);
-					});
+					new JassNative264_ConvertWorldEditorDataType(worldeditordatatypeType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetGameObjectById",
-					(arguments, globalScope, triggerScope) -> {
-						final WorldEditorDataType dataType = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final int rawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(gameobjectType,
-								war3MapViewer.getAllObjectData().getDataByType(dataType).get(new War3ID(rawcode)));
-					});
+					new JassNative263_GetGameObjectById(gameobjectType, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("GetGameObjectFieldAsString",
-					(arguments, globalScope, triggerScope) -> {
-						final GameObject gameObject = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final String key = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final int index = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						if (gameObject != null) {
-							return new StringJassValue(gameObject.getFieldAsString(key, index));
-						}
-						return JassType.STRING.getNullValue();
-					});
+					new JassNative262_GetGameObjectFieldAsString());
 			jassProgramVisitor.getJassNativeManager().createNative("GetGameObjectFieldAsInteger",
-					(arguments, globalScope, triggerScope) -> {
-						final GameObject gameObject = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final String key = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final int index = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						if (gameObject != null) {
-							return IntegerJassValue.of(gameObject.getFieldAsInteger(key, index));
-						}
-						return JassType.INTEGER.getNullValue();
-					});
+					new JassNative261_GetGameObjectFieldAsInteger());
 			jassProgramVisitor.getJassNativeManager().createNative("GetGameObjectFieldAsReal",
-					(arguments, globalScope, triggerScope) -> {
-						final GameObject gameObject = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final String key = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final int index = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						if (gameObject != null) {
-							return RealJassValue.of(gameObject.getFieldAsFloat(key, index));
-						}
-						return JassType.REAL.getNullValue();
-					});
+					new JassNative260_GetGameObjectFieldAsReal());
 			jassProgramVisitor.getJassNativeManager().createNative("GetGameObjectFieldAsBoolean",
-					(arguments, globalScope, triggerScope) -> {
-						final GameObject gameObject = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final String key = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final int index = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						if (gameObject != null) {
-							return BooleanJassValue.of(gameObject.getFieldAsBoolean(key, index));
-						}
-						return JassType.BOOLEAN.getNullValue();
-					});
+					new JassNative259_GetGameObjectFieldAsBoolean());
 			jassProgramVisitor.getJassNativeManager().createNative("GetGameObjectFieldAsID",
-					(arguments, globalScope, triggerScope) -> {
-						final GameObject gameObject = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final String key = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final int index = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						if (gameObject != null) {
-							return IntegerJassValue
-									.of(War3ID.fromString(gameObject.getFieldAsString(key, index)).getValue());
-						}
-						return JassType.INTEGER.getNullValue();
-					});
+					new JassNative258_GetGameObjectFieldAsID());
 			jassProgramVisitor.getJassNativeManager().createNative("GetGameObjectFieldAsStringList",
-					(arguments, globalScope, triggerScope) -> {
-						final GameObject gameObject = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final String key = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						if (gameObject != null) {
-							final List<String> javaValueList = gameObject.getFieldAsList(key);
-							if (javaValueList != null) {
-								final StringList stringList = new StringList(
-										this.simulation.getHandleIdAllocator().createId(), javaValueList);
-								return new HandleJassValue(stringlistType, stringList);
-							}
-						}
-						return stringlistType.getNullValue();
-					});
+					new JassNative257_GetGameObjectFieldAsStringList(stringlistType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetGameObjectField",
-					(arguments, globalScope, triggerScope) -> {
-						final GameObject gameObject = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final String key = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						if (gameObject != null) {
-							return new StringJassValue(gameObject.getField(key));
-						}
-						return JassType.STRING.getNullValue();
-					});
+					new JassNative256_GetGameObjectField());
 			jassProgramVisitor.getJassNativeManager().createNative("ParseTargetTypes",
-					(arguments, globalScope, triggerScope) -> {
-						final StringList stringList = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (stringList != null) {
-							return new HandleJassValue(targettypesType,
-									CTargetType.parseTargetTypeSet(stringList.asJavaValue()));
-						}
-						return targettypesType.getNullValue();
-					});
+					new JassNative255_ParseTargetTypes(targettypesType));
 			jassProgramVisitor.getJassNativeManager().createNative("ParseTargetType",
-					(arguments, globalScope, triggerScope) -> {
-						final String key = nullable(arguments, 0, StringJassValueVisitor.getInstance());
-						if (key != null) {
-							return new HandleJassValue(targettypeType, CTargetType.parseTargetType(key));
-						}
-						return targettypeType.getNullValue();
-					});
+					new JassNative254_ParseTargetType(targettypeType));
 
 			// unit api
 			jassProgramVisitor.getJassNativeManager().createNative("CheckUnitForAbilityEffectReaction",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final CUnit casterUnit = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						final CAbility ability = nullable(arguments, 2, ObjectJassValueVisitor.getInstance());
-						if (targetUnit != null) {
-							return BooleanJassValue
-									.of(targetUnit.checkForAbilityEffectReaction(this.simulation, casterUnit, ability));
-						}
-						return JassType.BOOLEAN.getNullValue();
-					});
+					new JassNative253_CheckUnitForAbilityEffectReaction(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CheckUnitForAbilityProjReaction",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final CUnit casterUnit = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						final CProjectile projectile = nullable(arguments, 2, ObjectJassValueVisitor.getInstance());
-						if (targetUnit != null) {
-							return BooleanJassValue.of(
-									targetUnit.checkForAbilityProjReaction(this.simulation, casterUnit, projectile));
-						}
-						return JassType.BOOLEAN.getNullValue();
-					});
+					new JassNative252_CheckUnitForAbilityProjReaction(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("IsUnitValidTarget",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final CUnit casterUnit = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						final List<CAbilityTypeAbilityBuilderLevelData> levelData = nullable(arguments, 2,
-								ObjectJassValueVisitor.getInstance());
-						final int level = arguments.get(3).visit(IntegerJassValueVisitor.getInstance());
-						final boolean targetedEffect = arguments.get(4).visit(BooleanJassValueVisitor.getInstance());
-						if (targetUnit != null) {
-
-							final EnumSet<CTargetType> targetsAllowed = levelData.get(level).getTargetsAllowed();
-							if (targetsAllowed.isEmpty()) {
-								return BooleanJassValue.TRUE;
-							}
-
-							return BooleanJassValue.of(targetUnit.canBeTargetedBy(this.simulation, casterUnit,
-									targetedEffect, targetsAllowed,
-									BooleanAbilityTargetCheckReceiver.<CWidget>getInstance().reset()));
-						}
-						return JassType.BOOLEAN.getNullValue();
-					});
+					new JassNative251_IsUnitValidTarget(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitTargetError",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final CUnit casterUnit = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						final EnumSet<CTargetType> targetsAllowed = nullable(arguments, 2,
-								ObjectJassValueVisitor.getInstance());
-						final boolean targetedEffect = arguments.get(3).visit(BooleanJassValueVisitor.getInstance());
-						if (targetUnit != null) {
-							if (targetsAllowed == null) {
-								return JassType.STRING.getNullValue();
-							}
-							final ExternStringMsgTargetCheckReceiver<CWidget> externStringMsgReceiver = ExternStringMsgTargetCheckReceiver
-									.<CWidget>getInstance().reset();
-							targetUnit.canBeTargetedBy(this.simulation, casterUnit, targetedEffect, targetsAllowed,
-									externStringMsgReceiver);
-							return StringJassValue.of(externStringMsgReceiver.getExternStringKey());
-						}
-						return JassType.STRING.getNullValue();
-					});
+					new JassNative250_GetUnitTargetError(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("IsValidTarget",
-					(arguments, globalScope, triggerScope) -> {
-						final CWidget targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final CUnit casterUnit = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						final List<CAbilityTypeAbilityBuilderLevelData> levelData = nullable(arguments, 2,
-								ObjectJassValueVisitor.getInstance());
-						final int level = arguments.get(3).visit(IntegerJassValueVisitor.getInstance());
-						if (targetUnit != null) {
-
-							final EnumSet<CTargetType> targetsAllowed = levelData.get(level).getTargetsAllowed();
-							if (targetsAllowed.isEmpty()) {
-								return BooleanJassValue.TRUE;
-							}
-
-							return BooleanJassValue.of(targetUnit.canBeTargetedBy(this.simulation, casterUnit,
-									targetsAllowed, BooleanAbilityTargetCheckReceiver.<CWidget>getInstance().reset()));
-						}
-						return JassType.BOOLEAN.getNullValue();
-					});
+					new JassNative249_IsValidTarget(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetTargetError",
-					(arguments, globalScope, triggerScope) -> {
-						final CWidget targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final CUnit casterUnit = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						final EnumSet<CTargetType> targetsAllowed = nullable(arguments, 2,
-								ObjectJassValueVisitor.getInstance());
-						if (targetUnit != null) {
-							if (targetsAllowed == null) {
-								return JassType.STRING.getNullValue();
-							}
-
-							final ExternStringMsgTargetCheckReceiver<CWidget> externStringMsgReceiver = ExternStringMsgTargetCheckReceiver
-									.<CWidget>getInstance().reset();
-							targetUnit.canBeTargetedBy(this.simulation, casterUnit, targetsAllowed,
-									externStringMsgReceiver);
-							return StringJassValue.of(externStringMsgReceiver.getExternStringKey());
-						}
-						return JassType.STRING.getNullValue();
-					});
+					new JassNative248_GetTargetError(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("UnitAddDefenseBonus",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final Double defenseAmount = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-						if (targetUnit != null) {
-							targetUnit.setTemporaryDefenseBonus(
-									targetUnit.getTemporaryDefenseBonus() + defenseAmount.floatValue());
-						}
-						return null;
-					});
+					new JassNative247_UnitAddDefenseBonus());
 			jassProgramVisitor.getJassNativeManager().createNative("UnitSetTemporaryDefenseBonus",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final Double defenseAmount = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-						if (targetUnit != null) {
-							targetUnit.setTemporaryDefenseBonus(defenseAmount.floatValue());
-						}
-						return null;
-					});
+					new JassNative246_UnitSetTemporaryDefenseBonus());
 			jassProgramVisitor.getJassNativeManager().createNative("UnitGetTemporaryDefenseBonus",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						return RealJassValue.of(targetUnit.getTemporaryDefenseBonus());
-					});
-			final JassFunction getUnitArmor = (arguments, globalScope, triggerScope) -> {
-				final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-				return RealJassValue.of(targetUnit.getDefense());
-			};
+					new JassNative245_UnitGetTemporaryDefenseBonus());
+			final JassFunction getUnitArmor = new JassNative244_UnitGetTemporaryDefenseBonus();
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitDefense", getUnitArmor);
 			jassProgramVisitor.getJassNativeManager().createNative("BlzGetUnitArmor", getUnitArmor);
 
 			jassProgramVisitor.getJassNativeManager().createNative("HealUnit",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final float amount = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						if (targetUnit != null) {
-							targetUnit.heal(this.simulation, amount);
-						}
-						return null;
-					});
+					new JassNative243_HealUnit(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("DoStopOrder",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (targetUnit != null) {
-							targetUnit.performDefaultBehavior(this.simulation);
-						}
-						return null;
-					});
+					new JassNative242_DoStopOrder(CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("UnitInstantReturnResources",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (targetUnit != null) {
-							final CAbilityHarvest harv = targetUnit.getFirstAbilityOfType(CAbilityHarvest.class);
-							if ((harv != null) && (harv.getCarriedResourceType() != null)
-									&& (harv.getCarriedResourceAmount() > 0)) {
-								final CPlayer pl = this.simulation.getPlayer(targetUnit.getPlayerIndex());
-																{
-									final Object _sw14 = harv.getCarriedResourceType();
-										if ((((Enum<?>) _sw14).name().equals("FOOD"))) {
-
-																				// This might be a bad idea? Not sure it will ever matter
-																				pl.setFoodCap(Math.min(pl.getFoodCap() + harv.getCarriedResourceAmount(),
-																						pl.getFoodCapCeiling()));
-																				this.simulation.unitGainResourceEvent(targetUnit, pl.getId(),
-																						harv.getCarriedResourceType(), harv.getCarriedResourceAmount());
-																				harv.setCarriedResources(ResourceType.FOOD, 0);
-
-
-										}
-										else if ((((Enum<?>) _sw14).name().equals("GOLD"))) {
-
-																				pl.addGold(harv.getCarriedResourceAmount());
-																				this.simulation.unitGainResourceEvent(targetUnit, pl.getId(),
-																						harv.getCarriedResourceType(), harv.getCarriedResourceAmount());
-																				harv.setCarriedResources(ResourceType.GOLD, 0);
-
-
-										}
-										else if ((((Enum<?>) _sw14).name().equals("LUMBER"))) {
-
-																				pl.addLumber(harv.getCarriedResourceAmount());
-																				this.simulation.unitGainResourceEvent(targetUnit, pl.getId(),
-																						harv.getCarriedResourceType(), harv.getCarriedResourceAmount());
-																				harv.setCarriedResources(ResourceType.LUMBER, 0);
-
-
-										}
-										else if ((((Enum<?>) _sw14).name().equals("MANA"))) {
-
-																				// ??
-
-
-										}
-										else {
-
-
-
-
-										}
-								}
-							}
-						}
-						return null;
-					});
+					new JassNative241_UnitInstantReturnResources(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetPreferredSelectionReplacement",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnitIsGoingToBeRemoved = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final CUnit whichUnitWeWantToSelect = nullable(arguments, 1,
-								ObjectJassValueVisitor.getInstance());
-						if (whichUnitIsGoingToBeRemoved != null) {
-							this.simulation.unitPreferredSelectionReplacement(whichUnitIsGoingToBeRemoved,
-									whichUnitWeWantToSelect);
-						}
-						return null;
-					});
+					new JassNative240_SetPreferredSelectionReplacement(CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("ResurrectUnit",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if ((targetUnit != null) && targetUnit.isDead()) {
-							targetUnit.resurrect(this.simulation);
-						}
-						return null;
-					});
+					new JassNative239_ResurrectUnit(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("UnitAlive",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (targetUnit != null) {
-							return BooleanJassValue.of(!targetUnit.isDead());
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative238_UnitAlive());
 			jassProgramVisitor.getJassNativeManager().createNative("WidgetAlive",
-					(arguments, globalScope, triggerScope) -> {
-						final CWidget targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (targetUnit != null) {
-							return BooleanJassValue.of(!targetUnit.isDead());
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative237_WidgetAlive());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitGoldCost",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (targetUnit != null) {
-							return IntegerJassValue.of(targetUnit.getUnitType().getGoldCost());
-						}
-						return IntegerJassValue.ZERO;
-					});
+					new JassNative236_GetUnitGoldCost());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitWoodCost",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (targetUnit != null) {
-							return IntegerJassValue.of(targetUnit.getUnitType().getLumberCost());
-						}
-						return IntegerJassValue.ZERO;
-					});
+					new JassNative235_GetUnitWoodCost());
 
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertResourceType",
-					(arguments, globalScope, triggerScope) -> {
-						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(resourcetypeType, ResourceType.VALUES[i]);
-					});
+					new JassNative234_ConvertResourceType(resourcetypeType));
 			jassProgramVisitor.getJassNativeManager().createNative("SendUnitBackToWork",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final ResourceType resourceType = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						if (targetUnit != null) {
-							return new HandleJassValue(resourcetypeType,
-									targetUnit.backToWork(this.simulation, resourceType));
-						}
-						return resourcetypeType.getNullValue();
-					});
+					new JassNative233_SendUnitBackToWork(resourcetypeType, CommonEnvironment.this));
 
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitMovementTypeNoCollision",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						if (targetUnit != null) {
-							targetUnit.setNoCollisionMovementType(flag);
-						}
-						return null;
-					});
+					new JassNative232_SetUnitMovementTypeNoCollision());
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitExplodeOnDeathBuffId",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final int buffId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						if (whichUnit != null) {
-							whichUnit.setExplodesOnDeathBuffId(new War3ID(buffId));
-						}
-						return null;
-					});
+					new JassNative231_SetUnitExplodeOnDeathBuffId());
 			jassProgramVisitor.getJassNativeManager().createNative("UnsetUnitExplodeOnDeathBuffId",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (whichUnit != null) {
-							whichUnit.setExplodesOnDeathBuffId(null);
-						}
-						return null;
-					});
+					new JassNative230_UnsetUnitExplodeOnDeathBuffId());
 			jassProgramVisitor.getJassNativeManager().createNative("StartSacrificingUnit",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit factory = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final CUnit toSacrifice = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						final int resultUnitId = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						factory.queueSacrificingUnit(this.simulation, new War3ID(resultUnitId), toSacrifice);
-						factory.notifyOrdersChanged();
-						return null;
-					});
+					new JassNative229_StartSacrificingUnit(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("StartTrainingUnit",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit factory = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final int resultUnitId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						factory.queueTrainingUnit(this.simulation, new War3ID(resultUnitId));
-						factory.notifyOrdersChanged();
-						return null;
-					});
+					new JassNative228_StartTrainingUnit(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("UnitLoopSpellSoundEffect",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit onUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final int abilityAliasRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						this.simulation.unitLoopSoundEffectEvent(onUnit, new War3ID(abilityAliasRawcode));
-						return null;
-					});
+					new JassNative227_UnitLoopSpellSoundEffect(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("UnitSpellSoundEffect",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit onUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final int abilityAliasRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						this.simulation.unitSoundEffectEvent(onUnit, new War3ID(abilityAliasRawcode));
-						return null;
-					});
+					new JassNative226_UnitSpellSoundEffect(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("UnitStopSpellSoundEffect",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit onUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final int abilityAliasRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						this.simulation.unitStopSoundEffectEvent(onUnit, new War3ID(abilityAliasRawcode));
-						return null;
-					});
+					new JassNative225_UnitStopSpellSoundEffect(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("IsUnitMovementDisabled",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						if (targetUnit != null) {
-							return BooleanJassValue.of(targetUnit.isMovementDisabled());
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative224_IsUnitMovementDisabled());
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitAnimationByTag",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final boolean force = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						final PrimaryTag animationName = nullable(arguments, 2, ObjectJassValueVisitor.getInstance());
-						final EnumSetHandle<SecondaryTag> secondaryAnimationTags = nullable(arguments, 3,
-								ObjectJassValueVisitor.getInstance());
-						final float speedRatio = arguments.get(4).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final boolean allowRarityVariations = arguments.get(5)
-								.visit(BooleanJassValueVisitor.getInstance());
-						whichUnit.getUnitAnimationListener().playAnimation(force, animationName,
-								secondaryAnimationTags.getEnumSet(), speedRatio, allowRarityVariations);
-						return null;
-					});
+					new JassNative223_SetUnitAnimationByTag());
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitAnimationByTagWithDuration",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final boolean force = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						final PrimaryTag animationName = nullable(arguments, 2, ObjectJassValueVisitor.getInstance());
-						final EnumSetHandle<SecondaryTag> secondaryAnimationTags = nullable(arguments, 3,
-								ObjectJassValueVisitor.getInstance());
-						final float duration = arguments.get(4).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final boolean allowRarityVariations = arguments.get(5)
-								.visit(BooleanJassValueVisitor.getInstance());
-						whichUnit.getUnitAnimationListener().playAnimationWithDuration(force, animationName,
-								secondaryAnimationTags.getEnumSet(), duration, allowRarityVariations);
-						return null;
-					});
+					new JassNative222_SetUnitAnimationByTagWithDuration());
 			jassProgramVisitor.getJassNativeManager().createNative("SetUnitAnimationToWalk",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final boolean force = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						final float currentMovementSpeed = arguments.get(2).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						final boolean allowRarityVariations = arguments.get(3)
-								.visit(BooleanJassValueVisitor.getInstance());
-						whichUnit.getUnitAnimationListener().playWalkAnimation(force, currentMovementSpeed,
-								allowRarityVariations);
-						return null;
-					});
+					new JassNative221_SetUnitAnimationToWalk());
 			jassProgramVisitor.getJassNativeManager().createNative("QueueUnitAnimationByTag",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final PrimaryTag animationName = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						final EnumSetHandle<SecondaryTag> secondaryAnimationTags = nullable(arguments, 2,
-								ObjectJassValueVisitor.getInstance());
-						final boolean allowRarityVariations = arguments.get(3)
-								.visit(BooleanJassValueVisitor.getInstance());
-						whichUnit.getUnitAnimationListener().queueAnimation(animationName,
-								secondaryAnimationTags.getEnumSet(), allowRarityVariations);
-						return null;
-					});
+					new JassNative220_QueueUnitAnimationByTag());
 			jassProgramVisitor.getJassNativeManager().createNative("AddUnitAnimationSecondaryTag",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final SecondaryTag whichTag = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(whichUnit.getUnitAnimationListener().addSecondaryTag(whichTag));
-					});
+					new JassNative219_AddUnitAnimationSecondaryTag());
 			jassProgramVisitor.getJassNativeManager().createNative("RemoveUnitAnimationSecondaryTag",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final SecondaryTag whichTag = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(whichUnit.getUnitAnimationListener().removeSecondaryTag(whichTag));
-					});
+					new JassNative218_RemoveUnitAnimationSecondaryTag());
 			jassProgramVisitor.getJassNativeManager().createNative("ForceResetUnitCurrentAnimation",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						whichUnit.getUnitAnimationListener().forceResetCurrentAnimation();
-						return null;
-					});
+					new JassNative217_ForceResetUnitCurrentAnimation());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitCastPoint",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						return RealJassValue.of(whichUnit.getUnitType().getCastPoint());
-					});
+					new JassNative216_GetUnitCastPoint());
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitCastBackswingPoint",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						return RealJassValue.of(whichUnit.getUnitType().getCastBackswingPoint());
-					});
+					new JassNative215_GetUnitCastBackswingPoint());
 
 			jassProgramVisitor.getJassNativeManager().createNative("String2DamageType",
-					(arguments, globalScope, triggerScope) -> {
-						final String key = nullable(arguments, 0, StringJassValueVisitor.getInstance());
-						return new HandleJassValue(damagetypeType, CDamageType.valueOf(key));
-					});
+					new JassNative214_String2DamageType(damagetypeType));
 			// unit group extensions
 			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsInRangeOfUnit",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final CUnit whichUnit = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						final float x = whichUnit.getX();
-						final float y = whichUnit.getY();
-						final float radius = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final TriggerBooleanExpression filter = nullable(arguments, 3,
-								ObjectJassValueVisitor.getInstance());
-
-						CommonEnvironment.this.simulation.getWorldCollision().enumUnitsOrCorpsesInRect(
-								tempRect.set(x - radius, y - radius, radius * 2, radius * 2), (unit) -> {
-									if (whichUnit.canReach(unit, radius)) {
-										if ((filter == null) || filter.evaluate(globalScope,
-												CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-											// TODO the trigger scope for evaluation here might need to be a clean one?
-											group.add(unit);
-										}
-									}
-									return false;
-								});
-						return null;
-					});
+					new JassNative213_GroupEnumUnitsInRangeOfUnit(tempRect, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsInRangeOfUnitCounted",
-					(arguments, globalScope, triggerScope) -> {
-						final List<CUnit> group = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final CUnit whichUnit = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						final float x = whichUnit.getX();
-						final float y = whichUnit.getY();
-						final float radius = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						final TriggerBooleanExpression filter = nullable(arguments, 3,
-								ObjectJassValueVisitor.getInstance());
-						final Integer countLimit = arguments.get(4).visit(IntegerJassValueVisitor.getInstance());
-
-						CommonEnvironment.this.simulation.getWorldCollision().enumUnitsOrCorpsesInRect(
-								tempRect.set(x - radius, y - radius, radius * 2, radius * 2), new CUnitEnumFunction() {
-									int count = 0;
-
-									@Override
-									public boolean call(final CUnit unit) {
-										if (whichUnit.canReach(unit, radius)) {
-											if ((filter == null) || filter.evaluate(globalScope,
-													CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-												// TODO the trigger scope for evaluation here might need to be a clean
-												// one?
-												group.add(unit);
-												this.count++;
-												if (this.count >= countLimit) {
-													return true;
-												}
-											}
-										}
-										return false;
-									}
-								});
-						return null;
-					});
+					new JassNative212_GroupEnumUnitsInRangeOfUnitCounted(tempRect, CommonEnvironment.this));
 
 			// non stacking stat buffs
 			jassProgramVisitor.getJassNativeManager().createNative("String2NonStackingStatBonusType",
-					(arguments, globalScope, triggerScope) -> {
-						final String key = nullable(arguments, 0, StringJassValueVisitor.getInstance());
-						return new HandleJassValue(nonstackingstatbuffType, NonStackingStatBuffType.valueOf(key));
-					});
+					new JassNative211_String2NonStackingStatBonusType(nonstackingstatbuffType));
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertNonStackingStatBonusType",
-					(arguments, globalScope, triggerScope) -> {
-						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(nonstackingstatbufftypeType, NonStackingStatBuffType.VALUES[i]);
-					});
+					new JassNative210_ConvertNonStackingStatBonusType(nonstackingstatbufftypeType));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateNonStackingStatBonus",
-					(arguments, globalScope, triggerScope) -> {
-						final NonStackingStatBuffType whichType = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String stackingKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final float value = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
-						return new HandleJassValue(nonstackingstatbuffType,
-								new NonStackingStatBuff(whichType, stackingKey, value));
-					});
+					new JassNative209_CreateNonStackingStatBonus(nonstackingstatbuffType));
 			jassProgramVisitor.getJassNativeManager().createNative("AddUnitNonStackingStatBonus",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final NonStackingStatBuff buff = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						unit.addNonStackingStatBuff(buff);
-						return null;
-					});
+					new JassNative208_AddUnitNonStackingStatBonus());
 			jassProgramVisitor.getJassNativeManager().createNative("RemoveUnitNonStackingStatBonus",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final NonStackingStatBuff buff = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						unit.removeNonStackingStatBuff(buff);
-						return null;
-					});
+					new JassNative207_RemoveUnitNonStackingStatBonus());
 			jassProgramVisitor.getJassNativeManager().createNative("RecomputeStatBonusesOnUnit",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final NonStackingStatBuffType whichBuffType = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						unit.computeDerivedFields(whichBuffType);
-						return null;
-					});
+					new JassNative206_RecomputeStatBonusesOnUnit());
 			jassProgramVisitor.getJassNativeManager().createNative("UpdateNonStackingStatBonus",
-					(arguments, globalScope, triggerScope) -> {
-						final NonStackingStatBuff buff = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final float value = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						buff.setValue(value);
-						return null;
-					});
+					new JassNative205_UpdateNonStackingStatBonus());
 			jassProgramVisitor.getJassNativeManager().createNative("GetNonStackingStatBonusType",
-					(arguments, globalScope, triggerScope) -> {
-						final NonStackingStatBuff buff = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						return new HandleJassValue(nonstackingstatbufftypeType, buff.getBuffType());
-					});
+					new JassNative204_GetNonStackingStatBonusType(nonstackingstatbufftypeType));
 
 			// state mod buffs
 			jassProgramVisitor.getJassNativeManager().createNative("String2StateModType",
-					(arguments, globalScope, triggerScope) -> {
-						final String key = nullable(arguments, 0, StringJassValueVisitor.getInstance());
-						return new HandleJassValue(statemodtypeType, StateModBuffType.valueOf(key));
-					});
+					new JassNative203_String2StateModType(statemodtypeType));
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertStateModType",
-					(arguments, globalScope, triggerScope) -> {
-						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(statemodtypeType, StateModBuffType.VALUES[i]);
-					});
+					new JassNative202_ConvertStateModType(statemodtypeType));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateStateMod",
-					(arguments, globalScope, triggerScope) -> {
-						final StateModBuffType whichType = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final int value = arguments.get(1).visit(IntegerJassValueVisitor.getInstance()).intValue();
-						return new HandleJassValue(statemodType, new StateModBuff(whichType, value));
-					});
+					new JassNative201_CreateStateMod(statemodType));
 			jassProgramVisitor.getJassNativeManager().createNative("AddUnitStateMod",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final StateModBuff buff = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						unit.addStateModBuff(buff);
-						return null;
-					});
+					new JassNative200_AddUnitStateMod());
 			jassProgramVisitor.getJassNativeManager().createNative("RemoveUnitStateMod",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final StateModBuff buff = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						unit.removeStateModBuff(buff);
-						return null;
-					});
+					new JassNative199_RemoveUnitStateMod());
 			jassProgramVisitor.getJassNativeManager().createNative("RecomputeStateModsOnUnit",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final StateModBuffType whichBuffType = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						unit.computeUnitState(this.simulation, whichBuffType);
-						return null;
-					});
+					new JassNative198_RecomputeStateModsOnUnit(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("UpdateStateMod",
-					(arguments, globalScope, triggerScope) -> {
-						final StateModBuff buff = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final int value = arguments.get(1).visit(IntegerJassValueVisitor.getInstance()).intValue();
-						buff.setValue(value);
-						return null;
-					});
+					new JassNative197_UpdateStateMod());
 
 			// code api
 			jassProgramVisitor.getJassNativeManager().createNative("StartThread",
-					(arguments, globalScope, triggerScope) -> {
-						final CodeJassValue threadFunction = arguments.get(0).visit(CodeJassValueVisitor.getInstance());
-						globalScope.queueThread(globalScope.createThread(threadFunction));
-						return null;
-					});
+					new JassNative196_StartThread());
 			jassProgramVisitor.getJassNativeManager().createNative("StartAbilityBuilderThread",
-					(arguments, globalScope, triggerScope) -> {
-						final CodeJassValue threadFunction = arguments.get(0).visit(CodeJassValueVisitor.getInstance());
-
-						final CUnit casterUnit = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
-						final Map<String, Object> localStore = nullable(arguments, 2,
-								ObjectJassValueVisitor.getInstance());
-						final int castId = arguments.get(3).visit(IntegerJassValueVisitor.getInstance());
-
-						globalScope.queueThread(globalScope.createThread(threadFunction,
-								CommonTriggerExecutionScope.abilityBuilder(casterUnit, localStore, castId)));
-						return null;
-					});
+					new JassNative195_StartAbilityBuilderThread());
 
 			jassProgramVisitor.getJassNativeManager().createNative("CreateABTimer",
-					(arguments, globalScope, triggerScope) -> {
-						final CUnit casterUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final Map<String, Object> localStore = nullable(arguments, 1,
-								ObjectJassValueVisitor.getInstance());
-						final int castId = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-						final CodeJassValue threadFunction = nullable(arguments, 3, CodeJassValueVisitor.getInstance());
-
-						return new HandleJassValue(abtimerType,
-								new ABTimer(casterUnit, localStore, ABActionJass.wrap(threadFunction), castId));
-					});
+					new JassNative194_CreateABTimer(abtimerType));
 			jassProgramVisitor.getJassNativeManager().createNative("ABTimerSetRepeats",
-					(arguments, globalScope, triggerScope) -> {
-						final ABTimer timer = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						timer.setRepeats(flag);
-						return null;
-					});
+					new JassNative193_ABTimerSetRepeats());
 			jassProgramVisitor.getJassNativeManager().createNative("ABTimerSetTimeoutTime",
-					(arguments, globalScope, triggerScope) -> {
-						final ABTimer timer = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final float timeoutTime = arguments.get(1).visit(RealJassValueVisitor.getInstance())
-								.floatValue();
-						timer.setTimeoutTime(timeoutTime);
-						return null;
-					});
+					new JassNative192_ABTimerSetTimeoutTime());
 			jassProgramVisitor.getJassNativeManager().createNative("ABTimerStartRepeatingTimerWithDelay",
-					(arguments, globalScope, triggerScope) -> {
-						final ABTimer timer = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final float delay = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-						timer.startRepeatingTimerWithDelay(this.simulation, delay);
-						return null;
-					});
+					new JassNative191_ABTimerStartRepeatingTimerWithDelay(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("ABTimerStart",
-					(arguments, globalScope, triggerScope) -> {
-						final ABTimer timer = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						timer.start(this.simulation);
-						return null;
-					});
+					new JassNative190_ABTimerStart(CommonEnvironment.this));
 
 			// TargetTypes
 			jassProgramVisitor.getJassNativeManager().createNative("CreateTargetTypes",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(targettypesType, EnumSet.noneOf(CTargetType.class));
-					});
+					new JassNative189_CreateTargetTypes(targettypesType));
 			jassProgramVisitor.getJassNativeManager().createNative("TargetTypesAdd",
-					(arguments, globalScope, triggerScope) -> {
-						final EnumSet<CTargetType> whichSet = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final CTargetType whichType = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(whichSet.add(whichType));
-					});
+					new JassNative188_TargetTypesAdd());
 			jassProgramVisitor.getJassNativeManager().createNative("TargetTypesRemove",
-					(arguments, globalScope, triggerScope) -> {
-						final EnumSet<CTargetType> whichSet = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final CTargetType whichType = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(whichSet.remove(whichType));
-					});
+					new JassNative187_TargetTypesRemove());
 			jassProgramVisitor.getJassNativeManager().createNative("TargetTypesContains",
-					(arguments, globalScope, triggerScope) -> {
-						final EnumSet<CTargetType> whichSet = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final CTargetType whichType = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(whichSet.contains(whichType));
-					});
+					new JassNative186_TargetTypesContains());
 
 			// PrimaryTags
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertPrimaryTag",
-					(arguments, globalScope, triggerScope) -> {
-						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(primarytagType, PrimaryTag.VALUES[i]);
-					});
+					new JassNative185_ConvertPrimaryTag(primarytagType));
 			jassProgramVisitor.getJassNativeManager().createNative("CreatePrimaryTags",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(primarytagsType, new EnumSetHandle<>(
-								this.simulation.getHandleIdAllocator().createId(), EnumSet.noneOf(PrimaryTag.class)));
-					});
+					new JassNative184_CreatePrimaryTags(primarytagsType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("PrimaryTagsAdd",
-					(arguments, globalScope, triggerScope) -> {
-						final EnumSetHandle<PrimaryTag> whichSet = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final PrimaryTag whichType = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(whichSet.getEnumSet().add(whichType));
-					});
+					new JassNative183_PrimaryTagsAdd());
 			jassProgramVisitor.getJassNativeManager().createNative("PrimaryTagsRemove",
-					(arguments, globalScope, triggerScope) -> {
-						final EnumSetHandle<PrimaryTag> whichSet = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final PrimaryTag whichType = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(whichSet.getEnumSet().remove(whichType));
-					});
+					new JassNative182_PrimaryTagsRemove());
 			jassProgramVisitor.getJassNativeManager().createNative("PrimaryTagsContains",
-					(arguments, globalScope, triggerScope) -> {
-						final EnumSetHandle<PrimaryTag> whichSet = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final PrimaryTag whichType = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(whichSet.getEnumSet().contains(whichType));
-					});
+					new JassNative181_PrimaryTagsContains());
 			jassProgramVisitor.getJassNativeManager().createNative("PrimaryTagsSize",
-					(arguments, globalScope, triggerScope) -> {
-						final EnumSetHandle<PrimaryTag> whichSet = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(whichSet.getEnumSet().size());
-					});
+					new JassNative180_PrimaryTagsSize());
 			jassProgramVisitor.getJassNativeManager().createNative("PrimaryTagsAny",
-					(arguments, globalScope, triggerScope) -> {
-						final EnumSetHandle<PrimaryTag> whichSet = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return new HandleJassValue(primarytagType, Sequence.any(whichSet.getEnumSet()));
-					});
+					new JassNative179_PrimaryTagsAny(primarytagType));
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyPrimaryTags",
-					(arguments, globalScope, triggerScope) -> {
-						return null;
-					});
+					new JassNative178_DestroyPrimaryTags());
 			primarytagsType.setConstructorNative(new HandleJassTypeConstructor("CreatePrimaryTags"));
 			primarytagsType.setDestructorNative(new HandleJassTypeConstructor("DestroyPrimaryTags"));
 
 			// SecondaryTags
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertSecondaryTag",
-					(arguments, globalScope, triggerScope) -> {
-						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new HandleJassValue(secondarytagType, SecondaryTag.VALUES[i]);
-					});
+					new JassNative177_ConvertSecondaryTag(secondarytagType));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateSecondaryTags",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(secondarytagsType, new EnumSetHandle<>(
-								this.simulation.getHandleIdAllocator().createId(), EnumSet.noneOf(SecondaryTag.class)));
-					});
+					new JassNative176_CreateSecondaryTags(secondarytagsType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SecondaryTagsAdd",
-					(arguments, globalScope, triggerScope) -> {
-						final EnumSetHandle<SecondaryTag> whichSet = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final SecondaryTag whichType = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(whichSet.getEnumSet().add(whichType));
-					});
+					new JassNative175_SecondaryTagsAdd());
 			jassProgramVisitor.getJassNativeManager().createNative("SecondaryTagsRemove",
-					(arguments, globalScope, triggerScope) -> {
-						final EnumSetHandle<SecondaryTag> whichSet = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final SecondaryTag whichType = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(whichSet.getEnumSet().remove(whichType));
-					});
+					new JassNative174_SecondaryTagsRemove());
 			jassProgramVisitor.getJassNativeManager().createNative("SecondaryTagsContains",
-					(arguments, globalScope, triggerScope) -> {
-						final EnumSetHandle<SecondaryTag> whichSet = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final SecondaryTag whichType = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
-						return BooleanJassValue.of(whichSet.getEnumSet().contains(whichType));
-					});
+					new JassNative173_SecondaryTagsContains());
 			jassProgramVisitor.getJassNativeManager().createNative("SecondaryTagsSize",
-					(arguments, globalScope, triggerScope) -> {
-						final EnumSetHandle<SecondaryTag> whichSet = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return IntegerJassValue.of(whichSet.getEnumSet().size());
-					});
+					new JassNative172_SecondaryTagsSize());
 			jassProgramVisitor.getJassNativeManager().createNative("SecondaryTagsAny",
-					(arguments, globalScope, triggerScope) -> {
-						final EnumSetHandle<SecondaryTag> whichSet = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						return new HandleJassValue(secondarytagType, Sequence.anySecondary(whichSet.getEnumSet()));
-					});
+					new JassNative171_SecondaryTagsAny(secondarytagType));
 			jassProgramVisitor.getJassNativeManager().createNative("DestroySecondaryTags",
-					(arguments, globalScope, triggerScope) -> {
-						return null;
-					});
+					new JassNative170_DestroySecondaryTags());
 			secondarytagsType.setConstructorNative(new HandleJassTypeConstructor("CreateSecondaryTags"));
 			secondarytagsType.setDestructorNative(new HandleJassTypeConstructor("DestroySecondaryTags"));
 
 			jassProgramVisitor.getJassNativeManager().createNative("PopulateTags",
-					(arguments, globalScope, triggerScope) -> {
-						final EnumSetHandle<PrimaryTag> whichPrimarySet = arguments.get(0)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final EnumSetHandle<SecondaryTag> whichSecondarySet = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						final String animationSelector = nullable(arguments, 2, StringJassValueVisitor.getInstance());
-
-						Sequence.populateTags(whichPrimarySet.getEnumSet(), whichSecondarySet.getEnumSet(),
-								animationSelector);
-
-						return null;
-					});
+					new JassNative169_PopulateTags());
 
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityTargetX",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityTarget target = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return RealJassValue.of(target.getX());
-					});
+					new JassNative168_GetAbilityTargetX());
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityTargetY",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityTarget target = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return RealJassValue.of(target.getY());
-					});
+					new JassNative167_GetAbilityTargetY());
 			jassProgramVisitor.getJassNativeManager().createNative("CreateAbilityTargetVisitor",
-					(arguments, globalScope, triggerScope) -> {
-						return new HandleJassValue(abilitytargetvisitorType, new AbilityTargetVisitorJass(
-								this.simulation.getHandleIdAllocator().createId(), globalScope));
-					});
+					new JassNative166_CreateAbilityTargetVisitor(abilitytargetvisitorType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyAbilityTargetVisitor",
-					(arguments, globalScope, triggerScope) -> {
-						return null;
-					});
+					new JassNative165_DestroyAbilityTargetVisitor());
 			jassProgramVisitor.getJassNativeManager().createNative("AbilityTargetAcceptVisitor",
-					(arguments, globalScope, triggerScope) -> {
-						final AbilityTarget target = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						final AbilityTargetVisitorJass visitor = arguments.get(1)
-								.visit(ObjectJassValueVisitor.getInstance());
-						target.visit(visitor);
-						return null;
-					});
+					new JassNative164_AbilityTargetAcceptVisitor());
 			abilitytargetvisitorType.setConstructorNative(new HandleJassTypeConstructor("CreateAbilityTargetVisitor"));
 			abilitytargetvisitorType.setDestructorNative(new HandleJassTypeConstructor("DestroyAbilityTargetVisitor"));
 
 			jassProgramVisitor.getJassNativeManager().createNative("WarsmashGetAbilityClassName",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbility ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-						return new StringJassValue(ability.getClass().getSimpleName());
-					});
+					new JassNative163_WarsmashGetAbilityClassName());
 			jassProgramVisitor.getJassNativeManager().createNative("WarsmashGetRawcode2String",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return new StringJassValue(new War3ID(rawcode).toString());
-					});
+					new JassNative162_WarsmashGetRawcode2String());
 			jassProgramVisitor.getJassNativeManager().createNative("Rawcode2String",
-					(arguments, globalScope, triggerScope) -> {
-						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-						return StringJassValue.of(RawcodeUtils.toString(rawcode));
-					});
-			final JassFunction string2Rawcode = (arguments, globalScope, triggerScope) -> {
-				final String rawcodeStr = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-				return IntegerJassValue.of(RawcodeUtils.toInt(rawcodeStr));
-			};
+					new JassNative161_Rawcode2String());
+			final JassFunction string2Rawcode = new JassNative160_Rawcode2String();
 			jassProgramVisitor.getJassNativeManager().createNative("String2Rawcode", string2Rawcode);
 			jassProgramVisitor.getJassNativeManager().createNative("FourCC", string2Rawcode);
 
@@ -9195,55 +2697,14 @@ public class Jass2 {
 		private static void registerAbilityUserDataHandleNatives(final JassProgram jassProgramVisitor,
 				final HandleJassType handleType, final String nameSuffix) {
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityUserData" + nameSuffix + "Handle",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbility abilityFromHandle = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						if (abilityFromHandle instanceof AbilityBuilderAbility) {
-							final AbilityBuilderAbility ability = (AbilityBuilderAbility) abilityFromHandle;
-							final Map<String, Object> localStore = ability.getLocalStore();
-							final Object object = localStore.get(childKey);
-							if (object != null) {
-								return new HandleJassValue(handleType, object);
-							}
-						}
-						return handleType.getNullValue();
-					});
+					new JassNative159_FourCC(handleType));
 			jassProgramVisitor.getJassNativeManager().createNative("SetAbilityUserData" + nameSuffix + "Handle",
-					(arguments, globalScope, triggerScope) -> {
-						final CAbility abilityFromHandle = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final Object unwrappedHandleUnderlyingJavaObject = nullable(arguments, 2,
-								ObjectJassValueVisitor.getInstance());
-						if (abilityFromHandle instanceof AbilityBuilderAbility) {
-							final AbilityBuilderAbility ability = (AbilityBuilderAbility) abilityFromHandle;
-							final Map<String, Object> localStore = ability.getLocalStore();
-							final Object object = localStore.put(childKey, unwrappedHandleUnderlyingJavaObject);
-							return BooleanJassValue.of(object != null);
-						}
-						return BooleanJassValue.FALSE;
-					});
+					new JassNative158_FourCC());
 
 			jassProgramVisitor.getJassNativeManager().createNative("GetLocalStore" + nameSuffix + "Handle",
-					(arguments, globalScope, triggerScope) -> {
-						final Map<String, Object> localStore = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final Object object = localStore.get(childKey);
-						if (object != null) {
-							return new HandleJassValue(handleType, object);
-						}
-						return handleType.getNullValue();
-					});
+					new JassNative157_FourCC(handleType));
 			jassProgramVisitor.getJassNativeManager().createNative("SetLocalStore" + nameSuffix + "Handle",
-					(arguments, globalScope, triggerScope) -> {
-						final Map<String, Object> localStore = nullable(arguments, 0,
-								ObjectJassValueVisitor.getInstance());
-						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
-						final Object unwrappedHandleUnderlyingJavaObject = nullable(arguments, 2,
-								ObjectJassValueVisitor.getInstance());
-						final Object object = localStore.put(childKey, unwrappedHandleUnderlyingJavaObject);
-						return BooleanJassValue.of(object != null);
-					});
+					new JassNative156_FourCC());
 		}
 
 		public void main() {
@@ -9272,8 +2733,8 @@ public class Jass2 {
 
 	public static final class ConfigEnvironment {
 
-		private final GameUI gameUI;
-		private Element skin;
+		final GameUI gameUI;
+		Element skin;
 		private final JassProgram jassProgramVisitor;
 
 		private ConfigEnvironment(final JassProgram jassProgramVisitor, final DataSource dataSource,
@@ -9461,198 +2922,65 @@ public class Jass2 {
 		// Native trigger interface
 		//
 		jassProgramVisitor.getJassNativeManager().createNative("CreateTrigger",
-				(arguments, globalScope, triggerScope) -> {
-					return new HandleJassValue(triggerType, new Trigger());
-				});
+				new JassNative155_CreateTrigger(triggerType));
 		jassProgramVisitor.getJassNativeManager().createNative("DestroyTrigger",
-				(arguments, globalScope, triggerScope) -> {
-					final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-					trigger.destroy();
-					return null;
-				});
+				new JassNative154_DestroyTrigger());
 		jassProgramVisitor.getJassNativeManager().createNative("ResetTrigger",
-				(arguments, globalScope, triggerScope) -> {
-					final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-					trigger.reset();
-					return null;
-				});
+				new JassNative153_ResetTrigger());
 		jassProgramVisitor.getJassNativeManager().createNative("EnableTrigger",
-				(arguments, globalScope, triggerScope) -> {
-					final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-					trigger.setEnabled(true);
-					return null;
-				});
+				new JassNative152_EnableTrigger());
 		jassProgramVisitor.getJassNativeManager().createNative("DisableTrigger",
-				(arguments, globalScope, triggerScope) -> {
-					final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-					trigger.setEnabled(false);
-					return null;
-				});
+				new JassNative151_DisableTrigger());
 		jassProgramVisitor.getJassNativeManager().createNative("IsTriggerEnabled",
-				(arguments, globalScope, triggerScope) -> {
-					final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-					return BooleanJassValue.of(trigger.isEnabled());
-				});
+				new JassNative150_IsTriggerEnabled());
 		jassProgramVisitor.getJassNativeManager().createNative("TriggerWaitOnSleeps",
-				(arguments, globalScope, triggerScope) -> {
-					final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-					final Boolean value = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-					trigger.setWaitOnSleeps(value.booleanValue());
-					return null;
-				});
+				new JassNative149_TriggerWaitOnSleeps());
 		jassProgramVisitor.getJassNativeManager().createNative("IsTriggerWaitOnSleeps",
-				(arguments, globalScope, triggerScope) -> {
-					final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-					return BooleanJassValue.of(trigger.isWaitOnSleeps());
-				});
+				new JassNative148_IsTriggerWaitOnSleeps());
 		jassProgramVisitor.getJassNativeManager().createNative("GetTriggeringTrigger",
-				(arguments, globalScope, triggerScope) -> {
-					return new HandleJassValue(triggerType, triggerScope.getTriggeringTrigger());
-				});
+				new JassNative147_GetTriggeringTrigger(triggerType));
 		jassProgramVisitor.getJassNativeManager().createNative("GetTriggerEventId",
-				(arguments, globalScope, triggerScope) -> {
-					return new HandleJassValue(eventidType,
-							((CommonTriggerExecutionScope) triggerScope).getTriggerEventId());
-				});
+				new JassNative146_GetTriggerEventId(eventidType));
 		jassProgramVisitor.getJassNativeManager().createNative("GetTriggerEvalCount",
-				(arguments, globalScope, triggerScope) -> {
-					final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-					return IntegerJassValue.of(trigger.getEvalCount());
-				});
+				new JassNative145_GetTriggerEvalCount());
 		jassProgramVisitor.getJassNativeManager().createNative("GetTriggerExecCount",
-				(arguments, globalScope, triggerScope) -> {
-					final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-					return IntegerJassValue.of(trigger.getExecCount());
-				});
+				new JassNative144_GetTriggerExecCount());
 		jassProgramVisitor.getJassNativeManager().createNative("ExecuteFunc",
-				(arguments, globalScope, triggerScope) -> {
-					final String funcName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-					final Integer functionByName = globalScope.getUserFunctionInstructionPtr(funcName);
-					LOGGER.info("ExecuteFunc (\"" + funcName + "\")");
-					if (functionByName != null) {
-						// TODO below TriggerExecutionScope.EMPTY is probably not correct
-						globalScope.queueThread(globalScope.createThread(functionByName, TriggerExecutionScope.EMPTY));
-					}
-					return null;
-				});
+				new JassNative143_ExecuteFunc());
 
 		// ============================================================================
 		// Boolean Expr API ( for compositing trigger conditions and unit filter
 		// funcs...)
 		// ============================================================================
-		jassProgramVisitor.getJassNativeManager().createNative("And", (arguments, globalScope, triggerScope) -> {
-			final TriggerBooleanExpression operandA = arguments.get(0)
-					.visit(ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-			final TriggerBooleanExpression operandB = arguments.get(1)
-					.visit(ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-			return new HandleJassValue(boolexprType, new BoolExprAnd(operandA, operandB));
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("Or", (arguments, globalScope, triggerScope) -> {
-			final TriggerBooleanExpression operandA = arguments.get(0)
-					.visit(ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-			final TriggerBooleanExpression operandB = arguments.get(1)
-					.visit(ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-			return new HandleJassValue(boolexprType, new BoolExprOr(operandA, operandB));
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("Not", (arguments, globalScope, triggerScope) -> {
-			final TriggerBooleanExpression operand = arguments.get(0)
-					.visit(ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-			return new HandleJassValue(boolexprType, new BoolExprNot(operand));
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("Condition", (arguments, globalScope, triggerScope) -> {
-			final CodeJassValue func = arguments.get(0).visit(CodeJassValueVisitor.getInstance());
-			return new HandleJassValue(conditionfuncType, new BoolExprCondition(func));
-		});
+		jassProgramVisitor.getJassNativeManager().createNative("And", new JassNative142_And(boolexprType));
+		jassProgramVisitor.getJassNativeManager().createNative("Or", new JassNative141_Or(boolexprType));
+		jassProgramVisitor.getJassNativeManager().createNative("Not", new JassNative140_Not(boolexprType));
+		jassProgramVisitor.getJassNativeManager().createNative("Condition", new JassNative139_Condition(conditionfuncType));
 		jassProgramVisitor.getJassNativeManager().createNative("DestroyCondition",
-				(arguments, globalScope, triggerScope) -> {
-					final BoolExprCondition condition = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<BoolExprCondition>getInstance());
-					LOGGER.error(
-							"DestroyCondition called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
-					return null;
-				});
-		jassProgramVisitor.getJassNativeManager().createNative("Filter", (arguments, globalScope, triggerScope) -> {
-			final CodeJassValue func = arguments.get(0).visit(CodeJassValueVisitor.getInstance());
-			return new HandleJassValue(filterfuncType, new BoolExprFilter(func));
-		});
+				new JassNative138_DestroyCondition());
+		jassProgramVisitor.getJassNativeManager().createNative("Filter", new JassNative137_Filter(filterfuncType));
 		jassProgramVisitor.getJassNativeManager().createNative("DestroyFilter",
-				(arguments, globalScope, triggerScope) -> {
-					final BoolExprFilter filter = nullable(arguments, 0,
-							ObjectJassValueVisitor.<BoolExprFilter>getInstance());
-					LOGGER.error(
-							"DestroyFilter called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
-					return null;
-				});
+				new JassNative136_DestroyFilter());
 		jassProgramVisitor.getJassNativeManager().createNative("DestroyBoolExpr",
-				(arguments, globalScope, triggerScope) -> {
-					final TriggerBooleanExpression boolexpr = nullable(arguments, 0,
-							ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-					LOGGER.error(
-							"DestroyBoolExpr called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
-					return null;
-				});
+				new JassNative135_DestroyBoolExpr());
 		jassProgramVisitor.getJassNativeManager().createNative("TriggerAddCondition",
-				(arguments, globalScope, triggerScope) -> {
-					final Trigger whichTrigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-					final TriggerBooleanExpression condition = arguments.get(1)
-							.visit(ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-					final int index = whichTrigger.addCondition(condition);
-					return new HandleJassValue(triggerconditionType,
-							new TriggerCondition(condition, whichTrigger, index));
-				});
+				new JassNative134_TriggerAddCondition(triggerconditionType));
 		jassProgramVisitor.getJassNativeManager().createNative("TriggerRemoveCondition",
-				(arguments, globalScope, triggerScope) -> {
-					final Trigger whichTrigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-					final TriggerCondition condition = arguments.get(1)
-							.visit(ObjectJassValueVisitor.<TriggerCondition>getInstance());
-					if (condition.getTrigger() != whichTrigger) {
-						throw new IllegalArgumentException("Unable to remove condition, wrong trigger");
-					}
-					whichTrigger.removeConditionAtIndex(condition.getConditionIndex());
-					return null;
-				});
+				new JassNative133_TriggerRemoveCondition());
 		jassProgramVisitor.getJassNativeManager().createNative("TriggerClearConditions",
-				(arguments, globalScope, triggerScope) -> {
-					final Trigger whichTrigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-					whichTrigger.clearConditions();
-					return null;
-				});
+				new JassNative132_TriggerClearConditions());
 		jassProgramVisitor.getJassNativeManager().createNative("TriggerAddAction",
-				(arguments, globalScope, triggerScope) -> {
-					final Trigger whichTrigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
-					final CodeJassValue actionFunc = arguments.get(1).visit(CodeJassValueVisitor.getInstance());
-					final int actionIndex = whichTrigger.addAction(actionFunc);
-					return new HandleJassValue(triggeractionType,
-							new TriggerAction(whichTrigger, actionFunc, actionIndex));
-				});
+				new JassNative131_TriggerAddAction(triggeractionType));
 	}
 
 	public static void registerRandomNatives(final JassProgram jassProgramVisitor, final CSimulation simulation) {
 		jassProgramVisitor.getJassNativeManager().createNative("GetRandomReal",
-				(arguments, globalScope, triggerScope) -> {
-					final float lowBound = arguments.get(0).visit(RealJassValueVisitor.getInstance()).floatValue();
-					final float highBound = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
-					return RealJassValue
-							.of((simulation.getSeededRandom().nextFloat() * (highBound - lowBound)) + lowBound);
-				});
+				new JassNative130_GetRandomReal(simulation));
 		jassProgramVisitor.getJassNativeManager().createNative("GetRandomInt",
-				(arguments, globalScope, triggerScope) -> {
-					int lowBound = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					int highBound = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-					if (lowBound > highBound) {
-						if (highBound >= 0) {
-							lowBound = highBound;
-						}
-						else {
-							highBound = lowBound;
-						}
-					}
-					return IntegerJassValue
-							.of(simulation.getSeededRandom().nextInt((highBound - lowBound) + 1) + lowBound);
-				});
+				new JassNative129_GetRandomInt(simulation));
 	}
 
-	private static <T> T nullable(final List<JassValue> arguments, final int index, final JassValueVisitor<T> visitor) {
+	static <T> T nullable(final List<JassValue> arguments, final int index, final JassValueVisitor<T> visitor) {
 		final JassValue arg = arguments.get(index);
 		if (arg == null) {
 			return null;
@@ -9660,7 +2988,7 @@ public class Jass2 {
 		return arg.visit(visitor);
 	}
 
-	private static void doPreloadScript(final DataSource dataSource, final Viewport uiViewport, final Scene uiScene,
+	static void doPreloadScript(final DataSource dataSource, final Viewport uiViewport, final Scene uiScene,
 			final War3MapViewer war3MapViewer, final String filename, final WarsmashUI meleeUI,
 			final String[] originalFiles, final JassProgram jassProgramVisitor, final String mainFunction) {
 		final Integer prevPtr = jassProgramVisitor.getGlobals().getUserFunctionInstructionPtr(mainFunction);
@@ -9762,387 +3090,121 @@ public class Jass2 {
 			final HandleJassType locationType, final HandleJassType playerType, final HandleJassType playercolorType,
 			final HandleJassType mapcontrolType, final HandleJassType playerslotstateType, final CPlayerAPI playerAPI,
 			final HandleIdAllocator handleIdAllocator) {
-		jassProgramVisitor.getJassNativeManager().createNative("SetMapName", (arguments, globalScope, triggerScope) -> {
-			final String name = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-			mapConfig.setMapName(name);
-			return null;
-		});
+		jassProgramVisitor.getJassNativeManager().createNative("SetMapName", new JassNative128_SetMapName(mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("SetMapDescription",
-				(arguments, globalScope, triggerScope) -> {
-					final String name = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-					mapConfig.setMapDescription(name);
-					return null;
-				});
-		jassProgramVisitor.getJassNativeManager().createNative("SetTeams", (arguments, globalScope, triggerScope) -> {
-			final Integer teamCount = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-			mapConfig.setTeamCount(teamCount);
-			return null;
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("SetPlayers", (arguments, globalScope, triggerScope) -> {
-			final Integer playerCount = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-			mapConfig.setPlayerCount(playerCount);
-			return null;
-		});
+				new JassNative127_SetMapDescription(mapConfig));
+		jassProgramVisitor.getJassNativeManager().createNative("SetTeams", new JassNative126_SetTeams(mapConfig));
+		jassProgramVisitor.getJassNativeManager().createNative("SetPlayers", new JassNative125_SetPlayers(mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("DefineStartLocation",
-				(arguments, globalScope, triggerScope) -> {
-					final Integer whichStartLoc = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					final Double x = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-					final Double y = arguments.get(2).visit(RealJassValueVisitor.getInstance());
-					mapConfig.getStartLoc(whichStartLoc).setX(x.floatValue());
-					mapConfig.getStartLoc(whichStartLoc).setY(y.floatValue());
-					return null;
-				});
+				new JassNative124_DefineStartLocation(mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("DefineStartLocationLoc",
-				(arguments, globalScope, triggerScope) -> {
-					final Integer whichStartLoc = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					final AbilityPointTarget whichLocation = arguments.get(1)
-							.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
-					mapConfig.getStartLoc(whichStartLoc).setX(whichLocation.x);
-					mapConfig.getStartLoc(whichStartLoc).setY(whichLocation.y);
-					return null;
-				});
+				new JassNative123_DefineStartLocationLoc(mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("SetStartLocPrioCount",
-				(arguments, globalScope, triggerScope) -> {
-					final Integer whichStartLoc = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					final Integer prioSlotCount = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-					mapConfig.getStartLoc(whichStartLoc).setStartLocPrioCount(prioSlotCount);
-					return null;
-				});
+				new JassNative122_SetStartLocPrioCount(mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("SetStartLocPrio",
-				(arguments, globalScope, triggerScope) -> {
-					final Integer whichStartLoc = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					final Integer prioSlotIndex = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-					final Integer otherStartLocIndex = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-					final CStartLocPrio priority = arguments.get(1)
-							.visit(ObjectJassValueVisitor.<CStartLocPrio>getInstance());
-					mapConfig.getStartLoc(whichStartLoc).setStartLocPrio(prioSlotIndex, otherStartLocIndex, priority);
-					return null;
-				});
+				new JassNative121_SetStartLocPrio(mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("GetStartLocPrioSlot",
-				(arguments, globalScope, triggerScope) -> {
-					final Integer whichStartLoc = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					final Integer prioSlotIndex = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-					return IntegerJassValue
-							.of(mapConfig.getStartLoc(whichStartLoc).getOtherStartIndices()[prioSlotIndex]);
-				});
+				new JassNative120_GetStartLocPrioSlot(mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("GetStartLocPrio",
-				(arguments, globalScope, triggerScope) -> {
-					final Integer whichStartLoc = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					final Integer prioSlotIndex = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(startlocprioType,
-							mapConfig.getStartLoc(whichStartLoc).getOtherStartLocPriorities()[prioSlotIndex]);
-				});
+				new JassNative119_GetStartLocPrio(mapConfig, startlocprioType));
 		jassProgramVisitor.getJassNativeManager().createNative("SetGameTypeSupported",
-				(arguments, globalScope, triggerScope) -> {
-					final CGameType gameType = arguments.get(0).visit(ObjectJassValueVisitor.<CGameType>getInstance());
-					final Boolean value = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-					mapConfig.setGameTypeSupported(gameType, value);
-					return null;
-				});
-		jassProgramVisitor.getJassNativeManager().createNative("SetMapFlag", (arguments, globalScope, triggerScope) -> {
-			final CMapFlag mapFlag = arguments.get(0).visit(ObjectJassValueVisitor.<CMapFlag>getInstance());
-			final Boolean value = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-			mapConfig.setMapFlag(mapFlag, value);
-			return null;
-		});
+				new JassNative118_SetGameTypeSupported(mapConfig));
+		jassProgramVisitor.getJassNativeManager().createNative("SetMapFlag", new JassNative117_SetMapFlag(mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("SetGamePlacement",
-				(arguments, globalScope, triggerScope) -> {
-					final CMapPlacement placement = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CMapPlacement>getInstance());
-					mapConfig.setPlacement(placement);
-					return null;
-				});
+				new JassNative116_SetGamePlacement(mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("SetGameSpeed",
-				(arguments, globalScope, triggerScope) -> {
-					final CGameSpeed gameSpeed = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CGameSpeed>getInstance());
-					mapConfig.setGameSpeed(gameSpeed);
-					return null;
-				});
+				new JassNative115_SetGameSpeed(mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("SetGameDifficulty",
-				(arguments, globalScope, triggerScope) -> {
-					final CMapDifficulty gameDifficulty = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CMapDifficulty>getInstance());
-					mapConfig.setGameDifficulty(gameDifficulty);
-					return null;
-				});
+				new JassNative114_SetGameDifficulty(mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("SetResourceDensity",
-				(arguments, globalScope, triggerScope) -> {
-					final CMapDensity resourceDensity = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CMapDensity>getInstance());
-					mapConfig.setResourceDensity(resourceDensity);
-					return null;
-				});
+				new JassNative113_SetResourceDensity(mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("SetCreatureDensity",
-				(arguments, globalScope, triggerScope) -> {
-					final CMapDensity creatureDensity = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CMapDensity>getInstance());
-					mapConfig.setCreatureDensity(creatureDensity);
-					return null;
-				});
-		jassProgramVisitor.getJassNativeManager().createNative("GetTeams", (arguments, globalScope, triggerScope) -> {
-			return IntegerJassValue.of(mapConfig.getTeamCount());
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("GetPlayers", (arguments, globalScope, triggerScope) -> {
-			return IntegerJassValue.of(mapConfig.getPlayerCount());
-		});
+				new JassNative112_SetCreatureDensity(mapConfig));
+		jassProgramVisitor.getJassNativeManager().createNative("GetTeams", new JassNative111_GetTeams(mapConfig));
+		jassProgramVisitor.getJassNativeManager().createNative("GetPlayers", new JassNative110_GetPlayers(mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("IsGameTypeSupported",
-				(arguments, globalScope, triggerScope) -> {
-					final CGameType gameType = arguments.get(0).visit(ObjectJassValueVisitor.<CGameType>getInstance());
-					return BooleanJassValue.of(mapConfig.isGameTypeSupported(gameType));
-				});
+				new JassNative109_IsGameTypeSupported(mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("GetGameTypeSelected",
-				(arguments, globalScope, triggerScope) -> {
-					return new HandleJassValue(gametypeType, mapConfig.getGameTypeSelected());
-				});
+				new JassNative108_GetGameTypeSelected(gametypeType, mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("IsMapFlagSet",
-				(arguments, globalScope, triggerScope) -> {
-					final CMapFlag mapFlag = arguments.get(0).visit(ObjectJassValueVisitor.<CMapFlag>getInstance());
-					return BooleanJassValue.of(mapConfig.isMapFlagSet(mapFlag));
-				});
+				new JassNative107_IsMapFlagSet(mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("GetGamePlacement",
-				(arguments, globalScope, triggerScope) -> {
-					return new HandleJassValue(placementType, mapConfig.getPlacement());
-				});
+				new JassNative106_GetGamePlacement(mapConfig, placementType));
 		jassProgramVisitor.getJassNativeManager().createNative("GetGameSpeed",
-				(arguments, globalScope, triggerScope) -> {
-					return new HandleJassValue(gamespeedType, mapConfig.getGameSpeed());
-				});
+				new JassNative105_GetGameSpeed(gamespeedType, mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("GetGameDifficulty",
-				(arguments, globalScope, triggerScope) -> {
-					return new HandleJassValue(gamedifficultyType, mapConfig.getGameDifficulty());
-				});
+				new JassNative104_GetGameDifficulty(gamedifficultyType, mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("GetResourceDensity",
-				(arguments, globalScope, triggerScope) -> {
-					return new HandleJassValue(mapdensityType, mapConfig.getResourceDensity());
-				});
+				new JassNative103_GetResourceDensity(mapConfig, mapdensityType));
 		jassProgramVisitor.getJassNativeManager().createNative("GetCreatureDensity",
-				(arguments, globalScope, triggerScope) -> {
-					return new HandleJassValue(mapdensityType, mapConfig.getCreatureDensity());
-				});
+				new JassNative102_GetCreatureDensity(mapConfig, mapdensityType));
 		jassProgramVisitor.getJassNativeManager().createNative("GetStartLocationX",
-				(arguments, globalScope, triggerScope) -> {
-					final Integer whichStartLoc = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return RealJassValue.of(mapConfig.getStartLoc(whichStartLoc).getX());
-				});
+				new JassNative101_GetStartLocationX(mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("GetStartLocationY",
-				(arguments, globalScope, triggerScope) -> {
-					final Integer whichStartLoc = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return RealJassValue.of(mapConfig.getStartLoc(whichStartLoc).getY());
-				});
+				new JassNative100_GetStartLocationY(mapConfig));
 		jassProgramVisitor.getJassNativeManager().createNative("GetStartLocationLoc",
-				(arguments, globalScope, triggerScope) -> {
-					final Integer whichStartLoc = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(locationType,
-							new LocationJass(mapConfig.getStartLoc(whichStartLoc).getX(),
-									mapConfig.getStartLoc(whichStartLoc).getY(), handleIdAllocator.createId()));
-				});
+				new JassNative99_GetStartLocationLoc(handleIdAllocator, locationType, mapConfig));
 		// PlayerAPI
 
 		jassProgramVisitor.getJassNativeManager().createNative("SetPlayerTeam",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					final Integer whichTeam = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-					player.setTeam(whichTeam);
-					return null;
-				});
+				new JassNative98_SetPlayerTeam());
 		jassProgramVisitor.getJassNativeManager().createNative("SetPlayerStartLocation",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					final Integer startLocIndex = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-					player.setStartLocationIndex(startLocIndex);
-					return null;
-				});
+				new JassNative97_SetPlayerStartLocation());
 		jassProgramVisitor.getJassNativeManager().createNative("ForcePlayerStartLocation",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					final Integer startLocIndex = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-					player.forceStartLocation(startLocIndex);
-					return null;
-				});
+				new JassNative96_ForcePlayerStartLocation());
 		jassProgramVisitor.getJassNativeManager().createNative("SetPlayerColor",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					final CPlayerColor playerColor = arguments.get(1)
-							.visit(ObjectJassValueVisitor.<CPlayerColor>getInstance());
-					playerAPI.setColor(player, playerColor);
-					return null;
-				});
+				new JassNative95_SetPlayerColor(playerAPI));
 		jassProgramVisitor.getJassNativeManager().createNative("SetPlayerAlliance",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					final CPlayerJass otherPlayer = arguments.get(1)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					final CAllianceType whichAllianceSetting = arguments.get(2)
-							.visit(ObjectJassValueVisitor.<CAllianceType>getInstance());
-					final Boolean value = arguments.get(3).visit(BooleanJassValueVisitor.getInstance());
-					player.setAlliance(otherPlayer.getId(), whichAllianceSetting, value);
-					return null;
-				});
+				new JassNative94_SetPlayerAlliance());
 		jassProgramVisitor.getJassNativeManager().createNative("GetPlayerAlliance",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					final CPlayerJass otherPlayer = arguments.get(1)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					final CAllianceType whichAllianceSetting = arguments.get(2)
-							.visit(ObjectJassValueVisitor.<CAllianceType>getInstance());
-					return BooleanJassValue.of(player.hasAlliance(otherPlayer.getId(), whichAllianceSetting));
-				});
+				new JassNative93_GetPlayerAlliance());
 		jassProgramVisitor.getJassNativeManager().createNative("SetPlayerTaxRate",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					final CPlayerJass otherPlayer = arguments.get(1)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					final CPlayerState whichResource = arguments.get(2)
-							.visit(ObjectJassValueVisitor.<CPlayerState>getInstance());
-					final int taxRate = arguments.get(3).visit(IntegerJassValueVisitor.getInstance());
-					player.setTaxRate(otherPlayer.getId(), whichResource, taxRate);
-					return null;
-				});
+				new JassNative92_SetPlayerTaxRate());
 		jassProgramVisitor.getJassNativeManager().createNative("SetPlayerRacePreference",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					final CRacePreference whichRacePreference = arguments.get(1)
-							.visit(ObjectJassValueVisitor.<CRacePreference>getInstance());
-					player.setRacePref(whichRacePreference);
-					return null;
-				});
+				new JassNative91_SetPlayerRacePreference());
 		jassProgramVisitor.getJassNativeManager().createNative("SetPlayerRaceSelectable",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					final Boolean value = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-					player.setRaceSelectable(value);
-					return null;
-				});
+				new JassNative90_SetPlayerRaceSelectable());
 		jassProgramVisitor.getJassNativeManager().createNative("SetPlayerController",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					final CMapControl controlType = arguments.get(1)
-							.visit(ObjectJassValueVisitor.<CMapControl>getInstance());
-					player.setController(controlType);
-					return null;
-				});
+				new JassNative89_SetPlayerController());
 		jassProgramVisitor.getJassNativeManager().createNative("SetPlayerName",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					final String name = arguments.get(1).visit(StringJassValueVisitor.getInstance());
-					player.setName(name);
-					return null;
-				});
+				new JassNative88_SetPlayerName());
 		jassProgramVisitor.getJassNativeManager().createNative("SetPlayerOnScoreScreen",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					final Boolean value = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-					player.setOnScoreScreen(value);
-					return null;
-				});
+				new JassNative87_SetPlayerOnScoreScreen());
 		jassProgramVisitor.getJassNativeManager().createNative("GetPlayerTeam",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					return IntegerJassValue.of(player.getTeam());
-				});
+				new JassNative86_GetPlayerTeam());
 		jassProgramVisitor.getJassNativeManager().createNative("GetPlayerStartLocation",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					return IntegerJassValue.of(player.getStartLocationIndex());
-				});
+				new JassNative85_GetPlayerStartLocation());
 		jassProgramVisitor.getJassNativeManager().createNative("GetPlayerColor",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					return new HandleJassValue(playercolorType, CPlayerColor.getColorByIndex(player.getColor()));
-				});
+				new JassNative84_GetPlayerColor(playercolorType));
 		jassProgramVisitor.getJassNativeManager().createNative("GetPlayerSelectable",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					return BooleanJassValue.of(player.isRaceSelectable());
-				});
+				new JassNative83_GetPlayerSelectable());
 		jassProgramVisitor.getJassNativeManager().createNative("GetPlayerController",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					return new HandleJassValue(mapcontrolType, player.getController());
-				});
+				new JassNative82_GetPlayerController(mapcontrolType));
 		jassProgramVisitor.getJassNativeManager().createNative("GetPlayerSlotState",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					return new HandleJassValue(playerslotstateType, player.getSlotState());
-				});
+				new JassNative81_GetPlayerSlotState(playerslotstateType));
 		jassProgramVisitor.getJassNativeManager().createNative("GetPlayerTaxRate",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					final CPlayerJass otherPlayer = arguments.get(1)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					final CPlayerState whichResource = arguments.get(2)
-							.visit(ObjectJassValueVisitor.<CPlayerState>getInstance());
-					return IntegerJassValue.of(player.getTaxRate(otherPlayer.getId(), whichResource));
-				});
+				new JassNative80_GetPlayerTaxRate());
 		jassProgramVisitor.getJassNativeManager().createNative("IsPlayerRacePrefSet",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					final CRacePreference racePref = arguments.get(1)
-							.visit(ObjectJassValueVisitor.<CRacePreference>getInstance());
-					return BooleanJassValue.of(player.isRacePrefSet(racePref));
-				});
+				new JassNative79_IsPlayerRacePrefSet());
 		jassProgramVisitor.getJassNativeManager().createNative("GetPlayerName",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass player = arguments.get(0)
-							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
-					return new StringJassValue(player.getName());
-				});
+				new JassNative78_GetPlayerName());
 
-		jassProgramVisitor.getJassNativeManager().createNative("Player", (arguments, globalScope, triggerScope) -> {
-			final int playerIndex = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-			return new HandleJassValue(playerType, playerAPI.getPlayer(playerIndex));
-		});
+		jassProgramVisitor.getJassNativeManager().createNative("Player", new JassNative77_Player(playerAPI, playerType));
 		jassProgramVisitor.getJassNativeManager().createNative("GetPlayerId",
-				(arguments, globalScope, triggerScope) -> {
-					final CPlayerJass whichPlayer = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
-					return (whichPlayer == null) ? IntegerJassValue.of(-1) : IntegerJassValue.of(whichPlayer.getId());
-				});
+				new JassNative76_GetPlayerId());
 
 		jassProgramVisitor.getJassNativeManager().createNative("GetPlayerNeutralAggressive",
-				(arguments, globalScope, triggerScope) -> {
-					return IntegerJassValue.of(WarsmashConstants.MAX_PLAYERS - 4);
-				});
+				new JassNative75_GetPlayerNeutralAggressive());
 		jassProgramVisitor.getJassNativeManager().createNative("GetBJPlayerNeutralVictim",
-				(arguments, globalScope, triggerScope) -> {
-					return IntegerJassValue.of(WarsmashConstants.MAX_PLAYERS - 3);
-				});
+				new JassNative74_GetBJPlayerNeutralVictim());
 		jassProgramVisitor.getJassNativeManager().createNative("GetBJPlayerNeutralExtra",
-				(arguments, globalScope, triggerScope) -> {
-					return IntegerJassValue.of(WarsmashConstants.MAX_PLAYERS - 2);
-				});
+				new JassNative73_GetBJPlayerNeutralExtra());
 		jassProgramVisitor.getJassNativeManager().createNative("GetPlayerNeutralPassive",
-				(arguments, globalScope, triggerScope) -> {
-					return IntegerJassValue.of(WarsmashConstants.MAX_PLAYERS - 1);
-				});
+				new JassNative72_GetPlayerNeutralPassive());
 		jassProgramVisitor.getJassNativeManager().createNative("GetBJMaxPlayers",
-				(arguments, globalScope, triggerScope) -> {
-					return IntegerJassValue.of(WarsmashConstants.MAX_PLAYERS - 4);
-				});
+				new JassNative71_GetBJMaxPlayers());
 		jassProgramVisitor.getJassNativeManager().createNative("GetBJMaxPlayerSlots",
-				(arguments, globalScope, triggerScope) -> {
-					return IntegerJassValue.of(WarsmashConstants.MAX_PLAYERS);
-				});
+				new JassNative70_GetBJMaxPlayerSlots());
 	}
 
 	public static void registerTypingNatives(final JassProgram jassProgramVisitor, final HandleJassType raceType,
@@ -10167,412 +3229,128 @@ public class Jass2 {
 			final HandleJassType weapontypeType, final HandleJassType soundtypeType,
 			final HandleJassType pathingtypeType) {
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertRace",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					CRace race = WarsmashConstants.RACE_MANAGER.getRace(i);
-					if (race == null) {
-						race = new CRace(i); // Give them a placeholder!
-					}
-					return new HandleJassValue(raceType, race);
-				});
+				new JassNative69_ConvertRace(raceType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertAllianceType",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(alliancetypeType, CAllianceType.VALUES[i]);
-				});
+				new JassNative68_ConvertAllianceType(alliancetypeType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertRacePref",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					CRacePreference racePreference = WarsmashConstants.RACE_MANAGER.getRacePreference(i);
-					if (racePreference == null) {
-						racePreference = new CRacePreference(i); // Give them a placeholder!
-					}
-					return new HandleJassValue(racepreferenceType, racePreference);
-				});
+				new JassNative67_ConvertRacePref(racepreferenceType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertIGameState",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(igamestateType, CGameState.VALUES[i]);
-				});
+				new JassNative66_ConvertIGameState(igamestateType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertFGameState",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(fgamestateType, CGameState.VALUES[i]);
-				});
+				new JassNative65_ConvertFGameState(fgamestateType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertPlayerState",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(playerstateType, CPlayerState.VALUES[i]);
-				});
+				new JassNative64_ConvertPlayerState(playerstateType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertPlayerScore",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(playerscoreType, CPlayerScore.VALUES[i]);
-				});
+				new JassNative63_ConvertPlayerScore(playerscoreType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertPlayerGameResult",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(playergameresultType, CPlayerGameResult.VALUES[i]);
-				});
+				new JassNative62_ConvertPlayerGameResult(playergameresultType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertUnitState",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(unitstateType, CUnitState.VALUES[i]);
-				});
+				new JassNative61_ConvertUnitState(unitstateType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertAIDifficulty",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(aidifficultyType, AIDifficulty.VALUES[i]);
-				});
+				new JassNative60_ConvertAIDifficulty(aidifficultyType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertGameEvent",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(gameeventType, JassGameEventsWar3.VALUES[i]);
-				});
+				new JassNative59_ConvertGameEvent(gameeventType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertPlayerEvent",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(playereventType, JassGameEventsWar3.VALUES[i]);
-				});
+				new JassNative58_ConvertPlayerEvent(playereventType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertPlayerUnitEvent",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(playeruniteventType, JassGameEventsWar3.VALUES[i]);
-				});
+				new JassNative57_ConvertPlayerUnitEvent(playeruniteventType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertWidgetEvent",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(widgeteventType, JassGameEventsWar3.VALUES[i]);
-				});
+				new JassNative56_ConvertWidgetEvent(widgeteventType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertDialogEvent",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(dialogeventType, JassGameEventsWar3.VALUES[i]);
-				});
+				new JassNative55_ConvertDialogEvent(dialogeventType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertUnitEvent",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(uniteventType, JassGameEventsWar3.VALUES[i]);
-				});
+				new JassNative54_ConvertUnitEvent(uniteventType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertLimitOp",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(limitopType, CLimitOp.VALUES[i]);
-				});
+				new JassNative53_ConvertLimitOp(limitopType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertUnitType",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(unittypeType, CUnitTypeJass.VALUES[i]);
-				});
+				new JassNative52_ConvertUnitType(unittypeType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertGameSpeed",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(gamespeedType, CGameSpeed.VALUES[i]);
-				});
+				new JassNative51_ConvertGameSpeed(gamespeedType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertPlacement",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(placementType, CMapPlacement.VALUES[i]);
-				});
+				new JassNative50_ConvertPlacement(placementType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertStartLocPrio",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(startlocprioType, CStartLocPrio.VALUES[i]);
-				});
+				new JassNative49_ConvertStartLocPrio(startlocprioType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertGameDifficulty",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(gamedifficultyType, CMapDifficulty.VALUES[i]);
-				});
+				new JassNative48_ConvertGameDifficulty(gamedifficultyType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertGameType",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(gametypeType, CGameType.getById(i));
-				});
+				new JassNative47_ConvertGameType(gametypeType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertMapFlag",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(mapflagType, CMapFlag.getById(i));
-				});
+				new JassNative46_ConvertMapFlag(mapflagType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertMapVisibility",
-				(arguments, globalScope, triggerScope) -> {
-					return new HandleJassValue(mapvisibilityType, null);
-				});
+				new JassNative45_ConvertMapVisibility(mapvisibilityType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertMapSetting",
-				(arguments, globalScope, triggerScope) -> {
-					return new HandleJassValue(mapsettingType, null);
-				});
+				new JassNative44_ConvertMapSetting(mapsettingType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertMapDensity",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(mapdensityType, CMapDensity.VALUES[i]);
-				});
+				new JassNative43_ConvertMapDensity(mapdensityType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertMapControl",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(mapcontrolType, CMapControl.VALUES[i]);
-				});
+				new JassNative42_ConvertMapControl(mapcontrolType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertPlayerColor",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					if (i >= CPlayerColor.VALUES.length) {
-						return playercolorType.getNullValue();
-					}
-					return new HandleJassValue(playercolorType, CPlayerColor.VALUES[i]);
-				});
+				new JassNative41_ConvertPlayerColor(playercolorType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertPlayerSlotState",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(playerslotstateType, CPlayerSlotState.VALUES[i]);
-				});
+				new JassNative40_ConvertPlayerSlotState(playerslotstateType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertVolumeGroup",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(volumegroupType, CSoundVolumeGroup.VALUES[i]);
-				});
+				new JassNative39_ConvertVolumeGroup(volumegroupType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertCameraField",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(camerafieldType, CCameraField.VALUES[i]);
-				});
+				new JassNative38_ConvertCameraField(camerafieldType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertBlendMode",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(blendmodeType, CBlendMode.VALUES[i]);
-				});
+				new JassNative37_ConvertBlendMode(blendmodeType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertRarityControl",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(raritycontrolType, CRarityControl.VALUES[i]);
-				});
+				new JassNative36_ConvertRarityControl(raritycontrolType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertTexMapFlags",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(texmapflagsType, CTexMapFlags.VALUES[i]);
-				});
+				new JassNative35_ConvertTexMapFlags(texmapflagsType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertFogState",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(fogstateType, CFogState.getById(i));
-				});
+				new JassNative34_ConvertFogState(fogstateType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertEffectType",
 				(arguments, globalScope, triggerType) -> {
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(effecttypeType, CEffectType.VALUES[i]);
 				});
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertVersion",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(versionType, CVersion.VALUES[i]);
-				});
+				new JassNative33_ConvertVersion(versionType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertItemType",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(itemtypeType, CItemTypeJass.VALUES[i]);
-				});
+				new JassNative32_ConvertItemType(itemtypeType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertAttackType",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					if (i < CAttackTypeJass.VALUES.length) {
-						return new HandleJassValue(attacktypeType, CAttackTypeJass.VALUES[i]);
-					}
-					else {
-						return new HandleJassValue(attacktypeType, null);
-					}
-				});
+				new JassNative31_ConvertAttackType(attacktypeType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertDamageType",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(damagetypeType, CDamageType.VALUES[i]);
-				});
+				new JassNative30_ConvertDamageType(damagetypeType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertWeaponType",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(weapontypeType, CWeaponSoundTypeJass.VALUES[i]);
-				});
+				new JassNative29_ConvertWeaponType(weapontypeType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertSoundType",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(soundtypeType, CSoundType.VALUES[i]);
-				});
+				new JassNative28_ConvertSoundType(soundtypeType));
 		jassProgramVisitor.getJassNativeManager().createNative("ConvertPathingType",
-				(arguments, globalScope, triggerScope) -> {
-					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new HandleJassValue(pathingtypeType, CPathingTypeJass.VALUES[i]);
-				});
-		jassProgramVisitor.getJassNativeManager().createNative("OrderId", (arguments, globalScope, triggerScope) -> {
-			final String idString = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-			final int orderId = OrderIdUtils.getOrderId(idString);
-			return IntegerJassValue.of(orderId);
-		});
+				new JassNative27_ConvertPathingType(pathingtypeType));
+		jassProgramVisitor.getJassNativeManager().createNative("OrderId", new JassNative26_OrderId());
 		jassProgramVisitor.getJassNativeManager().createNative("OrderId2String",
-				(arguments, globalScope, triggerScope) -> {
-					final Integer id = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-					return new StringJassValue(OrderIdUtils.getStringFromOrderId(id));
-				});
+				new JassNative25_OrderId2String());
 	}
 
 	public static void registerConversionAndStringNatives(final JassProgram jassProgramVisitor, final GameUI gameUI) {
-		jassProgramVisitor.getJassNativeManager().createNative("Deg2Rad", (arguments, globalScope, triggerScope) -> {
-			final Double value = arguments.get(0).visit(RealJassValueVisitor.getInstance());
-			return RealJassValue.of(StrictMath.toRadians(value));
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("Rad2Deg", (arguments, globalScope, triggerScope) -> {
-			final Double value = arguments.get(0).visit(RealJassValueVisitor.getInstance());
-			return RealJassValue.of(StrictMath.toDegrees(value));
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("Sin", (arguments, globalScope, triggerScope) -> {
-			final Double value = arguments.get(0).visit(RealJassValueVisitor.getInstance());
-			return RealJassValue.of(StrictMath.sin(value));
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("Cos", (arguments, globalScope, triggerScope) -> {
-			final Double value = arguments.get(0).visit(RealJassValueVisitor.getInstance());
-			return RealJassValue.of(StrictMath.cos(value));
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("Tan", (arguments, globalScope, triggerScope) -> {
-			final Double value = arguments.get(0).visit(RealJassValueVisitor.getInstance());
-			return RealJassValue.of(StrictMath.tan(value));
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("Asin", (arguments, globalScope, triggerScope) -> {
-			final Double value = arguments.get(0).visit(RealJassValueVisitor.getInstance());
-			final double result = StrictMath.asin(value);
-			if (Double.isNaN(result)) {
-				return RealJassValue.of(0);
-			}
-			return RealJassValue.of(result);
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("Acos", (arguments, globalScope, triggerScope) -> {
-			final Double value = arguments.get(0).visit(RealJassValueVisitor.getInstance());
-			final double result = StrictMath.acos(value);
-			if (Double.isNaN(result)) {
-				return RealJassValue.of(0);
-			}
-			return RealJassValue.of(result);
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("Atan", (arguments, globalScope, triggerScope) -> {
-			final Double value = arguments.get(0).visit(RealJassValueVisitor.getInstance());
-			final double result = StrictMath.atan(value);
-			if (Double.isNaN(result)) {
-				return RealJassValue.of(0);
-			}
-			return RealJassValue.of(result);
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("Atan2", (arguments, globalScope, triggerScope) -> {
-			final Double y = arguments.get(0).visit(RealJassValueVisitor.getInstance());
-			final Double x = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-			final double result = StrictMath.atan2(y, x);
-			if (Double.isNaN(result)) {
-				return RealJassValue.of(0);
-			}
-			return RealJassValue.of(result);
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("SquareRoot", (arguments, globalScope, triggerScope) -> {
-			final Double value = arguments.get(0).visit(RealJassValueVisitor.getInstance());
-			final double result = StrictMath.sqrt(value);
-			return RealJassValue.of(result);
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("Pow", (arguments, globalScope, triggerScope) -> {
-			final Double y = arguments.get(0).visit(RealJassValueVisitor.getInstance());
-			final Double x = arguments.get(1).visit(RealJassValueVisitor.getInstance());
-			final double result = StrictMath.pow(y, x);
-			if (Double.isNaN(result)) {
-				return RealJassValue.of(0);
-			}
-			return RealJassValue.of(result);
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("I2R", (arguments, globalScope, triggerScope) -> {
-			final Integer i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-			return RealJassValue.of(i.doubleValue());
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("R2I", (arguments, globalScope, triggerScope) -> {
-			final Double r = arguments.get(0).visit(RealJassValueVisitor.getInstance());
-			return IntegerJassValue.of(r.intValue());
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("I2S", (arguments, globalScope, triggerScope) -> {
-			final Integer i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
-			return new StringJassValue(i.toString());
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("R2S", (arguments, globalScope, triggerScope) -> {
-			final Double r = arguments.get(0).visit(RealJassValueVisitor.getInstance());
-			return new StringJassValue(r.toString());
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("R2SW", (arguments, globalScope, triggerScope) -> {
-			final Double r = arguments.get(0).visit(RealJassValueVisitor.getInstance());
-			final int width = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-			final int precision = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-			return new StringJassValue(String.format("%" + precision + "." + width + "f", r));
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("S2I", (arguments, globalScope, triggerScope) -> {
-			final String s = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-			try {
-				final int intValue = Integer.parseInt(s);
-				return IntegerJassValue.of(intValue);
-			}
-			catch (final Exception exc) {
-				return IntegerJassValue.of(0);
-			}
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("S2R", (arguments, globalScope, triggerScope) -> {
-			final String s = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-			try {
-				final double parsedValue = Double.parseDouble(s);
-				return RealJassValue.of(parsedValue);
-			}
-			catch (final Exception exc) {
-				return RealJassValue.of(0);
-			}
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("SubString", (arguments, globalScope, triggerScope) -> {
-			final String s = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-			int start = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-			int end = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
-			if (start > s.length()) {
-				start = s.length();
-			}
-			if (start < 0) {
-				start = 0;
-			}
-			if (end > s.length()) {
-				end = s.length();
-			}
-			if (end < start) {
-				end = start;
-			}
-			return new StringJassValue(s.substring(start, end));
-		});
+		jassProgramVisitor.getJassNativeManager().createNative("Deg2Rad", new JassNative24_Deg2Rad());
+		jassProgramVisitor.getJassNativeManager().createNative("Rad2Deg", new JassNative23_Rad2Deg());
+		jassProgramVisitor.getJassNativeManager().createNative("Sin", new JassNative22_Sin());
+		jassProgramVisitor.getJassNativeManager().createNative("Cos", new JassNative21_Cos());
+		jassProgramVisitor.getJassNativeManager().createNative("Tan", new JassNative20_Tan());
+		jassProgramVisitor.getJassNativeManager().createNative("Asin", new JassNative19_Asin());
+		jassProgramVisitor.getJassNativeManager().createNative("Acos", new JassNative18_Acos());
+		jassProgramVisitor.getJassNativeManager().createNative("Atan", new JassNative17_Atan());
+		jassProgramVisitor.getJassNativeManager().createNative("Atan2", new JassNative16_Atan2());
+		jassProgramVisitor.getJassNativeManager().createNative("SquareRoot", new JassNative15_SquareRoot());
+		jassProgramVisitor.getJassNativeManager().createNative("Pow", new JassNative14_Pow());
+		jassProgramVisitor.getJassNativeManager().createNative("I2R", new JassNative13_I2R());
+		jassProgramVisitor.getJassNativeManager().createNative("R2I", new JassNative12_R2I());
+		jassProgramVisitor.getJassNativeManager().createNative("I2S", new JassNative11_I2S());
+		jassProgramVisitor.getJassNativeManager().createNative("R2S", new JassNative10_R2S());
+		jassProgramVisitor.getJassNativeManager().createNative("R2SW", new JassNative9_R2SW());
+		jassProgramVisitor.getJassNativeManager().createNative("S2I", new JassNative8_S2I());
+		jassProgramVisitor.getJassNativeManager().createNative("S2R", new JassNative7_S2R());
+		jassProgramVisitor.getJassNativeManager().createNative("SubString", new JassNative6_SubString());
 		jassProgramVisitor.getJassNativeManager().createNative("StringLength",
-				(arguments, globalScope, triggerScope) -> {
-					final String s = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-					return IntegerJassValue.of(s.length());
-				});
-		jassProgramVisitor.getJassNativeManager().createNative("StringCase", (arguments, globalScope, triggerScope) -> {
-			final String s = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-			final boolean upper = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-			return new StringJassValue(upper ? s.toUpperCase(Locale.US) : s.toLowerCase(Locale.US));
-		});
-		jassProgramVisitor.getJassNativeManager().createNative("StringHash", (arguments, globalScope, triggerScope) -> {
-			final String s = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-			return IntegerJassValue.of(s.hashCode());
-		});
+				new JassNative5_StringLength());
+		jassProgramVisitor.getJassNativeManager().createNative("StringCase", new JassNative4_StringCase());
+		jassProgramVisitor.getJassNativeManager().createNative("StringHash", new JassNative3_StringHash());
 		jassProgramVisitor.getJassNativeManager().createNative("GetLocalizedString",
-				(arguments, globalScope, triggerScope) -> {
-					final String key = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-					// TODO this might be wrong, or a subset of the needed return values
-					final String decoratedString = gameUI.getTemplates().getDecoratedString(key);
-					if (key.equals(decoratedString)) {
-						LOGGER.error("GetLocalizedString: NOT FOUND: " + key);
-					}
-					return new StringJassValue(decoratedString);
-				});
+				new JassNative2_GetLocalizedString(gameUI));
 		jassProgramVisitor.getJassNativeManager().createNative("GetLocalizedHotkey",
-				(arguments, globalScope, triggerScope) -> {
-					final String key = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-					// TODO this might be wrong, or a subset of the needed return values
-					final String decoratedString = gameUI.getTemplates().getDecoratedString(key);
-					if (key.equals(decoratedString)) {
-						LOGGER.error("GetLocalizedHotkey: NOT FOUND: " + key);
-					}
-					return IntegerJassValue.of(decoratedString.charAt(0));
-				});
+				new JassNative1_GetLocalizedHotkey(gameUI));
 	}
 }

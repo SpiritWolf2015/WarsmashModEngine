@@ -132,24 +132,24 @@ public class CAbilityData {
 //		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHtc"),
 //				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityThunderClap(handleId, alias)));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANfb"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityThunderBolt(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityThunderBolt()));
 //		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHav"),
 //				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityAvatar(handleId, alias)));
 
 		// Blood Mage:
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Apxf"), new CAbilityTypeDefinitionPhoenixFire());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHpx"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilitySummonPhoenix(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilitySummonPhoenix()));
 
 		// ----Orc----
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AOsf"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityFeralSpirit(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityFeralSpirit()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AOcl"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityChainLightning(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityChainLightning()));
 
 		// Tauren Chieftain
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AOws"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityWarStomp(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityWarStomp()));
 
 		// Burrow:
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Abun"), new CAbilityTypeDefinitionCargoHoldBurrow());
@@ -158,70 +158,70 @@ public class CAbilityData {
 		// ----Night Elf----
 		// Keeper
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEfn"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityForceOfNature(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityForceOfNature()));
 
 		// Demon Hunter:
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEim"), new CAbilityTypeDefinitionImmolation());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEmb"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityManaBurn(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityManaBurn()));
 
 		// Moon Priestess
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEst"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilitySummonOwlScout(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilitySummonOwlScout()));
 
 		// Warden
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEbl"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityBlink(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityBlink()));
 
 		// ----Undead----
 		// Death Knight
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AUdc"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityDeathCoil(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityDeathCoil()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AUdp"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityDeathPact(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityDeathPact()));
 
 		// Light
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AUdr"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityDarkRitual(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityDarkRitual()));
 
 		// Entangled Mine:
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Aenc"),
 				new CAbilityTypeDefinitionCargoHoldEntangledMine());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Aent"), new CAbilityTypeDefinitionSpellBase(
-				(handleId, alias) -> new CAbilityEntangleGoldMine(handleId, alias)));
+				new CAbilityDataFactory_CAbilityEntangleGoldMine()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Aegm"), new CAbilityTypeDefinitionSpellBase(
 				(handleId, alias) -> new CAbilityEntangledMine(handleId, alias, alias)));
 
 		// Ancients:
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Aeat"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityEatTree(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityEatTree()));
 
 		// Moon Well
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Ambt"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityMoonWell(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityMoonWell()));
 		// ----Neutral----
 		// Dark Ranger:
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANch"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityCharm(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityCharm()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AIco"), // Item Command
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityCharm(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityCharm()));
 		// Tinker
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANcs"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityClusterRockets(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityClusterRockets()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANfy"),
 				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityFactory(handleId, alias, alias)));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANsy"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityPocketFactory(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityPocketFactory()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Asds"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityKaboom(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityKaboom()));
 
 		// Beastmaster
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANsg"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilitySummonGrizzly(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilitySummonGrizzly()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANsq"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilitySummonQuilbeast(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilitySummonQuilbeast()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANsw"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilitySummonHawk(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilitySummonHawk()));
 
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHca"), new CAbilityTypeDefinitionColdArrows());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Agld"), new CAbilityTypeDefinitionGoldMine());
@@ -260,17 +260,17 @@ public class CAbilityData {
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AIde"), new CAbilityTypeDefinitionItemDefenseBonus());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AIml"), new CAbilityTypeDefinitionItemLifeBonus());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AImm"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityItemManaBonus(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityItemManaBonus()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AIfs"), new CAbilityTypeDefinitionSpellBase(
-				(handleId, alias) -> new CAbilityItemFigurineSummon(handleId, alias)));
+				new CAbilityDataFactory_CAbilityItemFigurineSummon()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AImi"), new CAbilityTypeDefinitionSpellBase(
-				(handleId, alias) -> new CAbilityItemPermanentLifeGain(handleId, alias)));
+				new CAbilityDataFactory_CAbilityItemPermanentLifeGain()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AIem"), new CAbilityTypeDefinitionSpellBase(
-				(handleId, alias) -> new CAbilityItemExperienceGain(handleId, alias)));
+				new CAbilityDataFactory_CAbilityItemExperienceGain()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AIgo"), new CAbilityTypeDefinitionSpellBase(
-				(handleId, alias) -> new CAbilityItemChestOfGold(handleId, alias)));
+				new CAbilityDataFactory_CAbilityItemChestOfGold()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AIlm"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityItemLevelGain(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityItemLevelGain()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Acar"), new CAbilityTypeDefinitionCargoHold());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Aloa"), new CAbilityTypeDefinitionLoad());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Adro"), new CAbilityTypeDefinitionDrop());
@@ -279,9 +279,9 @@ public class CAbilityData {
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Aroo"), new CAbilityTypeDefinitionRoot());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ARal"), new CAbilityTypeDefinitionRally());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Awrp"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityWayGate(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityWayGate()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AOww"),
-				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityWhirlWind(handleId, alias)));
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityWhirlWind()));
 
 		LOGGER.error("========================================================================");
 		LOGGER.error("Starting to load ability builder");

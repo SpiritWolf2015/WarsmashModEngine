@@ -8,11 +8,11 @@ import com.hiveworkshop.rms.parsers.mdlx.timeline.MdlxUInt32Timeline;
 public interface MdlxTimelineDescriptor {
 	MdlxTimeline<?> createTimeline();
 
-	MdlxTimelineDescriptor UINT32_TIMELINE = MdlxUInt32Timeline::new;
+	MdlxTimelineDescriptor UINT32_TIMELINE = new MdlxUInt32TimelineDescriptor();
 
-	MdlxTimelineDescriptor FLOAT_TIMELINE = MdlxFloatTimeline::new;
+	MdlxTimelineDescriptor FLOAT_TIMELINE = new MdlxFloatTimelineDescriptor();
 
-	MdlxTimelineDescriptor VECTOR3_TIMELINE = () -> new MdlxFloatArrayTimeline(3);
+	MdlxTimelineDescriptor VECTOR3_TIMELINE = new MdlxFloatArrayTimeline3Descriptor();
 
-	MdlxTimelineDescriptor VECTOR4_TIMELINE = () -> new MdlxFloatArrayTimeline(4);
+	MdlxTimelineDescriptor VECTOR4_TIMELINE = new MdlxFloatArrayTimeline4Descriptor();
 }
