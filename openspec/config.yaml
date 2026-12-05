@@ -4,8 +4,8 @@ schema: spec-driven
 # Keep concise: only facts an agent cannot reliably infer by reading the code.
 context: |
   Warsmash Mod Engine is a Warcraft III emulator written in Java + LibGDX.
-  - Compile with Java 17, but source must stay Java 8 syntax (no var, records, text blocks).
-  - Build with Gradle 7.3.3 wrapper; Windows uses gradlew.bat.
+  - Compile and run with JDK 25, but source must stay Java 8 syntax (no var, records, text blocks).
+  - Build with Gradle 9.3.0 wrapper; Windows uses gradlew.bat.
   - The project is AGPL-3.0. Much code is transcribed from mdx-m3-viewer, HiveWE,
     and other open-source projects: preserve per-file copyright headers when editing.
   - Multiplayer uses deterministic lockstep at 20 Hz. Any change touching CSimulation,
