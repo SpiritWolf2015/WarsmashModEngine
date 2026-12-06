@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.codec;
+// 职责：未知字段忽略与坏包跳过的 Protobuf 兼容测试。
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;

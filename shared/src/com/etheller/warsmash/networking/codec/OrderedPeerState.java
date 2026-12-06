@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.codec;
+// 职责：单个对端的发送序号、期望序号与帧缓存状态。
 
 import java.util.HashMap;
 import java.util.Map;

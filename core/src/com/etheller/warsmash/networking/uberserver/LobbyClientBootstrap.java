@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.uberserver;
+// 职责：大厅客户端 bootstrap，连接 NioSocketChannel 并返回可写出的 Channel。
 
 import java.net.InetSocketAddress;
 

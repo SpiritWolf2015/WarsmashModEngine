@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.uberserver;
+// 职责：大厅服务器 bootstrap，绑定 NioServerSocketChannel 并装配子通道 pipeline。
 
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.channel.Channel;

@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.transport;
+// 职责：对局服务器的有序层、解码与分发 pipeline。
 
 import com.etheller.warsmash.networking.ClientToServerListener;
 import com.etheller.warsmash.networking.WarsmashServerParser;

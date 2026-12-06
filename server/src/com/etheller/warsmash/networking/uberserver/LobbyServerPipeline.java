@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.uberserver;
+// 职责：大厅服务器子通道的拆帧、解码与分发 pipeline。
 
 import java.nio.ByteOrder;
 

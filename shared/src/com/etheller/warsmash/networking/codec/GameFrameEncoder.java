@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.codec;
+// 职责：把 Protobuf 消息编码为长度前缀帧。
 
 import com.google.protobuf.MessageLite;
 

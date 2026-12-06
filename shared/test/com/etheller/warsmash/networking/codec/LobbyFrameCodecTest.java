@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.codec;
+// 职责：大厅登录、建房与加入消息的编解码往返测试。
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;

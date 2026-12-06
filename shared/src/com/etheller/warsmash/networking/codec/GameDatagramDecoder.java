@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.codec;
+// 职责：把 UDP 数据报中的长度前缀帧解码为带发送地址的入站消息。
 
 import java.net.SocketAddress;
 import java.util.ArrayList;

@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.uberserver;
+// 职责：大厅登录、建房与进入对局全流程的端到端集成测试。
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 

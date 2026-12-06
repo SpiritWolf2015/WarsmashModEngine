@@ -8,9 +8,8 @@ option java_package = "com.etheller.warsmash.networking.proto.lobby";
 option java_outer_classname = "LobbyProtocol";
 option java_multiple_files = true;
 
-// The oneof field numbers mirror the legacy
-// GamingNetworkClientToServerListenerProtocol2 /
-// GamingNetworkServerToClientListenerProtocol2 message type constants.
+// oneof 字段编号沿用旧 GamingNetworkClientToServerListenerProtocol2 /
+// GamingNetworkServerToClientListenerProtocol2 的消息类型常量。
 
 message LobbyClientToServerEnvelope {
   reserved 17 to 20;

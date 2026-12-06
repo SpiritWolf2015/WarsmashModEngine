@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.codec;
+// 职责：密码哈希字符数组与字节串的互转工具。
 
 import com.google.protobuf.ByteString;
 

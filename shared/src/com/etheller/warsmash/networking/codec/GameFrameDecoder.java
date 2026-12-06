@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.codec;
+// 职责：按长度前缀把字节流解码为对局 envelope。
 
 import java.util.List;
 

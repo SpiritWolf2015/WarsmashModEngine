@@ -6,10 +6,9 @@ option java_package = "com.etheller.warsmash.networking.proto";
 option java_outer_classname = "GameProtocol";
 option java_multiple_files = true;
 
-// The oneof field numbers mirror the legacy ClientToServerProtocol /
-// ServerToClientProtocol message type constants, so the wire contract can be
-// audited against docs/reference/network-protocol.md.
-// 12 to 19 are reserved for future message types; 20 carries the handshake.
+// oneof 字段编号沿用旧 ClientToServerProtocol / ServerToClientProtocol 的消息类型常量，
+// 便于与 docs/reference/network-protocol.md 的字节契约逐项对照。
+// 12 至 19 保留给将来的消息类型，20 用于协议版本握手。
 
 message ClientToServerEnvelope {
   reserved 12 to 19;

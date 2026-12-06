@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.codec;
+// 职责：有序层重传请求、按序交付与心跳回合消息测试。
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;

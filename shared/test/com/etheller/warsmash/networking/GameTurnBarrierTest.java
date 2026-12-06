@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking;
+// 职责：回合 barrier 必须等待全部客户端完成的单元测试。
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

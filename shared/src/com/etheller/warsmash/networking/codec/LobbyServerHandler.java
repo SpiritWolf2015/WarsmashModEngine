@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.codec;
+// 职责：把大厅客户端 envelope 分发到服务器 listener。
 
 import java.nio.ByteBuffer;
 

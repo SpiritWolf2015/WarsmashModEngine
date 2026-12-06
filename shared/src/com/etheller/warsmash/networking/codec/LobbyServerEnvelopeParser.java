@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.codec;
+// 职责：解析大厅服务器发往客户端的 envelope。
 
 import com.etheller.warsmash.networking.proto.lobby.LobbyServerToClientEnvelope;
 import com.google.protobuf.InvalidProtocolBufferException;

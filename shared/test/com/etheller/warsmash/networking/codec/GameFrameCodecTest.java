@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.codec;
+// 职责：对局帧编解码往返、多消息、坏包与半包测试。
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;

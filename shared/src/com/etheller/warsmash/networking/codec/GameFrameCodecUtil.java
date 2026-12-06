@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.codec;
+// 职责：对局帧的编码与批量解码工具。
 
 import java.util.List;
 

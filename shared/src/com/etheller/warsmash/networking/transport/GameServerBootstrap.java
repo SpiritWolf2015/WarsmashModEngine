@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.transport;
+// 职责：对局服务器 bootstrap，绑定 NioDatagramChannel 并返回 Channel。
 
 import com.etheller.warsmash.networking.ClientToServerListener;
 

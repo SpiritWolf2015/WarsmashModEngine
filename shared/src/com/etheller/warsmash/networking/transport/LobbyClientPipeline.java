@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.transport;
+// 职责：大厅客户端的拆帧、解码与分发 pipeline。
 
 import java.nio.ByteOrder;
 

@@ -6,8 +6,8 @@ option java_package = "com.etheller.warsmash.networking.proto.lobby";
 option java_outer_classname = "LobbyCommon";
 option java_multiple_files = true;
 
-// Enum values mirror the ordinal of the matching Java enum under
-// net.warsmash.uberserver, so codec conversion is a direct index mapping.
+// 枚举值与 net.warsmash.uberserver 下对应 Java 枚举的 ordinal 一致，
+// 因此 codec 转换可以直接按序号索引。
 
 enum HandshakeDeniedReason {
   BAD_GAME = 0;

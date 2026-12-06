@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.codec;
+// 职责：把大厅帧解析为 Protobuf envelope。
 
 import java.util.List;
 

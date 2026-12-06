@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.uberserver;
+// 职责：记录大厅回调与会话令牌的测试监听器。
 
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;

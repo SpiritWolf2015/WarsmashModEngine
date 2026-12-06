@@ -1,4 +1,5 @@
 package com.etheller.warsmash.networking.codec;
+// 职责：对局 UDP 有序层，负责序号、缺口重传请求与按序交付。
 
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
