@@ -267,6 +267,6 @@ public class JassNative525_GetResearchingUnit implements JassFunction {
 
 						return new HandleJassValue(unitType,
 								((CommonTriggerExecutionScope) triggerScope).getResearchingUnit());
-					
+
 	}
 }

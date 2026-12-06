@@ -288,6 +288,6 @@ public class JassNative282_CreateTimedTickingBuff implements JassFunction {
 						ability.setArtType(artType);
 
 						return new HandleJassValue(buffType, ability);
-					
+
 	}
 }

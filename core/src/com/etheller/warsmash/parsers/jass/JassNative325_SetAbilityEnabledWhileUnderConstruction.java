@@ -267,6 +267,6 @@ public class JassNative325_SetAbilityEnabledWhileUnderConstruction implements Ja
 						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						ability.setEnabledWhileUnderConstruction(flag);
 						return null;
-					
+
 	}
 }

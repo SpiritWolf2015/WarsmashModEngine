@@ -270,6 +270,6 @@ public class JassNative888_MoveLocation implements JassFunction {
 						whichLocation.x = x;
 						whichLocation.y = y;
 						return null;
-					
+
 	}
 }

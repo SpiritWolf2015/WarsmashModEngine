@@ -271,6 +271,6 @@ public class JassNative858_TriggerRegisterEnterRegion implements JassFunction {
 								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
 						return new HandleJassValue(eventType,
 								region.add(new CRegionTriggerEnter(globalScope, trigger, boolexpr)));
-					
+
 	}
 }

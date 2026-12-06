@@ -269,6 +269,6 @@ public class JassNative112_SetCreatureDensity implements JassFunction {
 							.visit(ObjectJassValueVisitor.<CMapDensity>getInstance());
 					mapConfig.setCreatureDensity(creatureDensity);
 					return null;
-				
+
 	}
 }

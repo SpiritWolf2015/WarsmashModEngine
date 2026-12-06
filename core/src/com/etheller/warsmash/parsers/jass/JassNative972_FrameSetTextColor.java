@@ -268,6 +268,6 @@ public class JassNative972_FrameSetTextColor implements JassFunction {
 						final int colorInt = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						frame.setColor(new Color(colorInt));
 						return null;
-					
+
 	}
 }

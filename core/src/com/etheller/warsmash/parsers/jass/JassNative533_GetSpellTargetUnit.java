@@ -267,6 +267,6 @@ public class JassNative533_GetSpellTargetUnit implements JassFunction {
 
 						return new HandleJassValue(unitType,
 								((CommonTriggerExecutionScope) triggerScope).getSpellTargetUnit());
-					
+
 	}
 }

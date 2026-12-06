@@ -281,6 +281,6 @@ public class JassNative249_IsValidTarget implements JassFunction {
 									targetsAllowed, BooleanAbilityTargetCheckReceiver.<CWidget>getInstance().reset()));
 						}
 						return JassType.BOOLEAN.getNullValue();
-					
+
 	}
 }

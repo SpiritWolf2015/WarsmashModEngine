@@ -8,14 +8,14 @@ import static mpq.BlockTable.*;
 		public int compressedSize;
 		public int fileSize;
 		public int flags;
-		
+
 		public BlockTableEntry(mpq.data.BlockTableEntry source){
 			filePosition = source.getFilePosition();
 			compressedSize = source.getCompressedSize();
 			fileSize = source.getFileSize();
 			flags = source.getFlags();
 		}
-		
+
 		// raw constructor for data field
 		public BlockTableEntry(){
 		}
@@ -35,9 +35,9 @@ import static mpq.BlockTable.*;
 		public int getFlags() {
 			return flags;
 		}
-		
+
 		public boolean hasFlag(int flag){
 			return (flags & flag) != 0;
 		}
-		
+
 	}

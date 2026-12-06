@@ -269,6 +269,6 @@ public class JassNative770_SetItemUserData implements JassFunction {
 							whichItem.setUserData(value);
 						}
 						return null;
-					
+
 	}
 }

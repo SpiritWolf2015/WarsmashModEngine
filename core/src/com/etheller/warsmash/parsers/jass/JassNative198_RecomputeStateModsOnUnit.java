@@ -270,6 +270,6 @@ public class JassNative198_RecomputeStateModsOnUnit implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						unit.computeUnitState(outer.simulation, whichBuffType);
 						return null;
-					
+
 	}
 }

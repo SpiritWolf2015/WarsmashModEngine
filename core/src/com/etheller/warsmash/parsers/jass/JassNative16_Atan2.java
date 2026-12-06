@@ -270,6 +270,6 @@ public class JassNative16_Atan2 implements JassFunction {
 				return RealJassValue.of(0);
 			}
 			return RealJassValue.of(result);
-		
+
 	}
 }

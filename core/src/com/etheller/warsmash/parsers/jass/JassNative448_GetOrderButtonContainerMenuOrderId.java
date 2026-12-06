@@ -266,6 +266,6 @@ public class JassNative448_GetOrderButtonContainerMenuOrderId implements JassFun
 						final COrderButton orderCommandCard = arguments.get(0)
 								.visit(ObjectJassValueVisitor.getInstance());
 						return IntegerJassValue.of(orderCommandCard.getContainerMenuOrderId());
-					
+
 	}
 }

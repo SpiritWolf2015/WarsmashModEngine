@@ -269,6 +269,6 @@ public class JassNative472_AbilityRemoveOrderButton implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						abilityTypeTmp.removeJassOrder(commandCard);
 						return null;
-					
+
 	}
 }

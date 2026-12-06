@@ -269,6 +269,6 @@ public class JassNative246_UnitSetTemporaryDefenseBonus implements JassFunction 
 							targetUnit.setTemporaryDefenseBonus(defenseAmount.floatValue());
 						}
 						return null;
-					
+
 	}
 }

@@ -271,6 +271,6 @@ public class JassNative863_TriggerRegisterDialogEvent implements JassFunction {
 							return eventType.getNullValue();
 						}
 						return new HandleJassValue(eventType, dialog.addEvent(trigger));
-					
+
 	}
 }

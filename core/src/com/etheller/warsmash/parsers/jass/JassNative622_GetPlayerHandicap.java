@@ -265,6 +265,6 @@ public class JassNative622_GetPlayerHandicap implements JassFunction {
 
 						final CPlayer whichPlayer = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						return RealJassValue.of(whichPlayer.getHandicap());
-					
+
 	}
 }

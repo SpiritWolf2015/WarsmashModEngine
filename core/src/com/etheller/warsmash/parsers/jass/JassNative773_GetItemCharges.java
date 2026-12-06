@@ -268,6 +268,6 @@ public class JassNative773_GetItemCharges implements JassFunction {
 							return IntegerJassValue.of(0);
 						}
 						return IntegerJassValue.of(whichItem.getCharges());
-					
+
 	}
 }

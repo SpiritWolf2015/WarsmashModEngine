@@ -269,6 +269,6 @@ public class JassNative377_SetLocalStoreInteger implements JassFunction {
 						final Integer value = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
 						final Object object = localStore.put(childKey, value);
 						return BooleanJassValue.of(object != null);
-					
+
 	}
 }

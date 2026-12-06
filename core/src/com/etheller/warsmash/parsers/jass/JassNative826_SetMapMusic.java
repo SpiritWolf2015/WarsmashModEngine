@@ -274,6 +274,6 @@ public class JassNative826_SetMapMusic implements JassFunction {
 						final String musicField = outer.gameUI.trySkinField(musicName);
 						meleeUI.setMapMusic(musicField, random, index);
 						return null;
-					
+
 	}
 }

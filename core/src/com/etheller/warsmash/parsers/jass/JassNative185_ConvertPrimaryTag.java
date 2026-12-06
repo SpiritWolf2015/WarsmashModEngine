@@ -267,6 +267,6 @@ public class JassNative185_ConvertPrimaryTag implements JassFunction {
 
 						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(primarytagType, PrimaryTag.VALUES[i]);
-					
+
 	}
 }

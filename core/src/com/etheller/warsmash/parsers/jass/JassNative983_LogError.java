@@ -266,6 +266,6 @@ public class JassNative983_LogError implements JassFunction {
 						final String stringValue = arguments.get(0).visit(StringJassValueVisitor.getInstance());
 						Jass2.LOGGER.error(stringValue);
 						return null;
-					
+
 	}
 }

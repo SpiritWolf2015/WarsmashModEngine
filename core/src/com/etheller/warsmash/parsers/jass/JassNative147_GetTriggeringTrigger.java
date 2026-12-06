@@ -266,6 +266,6 @@ public class JassNative147_GetTriggeringTrigger implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 					return new HandleJassValue(triggerType, triggerScope.getTriggeringTrigger());
-				
+
 	}
 }

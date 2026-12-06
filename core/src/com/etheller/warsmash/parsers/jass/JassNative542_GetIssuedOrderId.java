@@ -264,6 +264,6 @@ public class JassNative542_GetIssuedOrderId implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return IntegerJassValue.of(((CommonTriggerExecutionScope) triggerScope).getIssuedOrderId());
-					
+
 	}
 }

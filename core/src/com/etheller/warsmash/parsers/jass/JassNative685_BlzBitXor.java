@@ -267,6 +267,6 @@ public class JassNative685_BlzBitXor implements JassFunction {
 						final Integer y = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 
 						return IntegerJassValue.of(x ^ y);
-					
+
 	}
 }

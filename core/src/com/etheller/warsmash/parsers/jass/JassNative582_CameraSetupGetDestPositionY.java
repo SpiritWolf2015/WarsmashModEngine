@@ -269,6 +269,6 @@ public class JassNative582_CameraSetupGetDestPositionY implements JassFunction {
 							return RealJassValue.of(cameraSetup.getDestPositionY());
 						}
 						return RealJassValue.ZERO;
-					
+
 	}
 }

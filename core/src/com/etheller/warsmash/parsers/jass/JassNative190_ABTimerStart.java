@@ -268,6 +268,6 @@ public class JassNative190_ABTimerStart implements JassFunction {
 						final ABTimer timer = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 						timer.start(outer.simulation);
 						return null;
-					
+
 	}
 }

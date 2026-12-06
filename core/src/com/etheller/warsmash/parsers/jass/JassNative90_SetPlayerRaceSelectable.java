@@ -268,6 +268,6 @@ public class JassNative90_SetPlayerRaceSelectable implements JassFunction {
 					final Boolean value = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 					player.setRaceSelectable(value);
 					return null;
-				
+
 	}
 }

@@ -277,6 +277,6 @@ public class JassNative720_SetUnitLookAt implements JassFunction {
 							renderPeer.lockTargetFacing(boneNameString, renderPeerTarget, offsetX, offsetY, offsetZ);
 						}
 						return null;
-					
+
 	}
 }

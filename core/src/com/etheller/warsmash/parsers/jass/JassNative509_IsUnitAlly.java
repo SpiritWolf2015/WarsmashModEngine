@@ -269,6 +269,6 @@ public class JassNative509_IsUnitAlly implements JassFunction {
 							return BooleanJassValue.FALSE;
 						}
 						return BooleanJassValue.of(whichUnit.isUnitAlly(whichPlayer));
-					
+
 	}
 }

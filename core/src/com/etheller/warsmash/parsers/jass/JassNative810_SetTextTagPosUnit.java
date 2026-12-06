@@ -287,6 +287,6 @@ public class JassNative810_SetTextTagPosUnit implements JassFunction {
 									+ estimatedBoundsMaxZ + heightOffset);
 						}
 						return null;
-					
+
 	}
 }

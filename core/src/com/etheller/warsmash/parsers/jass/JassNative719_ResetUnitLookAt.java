@@ -271,6 +271,6 @@ public class JassNative719_ResetUnitLookAt implements JassFunction {
 							renderPeer.resetLookAt();
 						}
 						return null;
-					
+
 	}
 }

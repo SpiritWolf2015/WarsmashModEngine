@@ -272,6 +272,6 @@ public class JassNative825_PlayMusic implements JassFunction {
 						final String musicField = outer.gameUI.trySkinField(musicName);
 						meleeUI.playMusic(musicField, true, 0);
 						return null;
-					
+
 	}
 }

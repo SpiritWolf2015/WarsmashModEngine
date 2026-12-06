@@ -267,6 +267,6 @@ public class JassNative200_AddUnitStateMod implements JassFunction {
 						final StateModBuff buff = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						unit.addStateModBuff(buff);
 						return null;
-					
+
 	}
 }

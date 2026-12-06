@@ -272,6 +272,6 @@ public class JassNative408_AbilityTypeLevelDataAddTargetAllowed implements JassF
 							targetsAllowed.add(targetType);
 						}
 						return null;
-					
+
 	}
 }

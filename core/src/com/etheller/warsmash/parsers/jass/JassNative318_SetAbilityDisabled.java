@@ -273,6 +273,6 @@ public class JassNative318_SetAbilityDisabled implements JassFunction {
 					abil.resetCooldown(outer.simulation, theUnit);
 				}
 				return null;
-			
+
 	}
 }

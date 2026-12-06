@@ -272,6 +272,6 @@ public class JassNative1_GetLocalizedHotkey implements JassFunction {
 						Jass2.LOGGER.error("GetLocalizedHotkey: NOT FOUND: " + key);
 					}
 					return IntegerJassValue.of(decoratedString.charAt(0));
-				
+
 	}
 }

@@ -269,6 +269,6 @@ public class JassNative916_ForceRemovePlayer implements JassFunction {
 								.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
 						force.remove(player);
 						return null;
-					
+
 	}
 }

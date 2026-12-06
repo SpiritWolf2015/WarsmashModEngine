@@ -267,6 +267,6 @@ public class JassNative649_SetSoundParamsFromLabel implements JassFunction {
 						final String soundLabel = arguments.get(1).visit(StringJassValueVisitor.getInstance());
 						// TODO NYI
 						return null;
-					
+
 	}
 }

@@ -274,6 +274,6 @@ public class JassNative976_FrameSetAnchor implements JassFunction {
 						frame.addAnchor(new AnchorDefinition(framePoint, GameUI.convertX(uiViewport, (float) x),
 								GameUI.convertY(uiViewport, (float) y)));
 						return null;
-					
+
 	}
 }

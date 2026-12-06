@@ -266,6 +266,6 @@ public class JassNative217_ForceResetUnitCurrentAnimation implements JassFunctio
 						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 						whichUnit.getUnitAnimationListener().forceResetCurrentAnimation();
 						return null;
-					
+
 	}
 }

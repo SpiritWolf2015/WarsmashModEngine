@@ -265,6 +265,6 @@ public class JassNative335_GetAbilityCodeId implements JassFunction {
 
 						final CAbility ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						return IntegerJassValue.of(ability.getCode().getValue());
-					
+
 	}
 }

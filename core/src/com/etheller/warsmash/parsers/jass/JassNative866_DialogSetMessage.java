@@ -269,6 +269,6 @@ public class JassNative866_DialogSetMessage implements JassFunction {
 						final String messageText = arguments.get(1).visit(StringJassValueVisitor.getInstance());
 						dialog.setTitle(outer.gameUI, messageText);
 						return null;
-					
+
 	}
 }

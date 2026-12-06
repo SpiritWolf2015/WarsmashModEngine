@@ -275,6 +275,6 @@ public class JassNative354_AddABConfDeathPreCastAction implements JassFunction {
 							list.add(new ABActionJass(callback));
 						}
 						return null;
-					
+
 	}
 }

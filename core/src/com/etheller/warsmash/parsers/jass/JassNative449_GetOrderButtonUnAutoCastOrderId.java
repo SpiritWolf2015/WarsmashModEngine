@@ -266,6 +266,6 @@ public class JassNative449_GetOrderButtonUnAutoCastOrderId implements JassFuncti
 						final COrderButton orderCommandCard = arguments.get(0)
 								.visit(ObjectJassValueVisitor.getInstance());
 						return IntegerJassValue.of(orderCommandCard.getAutoCastUnOrderId());
-					
+
 	}
 }

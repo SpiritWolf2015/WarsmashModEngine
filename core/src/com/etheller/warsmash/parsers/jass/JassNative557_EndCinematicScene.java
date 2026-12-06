@@ -267,6 +267,6 @@ public class JassNative557_EndCinematicScene implements JassFunction {
 
 						meleeUI.endCinematicScene();
 						return null;
-					
+
 	}
 }

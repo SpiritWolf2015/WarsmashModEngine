@@ -271,6 +271,6 @@ public class JassNative701_SetPlayerState implements JassFunction {
 						final int value = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
 						player.setPlayerState(outer.simulation, whichPlayerState, value);
 						return null;
-					
+
 	}
 }

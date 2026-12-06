@@ -269,6 +269,6 @@ public class JassNative118_SetGameTypeSupported implements JassFunction {
 					final Boolean value = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 					mapConfig.setGameTypeSupported(gameType, value);
 					return null;
-				
+
 	}
 }

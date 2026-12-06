@@ -280,6 +280,6 @@ public class JassNative286_CreateTimedArtBuff implements JassFunction {
 						}
 
 						return new HandleJassValue(buffType, ability);
-					
+
 	}
 }

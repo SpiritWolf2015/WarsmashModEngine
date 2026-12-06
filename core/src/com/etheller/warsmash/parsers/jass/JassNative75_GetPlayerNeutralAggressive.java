@@ -264,6 +264,6 @@ public class JassNative75_GetPlayerNeutralAggressive implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 					return IntegerJassValue.of(WarsmashConstants.MAX_PLAYERS - 4);
-				
+
 	}
 }

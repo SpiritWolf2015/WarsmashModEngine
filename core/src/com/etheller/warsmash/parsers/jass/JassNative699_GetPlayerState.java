@@ -270,6 +270,6 @@ public class JassNative699_GetPlayerState implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						return IntegerJassValue
 								.of(player.getPlayerState(outer.simulation, whichPlayerState));
-					
+
 	}
 }

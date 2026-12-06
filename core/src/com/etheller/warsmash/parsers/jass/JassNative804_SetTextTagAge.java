@@ -269,6 +269,6 @@ public class JassNative804_SetTextTagAge implements JassFunction {
 							textTag.setLifetime(age);
 						}
 						return null;
-					
+
 	}
 }

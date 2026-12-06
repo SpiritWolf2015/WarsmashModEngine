@@ -289,6 +289,6 @@ public class JassNative288_CreatePassiveBuff implements JassFunction {
 						ability.setPlaySfx(playSfx);
 
 						return new HandleJassValue(buffType, ability);
-					
+
 	}
 }

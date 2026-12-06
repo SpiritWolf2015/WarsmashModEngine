@@ -267,6 +267,6 @@ public class JassNative58_ConvertPlayerEvent implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(playereventType, JassGameEventsWar3.VALUES[i]);
-				
+
 	}
 }

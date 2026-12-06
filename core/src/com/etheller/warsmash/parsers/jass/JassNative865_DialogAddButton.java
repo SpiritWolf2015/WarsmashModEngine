@@ -270,6 +270,6 @@ public class JassNative865_DialogAddButton implements JassFunction {
 						final int hotkeyInt = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
 						meleeUI.createScriptDialogButton(dialog, buttonText, (char) hotkeyInt);
 						return null;
-					
+
 	}
 }

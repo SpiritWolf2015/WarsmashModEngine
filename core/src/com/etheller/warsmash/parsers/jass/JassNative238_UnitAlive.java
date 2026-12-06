@@ -268,6 +268,6 @@ public class JassNative238_UnitAlive implements JassFunction {
 							return BooleanJassValue.of(!targetUnit.isDead());
 						}
 						return BooleanJassValue.FALSE;
-					
+
 	}
 }

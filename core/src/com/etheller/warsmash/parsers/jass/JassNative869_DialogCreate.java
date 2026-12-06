@@ -268,6 +268,6 @@ public class JassNative869_DialogCreate implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return new HandleJassValue(dialogType, meleeUI.createScriptDialog(globalScope));
-					
+
 	}
 }

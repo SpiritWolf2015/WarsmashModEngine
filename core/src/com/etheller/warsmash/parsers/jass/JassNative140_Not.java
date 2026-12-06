@@ -268,6 +268,6 @@ public class JassNative140_Not implements JassFunction {
 			final TriggerBooleanExpression operand = arguments.get(0)
 					.visit(ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
 			return new HandleJassValue(boolexprType, new BoolExprNot(operand));
-		
+
 	}
 }

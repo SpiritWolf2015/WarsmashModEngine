@@ -264,6 +264,6 @@ public class JassNative844_GetSaveBasicFilename implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						throw new UnsupportedOperationException("GetSaveBasicFilename not yet implemented ???");
-					
+
 	}
 }

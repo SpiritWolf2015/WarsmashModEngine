@@ -267,6 +267,6 @@ public class JassNative62_ConvertPlayerGameResult implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(playergameresultType, CPlayerGameResult.VALUES[i]);
-				
+
 	}
 }

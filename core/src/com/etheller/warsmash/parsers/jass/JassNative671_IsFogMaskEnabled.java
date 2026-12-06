@@ -266,6 +266,6 @@ public class JassNative671_IsFogMaskEnabled implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return BooleanJassValue.of(outer.simulation.isFogMaskEnabled());
-					
+
 	}
 }

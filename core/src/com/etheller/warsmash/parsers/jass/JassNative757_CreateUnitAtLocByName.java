@@ -280,6 +280,6 @@ public class JassNative757_CreateUnitAtLocByName implements JassFunction {
 								.createUnitSimple(unitTypeByJassLegacyName.getTypeId(), player.getId(), x, y, facing);
 						player.addTechtreeUnlocked(outer.simulation, unitTypeByJassLegacyName.getTypeId());
 						return new HandleJassValue(unitType, newUnit);
-					
+
 	}
 }

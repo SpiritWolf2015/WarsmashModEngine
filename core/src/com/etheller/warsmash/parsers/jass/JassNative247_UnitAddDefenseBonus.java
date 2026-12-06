@@ -270,6 +270,6 @@ public class JassNative247_UnitAddDefenseBonus implements JassFunction {
 									targetUnit.getTemporaryDefenseBonus() + defenseAmount.floatValue());
 						}
 						return null;
-					
+
 	}
 }

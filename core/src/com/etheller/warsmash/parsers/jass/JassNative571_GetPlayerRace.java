@@ -270,6 +270,6 @@ public class JassNative571_GetPlayerRace implements JassFunction {
 							return raceType.getNullValue();
 						}
 						return new HandleJassValue(raceType, whichPlayer.getRace());
-					
+
 	}
 }

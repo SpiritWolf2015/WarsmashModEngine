@@ -267,6 +267,6 @@ public class JassNative549_GetKillingUnit implements JassFunction {
 
 						return new HandleJassValue(unitType,
 								((CommonTriggerExecutionScope) triggerScope).getKillingUnit());
-					
+
 	}
 }

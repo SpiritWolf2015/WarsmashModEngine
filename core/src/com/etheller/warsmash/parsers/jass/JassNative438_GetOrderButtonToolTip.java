@@ -269,6 +269,6 @@ public class JassNative438_GetOrderButtonToolTip implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						return StringJassValue
 								.of(war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard).getTip());
-					
+
 	}
 }

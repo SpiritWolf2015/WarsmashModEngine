@@ -267,6 +267,6 @@ public class JassNative54_ConvertUnitEvent implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(uniteventType, JassGameEventsWar3.VALUES[i]);
-				
+
 	}
 }

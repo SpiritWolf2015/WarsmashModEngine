@@ -267,6 +267,6 @@ public class JassNative175_SecondaryTagsAdd implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						final SecondaryTag whichType = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						return BooleanJassValue.of(whichSet.getEnumSet().add(whichType));
-					
+
 	}
 }

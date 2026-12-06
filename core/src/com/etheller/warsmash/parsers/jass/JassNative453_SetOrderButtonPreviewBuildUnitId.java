@@ -271,6 +271,6 @@ public class JassNative453_SetOrderButtonPreviewBuildUnitId implements JassFunct
 						war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard)
 								.setPreviewBuildUnitId(new War3ID(unitId));
 						return null;
-					
+
 	}
 }

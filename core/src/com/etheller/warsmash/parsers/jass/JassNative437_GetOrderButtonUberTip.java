@@ -269,6 +269,6 @@ public class JassNative437_GetOrderButtonUberTip implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						return StringJassValue
 								.of(war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard).getUberTip());
-					
+
 	}
 }

@@ -266,6 +266,6 @@ public class JassNative152_EnableTrigger implements JassFunction {
 					final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
 					trigger.setEnabled(true);
 					return null;
-				
+
 	}
 }

@@ -270,6 +270,6 @@ public class JassNative906_SetRect implements JassFunction {
 						final float maxy = arguments.get(4).visit(RealJassValueVisitor.getInstance()).floatValue();
 						rect.set(minx, miny, maxx - minx, maxy - miny);
 						return null;
-					
+
 	}
 }

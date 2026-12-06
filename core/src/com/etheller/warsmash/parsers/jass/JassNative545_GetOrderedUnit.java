@@ -267,6 +267,6 @@ public class JassNative545_GetOrderedUnit implements JassFunction {
 
 						return new HandleJassValue(unitType,
 								((CommonTriggerExecutionScope) triggerScope).getOrderedUnit());
-					
+
 	}
 }

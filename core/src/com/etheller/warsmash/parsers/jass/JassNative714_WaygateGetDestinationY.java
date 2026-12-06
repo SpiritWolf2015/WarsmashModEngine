@@ -272,6 +272,6 @@ public class JassNative714_WaygateGetDestinationY implements JassFunction {
 							}
 						}
 						return RealJassValue.ZERO;
-					
+
 	}
 }

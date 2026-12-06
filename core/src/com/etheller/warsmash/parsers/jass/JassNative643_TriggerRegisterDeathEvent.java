@@ -268,6 +268,6 @@ public class JassNative643_TriggerRegisterDeathEvent implements JassFunction {
 						final Trigger whichTrigger = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						final CWidget whichWidget = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						return new HandleJassValue(eventType, whichWidget.addDeathEvent(globalScope, whichTrigger));
-					
+
 	}
 }

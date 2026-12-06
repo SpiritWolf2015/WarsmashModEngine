@@ -265,6 +265,6 @@ public class JassNative22_Sin implements JassFunction {
 
 			final Double value = arguments.get(0).visit(RealJassValueVisitor.getInstance());
 			return RealJassValue.of(StrictMath.sin(value));
-		
+
 	}
 }

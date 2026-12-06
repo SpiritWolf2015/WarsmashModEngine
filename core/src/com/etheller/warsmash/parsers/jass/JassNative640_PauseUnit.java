@@ -267,6 +267,6 @@ public class JassNative640_PauseUnit implements JassFunction {
 						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						unit.setPaused(flag);
 						return null;
-					
+
 	}
 }

@@ -268,6 +268,6 @@ public class JassNative789_IsItemInvulnerable implements JassFunction {
 							return BooleanJassValue.FALSE;
 						}
 						return BooleanJassValue.of(whichItem.isInvulnerable());
-					
+
 	}
 }

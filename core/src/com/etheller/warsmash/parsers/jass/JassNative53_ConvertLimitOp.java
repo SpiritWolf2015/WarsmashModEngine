@@ -267,6 +267,6 @@ public class JassNative53_ConvertLimitOp implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(limitopType, CLimitOp.VALUES[i]);
-				
+
 	}
 }

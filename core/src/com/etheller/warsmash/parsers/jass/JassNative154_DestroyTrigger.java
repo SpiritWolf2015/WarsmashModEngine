@@ -266,6 +266,6 @@ public class JassNative154_DestroyTrigger implements JassFunction {
 					final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
 					trigger.destroy();
 					return null;
-				
+
 	}
 }

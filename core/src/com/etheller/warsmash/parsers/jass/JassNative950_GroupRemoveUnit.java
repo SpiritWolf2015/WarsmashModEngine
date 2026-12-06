@@ -272,6 +272,6 @@ public class JassNative950_GroupRemoveUnit implements JassFunction {
 					}
 				}
 				return null;
-			
+
 	}
 }

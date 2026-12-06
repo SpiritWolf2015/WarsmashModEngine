@@ -267,6 +267,6 @@ public class JassNative684_GetPlayerTechResearched implements JassFunction {
 						final int techIdRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						final boolean specificOnly = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
 						return BooleanJassValue.of(player.getTechtreeUnlocked(new War3ID(techIdRawcode)) > 0);
-					
+
 	}
 }

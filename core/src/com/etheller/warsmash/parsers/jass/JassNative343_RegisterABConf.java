@@ -271,6 +271,6 @@ public class JassNative343_RegisterABConf implements JassFunction {
 				final CAbility ability = outer.simulation.getAbilityData().getAbilityType(new War3ID(rawcode))
 						.createAbility(outer.simulation.getHandleIdAllocator().createId());
 				return new HandleJassValue(abilityType, ability);
-			
+
 	}
 }

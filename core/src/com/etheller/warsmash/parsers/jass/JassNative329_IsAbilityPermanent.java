@@ -265,6 +265,6 @@ public class JassNative329_IsAbilityPermanent implements JassFunction {
 
 						final CAbility ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						return BooleanJassValue.of(ability.isPermanent());
-					
+
 	}
 }

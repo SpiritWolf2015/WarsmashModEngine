@@ -266,6 +266,6 @@ public class JassNative111_GetTeams implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 			return IntegerJassValue.of(mapConfig.getTeamCount());
-		
+
 	}
 }

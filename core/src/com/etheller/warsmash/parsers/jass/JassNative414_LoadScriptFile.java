@@ -290,6 +290,6 @@ public class JassNative414_LoadScriptFile implements JassFunction {
 									originalFiles, jassProgramVisitor, funcToCall);
 						}
 						return null;
-					
+
 	}
 }

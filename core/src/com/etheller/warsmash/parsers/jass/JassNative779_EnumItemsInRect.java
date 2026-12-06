@@ -271,6 +271,6 @@ public class JassNative779_EnumItemsInRect implements JassFunction {
 						final CodeJassValue actionFunc = nullable(arguments, 2, CodeJassValueVisitor.getInstance());
 						outer.simulation.getWorldCollision().enumItemsInRect(rect, new JassEnumItemAction(actionFunc, filter, globalScope, triggerScope));
 						return null;
-					
+
 	}
 }

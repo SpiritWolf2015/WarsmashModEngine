@@ -275,6 +275,6 @@ public class JassNative358_AddABConfAddAbilityAction implements JassFunction {
 							list.add(new ABActionJass(callback));
 						}
 						return null;
-					
+
 	}
 }

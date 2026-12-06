@@ -268,6 +268,6 @@ public class JassNative775_GetItemDropID implements JassFunction {
 							return IntegerJassValue.of(0);
 						}
 						return IntegerJassValue.of(whichItem.getDropId().getValue());
-					
+
 	}
 }

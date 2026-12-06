@@ -264,6 +264,6 @@ public class JassNative496_DestroyAbilityBehavior implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return null;
-					
+
 	}
 }

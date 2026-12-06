@@ -274,6 +274,6 @@ public class JassNative811_SetTextTagPos implements JassFunction {
 							textTag.setPosition(x, y, war3MapViewer.terrain.getGroundHeight(x, y) + heightOffset);
 						}
 						return null;
-					
+
 	}
 }

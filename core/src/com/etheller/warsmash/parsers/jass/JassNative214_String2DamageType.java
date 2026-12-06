@@ -267,6 +267,6 @@ public class JassNative214_String2DamageType implements JassFunction {
 
 						final String key = nullable(arguments, 0, StringJassValueVisitor.getInstance());
 						return new HandleJassValue(damagetypeType, CDamageType.valueOf(key));
-					
+
 	}
 }

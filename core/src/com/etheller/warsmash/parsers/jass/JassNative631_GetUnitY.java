@@ -265,6 +265,6 @@ public class JassNative631_GetUnitY implements JassFunction {
 
 						final CUnit whichWidget = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 						return RealJassValue.of(whichWidget == null ? 0 : whichWidget.getY());
-					
+
 	}
 }

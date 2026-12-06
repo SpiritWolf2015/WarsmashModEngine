@@ -269,6 +269,6 @@ public class JassNative776_SetItemDropID implements JassFunction {
 							whichItem.setDropId(new War3ID(unitId));
 						}
 						return null;
-					
+
 	}
 }

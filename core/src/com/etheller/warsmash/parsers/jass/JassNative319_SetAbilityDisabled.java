@@ -275,6 +275,6 @@ public class JassNative319_SetAbilityDisabled implements JassFunction {
 						ability.setDisabled(flag, disableType);
 						unit.checkDisabledAbilities(outer.simulation, flag);
 						return null;
-					
+
 	}
 }

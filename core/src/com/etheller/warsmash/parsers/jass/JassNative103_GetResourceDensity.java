@@ -268,6 +268,6 @@ public class JassNative103_GetResourceDensity implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 					return new HandleJassValue(mapdensityType, mapConfig.getResourceDensity());
-				
+
 	}
 }

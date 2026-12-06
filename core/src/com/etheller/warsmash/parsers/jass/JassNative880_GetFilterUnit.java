@@ -267,6 +267,6 @@ public class JassNative880_GetFilterUnit implements JassFunction {
 
 						return new HandleJassValue(unitType,
 								((CommonTriggerExecutionScope) triggerScope).getFilterUnit());
-					
+
 	}
 }

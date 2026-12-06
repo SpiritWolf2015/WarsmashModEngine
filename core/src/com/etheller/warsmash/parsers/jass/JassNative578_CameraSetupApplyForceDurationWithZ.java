@@ -273,6 +273,6 @@ public class JassNative578_CameraSetupApplyForceDurationWithZ implements JassFun
 						meleeUI.getCameraManager().applyCameraSetupForceDuration(cameraSetup, true, forceDuration);
 						meleeUI.getCameraManager().setTargetZOffset(zOffset, forceDuration);
 						return null;
-					
+
 	}
 }

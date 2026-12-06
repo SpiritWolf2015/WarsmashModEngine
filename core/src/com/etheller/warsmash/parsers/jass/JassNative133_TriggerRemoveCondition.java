@@ -271,6 +271,6 @@ public class JassNative133_TriggerRemoveCondition implements JassFunction {
 					}
 					whichTrigger.removeConditionAtIndex(condition.getConditionIndex());
 					return null;
-				
+
 	}
 }

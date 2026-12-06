@@ -276,6 +276,6 @@ public class JassNative596_UnitRemoveAbility implements JassFunction {
 							return BooleanJassValue.TRUE;
 						}
 						return BooleanJassValue.FALSE;
-					
+
 	}
 }

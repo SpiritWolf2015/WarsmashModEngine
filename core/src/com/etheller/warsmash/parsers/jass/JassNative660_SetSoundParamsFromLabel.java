@@ -266,6 +266,6 @@ public class JassNative660_SetSoundParamsFromLabel implements JassFunction {
 						final CSoundFilename sound = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						final String soundLabel = arguments.get(1).visit(StringJassValueVisitor.getInstance());
 						return null;
-					
+
 	}
 }

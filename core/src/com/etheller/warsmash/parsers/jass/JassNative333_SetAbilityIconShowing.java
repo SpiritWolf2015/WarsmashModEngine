@@ -267,6 +267,6 @@ public class JassNative333_SetAbilityIconShowing implements JassFunction {
 						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						ability.setIconShowing(flag);
 						return null;
-					
+
 	}
 }

@@ -264,6 +264,6 @@ public class JassNative964_AbilityId2String implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return new StringJassValue("");
-					
+
 	}
 }

@@ -269,6 +269,6 @@ public class JassNative752_ShowUnit implements JassFunction {
 							whichUnit.setHidden(!show);
 						}
 						return null;
-					
+
 	}
 }

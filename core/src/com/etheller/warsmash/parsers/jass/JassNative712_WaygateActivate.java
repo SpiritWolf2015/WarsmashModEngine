@@ -274,6 +274,6 @@ public class JassNative712_WaygateActivate implements JassFunction {
 							}
 						}
 						return null;
-					
+
 	}
 }

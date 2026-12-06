@@ -264,6 +264,6 @@ public class JassNative265_GetSimulationStepTime implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return RealJassValue.of(WarsmashConstants.SIMULATION_STEP_TIME);
-					
+
 	}
 }

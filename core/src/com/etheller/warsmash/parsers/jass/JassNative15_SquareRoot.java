@@ -266,6 +266,6 @@ public class JassNative15_SquareRoot implements JassFunction {
 			final Double value = arguments.get(0).visit(RealJassValueVisitor.getInstance());
 			final double result = StrictMath.sqrt(value);
 			return RealJassValue.of(result);
-		
+
 	}
 }

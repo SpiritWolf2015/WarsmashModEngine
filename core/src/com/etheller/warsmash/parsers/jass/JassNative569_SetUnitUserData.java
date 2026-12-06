@@ -269,6 +269,6 @@ public class JassNative569_SetUnitUserData implements JassFunction {
 							whichUnit.setTriggerEditorCustomValue(data);
 						}
 						return null;
-					
+
 	}
 }

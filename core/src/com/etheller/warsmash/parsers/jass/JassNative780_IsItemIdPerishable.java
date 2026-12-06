@@ -271,6 +271,6 @@ public class JassNative780_IsItemIdPerishable implements JassFunction {
 							return BooleanJassValue.FALSE;
 						}
 						return BooleanJassValue.of(itemClass.isPerishable());
-					
+
 	}
 }

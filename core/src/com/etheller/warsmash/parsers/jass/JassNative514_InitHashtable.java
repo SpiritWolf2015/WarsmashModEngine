@@ -266,6 +266,6 @@ public class JassNative514_InitHashtable implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return new HandleJassValue(hashtableType, new CHashtable());
-					
+
 	}
 }

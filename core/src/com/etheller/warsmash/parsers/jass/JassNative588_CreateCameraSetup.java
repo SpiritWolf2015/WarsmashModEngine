@@ -266,6 +266,6 @@ public class JassNative588_CreateCameraSetup implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return new HandleJassValue(camerasetupType, new CustomCameraSetup(0, 0, 0, 0, 0, 0, 100, 0));
-					
+
 	}
 }

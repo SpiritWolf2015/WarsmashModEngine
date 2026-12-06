@@ -268,6 +268,6 @@ public class JassNative224_IsUnitMovementDisabled implements JassFunction {
 							return BooleanJassValue.of(targetUnit.isMovementDisabled());
 						}
 						return BooleanJassValue.FALSE;
-					
+
 	}
 }

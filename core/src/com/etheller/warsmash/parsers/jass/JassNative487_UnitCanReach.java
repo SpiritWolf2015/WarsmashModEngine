@@ -270,6 +270,6 @@ public class JassNative487_UnitCanReach implements JassFunction {
 							return BooleanJassValue.FALSE;
 						}
 						return BooleanJassValue.of(source.canReach(target, radius));
-					
+
 	}
 }

@@ -272,6 +272,6 @@ public class JassNative481_RegisterAbilityStructType implements JassFunction {
 						outer.simulation.getAbilityData().registerJassType(codeId,
 								new CAbilityTypeJassDefinition(globalScope, whichAbilityType));
 						return null;
-					
+
 	}
 }

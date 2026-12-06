@@ -288,6 +288,6 @@ public class JassNative281_CreateTimedTickingPausedBuff implements JassFunction 
 						ability.setArtType(artType);
 
 						return new HandleJassValue(buffType, ability);
-					
+
 	}
 }

@@ -265,6 +265,6 @@ public class JassNative633_GetDestructableY implements JassFunction {
 
 						final CWidget whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						return RealJassValue.of(whichWidget.getY());
-					
+
 	}
 }

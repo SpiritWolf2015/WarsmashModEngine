@@ -277,6 +277,6 @@ public class JassNative927_GroupPointOrder implements JassFunction {
 							success &= unit.order(outer.simulation, orderId, target);
 						}
 						return BooleanJassValue.of(success);
-					
+
 	}
 }

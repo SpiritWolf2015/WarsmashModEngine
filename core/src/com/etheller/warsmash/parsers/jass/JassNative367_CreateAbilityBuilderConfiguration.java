@@ -268,6 +268,6 @@ public class JassNative367_CreateAbilityBuilderConfiguration implements JassFunc
 						final AbilityBuilderConfiguration emptyConfiguration = new AbilityBuilderConfiguration(
 								new AbilityBuilderParser(), new AbilityBuilderDupe());
 						return new HandleJassValue(abilitybuilderconfigurationType, emptyConfiguration);
-					
+
 	}
 }

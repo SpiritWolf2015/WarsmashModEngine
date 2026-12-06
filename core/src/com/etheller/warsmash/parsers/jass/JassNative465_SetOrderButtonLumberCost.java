@@ -268,6 +268,6 @@ public class JassNative465_SetOrderButtonLumberCost implements JassFunction {
 						final int lumberCost = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						orderCommandCard.setLumberCost(lumberCost);
 						return null;
-					
+
 	}
 }

@@ -272,6 +272,6 @@ public class JassNative341_CreateJassAbility implements JassFunction {
 				final CBuffJass ability = new CBuffJass(outer.simulation.getHandleIdAllocator().createId(),
 						new War3ID(codeId), new War3ID(aliasId), globalScope);
 				return new HandleJassValue(buffType, ability);
-			
+
 	}
 }

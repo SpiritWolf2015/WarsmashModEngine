@@ -267,6 +267,6 @@ public class JassNative849_GetClickedDialog implements JassFunction {
 
 						return new HandleJassValue(dialogType,
 								((CommonTriggerExecutionScope) triggerScope).getClickedDialog());
-					
+
 	}
 }

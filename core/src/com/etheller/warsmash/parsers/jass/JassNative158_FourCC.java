@@ -274,6 +274,6 @@ public class JassNative158_FourCC implements JassFunction {
 							return BooleanJassValue.of(object != null);
 						}
 						return BooleanJassValue.FALSE;
-					
+
 	}
 }

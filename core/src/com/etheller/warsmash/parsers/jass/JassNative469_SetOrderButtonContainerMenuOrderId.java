@@ -268,6 +268,6 @@ public class JassNative469_SetOrderButtonContainerMenuOrderId implements JassFun
 						final int orderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						orderCommandCard.setContainerMenuOrderId(orderId);
 						return null;
-					
+
 	}
 }

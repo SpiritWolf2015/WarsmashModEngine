@@ -267,6 +267,6 @@ public class JassNative203_String2StateModType implements JassFunction {
 
 						final String key = nullable(arguments, 0, StringJassValueVisitor.getInstance());
 						return new HandleJassValue(statemodtypeType, StateModBuffType.valueOf(key));
-					
+
 	}
 }

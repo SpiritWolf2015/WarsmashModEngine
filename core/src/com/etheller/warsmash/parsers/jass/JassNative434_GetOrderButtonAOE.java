@@ -269,6 +269,6 @@ public class JassNative434_GetOrderButtonAOE implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						return RealJassValue.of(war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard)
 								.getMouseTargetRadius());
-					
+
 	}
 }

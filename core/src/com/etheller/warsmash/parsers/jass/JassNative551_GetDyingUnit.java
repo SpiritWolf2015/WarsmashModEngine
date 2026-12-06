@@ -267,6 +267,6 @@ public class JassNative551_GetDyingUnit implements JassFunction {
 
 						return new HandleJassValue(unitType,
 								((CommonTriggerExecutionScope) triggerScope).getDyingUnit());
-					
+
 	}
 }

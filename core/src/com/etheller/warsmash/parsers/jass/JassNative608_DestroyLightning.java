@@ -271,6 +271,6 @@ public class JassNative608_DestroyLightning implements JassFunction {
 							wasRemoved = BooleanJassValue.TRUE;
 						}
 						return wasRemoved;
-					
+
 	}
 }

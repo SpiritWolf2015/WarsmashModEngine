@@ -271,6 +271,6 @@ public class JassNative891_RegionClearCellAtLoc implements JassFunction {
 						region.clearCell(whichLocation.x, whichLocation.y,
 								outer.simulation.getRegionManager());
 						return null;
-					
+
 	}
 }

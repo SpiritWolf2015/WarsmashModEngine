@@ -273,6 +273,6 @@ public class JassNative567_SetDestructableLife implements JassFunction {
 						}
 						whichDestructable.setLife(outer.simulation, life);
 						return null;
-					
+
 	}
 }

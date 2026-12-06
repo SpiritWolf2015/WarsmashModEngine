@@ -278,6 +278,6 @@ public class JassNative974_FrameSetPoint implements JassFunction {
 						frame.addSetPoint(new SetPoint(framePoint, otherFrame, otherPoint,
 								GameUI.convertX(uiViewport, (float) x), GameUI.convertY(uiViewport, (float) y)));
 						return null;
-					
+
 	}
 }

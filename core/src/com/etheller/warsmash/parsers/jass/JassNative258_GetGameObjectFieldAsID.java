@@ -271,6 +271,6 @@ public class JassNative258_GetGameObjectFieldAsID implements JassFunction {
 									.of(War3ID.fromString(gameObject.getFieldAsString(key, index)).getValue());
 						}
 						return JassType.INTEGER.getNullValue();
-					
+
 	}
 }

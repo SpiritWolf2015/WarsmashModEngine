@@ -297,6 +297,6 @@ public class JassNative301_CreateUnitTargetedProjectile implements JassFunction 
 								sourceLocation.getX(), sourceLocation.getY(), (float) sourceUnit.angleTo(targetUnit),
 								speed, homing, targetUnit, listener);
 						return new HandleJassValue(projectileType, proj);
-					
+
 	}
 }

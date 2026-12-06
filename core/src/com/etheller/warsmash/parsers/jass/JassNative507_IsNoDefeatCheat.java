@@ -264,6 +264,6 @@ public class JassNative507_IsNoDefeatCheat implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return BooleanJassValue.FALSE;
-					
+
 	}
 }

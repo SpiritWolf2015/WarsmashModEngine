@@ -268,6 +268,6 @@ public class JassNative823_StopMusic implements JassFunction {
 						final boolean fadeOut = arguments.get(0).visit(BooleanJassValueVisitor.getInstance());
 						meleeUI.stopMusic(fadeOut);
 						return null;
-					
+
 	}
 }

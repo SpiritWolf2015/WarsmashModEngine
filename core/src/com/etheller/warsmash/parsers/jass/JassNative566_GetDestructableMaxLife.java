@@ -269,6 +269,6 @@ public class JassNative566_GetDestructableMaxLife implements JassFunction {
 							return RealJassValue.ZERO;
 						}
 						return RealJassValue.of(whichDestructable.getMaxLife());
-					
+
 	}
 }

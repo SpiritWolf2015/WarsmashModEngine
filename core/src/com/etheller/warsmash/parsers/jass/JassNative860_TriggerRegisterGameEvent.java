@@ -272,6 +272,6 @@ public class JassNative860_TriggerRegisterGameEvent implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						return new HandleJassValue(eventType,
 								outer.simulation.registerGameEvent(globalScope, trigger, gameEvent));
-					
+
 	}
 }

@@ -273,6 +273,6 @@ public class JassNative656_TriggerRegisterPlayerUnitEvent implements JassFunctio
 								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
 						return new HandleJassValue(eventType,
 								whichPlayer.addUnitEvent(globalScope, whichTrigger, whichPlayerEvent, filter));
-					
+
 	}
 }

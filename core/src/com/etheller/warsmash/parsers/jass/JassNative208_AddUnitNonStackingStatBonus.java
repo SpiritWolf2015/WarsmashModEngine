@@ -267,6 +267,6 @@ public class JassNative208_AddUnitNonStackingStatBonus implements JassFunction {
 						final NonStackingStatBuff buff = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						unit.addNonStackingStatBuff(buff);
 						return null;
-					
+
 	}
 }

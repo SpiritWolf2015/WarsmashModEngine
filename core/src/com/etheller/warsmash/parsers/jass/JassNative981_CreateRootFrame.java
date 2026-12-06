@@ -285,6 +285,6 @@ public class JassNative981_CreateRootFrame implements JassFunction {
 						outer.skin = skin.getSkin();
 						rootFrameListener.onCreate(gameUI);
 						return new HandleJassValue(frameHandleType, gameUI);
-					
+
 	}
 }

@@ -268,6 +268,6 @@ public class JassNative79_IsPlayerRacePrefSet implements JassFunction {
 					final CRacePreference racePref = arguments.get(1)
 							.visit(ObjectJassValueVisitor.<CRacePreference>getInstance());
 					return BooleanJassValue.of(player.isRacePrefSet(racePref));
-				
+
 	}
 }

@@ -270,6 +270,6 @@ public class JassNative480_GetUnitIconUI implements JassFunction {
 						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(iconuiType,
 								war3MapViewer.getAbilityDataUI().getUnitUI(new War3ID(rawcode)));
-					
+
 	}
 }

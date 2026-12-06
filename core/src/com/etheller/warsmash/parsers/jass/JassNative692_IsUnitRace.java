@@ -273,6 +273,6 @@ public class JassNative692_IsUnitRace implements JassFunction {
 						}
 
 						return JassType.BOOLEAN.getNullValue();
-					
+
 	}
 }

@@ -267,6 +267,6 @@ public class JassNative788_SetItemVisible implements JassFunction {
 						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						whichWidget.setHidden(!flag);
 						return null;
-					
+
 	}
 }

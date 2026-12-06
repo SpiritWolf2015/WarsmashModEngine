@@ -267,6 +267,6 @@ public class JassNative137_Filter implements JassFunction {
 
 			final CodeJassValue func = arguments.get(0).visit(CodeJassValueVisitor.getInstance());
 			return new HandleJassValue(filterfuncType, new BoolExprFilter(func));
-		
+
 	}
 }

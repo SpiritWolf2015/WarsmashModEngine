@@ -265,6 +265,6 @@ public class JassNative334_GetAbilityLevel implements JassFunction {
 
 						final CLevelingAbility ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						return IntegerJassValue.of(ability.getLevel());
-					
+
 	}
 }

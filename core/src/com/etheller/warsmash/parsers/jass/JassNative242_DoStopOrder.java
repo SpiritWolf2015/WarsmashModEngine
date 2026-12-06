@@ -270,6 +270,6 @@ public class JassNative242_DoStopOrder implements JassFunction {
 							targetUnit.performDefaultBehavior(outer.simulation);
 						}
 						return null;
-					
+
 	}
 }

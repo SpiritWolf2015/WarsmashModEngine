@@ -267,6 +267,6 @@ public class JassNative552_GetFilterPlayer implements JassFunction {
 
 						return new HandleJassValue(playerType,
 								((CommonTriggerExecutionScope) triggerScope).getFilterPlayer());
-					
+
 	}
 }

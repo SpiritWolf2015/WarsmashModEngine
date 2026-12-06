@@ -265,6 +265,6 @@ public class JassNative694_GetUnitFacing implements JassFunction {
 
 						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 						return RealJassValue.of(whichUnit != null ? whichUnit.getFacing() : 0.0);
-					
+
 	}
 }

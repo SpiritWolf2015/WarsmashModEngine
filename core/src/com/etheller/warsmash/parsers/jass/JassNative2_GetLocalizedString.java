@@ -272,6 +272,6 @@ public class JassNative2_GetLocalizedString implements JassFunction {
 						Jass2.LOGGER.error("GetLocalizedString: NOT FOUND: " + key);
 					}
 					return new StringJassValue(decoratedString);
-				
+
 	}
 }

@@ -268,6 +268,6 @@ public class JassNative819_EndThematicMusic implements JassFunction {
 						meleeUI.stopMusic(false);
 						meleeUI.playMapMusic();
 						return null;
-					
+
 	}
 }

@@ -272,6 +272,6 @@ public class JassNative917_ForceAddPlayer implements JassFunction {
 						}
 						force.add(player);
 						return null;
-					
+
 	}
 }

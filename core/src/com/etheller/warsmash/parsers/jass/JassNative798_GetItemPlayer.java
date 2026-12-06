@@ -277,6 +277,6 @@ public class JassNative798_GetItemPlayer implements JassFunction {
 									outer.simulation.getPlayer(containedUnit.getPlayerIndex()));
 						}
 						return playerType.getNullValue();
-					
+
 	}
 }

@@ -265,6 +265,6 @@ public class JassNative336_RemoveUnitAbility implements JassFunction {
 
 				final CAbility ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 				return IntegerJassValue.of(ability.getAlias().getValue());
-			
+
 	}
 }

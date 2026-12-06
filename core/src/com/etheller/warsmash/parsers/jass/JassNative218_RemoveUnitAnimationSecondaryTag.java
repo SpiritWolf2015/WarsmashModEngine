@@ -266,6 +266,6 @@ public class JassNative218_RemoveUnitAnimationSecondaryTag implements JassFuncti
 						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 						final SecondaryTag whichTag = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
 						return BooleanJassValue.of(whichUnit.getUnitAnimationListener().removeSecondaryTag(whichTag));
-					
+
 	}
 }

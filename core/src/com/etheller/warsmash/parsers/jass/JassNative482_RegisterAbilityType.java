@@ -271,6 +271,6 @@ public class JassNative482_RegisterAbilityType implements JassFunction {
 						outer.simulation.getAbilityData().registerJassType(new War3ID(rawcode),
 								whichAbilityType);
 						return null;
-					
+
 	}
 }

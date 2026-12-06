@@ -269,6 +269,6 @@ public class JassNative577_ResetToGameCamera implements JassFunction {
 								.floatValue();
 						meleeUI.getCameraManager().resetToGameCamera(forceDuration);
 						return null;
-					
+
 	}
 }

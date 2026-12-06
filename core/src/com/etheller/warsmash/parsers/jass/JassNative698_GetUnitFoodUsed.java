@@ -265,6 +265,6 @@ public class JassNative698_GetUnitFoodUsed implements JassFunction {
 
 						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 						return IntegerJassValue.of(whichUnit != null ? whichUnit.getFoodUsed() : 0);
-					
+
 	}
 }

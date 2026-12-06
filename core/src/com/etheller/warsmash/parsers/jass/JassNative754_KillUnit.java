@@ -270,6 +270,6 @@ public class JassNative754_KillUnit implements JassFunction {
 							whichUnit.kill(outer.simulation);
 						}
 						return null;
-					
+
 	}
 }

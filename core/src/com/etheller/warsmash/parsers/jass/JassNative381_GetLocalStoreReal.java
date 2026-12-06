@@ -271,6 +271,6 @@ public class JassNative381_GetLocalStoreReal implements JassFunction {
 							return RealJassValue.of(((Number) object).doubleValue());
 						}
 						return IntegerJassValue.ZERO;
-					
+
 	}
 }

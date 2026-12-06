@@ -268,6 +268,6 @@ public class JassNative570_GetUnitUserData implements JassFunction {
 							return IntegerJassValue.ZERO;
 						}
 						return IntegerJassValue.of(whichUnit.getTriggerEditorCustomValue());
-					
+
 	}
 }

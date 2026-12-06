@@ -279,6 +279,6 @@ public class JassNative871_TriggerRegisterGameStateEvent implements JassFunction
 						}
 						return new HandleJassValue(eventType, outer.simulation
 								.registerTimeOfDayEvent(globalScope, trigger, opcode, limitval.doubleValue()));
-					
+
 	}
 }

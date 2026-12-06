@@ -268,6 +268,6 @@ public class JassNative971_ConvertColor implements JassFunction {
 						final int g = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
 						final int b = arguments.get(3).visit(IntegerJassValueVisitor.getInstance());
 						return IntegerJassValue.of(a | (b << 8) | (g << 16) | (r << 24));
-					
+
 	}
 }

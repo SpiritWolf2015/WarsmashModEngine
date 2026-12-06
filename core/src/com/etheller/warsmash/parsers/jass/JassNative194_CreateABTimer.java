@@ -273,6 +273,6 @@ public class JassNative194_CreateABTimer implements JassFunction {
 
 						return new HandleJassValue(abtimerType,
 								new ABTimer(casterUnit, localStore, ABActionJass.wrap(threadFunction), castId));
-					
+
 	}
 }

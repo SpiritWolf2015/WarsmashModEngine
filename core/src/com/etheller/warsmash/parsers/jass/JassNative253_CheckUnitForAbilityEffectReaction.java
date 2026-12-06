@@ -273,6 +273,6 @@ public class JassNative253_CheckUnitForAbilityEffectReaction implements JassFunc
 									.of(targetUnit.checkForAbilityEffectReaction(outer.simulation, casterUnit, ability));
 						}
 						return JassType.BOOLEAN.getNullValue();
-					
+
 	}
 }

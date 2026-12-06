@@ -269,6 +269,6 @@ public class JassNative743_SetUnitFlyHeight implements JassFunction {
 						final double rate = arguments.get(2).visit(RealJassValueVisitor.getInstance());
 						whichUnit.setFlyHeight(newHeight);
 						return null;
-					
+
 	}
 }

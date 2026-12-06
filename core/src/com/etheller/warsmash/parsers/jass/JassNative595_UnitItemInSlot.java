@@ -275,6 +275,6 @@ public class JassNative595_UnitItemInSlot implements JassFunction {
 							return new HandleJassValue(itemType, inventoryData.getItemInSlot(whichSlot));
 						}
 						return new HandleJassValue(itemType, null);
-					
+
 	}
 }

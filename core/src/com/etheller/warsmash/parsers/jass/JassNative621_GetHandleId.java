@@ -268,6 +268,6 @@ public class JassNative621_GetHandleId implements JassFunction {
 							return IntegerJassValue.ZERO;
 						}
 						return IntegerJassValue.of(whichHandle.getHandleId());
-					
+
 	}
 }

@@ -268,6 +268,6 @@ public class JassNative667_DestroyFogModifier implements JassFunction {
 						final CFogModifierJass modifier = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						modifier.destroy(outer.simulation);
 						return null;
-					
+
 	}
 }

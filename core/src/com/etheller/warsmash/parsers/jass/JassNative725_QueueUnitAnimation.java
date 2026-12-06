@@ -272,6 +272,6 @@ public class JassNative725_QueueUnitAnimation implements JassFunction {
 							renderPeer.queueAnimation(whichAnimation);
 						}
 						return null;
-					
+
 	}
 }

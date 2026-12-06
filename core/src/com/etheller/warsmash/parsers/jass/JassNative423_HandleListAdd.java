@@ -269,6 +269,6 @@ public class JassNative423_HandleListAdd implements JassFunction {
 							whichList.add(x);
 						}
 						return null;
-					
+
 	}
 }

@@ -268,6 +268,6 @@ public class JassNative430_FailUsableCheckWithMessage implements JassFunction {
 						final String message = arguments.get(1).visit(StringJassValueVisitor.getInstance());
 						orderCommandCard.getUsableReceiver().activationCheckFailed(message);
 						return null;
-					
+
 	}
 }

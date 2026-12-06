@@ -271,6 +271,6 @@ public class JassNative730_SetUnitColor implements JassFunction {
 						final RenderUnit renderPeer = war3MapViewer.getRenderPeer(whichUnit);
 						renderPeer.setPlayerColor(whichPlayerColor.ordinal());
 						return null;
-					
+
 	}
 }

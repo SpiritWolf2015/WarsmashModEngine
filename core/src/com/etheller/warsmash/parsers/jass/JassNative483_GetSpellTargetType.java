@@ -267,6 +267,6 @@ public class JassNative483_GetSpellTargetType implements JassFunction {
 
 						return new HandleJassValue(orderbuttontypeType,
 								((CommonTriggerExecutionScope) triggerScope).getSpellAbilityTargetType());
-					
+
 	}
 }

@@ -269,6 +269,6 @@ public class JassNative231_SetUnitExplodeOnDeathBuffId implements JassFunction {
 							whichUnit.setExplodesOnDeathBuffId(new War3ID(buffId));
 						}
 						return null;
-					
+
 	}
 }

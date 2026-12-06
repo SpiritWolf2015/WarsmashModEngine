@@ -280,6 +280,6 @@ public class JassNative500_GetUnitAttackGroundBehavior implements JassFunction {
 										unit.getCurrentAttacks().get(whichUnitAttackIndex),
 										new AbilityPointTarget((float) targetX, (float) targetY), false,
 										CBehaviorAttackListener.DO_NOTHING));
-					
+
 	}
 }

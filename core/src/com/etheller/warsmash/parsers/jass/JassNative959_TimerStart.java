@@ -276,6 +276,6 @@ public class JassNative959_TimerStart implements JassFunction {
 							timer.start(outer.simulation);
 						}
 						return null;
-					
+
 	}
 }

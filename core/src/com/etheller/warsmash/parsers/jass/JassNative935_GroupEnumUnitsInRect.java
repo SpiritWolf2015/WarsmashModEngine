@@ -275,6 +275,6 @@ public class JassNative935_GroupEnumUnitsInRect implements JassFunction {
 							outer.simulation.getWorldCollision().enumUnitsInRect(rect, new JassGroupEnumUnitFilter(group, filter, globalScope, triggerScope));
 						}
 						return null;
-					
+
 	}
 }

@@ -267,6 +267,6 @@ public class JassNative543_GetManipulatingUnit implements JassFunction {
 
 						return new HandleJassValue(unitType,
 								((CommonTriggerExecutionScope) triggerScope).getManipulatingUnit());
-					
+
 	}
 }

@@ -270,6 +270,6 @@ public class JassNative904_MoveRectTo implements JassFunction {
 								.floatValue();
 						rect.setCenter(newCenterX, newCenterY);
 						return null;
-					
+
 	}
 }

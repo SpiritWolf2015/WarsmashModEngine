@@ -267,6 +267,6 @@ public class JassNative211_String2NonStackingStatBonusType implements JassFuncti
 
 						final String key = nullable(arguments, 0, StringJassValueVisitor.getInstance());
 						return new HandleJassValue(nonstackingstatbuffType, NonStackingStatBuffType.valueOf(key));
-					
+
 	}
 }

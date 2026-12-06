@@ -273,6 +273,6 @@ public class JassNative99_GetStartLocationLoc implements JassFunction {
 					return new HandleJassValue(locationType,
 							new LocationJass(mapConfig.getStartLoc(whichStartLoc).getX(),
 									mapConfig.getStartLoc(whichStartLoc).getY(), handleIdAllocator.createId()));
-				
+
 	}
 }

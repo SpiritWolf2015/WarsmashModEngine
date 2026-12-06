@@ -283,6 +283,6 @@ public class JassNative755_BlzCreateUnitWithSkin implements JassFunction {
 							rawcode = skinId;
 						}
 						return new HandleJassValue(unitType, newUnit);
-					
+
 	}
 }

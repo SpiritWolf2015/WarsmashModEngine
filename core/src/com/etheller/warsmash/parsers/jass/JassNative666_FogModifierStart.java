@@ -266,6 +266,6 @@ public class JassNative666_FogModifierStart implements JassFunction {
 						final CFogModifierJass modifier = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						modifier.setEnabled(true);
 						return null;
-					
+
 	}
 }

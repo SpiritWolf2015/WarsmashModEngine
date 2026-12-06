@@ -270,6 +270,6 @@ public class JassNative683_GetPlayerTechCount implements JassFunction {
 							return IntegerJassValue.of(player.getTechtreeUnlocked(new War3ID(techIdRawcode)));
 						}
 						return IntegerJassValue.ZERO;
-					
+
 	}
 }

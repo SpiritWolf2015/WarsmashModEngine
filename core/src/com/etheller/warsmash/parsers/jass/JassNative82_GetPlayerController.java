@@ -268,6 +268,6 @@ public class JassNative82_GetPlayerController implements JassFunction {
 					final CPlayerJass player = arguments.get(0)
 							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
 					return new HandleJassValue(mapcontrolType, player.getController());
-				
+
 	}
 }

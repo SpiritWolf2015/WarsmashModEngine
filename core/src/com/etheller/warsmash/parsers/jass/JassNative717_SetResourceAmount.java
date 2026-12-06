@@ -267,6 +267,6 @@ public class JassNative717_SetResourceAmount implements JassFunction {
 						final int resourceAmount = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						whichUnit.setGold(resourceAmount);
 						return null;
-					
+
 	}
 }

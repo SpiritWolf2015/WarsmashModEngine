@@ -268,6 +268,6 @@ public class JassNative955_PauseTimer implements JassFunction {
 						final CTimer timer = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						timer.pause(outer.simulation);
 						return null;
-					
+
 	}
 }

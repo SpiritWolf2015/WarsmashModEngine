@@ -268,6 +268,6 @@ public class JassNative604_DestroyEffect implements JassFunction {
 							fx.setKillWhenDone(true);
 						}
 						return null;
-					
+
 	}
 }

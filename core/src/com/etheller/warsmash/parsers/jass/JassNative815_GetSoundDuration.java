@@ -265,6 +265,6 @@ public class JassNative815_GetSoundDuration implements JassFunction {
 
 						final CSound sound = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 						return IntegerJassValue.of((int) (sound.getPredictedDuration() * 1000)); // PRONE TO DESYNC (?)
-					
+
 	}
 }

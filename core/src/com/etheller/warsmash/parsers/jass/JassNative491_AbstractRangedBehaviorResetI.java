@@ -272,6 +272,6 @@ public class JassNative491_AbstractRangedBehaviorResetI implements JassFunction 
 						final AbilityTarget target = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
 						return new HandleJassValue(abilitybehaviorType,
 								whichBehavior.resetNative(outer.simulation, target));
-					
+
 	}
 }

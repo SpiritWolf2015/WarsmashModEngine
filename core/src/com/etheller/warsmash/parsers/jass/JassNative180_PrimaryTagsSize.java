@@ -266,6 +266,6 @@ public class JassNative180_PrimaryTagsSize implements JassFunction {
 						final EnumSetHandle<PrimaryTag> whichSet = arguments.get(0)
 								.visit(ObjectJassValueVisitor.getInstance());
 						return IntegerJassValue.of(whichSet.getEnumSet().size());
-					
+
 	}
 }

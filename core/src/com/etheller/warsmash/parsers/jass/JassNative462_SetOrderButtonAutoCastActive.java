@@ -268,6 +268,6 @@ public class JassNative462_SetOrderButtonAutoCastActive implements JassFunction 
 						final boolean active = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						orderCommandCard.setAutoCastActive(active);
 						return null;
-					
+
 	}
 }

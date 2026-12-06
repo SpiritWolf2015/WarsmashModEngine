@@ -273,6 +273,6 @@ public class JassNative707_SetHeroLevel implements JassFunction {
 							heroData.setHeroLevel(outer.simulation, whichUnit, level, fx);
 						}
 						return null;
-					
+
 	}
 }

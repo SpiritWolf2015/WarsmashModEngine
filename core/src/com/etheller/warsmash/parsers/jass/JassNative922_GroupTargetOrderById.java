@@ -274,6 +274,6 @@ public class JassNative922_GroupTargetOrderById implements JassFunction {
 							success &= unit.order(outer.simulation, orderId, target);
 						}
 						return BooleanJassValue.of(success);
-					
+
 	}
 }

@@ -267,6 +267,6 @@ public class JassNative426_ConvertAbilityCategory implements JassFunction {
 
 						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(abilitycategoryType, CAbilityCategory.VALUES[i]);
-					
+
 	}
 }

@@ -269,6 +269,6 @@ public class JassNative599_UnitAddType implements JassFunction {
 						final CUnitTypeJass whichClassification = arguments.get(1)
 								.visit(ObjectJassValueVisitor.getInstance());
 						return BooleanJassValue.of(whichUnit.addUnitType(outer.simulation, whichClassification));
-					
+
 	}
 }

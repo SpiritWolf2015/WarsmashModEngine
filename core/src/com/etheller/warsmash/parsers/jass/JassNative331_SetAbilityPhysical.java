@@ -267,6 +267,6 @@ public class JassNative331_SetAbilityPhysical implements JassFunction {
 						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						ability.setPhysical(flag);
 						return null;
-					
+
 	}
 }

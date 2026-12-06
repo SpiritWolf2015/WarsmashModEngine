@@ -268,6 +268,6 @@ public class JassNative956_TimerGetTimeout implements JassFunction {
 							return RealJassValue.ZERO;
 						}
 						return RealJassValue.of(timer.getTimeoutTime());
-					
+
 	}
 }

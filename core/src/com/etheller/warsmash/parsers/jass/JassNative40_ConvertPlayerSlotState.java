@@ -267,6 +267,6 @@ public class JassNative40_ConvertPlayerSlotState implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(playerslotstateType, CPlayerSlotState.VALUES[i]);
-				
+
 	}
 }

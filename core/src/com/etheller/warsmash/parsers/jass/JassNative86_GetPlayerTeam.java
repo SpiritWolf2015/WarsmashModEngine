@@ -266,6 +266,6 @@ public class JassNative86_GetPlayerTeam implements JassFunction {
 					final CPlayerJass player = arguments.get(0)
 							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
 					return IntegerJassValue.of(player.getTeam());
-				
+
 	}
 }

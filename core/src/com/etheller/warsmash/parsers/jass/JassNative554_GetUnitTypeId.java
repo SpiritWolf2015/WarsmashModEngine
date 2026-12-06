@@ -268,6 +268,6 @@ public class JassNative554_GetUnitTypeId implements JassFunction {
 							return IntegerJassValue.of(0);
 						}
 						return IntegerJassValue.of(whichUnit.getTypeId().getValue());
-					
+
 	}
 }

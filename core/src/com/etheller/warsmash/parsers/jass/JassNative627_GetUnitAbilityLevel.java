@@ -272,6 +272,6 @@ public class JassNative627_GetUnitAbilityLevel implements JassFunction {
 								.getAbility(GetAbilityByRawcodeVisitor.getInstance().reset(new War3ID(rawcode)));
 						// TODO below code is very stupid!!
 						return IntegerJassValue.of(ability == null ? 0 : 1);
-					
+
 	}
 }

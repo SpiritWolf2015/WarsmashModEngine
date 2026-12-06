@@ -268,6 +268,6 @@ public class JassNative463_SetOrderButtonCharges implements JassFunction {
 						final int charges = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						orderCommandCard.setCharges(charges);
 						return null;
-					
+
 	}
 }

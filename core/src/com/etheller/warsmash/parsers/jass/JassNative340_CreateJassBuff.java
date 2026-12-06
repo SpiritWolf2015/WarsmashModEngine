@@ -271,6 +271,6 @@ public class JassNative340_CreateJassBuff implements JassFunction {
 				final List<CAbility> abilities = whichUnit.getAbilities();
 				return new HandleJassValue(abilityType,
 						(whichAbilityIndex < abilities.size()) ? abilities.get(whichAbilityIndex) : null);
-			
+
 	}
 }

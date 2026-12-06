@@ -277,6 +277,6 @@ public class JassNative337_RemoveUnitAbility implements JassFunction {
 							unit.remove(outer.simulation, ability);
 						}
 						return null;
-					
+
 	}
 }

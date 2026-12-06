@@ -275,6 +275,6 @@ public class JassNative401_GetAbilityTypeLevelDataString implements JassFunction
 							return StringJassValue.of(data);
 						}
 						return JassType.STRING.getNullValue();
-					
+
 	}
 }

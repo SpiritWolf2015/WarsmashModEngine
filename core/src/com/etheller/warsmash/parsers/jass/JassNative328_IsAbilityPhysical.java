@@ -265,6 +265,6 @@ public class JassNative328_IsAbilityPhysical implements JassFunction {
 
 						final CAbilityJass ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						return BooleanJassValue.of(ability.isPhysical());
-					
+
 	}
 }

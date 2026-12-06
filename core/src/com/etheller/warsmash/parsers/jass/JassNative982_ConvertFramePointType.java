@@ -267,6 +267,6 @@ public class JassNative982_ConvertFramePointType implements JassFunction {
 
 						final int value = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(framePointType, FramePoint.values()[value]);
-					
+
 	}
 }

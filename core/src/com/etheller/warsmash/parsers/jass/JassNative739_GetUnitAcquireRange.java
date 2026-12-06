@@ -268,6 +268,6 @@ public class JassNative739_GetUnitAcquireRange implements JassFunction {
 							return RealJassValue.of(unit.getAcquisitionRange());
 						}
 						return RealJassValue.ZERO;
-					
+
 	}
 }

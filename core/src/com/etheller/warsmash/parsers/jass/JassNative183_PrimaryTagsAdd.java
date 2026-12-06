@@ -267,6 +267,6 @@ public class JassNative183_PrimaryTagsAdd implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						final PrimaryTag whichType = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						return BooleanJassValue.of(whichSet.getEnumSet().add(whichType));
-					
+
 	}
 }

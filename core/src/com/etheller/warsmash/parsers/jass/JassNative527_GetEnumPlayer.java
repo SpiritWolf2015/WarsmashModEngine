@@ -267,6 +267,6 @@ public class JassNative527_GetEnumPlayer implements JassFunction {
 
 						return new HandleJassValue(playerType,
 								((CommonTriggerExecutionScope) triggerScope).getEnumPlayer());
-					
+
 	}
 }

@@ -267,6 +267,6 @@ public class JassNative234_ConvertResourceType implements JassFunction {
 
 						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(resourcetypeType, ResourceType.VALUES[i]);
-					
+
 	}
 }

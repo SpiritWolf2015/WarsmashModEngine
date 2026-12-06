@@ -267,6 +267,6 @@ public class JassNative36_ConvertRarityControl implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(raritycontrolType, CRarityControl.VALUES[i]);
-				
+
 	}
 }

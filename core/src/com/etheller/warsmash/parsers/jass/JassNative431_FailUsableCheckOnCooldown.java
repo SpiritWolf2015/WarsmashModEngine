@@ -270,6 +270,6 @@ public class JassNative431_FailUsableCheckOnCooldown implements JassFunction {
 						final float cooldown = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
 						orderCommandCard.getUsableReceiver().cooldownNotYetReady(cooldownRemaining, cooldown);
 						return null;
-					
+
 	}
 }

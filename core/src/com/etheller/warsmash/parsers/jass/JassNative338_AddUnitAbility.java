@@ -269,6 +269,6 @@ public class JassNative338_AddUnitAbility implements JassFunction {
 						final CAbility ability = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						unit.add(outer.simulation, ability);
 						return null;
-					
+
 	}
 }

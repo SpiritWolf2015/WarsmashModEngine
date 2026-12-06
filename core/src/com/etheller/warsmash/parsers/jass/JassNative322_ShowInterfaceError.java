@@ -271,6 +271,6 @@ public class JassNative322_ShowInterfaceError implements JassFunction {
 							outer.simulation.getCommandErrorListener().showInterfaceError(whichPlayer.getId(), text);
 						}
 						return null;
-					
+
 	}
 }

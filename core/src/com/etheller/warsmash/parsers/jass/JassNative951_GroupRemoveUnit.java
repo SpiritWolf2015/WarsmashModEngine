@@ -268,6 +268,6 @@ public class JassNative951_GroupRemoveUnit implements JassFunction {
 						final CUnit whichUnit = arguments.get(1).visit(ObjectJassValueVisitor.<CUnit>getInstance());
 						group.remove(whichUnit);
 						return null;
-					
+
 	}
 }

@@ -269,6 +269,6 @@ public class JassNative77_Player implements JassFunction {
 
 			final int playerIndex = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 			return new HandleJassValue(playerType, playerAPI.getPlayer(playerIndex));
-		
+
 	}
 }

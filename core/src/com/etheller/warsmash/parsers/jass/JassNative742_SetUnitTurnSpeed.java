@@ -267,6 +267,6 @@ public class JassNative742_SetUnitTurnSpeed implements JassFunction {
 						final float newSpeed = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
 						whichUnit.setTurnRate(newSpeed);
 						return null;
-					
+
 	}
 }

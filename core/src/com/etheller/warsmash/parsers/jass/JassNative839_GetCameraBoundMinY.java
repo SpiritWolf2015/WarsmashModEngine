@@ -266,6 +266,6 @@ public class JassNative839_GetCameraBoundMinY implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return RealJassValue.of(meleeUI.getCameraManager().getCameraBounds().getY());
-					
+
 	}
 }

@@ -265,6 +265,6 @@ public class JassNative528_GetSpellAbilityId implements JassFunction {
 
 						final War3ID spellAbilityId = ((CommonTriggerExecutionScope) triggerScope).getSpellAbilityId();
 						return IntegerJassValue.of(spellAbilityId == null ? 0 : spellAbilityId.getValue());
-					
+
 	}
 }

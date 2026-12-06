@@ -267,6 +267,6 @@ public class JassNative39_ConvertVolumeGroup implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(volumegroupType, CSoundVolumeGroup.VALUES[i]);
-				
+
 	}
 }

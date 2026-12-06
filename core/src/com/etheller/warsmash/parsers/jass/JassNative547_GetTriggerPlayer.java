@@ -267,6 +267,6 @@ public class JassNative547_GetTriggerPlayer implements JassFunction {
 
 						return new HandleJassValue(playerType,
 								((CommonTriggerExecutionScope) triggerScope).getTriggeringPlayer());
-					
+
 	}
 }

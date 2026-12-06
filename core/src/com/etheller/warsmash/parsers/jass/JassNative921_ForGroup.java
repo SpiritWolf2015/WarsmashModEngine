@@ -277,6 +277,6 @@ public class JassNative921_ForGroup implements JassFunction {
 							}
 						}
 						return null;
-					
+
 	}
 }

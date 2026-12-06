@@ -269,6 +269,6 @@ public class JassNative417_StringListRemove implements JassFunction {
 							return BooleanJassValue.of(whichList.remove(x));
 						}
 						return BooleanJassValue.FALSE;
-					
+
 	}
 }

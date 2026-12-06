@@ -283,6 +283,6 @@ public class JassNative269_CreateTextTagFromConfig implements JassFunction {
 						}
 						return texttagType.getNullValue();
 
-					
+
 	}
 }

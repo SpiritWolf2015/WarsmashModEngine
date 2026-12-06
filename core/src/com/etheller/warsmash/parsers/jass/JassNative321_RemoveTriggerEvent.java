@@ -269,6 +269,6 @@ public class JassNative321_RemoveTriggerEvent implements JassFunction {
 							whichTrigger.removeEvent(evt);
 						}
 						return null;
-					
+
 	}
 }

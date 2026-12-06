@@ -268,6 +268,6 @@ public class JassNative164_AbilityTargetAcceptVisitor implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						target.visit(visitor);
 						return null;
-					
+
 	}
 }

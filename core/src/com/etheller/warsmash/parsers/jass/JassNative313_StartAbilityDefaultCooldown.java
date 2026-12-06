@@ -270,6 +270,6 @@ public class JassNative313_StartAbilityDefaultCooldown implements JassFunction {
 				final War3ID aliasId = new War3ID(aliasIdRawcode);
 				return RealJassValue.of(theUnit.getCooldownRemainingTicks(outer.simulation, aliasId)
 						* WarsmashConstants.SIMULATION_STEP_TIME);
-			
+
 	}
 }

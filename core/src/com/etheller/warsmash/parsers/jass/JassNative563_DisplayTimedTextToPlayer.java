@@ -281,6 +281,6 @@ public class JassNative563_DisplayTimedTextToPlayer implements JassFunction {
 							meleeUI.displayTimedText(x, y, duration, message);
 						}
 						return null;
-					
+
 	}
 }

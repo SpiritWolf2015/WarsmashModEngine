@@ -277,6 +277,6 @@ public class JassNative129_GetRandomInt implements JassFunction {
 					}
 					return IntegerJassValue
 							.of(simulation.getSeededRandom().nextInt((highBound - lowBound) + 1) + lowBound);
-				
+
 	}
 }

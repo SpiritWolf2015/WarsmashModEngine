@@ -290,6 +290,6 @@ public class JassNative291_CreateJassProjectile implements JassFunction {
 								new War3ID(projectileRawcode), launchX, launchY, launchFacing, speed, homing, target);
 
 						return new HandleJassValue(projectileType, proj);
-					
+
 	}
 }

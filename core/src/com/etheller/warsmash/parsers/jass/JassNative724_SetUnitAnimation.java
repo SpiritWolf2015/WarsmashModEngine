@@ -272,6 +272,6 @@ public class JassNative724_SetUnitAnimation implements JassFunction {
 							renderPeer.playAnimation(whichAnimation);
 						}
 						return null;
-					
+
 	}
 }

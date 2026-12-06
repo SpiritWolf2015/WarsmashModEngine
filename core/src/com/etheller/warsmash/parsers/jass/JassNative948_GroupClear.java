@@ -267,6 +267,6 @@ public class JassNative948_GroupClear implements JassFunction {
 								.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
 						group.clear();
 						return null;
-					
+
 	}
 }

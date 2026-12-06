@@ -266,6 +266,6 @@ public class JassNative153_ResetTrigger implements JassFunction {
 					final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
 					trigger.reset();
 					return null;
-				
+
 	}
 }

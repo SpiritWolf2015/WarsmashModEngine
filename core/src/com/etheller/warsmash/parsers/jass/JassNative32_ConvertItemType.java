@@ -267,6 +267,6 @@ public class JassNative32_ConvertItemType implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(itemtypeType, CItemTypeJass.VALUES[i]);
-				
+
 	}
 }

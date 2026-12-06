@@ -271,6 +271,6 @@ public class JassNative255_ParseTargetTypes implements JassFunction {
 									CTargetType.parseTargetTypeSet(stringList.asJavaValue()));
 						}
 						return targettypesType.getNullValue();
-					
+
 	}
 }

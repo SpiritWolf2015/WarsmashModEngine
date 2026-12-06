@@ -267,6 +267,6 @@ public class JassNative486_CreateBehaviorExpr implements JassFunction {
 
 						final CodeJassValue func = arguments.get(0).visit(CodeJassValueVisitor.getInstance());
 						return new HandleJassValue(behaviorexprType, new CodeJassValueBehaviorExpr(func));
-					
+
 	}
 }

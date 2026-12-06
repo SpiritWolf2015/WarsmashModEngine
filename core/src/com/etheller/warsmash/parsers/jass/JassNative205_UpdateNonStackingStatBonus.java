@@ -267,6 +267,6 @@ public class JassNative205_UpdateNonStackingStatBonus implements JassFunction {
 						final float value = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
 						buff.setValue(value);
 						return null;
-					
+
 	}
 }

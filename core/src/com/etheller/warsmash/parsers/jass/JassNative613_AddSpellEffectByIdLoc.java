@@ -275,6 +275,6 @@ public class JassNative613_AddSpellEffectByIdLoc implements JassFunction {
 						final float y = loc.y;
 						return new HandleJassValue(effectType, war3MapViewer.spawnSpellEffectEx(x, y, 0 /* facing */,
 								new War3ID(rawcode), whichEffectType, 0));
-					
+
 	}
 }

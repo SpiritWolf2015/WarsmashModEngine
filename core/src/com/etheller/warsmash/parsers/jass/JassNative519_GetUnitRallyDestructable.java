@@ -280,6 +280,6 @@ public class JassNative519_GetUnitRallyDestructable implements JassFunction {
 							rallyDest = destructableType.getNullValue();
 						}
 						return rallyDest;
-					
+
 	}
 }

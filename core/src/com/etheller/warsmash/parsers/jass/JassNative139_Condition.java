@@ -267,6 +267,6 @@ public class JassNative139_Condition implements JassFunction {
 
 			final CodeJassValue func = arguments.get(0).visit(CodeJassValueVisitor.getInstance());
 			return new HandleJassValue(conditionfuncType, new BoolExprCondition(func));
-		
+
 	}
 }

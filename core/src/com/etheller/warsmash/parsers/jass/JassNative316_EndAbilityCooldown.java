@@ -271,6 +271,6 @@ public class JassNative316_EndAbilityCooldown implements JassFunction {
 				final War3ID aliasId = new War3ID(aliasIdRawcode);
 				theUnit.beginCooldown(outer.simulation, aliasId, cooldown);
 				return null;
-			
+
 	}
 }

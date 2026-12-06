@@ -283,6 +283,6 @@ public class JassNative276_CreateDestructableBuff implements JassFunction {
 								ABActionJass.wrap(onDeathAction), castId, casterUnit);
 
 						return new HandleJassValue(destructablebuffType, ability);
-					
+
 	}
 }

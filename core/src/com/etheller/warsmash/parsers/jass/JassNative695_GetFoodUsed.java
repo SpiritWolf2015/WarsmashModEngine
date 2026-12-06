@@ -269,6 +269,6 @@ public class JassNative695_GetFoodUsed implements JassFunction {
 						final War3ID war3id = new War3ID(id);
 						final CUnitType t = outer.simulation.getUnitData().getUnitType(war3id);
 						return IntegerJassValue.of(t != null ? t.getFoodUsed() : 0);
-					
+
 	}
 }

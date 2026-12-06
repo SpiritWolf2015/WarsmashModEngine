@@ -269,6 +269,6 @@ public class JassNative278_AddDestructableBuff implements JassFunction {
 						final CDestructableBuff buff = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						unit.add(outer.simulation, buff);
 						return null;
-					
+
 	}
 }

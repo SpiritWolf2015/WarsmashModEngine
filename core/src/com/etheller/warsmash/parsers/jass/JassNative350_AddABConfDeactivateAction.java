@@ -275,6 +275,6 @@ public class JassNative350_AddABConfDeactivateAction implements JassFunction {
 							list.add(new ABActionJass(callback));
 						}
 						return null;
-					
+
 	}
 }

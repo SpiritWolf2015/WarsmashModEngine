@@ -275,6 +275,6 @@ public class JassNative403_GetAbilityTypeLevelDataAsID implements JassFunction {
 							return IntegerJassValue.of(War3ID.fromString(data).getValue());
 						}
 						return JassType.INTEGER.getNullValue();
-					
+
 	}
 }

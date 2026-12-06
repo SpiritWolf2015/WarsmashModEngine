@@ -275,6 +275,6 @@ public class JassNative708_SetHeroXP implements JassFunction {
 							heroData.setXp(outer.simulation, whichUnit, xp, showEyeCandy);
 						}
 						return null;
-					
+
 	}
 }

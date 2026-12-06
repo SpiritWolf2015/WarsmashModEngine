@@ -270,6 +270,6 @@ public class JassNative362_SetABConfAutoCastType implements JassFunction {
 
 						abConf.setAutoCastType(whichAutocastType);
 						return null;
-					
+
 	}
 }

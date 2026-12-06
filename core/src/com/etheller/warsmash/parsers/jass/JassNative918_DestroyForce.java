@@ -268,6 +268,6 @@ public class JassNative918_DestroyForce implements JassFunction {
 						Jass2.LOGGER.error(
 								"DestroyForce called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
 						return null;
-					
+
 	}
 }

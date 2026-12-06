@@ -271,6 +271,6 @@ public class JassNative731_SetUnitOwner implements JassFunction {
 
 						whichUnit.setPlayerIndex(outer.simulation, whichPlayer.getId(), changeColor);
 						return null;
-					
+
 	}
 }

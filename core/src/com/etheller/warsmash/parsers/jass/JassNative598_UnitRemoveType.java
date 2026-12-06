@@ -269,6 +269,6 @@ public class JassNative598_UnitRemoveType implements JassFunction {
 						final CUnitTypeJass whichClassification = arguments.get(1)
 								.visit(ObjectJassValueVisitor.getInstance());
 						return BooleanJassValue.of(whichUnit.removeUnitType(outer.simulation, whichClassification));
-					
+
 	}
 }

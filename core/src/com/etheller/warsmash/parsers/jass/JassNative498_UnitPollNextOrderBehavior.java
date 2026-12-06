@@ -270,6 +270,6 @@ public class JassNative498_UnitPollNextOrderBehavior implements JassFunction {
 						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						return new HandleJassValue(abilitybehaviorType,
 								whichUnit.pollNextOrderBehavior(outer.simulation));
-					
+
 	}
 }

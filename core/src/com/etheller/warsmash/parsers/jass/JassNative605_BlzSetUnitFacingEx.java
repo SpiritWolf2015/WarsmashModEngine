@@ -270,6 +270,6 @@ public class JassNative605_BlzSetUnitFacingEx implements JassFunction {
 						whichUnit.setFacing((float) facing);
 						war3MapViewer.getRenderPeer(whichUnit).setFacing((float) facing);
 						return null;
-					
+
 	}
 }

@@ -270,6 +270,6 @@ public class JassNative534_GetSpellAbilityUnit implements JassFunction {
 						}
 						return new HandleJassValue(unitType,
 								((CommonTriggerExecutionScope) triggerScope).getSpellAbilityUnit());
-					
+
 	}
 }

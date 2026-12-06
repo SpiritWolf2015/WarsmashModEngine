@@ -265,6 +265,6 @@ public class JassNative485_GetSpellAbilityOrderId implements JassFunction {
 
 						return IntegerJassValue
 								.of(((CommonTriggerExecutionScope) triggerScope).getSpellAbilityOrderId());
-					
+
 	}
 }

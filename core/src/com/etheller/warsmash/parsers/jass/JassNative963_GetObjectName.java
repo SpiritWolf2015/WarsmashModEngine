@@ -291,6 +291,6 @@ public class JassNative963_GetObjectName implements JassFunction {
 							return new StringJassValue(destructableTypeTmp.getName());
 						}
 						return new StringJassValue("");
-					
+
 	}
 }

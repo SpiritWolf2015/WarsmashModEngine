@@ -267,6 +267,6 @@ public class JassNative647_SetSoundPitch implements JassFunction {
 						final float pitch = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
 						// TODO NYI
 						return null;
-					
+
 	}
 }

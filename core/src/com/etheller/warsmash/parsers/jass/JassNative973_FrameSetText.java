@@ -271,6 +271,6 @@ public class JassNative973_FrameSetText implements JassFunction {
 
 						outer.gameUI.setText(frame, text);
 						return null;
-					
+
 	}
 }

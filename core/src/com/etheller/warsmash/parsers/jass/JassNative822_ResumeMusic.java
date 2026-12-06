@@ -268,6 +268,6 @@ public class JassNative822_ResumeMusic implements JassFunction {
 						final boolean fadeOut = arguments.get(0).visit(BooleanJassValueVisitor.getInstance());
 						meleeUI.resumeMusic();
 						return null;
-					
+
 	}
 }

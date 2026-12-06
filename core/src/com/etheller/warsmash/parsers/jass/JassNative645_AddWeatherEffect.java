@@ -267,6 +267,6 @@ public class JassNative645_AddWeatherEffect implements JassFunction {
 						final int effectId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						// TODO NYI
 						return null;
-					
+
 	}
 }

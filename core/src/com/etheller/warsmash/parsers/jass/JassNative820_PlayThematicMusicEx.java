@@ -272,6 +272,6 @@ public class JassNative820_PlayThematicMusicEx implements JassFunction {
 						final int frommsecs = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						meleeUI.playMusicEx(musicField, true, 0, frommsecs, -1);
 						return null;
-					
+
 	}
 }

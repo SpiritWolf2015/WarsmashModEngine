@@ -318,6 +318,6 @@ public class JassNative241_UnitInstantReturnResources implements JassFunction {
 							}
 						}
 						return null;
-					
+
 	}
 }

@@ -269,6 +269,6 @@ public class JassNative895_RegionClearRect implements JassFunction {
 						final Rectangle rect = arguments.get(1).visit(ObjectJassValueVisitor.<Rectangle>getInstance());
 						region.clearRect(rect, outer.simulation.getRegionManager());
 						return null;
-					
+
 	}
 }

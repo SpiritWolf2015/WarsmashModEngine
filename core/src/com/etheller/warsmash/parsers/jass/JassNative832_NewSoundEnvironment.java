@@ -269,6 +269,6 @@ public class JassNative832_NewSoundEnvironment implements JassFunction {
 						Jass2.LOGGER.error("# I don't know how to do that on LibGDX, so for now, I do nothing!");
 						Jass2.LOGGER.error("#########");
 						return null;
-					
+
 	}
 }

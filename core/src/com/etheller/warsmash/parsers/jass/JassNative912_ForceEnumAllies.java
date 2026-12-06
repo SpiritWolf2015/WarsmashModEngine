@@ -281,6 +281,6 @@ public class JassNative912_ForceEnumAllies implements JassFunction {
 							}
 						}
 						return null;
-					
+
 	}
 }

@@ -273,6 +273,6 @@ public class JassNative753_RemoveUnit implements JassFunction {
 							meleeUI.removedUnit(whichUnit);
 						}
 						return null;
-					
+
 	}
 }

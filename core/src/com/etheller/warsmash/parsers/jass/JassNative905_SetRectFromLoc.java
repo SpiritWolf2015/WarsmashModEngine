@@ -274,6 +274,6 @@ public class JassNative905_SetRectFromLoc implements JassFunction {
 						final float maxy = max.y;
 						rect.set(minx, miny, maxx - minx, maxy - miny);
 						return null;
-					
+
 	}
 }

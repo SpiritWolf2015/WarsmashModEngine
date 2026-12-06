@@ -274,6 +274,6 @@ public class JassNative610_MoveLightning implements JassFunction {
 							return BooleanJassValue.TRUE;
 						}
 						return BooleanJassValue.FALSE;
-					
+
 	}
 }

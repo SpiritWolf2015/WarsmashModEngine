@@ -296,6 +296,6 @@ public class JassNative943_IssuePointOrderLoc implements JassFunction {
 									orderId, targetAsPoint.x, targetAsPoint.y, false);
 						}
 						return BooleanJassValue.of(abilityHandleId != 0);
-					
+
 	}
 }

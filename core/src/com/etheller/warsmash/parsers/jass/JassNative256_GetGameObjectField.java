@@ -269,6 +269,6 @@ public class JassNative256_GetGameObjectField implements JassFunction {
 							return new StringJassValue(gameObject.getField(key));
 						}
 						return JassType.STRING.getNullValue();
-					
+
 	}
 }

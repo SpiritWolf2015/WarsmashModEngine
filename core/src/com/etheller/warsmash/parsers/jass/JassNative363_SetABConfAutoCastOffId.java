@@ -269,6 +269,6 @@ public class JassNative363_SetABConfAutoCastOffId implements JassFunction {
 
 						abConf.setAutoCastOffId(castId);
 						return null;
-					
+
 	}
 }

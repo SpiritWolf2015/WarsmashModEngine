@@ -282,6 +282,6 @@ public class JassNative764_BlzCreateDestructableWithSkin implements JassFunction
 						}
 						return new HandleJassValue(destructableType, outer.simulation
 								.createDestructable(new War3ID(rawcode), x, y, facing, scale, variation));
-					
+
 	}
 }

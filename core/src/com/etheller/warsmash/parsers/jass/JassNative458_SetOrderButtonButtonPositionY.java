@@ -270,6 +270,6 @@ public class JassNative458_SetOrderButtonButtonPositionY implements JassFunction
 						final int buttonPosY = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard).setButtonPositionY(buttonPosY);
 						return null;
-					
+
 	}
 }

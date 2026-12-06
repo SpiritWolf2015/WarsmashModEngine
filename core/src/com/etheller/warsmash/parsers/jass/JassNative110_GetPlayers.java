@@ -266,6 +266,6 @@ public class JassNative110_GetPlayers implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 			return IntegerJassValue.of(mapConfig.getPlayerCount());
-		
+
 	}
 }

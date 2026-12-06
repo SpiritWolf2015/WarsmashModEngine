@@ -268,6 +268,6 @@ public class JassNative192_ABTimerSetTimeoutTime implements JassFunction {
 								.floatValue();
 						timer.setTimeoutTime(timeoutTime);
 						return null;
-					
+
 	}
 }

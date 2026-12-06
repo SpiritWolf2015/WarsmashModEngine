@@ -271,6 +271,6 @@ public class JassNative69_ConvertRace implements JassFunction {
 						race = new CRace(i); // Give them a placeholder!
 					}
 					return new HandleJassValue(raceType, race);
-				
+
 	}
 }

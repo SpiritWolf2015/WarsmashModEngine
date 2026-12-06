@@ -268,6 +268,6 @@ public class JassNative629_GetUnitPointValueByType implements JassFunction {
 						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						return IntegerJassValue.of(outer.simulation.getUnitData()
 								.getUnitType(new War3ID(rawcode)).getPointValue());
-					
+
 	}
 }

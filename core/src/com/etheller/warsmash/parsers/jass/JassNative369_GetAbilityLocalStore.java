@@ -272,6 +272,6 @@ public class JassNative369_GetAbilityLocalStore implements JassFunction {
 							return new HandleJassValue(localstoreType, localStore);
 						}
 						return localstoreType.getNullValue();
-					
+
 	}
 }

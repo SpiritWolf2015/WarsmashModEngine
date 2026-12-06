@@ -271,6 +271,6 @@ public class JassNative134_TriggerAddCondition implements JassFunction {
 					final int index = whichTrigger.addCondition(condition);
 					return new HandleJassValue(triggerconditionType,
 							new TriggerCondition(condition, whichTrigger, index));
-				
+
 	}
 }

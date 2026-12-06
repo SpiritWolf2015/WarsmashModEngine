@@ -268,6 +268,6 @@ public class JassNative235_GetUnitWoodCost implements JassFunction {
 							return IntegerJassValue.of(targetUnit.getUnitType().getLumberCost());
 						}
 						return IntegerJassValue.ZERO;
-					
+
 	}
 }

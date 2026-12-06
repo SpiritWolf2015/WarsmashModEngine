@@ -282,6 +282,6 @@ public class JassNative662_CreateSoundFromLabel implements JassFunction {
 										is3D ? war3MapViewer.worldScene.audioContext
 												: meleeUI.getUiScene().audioContext,
 										looping, is3D, stopWhenOutOfRange, fadeInRate, fadeOutRate));
-					
+
 	}
 }

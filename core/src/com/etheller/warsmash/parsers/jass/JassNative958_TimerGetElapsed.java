@@ -270,6 +270,6 @@ public class JassNative958_TimerGetElapsed implements JassFunction {
 							return RealJassValue.ZERO;
 						}
 						return RealJassValue.of(timer.getElapsed(outer.simulation));
-					
+
 	}
 }

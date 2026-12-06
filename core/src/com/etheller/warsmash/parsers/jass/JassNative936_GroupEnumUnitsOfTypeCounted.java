@@ -286,6 +286,6 @@ public class JassNative936_GroupEnumUnitsOfTypeCounted implements JassFunction {
 							}
 						}
 						return null;
-					
+
 	}
 }

@@ -274,6 +274,6 @@ public class JassNative908_RectFromLoc implements JassFunction {
 						final float maxx = max.x;
 						final float maxy = max.y;
 						return new HandleJassValue(rectType, new Rectangle(minx, miny, maxx - minx, maxy - miny));
-					
+
 	}
 }

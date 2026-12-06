@@ -267,6 +267,6 @@ public class JassNative46_ConvertMapFlag implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(mapflagType, CMapFlag.getById(i));
-				
+
 	}
 }

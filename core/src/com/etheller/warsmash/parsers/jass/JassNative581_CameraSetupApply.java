@@ -271,6 +271,6 @@ public class JassNative581_CameraSetupApply implements JassFunction {
 						final boolean panTimed = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
 						meleeUI.getCameraManager().applyCameraSetup(cameraSetup, doPan, panTimed);
 						return null;
-					
+
 	}
 }

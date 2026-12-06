@@ -274,6 +274,6 @@ public class JassNative722_SetUnitAnimationWithRarity implements JassFunction {
 							renderPeer.playAnimationWithRarity(whichAnimation, rarityControl);
 						}
 						return null;
-					
+
 	}
 }

@@ -269,6 +269,6 @@ public class JassNative436_GetOrderButtonHotKey implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						return StringJassValue.of(String
 								.valueOf(war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard).getHotkey()));
-					
+
 	}
 }

@@ -271,6 +271,6 @@ public class JassNative452_SetOrderButtonAOE implements JassFunction {
 						war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard)
 								.setMouseTargetRadius((float) radius);
 						return null;
-					
+
 	}
 }

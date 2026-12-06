@@ -12,23 +12,23 @@ import io.nayuki.flac.decode.FlacDecoder;
 import io.nayuki.flac.encode.BitOutputStream;
 
 	public  final class SeekPoint {
-		
+
 		/**
 		 * The sample offset in the audio stream, a uint64 value.
 		 * A value of -1 (i.e. 0xFFF...FFF) means this is a placeholder point.
 		 */
 		public long sampleOffset;
-		
+
 		/**
 		 * The byte offset relative to the start of the foremost frame, a uint64 value.
 		 * If sampleOffset is -1, then this value is ignored.
 		 */
 		public long fileOffset;
-		
+
 		/**
 		 * The number of audio samples in the target block/frame, a uint16 value.
 		 * If sampleOffset is -1, then this value is ignored.
 		 */
 		public int frameSamples;
-		
+
 	}

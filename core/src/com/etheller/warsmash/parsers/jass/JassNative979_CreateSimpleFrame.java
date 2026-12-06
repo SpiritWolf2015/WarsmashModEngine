@@ -274,6 +274,6 @@ public class JassNative979_CreateSimpleFrame implements JassFunction {
 						final UIFrame simpleFrame = outer.gameUI.createSimpleFrame(templateName,
 								ownerFrame, createContext);
 						return new HandleJassValue(frameHandleType, simpleFrame);
-					
+
 	}
 }

@@ -274,6 +274,6 @@ public class JassNative584_CameraSetupGetDestPositionLoc implements JassFunction
 									cameraSetup.getDestPositionY(), outer.simulation.getHandleIdAllocator().createId()));
 						}
 						return locationType.getNullValue();
-					
+
 	}
 }

@@ -293,6 +293,6 @@ public class JassNative670_CreateFogModifierRect implements JassFunction {
 							return new HandleJassValue(fogmodifierType,
 									new CFogModifierJassSingle(player.getId(), fogModifier));
 						}
-					
+
 	}
 }

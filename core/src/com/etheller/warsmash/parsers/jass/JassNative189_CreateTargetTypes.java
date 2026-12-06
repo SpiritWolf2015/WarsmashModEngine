@@ -266,6 +266,6 @@ public class JassNative189_CreateTargetTypes implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return new HandleJassValue(targettypesType, EnumSet.noneOf(CTargetType.class));
-					
+
 	}
 }

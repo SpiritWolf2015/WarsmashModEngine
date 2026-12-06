@@ -273,6 +273,6 @@ public class JassNative799_RemoveItem implements JassFunction {
 							meleeUI.removedItem(whichItem);
 						}
 						return null;
-					
+
 	}
 }

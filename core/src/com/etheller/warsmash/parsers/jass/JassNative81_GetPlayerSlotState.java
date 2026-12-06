@@ -268,6 +268,6 @@ public class JassNative81_GetPlayerSlotState implements JassFunction {
 					final CPlayerJass player = arguments.get(0)
 							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
 					return new HandleJassValue(playerslotstateType, player.getSlotState());
-				
+
 	}
 }

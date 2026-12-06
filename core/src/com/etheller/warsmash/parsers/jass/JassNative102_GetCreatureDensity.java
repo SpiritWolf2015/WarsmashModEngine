@@ -268,6 +268,6 @@ public class JassNative102_GetCreatureDensity implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 					return new HandleJassValue(mapdensityType, mapConfig.getCreatureDensity());
-				
+
 	}
 }

@@ -274,6 +274,6 @@ public class JassNative400_GetAbilityTypeLevelDataFirstBuffId implements JassFun
 							}
 						}
 						return JassType.INTEGER.getNullValue();
-					
+
 	}
 }

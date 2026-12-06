@@ -268,6 +268,6 @@ public class JassNative602_SuspendTimeOfDay implements JassFunction {
 						final boolean flag = arguments.get(0).visit(BooleanJassValueVisitor.getInstance());
 						outer.simulation.setTimeOfDaySuspended(flag);
 						return null;
-					
+
 	}
 }

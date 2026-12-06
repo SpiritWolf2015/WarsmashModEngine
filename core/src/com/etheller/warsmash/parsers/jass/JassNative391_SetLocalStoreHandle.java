@@ -270,6 +270,6 @@ public class JassNative391_SetLocalStoreHandle implements JassFunction {
 								ObjectJassValueVisitor.getInstance());
 						final Object object = localStore.put(childKey, unwrappedHandleUnderlyingJavaObject);
 						return BooleanJassValue.of(object != null);
-					
+
 	}
 }

@@ -273,6 +273,6 @@ public class JassNative980_LoadTOCFile implements JassFunction {
 							throw new RuntimeException(e);
 						}
 						return BooleanJassValue.TRUE;
-					
+
 	}
 }

@@ -265,6 +265,6 @@ public class JassNative21_Cos implements JassFunction {
 
 			final Double value = arguments.get(0).visit(RealJassValueVisitor.getInstance());
 			return RealJassValue.of(StrictMath.cos(value));
-		
+
 	}
 }

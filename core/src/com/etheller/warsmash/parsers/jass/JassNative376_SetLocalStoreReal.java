@@ -269,6 +269,6 @@ public class JassNative376_SetLocalStoreReal implements JassFunction {
 						final float value = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
 						final Object object = localStore.put(childKey, value);
 						return BooleanJassValue.of(object != null);
-					
+
 	}
 }

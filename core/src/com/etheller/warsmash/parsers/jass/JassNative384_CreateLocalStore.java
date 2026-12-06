@@ -266,6 +266,6 @@ public class JassNative384_CreateLocalStore implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return new HandleJassValue(localstoreType, new HashMap<String, Object>());
-					
+
 	}
 }

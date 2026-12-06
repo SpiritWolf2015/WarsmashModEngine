@@ -270,6 +270,6 @@ public class JassNative766_ChooseRandomItemEx implements JassFunction {
 						final War3ID randomItemId = outer.simulation.getItemData().chooseRandomItem(
 								whichType, level, outer.simulation.getSeededRandom());
 						return IntegerJassValue.of(randomItemId == null ? 0 : randomItemId.getValue());
-					
+
 	}
 }

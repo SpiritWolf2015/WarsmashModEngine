@@ -267,6 +267,6 @@ public class JassNative875_GetEnumItem implements JassFunction {
 
 						return new HandleJassValue(itemType,
 								((CommonTriggerExecutionScope) triggerScope).getEnumItem());
-					
+
 	}
 }

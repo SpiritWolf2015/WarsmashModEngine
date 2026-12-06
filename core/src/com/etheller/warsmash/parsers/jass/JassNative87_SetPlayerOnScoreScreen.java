@@ -268,6 +268,6 @@ public class JassNative87_SetPlayerOnScoreScreen implements JassFunction {
 					final Boolean value = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 					player.setOnScoreScreen(value);
 					return null;
-				
+
 	}
 }

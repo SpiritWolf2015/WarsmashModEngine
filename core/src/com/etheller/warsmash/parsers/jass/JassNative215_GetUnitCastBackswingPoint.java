@@ -265,6 +265,6 @@ public class JassNative215_GetUnitCastBackswingPoint implements JassFunction {
 
 						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 						return RealJassValue.of(whichUnit.getUnitType().getCastBackswingPoint());
-					
+
 	}
 }

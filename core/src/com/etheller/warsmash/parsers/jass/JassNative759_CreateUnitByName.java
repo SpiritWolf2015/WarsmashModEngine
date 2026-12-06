@@ -279,6 +279,6 @@ public class JassNative759_CreateUnitByName implements JassFunction {
 								(float) facing);
 						player.addTechtreeUnlocked(outer.simulation, unitTypeByJassLegacyName.getTypeId());
 						return new HandleJassValue(unitType, newUnit);
-					
+
 	}
 }

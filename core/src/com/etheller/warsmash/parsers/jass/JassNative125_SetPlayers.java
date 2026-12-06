@@ -268,6 +268,6 @@ public class JassNative125_SetPlayers implements JassFunction {
 			final Integer playerCount = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 			mapConfig.setPlayerCount(playerCount);
 			return null;
-		
+
 	}
 }

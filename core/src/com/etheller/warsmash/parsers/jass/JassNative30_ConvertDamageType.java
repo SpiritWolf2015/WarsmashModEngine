@@ -267,6 +267,6 @@ public class JassNative30_ConvertDamageType implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(damagetypeType, CDamageType.VALUES[i]);
-				
+
 	}
 }

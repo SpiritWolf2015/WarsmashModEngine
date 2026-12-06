@@ -268,6 +268,6 @@ public class JassNative236_GetUnitGoldCost implements JassFunction {
 							return IntegerJassValue.of(targetUnit.getUnitType().getGoldCost());
 						}
 						return IntegerJassValue.ZERO;
-					
+
 	}
 }

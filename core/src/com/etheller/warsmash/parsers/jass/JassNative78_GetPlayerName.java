@@ -266,6 +266,6 @@ public class JassNative78_GetPlayerName implements JassFunction {
 					final CPlayerJass player = arguments.get(0)
 							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
 					return new StringJassValue(player.getName());
-				
+
 	}
 }

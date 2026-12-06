@@ -266,6 +266,6 @@ public class JassNative172_SecondaryTagsSize implements JassFunction {
 						final EnumSetHandle<SecondaryTag> whichSet = arguments.get(0)
 								.visit(ObjectJassValueVisitor.getInstance());
 						return IntegerJassValue.of(whichSet.getEnumSet().size());
-					
+
 	}
 }

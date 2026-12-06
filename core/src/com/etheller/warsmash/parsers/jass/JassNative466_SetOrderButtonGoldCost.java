@@ -268,6 +268,6 @@ public class JassNative466_SetOrderButtonGoldCost implements JassFunction {
 						final int goldCost = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						orderCommandCard.setGoldCost(goldCost);
 						return null;
-					
+
 	}
 }

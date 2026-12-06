@@ -270,6 +270,6 @@ public class JassNative560_ShowInterface implements JassFunction {
 								.floatValue();
 						meleeUI.showInterface(show, fadeDuration);
 						return null;
-					
+
 	}
 }

@@ -267,6 +267,6 @@ public class JassNative100_GetStartLocationY implements JassFunction {
 
 					final Integer whichStartLoc = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return RealJassValue.of(mapConfig.getStartLoc(whichStartLoc).getY());
-				
+
 	}
 }

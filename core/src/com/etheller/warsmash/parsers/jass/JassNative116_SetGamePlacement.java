@@ -269,6 +269,6 @@ public class JassNative116_SetGamePlacement implements JassFunction {
 							.visit(ObjectJassValueVisitor.<CMapPlacement>getInstance());
 					mapConfig.setPlacement(placement);
 					return null;
-				
+
 	}
 }

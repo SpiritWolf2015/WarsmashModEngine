@@ -268,6 +268,6 @@ public class JassNative104_GetGameDifficulty implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 					return new HandleJassValue(gamedifficultyType, mapConfig.getGameDifficulty());
-				
+
 	}
 }

@@ -271,6 +271,6 @@ public class JassNative95_SetPlayerColor implements JassFunction {
 							.visit(ObjectJassValueVisitor.<CPlayerColor>getInstance());
 					playerAPI.setColor(player, playerColor);
 					return null;
-				
+
 	}
 }

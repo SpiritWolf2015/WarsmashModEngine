@@ -275,6 +275,6 @@ public class JassNative347_AddABConfEndCastingAction implements JassFunction {
 							list.add(new ABActionJass(callback));
 						}
 						return null;
-					
+
 	}
 }

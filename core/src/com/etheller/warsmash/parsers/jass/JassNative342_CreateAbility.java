@@ -271,6 +271,6 @@ public class JassNative342_CreateAbility implements JassFunction {
 				final CAbility ability = new CAbilityJass(outer.simulation.getHandleIdAllocator().createId(),
 						new War3ID(rawcode), globalScope);
 				return new HandleJassValue(abilityType, ability);
-			
+
 	}
 }

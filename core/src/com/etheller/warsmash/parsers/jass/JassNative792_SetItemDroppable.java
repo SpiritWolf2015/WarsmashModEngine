@@ -267,6 +267,6 @@ public class JassNative792_SetItemDroppable implements JassFunction {
 						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						whichWidget.setDroppable(flag);
 						return null;
-					
+
 	}
 }

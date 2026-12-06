@@ -269,6 +269,6 @@ public class JassNative323_TriggerRegisterOnUnitTick implements JassFunction {
 						final CUnit unit = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						unit.registerOnTickEvent(trigger);
 						return new HandleJassValue(eventType, new JassNative323_TriggerRegisterOnUnitTickAnon1301(this, trigger, unit));
-					
+
 	}
 }

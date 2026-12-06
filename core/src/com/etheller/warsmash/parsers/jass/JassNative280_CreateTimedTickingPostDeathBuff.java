@@ -288,6 +288,6 @@ public class JassNative280_CreateTimedTickingPostDeathBuff implements JassFuncti
 						ability.setArtType(artType);
 
 						return new HandleJassValue(buffType, ability);
-					
+
 	}
 }

@@ -267,6 +267,6 @@ public class JassNative854_GetLeavingUnit implements JassFunction {
 
 						return new HandleJassValue(unitType,
 								((CommonTriggerExecutionScope) triggerScope).getLeavingUnit());
-					
+
 	}
 }

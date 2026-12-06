@@ -267,6 +267,6 @@ public class JassNative411_IntExpr implements JassFunction {
 
 						final CodeJassValue func = arguments.get(0).visit(CodeJassValueVisitor.getInstance());
 						return new HandleJassValue(intexprType, new IntExpr(func));
-					
+
 	}
 }

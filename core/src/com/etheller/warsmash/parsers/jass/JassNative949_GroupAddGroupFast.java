@@ -268,6 +268,6 @@ public class JassNative949_GroupAddGroupFast implements JassFunction {
 						.visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
 				group.removeAll(removeGroup);
 				return null;
-			
+
 	}
 }

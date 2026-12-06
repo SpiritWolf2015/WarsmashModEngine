@@ -267,6 +267,6 @@ public class JassNative653_TriggerExecuteWait implements JassFunction {
 						whichTrigger.setWaitOnSleeps(true);
 						whichTrigger.execute(globalScope, new CommonTriggerExecutionScope(whichTrigger, triggerScope));
 						return null;
-					
+
 	}
 }

@@ -271,6 +271,6 @@ public class JassNative229_StartSacrificingUnit implements JassFunction {
 						factory.queueSacrificingUnit(outer.simulation, new War3ID(resultUnitId), toSacrifice);
 						factory.notifyOrdersChanged();
 						return null;
-					
+
 	}
 }

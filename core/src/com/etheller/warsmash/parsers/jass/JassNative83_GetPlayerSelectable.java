@@ -266,6 +266,6 @@ public class JassNative83_GetPlayerSelectable implements JassFunction {
 					final CPlayerJass player = arguments.get(0)
 							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
 					return BooleanJassValue.of(player.isRaceSelectable());
-				
+
 	}
 }

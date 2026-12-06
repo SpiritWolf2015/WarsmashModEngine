@@ -264,6 +264,6 @@ public class JassNative851_GetTriggeringTrackable implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						throw new UnsupportedOperationException("GetTriggeringTrackable not yet implemented ???");
-					
+
 	}
 }

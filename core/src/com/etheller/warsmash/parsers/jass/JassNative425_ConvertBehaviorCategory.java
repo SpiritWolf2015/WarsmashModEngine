@@ -267,6 +267,6 @@ public class JassNative425_ConvertBehaviorCategory implements JassFunction {
 
 						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(behaviorcategoryType, CBehaviorCategory.VALUES[i]);
-					
+
 	}
 }

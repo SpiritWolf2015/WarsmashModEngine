@@ -283,6 +283,6 @@ public class JassNative251_IsUnitValidTarget implements JassFunction {
 									BooleanAbilityTargetCheckReceiver.<CWidget>getInstance().reset()));
 						}
 						return JassType.BOOLEAN.getNullValue();
-					
+
 	}
 }

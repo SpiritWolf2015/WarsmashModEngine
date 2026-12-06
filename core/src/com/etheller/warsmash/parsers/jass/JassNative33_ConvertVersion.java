@@ -267,6 +267,6 @@ public class JassNative33_ConvertVersion implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(versionType, CVersion.VALUES[i]);
-				
+
 	}
 }

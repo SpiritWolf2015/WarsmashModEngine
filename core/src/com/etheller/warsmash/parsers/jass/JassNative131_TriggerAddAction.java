@@ -270,6 +270,6 @@ public class JassNative131_TriggerAddAction implements JassFunction {
 					final int actionIndex = whichTrigger.addAction(actionFunc);
 					return new HandleJassValue(triggeractionType,
 							new TriggerAction(whichTrigger, actionFunc, actionIndex));
-				
+
 	}
 }

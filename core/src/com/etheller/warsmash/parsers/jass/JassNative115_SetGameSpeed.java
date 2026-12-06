@@ -269,6 +269,6 @@ public class JassNative115_SetGameSpeed implements JassFunction {
 							.visit(ObjectJassValueVisitor.<CGameSpeed>getInstance());
 					mapConfig.setGameSpeed(gameSpeed);
 					return null;
-				
+
 	}
 }

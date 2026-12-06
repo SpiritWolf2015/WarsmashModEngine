@@ -264,6 +264,6 @@ public class JassNative412_GetEnumFilePath implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return new StringJassValue(((CommonTriggerExecutionScope) triggerScope).getEnumFilePath());
-					
+
 	}
 }

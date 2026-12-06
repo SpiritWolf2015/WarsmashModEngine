@@ -265,6 +265,6 @@ public class JassNative20_Tan implements JassFunction {
 
 			final Double value = arguments.get(0).visit(RealJassValueVisitor.getInstance());
 			return RealJassValue.of(StrictMath.tan(value));
-		
+
 	}
 }

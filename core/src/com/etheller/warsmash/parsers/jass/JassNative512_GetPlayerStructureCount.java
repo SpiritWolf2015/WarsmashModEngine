@@ -277,6 +277,6 @@ public class JassNative512_GetPlayerStructureCount implements JassFunction {
 							}
 						}
 						return IntegerJassValue.of(count);
-					
+
 	}
 }

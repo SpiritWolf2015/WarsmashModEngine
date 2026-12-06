@@ -268,6 +268,6 @@ public class JassNative954_ResumeTimer implements JassFunction {
 						final CTimer timer = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						timer.resume(outer.simulation);
 						return null;
-					
+
 	}
 }

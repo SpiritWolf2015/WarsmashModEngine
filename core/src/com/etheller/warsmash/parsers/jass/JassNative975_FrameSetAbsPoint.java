@@ -273,6 +273,6 @@ public class JassNative975_FrameSetAbsPoint implements JassFunction {
 						frame.setFramePointX(framePoint, GameUI.convertX(uiViewport, (float) x));
 						frame.setFramePointY(framePoint, GameUI.convertY(uiViewport, (float) y));
 						return null;
-					
+
 	}
 }

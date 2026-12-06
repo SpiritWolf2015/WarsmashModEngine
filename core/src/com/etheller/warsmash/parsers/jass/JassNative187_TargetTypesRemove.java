@@ -267,6 +267,6 @@ public class JassNative187_TargetTypesRemove implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						final CTargetType whichType = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						return BooleanJassValue.of(whichSet.remove(whichType));
-					
+
 	}
 }

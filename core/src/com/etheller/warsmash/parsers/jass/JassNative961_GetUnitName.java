@@ -269,6 +269,6 @@ public class JassNative961_GetUnitName implements JassFunction {
 
 				return new HandleJassValue(timerType,
 						new CTimerJass(outer.simulation.getHandleIdAllocator().createId()));
-			
+
 	}
 }

@@ -269,6 +269,6 @@ public class JassNative378_SetLocalStoreString implements JassFunction {
 						final String value = nullable(arguments, 2, StringJassValueVisitor.getInstance());
 						final Object object = localStore.put(childKey, value);
 						return BooleanJassValue.of(object != null);
-					
+
 	}
 }

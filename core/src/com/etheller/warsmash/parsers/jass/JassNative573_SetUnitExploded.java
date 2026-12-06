@@ -267,6 +267,6 @@ public class JassNative573_SetUnitExploded implements JassFunction {
 						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						whichUnit.setExplodesOnDeath(flag);
 						return null;
-					
+
 	}
 }

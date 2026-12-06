@@ -267,6 +267,6 @@ public class JassNative538_GetOrderTarget implements JassFunction {
 
 						return new HandleJassValue(widgetType,
 								((CommonTriggerExecutionScope) triggerScope).getOrderTarget());
-					
+
 	}
 }

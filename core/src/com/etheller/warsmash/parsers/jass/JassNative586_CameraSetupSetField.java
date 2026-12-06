@@ -272,6 +272,6 @@ public class JassNative586_CameraSetupSetField implements JassFunction {
 							cameraSetup.setField(cameraField, fieldValue);
 						}
 						return null;
-					
+
 	}
 }

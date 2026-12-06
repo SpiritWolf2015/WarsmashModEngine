@@ -266,6 +266,6 @@ public class JassNative441_IsOrderButtonAutoCastActive implements JassFunction {
 						final COrderButton orderCommandCard = arguments.get(0)
 								.visit(ObjectJassValueVisitor.getInstance());
 						return BooleanJassValue.of(orderCommandCard.isAutoCastActive());
-					
+
 	}
 }

@@ -268,6 +268,6 @@ public class JassNative556_ForceCinematicSubtitles implements JassFunction {
 						final boolean value = arguments.get(0).visit(BooleanJassValueVisitor.getInstance());
 						meleeUI.forceCinematicSubtitles(value);
 						return null;
-					
+
 	}
 }

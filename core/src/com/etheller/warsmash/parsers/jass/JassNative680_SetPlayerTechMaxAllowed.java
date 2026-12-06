@@ -268,6 +268,6 @@ public class JassNative680_SetPlayerTechMaxAllowed implements JassFunction {
 						final int maximum = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
 						player.setTechtreeMaxAllowed(new War3ID(techIdRawcode), maximum);
 						return null;
-					
+
 	}
 }

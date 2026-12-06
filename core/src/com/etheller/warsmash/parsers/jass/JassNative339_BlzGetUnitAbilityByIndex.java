@@ -270,6 +270,6 @@ public class JassNative339_BlzGetUnitAbilityByIndex implements JassFunction {
 
 				return new HandleJassValue(abilityType, whichUnit
 						.getAbility(GetAbilityByRawcodeVisitor.getInstance().reset(new War3ID(whichAbilityId))));
-			
+
 	}
 }

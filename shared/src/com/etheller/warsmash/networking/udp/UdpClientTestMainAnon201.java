@@ -11,7 +11,7 @@ import net.warsmash.networking.udp.UdpClientListener;
 import net.warsmash.uberserver.GamingNetwork;
 
 public class UdpClientTestMainAnon201 implements UdpClientListener {
-	
+
 
 	public UdpClientTestMainAnon201() {}
 

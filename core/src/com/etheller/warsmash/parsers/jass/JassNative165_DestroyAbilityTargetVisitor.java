@@ -264,6 +264,6 @@ public class JassNative165_DestroyAbilityTargetVisitor implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return null;
-					
+
 	}
 }

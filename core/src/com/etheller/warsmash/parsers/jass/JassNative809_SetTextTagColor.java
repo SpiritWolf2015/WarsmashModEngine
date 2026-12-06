@@ -272,6 +272,6 @@ public class JassNative809_SetTextTagColor implements JassFunction {
 							textTag.setColor(red, green, blue, alpha);
 						}
 						return null;
-					
+
 	}
 }

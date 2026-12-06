@@ -274,6 +274,6 @@ public class JassNative222_SetUnitAnimationByTagWithDuration implements JassFunc
 						whichUnit.getUnitAnimationListener().playAnimationWithDuration(force, animationName,
 								secondaryAnimationTags.getEnumSet(), duration, allowRarityVariations);
 						return null;
-					
+
 	}
 }

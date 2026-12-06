@@ -267,6 +267,6 @@ public class JassNative550_GetAttacker implements JassFunction {
 
 						return new HandleJassValue(unitType,
 								((CommonTriggerExecutionScope) triggerScope).getAttacker());
-					
+
 	}
 }

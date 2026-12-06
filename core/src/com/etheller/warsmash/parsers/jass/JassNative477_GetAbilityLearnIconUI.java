@@ -270,6 +270,6 @@ public class JassNative477_GetAbilityLearnIconUI implements JassFunction {
 						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(iconuiType,
 								war3MapViewer.getAbilityDataUI().getUI(new War3ID(rawcode)).getLearnIconUI());
-					
+
 	}
 }

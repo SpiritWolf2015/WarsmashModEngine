@@ -266,6 +266,6 @@ public class JassNative45_ConvertMapVisibility implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 					return new HandleJassValue(mapvisibilityType, null);
-				
+
 	}
 }

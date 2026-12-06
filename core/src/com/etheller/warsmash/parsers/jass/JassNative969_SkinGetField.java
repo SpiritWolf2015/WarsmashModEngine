@@ -267,6 +267,6 @@ public class JassNative969_SkinGetField implements JassFunction {
 
 						final String fieldName = arguments.get(0).visit(StringJassValueVisitor.getInstance());
 						return new StringJassValue(outer.skin.getField(fieldName));
-					
+
 	}
 }

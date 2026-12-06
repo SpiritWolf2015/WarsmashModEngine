@@ -266,6 +266,6 @@ public class JassNative898_CreateRegion implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return new HandleJassValue(regionType, new CRegion());
-					
+
 	}
 }

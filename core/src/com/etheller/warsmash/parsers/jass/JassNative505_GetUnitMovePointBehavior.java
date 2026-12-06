@@ -274,6 +274,6 @@ public class JassNative505_GetUnitMovePointBehavior implements JassFunction {
 						}
 						return new HandleJassValue(abilitybehaviorType, unit.getMoveBehavior().reset(highlightOrderId,
 								new AbilityPointTarget((float) targetX, (float) targetY)));
-					
+
 	}
 }

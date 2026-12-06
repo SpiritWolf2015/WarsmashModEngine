@@ -267,6 +267,6 @@ public class JassNative644_EnableWeatherEffect implements JassFunction {
 						final boolean enable = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						// TODO NYI
 						return null;
-					
+
 	}
 }

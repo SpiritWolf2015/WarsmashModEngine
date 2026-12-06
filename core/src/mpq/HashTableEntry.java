@@ -8,11 +8,11 @@ import static mpq.HashTable.*;
 		public short locale;
 		public short platform;
 		public int blockIndex;
-		
+
 		// raw constructor
 		public HashTableEntry(){
 		}
-		
+
 		public HashTableEntry(mpq.data.HashTableEntry source){
 			hash = source.getHash();
 			locale = source.getLocale();
@@ -36,5 +36,5 @@ import static mpq.HashTable.*;
 			return blockIndex;
 		}
 
-		
+
 	}

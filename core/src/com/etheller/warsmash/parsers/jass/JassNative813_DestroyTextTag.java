@@ -270,6 +270,6 @@ public class JassNative813_DestroyTextTag implements JassFunction {
 							outer.simulation.destroyTextTag(textTag);
 						}
 						return null;
-					
+
 	}
 }

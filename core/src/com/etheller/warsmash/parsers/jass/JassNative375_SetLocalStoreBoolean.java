@@ -269,6 +269,6 @@ public class JassNative375_SetLocalStoreBoolean implements JassFunction {
 						final Boolean value = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
 						final Object object = localStore.put(childKey, value);
 						return BooleanJassValue.of(object != null);
-					
+
 	}
 }

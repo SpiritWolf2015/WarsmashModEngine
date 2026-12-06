@@ -278,6 +278,6 @@ public class JassNative501_GetUnitAttackWidgetBehavior implements JassFunction {
 								unit.getAttackBehavior().reset(outer.simulation, highlightOrderId,
 										unit.getCurrentAttacks().get(whichUnitAttackIndex), target, false,
 										CBehaviorAttackListener.DO_NOTHING));
-					
+
 	}
 }

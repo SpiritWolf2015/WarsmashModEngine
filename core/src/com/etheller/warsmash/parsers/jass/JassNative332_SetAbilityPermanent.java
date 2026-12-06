@@ -267,6 +267,6 @@ public class JassNative332_SetAbilityPermanent implements JassFunction {
 						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						ability.setPermanent(flag);
 						return null;
-					
+
 	}
 }

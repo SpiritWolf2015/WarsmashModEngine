@@ -265,6 +265,6 @@ public class JassNative630_GetUnitPointValue implements JassFunction {
 
 						final CUnit whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						return IntegerJassValue.of(whichWidget.getUnitType().getPointValue());
-					
+
 	}
 }

@@ -297,6 +297,6 @@ public class JassNative668_CreateFogModifierRadiusLoc implements JassFunction {
 							return new HandleJassValue(fogmodifierType,
 									new CFogModifierJassSingle(player.getId(), fogModifier));
 						}
-					
+
 	}
 }

@@ -266,6 +266,6 @@ public class JassNative307_IsToggleAbilityActive implements JassFunction {
 						final GenericSingleIconActiveAbility ability = arguments.get(0)
 								.visit(ObjectJassValueVisitor.getInstance());
 						return BooleanJassValue.of(ability.isToggleOn());
-					
+
 	}
 }

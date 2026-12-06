@@ -268,6 +268,6 @@ public class JassNative778_GetItemLevel implements JassFunction {
 							return IntegerJassValue.of(0);
 						}
 						return IntegerJassValue.of(whichItem.getItemType().getLevel());
-					
+
 	}
 }

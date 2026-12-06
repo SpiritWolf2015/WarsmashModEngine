@@ -267,6 +267,6 @@ public class JassNative791_SetItemPawnable implements JassFunction {
 						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						whichWidget.setPawnable(flag);
 						return null;
-					
+
 	}
 }

@@ -271,6 +271,6 @@ public class JassNative67_ConvertRacePref implements JassFunction {
 						racePreference = new CRacePreference(i); // Give them a placeholder!
 					}
 					return new HandleJassValue(racepreferenceType, racePreference);
-				
+
 	}
 }

@@ -274,6 +274,6 @@ public class JassNative700_RemovePlayer implements JassFunction {
 									JassGameEventsWar3.EVENT_PLAYER_LEAVE);
 						}
 						return null;
-					
+
 	}
 }

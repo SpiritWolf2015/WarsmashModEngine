@@ -264,6 +264,6 @@ public class JassNative74_GetBJPlayerNeutralVictim implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 					return IntegerJassValue.of(WarsmashConstants.MAX_PLAYERS - 3);
-				
+
 	}
 }

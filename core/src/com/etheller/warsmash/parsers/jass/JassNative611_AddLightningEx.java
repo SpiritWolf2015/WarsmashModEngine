@@ -277,6 +277,6 @@ public class JassNative611_AddLightningEx implements JassFunction {
 						return new HandleJassValue(lightningType,
 								war3MapViewer.createLightning(War3ID.fromString(rawcode), (float) x, (float) y,
 										(float) z, (float) x2, (float) y2, (float) z2));
-					
+
 	}
 }

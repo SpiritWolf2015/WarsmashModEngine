@@ -266,6 +266,6 @@ public class JassNative870_TriggerRegisterUnitStateEvent implements JassFunction
 			final TriggerExecutionScope triggerScope) {
 
 							return eventType.getNullValue();
-						
+
 	}
 }

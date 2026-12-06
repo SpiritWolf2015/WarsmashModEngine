@@ -265,6 +265,6 @@ public class JassNative168_GetAbilityTargetX implements JassFunction {
 
 						final AbilityTarget target = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						return RealJassValue.of(target.getX());
-					
+
 	}
 }

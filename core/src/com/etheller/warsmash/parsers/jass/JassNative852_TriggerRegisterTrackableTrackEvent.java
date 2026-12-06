@@ -265,6 +265,6 @@ public class JassNative852_TriggerRegisterTrackableTrackEvent implements JassFun
 
 						throw new UnsupportedOperationException(
 								"TriggerRegisterTrackableTrackEvent not yet implemented ???");
-					
+
 	}
 }

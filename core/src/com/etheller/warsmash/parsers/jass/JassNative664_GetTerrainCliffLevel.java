@@ -269,6 +269,6 @@ public class JassNative664_GetTerrainCliffLevel implements JassFunction {
 						final float y = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
 						final int layerHeight = war3MapViewer.terrain.getCorner(x, y).getLayerHeight();
 						return IntegerJassValue.of(layerHeight);
-					
+
 	}
 }

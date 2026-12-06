@@ -325,6 +325,6 @@ public class JassNative303_CreateLocationTargetedPseudoProjectile implements Jas
 								provideCounts);
 
 						return new HandleJassValue(projectileType, proj);
-					
+
 	}
 }

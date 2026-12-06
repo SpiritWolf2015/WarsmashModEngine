@@ -265,6 +265,6 @@ public class JassNative13_I2R implements JassFunction {
 
 			final Integer i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 			return RealJassValue.of(i.doubleValue());
-		
+
 	}
 }

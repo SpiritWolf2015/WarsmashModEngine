@@ -275,6 +275,6 @@ public class JassNative704_SetHeroAgi implements JassFunction {
 							} // Todo add else case to handle non-permanent
 						}
 						return null;
-					
+
 	}
 }

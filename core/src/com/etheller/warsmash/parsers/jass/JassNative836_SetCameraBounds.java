@@ -280,6 +280,6 @@ public class JassNative836_SetCameraBounds implements JassFunction {
 						meleeUI.getCameraManager()
 								.setCameraBounds(new Rectangle(left, bottom, right - left, top - bottom));
 						return null;
-					
+
 	}
 }

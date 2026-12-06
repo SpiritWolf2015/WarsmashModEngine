@@ -269,6 +269,6 @@ public class JassNative91_SetPlayerRacePreference implements JassFunction {
 							.visit(ObjectJassValueVisitor.<CRacePreference>getInstance());
 					player.setRacePref(whichRacePreference);
 					return null;
-				
+
 	}
 }

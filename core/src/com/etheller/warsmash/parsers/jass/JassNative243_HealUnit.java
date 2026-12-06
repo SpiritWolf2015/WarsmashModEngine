@@ -271,6 +271,6 @@ public class JassNative243_HealUnit implements JassFunction {
 							targetUnit.heal(outer.simulation, amount);
 						}
 						return null;
-					
+
 	}
 }

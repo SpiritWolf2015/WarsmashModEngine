@@ -268,6 +268,6 @@ public class JassNative827_StartSound implements JassFunction {
 							soundHandle.start();
 						}
 						return null;
-					
+
 	}
 }

@@ -280,6 +280,6 @@ public class JassNative614_AddSpellEffectTargetById implements JassFunction {
 							return new HandleJassValue(effectType, war3MapViewer.spawnSpellEffectOnUnitEx(target,
 									new War3ID(rawcode), whichEffectType, 0));
 						}
-					
+
 	}
 }

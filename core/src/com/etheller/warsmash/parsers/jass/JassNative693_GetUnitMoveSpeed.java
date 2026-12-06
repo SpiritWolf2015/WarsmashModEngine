@@ -265,6 +265,6 @@ public class JassNative693_GetUnitMoveSpeed implements JassFunction {
 
 						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 						return RealJassValue.of(whichUnit != null ? whichUnit.getSpeed() : 0.0);
-					
+
 	}
 }

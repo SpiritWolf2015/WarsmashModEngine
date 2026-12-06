@@ -271,6 +271,6 @@ public class JassNative8_S2I implements JassFunction {
 			catch (final Exception exc) {
 				return IntegerJassValue.of(0);
 			}
-		
+
 	}
 }

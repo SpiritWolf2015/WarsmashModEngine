@@ -266,6 +266,6 @@ public class JassNative155_CreateTrigger implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 					return new HandleJassValue(triggerType, new Trigger());
-				
+
 	}
 }

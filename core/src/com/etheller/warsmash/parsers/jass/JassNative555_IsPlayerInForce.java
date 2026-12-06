@@ -267,6 +267,6 @@ public class JassNative555_IsPlayerInForce implements JassFunction {
 						final List<CPlayerJass> force = arguments.get(1)
 								.visit(ObjectJassValueVisitor.<List<CPlayerJass>>getInstance());
 						return BooleanJassValue.of(force.contains(whichPlayer));
-					
+
 	}
 }

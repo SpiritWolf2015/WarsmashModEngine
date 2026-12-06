@@ -267,6 +267,6 @@ public class JassNative853_TriggerRegisterTrackableHitEvent implements JassFunct
 								"TriggerRegisterTrackableHitEvent not yet implemented ???");
 						// dont feel like implementing this atm, although it probably wouldnt be that
 						// hard to do
-					
+
 	}
 }

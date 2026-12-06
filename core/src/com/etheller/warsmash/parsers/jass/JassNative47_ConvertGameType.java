@@ -267,6 +267,6 @@ public class JassNative47_ConvertGameType implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(gametypeType, CGameType.getById(i));
-				
+
 	}
 }

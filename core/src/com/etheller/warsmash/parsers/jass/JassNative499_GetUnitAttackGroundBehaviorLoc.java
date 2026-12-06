@@ -277,6 +277,6 @@ public class JassNative499_GetUnitAttackGroundBehaviorLoc implements JassFunctio
 						return new HandleJassValue(abilitybehaviorType, unit.getAttackBehavior().reset(outer.simulation,
 								highlightOrderId, unit.getCurrentAttacks().get(whichUnitAttackIndex),
 								new AbilityPointTarget(target.x, target.y), false, CBehaviorAttackListener.DO_NOTHING));
-					
+
 	}
 }

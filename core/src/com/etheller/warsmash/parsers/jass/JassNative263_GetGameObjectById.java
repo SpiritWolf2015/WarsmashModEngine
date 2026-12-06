@@ -272,6 +272,6 @@ public class JassNative263_GetGameObjectById implements JassFunction {
 						final int rawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(gameobjectType,
 								war3MapViewer.getAllObjectData().getDataByType(dataType).get(new War3ID(rawcode)));
-					
+
 	}
 }

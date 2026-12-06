@@ -269,6 +269,6 @@ public class JassNative637_GetChangingUnitPrevOwner implements JassFunction {
 						// EVENT_WIDGET_DEATH
 						// assigns to the return value of this and fires itself upon changing owner!!??
 						return playerType.getNullValue();
-					
+
 	}
 }

@@ -274,6 +274,6 @@ public class JassNative628_GetUnitLoc implements JassFunction {
 						}
 						return new HandleJassValue(locationType, new LocationJass(whichWidget.getX(),
 								whichWidget.getY(), outer.simulation.getHandleIdAllocator().createId()));
-					
+
 	}
 }

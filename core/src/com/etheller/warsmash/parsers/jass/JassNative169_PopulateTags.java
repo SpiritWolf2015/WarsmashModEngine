@@ -273,6 +273,6 @@ public class JassNative169_PopulateTags implements JassFunction {
 								animationSelector);
 
 						return null;
-					
+
 	}
 }

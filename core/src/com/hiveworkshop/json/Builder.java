@@ -24,12 +24,12 @@ import java.util.List;
 
         /**
          * Adds an arbitrary token to the list of reference tokens. It can be any non-null value.
-         * 
+         *
          * Unlike in the case of JSON string or URI fragment representation of JSON pointers, the
          * argument of this method MUST NOT be escaped. If you want to query the property called
          * {@code "a~b"} then you should simply pass the {@code "a~b"} string as-is, there is no
          * need to escape it as {@code "a~0b"}.
-         * 
+         *
          * @param token the new token to be appended to the list
          * @return {@code this}
          * @throws NullPointerException if {@code token} is null
@@ -44,8 +44,8 @@ import java.util.List;
 
         /**
          * Adds an integer to the reference token list. Although not necessarily, mostly this token will
-         * denote an array index. 
-         * 
+         * denote an array index.
+         *
          * @param arrayIndex the array index to be added to the token list
          * @return {@code this}
          */

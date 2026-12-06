@@ -296,6 +296,6 @@ public class JassNative413_ForFiles implements JassFunction {
 						}
 
 						return null;
-					
+
 	}
 }

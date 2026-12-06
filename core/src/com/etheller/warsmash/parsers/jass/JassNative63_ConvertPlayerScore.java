@@ -267,6 +267,6 @@ public class JassNative63_ConvertPlayerScore implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(playerscoreType, CPlayerScore.VALUES[i]);
-				
+
 	}
 }

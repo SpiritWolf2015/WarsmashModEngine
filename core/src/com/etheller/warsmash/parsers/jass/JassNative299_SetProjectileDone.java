@@ -268,6 +268,6 @@ public class JassNative299_SetProjectileDone implements JassFunction {
 
 						projectile.setDone(done);
 						return null;
-					
+
 	}
 }

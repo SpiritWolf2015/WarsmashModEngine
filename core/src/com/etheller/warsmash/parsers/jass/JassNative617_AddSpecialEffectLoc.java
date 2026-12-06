@@ -272,6 +272,6 @@ public class JassNative617_AddSpecialEffectLoc implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						return new HandleJassValue(effectType, war3MapViewer.addSpecialEffect(modelName, positionLoc.x,
 								positionLoc.y, 0 /* facing */));
-					
+
 	}
 }

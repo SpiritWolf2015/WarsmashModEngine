@@ -281,6 +281,6 @@ public class JassNative248_GetTargetError implements JassFunction {
 							return StringJassValue.of(externStringMsgReceiver.getExternStringKey());
 						}
 						return JassType.STRING.getNullValue();
-					
+
 	}
 }

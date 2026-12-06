@@ -268,6 +268,6 @@ public class JassNative868_DialogDestroy implements JassFunction {
 						final CScriptDialog dialog = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						meleeUI.destroyDialog(dialog);
 						return null;
-					
+
 	}
 }

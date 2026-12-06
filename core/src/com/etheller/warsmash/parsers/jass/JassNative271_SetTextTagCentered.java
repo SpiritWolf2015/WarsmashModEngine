@@ -269,6 +269,6 @@ public class JassNative271_SetTextTagCentered implements JassFunction {
 							textTag.setCentered(flag);
 						}
 						return null;
-					
+
 	}
 }

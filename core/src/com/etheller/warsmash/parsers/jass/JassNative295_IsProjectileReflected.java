@@ -266,6 +266,6 @@ public class JassNative295_IsProjectileReflected implements JassFunction {
 						final CProjectile projectile = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 
 						return BooleanJassValue.of(projectile.isReflected());
-					
+
 	}
 }

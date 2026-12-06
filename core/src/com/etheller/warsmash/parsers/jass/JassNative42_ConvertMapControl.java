@@ -267,6 +267,6 @@ public class JassNative42_ConvertMapControl implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(mapcontrolType, CMapControl.VALUES[i]);
-				
+
 	}
 }

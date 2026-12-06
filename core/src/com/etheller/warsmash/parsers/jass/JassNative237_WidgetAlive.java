@@ -268,6 +268,6 @@ public class JassNative237_WidgetAlive implements JassFunction {
 							return BooleanJassValue.of(!targetUnit.isDead());
 						}
 						return BooleanJassValue.FALSE;
-					
+
 	}
 }

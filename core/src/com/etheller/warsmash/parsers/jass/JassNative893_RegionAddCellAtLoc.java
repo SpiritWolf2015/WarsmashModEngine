@@ -271,6 +271,6 @@ public class JassNative893_RegionAddCellAtLoc implements JassFunction {
 						region.addCell(whichLocation.x, whichLocation.y,
 								outer.simulation.getRegionManager());
 						return null;
-					
+
 	}
 }

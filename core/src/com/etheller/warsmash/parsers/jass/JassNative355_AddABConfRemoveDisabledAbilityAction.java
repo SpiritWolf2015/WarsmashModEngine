@@ -275,6 +275,6 @@ public class JassNative355_AddABConfRemoveDisabledAbilityAction implements JassF
 							list.add(new ABActionJass(callback));
 						}
 						return null;
-					
+
 	}
 }

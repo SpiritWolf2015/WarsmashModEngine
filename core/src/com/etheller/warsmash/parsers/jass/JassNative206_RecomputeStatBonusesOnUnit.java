@@ -268,6 +268,6 @@ public class JassNative206_RecomputeStatBonusesOnUnit implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						unit.computeDerivedFields(whichBuffType);
 						return null;
-					
+
 	}
 }

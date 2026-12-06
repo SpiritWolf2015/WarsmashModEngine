@@ -264,6 +264,6 @@ public class JassNative522_GetTrainedUnitType implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return IntegerJassValue.of(((CommonTriggerExecutionScope) triggerScope).getTrainedUnitType());
-					
+
 	}
 }

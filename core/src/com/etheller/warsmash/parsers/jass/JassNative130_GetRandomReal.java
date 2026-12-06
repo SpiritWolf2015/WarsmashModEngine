@@ -269,6 +269,6 @@ public class JassNative130_GetRandomReal implements JassFunction {
 					final float highBound = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
 					return RealJassValue
 							.of((simulation.getSeededRandom().nextFloat() * (highBound - lowBound)) + lowBound);
-				
+
 	}
 }

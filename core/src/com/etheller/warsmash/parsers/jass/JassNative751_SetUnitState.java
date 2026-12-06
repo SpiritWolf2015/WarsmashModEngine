@@ -276,6 +276,6 @@ public class JassNative751_SetUnitState implements JassFunction {
 									+ ")  call (skipping because unit is null)");
 						}
 						return null;
-					
+
 	}
 }

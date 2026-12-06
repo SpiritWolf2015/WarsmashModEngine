@@ -273,6 +273,6 @@ public class JassNative600_UnitRemoveItem implements JassFunction {
 									whichUnit.getY(), true);
 						}
 						return null;
-					
+
 	}
 }

@@ -269,6 +269,6 @@ public class JassNative17_Atan implements JassFunction {
 				return RealJassValue.of(0);
 			}
 			return RealJassValue.of(result);
-		
+
 	}
 }

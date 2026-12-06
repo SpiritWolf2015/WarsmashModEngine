@@ -269,6 +269,6 @@ public class JassNative227_UnitLoopSpellSoundEffect implements JassFunction {
 						final int abilityAliasRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						outer.simulation.unitLoopSoundEffectEvent(onUnit, new War3ID(abilityAliasRawcode));
 						return null;
-					
+
 	}
 }

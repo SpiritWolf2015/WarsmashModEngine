@@ -267,6 +267,6 @@ public class JassNative197_UpdateStateMod implements JassFunction {
 						final int value = arguments.get(1).visit(IntegerJassValueVisitor.getInstance()).intValue();
 						buff.setValue(value);
 						return null;
-					
+
 	}
 }

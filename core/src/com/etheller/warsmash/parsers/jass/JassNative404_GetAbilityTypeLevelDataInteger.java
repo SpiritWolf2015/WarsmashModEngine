@@ -275,6 +275,6 @@ public class JassNative404_GetAbilityTypeLevelDataInteger implements JassFunctio
 							return IntegerJassValue.of(Integer.parseInt(data));
 						}
 						return JassType.INTEGER.getNullValue();
-					
+
 	}
 }

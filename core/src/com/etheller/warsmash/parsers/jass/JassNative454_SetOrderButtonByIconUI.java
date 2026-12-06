@@ -270,6 +270,6 @@ public class JassNative454_SetOrderButtonByIconUI implements JassFunction {
 						final IconUI theIconUi = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard).setFromIconUI(theIconUi);
 						return null;
-					
+
 	}
 }

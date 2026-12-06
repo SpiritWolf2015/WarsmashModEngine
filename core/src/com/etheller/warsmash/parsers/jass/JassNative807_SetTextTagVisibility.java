@@ -269,6 +269,6 @@ public class JassNative807_SetTextTagVisibility implements JassFunction {
 							textTag.setVisible(visiblity);
 						}
 						return null;
-					
+
 	}
 }

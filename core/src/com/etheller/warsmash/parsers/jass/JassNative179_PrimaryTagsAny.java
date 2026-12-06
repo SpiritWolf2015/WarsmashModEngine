@@ -268,6 +268,6 @@ public class JassNative179_PrimaryTagsAny implements JassFunction {
 						final EnumSetHandle<PrimaryTag> whichSet = arguments.get(0)
 								.visit(ObjectJassValueVisitor.getInstance());
 						return new HandleJassValue(primarytagType, Sequence.any(whichSet.getEnumSet()));
-					
+
 	}
 }

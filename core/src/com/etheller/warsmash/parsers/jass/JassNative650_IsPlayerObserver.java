@@ -268,6 +268,6 @@ public class JassNative650_IsPlayerObserver implements JassFunction {
 							return BooleanJassValue.FALSE;
 						}
 						return BooleanJassValue.of(player.isObserver());
-					
+
 	}
 }

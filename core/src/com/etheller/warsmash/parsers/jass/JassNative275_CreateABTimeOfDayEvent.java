@@ -280,6 +280,6 @@ public class JassNative275_CreateABTimeOfDayEvent implements JassFunction {
 								localStore, castId, ABActionJass.wrap(actions), startTime, endTime, equalityId);
 
 						return new HandleJassValue(abtimeofdayeventType, abTimeOfDayEvent);
-					
+
 	}
 }

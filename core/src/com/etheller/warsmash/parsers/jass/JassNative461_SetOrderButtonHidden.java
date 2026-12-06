@@ -268,6 +268,6 @@ public class JassNative461_SetOrderButtonHidden implements JassFunction {
 						final boolean hidden = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 //						orderCommandCard.setHidden(hidden);
 						throw new UnsupportedOperationException();
-					
+
 	}
 }

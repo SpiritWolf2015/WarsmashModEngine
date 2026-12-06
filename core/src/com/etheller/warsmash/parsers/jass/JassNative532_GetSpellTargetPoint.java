@@ -272,6 +272,6 @@ public class JassNative532_GetSpellTargetPoint implements JassFunction {
 						final LocationJass jassLocation = new LocationJass(spellTargetPoint.x, spellTargetPoint.y,
 								outer.simulation.getHandleIdAllocator().createId());
 						return new HandleJassValue(locationType, jassLocation);
-					
+
 	}
 }

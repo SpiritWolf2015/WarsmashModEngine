@@ -267,6 +267,6 @@ public class JassNative146_GetTriggerEventId implements JassFunction {
 
 					return new HandleJassValue(eventidType,
 							((CommonTriggerExecutionScope) triggerScope).getTriggerEventId());
-				
+
 	}
 }

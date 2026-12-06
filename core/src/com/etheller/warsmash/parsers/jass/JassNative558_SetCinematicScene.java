@@ -282,6 +282,6 @@ public class JassNative558_SetCinematicScene implements JassFunction {
 						meleeUI.setCinematicScene(portraitUnitId, color, speakerTitle, text, sceneDuration,
 								voiceoverDuration);
 						return null;
-					
+
 	}
 }

@@ -266,6 +266,6 @@ public class JassNative44_ConvertMapSetting implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 					return new HandleJassValue(mapsettingType, null);
-				
+
 	}
 }

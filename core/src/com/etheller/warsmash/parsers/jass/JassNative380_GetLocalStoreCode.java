@@ -271,6 +271,6 @@ public class JassNative380_GetLocalStoreCode implements JassFunction {
 							return (CodeJassValue) object;
 						}
 						return JassType.CODE.getNullValue();
-					
+
 	}
 }

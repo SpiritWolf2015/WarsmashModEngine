@@ -266,6 +266,6 @@ public class JassNative266_GetGameTurnTick implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return IntegerJassValue.of(outer.simulation.getGameTurnTick());
-					
+
 	}
 }

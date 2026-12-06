@@ -264,6 +264,6 @@ public class JassNative524_GetResearched implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return IntegerJassValue.of(((CommonTriggerExecutionScope) triggerScope).getResearched());
-					
+
 	}
 }

@@ -268,6 +268,6 @@ public class JassNative738_GetUnitTurnSpeed implements JassFunction {
 							return RealJassValue.of(unit.getTurnRate());
 						}
 						return RealJassValue.ZERO;
-					
+
 	}
 }

@@ -272,6 +272,6 @@ public class JassNative601_UnitAddItem implements JassFunction {
 							inventoryData.giveItem(outer.simulation, whichUnit, whichItem, false);
 						}
 						return null;
-					
+
 	}
 }

@@ -267,6 +267,6 @@ public class JassNative182_PrimaryTagsRemove implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						final PrimaryTag whichType = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						return BooleanJassValue.of(whichSet.getEnumSet().remove(whichType));
-					
+
 	}
 }

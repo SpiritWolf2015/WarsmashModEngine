@@ -274,6 +274,6 @@ public class JassNative233_SendUnitBackToWork implements JassFunction {
 									targetUnit.backToWork(outer.simulation, resourceType));
 						}
 						return resourcetypeType.getNullValue();
-					
+
 	}
 }

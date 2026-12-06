@@ -268,6 +268,6 @@ public class JassNative817_SetMusicPlayPosition implements JassFunction {
 						final int millisecs = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						meleeUI.setMusicPlayPosition(millisecs);
 						return null;
-					
+
 	}
 }

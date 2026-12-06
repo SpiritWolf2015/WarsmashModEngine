@@ -276,6 +276,6 @@ public class JassNative910_ForForce implements JassFunction {
 							throw new JassException(globalScope, "Exception during ForForce", e);
 						}
 						return null;
-					
+
 	}
 }

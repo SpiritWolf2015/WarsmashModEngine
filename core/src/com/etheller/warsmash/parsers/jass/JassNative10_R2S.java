@@ -265,6 +265,6 @@ public class JassNative10_R2S implements JassFunction {
 
 			final Double r = arguments.get(0).visit(RealJassValueVisitor.getInstance());
 			return new StringJassValue(r.toString());
-		
+
 	}
 }

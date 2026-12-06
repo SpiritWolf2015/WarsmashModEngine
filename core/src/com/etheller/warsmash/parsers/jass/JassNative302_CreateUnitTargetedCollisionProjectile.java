@@ -314,6 +314,6 @@ public class JassNative302_CreateUnitTargetedCollisionProjectile implements Jass
 								homing, target, maxHits, hitsPerTarget, startingRadius, endingRadius, collisionInterval,
 								listener, provideCounts);
 						return new HandleJassValue(projectileType, proj);
-					
+
 	}
 }

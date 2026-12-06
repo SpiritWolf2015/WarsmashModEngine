@@ -273,6 +273,6 @@ public class JassNative396_GetAbilityTypeLevelUnitID implements JassFunction {
 							}
 						}
 						return JassType.INTEGER.getNullValue();
-					
+
 	}
 }

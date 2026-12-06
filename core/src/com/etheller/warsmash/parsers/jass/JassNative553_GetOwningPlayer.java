@@ -273,6 +273,6 @@ public class JassNative553_GetOwningPlayer implements JassFunction {
 						}
 						return new HandleJassValue(playerType,
 								outer.simulation.getPlayer(whichUnit.getPlayerIndex()));
-					
+
 	}
 }

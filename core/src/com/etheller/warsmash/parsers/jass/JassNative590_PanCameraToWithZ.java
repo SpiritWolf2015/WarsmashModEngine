@@ -272,6 +272,6 @@ public class JassNative590_PanCameraToWithZ implements JassFunction {
 						meleeUI.getCameraManager().panTo(x, y);
 						meleeUI.getCameraManager().setTargetZOffset(zOffsetDest);
 						return null;
-					
+
 	}
 }

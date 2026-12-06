@@ -291,6 +291,6 @@ public class JassNative939_IssueImmediateOrder implements JassFunction {
 						defaultPlayerUnitOrderExecutor.issueImmediateOrder(whichUnit.getHandleId(), abilityHandleId,
 								orderId, false);
 						return BooleanJassValue.of(abilityHandleId != 0);
-					
+
 	}
 }

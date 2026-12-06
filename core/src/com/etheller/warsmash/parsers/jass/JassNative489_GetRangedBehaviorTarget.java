@@ -268,6 +268,6 @@ public class JassNative489_GetRangedBehaviorTarget implements JassFunction {
 						final CBehavior whichBehavior = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 						return new HandleJassValue(abilitytargetType,
 								whichBehavior.visit(BehaviorTargetVisitor.INSTANCE));
-					
+
 	}
 }

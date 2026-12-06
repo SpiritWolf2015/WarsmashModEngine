@@ -270,6 +270,6 @@ public class JassNative399_GetAbilityTypeLevelDataDurationNormal implements Jass
 							return RealJassValue.of(levelData.get(level).getDurationNormal());
 						}
 						return JassType.REAL.getNullValue();
-					
+
 	}
 }

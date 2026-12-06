@@ -270,6 +270,6 @@ public class JassNative678_SetPlayerAbilityAvailable implements JassFunction {
 						final boolean enabled = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
 						player.setAbilityEnabled(outer.simulation, new War3ID(abilityIdRawcode), enabled);
 						return null;
-					
+
 	}
 }

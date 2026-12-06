@@ -267,6 +267,6 @@ public class JassNative49_ConvertStartLocPrio implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(startlocprioType, CStartLocPrio.VALUES[i]);
-				
+
 	}
 }

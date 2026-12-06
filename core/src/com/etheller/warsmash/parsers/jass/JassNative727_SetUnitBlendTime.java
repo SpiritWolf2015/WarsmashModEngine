@@ -270,6 +270,6 @@ public class JassNative727_SetUnitBlendTime implements JassFunction {
 						final RenderUnit renderPeer = war3MapViewer.getRenderPeer(whichUnit);
 						renderPeer.instance.setBlendTime(blendTime);
 						return null;
-					
+
 	}
 }

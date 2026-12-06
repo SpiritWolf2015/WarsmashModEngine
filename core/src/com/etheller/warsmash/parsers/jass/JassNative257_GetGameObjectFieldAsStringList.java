@@ -278,6 +278,6 @@ public class JassNative257_GetGameObjectFieldAsStringList implements JassFunctio
 							}
 						}
 						return stringlistType.getNullValue();
-					
+
 	}
 }

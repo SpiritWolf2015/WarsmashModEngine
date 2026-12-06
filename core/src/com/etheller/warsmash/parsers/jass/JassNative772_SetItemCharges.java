@@ -269,6 +269,6 @@ public class JassNative772_SetItemCharges implements JassFunction {
 							whichItem.setCharges(charges);
 						}
 						return null;
-					
+
 	}
 }

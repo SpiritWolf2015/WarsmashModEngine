@@ -270,6 +270,6 @@ public class JassNative593_SetCameraPosition implements JassFunction {
 						meleeUI.getCameraManager().target.x = x;
 						meleeUI.getCameraManager().target.y = y;
 						return null;
-					
+
 	}
 }

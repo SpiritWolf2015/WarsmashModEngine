@@ -273,6 +273,6 @@ public class JassNative747_SetUnitPositionLoc implements JassFunction {
 									outer.simulation);
 						}
 						return null;
-					
+
 	}
 }

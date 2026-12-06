@@ -270,6 +270,6 @@ public class JassNative794_SetItemPosition implements JassFunction {
 						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
 						whichWidget.setPointAndCheckUnstuck(x, y, outer.simulation);
 						return null;
-					
+
 	}
 }

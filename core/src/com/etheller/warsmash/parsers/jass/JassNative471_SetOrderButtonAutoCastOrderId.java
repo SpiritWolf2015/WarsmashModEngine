@@ -268,6 +268,6 @@ public class JassNative471_SetOrderButtonAutoCastOrderId implements JassFunction
 						final int autoCastOrderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						orderCommandCard.setAutoCastOrderId(autoCastOrderId);
 						return null;
-					
+
 	}
 }

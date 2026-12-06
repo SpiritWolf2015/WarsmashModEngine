@@ -267,6 +267,6 @@ public class JassNative515_IsUnitInGroup implements JassFunction {
 						final List<CUnit> group = nullable(arguments, 1,
 								ObjectJassValueVisitor.<List<CUnit>>getInstance());
 						return BooleanJassValue.of((whichUnit != null) && (group != null) && group.contains(whichUnit));
-					
+
 	}
 }

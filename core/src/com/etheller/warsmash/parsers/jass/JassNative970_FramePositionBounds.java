@@ -270,6 +270,6 @@ public class JassNative970_FramePositionBounds implements JassFunction {
 						final UIFrame frame = arguments.get(0).visit(ObjectJassValueVisitor.<UIFrame>getInstance());
 						frame.positionBounds(outer.gameUI, uiViewport);
 						return null;
-					
+
 	}
 }

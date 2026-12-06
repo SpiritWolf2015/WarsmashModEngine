@@ -266,6 +266,6 @@ public class JassNative372_LocalStoreContainsKey implements JassFunction {
 				final Map<String, Object> localStore = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 				localStore.clear();
 				return null;
-			
+
 	}
 }

@@ -267,6 +267,6 @@ public class JassNative109_IsGameTypeSupported implements JassFunction {
 
 					final CGameType gameType = arguments.get(0).visit(ObjectJassValueVisitor.<CGameType>getInstance());
 					return BooleanJassValue.of(mapConfig.isGameTypeSupported(gameType));
-				
+
 	}
 }

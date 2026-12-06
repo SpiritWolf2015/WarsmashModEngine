@@ -270,6 +270,6 @@ public class JassNative41_ConvertPlayerColor implements JassFunction {
 						return playercolorType.getNullValue();
 					}
 					return new HandleJassValue(playercolorType, CPlayerColor.VALUES[i]);
-				
+
 	}
 }

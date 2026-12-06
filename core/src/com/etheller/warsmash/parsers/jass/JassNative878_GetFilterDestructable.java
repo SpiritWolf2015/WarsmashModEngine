@@ -267,6 +267,6 @@ public class JassNative878_GetFilterDestructable implements JassFunction {
 
 						return new HandleJassValue(destructableType,
 								((CommonTriggerExecutionScope) triggerScope).getFilterDestructable());
-					
+
 	}
 }

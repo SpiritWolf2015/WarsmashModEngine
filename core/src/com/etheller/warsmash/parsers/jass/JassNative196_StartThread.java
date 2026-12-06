@@ -266,6 +266,6 @@ public class JassNative196_StartThread implements JassFunction {
 						final CodeJassValue threadFunction = arguments.get(0).visit(CodeJassValueVisitor.getInstance());
 						globalScope.queueThread(globalScope.createThread(threadFunction));
 						return null;
-					
+
 	}
 }

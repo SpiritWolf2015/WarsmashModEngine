@@ -269,6 +269,6 @@ public class JassNative166_CreateAbilityTargetVisitor implements JassFunction {
 
 						return new HandleJassValue(abilitytargetvisitorType, new AbilityTargetVisitorJass(
 								outer.simulation.getHandleIdAllocator().createId(), globalScope));
-					
+
 	}
 }

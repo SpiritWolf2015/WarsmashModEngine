@@ -269,6 +269,6 @@ public class JassNative418_StringListAdd implements JassFunction {
 							whichList.add(x);
 						}
 						return null;
-					
+
 	}
 }

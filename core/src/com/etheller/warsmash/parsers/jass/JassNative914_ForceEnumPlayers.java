@@ -277,6 +277,6 @@ public class JassNative914_ForceEnumPlayers implements JassFunction {
 							}
 						}
 						return null;
-					
+
 	}
 }

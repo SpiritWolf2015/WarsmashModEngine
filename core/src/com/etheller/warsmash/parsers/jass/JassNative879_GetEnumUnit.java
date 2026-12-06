@@ -267,6 +267,6 @@ public class JassNative879_GetEnumUnit implements JassFunction {
 
 						return new HandleJassValue(unitType,
 								((CommonTriggerExecutionScope) triggerScope).getEnumUnit());
-					
+
 	}
 }

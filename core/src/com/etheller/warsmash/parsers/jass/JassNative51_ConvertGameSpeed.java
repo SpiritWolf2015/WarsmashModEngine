@@ -267,6 +267,6 @@ public class JassNative51_ConvertGameSpeed implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(gamespeedType, CGameSpeed.VALUES[i]);
-				
+
 	}
 }

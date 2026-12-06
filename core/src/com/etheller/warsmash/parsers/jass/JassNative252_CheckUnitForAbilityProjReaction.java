@@ -273,6 +273,6 @@ public class JassNative252_CheckUnitForAbilityProjReaction implements JassFuncti
 									targetUnit.checkForAbilityProjReaction(outer.simulation, casterUnit, projectile));
 						}
 						return JassType.BOOLEAN.getNullValue();
-					
+
 	}
 }

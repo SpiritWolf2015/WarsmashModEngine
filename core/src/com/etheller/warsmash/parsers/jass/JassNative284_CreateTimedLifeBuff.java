@@ -276,6 +276,6 @@ public class JassNative284_CreateTimedLifeBuff implements JassFunction {
 								explode);
 
 						return new HandleJassValue(buffType, ability);
-					
+
 	}
 }

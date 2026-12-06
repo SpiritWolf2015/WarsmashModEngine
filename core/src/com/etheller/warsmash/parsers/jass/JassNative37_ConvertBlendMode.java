@@ -267,6 +267,6 @@ public class JassNative37_ConvertBlendMode implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(blendmodeType, CBlendMode.VALUES[i]);
-				
+
 	}
 }

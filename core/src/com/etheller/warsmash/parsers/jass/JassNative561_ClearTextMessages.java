@@ -267,6 +267,6 @@ public class JassNative561_ClearTextMessages implements JassFunction {
 
 						meleeUI.clearTextMessages();
 						return null;
-					
+
 	}
 }

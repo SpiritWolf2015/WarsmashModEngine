@@ -268,6 +268,6 @@ public class JassNative771_GetItemUserData implements JassFunction {
 							return IntegerJassValue.of(0);
 						}
 						return IntegerJassValue.of(whichItem.getUserData());
-					
+
 	}
 }

@@ -267,6 +267,6 @@ public class JassNative884_IsUnitInRegion implements JassFunction {
 								.visit(ObjectJassValueVisitor.<CRegion>getInstance());
 						final CUnit whichUnit = arguments.get(1).visit(ObjectJassValueVisitor.<CUnit>getInstance());
 						return BooleanJassValue.of(whichUnit.isInRegion(whichRegion));
-					
+
 	}
 }

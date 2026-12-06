@@ -275,6 +275,6 @@ public class JassNative223_SetUnitAnimationByTag implements JassFunction {
 						whichUnit.getUnitAnimationListener().playAnimation(force, animationName,
 								secondaryAnimationTags.getEnumSet(), speedRatio, allowRarityVariations);
 						return null;
-					
+
 	}
 }

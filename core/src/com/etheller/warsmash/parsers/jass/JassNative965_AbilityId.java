@@ -264,6 +264,6 @@ public class JassNative965_AbilityId implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return IntegerJassValue.of(0);
-					
+
 	}
 }

@@ -265,6 +265,6 @@ public class JassNative145_GetTriggerEvalCount implements JassFunction {
 
 					final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
 					return IntegerJassValue.of(trigger.getEvalCount());
-				
+
 	}
 }

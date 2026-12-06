@@ -271,6 +271,6 @@ public class JassNative774_GetItemName implements JassFunction {
 						}
 						final ItemUI itemUI = war3MapViewer.getAbilityDataUI().getItemUI(whichItem.getTypeId());
 						return new StringJassValue(itemUI.getName());
-					
+
 	}
 }

@@ -270,6 +270,6 @@ public class JassNative702_IsUnitType implements JassFunction {
 							return BooleanJassValue.of(whichUnit.isUnitType(whichUnitType));
 						}
 						return BooleanJassValue.FALSE;
-					
+
 	}
 }

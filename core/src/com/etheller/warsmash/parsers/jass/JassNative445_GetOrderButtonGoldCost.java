@@ -266,6 +266,6 @@ public class JassNative445_GetOrderButtonGoldCost implements JassFunction {
 						final COrderButton orderCommandCard = arguments.get(0)
 								.visit(ObjectJassValueVisitor.getInstance());
 						return IntegerJassValue.of(orderCommandCard.getGoldCost());
-					
+
 	}
 }

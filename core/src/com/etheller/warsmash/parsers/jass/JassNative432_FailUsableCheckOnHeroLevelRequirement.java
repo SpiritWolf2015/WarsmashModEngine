@@ -268,6 +268,6 @@ public class JassNative432_FailUsableCheckOnHeroLevelRequirement implements Jass
 						final int heroLevel = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						orderCommandCard.getUsableReceiver().missingHeroLevelRequirement(heroLevel);
 						return null;
-					
+
 	}
 }

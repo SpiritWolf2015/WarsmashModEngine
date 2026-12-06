@@ -265,6 +265,6 @@ public class JassNative848_GetTournamentFinishSoonTimeRemaining implements JassF
 
 						throw new UnsupportedOperationException(
 								"GetTournamentFinishSoonTimeRemaining not yet implemented ???");
-					
+
 	}
 }

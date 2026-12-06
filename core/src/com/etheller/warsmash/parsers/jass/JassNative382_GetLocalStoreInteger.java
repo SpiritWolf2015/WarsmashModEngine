@@ -274,6 +274,6 @@ public class JassNative382_GetLocalStoreInteger implements JassFunction {
 							return IntegerJassValue.of((Integer) object);
 						}
 						return IntegerJassValue.ZERO;
-					
+
 	}
 }

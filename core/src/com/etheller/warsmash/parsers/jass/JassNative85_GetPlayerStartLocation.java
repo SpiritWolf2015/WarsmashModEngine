@@ -266,6 +266,6 @@ public class JassNative85_GetPlayerStartLocation implements JassFunction {
 					final CPlayerJass player = arguments.get(0)
 							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
 					return IntegerJassValue.of(player.getStartLocationIndex());
-				
+
 	}
 }

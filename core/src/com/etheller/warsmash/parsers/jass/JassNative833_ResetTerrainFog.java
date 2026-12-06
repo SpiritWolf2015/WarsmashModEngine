@@ -267,6 +267,6 @@ public class JassNative833_ResetTerrainFog implements JassFunction {
 
 						war3MapViewer.resetTerrainFog();
 						return null;
-					
+
 	}
 }

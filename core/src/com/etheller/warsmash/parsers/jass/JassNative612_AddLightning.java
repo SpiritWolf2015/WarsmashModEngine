@@ -276,6 +276,6 @@ public class JassNative612_AddLightning implements JassFunction {
 								war3MapViewer.createLightning(War3ID.fromString(rawcode), (float) x, (float) y,
 										war3MapViewer.terrain.getGroundHeight((float) x, (float) y), (float) x2,
 										(float) y2, war3MapViewer.terrain.getGroundHeight((float) x2, (float) y2)));
-					
+
 	}
 }

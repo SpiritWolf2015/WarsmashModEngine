@@ -267,6 +267,6 @@ public class JassNative523_GetTrainedUnit implements JassFunction {
 
 						return new HandleJassValue(unitType,
 								((CommonTriggerExecutionScope) triggerScope).getTrainedUnit());
-					
+
 	}
 }

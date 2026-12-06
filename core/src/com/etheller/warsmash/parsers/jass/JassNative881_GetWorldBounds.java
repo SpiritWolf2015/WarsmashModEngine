@@ -275,6 +275,6 @@ public class JassNative881_GetWorldBounds implements JassFunction {
 								.getWorldY(outer.simulation.getPathingGrid().getHeight() - 1) + 16f;
 						return new HandleJassValue(rectType,
 								new Rectangle(worldMinX, worldMinY, worldMaxX - worldMinX, worldMaxY - worldMinY));
-					
+
 	}
 }

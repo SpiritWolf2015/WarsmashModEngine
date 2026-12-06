@@ -270,6 +270,6 @@ public class JassNative457_SetOrderButtonToolTip implements JassFunction {
 						final String tip = arguments.get(1).visit(StringJassValueVisitor.getInstance());
 						war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard).setTip(tip);
 						return null;
-					
+
 	}
 }

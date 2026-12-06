@@ -270,6 +270,6 @@ public class JassNative606_GetAbilityEffectById implements JassFunction {
 						final int index = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
 						return StringJassValue.of(war3MapViewer
 								.getEffectAttachmentUI(new War3ID(abilityRawcode), artType, index).getModelPath());
-					
+
 	}
 }

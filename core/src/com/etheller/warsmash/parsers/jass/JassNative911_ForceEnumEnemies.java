@@ -281,6 +281,6 @@ public class JassNative911_ForceEnumEnemies implements JassFunction {
 							}
 						}
 						return null;
-					
+
 	}
 }

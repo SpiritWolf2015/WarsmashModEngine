@@ -270,6 +270,6 @@ public class JassNative254_ParseTargetType implements JassFunction {
 							return new HandleJassValue(targettypeType, CTargetType.parseTargetType(key));
 						}
 						return targettypeType.getNullValue();
-					
+
 	}
 }

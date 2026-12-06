@@ -267,6 +267,6 @@ public class JassNative210_ConvertNonStackingStatBonusType implements JassFuncti
 
 						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(nonstackingstatbufftypeType, NonStackingStatBuffType.VALUES[i]);
-					
+
 	}
 }

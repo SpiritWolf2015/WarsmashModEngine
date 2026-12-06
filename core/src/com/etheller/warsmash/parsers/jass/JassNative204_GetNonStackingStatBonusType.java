@@ -267,6 +267,6 @@ public class JassNative204_GetNonStackingStatBonusType implements JassFunction {
 
 						final NonStackingStatBuff buff = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 						return new HandleJassValue(nonstackingstatbufftypeType, buff.getBuffType());
-					
+
 	}
 }

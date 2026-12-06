@@ -282,6 +282,6 @@ public class JassNative620_TriggerSleepAction implements JassFunction {
 							}
 						}
 						return null;
-					
+
 	}
 }

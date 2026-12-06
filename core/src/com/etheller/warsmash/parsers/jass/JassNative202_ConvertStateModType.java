@@ -267,6 +267,6 @@ public class JassNative202_ConvertStateModType implements JassFunction {
 
 						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(statemodtypeType, StateModBuffType.VALUES[i]);
-					
+
 	}
 }

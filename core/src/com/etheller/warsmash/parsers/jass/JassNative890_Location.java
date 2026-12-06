@@ -271,6 +271,6 @@ public class JassNative890_Location implements JassFunction {
 						final float y = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
 						return new HandleJassValue(locationType,
 								new LocationJass(x, y, outer.simulation.getHandleIdAllocator().createId()));
-					
+
 	}
 }

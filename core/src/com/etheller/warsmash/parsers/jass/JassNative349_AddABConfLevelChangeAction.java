@@ -275,6 +275,6 @@ public class JassNative349_AddABConfLevelChangeAction implements JassFunction {
 							list.add(new ABActionJass(callback));
 						}
 						return null;
-					
+
 	}
 }

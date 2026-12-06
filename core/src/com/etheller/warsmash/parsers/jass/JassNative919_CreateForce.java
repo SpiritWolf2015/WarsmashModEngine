@@ -266,6 +266,6 @@ public class JassNative919_CreateForce implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return new HandleJassValue(forceType, new ArrayList<CPlayerJass>());
-					
+
 	}
 }

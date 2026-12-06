@@ -265,6 +265,6 @@ public class JassNative23_Rad2Deg implements JassFunction {
 
 			final Double value = arguments.get(0).visit(RealJassValueVisitor.getInstance());
 			return RealJassValue.of(StrictMath.toDegrees(value));
-		
+
 	}
 }

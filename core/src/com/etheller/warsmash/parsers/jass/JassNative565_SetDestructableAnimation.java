@@ -274,6 +274,6 @@ public class JassNative565_SetDestructableAnimation implements JassFunction {
 						final RenderDestructable renderPeer = war3MapViewer.getRenderPeer(whichDestructable);
 						renderPeer.setAnimation(animation);
 						return null;
-					
+
 	}
 }

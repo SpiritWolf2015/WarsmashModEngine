@@ -271,6 +271,6 @@ public class JassNative124_DefineStartLocation implements JassFunction {
 					mapConfig.getStartLoc(whichStartLoc).setX(x.floatValue());
 					mapConfig.getStartLoc(whichStartLoc).setY(y.floatValue());
 					return null;
-				
+
 	}
 }

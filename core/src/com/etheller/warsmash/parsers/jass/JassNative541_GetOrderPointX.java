@@ -264,6 +264,6 @@ public class JassNative541_GetOrderPointX implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return RealJassValue.of(((CommonTriggerExecutionScope) triggerScope).getOrderPointX());
-					
+
 	}
 }

@@ -264,6 +264,6 @@ public class JassNative845_GetTournamentScore implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						throw new UnsupportedOperationException("GetTournamentScore not yet implemented ???");
-					
+
 	}
 }

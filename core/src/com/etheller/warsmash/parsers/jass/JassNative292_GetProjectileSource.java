@@ -268,6 +268,6 @@ public class JassNative292_GetProjectileSource implements JassFunction {
 						final CProjectile projectile = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 
 						return new HandleJassValue(unitType, projectile.getSource());
-					
+
 	}
 }

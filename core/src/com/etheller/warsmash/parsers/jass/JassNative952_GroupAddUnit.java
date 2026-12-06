@@ -272,6 +272,6 @@ public class JassNative952_GroupAddUnit implements JassFunction {
 							}
 						}
 						return null;
-					
+
 	}
 }

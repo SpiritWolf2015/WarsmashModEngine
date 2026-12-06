@@ -271,6 +271,6 @@ public class JassNative920_FirstOfGroup implements JassFunction {
 							return unitType.getNullValue();
 						}
 						return new HandleJassValue(unitType, group.get(0));
-					
+
 	}
 }

@@ -267,6 +267,6 @@ public class JassNative207_RemoveUnitNonStackingStatBonus implements JassFunctio
 						final NonStackingStatBuff buff = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						unit.removeNonStackingStatBuff(buff);
 						return null;
-					
+
 	}
 }

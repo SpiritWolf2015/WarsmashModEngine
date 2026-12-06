@@ -267,6 +267,6 @@ public class JassNative648_SetSoundDuration implements JassFunction {
 						final int duration = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						// TODO NYI
 						return null;
-					
+
 	}
 }

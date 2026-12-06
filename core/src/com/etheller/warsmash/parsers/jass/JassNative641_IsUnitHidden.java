@@ -268,6 +268,6 @@ public class JassNative641_IsUnitHidden implements JassFunction {
 							return BooleanJassValue.TRUE; // TODO this is a workaround, probably
 						}
 						return BooleanJassValue.of(unit.isHidden());
-					
+
 	}
 }

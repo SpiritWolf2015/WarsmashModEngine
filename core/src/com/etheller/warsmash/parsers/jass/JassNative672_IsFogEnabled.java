@@ -266,6 +266,6 @@ public class JassNative672_IsFogEnabled implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return BooleanJassValue.of(outer.simulation.isFogEnabled());
-					
+
 	}
 }

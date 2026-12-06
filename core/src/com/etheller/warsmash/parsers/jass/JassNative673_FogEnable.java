@@ -268,6 +268,6 @@ public class JassNative673_FogEnable implements JassFunction {
 						final boolean enable = arguments.get(0).visit(BooleanJassValueVisitor.getInstance());
 						outer.simulation.setFogEnabled(enable);
 						return null;
-					
+
 	}
 }

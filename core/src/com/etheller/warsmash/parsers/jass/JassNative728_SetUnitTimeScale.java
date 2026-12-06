@@ -270,6 +270,6 @@ public class JassNative728_SetUnitTimeScale implements JassFunction {
 						final RenderUnit renderPeer = war3MapViewer.getRenderPeer(whichUnit);
 						renderPeer.instance.setAnimationSpeed(timeScale);
 						return null;
-					
+
 	}
 }

@@ -290,6 +290,6 @@ public class JassNative937_UnitDamageTarget implements JassFunction {
 							}
 						}
 						return BooleanJassValue.FALSE;
-					
+
 	}
 }

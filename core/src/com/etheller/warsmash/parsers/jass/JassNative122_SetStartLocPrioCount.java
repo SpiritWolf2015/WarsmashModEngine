@@ -269,6 +269,6 @@ public class JassNative122_SetStartLocPrioCount implements JassFunction {
 					final Integer prioSlotCount = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 					mapConfig.getStartLoc(whichStartLoc).setStartLocPrioCount(prioSlotCount);
 					return null;
-				
+
 	}
 }

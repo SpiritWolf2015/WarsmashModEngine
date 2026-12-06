@@ -267,6 +267,6 @@ public class JassNative29_ConvertWeaponType implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(weapontypeType, CWeaponSoundTypeJass.VALUES[i]);
-				
+
 	}
 }

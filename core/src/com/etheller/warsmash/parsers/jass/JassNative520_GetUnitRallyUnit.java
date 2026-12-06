@@ -280,6 +280,6 @@ public class JassNative520_GetUnitRallyUnit implements JassFunction {
 							rallyUnit = unitType.getNullValue();
 						}
 						return rallyUnit;
-					
+
 	}
 }

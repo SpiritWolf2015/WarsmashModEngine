@@ -272,6 +272,6 @@ public class JassNative618_AddSpecialEffectTarget implements JassFunction {
 						final String attachPointName = arguments.get(2).visit(StringJassValueVisitor.getInstance());
 						return new HandleJassValue(effectType,
 								war3MapViewer.addSpecialEffectTarget(modelName, targetWidget, attachPointName));
-					
+
 	}
 }

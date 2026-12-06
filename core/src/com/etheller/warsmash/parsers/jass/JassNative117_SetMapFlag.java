@@ -269,6 +269,6 @@ public class JassNative117_SetMapFlag implements JassFunction {
 			final Boolean value = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 			mapConfig.setMapFlag(mapFlag, value);
 			return null;
-		
+
 	}
 }

@@ -264,6 +264,6 @@ public class JassNative861_GetEventGameState implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						throw new UnsupportedOperationException("Not yet implemented: GetEventGameState");
-					
+
 	}
 }

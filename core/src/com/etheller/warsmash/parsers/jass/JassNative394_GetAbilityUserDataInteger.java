@@ -274,6 +274,6 @@ public class JassNative394_GetAbilityUserDataInteger implements JassFunction {
 							}
 						}
 						return IntegerJassValue.ZERO;
-					
+
 	}
 }

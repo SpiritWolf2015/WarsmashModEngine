@@ -268,6 +268,6 @@ public class JassNative787_IsItemVisible implements JassFunction {
 							return BooleanJassValue.FALSE;
 						}
 						return BooleanJassValue.of(!whichItem.isHidden());
-					
+
 	}
 }

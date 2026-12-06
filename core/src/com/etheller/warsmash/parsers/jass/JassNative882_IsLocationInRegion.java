@@ -271,6 +271,6 @@ public class JassNative882_IsLocationInRegion implements JassFunction {
 								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
 						return BooleanJassValue.of(whichRegion.contains(whichLocation.x, whichLocation.y,
 								outer.simulation.getRegionManager()));
-					
+
 	}
 }

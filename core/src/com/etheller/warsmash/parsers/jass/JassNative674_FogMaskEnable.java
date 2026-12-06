@@ -268,6 +268,6 @@ public class JassNative674_FogMaskEnable implements JassFunction {
 						final boolean enable = arguments.get(0).visit(BooleanJassValueVisitor.getInstance());
 						outer.simulation.setFogMaskEnabled(enable);
 						return null;
-					
+
 	}
 }

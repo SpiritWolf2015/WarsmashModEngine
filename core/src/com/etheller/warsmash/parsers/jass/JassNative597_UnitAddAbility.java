@@ -284,6 +284,6 @@ public class JassNative597_UnitAddAbility implements JassFunction {
 								.createAbility(outer.simulation.getHandleIdAllocator().createId());
 						whichUnit.add(outer.simulation, ability);
 						return BooleanJassValue.TRUE;
-					
+
 	}
 }

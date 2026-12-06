@@ -267,6 +267,6 @@ public class JassNative526_GetConstructedStructure implements JassFunction {
 
 						return new HandleJassValue(unitType,
 								((CommonTriggerExecutionScope) triggerScope).getConstructedStructure());
-					
+
 	}
 }

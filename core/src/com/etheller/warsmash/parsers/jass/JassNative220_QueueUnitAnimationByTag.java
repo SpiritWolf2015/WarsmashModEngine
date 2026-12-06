@@ -272,6 +272,6 @@ public class JassNative220_QueueUnitAnimationByTag implements JassFunction {
 						whichUnit.getUnitAnimationListener().queueAnimation(animationName,
 								secondaryAnimationTags.getEnumSet(), allowRarityVariations);
 						return null;
-					
+
 	}
 }

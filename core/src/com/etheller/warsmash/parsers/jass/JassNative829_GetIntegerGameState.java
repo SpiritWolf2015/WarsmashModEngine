@@ -273,6 +273,6 @@ public class JassNative829_GetIntegerGameState implements JassFunction {
 								}
 						}
 						throw new IllegalArgumentException("Not an integer game state: " + gameState);
-					
+
 	}
 }

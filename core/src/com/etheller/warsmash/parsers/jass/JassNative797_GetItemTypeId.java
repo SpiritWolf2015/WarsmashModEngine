@@ -268,6 +268,6 @@ public class JassNative797_GetItemTypeId implements JassFunction {
 							return IntegerJassValue.of(0);
 						}
 						return IntegerJassValue.of(whichItem.getTypeId().getValue());
-					
+
 	}
 }

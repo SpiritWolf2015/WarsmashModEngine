@@ -272,6 +272,6 @@ public class JassNative874_TriggerRegisterVariableEvent implements JassFunction 
 						final RemovableTriggerEvent event = globalScope.registerVariableEvent(trigger, varName, limitOp,
 								limitval.doubleValue());
 						return new HandleJassValue(eventType, event);
-					
+
 	}
 }

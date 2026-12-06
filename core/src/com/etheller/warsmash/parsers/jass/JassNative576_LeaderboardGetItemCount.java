@@ -265,6 +265,6 @@ public class JassNative576_LeaderboardGetItemCount implements JassFunction {
 
 						// TODO NYI
 						return IntegerJassValue.of(0);
-					
+
 	}
 }

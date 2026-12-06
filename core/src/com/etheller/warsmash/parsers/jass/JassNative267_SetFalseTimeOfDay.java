@@ -271,6 +271,6 @@ public class JassNative267_SetFalseTimeOfDay implements JassFunction {
 
 						outer.simulation.addFalseTimeOfDay(hour, minute, duration);
 						return null;
-					
+
 	}
 }

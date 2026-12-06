@@ -269,6 +269,6 @@ public class JassNative226_UnitSpellSoundEffect implements JassFunction {
 						final int abilityAliasRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						outer.simulation.unitSoundEffectEvent(onUnit, new War3ID(abilityAliasRawcode));
 						return null;
-					
+
 	}
 }

@@ -265,6 +265,6 @@ public class JassNative25_OrderId2String implements JassFunction {
 
 					final Integer id = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new StringJassValue(OrderIdUtils.getStringFromOrderId(id));
-				
+
 	}
 }

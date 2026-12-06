@@ -268,6 +268,6 @@ public class JassNative467_SetOrderButtonManaCost implements JassFunction {
 						final int manaCost = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						orderCommandCard.setManaCost(manaCost);
 						return null;
-					
+
 	}
 }

@@ -268,6 +268,6 @@ public class JassNative136_DestroyFilter implements JassFunction {
 					Jass2.LOGGER.error(
 							"DestroyFilter called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
 					return null;
-				
+
 	}
 }

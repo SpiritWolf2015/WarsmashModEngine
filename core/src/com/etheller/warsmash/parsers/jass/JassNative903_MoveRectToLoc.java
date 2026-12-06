@@ -268,6 +268,6 @@ public class JassNative903_MoveRectToLoc implements JassFunction {
 								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
 						rect.setCenter(newCenterLoc.x, newCenterLoc.y);
 						return null;
-					
+
 	}
 }

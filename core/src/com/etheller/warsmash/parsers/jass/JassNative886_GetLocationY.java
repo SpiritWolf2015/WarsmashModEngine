@@ -269,6 +269,6 @@ public class JassNative886_GetLocationY implements JassFunction {
 							return RealJassValue.ZERO;
 						}
 						return RealJassValue.of(whichLocation.y);
-					
+
 	}
 }

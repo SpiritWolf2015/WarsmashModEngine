@@ -267,6 +267,6 @@ public class JassNative744_SetUnitMoveSpeed implements JassFunction {
 						final double newSpeed = arguments.get(1).visit(RealJassValueVisitor.getInstance());
 						whichUnit.setSpeed((int) newSpeed);
 						return null;
-					
+
 	}
 }

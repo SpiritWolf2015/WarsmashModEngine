@@ -272,6 +272,6 @@ public class JassNative801_CreateItem implements JassFunction {
 						final double y = arguments.get(2).visit(RealJassValueVisitor.getInstance());
 						return new HandleJassValue(itemType, outer.simulation
 								.createItem(new War3ID(rawcode), (float) x, (float) y));
-					
+
 	}
 }

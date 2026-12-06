@@ -284,6 +284,6 @@ public class JassNative521_GetUnitRallyPoint implements JassFunction {
 						}
 						return new HandleJassValue(locationType,
 								new LocationJass(x, y, outer.simulation.getHandleIdAllocator().createId()));
-					
+
 	}
 }

@@ -270,6 +270,6 @@ public class JassNative361_SetABConfType implements JassFunction {
 
 						abConf.setType(whichType);
 						return null;
-					
+
 	}
 }

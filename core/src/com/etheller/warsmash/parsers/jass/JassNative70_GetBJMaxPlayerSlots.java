@@ -264,6 +264,6 @@ public class JassNative70_GetBJMaxPlayerSlots implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 					return IntegerJassValue.of(WarsmashConstants.MAX_PLAYERS);
-				
+
 	}
 }

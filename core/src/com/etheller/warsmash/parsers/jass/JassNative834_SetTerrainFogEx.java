@@ -279,6 +279,6 @@ public class JassNative834_SetTerrainFogEx implements JassFunction {
 						war3MapViewer.worldScene.fogSettings.end = end.floatValue();
 						war3MapViewer.worldScene.fogSettings.setStyleByIndex(fogStyle + 1);
 						return null;
-					
+
 	}
 }

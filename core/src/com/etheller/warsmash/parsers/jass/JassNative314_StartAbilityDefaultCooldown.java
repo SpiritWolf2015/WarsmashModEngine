@@ -272,6 +272,6 @@ public class JassNative314_StartAbilityDefaultCooldown implements JassFunction {
 							abilityBuilderAbility.startCooldown(outer.simulation, unit);
 						}
 						return null;
-					
+
 	}
 }

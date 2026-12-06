@@ -267,6 +267,6 @@ public class JassNative741_SetUnitPropWindow implements JassFunction {
 						final float newAngle = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
 						whichUnit.setPropWindow(newAngle);
 						return null;
-					
+
 	}
 }

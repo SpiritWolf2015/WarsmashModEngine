@@ -266,6 +266,6 @@ public class JassNative654_TriggerExecute implements JassFunction {
 						final Trigger whichTrigger = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						whichTrigger.execute(globalScope, new CommonTriggerExecutionScope(whichTrigger, triggerScope));
 						return null;
-					
+
 	}
 }

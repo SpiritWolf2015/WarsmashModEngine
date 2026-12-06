@@ -268,6 +268,6 @@ public class JassNative410_DestroyIntExpr implements JassFunction {
 						Jass2.LOGGER.error(
 								"DestroyIntExpr called but in Java we don't have a destructor, so we need to unregister later when that is implemented");
 						return null;
-					
+
 	}
 }

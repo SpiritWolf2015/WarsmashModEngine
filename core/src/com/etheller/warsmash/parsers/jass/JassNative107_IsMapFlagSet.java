@@ -267,6 +267,6 @@ public class JassNative107_IsMapFlagSet implements JassFunction {
 
 					final CMapFlag mapFlag = arguments.get(0).visit(ObjectJassValueVisitor.<CMapFlag>getInstance());
 					return BooleanJassValue.of(mapConfig.isMapFlagSet(mapFlag));
-				
+
 	}
 }

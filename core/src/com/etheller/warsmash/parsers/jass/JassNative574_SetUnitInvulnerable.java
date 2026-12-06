@@ -269,6 +269,6 @@ public class JassNative574_SetUnitInvulnerable implements JassFunction {
 							whichUnit.setInvulnerable(flag);
 						}
 						return null;
-					
+
 	}
 }

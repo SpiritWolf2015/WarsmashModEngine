@@ -269,6 +269,6 @@ public class JassNative802_SetTextTagFadepoint implements JassFunction {
 							textTag.setFadeStart(fadepoint);
 						}
 						return null;
-					
+
 	}
 }

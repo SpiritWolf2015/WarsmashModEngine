@@ -270,6 +270,6 @@ public class JassNative591_PanCameraToTimed implements JassFunction {
 						final float duration = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
 						meleeUI.getCameraManager().panToTimed(x, y, duration);
 						return null;
-					
+
 	}
 }

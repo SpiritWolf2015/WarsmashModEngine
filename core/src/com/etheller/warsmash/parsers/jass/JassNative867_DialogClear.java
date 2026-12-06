@@ -268,6 +268,6 @@ public class JassNative867_DialogClear implements JassFunction {
 						final CScriptDialog dialog = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						meleeUI.clearDialog(dialog);
 						return null;
-					
+
 	}
 }

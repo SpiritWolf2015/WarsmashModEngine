@@ -269,6 +269,6 @@ public class JassNative374_SetLocalStoreCode implements JassFunction {
 						final CodeJassValue value = arguments.get(2).visit(CodeJassValueVisitor.getInstance());
 						final Object object = localStore.put(childKey, value);
 						return BooleanJassValue.of(object != null);
-					
+
 	}
 }

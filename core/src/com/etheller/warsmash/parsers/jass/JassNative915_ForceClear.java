@@ -267,6 +267,6 @@ public class JassNative915_ForceClear implements JassFunction {
 								.visit(ObjectJassValueVisitor.<List<CPlayerJass>>getInstance());
 						force.clear();
 						return null;
-					
+
 	}
 }

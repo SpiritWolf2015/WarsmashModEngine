@@ -270,6 +270,6 @@ public class JassNative587_CameraSetupGetField implements JassFunction {
 							return RealJassValue.of(cameraSetup.getField(cameraField));
 						}
 						return RealJassValue.of(0.0f);
-					
+
 	}
 }

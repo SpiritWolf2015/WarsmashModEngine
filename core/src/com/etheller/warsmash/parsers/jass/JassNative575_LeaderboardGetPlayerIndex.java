@@ -265,6 +265,6 @@ public class JassNative575_LeaderboardGetPlayerIndex implements JassFunction {
 
 						// TODO NYI
 						return IntegerJassValue.of(0);
-					
+
 	}
 }

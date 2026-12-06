@@ -273,6 +273,6 @@ public class JassNative279_CreateStunBuff implements JassFunction {
 						final CBuffStun ability = new CBuffStun(outer.simulation.getHandleIdAllocator().createId(),
 								new War3ID(buffRawcode), duration);
 						return new HandleJassValue(buffType, ability);
-					
+
 	}
 }

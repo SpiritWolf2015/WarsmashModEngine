@@ -267,6 +267,6 @@ public class JassNative60_ConvertAIDifficulty implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(aidifficultyType, AIDifficulty.VALUES[i]);
-				
+
 	}
 }

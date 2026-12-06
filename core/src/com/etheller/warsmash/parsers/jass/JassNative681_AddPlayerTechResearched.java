@@ -275,6 +275,6 @@ public class JassNative681_AddPlayerTechResearched implements JassFunction {
 							player.addTechResearched(outer.simulation, techIdRawcodeId, levels);
 						}
 						return null;
-					
+
 	}
 }

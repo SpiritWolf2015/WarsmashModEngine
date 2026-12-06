@@ -269,6 +269,6 @@ public class JassNative18_Acos implements JassFunction {
 				return RealJassValue.of(0);
 			}
 			return RealJassValue.of(result);
-		
+
 	}
 }

@@ -266,6 +266,6 @@ public class JassNative497_CreateAbilityBehavior implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return new HandleJassValue(abilitybehaviorType, new CBehaviorJass(globalScope));
-					
+
 	}
 }

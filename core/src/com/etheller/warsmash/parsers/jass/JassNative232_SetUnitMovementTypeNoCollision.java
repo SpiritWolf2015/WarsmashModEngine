@@ -269,6 +269,6 @@ public class JassNative232_SetUnitMovementTypeNoCollision implements JassFunctio
 							targetUnit.setNoCollisionMovementType(flag);
 						}
 						return null;
-					
+
 	}
 }

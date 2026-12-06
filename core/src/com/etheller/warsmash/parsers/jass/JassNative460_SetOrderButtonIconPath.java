@@ -276,6 +276,6 @@ public class JassNative460_SetOrderButtonIconPath implements JassFunction {
 						peer.setIconDisabled(outer.gameUI
 								.loadTexture(AbilityDataUI.disable(iconPath, abilityDataUI.getDisabledPrefix())));
 						return null;
-					
+
 	}
 }

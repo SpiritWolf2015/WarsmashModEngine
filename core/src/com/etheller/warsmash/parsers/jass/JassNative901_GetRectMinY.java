@@ -265,6 +265,6 @@ public class JassNative901_GetRectMinY implements JassFunction {
 
 						final Rectangle rect = arguments.get(0).visit(ObjectJassValueVisitor.<Rectangle>getInstance());
 						return RealJassValue.of(rect.getY());
-					
+
 	}
 }

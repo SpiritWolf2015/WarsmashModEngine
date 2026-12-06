@@ -264,6 +264,6 @@ public class JassNative847_GetTournamentFinishNowRule implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						throw new UnsupportedOperationException("GetTournamentFinishNowRule not yet implemented ???");
-					
+
 	}
 }

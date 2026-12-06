@@ -272,6 +272,6 @@ public class JassNative546_GetTriggerDestructable implements JassFunction {
 						else {
 							return new HandleJassValue(destructableType, null);
 						}
-					
+
 	}
 }

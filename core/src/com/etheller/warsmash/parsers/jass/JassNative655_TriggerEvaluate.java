@@ -269,6 +269,6 @@ public class JassNative655_TriggerEvaluate implements JassFunction {
 						}
 						return BooleanJassValue.of(whichTrigger.evaluate(globalScope,
 								new CommonTriggerExecutionScope(whichTrigger, triggerScope)));
-					
+
 	}
 }

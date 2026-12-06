@@ -274,6 +274,6 @@ public class JassNative607_SetLightningColor implements JassFunction {
 							return BooleanJassValue.TRUE;
 						}
 						return BooleanJassValue.FALSE;
-					
+
 	}
 }

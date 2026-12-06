@@ -13,10 +13,10 @@ import java.util.TreeMap;
 		public Node prev;
 		public int value;
 		public int probability;
-		
+
 		public void treeSwap(Node with){
 			Node temp;
-			
+
 			if( parent == with.parent ){
 				temp = parent.child[0];
 				parent.child[0] = parent.child[1];
@@ -32,21 +32,21 @@ import java.util.TreeMap;
 			parent = with.parent;
 			with.parent = temp;
 		}
-		
+
 		public void insertAfter(Node where){
 			prev = where;
 			next = where.next;
 			where.next = this;
 			next.prev = this;
 		}
-		
+
 		public void listSwap(Node with){
 			if( next == with ){
 				next = with.next;
 				with.next = this;
 				with.prev = prev;
 				prev = with;
-				
+
 				with.prev.next = with;
 				next.prev = this;
 			}else if( prev == with ){
@@ -54,45 +54,45 @@ import java.util.TreeMap;
 				with.prev = this;
 				with.next = next;
 				next = with;
-				
+
 				with.next.prev = with;
 				prev.next = this;
 			}else{
 				Node temp = prev;
 				prev = with.prev;
 				with.prev = temp;
-				
+
 				temp = next;
 				next = with.next;
 				with.next = temp;
-				
+
 				prev.next = this;
 				next.prev = this;
-				
+
 				with.prev.next = with;
 				with.next.prev = with;
-			}			
+			}
 		}
-		
+
 		public void newList(){
 			prev = next = this;
 		}
-		
+
 		public Node removeFromList(){
 			if( this == next ) return null;
-			
+
 			prev.next = next;
 			next.prev = prev;
-			
+
 			return next;
 		}
-		
+
 		public void joinList(Node list){
 			Node tail = prev;
-			
+
 			prev = list.prev;
 			prev.next = this;
-			
+
 			list.prev = tail;
 			tail.next = list;
 		}

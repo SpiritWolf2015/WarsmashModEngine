@@ -278,6 +278,6 @@ public class JassNative932_GroupEnumUnitsInRangeOfLoc implements JassFunction {
 						outer.simulation.getWorldCollision().enumUnitsOrCorpsesInRange(x, y, radius,
 								new JassGroupEnumUnitDistanceFilter(group, filter, globalScope, triggerScope, x, y, radius));
 						return null;
-					
+
 	}
 }

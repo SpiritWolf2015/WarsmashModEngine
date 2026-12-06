@@ -267,6 +267,6 @@ public class JassNative360_ConvertAutocastType implements JassFunction {
 
 						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(autocasttypeType, AutocastType.VALUES[i]);
-					
+
 	}
 }

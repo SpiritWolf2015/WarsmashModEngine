@@ -286,6 +286,6 @@ public class JassNative718_CreateBlightedGoldmine implements JassFunction {
 							}
 						}
 						return new HandleJassValue(unitType, blightedMine);
-					
+
 	}
 }

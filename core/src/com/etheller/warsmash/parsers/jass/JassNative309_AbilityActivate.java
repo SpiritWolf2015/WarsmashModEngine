@@ -270,6 +270,6 @@ public class JassNative309_AbilityActivate implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						ability.activate(outer.simulation, unit);
 						return null;
-					
+
 	}
 }

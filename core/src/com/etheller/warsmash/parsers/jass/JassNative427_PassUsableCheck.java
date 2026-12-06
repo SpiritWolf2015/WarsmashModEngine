@@ -267,6 +267,6 @@ public class JassNative427_PassUsableCheck implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						orderCommandCard.getUsableReceiver().useOk();
 						return null;
-					
+
 	}
 }

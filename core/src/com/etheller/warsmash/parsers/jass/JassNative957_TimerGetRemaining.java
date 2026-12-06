@@ -270,6 +270,6 @@ public class JassNative957_TimerGetRemaining implements JassFunction {
 							return RealJassValue.ZERO;
 						}
 						return RealJassValue.of(timer.getRemaining(outer.simulation));
-					
+
 	}
 }

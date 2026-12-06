@@ -26,9 +26,9 @@ import io.nayuki.flac.common.StreamInfo;
 import io.nayuki.flac.decode.FlacDecoder;
 
 		public interface AudioPlayerGuiListener {
-			
+
 			public void seekRequested(double t);  // 0.0 <= t <= 1.0
-			
+
 			public void windowClosing();
-			
+
 		}

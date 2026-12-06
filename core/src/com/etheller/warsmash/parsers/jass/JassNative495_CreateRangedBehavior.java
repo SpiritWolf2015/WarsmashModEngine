@@ -266,6 +266,6 @@ public class JassNative495_CreateRangedBehavior implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return new HandleJassValue(rangedbehaviorType, new CRangedBehaviorJass(globalScope));
-					
+
 	}
 }

@@ -272,6 +272,6 @@ public class JassNative579_CameraSetupApplyForceDuration implements JassFunction
 								.floatValue();
 						meleeUI.getCameraManager().applyCameraSetupForceDuration(cameraSetup, doPan, forceDuration);
 						return null;
-					
+
 	}
 }

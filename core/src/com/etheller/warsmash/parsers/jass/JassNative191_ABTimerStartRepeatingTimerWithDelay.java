@@ -269,6 +269,6 @@ public class JassNative191_ABTimerStartRepeatingTimerWithDelay implements JassFu
 						final float delay = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
 						timer.startRepeatingTimerWithDelay(outer.simulation, delay);
 						return null;
-					
+
 	}
 }

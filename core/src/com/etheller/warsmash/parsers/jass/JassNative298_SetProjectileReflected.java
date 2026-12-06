@@ -268,6 +268,6 @@ public class JassNative298_SetProjectileReflected implements JassFunction {
 
 						projectile.setReflected(reflected);
 						return null;
-					
+
 	}
 }

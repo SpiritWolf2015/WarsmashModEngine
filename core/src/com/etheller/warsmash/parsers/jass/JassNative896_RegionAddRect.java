@@ -269,6 +269,6 @@ public class JassNative896_RegionAddRect implements JassFunction {
 						final Rectangle rect = arguments.get(1).visit(ObjectJassValueVisitor.<Rectangle>getInstance());
 						region.addRect(rect, outer.simulation.getRegionManager());
 						return null;
-					
+
 	}
 }

@@ -286,6 +286,6 @@ public class JassNative511_GetPlayerTypedUnitCount implements JassFunction {
 							}
 						}
 						return IntegerJassValue.of(count);
-					
+
 	}
 }

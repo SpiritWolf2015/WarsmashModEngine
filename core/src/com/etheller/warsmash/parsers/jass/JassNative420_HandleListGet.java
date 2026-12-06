@@ -271,6 +271,6 @@ public class JassNative420_HandleListGet implements JassFunction {
 							return whichList.get(x);
 						}
 						return handleType.getNullValue();
-					
+
 	}
 }

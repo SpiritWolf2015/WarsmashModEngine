@@ -272,6 +272,6 @@ public class JassNative616_AddSpecialEffect implements JassFunction {
 						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
 						return new HandleJassValue(effectType,
 								war3MapViewer.addSpecialEffect(modelName, x, y, 0 /* facing */));
-					
+
 	}
 }

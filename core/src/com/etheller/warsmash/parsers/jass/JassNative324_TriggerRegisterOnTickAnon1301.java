@@ -255,7 +255,7 @@ import net.warsmash.parsers.jass.SmashJassParser;
 import static com.etheller.warsmash.parsers.jass.Jass2.nullable;
 
 public class JassNative324_TriggerRegisterOnTickAnon1301 extends RemovableTriggerEvent {
-	
+
 	private final CommonEnvironment outer;
 	private final Trigger trigger;
 

@@ -26,16 +26,16 @@ import io.nayuki.flac.common.StreamInfo;
 import io.nayuki.flac.decode.FlacDecoder;
 
 	 final class AudioPlayerGui {
-		
+
 		/*-- Fields --*/
-		
+
 		public AudioPlayerGuiListener listener;
 		JSlider slider;
 		BasicSliderUI sliderUi;
-		
-		
+
+
 		/*-- Constructor --*/
-		
+
 		public AudioPlayerGui(String windowTitle) {
 			// Create and configure slider
 			slider = new JSlider(SwingConstants.HORIZONTAL, 0, 10000, 0);
@@ -44,7 +44,7 @@ import io.nayuki.flac.decode.FlacDecoder;
 			slider.setPreferredSize(new Dimension(800, 50));
 			slider.addMouseListener(new SeekableFlacPlayerGuiAnon904(this, listener, slider));
 			slider.addMouseMotionListener(new SeekableFlacPlayerGuiAnon903(this));
-			
+
 			// Create and configure frame (window)
 			JFrame frame = new JFrame(windowTitle);
 			frame.add(slider);
@@ -53,25 +53,25 @@ import io.nayuki.flac.decode.FlacDecoder;
 			frame.setResizable(false);
 			frame.setVisible(true);
 		}
-		
-		
+
+
 		/*-- Methods --*/
-		
+
 		public void setPosition(double t) {
 			if (Double.isNaN(t))
 				return;
 			final double val = Math.max(Math.min(t, 1), 0);
 			SwingUtilities.invokeLater(new SeekableFlacPlayerGuiAnon901(slider, val));
 		}
-		
-		
+
+
 		void moveSlider(MouseEvent ev) {
 			slider.setValue(sliderUi.valueForXPosition(ev.getX()));
 		}
-		
-		
-		/*-- Helper interface --*/
-		
 
-		
+
+		/*-- Helper interface --*/
+
+
+
 	}

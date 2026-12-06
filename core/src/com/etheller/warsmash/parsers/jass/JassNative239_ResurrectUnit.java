@@ -270,6 +270,6 @@ public class JassNative239_ResurrectUnit implements JassFunction {
 							targetUnit.resurrect(outer.simulation);
 						}
 						return null;
-					
+
 	}
 }

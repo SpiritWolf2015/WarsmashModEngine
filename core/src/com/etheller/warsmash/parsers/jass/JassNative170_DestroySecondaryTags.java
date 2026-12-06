@@ -264,6 +264,6 @@ public class JassNative170_DestroySecondaryTags implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return null;
-					
+
 	}
 }

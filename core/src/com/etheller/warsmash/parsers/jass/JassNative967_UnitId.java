@@ -269,6 +269,6 @@ public class JassNative967_UnitId implements JassFunction {
 				final CUnitType unitTypeTmp = outer.simulation.getUnitData()
 						.getUnitTypeByJassLegacyName(idString);
 				return IntegerJassValue.of((unitTypeTmp == null) ? 0 : unitTypeTmp.getTypeId().getValue());
-			
+
 	}
 }

@@ -270,6 +270,6 @@ public class JassNative228_StartTrainingUnit implements JassFunction {
 						factory.queueTrainingUnit(outer.simulation, new War3ID(resultUnitId));
 						factory.notifyOrdersChanged();
 						return null;
-					
+
 	}
 }

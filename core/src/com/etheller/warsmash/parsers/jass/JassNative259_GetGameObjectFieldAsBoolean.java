@@ -270,6 +270,6 @@ public class JassNative259_GetGameObjectFieldAsBoolean implements JassFunction {
 							return BooleanJassValue.of(gameObject.getFieldAsBoolean(key, index));
 						}
 						return JassType.BOOLEAN.getNullValue();
-					
+
 	}
 }

@@ -267,6 +267,6 @@ public class JassNative9_R2SW implements JassFunction {
 			final int width = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 			final int precision = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
 			return new StringJassValue(String.format("%" + precision + "." + width + "f", r));
-		
+
 	}
 }

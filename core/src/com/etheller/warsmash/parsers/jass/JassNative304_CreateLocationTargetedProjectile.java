@@ -301,6 +301,6 @@ public class JassNative304_CreateLocationTargetedProjectile implements JassFunct
 								homing, target, listener);
 
 						return new HandleJassValue(projectileType, proj);
-					
+
 	}
 }

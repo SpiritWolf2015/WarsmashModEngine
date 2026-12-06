@@ -270,6 +270,6 @@ public class JassNative398_GetAbilityTypeLevelDataDurationHero implements JassFu
 							return RealJassValue.of(levelData.get(level).getDurationHero());
 						}
 						return JassType.REAL.getNullValue();
-					
+
 	}
 }

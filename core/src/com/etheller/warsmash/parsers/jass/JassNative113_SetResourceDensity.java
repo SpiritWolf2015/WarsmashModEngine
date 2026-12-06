@@ -269,6 +269,6 @@ public class JassNative113_SetResourceDensity implements JassFunction {
 							.visit(ObjectJassValueVisitor.<CMapDensity>getInstance());
 					mapConfig.setResourceDensity(resourceDensity);
 					return null;
-				
+
 	}
 }

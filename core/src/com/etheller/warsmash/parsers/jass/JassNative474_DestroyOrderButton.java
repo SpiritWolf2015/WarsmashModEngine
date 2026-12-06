@@ -269,6 +269,6 @@ public class JassNative474_DestroyOrderButton implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						war3MapViewer.getAbilityDataUI().removeRenderPeer(orderCommandCard);
 						return null;
-					
+
 	}
 }

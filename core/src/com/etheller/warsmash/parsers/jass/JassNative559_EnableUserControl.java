@@ -268,6 +268,6 @@ public class JassNative559_EnableUserControl implements JassFunction {
 						final boolean value = arguments.get(0).visit(BooleanJassValueVisitor.getInstance());
 						meleeUI.enableUserControl(value);
 						return null;
-					
+
 	}
 }

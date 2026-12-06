@@ -267,6 +267,6 @@ public class JassNative409_ConvertTargetType implements JassFunction {
 
 						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(targettypeType, CTargetType.VALUES[i]);
-					
+
 	}
 }

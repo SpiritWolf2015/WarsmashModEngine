@@ -268,6 +268,6 @@ public class JassNative88_SetPlayerName implements JassFunction {
 					final String name = arguments.get(1).visit(StringJassValueVisitor.getInstance());
 					player.setName(name);
 					return null;
-				
+
 	}
 }

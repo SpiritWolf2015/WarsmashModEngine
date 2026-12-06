@@ -275,6 +275,6 @@ public class JassNative594_SetCameraTargetController implements JassFunction {
 						meleeUI.getCameraManager().setTargetController(war3MapViewer.getRenderPeer(whichUnit), xoffset,
 								yoffset, inheritOrientation);
 						return null;
-					
+
 	}
 }

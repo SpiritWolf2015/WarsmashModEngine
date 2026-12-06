@@ -275,6 +275,6 @@ public class JassNative405_GetAbilityTypeLevelDataReal implements JassFunction {
 							return RealJassValue.of(Float.parseFloat(data));
 						}
 						return JassType.REAL.getNullValue();
-					
+
 	}
 }

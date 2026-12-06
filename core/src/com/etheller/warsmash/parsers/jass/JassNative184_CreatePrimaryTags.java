@@ -269,6 +269,6 @@ public class JassNative184_CreatePrimaryTags implements JassFunction {
 
 						return new HandleJassValue(primarytagsType, new EnumSetHandle<>(
 								outer.simulation.getHandleIdAllocator().createId(), EnumSet.noneOf(PrimaryTag.class)));
-					
+
 	}
 }

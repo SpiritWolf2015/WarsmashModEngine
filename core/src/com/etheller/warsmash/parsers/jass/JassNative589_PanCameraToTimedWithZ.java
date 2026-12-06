@@ -273,6 +273,6 @@ public class JassNative589_PanCameraToTimedWithZ implements JassFunction {
 						meleeUI.getCameraManager().panToTimed(x, y, duration);
 						meleeUI.getCameraManager().setTargetZOffset(zOffsetDest, duration);
 						return null;
-					
+
 	}
 }

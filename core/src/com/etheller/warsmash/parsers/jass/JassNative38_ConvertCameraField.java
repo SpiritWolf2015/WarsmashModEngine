@@ -267,6 +267,6 @@ public class JassNative38_ConvertCameraField implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(camerafieldType, CCameraField.VALUES[i]);
-				
+
 	}
 }

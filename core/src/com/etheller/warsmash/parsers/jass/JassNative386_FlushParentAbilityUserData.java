@@ -272,6 +272,6 @@ public class JassNative386_FlushParentAbilityUserData implements JassFunction {
 							}
 						}
 						return null;
-					
+
 	}
 }

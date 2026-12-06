@@ -269,6 +269,6 @@ public class JassNative419_CreateStringList implements JassFunction {
 
 						return new HandleJassValue(stringlistType,
 								new StringList(outer.simulation.getHandleIdAllocator().createId()));
-					
+
 	}
 }

@@ -268,6 +268,6 @@ public class JassNative786_IsItemPowerup implements JassFunction {
 							return BooleanJassValue.FALSE;
 						}
 						return BooleanJassValue.of(whichItem.getItemType().isUseAutomaticallyWhenAcquired());
-					
+
 	}
 }

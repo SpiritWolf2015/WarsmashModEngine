@@ -265,6 +265,6 @@ public class JassNative716_GetResourceAmount implements JassFunction {
 
 						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						return IntegerJassValue.of(whichUnit.getGold());
-					
+
 	}
 }

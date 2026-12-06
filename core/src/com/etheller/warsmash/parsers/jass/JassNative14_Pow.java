@@ -270,6 +270,6 @@ public class JassNative14_Pow implements JassFunction {
 				return RealJassValue.of(0);
 			}
 			return RealJassValue.of(result);
-		
+
 	}
 }

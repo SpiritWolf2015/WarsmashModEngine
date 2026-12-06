@@ -264,6 +264,6 @@ public class JassNative859_GetWinningPlayer implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						throw new UnsupportedOperationException("Not yet implemented: GetWinningPlayer");
-					
+
 	}
 }

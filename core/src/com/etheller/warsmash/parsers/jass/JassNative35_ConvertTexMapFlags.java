@@ -267,6 +267,6 @@ public class JassNative35_ConvertTexMapFlags implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(texmapflagsType, CTexMapFlags.VALUES[i]);
-				
+
 	}
 }

@@ -268,6 +268,6 @@ public class JassNative762_KillDestructable implements JassFunction {
 						final CDestructable dest = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						dest.setLife(outer.simulation, 0f);
 						return null;
-					
+
 	}
 }

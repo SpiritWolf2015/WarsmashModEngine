@@ -269,6 +269,6 @@ public class JassNative415_StringListGet implements JassFunction {
 							return whichList.get(x);
 						}
 						return PrimitiveJassType.STRING.getNullValue();
-					
+
 	}
 }

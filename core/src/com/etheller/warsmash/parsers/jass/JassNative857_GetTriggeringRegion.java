@@ -267,6 +267,6 @@ public class JassNative857_GetTriggeringRegion implements JassFunction {
 
 						return new HandleJassValue(regionType,
 								((CommonTriggerExecutionScope) triggerScope).getTriggeringRegion());
-					
+
 	}
 }

@@ -265,6 +265,6 @@ public class JassNative3_StringHash implements JassFunction {
 
 			final String s = arguments.get(0).visit(StringJassValueVisitor.getInstance());
 			return IntegerJassValue.of(s.hashCode());
-		
+
 	}
 }

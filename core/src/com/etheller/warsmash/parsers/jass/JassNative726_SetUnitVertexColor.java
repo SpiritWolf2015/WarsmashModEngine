@@ -274,6 +274,6 @@ public class JassNative726_SetUnitVertexColor implements JassFunction {
 						renderPeer.setVertexColoring(war3MapViewer, red / 255f, green / 255f, blue / 255f,
 								alpha / 255f);
 						return null;
-					
+
 	}
 }

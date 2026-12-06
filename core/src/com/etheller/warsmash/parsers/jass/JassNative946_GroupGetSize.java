@@ -268,6 +268,6 @@ public class JassNative946_GroupGetSize implements JassFunction {
 				final List<CUnit> group = arguments.get(0).visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
 				final int index = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 				return new HandleJassValue(unitType, group.get(index));
-			
+
 	}
 }

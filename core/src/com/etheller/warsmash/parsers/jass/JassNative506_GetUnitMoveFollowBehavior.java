@@ -275,6 +275,6 @@ public class JassNative506_GetUnitMoveFollowBehavior implements JassFunction {
 						}
 						return new HandleJassValue(abilitybehaviorType,
 								unit.getFollowBehavior().reset(outer.simulation, highlightOrderId, whichFollowTarget));
-					
+
 	}
 }

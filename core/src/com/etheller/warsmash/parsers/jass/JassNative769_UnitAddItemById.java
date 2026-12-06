@@ -277,6 +277,6 @@ public class JassNative769_UnitAddItemById implements JassFunction {
 							inventoryData.giveItem(outer.simulation, unit, newItem, false);
 						}
 						return new HandleJassValue(itemType, newItem);
-					
+
 	}
 }

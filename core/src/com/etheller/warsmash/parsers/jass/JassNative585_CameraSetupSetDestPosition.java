@@ -272,6 +272,6 @@ public class JassNative585_CameraSetupSetDestPosition implements JassFunction {
 							cameraSetup.setDestPositionY(y);
 						}
 						return null;
-					
+
 	}
 }

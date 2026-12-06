@@ -269,6 +269,6 @@ public class JassNative510_IsUnitEnemy implements JassFunction {
 							return BooleanJassValue.FALSE;
 						}
 						return BooleanJassValue.of(!whichUnit.isUnitAlly(whichPlayer));
-					
+
 	}
 }

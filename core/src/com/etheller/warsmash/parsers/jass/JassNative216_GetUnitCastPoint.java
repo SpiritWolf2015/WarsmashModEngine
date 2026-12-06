@@ -265,6 +265,6 @@ public class JassNative216_GetUnitCastPoint implements JassFunction {
 
 						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 						return RealJassValue.of(whichUnit.getUnitType().getCastPoint());
-					
+
 	}
 }

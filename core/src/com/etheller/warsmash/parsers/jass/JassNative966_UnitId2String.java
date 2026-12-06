@@ -271,6 +271,6 @@ public class JassNative966_UnitId2String implements JassFunction {
 								.getUnitType(war3id);
 						return unitTypeTmp == null ? JassType.STRING.getNullValue()
 								: new StringJassValue(unitTypeTmp.getLegacyName());
-					
+
 	}
 }

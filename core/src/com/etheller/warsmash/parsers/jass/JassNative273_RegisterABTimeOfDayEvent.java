@@ -272,6 +272,6 @@ public class JassNative273_RegisterABTimeOfDayEvent implements JassFunction {
 							}
 						}
 						return null;
-					
+
 	}
 }

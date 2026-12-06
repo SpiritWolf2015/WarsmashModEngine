@@ -274,6 +274,6 @@ public class JassNative929_GroupImmediateOrder implements JassFunction {
 							success &= unit.order(outer.simulation, orderId, null);
 						}
 						return BooleanJassValue.of(success);
-					
+
 	}
 }

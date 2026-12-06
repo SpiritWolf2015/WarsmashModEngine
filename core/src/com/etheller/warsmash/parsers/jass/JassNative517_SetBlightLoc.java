@@ -274,6 +274,6 @@ public class JassNative517_SetBlightLoc implements JassFunction {
 						final float whichLocationY = whichLocation.y;
 						war3MapViewer.setBlight(whichLocationX, whichLocationY, radius, addBlight);
 						return null;
-					
+
 	}
 }

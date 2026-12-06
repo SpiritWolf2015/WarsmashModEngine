@@ -281,6 +281,6 @@ public class JassNative652_Preloader implements JassFunction {
 						Jass2.doPreloadScript(dataSource, uiViewport, uiScene, war3MapViewer, filename, meleeUI,
 								originalFiles, jassProgramVisitor, "PreloadFiles");
 						return null;
-					
+
 	}
 }

@@ -271,6 +271,6 @@ public class JassNative691_IsUnit implements JassFunction {
 				}
 
 				return JassType.BOOLEAN.getNullValue();
-			
+
 	}
 }

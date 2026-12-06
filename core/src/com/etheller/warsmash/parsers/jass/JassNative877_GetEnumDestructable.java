@@ -267,6 +267,6 @@ public class JassNative877_GetEnumDestructable implements JassFunction {
 
 						return new HandleJassValue(destructableType,
 								((CommonTriggerExecutionScope) triggerScope).getEnumDestructable());
-					
+
 	}
 }

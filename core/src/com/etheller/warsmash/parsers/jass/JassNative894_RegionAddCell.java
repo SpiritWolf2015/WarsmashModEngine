@@ -270,6 +270,6 @@ public class JassNative894_RegionAddCell implements JassFunction {
 						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
 						region.addCell(x, y, outer.simulation.getRegionManager());
 						return null;
-					
+
 	}
 }

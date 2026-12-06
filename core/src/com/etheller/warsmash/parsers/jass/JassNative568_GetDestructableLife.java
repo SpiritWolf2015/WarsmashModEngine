@@ -269,6 +269,6 @@ public class JassNative568_GetDestructableLife implements JassFunction {
 							return RealJassValue.ZERO;
 						}
 						return RealJassValue.of(whichDestructable.getLife());
-					
+
 	}
 }

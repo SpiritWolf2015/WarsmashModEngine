@@ -269,6 +269,6 @@ public class JassNative835_SetDayNightModels implements JassFunction {
 						final String unitDNCFile = arguments.get(1).visit(StringJassValueVisitor.getInstance());
 						war3MapViewer.setDayNightModels(terrainDNCFile, unitDNCFile);
 						return null;
-					
+
 	}
 }

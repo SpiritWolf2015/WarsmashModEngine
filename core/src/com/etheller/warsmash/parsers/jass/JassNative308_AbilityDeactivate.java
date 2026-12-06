@@ -270,6 +270,6 @@ public class JassNative308_AbilityDeactivate implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						ability.deactivate(outer.simulation, unit);
 						return null;
-					
+
 	}
 }

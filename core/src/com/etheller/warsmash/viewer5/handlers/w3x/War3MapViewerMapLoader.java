@@ -226,7 +226,7 @@ public final War3MapViewer outer;
 		public float getCompletionRatio() {
 			return 1.0f - (this.loadMapTasks.size() / (float) this.startingTaskCount);
 		}
-	
+
 	void runTask1() throws IOException {
 
 				this.tileset = 'A';

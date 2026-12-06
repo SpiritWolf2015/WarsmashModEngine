@@ -273,6 +273,6 @@ public class JassNative370_LocalStoreCleanUpCastInstance implements JassFunction
 							}
 						}
 						return null;
-					
+
 	}
 }

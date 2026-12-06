@@ -267,6 +267,6 @@ public class JassNative326_SetAbilityEnabledWhileUpgrading implements JassFuncti
 						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						ability.setEnabledWhileUpgrading(flag);
 						return null;
-					
+
 	}
 }

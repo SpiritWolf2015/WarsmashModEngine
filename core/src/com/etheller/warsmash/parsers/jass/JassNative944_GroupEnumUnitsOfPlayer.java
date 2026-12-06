@@ -281,6 +281,6 @@ public class JassNative944_GroupEnumUnitsOfPlayer implements JassFunction {
 							}
 						}
 						return null;
-					
+
 	}
 }

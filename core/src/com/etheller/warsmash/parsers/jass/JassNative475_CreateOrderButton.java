@@ -276,6 +276,6 @@ public class JassNative475_CreateOrderButton implements JassFunction {
 						javaValue.setType(type);
 						war3MapViewer.getAbilityDataUI().createRenderPeer(javaValue);
 						return new HandleJassValue(orderbuttonType, javaValue);
-					
+
 	}
 }

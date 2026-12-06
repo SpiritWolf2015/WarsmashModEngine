@@ -271,6 +271,6 @@ public class JassNative379_GetLocalStoreBoolean implements JassFunction {
 							return BooleanJassValue.of((Boolean) object);
 						}
 						return BooleanJassValue.FALSE;
-					
+
 	}
 }

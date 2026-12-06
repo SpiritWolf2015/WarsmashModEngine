@@ -269,6 +269,6 @@ public class JassNative885_GetLocationZ implements JassFunction {
 								.visit(ObjectJassValueVisitor.<AbilityPointTarget>getInstance());
 						return RealJassValue
 								.of(war3MapViewer.terrain.getGroundHeight(whichLocation.x, whichLocation.y));
-					
+
 	}
 }

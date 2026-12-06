@@ -268,6 +268,6 @@ public class JassNative897_RemoveRegion implements JassFunction {
 						final CRegion region = arguments.get(0).visit(ObjectJassValueVisitor.<CRegion>getInstance());
 						region.remove(outer.simulation.getRegionManager());
 						return null;
-					
+
 	}
 }

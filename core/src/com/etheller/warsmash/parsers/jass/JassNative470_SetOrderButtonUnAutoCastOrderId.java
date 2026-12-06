@@ -268,6 +268,6 @@ public class JassNative470_SetOrderButtonUnAutoCastOrderId implements JassFuncti
 						final int autoCastUnOrderId = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						orderCommandCard.setAutoCastUnOrderId(autoCastUnOrderId);
 						return null;
-					
+
 	}
 }

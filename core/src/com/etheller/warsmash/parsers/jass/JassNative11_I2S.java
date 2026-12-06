@@ -265,6 +265,6 @@ public class JassNative11_I2S implements JassFunction {
 
 			final Integer i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 			return new StringJassValue(i.toString());
-		
+
 	}
 }

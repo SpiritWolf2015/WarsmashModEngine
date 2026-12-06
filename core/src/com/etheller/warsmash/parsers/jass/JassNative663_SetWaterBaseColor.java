@@ -271,6 +271,6 @@ public class JassNative663_SetWaterBaseColor implements JassFunction {
 						final int alpha = arguments.get(3).visit(IntegerJassValueVisitor.getInstance());
 						war3MapViewer.terrain.setWaterBaseColor(red / 255f, green / 255f, blue / 255f, alpha / 255f);
 						return null;
-					
+
 	}
 }

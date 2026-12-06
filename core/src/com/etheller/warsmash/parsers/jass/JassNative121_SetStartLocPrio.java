@@ -272,6 +272,6 @@ public class JassNative121_SetStartLocPrio implements JassFunction {
 							.visit(ObjectJassValueVisitor.<CStartLocPrio>getInstance());
 					mapConfig.getStartLoc(whichStartLoc).setStartLocPrio(prioSlotIndex, otherStartLocIndex, priority);
 					return null;
-				
+
 	}
 }

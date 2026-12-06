@@ -267,6 +267,6 @@ public class JassNative66_ConvertIGameState implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(igamestateType, CGameState.VALUES[i]);
-				
+
 	}
 }

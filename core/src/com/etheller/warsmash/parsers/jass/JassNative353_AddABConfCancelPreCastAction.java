@@ -275,6 +275,6 @@ public class JassNative353_AddABConfCancelPreCastAction implements JassFunction 
 							list.add(new ABActionJass(callback));
 						}
 						return null;
-					
+
 	}
 }

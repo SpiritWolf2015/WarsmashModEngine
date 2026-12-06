@@ -279,6 +279,6 @@ public class JassNative212_GroupEnumUnitsInRangeOfUnitCounted implements JassFun
 						outer.simulation.getWorldCollision().enumUnitsOrCorpsesInRect(
 								tempRect.set(x - radius, y - radius, radius * 2, radius * 2), new JassNative212_GroupEnumUnitsInRangeOfUnitCountedAnon701(this, filter, globalScope, group, radius, triggerScope, whichUnit, countLimit));
 						return null;
-					
+
 	}
 }

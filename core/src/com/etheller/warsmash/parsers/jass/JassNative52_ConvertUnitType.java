@@ -267,6 +267,6 @@ public class JassNative52_ConvertUnitType implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(unittypeType, CUnitTypeJass.VALUES[i]);
-				
+
 	}
 }

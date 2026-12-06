@@ -267,6 +267,6 @@ public class JassNative603_SetDestructableInvulnerable implements JassFunction {
 						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						whichWidget.setInvulnerable(flag);
 						return null;
-					
+
 	}
 }

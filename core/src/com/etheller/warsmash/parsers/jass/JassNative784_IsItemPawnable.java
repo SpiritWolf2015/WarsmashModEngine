@@ -268,6 +268,6 @@ public class JassNative784_IsItemPawnable implements JassFunction {
 							return BooleanJassValue.FALSE;
 						}
 						return BooleanJassValue.of(whichItem.getItemType().isPawnable());
-					
+
 	}
 }

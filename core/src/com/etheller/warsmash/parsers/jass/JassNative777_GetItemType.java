@@ -270,6 +270,6 @@ public class JassNative777_GetItemType implements JassFunction {
 							return itemtypeType.getNullValue();
 						}
 						return new HandleJassValue(itemtypeType, whichItem.getItemType().getItemClass());
-					
+
 	}
 }

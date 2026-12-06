@@ -275,6 +275,6 @@ public class JassNative830_GetFloatGameState implements JassFunction {
 								}
 						}
 						throw new IllegalArgumentException("Not a float game state: " + gameState);
-					
+
 	}
 }

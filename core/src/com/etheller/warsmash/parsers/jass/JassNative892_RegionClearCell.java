@@ -270,6 +270,6 @@ public class JassNative892_RegionClearCell implements JassFunction {
 						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
 						region.clearCell(x, y, outer.simulation.getRegionManager());
 						return null;
-					
+
 	}
 }

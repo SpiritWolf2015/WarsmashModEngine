@@ -271,6 +271,6 @@ public class JassNative516_GetLocalPlayer implements JassFunction {
 
 						return new HandleJassValue(playerType,
 								outer.simulation.getPlayer(war3MapViewer.getLocalPlayerIndex()));
-					
+
 	}
 }

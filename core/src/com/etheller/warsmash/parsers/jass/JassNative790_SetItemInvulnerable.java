@@ -267,6 +267,6 @@ public class JassNative790_SetItemInvulnerable implements JassFunction {
 						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						whichWidget.setInvulernable(flag);
 						return null;
-					
+
 	}
 }

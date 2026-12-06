@@ -266,6 +266,6 @@ public class JassNative962_GetUnitName implements JassFunction {
 						final CUnit whichWidget = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 						return whichWidget == null ? JassType.STRING.getNullValue()
 								: new StringJassValue(whichWidget.getUnitType().getName());
-					
+
 	}
 }

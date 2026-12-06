@@ -273,6 +273,6 @@ public class JassNative195_StartAbilityBuilderThread implements JassFunction {
 						globalScope.queueThread(globalScope.createThread(threadFunction,
 								CommonTriggerExecutionScope.abilityBuilder(casterUnit, localStore, castId)));
 						return null;
-					
+
 	}
 }

@@ -266,6 +266,6 @@ public class JassNative293_GetProjectileY implements JassFunction {
 						final CProjectile projectile = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 
 						return RealJassValue.of(projectile.getY());
-					
+
 	}
 }

@@ -270,6 +270,6 @@ public class JassNative909_Rect implements JassFunction {
 				final float maxx = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
 				final float maxy = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
 				return new HandleJassValue(rectType, new Rectangle(minx, miny, maxx - minx, maxy - miny));
-			
+
 	}
 }

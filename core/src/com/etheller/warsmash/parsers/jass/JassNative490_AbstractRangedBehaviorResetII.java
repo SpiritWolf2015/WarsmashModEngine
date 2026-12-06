@@ -273,6 +273,6 @@ public class JassNative490_AbstractRangedBehaviorResetII implements JassFunction
 						final boolean disableCollision = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						return new HandleJassValue(abilitybehaviorType,
 								whichBehavior.resetNative(outer.simulation, target, disableCollision));
-					
+
 	}
 }

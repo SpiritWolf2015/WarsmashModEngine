@@ -269,6 +269,6 @@ public class JassNative473_AbilityAddOrderButton implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						abilityTypeTmp.addJassOrder(commandCard);
 						return null;
-					
+
 	}
 }

@@ -279,6 +279,6 @@ public class JassNative564_DestructableRestoreLife implements JassFunction {
 							renderPeer.notifyLifeRestored();
 						} // else birth plays automatically
 						return null;
-					
+
 	}
 }

@@ -273,6 +273,6 @@ public class JassNative503_GetUnitAttackMovePointBehavior implements JassFunctio
 						}
 						return new HandleJassValue(abilitybehaviorType, unit.getAttackMoveBehavior()
 								.reset(new AbilityPointTarget((float) targetX, (float) targetY)));
-					
+
 	}
 }

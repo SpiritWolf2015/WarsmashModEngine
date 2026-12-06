@@ -268,6 +268,6 @@ public class JassNative84_GetPlayerColor implements JassFunction {
 					final CPlayerJass player = arguments.get(0)
 							.visit(ObjectJassValueVisitor.<CPlayerJass>getInstance());
 					return new HandleJassValue(playercolorType, CPlayerColor.getColorByIndex(player.getColor()));
-				
+
 	}
 }

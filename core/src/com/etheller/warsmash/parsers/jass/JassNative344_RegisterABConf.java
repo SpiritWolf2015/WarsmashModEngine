@@ -270,6 +270,6 @@ public class JassNative344_RegisterABConf implements JassFunction {
 								ObjectJassValueVisitor.getInstance());
 						outer.simulation.getAbilityData().registerAbilityBuilderType(new War3ID(rawcode), abConf);
 						return null;
-					
+
 	}
 }

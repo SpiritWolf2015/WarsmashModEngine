@@ -268,6 +268,6 @@ public class JassNative468_SetOrderButtonDisabled implements JassFunction {
 						final boolean disabled = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						orderCommandCard.setDisabled(disabled);
 						return null;
-					
+
 	}
 }

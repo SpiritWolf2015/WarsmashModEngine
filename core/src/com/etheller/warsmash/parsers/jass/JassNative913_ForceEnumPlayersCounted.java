@@ -280,6 +280,6 @@ public class JassNative913_ForceEnumPlayersCounted implements JassFunction {
 							}
 						}
 						return null;
-					
+
 	}
 }

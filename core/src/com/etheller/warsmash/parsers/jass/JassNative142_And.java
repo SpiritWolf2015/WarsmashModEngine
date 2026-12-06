@@ -270,6 +270,6 @@ public class JassNative142_And implements JassFunction {
 			final TriggerBooleanExpression operandB = arguments.get(1)
 					.visit(ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
 			return new HandleJassValue(boolexprType, new BoolExprAnd(operandA, operandB));
-		
+
 	}
 }

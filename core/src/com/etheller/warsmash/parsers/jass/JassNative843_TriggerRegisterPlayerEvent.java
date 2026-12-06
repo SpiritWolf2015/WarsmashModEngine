@@ -274,6 +274,6 @@ public class JassNative843_TriggerRegisterPlayerEvent implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						return new HandleJassValue(eventType,
 								whichPlayer.addEvent(globalScope, whichTrigger, whichPlayerEvent));
-					
+
 	}
 }

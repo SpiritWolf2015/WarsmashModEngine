@@ -268,6 +268,6 @@ public class JassNative736_GetUnitFlyHeight implements JassFunction {
 							return RealJassValue.of(unit.getFlyHeight());
 						}
 						return RealJassValue.ZERO;
-					
+
 	}
 }

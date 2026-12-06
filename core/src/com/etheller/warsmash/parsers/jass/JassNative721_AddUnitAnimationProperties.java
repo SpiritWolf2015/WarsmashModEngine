@@ -273,6 +273,6 @@ public class JassNative721_AddUnitAnimationProperties implements JassFunction {
 							renderPeer.addAnimationProperties(animProperties, add);
 						}
 						return null;
-					
+
 	}
 }

@@ -271,6 +271,6 @@ public class JassNative855_TriggerRegisterLeaveRegion implements JassFunction {
 								ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
 						return new HandleJassValue(eventType,
 								region.add(new CRegionTriggerLeave(globalScope, trigger, boolexpr)));
-					
+
 	}
 }

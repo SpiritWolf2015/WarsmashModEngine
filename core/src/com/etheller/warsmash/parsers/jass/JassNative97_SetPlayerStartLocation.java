@@ -268,6 +268,6 @@ public class JassNative97_SetPlayerStartLocation implements JassFunction {
 					final Integer startLocIndex = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 					player.setStartLocationIndex(startLocIndex);
 					return null;
-				
+
 	}
 }

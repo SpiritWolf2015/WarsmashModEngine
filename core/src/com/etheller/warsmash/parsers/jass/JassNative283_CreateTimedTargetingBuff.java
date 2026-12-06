@@ -274,6 +274,6 @@ public class JassNative283_CreateTimedTargetingBuff implements JassFunction {
 								outer.simulation.getHandleIdAllocator().createId(), new War3ID(buffRawcode), duration);
 
 						return new HandleJassValue(buffType, ability);
-					
+
 	}
 }

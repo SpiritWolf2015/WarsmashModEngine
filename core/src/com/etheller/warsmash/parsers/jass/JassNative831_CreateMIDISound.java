@@ -269,6 +269,6 @@ public class JassNative831_CreateMIDISound implements JassFunction {
 						final int fadeInRate = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						final int fadeOutRate = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(soundType, new CMIDISound(soundLabel, fadeInRate, fadeOutRate));
-					
+
 	}
 }

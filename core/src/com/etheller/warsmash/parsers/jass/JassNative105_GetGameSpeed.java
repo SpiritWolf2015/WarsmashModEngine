@@ -268,6 +268,6 @@ public class JassNative105_GetGameSpeed implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 					return new HandleJassValue(gamespeedType, mapConfig.getGameSpeed());
-				
+
 	}
 }

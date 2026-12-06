@@ -279,6 +279,6 @@ public class JassNative6_SubString implements JassFunction {
 				end = start;
 			}
 			return new StringJassValue(s.substring(start, end));
-		
+
 	}
 }

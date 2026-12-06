@@ -267,6 +267,6 @@ public class JassNative264_ConvertWorldEditorDataType implements JassFunction {
 
 						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(worldeditordatatypeType, MutableObjectDataWorldEditorDataType.VALUES[i]);
-					
+
 	}
 }

@@ -269,6 +269,6 @@ public class JassNative422_HandleListRemove implements JassFunction {
 							return BooleanJassValue.of(whichList.remove(x));
 						}
 						return BooleanJassValue.FALSE;
-					
+
 	}
 }

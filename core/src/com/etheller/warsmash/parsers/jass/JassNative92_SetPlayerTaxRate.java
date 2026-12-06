@@ -272,6 +272,6 @@ public class JassNative92_SetPlayerTaxRate implements JassFunction {
 					final int taxRate = arguments.get(3).visit(IntegerJassValueVisitor.getInstance());
 					player.setTaxRate(otherPlayer.getId(), whichResource, taxRate);
 					return null;
-				
+
 	}
 }

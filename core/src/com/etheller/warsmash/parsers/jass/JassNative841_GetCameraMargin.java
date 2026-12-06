@@ -300,6 +300,6 @@ public class JassNative841_GetCameraMargin implements JassFunction {
 
 								}
 						}
-					
+
 	}
 }

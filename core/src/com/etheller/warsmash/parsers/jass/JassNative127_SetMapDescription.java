@@ -268,6 +268,6 @@ public class JassNative127_SetMapDescription implements JassFunction {
 					final String name = arguments.get(0).visit(StringJassValueVisitor.getInstance());
 					mapConfig.setMapDescription(name);
 					return null;
-				
+
 	}
 }

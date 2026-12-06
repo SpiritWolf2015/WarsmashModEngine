@@ -267,6 +267,6 @@ public class JassNative537_GetOrderTargetDestructable implements JassFunction {
 
 						return new HandleJassValue(destructableType,
 								((CommonTriggerExecutionScope) triggerScope).getOrderTargetDestructable());
-					
+
 	}
 }

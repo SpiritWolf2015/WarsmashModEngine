@@ -268,6 +268,6 @@ public class JassNative493_CreateAbstractRangedBehavior implements JassFunction 
 						final CUnit unit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 						return new HandleJassValue(abstractrangedbehaviorType,
 								new CAbstractRangedBehaviorJass(unit, globalScope));
-					
+
 	}
 }

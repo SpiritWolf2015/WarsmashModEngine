@@ -274,6 +274,6 @@ public class JassNative624_SetAbilityLevel implements JassFunction {
 							return IntegerJassValue.of(newLevel);
 						}
 						return IntegerJassValue.of(newLevel);
-					
+
 	}
 }

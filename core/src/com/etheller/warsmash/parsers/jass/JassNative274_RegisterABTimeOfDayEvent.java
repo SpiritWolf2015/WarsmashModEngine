@@ -270,6 +270,6 @@ public class JassNative274_RegisterABTimeOfDayEvent implements JassFunction {
 							outer.simulation.registerTimeOfDayEvent(event);
 						}
 						return null;
-					
+
 	}
 }

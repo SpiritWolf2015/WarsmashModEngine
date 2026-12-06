@@ -276,6 +276,6 @@ public class JassNative703_SetHeroInt implements JassFunction {
 							} // Todo add else case to handle non-permanent
 						}
 						return null;
-					
+
 	}
 }

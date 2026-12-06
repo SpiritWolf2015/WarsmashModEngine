@@ -270,6 +270,6 @@ public class JassNative317_EndAbilityCooldown implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						ability.resetCooldown(outer.simulation, unit);
 						return null;
-					
+
 	}
 }

@@ -272,6 +272,6 @@ public class JassNative518_GetUnitCurrentOrder implements JassFunction {
 							orderId = 0;
 						}
 						return IntegerJassValue.of(orderId);
-					
+
 	}
 }

@@ -270,6 +270,6 @@ public class JassNative261_GetGameObjectFieldAsInteger implements JassFunction {
 							return IntegerJassValue.of(gameObject.getFieldAsInteger(key, index));
 						}
 						return JassType.INTEGER.getNullValue();
-					
+
 	}
 }

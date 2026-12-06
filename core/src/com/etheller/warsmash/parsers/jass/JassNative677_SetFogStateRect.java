@@ -285,6 +285,6 @@ public class JassNative677_SetFogStateRect implements JassFunction {
 						}
 
 						return null;
-					
+
 	}
 }

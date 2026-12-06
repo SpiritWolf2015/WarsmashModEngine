@@ -270,6 +270,6 @@ public class JassNative808_SetTextTagVelocity implements JassFunction {
 							textTag.setVelocity(xVelocity, yVelocity);
 						}
 						return null;
-					
+
 	}
 }

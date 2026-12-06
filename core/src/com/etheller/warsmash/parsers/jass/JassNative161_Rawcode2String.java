@@ -265,6 +265,6 @@ public class JassNative161_Rawcode2String implements JassFunction {
 
 						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						return StringJassValue.of(RawcodeUtils.toString(rawcode));
-					
+
 	}
 }

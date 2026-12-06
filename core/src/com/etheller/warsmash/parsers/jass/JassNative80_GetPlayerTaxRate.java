@@ -270,6 +270,6 @@ public class JassNative80_GetPlayerTaxRate implements JassFunction {
 					final CPlayerState whichResource = arguments.get(2)
 							.visit(ObjectJassValueVisitor.<CPlayerState>getInstance());
 					return IntegerJassValue.of(player.getTaxRate(otherPlayer.getId(), whichResource));
-				
+
 	}
 }

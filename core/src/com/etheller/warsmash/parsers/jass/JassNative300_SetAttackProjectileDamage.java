@@ -271,6 +271,6 @@ public class JassNative300_SetAttackProjectileDamage implements JassFunction {
 						}
 
 						return null;
-					
+
 	}
 }

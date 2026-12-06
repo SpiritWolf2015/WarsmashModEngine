@@ -274,6 +274,6 @@ public class JassNative812_SetTextTagText implements JassFunction {
 							textTag.setFontHeight(height);
 						}
 						return null;
-					
+
 	}
 }

@@ -268,6 +268,6 @@ public class JassNative428_PassTargetCheck implements JassFunction {
 						final Object finalizedTarget = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
 						orderCommandCard.getTargetReceiver().targetOk(finalizedTarget);
 						return null;
-					
+
 	}
 }

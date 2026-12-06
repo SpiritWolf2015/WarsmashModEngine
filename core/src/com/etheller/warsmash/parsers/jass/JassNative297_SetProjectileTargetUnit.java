@@ -268,6 +268,6 @@ public class JassNative297_SetProjectileTargetUnit implements JassFunction {
 
 						projectile.setTarget(target);
 						return null;
-					
+
 	}
 }

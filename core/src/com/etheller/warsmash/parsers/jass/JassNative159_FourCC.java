@@ -276,6 +276,6 @@ public class JassNative159_FourCC implements JassFunction {
 							}
 						}
 						return handleType.getNullValue();
-					
+
 	}
 }

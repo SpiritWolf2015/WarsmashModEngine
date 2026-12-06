@@ -277,6 +277,6 @@ public class JassNative760_RemoveDestructable implements JassFunction {
 						(float) x, (float) y, (float) facing);
 				player.addTechtreeUnlocked(outer.simulation, rawcodeId);
 				return new HandleJassValue(unitType, newUnit);
-			
+
 	}
 }

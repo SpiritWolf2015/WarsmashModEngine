@@ -267,6 +267,6 @@ public class JassNative544_GetManipulatedItem implements JassFunction {
 
 						return new HandleJassValue(itemType,
 								((CommonTriggerExecutionScope) triggerScope).getManipulatedItem());
-					
+
 	}
 }

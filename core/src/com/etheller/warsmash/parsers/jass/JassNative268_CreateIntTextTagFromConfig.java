@@ -280,6 +280,6 @@ public class JassNative268_CreateIntTextTagFromConfig implements JassFunction {
 						}
 						return texttagType.getNullValue();
 
-					
+
 	}
 }

@@ -269,6 +269,6 @@ public class JassNative761_RemoveDestructable implements JassFunction {
 						dest.setLife(outer.simulation, 0f);
 						outer.simulation.removeDestructable(dest);
 						return null;
-					
+
 	}
 }

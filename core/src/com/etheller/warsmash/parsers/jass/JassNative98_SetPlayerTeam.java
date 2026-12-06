@@ -268,6 +268,6 @@ public class JassNative98_SetPlayerTeam implements JassFunction {
 					final Integer whichTeam = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 					player.setTeam(whichTeam);
 					return null;
-				
+
 	}
 }

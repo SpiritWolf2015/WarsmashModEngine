@@ -274,6 +274,6 @@ public class JassNative393_GetAbilityUserDataBoolean implements JassFunction {
 							}
 						}
 						return BooleanJassValue.FALSE;
-					
+
 	}
 }

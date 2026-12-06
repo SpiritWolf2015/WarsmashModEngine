@@ -294,6 +294,6 @@ public class JassNative941_IssueTargetOrder implements JassFunction {
 									orderId, whichTarget.getHandleId(), false);
 						}
 						return BooleanJassValue.of(abilityHandleId != 0);
-					
+
 	}
 }

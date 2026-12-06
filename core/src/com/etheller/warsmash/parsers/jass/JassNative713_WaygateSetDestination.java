@@ -274,6 +274,6 @@ public class JassNative713_WaygateSetDestination implements JassFunction {
 							}
 						}
 						return null;
-					
+
 	}
 }

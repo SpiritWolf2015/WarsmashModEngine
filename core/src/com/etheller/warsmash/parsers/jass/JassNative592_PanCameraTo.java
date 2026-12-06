@@ -269,6 +269,6 @@ public class JassNative592_PanCameraTo implements JassFunction {
 						final float y = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
 						meleeUI.getCameraManager().panTo(x, y);
 						return null;
-					
+
 	}
 }

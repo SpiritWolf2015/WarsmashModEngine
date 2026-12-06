@@ -268,6 +268,6 @@ public class JassNative960_DestroyTimer implements JassFunction {
 						final CTimer timer = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						outer.simulation.unregisterTimer(timer);
 						return null;
-					
+
 	}
 }

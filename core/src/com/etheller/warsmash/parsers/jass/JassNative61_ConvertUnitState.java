@@ -267,6 +267,6 @@ public class JassNative61_ConvertUnitState implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(unitstateType, CUnitState.VALUES[i]);
-				
+
 	}
 }

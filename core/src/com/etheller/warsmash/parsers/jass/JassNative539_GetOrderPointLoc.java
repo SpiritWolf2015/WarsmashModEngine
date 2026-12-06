@@ -272,6 +272,6 @@ public class JassNative539_GetOrderPointLoc implements JassFunction {
 								commonTriggerExecutionScope.getOrderPointY(),
 								outer.simulation.getHandleIdAllocator().createId());
 						return new HandleJassValue(locationType, jassLocation);
-					
+
 	}
 }

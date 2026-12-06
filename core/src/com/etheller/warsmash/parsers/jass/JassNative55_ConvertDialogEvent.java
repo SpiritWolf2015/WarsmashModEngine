@@ -267,6 +267,6 @@ public class JassNative55_ConvertDialogEvent implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(dialogeventType, JassGameEventsWar3.VALUES[i]);
-				
+
 	}
 }

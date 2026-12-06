@@ -267,6 +267,6 @@ public class JassNative856_GetEnteringUnit implements JassFunction {
 
 						return new HandleJassValue(unitType,
 								((CommonTriggerExecutionScope) triggerScope).getEnteringUnit());
-					
+
 	}
 }

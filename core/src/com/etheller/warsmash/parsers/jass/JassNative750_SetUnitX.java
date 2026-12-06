@@ -272,6 +272,6 @@ public class JassNative750_SetUnitX implements JassFunction {
 									outer.simulation.getRegionManager());
 						}
 						return null;
-					
+
 	}
 }

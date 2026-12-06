@@ -265,6 +265,6 @@ public class JassNative795_GetItemY implements JassFunction {
 
 						final CItem whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						return RealJassValue.of(whichWidget.getY());
-					
+
 	}
 }

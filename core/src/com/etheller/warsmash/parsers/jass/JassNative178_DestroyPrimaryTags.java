@@ -264,6 +264,6 @@ public class JassNative178_DestroyPrimaryTags implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return null;
-					
+
 	}
 }

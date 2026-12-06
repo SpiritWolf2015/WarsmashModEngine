@@ -271,6 +271,6 @@ public class JassNative642_TriggerRegisterUnitEvent implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						return new HandleJassValue(eventType,
 								whichWidget.addEvent(globalScope, whichTrigger, whichPlayerEvent));
-					
+
 	}
 }

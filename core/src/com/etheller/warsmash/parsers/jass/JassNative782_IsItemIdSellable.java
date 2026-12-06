@@ -271,6 +271,6 @@ public class JassNative782_IsItemIdSellable implements JassFunction {
 							return BooleanJassValue.FALSE;
 						}
 						return BooleanJassValue.of(itemClass.isSellable());
-					
+
 	}
 }

@@ -268,6 +268,6 @@ public class JassNative733_GetUnitDefaultPropWindow implements JassFunction {
 							return RealJassValue.of(unit.getUnitType().getPropWindow());
 						}
 						return RealJassValue.ZERO;
-					
+
 	}
 }

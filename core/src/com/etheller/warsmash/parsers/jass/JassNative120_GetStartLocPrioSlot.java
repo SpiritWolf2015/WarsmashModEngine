@@ -269,6 +269,6 @@ public class JassNative120_GetStartLocPrioSlot implements JassFunction {
 					final Integer prioSlotIndex = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 					return IntegerJassValue
 							.of(mapConfig.getStartLoc(whichStartLoc).getOtherStartIndices()[prioSlotIndex]);
-				
+
 	}
 }

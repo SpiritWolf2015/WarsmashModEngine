@@ -267,6 +267,6 @@ public class JassNative639_SetPlayerHandicapXP implements JassFunction {
 						final float handicap = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
 						player.setHandicapXP(handicap);
 						return null;
-					
+
 	}
 }

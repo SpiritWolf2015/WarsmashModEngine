@@ -271,6 +271,6 @@ public class JassNative883_IsPointInRegion implements JassFunction {
 						final float y = arguments.get(2).visit(RealJassValueVisitor.getInstance()).floatValue();
 						return BooleanJassValue
 								.of(whichRegion.contains(x, y, outer.simulation.getRegionManager()));
-					
+
 	}
 }

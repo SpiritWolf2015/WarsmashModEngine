@@ -267,6 +267,6 @@ public class JassNative56_ConvertWidgetEvent implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(widgeteventType, JassGameEventsWar3.VALUES[i]);
-				
+
 	}
 }

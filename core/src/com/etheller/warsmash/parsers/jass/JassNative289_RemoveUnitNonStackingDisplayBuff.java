@@ -270,6 +270,6 @@ public class JassNative289_RemoveUnitNonStackingDisplayBuff implements JassFunct
 						final CBuff buff = arguments.get(2).visit(ObjectJassValueVisitor.getInstance());
 						unit.removeNonStackingDisplayBuff(outer.simulation, stackingKey, buff);
 						return null;
-					
+
 	}
 }

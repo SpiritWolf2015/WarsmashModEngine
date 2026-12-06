@@ -272,6 +272,6 @@ public class JassNative710_GetUnitState implements JassFunction {
 						}
 						return RealJassValue
 								.of(whichUnit.getUnitState(outer.simulation, whichUnitState));
-					
+
 	}
 }

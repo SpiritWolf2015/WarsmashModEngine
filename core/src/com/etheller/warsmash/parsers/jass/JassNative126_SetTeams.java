@@ -268,6 +268,6 @@ public class JassNative126_SetTeams implements JassFunction {
 			final Integer teamCount = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 			mapConfig.setTeamCount(teamCount);
 			return null;
-		
+
 	}
 }

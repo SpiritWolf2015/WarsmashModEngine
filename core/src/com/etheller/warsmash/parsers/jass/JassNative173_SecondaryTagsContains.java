@@ -267,6 +267,6 @@ public class JassNative173_SecondaryTagsContains implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						final SecondaryTag whichType = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						return BooleanJassValue.of(whichSet.getEnumSet().contains(whichType));
-					
+
 	}
 }

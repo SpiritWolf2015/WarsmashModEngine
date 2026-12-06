@@ -269,6 +269,6 @@ public class JassNative805_SetTextTagPermanent implements JassFunction {
 							textTag.setPermanent(flag);
 						}
 						return null;
-					
+
 	}
 }

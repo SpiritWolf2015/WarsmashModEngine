@@ -266,6 +266,6 @@ public class JassNative4_StringCase implements JassFunction {
 			final String s = arguments.get(0).visit(StringJassValueVisitor.getInstance());
 			final boolean upper = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 			return new StringJassValue(upper ? s.toUpperCase(Locale.US) : s.toLowerCase(Locale.US));
-		
+
 	}
 }

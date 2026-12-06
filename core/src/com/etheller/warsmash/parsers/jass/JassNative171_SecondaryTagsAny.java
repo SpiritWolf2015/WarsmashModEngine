@@ -268,6 +268,6 @@ public class JassNative171_SecondaryTagsAny implements JassFunction {
 						final EnumSetHandle<SecondaryTag> whichSet = arguments.get(0)
 								.visit(ObjectJassValueVisitor.getInstance());
 						return new HandleJassValue(secondarytagType, Sequence.anySecondary(whichSet.getEnumSet()));
-					
+
 	}
 }

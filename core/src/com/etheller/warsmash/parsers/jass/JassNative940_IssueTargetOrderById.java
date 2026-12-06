@@ -293,6 +293,6 @@ public class JassNative940_IssueTargetOrderById implements JassFunction {
 									orderId, whichTarget.getHandleId(), false);
 						}
 						return BooleanJassValue.of(abilityHandleId != 0);
-					
+
 	}
 }

@@ -267,6 +267,6 @@ public class JassNative838_GetCameraBoundMaxX implements JassFunction {
 
 						final Rectangle cameraBounds = meleeUI.getCameraManager().getCameraBounds();
 						return RealJassValue.of(cameraBounds.getX() + cameraBounds.getWidth());
-					
+
 	}
 }

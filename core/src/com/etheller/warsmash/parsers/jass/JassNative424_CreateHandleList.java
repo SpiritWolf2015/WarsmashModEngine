@@ -269,6 +269,6 @@ public class JassNative424_CreateHandleList implements JassFunction {
 
 						return new HandleJassValue(handlelistType,
 								new HandleList(outer.simulation.getHandleIdAllocator().createId()));
-					
+
 	}
 }

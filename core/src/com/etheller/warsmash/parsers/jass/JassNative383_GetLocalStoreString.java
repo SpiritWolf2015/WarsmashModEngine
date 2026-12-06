@@ -271,6 +271,6 @@ public class JassNative383_GetLocalStoreString implements JassFunction {
 							return new StringJassValue((String) object);
 						}
 						return JassType.STRING.getNullValue();
-					
+
 	}
 }

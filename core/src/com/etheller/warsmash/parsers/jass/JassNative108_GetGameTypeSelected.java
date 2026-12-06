@@ -268,6 +268,6 @@ public class JassNative108_GetGameTypeSelected implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 					return new HandleJassValue(gametypeType, mapConfig.getGameTypeSelected());
-				
+
 	}
 }

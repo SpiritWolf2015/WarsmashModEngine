@@ -271,6 +271,6 @@ public class JassNative385_FlushChildAbilityUserData implements JassFunction {
 							return BooleanJassValue.of(localStore.remove(childKey) != null);
 						}
 						return BooleanJassValue.FALSE;
-					
+
 	}
 }

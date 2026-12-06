@@ -267,6 +267,6 @@ public class JassNative27_ConvertPathingType implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(pathingtypeType, CPathingTypeJass.VALUES[i]);
-				
+
 	}
 }

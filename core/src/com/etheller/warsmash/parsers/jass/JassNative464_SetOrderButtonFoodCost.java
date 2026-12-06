@@ -268,6 +268,6 @@ public class JassNative464_SetOrderButtonFoodCost implements JassFunction {
 						final int foodCost = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						orderCommandCard.setFoodCost(foodCost);
 						return null;
-					
+
 	}
 }

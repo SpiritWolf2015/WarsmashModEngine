@@ -265,6 +265,6 @@ public class JassNative76_GetPlayerId implements JassFunction {
 
 					final CPlayerJass whichPlayer = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 					return (whichPlayer == null) ? IntegerJassValue.of(-1) : IntegerJassValue.of(whichPlayer.getId());
-				
+
 	}
 }

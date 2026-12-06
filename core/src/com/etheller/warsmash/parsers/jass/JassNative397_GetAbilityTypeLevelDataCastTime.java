@@ -270,6 +270,6 @@ public class JassNative397_GetAbilityTypeLevelDataCastTime implements JassFuncti
 							return RealJassValue.of(levelData.get(level).getCastTime());
 						}
 						return JassType.REAL.getNullValue();
-					
+
 	}
 }

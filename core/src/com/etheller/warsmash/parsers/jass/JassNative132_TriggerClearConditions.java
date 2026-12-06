@@ -266,6 +266,6 @@ public class JassNative132_TriggerClearConditions implements JassFunction {
 					final Trigger whichTrigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
 					whichTrigger.clearConditions();
 					return null;
-				
+
 	}
 }

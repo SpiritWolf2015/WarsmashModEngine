@@ -268,6 +268,6 @@ public class JassNative128_SetMapName implements JassFunction {
 			final String name = arguments.get(0).visit(StringJassValueVisitor.getInstance());
 			mapConfig.setMapName(name);
 			return null;
-		
+
 	}
 }

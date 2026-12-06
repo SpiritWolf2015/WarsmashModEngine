@@ -274,6 +274,6 @@ public class JassNative395_GetAbilityUserDataString implements JassFunction {
 							}
 						}
 						return JassType.STRING.getNullValue();
-					
+
 	}
 }

@@ -275,6 +275,6 @@ public class JassNative346_AddABConfChannelTickAction implements JassFunction {
 							list.add(new ABActionJass(callback));
 						}
 						return null;
-					
+
 	}
 }

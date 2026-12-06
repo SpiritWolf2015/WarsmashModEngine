@@ -267,6 +267,6 @@ public class JassNative740_SetUnitAcquireRange implements JassFunction {
 						final double range = arguments.get(1).visit(RealJassValueVisitor.getInstance());
 						unit.setAcquisitionRange((float) range);
 						return null;
-					
+
 	}
 }

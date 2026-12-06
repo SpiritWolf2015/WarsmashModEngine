@@ -268,6 +268,6 @@ public class JassNative296_SetProjectileTargetLoc implements JassFunction {
 
 						projectile.setTarget(new AbilityPointTarget(target.x, target.y));
 						return null;
-					
+
 	}
 }

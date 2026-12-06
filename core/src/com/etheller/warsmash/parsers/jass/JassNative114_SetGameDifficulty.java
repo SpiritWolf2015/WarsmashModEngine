@@ -269,6 +269,6 @@ public class JassNative114_SetGameDifficulty implements JassFunction {
 							.visit(ObjectJassValueVisitor.<CMapDifficulty>getInstance());
 					mapConfig.setGameDifficulty(gameDifficulty);
 					return null;
-				
+
 	}
 }

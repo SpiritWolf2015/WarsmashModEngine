@@ -272,6 +272,6 @@ public class JassNative977_GetFrameByName implements JassFunction {
 						final UIFrame simpleFrame = outer.gameUI.getFrameByName(templateName,
 								createContext);
 						return new HandleJassValue(frameHandleType, simpleFrame);
-					
+
 	}
 }

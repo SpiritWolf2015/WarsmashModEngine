@@ -266,6 +266,6 @@ public class JassNative531_GetSpellTargetX implements JassFunction {
 						final AbilityPointTarget spellTargetPoint = ((CommonTriggerExecutionScope) triggerScope)
 								.getSpellTargetPoint();
 						return RealJassValue.of(spellTargetPoint.x);
-					
+
 	}
 }

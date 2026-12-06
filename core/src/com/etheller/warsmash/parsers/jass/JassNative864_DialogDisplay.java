@@ -272,6 +272,6 @@ public class JassNative864_DialogDisplay implements JassFunction {
 							whichDialog.setVisible(flag);
 						}
 						return null;
-					
+
 	}
 }

@@ -272,6 +272,6 @@ public class JassNative706_SelectHeroSkill implements JassFunction {
 							heroData.selectHeroSkill(outer.simulation, whichUnit, new War3ID(skill));
 						}
 						return null;
-					
+
 	}
 }

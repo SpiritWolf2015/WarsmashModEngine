@@ -273,6 +273,6 @@ public class JassNative390_SetAbilityUserDataString implements JassFunction {
 							return BooleanJassValue.of(object != null);
 						}
 						return BooleanJassValue.FALSE;
-					
+
 	}
 }

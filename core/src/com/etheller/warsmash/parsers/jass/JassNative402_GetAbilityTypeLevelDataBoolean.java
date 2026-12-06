@@ -275,6 +275,6 @@ public class JassNative402_GetAbilityTypeLevelDataBoolean implements JassFunctio
 							return BooleanJassValue.of(Integer.parseInt(data) == 1);
 						}
 						return JassType.BOOLEAN.getNullValue();
-					
+
 	}
 }

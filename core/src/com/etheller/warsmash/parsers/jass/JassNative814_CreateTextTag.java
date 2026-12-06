@@ -268,6 +268,6 @@ public class JassNative814_CreateTextTag implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return new HandleJassValue(texttagType, outer.simulation.createTextTag());
-					
+
 	}
 }

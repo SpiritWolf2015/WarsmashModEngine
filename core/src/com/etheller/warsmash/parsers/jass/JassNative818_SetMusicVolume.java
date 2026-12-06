@@ -268,6 +268,6 @@ public class JassNative818_SetMusicVolume implements JassFunction {
 						final int volume = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						meleeUI.setMusicVolume(volume);
 						return null;
-					
+
 	}
 }

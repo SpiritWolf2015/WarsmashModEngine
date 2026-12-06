@@ -265,6 +265,6 @@ public class JassNative163_WarsmashGetAbilityClassName implements JassFunction {
 
 						final CAbility ability = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						return new StringJassValue(ability.getClass().getSimpleName());
-					
+
 	}
 }

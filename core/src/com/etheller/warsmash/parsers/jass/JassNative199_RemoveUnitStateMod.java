@@ -267,6 +267,6 @@ public class JassNative199_RemoveUnitStateMod implements JassFunction {
 						final StateModBuff buff = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						unit.removeStateModBuff(buff);
 						return null;
-					
+
 	}
 }

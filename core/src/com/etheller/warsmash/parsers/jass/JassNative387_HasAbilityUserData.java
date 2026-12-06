@@ -271,6 +271,6 @@ public class JassNative387_HasAbilityUserData implements JassFunction {
 							return BooleanJassValue.of(localStore.containsKey(childKey));
 						}
 						return BooleanJassValue.FALSE;
-					
+
 	}
 }

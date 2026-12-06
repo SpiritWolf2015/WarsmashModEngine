@@ -279,6 +279,6 @@ public class JassNative758_CreateUnitAtLoc implements JassFunction {
 								player.getId(), x, y, facing);
 						player.addTechtreeUnlocked(outer.simulation, rawcodeId);
 						return new HandleJassValue(unitType, newUnit);
-					
+
 	}
 }

@@ -267,6 +267,6 @@ public class JassNative373_LocalStoreContainsKey implements JassFunction {
 								ObjectJassValueVisitor.getInstance());
 						final String childKey = nullable(arguments, 1, StringJassValueVisitor.getInstance());
 						return BooleanJassValue.of(localStore.containsKey(childKey));
-					
+
 	}
 }

@@ -271,6 +271,6 @@ public class JassNative143_ExecuteFunc implements JassFunction {
 						globalScope.queueThread(globalScope.createThread(functionByName, TriggerExecutionScope.EMPTY));
 					}
 					return null;
-				
+
 	}
 }

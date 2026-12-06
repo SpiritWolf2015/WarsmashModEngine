@@ -267,6 +267,6 @@ public class JassNative193_ABTimerSetRepeats implements JassFunction {
 						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						timer.setRepeats(flag);
 						return null;
-					
+
 	}
 }

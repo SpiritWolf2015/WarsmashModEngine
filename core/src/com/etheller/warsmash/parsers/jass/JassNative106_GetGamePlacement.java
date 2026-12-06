@@ -268,6 +268,6 @@ public class JassNative106_GetGamePlacement implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 					return new HandleJassValue(placementType, mapConfig.getPlacement());
-				
+
 	}
 }

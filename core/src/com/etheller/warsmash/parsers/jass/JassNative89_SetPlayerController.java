@@ -269,6 +269,6 @@ public class JassNative89_SetPlayerController implements JassFunction {
 							.visit(ObjectJassValueVisitor.<CMapControl>getInstance());
 					player.setController(controlType);
 					return null;
-				
+
 	}
 }

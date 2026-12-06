@@ -272,6 +272,6 @@ public class JassNative31_ConvertAttackType implements JassFunction {
 					else {
 						return new HandleJassValue(attacktypeType, null);
 					}
-				
+
 	}
 }

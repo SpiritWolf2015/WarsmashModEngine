@@ -269,6 +269,6 @@ public class JassNative365_SetABConfUncastId implements JassFunction {
 
 						abConf.setUncastId(castId);
 						return null;
-					
+
 	}
 }

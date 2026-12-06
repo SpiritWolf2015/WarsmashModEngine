@@ -269,6 +269,6 @@ public class JassNative806_SetTextTagSuspended implements JassFunction {
 							textTag.setSuspended(flag);
 						}
 						return null;
-					
+
 	}
 }

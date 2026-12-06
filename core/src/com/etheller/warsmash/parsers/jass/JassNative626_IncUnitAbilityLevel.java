@@ -282,6 +282,6 @@ public class JassNative626_IncUnitAbilityLevel implements JassFunction {
 							ability.setLevel(outer.simulation, whichWidget, newLevel);
 							return IntegerJassValue.of(newLevel);
 						}
-					
+
 	}
 }

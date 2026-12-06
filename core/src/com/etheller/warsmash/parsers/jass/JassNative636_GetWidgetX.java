@@ -265,6 +265,6 @@ public class JassNative636_GetWidgetX implements JassFunction {
 
 						final CWidget whichWidget = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						return RealJassValue.of(whichWidget.getX());
-					
+
 	}
 }

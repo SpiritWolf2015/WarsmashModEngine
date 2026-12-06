@@ -267,6 +267,6 @@ public class JassNative43_ConvertMapDensity implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(mapdensityType, CMapDensity.VALUES[i]);
-				
+
 	}
 }

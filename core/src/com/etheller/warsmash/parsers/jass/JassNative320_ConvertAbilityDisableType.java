@@ -267,6 +267,6 @@ public class JassNative320_ConvertAbilityDisableType implements JassFunction {
 
 						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(abilitydisabletypeType, CAbilityDisableType.VALUES[i]);
-					
+
 	}
 }

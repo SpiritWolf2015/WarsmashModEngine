@@ -271,6 +271,6 @@ public class JassNative580_CameraSetupApplyWithZ implements JassFunction {
 						meleeUI.getCameraManager().applyCameraSetup(cameraSetup, true, true);
 						meleeUI.getCameraManager().setTargetZOffset(zOffset);
 						return null;
-					
+
 	}
 }

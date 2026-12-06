@@ -267,6 +267,6 @@ public class JassNative28_ConvertSoundType implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(soundtypeType, CSoundType.VALUES[i]);
-				
+
 	}
 }

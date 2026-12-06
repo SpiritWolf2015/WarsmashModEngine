@@ -267,6 +267,6 @@ public class JassNative876_GetFilterItem implements JassFunction {
 
 						return new HandleJassValue(itemType,
 								((CommonTriggerExecutionScope) triggerScope).getFilterItem());
-					
+
 	}
 }

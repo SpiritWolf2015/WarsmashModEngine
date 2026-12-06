@@ -268,6 +268,6 @@ public class JassNative306_SetAbilityCastRange implements JassFunction {
 						final float range = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
 						ability.setCastRange(range);
 						return null;
-					
+
 	}
 }

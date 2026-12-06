@@ -272,6 +272,6 @@ public class JassNative711_WaygateIsActive implements JassFunction {
 							}
 						}
 						return BooleanJassValue.FALSE;
-					
+
 	}
 }

@@ -271,6 +271,6 @@ public class JassNative842_EnumDestructablesInRect implements JassFunction {
 						final CodeJassValue actionFunc = nullable(arguments, 2, CodeJassValueVisitor.getInstance());
 						outer.simulation.getWorldCollision().enumDestructablesInRect(rect, new JassEnumDestructableAction(actionFunc, filter, globalScope, triggerScope));
 						return null;
-					
+
 	}
 }

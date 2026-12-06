@@ -270,6 +270,6 @@ public class JassNative93_GetPlayerAlliance implements JassFunction {
 					final CAllianceType whichAllianceSetting = arguments.get(2)
 							.visit(ObjectJassValueVisitor.<CAllianceType>getInstance());
 					return BooleanJassValue.of(player.hasAlliance(otherPlayer.getId(), whichAllianceSetting));
-				
+
 	}
 }

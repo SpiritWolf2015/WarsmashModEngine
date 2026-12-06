@@ -267,6 +267,6 @@ public class JassNative359_ConvertABConfType implements JassFunction {
 
 						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(abconftypeType, AbilityBuilderType.VALUES[i]);
-					
+
 	}
 }

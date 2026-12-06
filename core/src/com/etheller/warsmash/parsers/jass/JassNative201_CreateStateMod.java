@@ -268,6 +268,6 @@ public class JassNative201_CreateStateMod implements JassFunction {
 						final StateModBuffType whichType = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 						final int value = arguments.get(1).visit(IntegerJassValueVisitor.getInstance()).intValue();
 						return new HandleJassValue(statemodType, new StateModBuff(whichType, value));
-					
+
 	}
 }

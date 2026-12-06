@@ -267,6 +267,6 @@ public class JassNative174_SecondaryTagsRemove implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						final SecondaryTag whichType = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						return BooleanJassValue.of(whichSet.getEnumSet().remove(whichType));
-					
+
 	}
 }

@@ -267,6 +267,6 @@ public class JassNative746_SetUnitFacing implements JassFunction {
 						final double facing = arguments.get(1).visit(RealJassValueVisitor.getInstance());
 						whichUnit.setFacing((float) facing);
 						return null;
-					
+
 	}
 }

@@ -269,6 +269,6 @@ public class JassNative651_CreateTimerDialog implements JassFunction {
 
 						final CTimer timer = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 						return new HandleJassValue(timerdialogType, meleeUI.createTimerDialog(timer));
-					
+
 	}
 }

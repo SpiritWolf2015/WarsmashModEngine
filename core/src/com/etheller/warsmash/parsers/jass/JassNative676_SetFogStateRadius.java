@@ -288,6 +288,6 @@ public class JassNative676_SetFogStateRadius implements JassFunction {
 						}
 
 						return null;
-					
+
 	}
 }

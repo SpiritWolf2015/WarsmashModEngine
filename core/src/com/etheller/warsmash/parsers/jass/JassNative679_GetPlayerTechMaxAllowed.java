@@ -266,6 +266,6 @@ public class JassNative679_GetPlayerTechMaxAllowed implements JassFunction {
 						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						final int techIdRawcode = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						return IntegerJassValue.of(player.getTechtreeMaxAllowed(new War3ID(techIdRawcode)));
-					
+
 	}
 }

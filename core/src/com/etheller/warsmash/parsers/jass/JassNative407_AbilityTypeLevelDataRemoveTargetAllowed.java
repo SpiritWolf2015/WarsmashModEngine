@@ -272,6 +272,6 @@ public class JassNative407_AbilityTypeLevelDataRemoveTargetAllowed implements Ja
 							targetsAllowed.remove(targetType);
 						}
 						return null;
-					
+
 	}
 }

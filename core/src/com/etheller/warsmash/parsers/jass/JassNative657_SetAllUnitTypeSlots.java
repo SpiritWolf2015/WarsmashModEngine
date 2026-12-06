@@ -268,6 +268,6 @@ public class JassNative657_SetAllUnitTypeSlots implements JassFunction {
 						final int slots = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						outer.simulation.setAllItemTypeSlots(slots);
 						return null;
-					
+
 	}
 }

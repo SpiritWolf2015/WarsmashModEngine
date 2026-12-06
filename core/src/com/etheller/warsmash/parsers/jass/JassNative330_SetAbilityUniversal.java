@@ -267,6 +267,6 @@ public class JassNative330_SetAbilityUniversal implements JassFunction {
 						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						ability.setUniversal(flag);
 						return null;
-					
+
 	}
 }

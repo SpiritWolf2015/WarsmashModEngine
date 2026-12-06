@@ -269,6 +269,6 @@ public class JassNative176_CreateSecondaryTags implements JassFunction {
 
 						return new HandleJassValue(secondarytagsType, new EnumSetHandle<>(
 								outer.simulation.getHandleIdAllocator().createId(), EnumSet.noneOf(SecondaryTag.class)));
-					
+
 	}
 }

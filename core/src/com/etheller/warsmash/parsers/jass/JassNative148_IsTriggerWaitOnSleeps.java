@@ -265,6 +265,6 @@ public class JassNative148_IsTriggerWaitOnSleeps implements JassFunction {
 
 					final Trigger trigger = arguments.get(0).visit(ObjectJassValueVisitor.<Trigger>getInstance());
 					return BooleanJassValue.of(trigger.isWaitOnSleeps());
-				
+
 	}
 }

@@ -275,6 +275,6 @@ public class JassNative765_CreateDestructable implements JassFunction {
 						final int variation = arguments.get(5).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(destructableType, outer.simulation
 								.createDestructable(new War3ID(rawcode), x, y, facing, scale, variation));
-					
+
 	}
 }

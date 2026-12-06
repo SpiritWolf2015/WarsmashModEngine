@@ -264,6 +264,6 @@ public class JassNative494_DestroyRangedBehavior implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return null;
-					
+
 	}
 }

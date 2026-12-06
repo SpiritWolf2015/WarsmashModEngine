@@ -272,6 +272,6 @@ public class JassNative729_SetUnitScale implements JassFunction {
 						final RenderUnit renderPeer = war3MapViewer.getRenderPeer(whichUnit);
 						renderPeer.instance.setUniformScale(scaleX);
 						return null;
-					
+
 	}
 }

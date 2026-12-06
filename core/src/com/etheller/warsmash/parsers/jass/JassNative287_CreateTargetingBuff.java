@@ -274,6 +274,6 @@ public class JassNative287_CreateTargetingBuff implements JassFunction {
 								new War3ID(buffRawcode));
 
 						return new HandleJassValue(buffType, ability);
-					
+
 	}
 }

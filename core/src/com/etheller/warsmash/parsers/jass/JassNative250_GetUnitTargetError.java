@@ -281,6 +281,6 @@ public class JassNative250_GetUnitTargetError implements JassFunction {
 							return StringJassValue.of(externStringMsgReceiver.getExternStringKey());
 						}
 						return JassType.STRING.getNullValue();
-					
+
 	}
 }

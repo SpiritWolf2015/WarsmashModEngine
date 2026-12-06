@@ -268,6 +268,6 @@ public class JassNative230_UnsetUnitExplodeOnDeathBuffId implements JassFunction
 							whichUnit.setExplodesOnDeathBuffId(null);
 						}
 						return null;
-					
+
 	}
 }

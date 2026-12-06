@@ -274,6 +274,6 @@ public class JassNative240_SetPreferredSelectionReplacement implements JassFunct
 									whichUnitWeWantToSelect);
 						}
 						return null;
-					
+
 	}
 }

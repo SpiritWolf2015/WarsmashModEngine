@@ -280,6 +280,6 @@ public class JassNative945_GroupEnumUnitsOfType implements JassFunction {
 							}
 						}
 						return null;
-					
+
 	}
 }

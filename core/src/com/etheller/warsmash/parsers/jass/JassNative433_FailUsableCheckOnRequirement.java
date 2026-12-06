@@ -269,6 +269,6 @@ public class JassNative433_FailUsableCheckOnRequirement implements JassFunction 
 						final int techLevel = arguments.get(2).visit(IntegerJassValueVisitor.getInstance());
 						orderCommandCard.getUsableReceiver().missingRequirement(new War3ID(techId), techLevel);
 						return null;
-					
+
 	}
 }

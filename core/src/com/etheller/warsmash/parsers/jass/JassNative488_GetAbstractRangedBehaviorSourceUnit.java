@@ -268,6 +268,6 @@ public class JassNative488_GetAbstractRangedBehaviorSourceUnit implements JassFu
 						final CAbstractRangedBehaviorJass whichBehavior = nullable(arguments, 0,
 								ObjectJassValueVisitor.getInstance());
 						return new HandleJassValue(unitType, whichBehavior.getUnit());
-					
+
 	}
 }

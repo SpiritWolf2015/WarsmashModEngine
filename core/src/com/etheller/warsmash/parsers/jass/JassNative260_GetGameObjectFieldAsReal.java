@@ -270,6 +270,6 @@ public class JassNative260_GetGameObjectFieldAsReal implements JassFunction {
 							return RealJassValue.of(gameObject.getFieldAsFloat(key, index));
 						}
 						return JassType.REAL.getNullValue();
-					
+
 	}
 }

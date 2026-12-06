@@ -266,6 +266,6 @@ public class JassNative219_AddUnitAnimationSecondaryTag implements JassFunction 
 						final CUnit whichUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 						final SecondaryTag whichTag = nullable(arguments, 1, ObjectJassValueVisitor.getInstance());
 						return BooleanJassValue.of(whichUnit.getUnitAnimationListener().addSecondaryTag(whichTag));
-					
+
 	}
 }

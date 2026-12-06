@@ -268,6 +268,6 @@ public class JassNative421_HandleListSize implements JassFunction {
 							return IntegerJassValue.of(whichList.size());
 						}
 						return IntegerJassValue.ZERO;
-					
+
 	}
 }

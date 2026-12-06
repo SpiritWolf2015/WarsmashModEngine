@@ -268,6 +268,6 @@ public class JassNative429_FailTargetCheckWithMessage implements JassFunction {
 						final String message = arguments.get(1).visit(StringJassValueVisitor.getInstance());
 						orderCommandCard.getTargetReceiver().targetCheckFailed(message);
 						return null;
-					
+
 	}
 }

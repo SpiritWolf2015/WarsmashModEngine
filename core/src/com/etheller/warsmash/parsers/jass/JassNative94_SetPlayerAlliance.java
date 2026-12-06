@@ -272,6 +272,6 @@ public class JassNative94_SetPlayerAlliance implements JassFunction {
 					final Boolean value = arguments.get(3).visit(BooleanJassValueVisitor.getInstance());
 					player.setAlliance(otherPlayer.getId(), whichAllianceSetting, value);
 					return null;
-				
+
 	}
 }

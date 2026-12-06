@@ -274,6 +274,6 @@ public class JassNative934_GroupEnumUnitsInRectCounted implements JassFunction {
 						outer.simulation.getWorldCollision().enumUnitsOrCorpsesInRect(rect,
 								new JassNative934_GroupEnumUnitsInRectCountedAnon701(this, filter, globalScope, group, triggerScope, countLimit));
 						return null;
-					
+
 	}
 }

@@ -267,6 +267,6 @@ public class JassNative368_GetTriggerLocalStore implements JassFunction {
 
 						return new HandleJassValue(localstoreType,
 								((CommonTriggerExecutionScope) triggerScope).getTriggerLocalStore());
-					
+
 	}
 }

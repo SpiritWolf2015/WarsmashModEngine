@@ -268,6 +268,6 @@ public class JassNative416_StringListSize implements JassFunction {
 							return IntegerJassValue.of(whichList.size());
 						}
 						return IntegerJassValue.ZERO;
-					
+
 	}
 }

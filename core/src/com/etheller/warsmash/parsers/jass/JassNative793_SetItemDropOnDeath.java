@@ -267,6 +267,6 @@ public class JassNative793_SetItemDropOnDeath implements JassFunction {
 						final boolean flag = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
 						whichWidget.setDropOnDeath(flag);
 						return null;
-					
+
 	}
 }

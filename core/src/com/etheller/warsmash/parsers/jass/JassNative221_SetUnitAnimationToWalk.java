@@ -272,6 +272,6 @@ public class JassNative221_SetUnitAnimationToWalk implements JassFunction {
 						whichUnit.getUnitAnimationListener().playWalkAnimation(force, currentMovementSpeed,
 								allowRarityVariations);
 						return null;
-					
+
 	}
 }

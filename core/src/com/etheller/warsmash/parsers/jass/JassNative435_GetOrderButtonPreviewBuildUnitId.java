@@ -269,6 +269,6 @@ public class JassNative435_GetOrderButtonPreviewBuildUnitId implements JassFunct
 								.visit(ObjectJassValueVisitor.getInstance());
 						return IntegerJassValue.of(war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard)
 								.getPreviewBuildUnitId().getValue());
-					
+
 	}
 }

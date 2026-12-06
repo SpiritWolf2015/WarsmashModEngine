@@ -267,6 +267,6 @@ public class JassNative48_ConvertGameDifficulty implements JassFunction {
 
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					return new HandleJassValue(gamedifficultyType, CMapDifficulty.VALUES[i]);
-				
+
 	}
 }

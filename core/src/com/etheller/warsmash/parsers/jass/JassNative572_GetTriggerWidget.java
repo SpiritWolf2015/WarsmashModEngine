@@ -267,6 +267,6 @@ public class JassNative572_GetTriggerWidget implements JassFunction {
 
 						return new HandleJassValue(widgetType,
 								((CommonTriggerExecutionScope) triggerScope).getTriggerWidget());
-					
+
 	}
 }

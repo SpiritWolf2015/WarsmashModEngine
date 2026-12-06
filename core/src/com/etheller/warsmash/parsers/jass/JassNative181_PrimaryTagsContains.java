@@ -267,6 +267,6 @@ public class JassNative181_PrimaryTagsContains implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						final PrimaryTag whichType = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						return BooleanJassValue.of(whichSet.getEnumSet().contains(whichType));
-					
+
 	}
 }

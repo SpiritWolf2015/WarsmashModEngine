@@ -275,6 +275,6 @@ public class JassNative352_AddABConfOrderIssuedAction implements JassFunction {
 							list.add(new ABActionJass(callback));
 						}
 						return null;
-					
+
 	}
 }

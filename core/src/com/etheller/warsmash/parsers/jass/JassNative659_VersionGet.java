@@ -266,6 +266,6 @@ public class JassNative659_VersionGet implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 						return new HandleJassValue(versionType, CVersion.VALUES[WarsmashConstants.GAME_VERSION]);
-					
+
 	}
 }

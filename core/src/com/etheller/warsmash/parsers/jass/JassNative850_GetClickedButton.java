@@ -267,6 +267,6 @@ public class JassNative850_GetClickedButton implements JassFunction {
 
 						return new HandleJassValue(buttonType,
 								((CommonTriggerExecutionScope) triggerScope).getClickedButton());
-					
+
 	}
 }

@@ -271,6 +271,6 @@ public class JassNative455_SetOrderButtonHotKey implements JassFunction {
 						war3MapViewer.getAbilityDataUI().getRenderPeer(orderCommandCard)
 								.setHotkey(hotkeyString.charAt(0));
 						return null;
-					
+
 	}
 }

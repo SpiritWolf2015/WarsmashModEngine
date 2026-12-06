@@ -274,6 +274,6 @@ public class JassNative688_IsUnitInRangeLoc implements JassFunction {
 						}
 
 						return JassType.BOOLEAN.getNullValue();
-					
+
 	}
 }

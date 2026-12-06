@@ -272,6 +272,6 @@ public class JassNative513_GetExpiredTimer implements JassFunction {
 						else {
 							return new HandleJassValue(timerType, null);
 						}
-					
+
 	}
 }

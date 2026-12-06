@@ -267,6 +267,6 @@ public class JassNative188_TargetTypesAdd implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						final CTargetType whichType = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						return BooleanJassValue.of(whichSet.add(whichType));
-					
+
 	}
 }

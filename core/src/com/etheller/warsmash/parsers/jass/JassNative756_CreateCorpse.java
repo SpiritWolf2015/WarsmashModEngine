@@ -277,6 +277,6 @@ public class JassNative756_CreateCorpse implements JassFunction {
 								player.getId(), (float) x, (float) y, (float) facing);
 						newUnit.kill(outer.simulation);
 						return new HandleJassValue(unitType, newUnit);
-					
+
 	}
 }

@@ -265,6 +265,6 @@ public class JassNative162_WarsmashGetRawcode2String implements JassFunction {
 
 						final int rawcode = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						return new StringJassValue(new War3ID(rawcode).toString());
-					
+
 	}
 }

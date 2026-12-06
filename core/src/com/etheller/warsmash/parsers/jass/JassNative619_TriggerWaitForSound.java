@@ -290,6 +290,6 @@ public class JassNative619_TriggerWaitForSound implements JassFunction {
 							}
 						}
 						return null;
-					
+
 	}
 }

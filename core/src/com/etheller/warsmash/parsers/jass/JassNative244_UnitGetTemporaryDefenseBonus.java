@@ -265,6 +265,6 @@ public class JassNative244_UnitGetTemporaryDefenseBonus implements JassFunction 
 
 				final CUnit targetUnit = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 				return RealJassValue.of(targetUnit.getDefense());
-			
+
 	}
 }

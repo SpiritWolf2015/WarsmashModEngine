@@ -270,6 +270,6 @@ public class JassNative312_GetUnitAbilityCooldownLengthDisplay implements JassFu
 						final War3ID aliasId = new War3ID(aliasIdRawcode);
 						return RealJassValue.of(theUnit.getCooldownLengthDisplayTicks(outer.simulation, aliasId)
 								* WarsmashConstants.SIMULATION_STEP_TIME);
-					
+
 	}
 }

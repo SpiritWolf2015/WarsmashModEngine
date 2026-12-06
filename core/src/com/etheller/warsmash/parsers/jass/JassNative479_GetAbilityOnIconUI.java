@@ -271,6 +271,6 @@ public class JassNative479_GetAbilityOnIconUI implements JassFunction {
 						final int level = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(iconuiType,
 								war3MapViewer.getAbilityDataUI().getUI(new War3ID(rawcode)).getOnIconUI(level));
-					
+
 	}
 }

@@ -279,6 +279,6 @@ public class JassNative768_UnitAddItemToSlotById implements JassFunction {
 						}
 
 						return new HandleJassValue(itemType, newItem);
-					
+
 	}
 }

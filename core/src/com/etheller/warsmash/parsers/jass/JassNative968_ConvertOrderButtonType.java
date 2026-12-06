@@ -267,6 +267,6 @@ public class JassNative968_ConvertOrderButtonType implements JassFunction {
 
 						final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 						return new HandleJassValue(orderbuttontypeType, JassOrderButtonType.VALUES[i]);
-					
+
 	}
 }

@@ -290,6 +290,6 @@ public class JassNative938_IssueImmediateOrderById implements JassFunction {
 						defaultPlayerUnitOrderExecutor.issueImmediateOrder(whichUnit.getHandleId(), abilityHandleId,
 								orderId, false);
 						return BooleanJassValue.of(abilityHandleId != 0);
-					
+
 	}
 }

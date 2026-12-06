@@ -280,6 +280,6 @@ public class JassNative392_GetLocalStoreLocationHandle implements JassFunction {
 							return new HandleJassValue(locationType, object);
 						}
 						return locationType.getNullValue();
-					
+
 	}
 }
