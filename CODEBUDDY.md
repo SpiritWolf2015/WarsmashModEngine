@@ -105,6 +105,15 @@ test { useJUnitPlatform() }
 - 支持 TFT 1.22–1.32.10；CASC 数据源仅在 1.32.10+ 可用（1.30/1.31 需手动解包为文件夹）；1.33+ 的模型格式不受支持，无法解析。
 - 1.32+ 纹理为 DDS（不再是 BLP），音频为 FLAC（运行时转 WAV，有损、声音可能发闷）；1.32+ 的音效数据表未完整支持，单位语音可能不加载。
 
+## Git 操作边界
+
+本小节是仓库内 Git 权限边界的**单一权威**说明，与 `docs/development/contributing.md`、`openspec/config.yaml`、`.codebuddy/settings.json`、`tools/guard_git_remote.py` 和 `tools/checks/check_git_boundary.py` 同口径。
+
+- **AI 可执行的本地操作**：不改变远端状态的本地只读与本地写入 Git 操作，包括 `git status`、`git log`、`git diff`、`git show`、`git blame`、`git branch`、`git add`、`git commit`、`git tag`、`git stash`、`git worktree` 等。完成本地提交后，报告本地提交 hash 并明确说明**未推送**，由程序员自行决定是否以及何时同步，不要反复询问。
+- **仅程序员手动执行的远端同步命令**：`git push`（含 `--force`、`--tags`、`--all`、`--mirror`）、`git fetch`、`git pull`、`git clone`、`git submodule update`、`git remote add` / `set-url` / `remove` / `rename` / `prune`、`gh pr` / `repo` / `release` / `issue`、`glab` 等一切与远端交换状态的命令。AI 会话一律不得执行，**例外无**；任务看似需要远端协作（创建远端分支、开 PR、发布）时，说明需求并等待程序员手动操作，不存在自动豁免。
+- **禁止间接形式**：不得借助脚本、CI 配置与 `run` 步骤、Git alias、IDE 或 MCP 的「同步/发布」入口等任何间接途径完成远端同步；CI 的 `run` 步骤不得出现远端同步命令。
+- **三层强制**：文档约定（本小节 + `docs/development/contributing.md` + `openspec/config.yaml` 的 context）→ 工具层（`.codebuddy/settings.json` 的 `permissions.deny` 与 `hooks.PreToolUse` 挂载的 `tools/guard_git_remote.py`，`deny` 优先级最高且配置本身禁止 AI 编辑）→ 机械门禁（`tools/checks/check_git_boundary.py` 由 `python tools/check_all.py` 自动发现，CI 的 `conventions` job 显式执行、`verify-windows` job 自动覆盖）。配置随仓库分发，新检出机器自动加载；会话启动时加载，若改动 hook 配置需重启 IDE/CLI。门禁只做静态文本与配置一致性检查，不代程序员执行任何远端同步动作。
+
 ## 仓库校验与工具脚本约定
 
 本小节是仓库规范的单一权威；贡献者细则见 `docs/development/contributing.md`，由 `python tools/check_all.py` 与 CI 共同强制。

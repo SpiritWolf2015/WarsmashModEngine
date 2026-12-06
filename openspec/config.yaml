@@ -29,6 +29,12 @@ context: |
     import/package lines count, and the limit is strict greater-than). Generated and
     build-output sources (build/generated-src, ANTLR/Bison/JFlex/protobuf output,
     SmashJassParser.java, SmashJassLexer.java) are excluded from both gates.
+  - Git operation boundary (authoritative section "Git 操作边界" in CODEBUDDY.md): AI may run
+    local read-only and local-write Git commands and MUST report the local commit hash as unpushed;
+    every remote-syncing command (push/fetch/pull/clone/submodule update/remote/gh/glab) is
+    executable only by the human developer, with no exception and no indirect route via scripts,
+    CI steps, aliases, or IDE/MCP sync entry points. Enforced by .codebuddy/settings.json
+    permissions.deny + PreToolUse hook tools/guard_git_remote.py and by check_git_boundary.py.
   - Follow docs/development/architecture-principles.md: SRP, OCP, LSP, DIP, ISP,
     LoD and CARP guide all new and modified Java code and reviews. Correctness
     outranks readability, which outranks abstraction for its own sake; principles

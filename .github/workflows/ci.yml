@@ -23,6 +23,8 @@ jobs:
         run: npm install -g @fission-ai/openspec@2.3.0
       - name: Run repository checks (including .proto)
         run: python tools/check_all.py
+      - name: Run Git operation boundary gate
+        run: python tools/checks/check_git_boundary.py
       - name: Run Java source format gate (ratchet origin/main)
         run: python tools/checks/check_java_format.py --base origin/main
       - name: Validate OpenSpec artifacts
