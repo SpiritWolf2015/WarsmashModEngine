@@ -20,20 +20,10 @@
       "allDeclaredFields": true
     }
   ],
-  "resources": {
-    "includes": [
-      { "pattern": "META-INF/services/.*" },
-      { "pattern": "resources/Icon.*\\.png" },
-      { "pattern": "log4j2.*\\.xml" },
-      { "pattern": ".*\\.(so|dll|dylib)" }
-    ]
-  },
-  "jni": [
-    {
-      "type": "org.lwjgl.LWJGLUtil",
-      "allDeclaredFields": true
-    }
-  ],
-  "serialization": [],
-  "bundles": []
+  "resources": [
+    { "glob": "META-INF/services/.*" },
+    { "glob": "resources/Icon.*\\.png" },
+    { "glob": "log4j2.*\\.xml" },
+    { "glob": ".*\\.(so|dll|dylib)" }
+  ]
 }

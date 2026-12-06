@@ -6,7 +6,7 @@
 
 ## 文件
 
-- `reachability-metadata.json`：统一格式，反射 / 资源 / JNI 条目
+- `reachability-metadata.json`：统一格式（GraalVM schema v1.2.0），`reflection` 数组与 `resources` 的 `glob` 列表；精确正则资源由 `resource-config.json` 与 `-H:IncludeResources` 提供
 - `reflect-config.json` / `resource-config.json` / `jni-config.json` / `proxy-config.json`：经典格式，覆盖 `BLPReaderSpi` / `BLPWriterSpi` 与 `META-INF/services`、Gson 注册类型、JNI 与动态代理、`resources/Icon*.png` 与 log4j2 配置、按平台 `.*\.(so|dll|dylib)`
 - `native-image.properties`：`--no-fallback` 等基础参数
 
