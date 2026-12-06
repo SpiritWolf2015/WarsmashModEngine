@@ -19,7 +19,7 @@
 
 - [x] 4.1 在 `.github/workflows/ci.yml` 的 `conventions` job 增加显式 `Run Git operation boundary gate` 步骤并保留 `fetch-depth: 0` 的说明注释；验证 YAML 可解析、`check_encoding` 通过，且 `verify-windows` job 经 `check_all.py` 自动覆盖同一脚本
 - [x] 4.2 按 CI 顺序复现 `python tools/check_all.py`、`openspec validate --all --strict --no-interactive`、`./gradlew build`，验证全绿且 `git status --porcelain` 无意外未跟踪产物
-- [ ] 4.3 对照两份 delta spec 逐条复现场景：本地命令放行、远端命令拒绝、间接形式与无例外、配置随仓库分发、防自改、一致性 PASS、削弱配置 FAIL、自测真红真绿、CI 显式步骤与双平台同口径、既有 13 项门禁不回归；验证每个场景有对应检查或可观察输出
+- [x] 4.3 对照两份 delta spec 逐条复现场景：本地命令放行、远端命令拒绝、间接形式与无例外、配置随仓库分发、防自改、一致性 PASS、削弱配置 FAIL、自测真红真绿、CI 显式步骤与双平台同口径、既有 13 项门禁不回归；验证每个场景有对应检查或可观察输出
 
 ## Workflow follow-up
 
