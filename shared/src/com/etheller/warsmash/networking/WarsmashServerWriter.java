@@ -1,169 +1,128 @@
 package com.etheller.warsmash.networking;
 
-import java.io.IOException;
 import java.net.SocketAddress;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
 import java.util.Set;
 
-import net.warsmash.networking.udp.OrderedUdpServer;
+import com.etheller.warsmash.networking.codec.GameOutboundMessage;
+import com.etheller.warsmash.networking.codec.GameProtocolVersion;
+import com.etheller.warsmash.networking.proto.ServerAcceptJoin;
+import com.etheller.warsmash.networking.proto.ServerFinishedTurn;
+import com.etheller.warsmash.networking.proto.ServerIssueDropItemOnTargetOrder;
+import com.etheller.warsmash.networking.proto.ServerIssueDropItemOrder;
+import com.etheller.warsmash.networking.proto.ServerIssueGuiPlayerEvent;
+import com.etheller.warsmash.networking.proto.ServerIssueImmediateOrder;
+import com.etheller.warsmash.networking.proto.ServerIssuePointOrder;
+import com.etheller.warsmash.networking.proto.ServerIssueTargetOrder;
+import com.etheller.warsmash.networking.proto.ServerStartGame;
+import com.etheller.warsmash.networking.proto.ServerToClientEnvelope;
+import com.etheller.warsmash.networking.proto.ServerUnitCancelTraining;
+
+import io.netty.channel.Channel;
 
 public class WarsmashServerWriter implements ServerToClientListener {
-	private final OrderedUdpServer server;
-	private final ByteBuffer sendBuffer = ByteBuffer.allocate(1024).order(ByteOrder.BIG_ENDIAN);
+	private final Channel channel;
 	private final Set<SocketAddress> allKnownAddressesToSend;
+	private ServerToClientEnvelope pendingEnvelope;
 
-	public WarsmashServerWriter(final OrderedUdpServer server, final Set<SocketAddress> allKnownAddressesToSend) {
-		this.server = server;
+	public WarsmashServerWriter(final Channel channel, final Set<SocketAddress> allKnownAddressesToSend) {
+		this.channel = channel;
 		this.allKnownAddressesToSend = allKnownAddressesToSend;
+	}
+
+	private void set(final ServerToClientEnvelope.Builder builder) {
+		this.pendingEnvelope = builder.setProtocolVersion(GameProtocolVersion.CURRENT).build();
 	}
 
 	@Override
 	public void issueTargetOrder(final int playerIndex, final int unitHandleId, final int abilityHandleId,
 			final int orderId, final int targetHandleId, final boolean queue) {
-		this.sendBuffer.clear();
-		this.sendBuffer.putInt(4 + 4 + 4 + 4 + 4 + 4 + 1);
-		this.sendBuffer.putInt(ServerToClientProtocol.ISSUE_TARGET_ORDER);
-		this.sendBuffer.putInt(playerIndex);
-		this.sendBuffer.putInt(unitHandleId);
-		this.sendBuffer.putInt(abilityHandleId);
-		this.sendBuffer.putInt(orderId);
-		this.sendBuffer.putInt(targetHandleId);
-		this.sendBuffer.put(queue ? (byte) 1 : (byte) 0);
+		set(ServerToClientEnvelope.newBuilder().setIssueTargetOrder(ServerIssueTargetOrder.newBuilder()
+				.setPlayerIndex(playerIndex).setUnitHandleId(unitHandleId).setAbilityHandleId(abilityHandleId)
+				.setOrderId(orderId).setTargetHandleId(targetHandleId).setQueue(queue)));
 	}
 
 	@Override
 	public void issuePointOrder(final int playerIndex, final int unitHandleId, final int abilityHandleId,
 			final int orderId, final float x, final float y, final boolean queue) {
-		this.sendBuffer.clear();
-		this.sendBuffer.putInt(4 + 4 + 4 + 4 + 4 + 4 + 4 + 1);
-		this.sendBuffer.putInt(ServerToClientProtocol.ISSUE_POINT_ORDER);
-		this.sendBuffer.putInt(playerIndex);
-		this.sendBuffer.putInt(unitHandleId);
-		this.sendBuffer.putInt(abilityHandleId);
-		this.sendBuffer.putInt(orderId);
-		this.sendBuffer.putFloat(x);
-		this.sendBuffer.putFloat(y);
-		this.sendBuffer.put(queue ? (byte) 1 : (byte) 0);
+		set(ServerToClientEnvelope.newBuilder().setIssuePointOrder(ServerIssuePointOrder.newBuilder()
+				.setPlayerIndex(playerIndex).setUnitHandleId(unitHandleId).setAbilityHandleId(abilityHandleId)
+				.setOrderId(orderId).setX(x).setY(y).setQueue(queue)));
 	}
 
 	@Override
 	public void issueDropItemAtPointOrder(final int playerIndex, final int unitHandleId, final int abilityHandleId,
 			final int orderId, final int targetHandleId, final float x, final float y, final boolean queue) {
-		this.sendBuffer.clear();
-		this.sendBuffer.putInt(4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 1);
-		this.sendBuffer.putInt(ServerToClientProtocol.ISSUE_DROP_ITEM_ORDER);
-		this.sendBuffer.putInt(playerIndex);
-		this.sendBuffer.putInt(unitHandleId);
-		this.sendBuffer.putInt(abilityHandleId);
-		this.sendBuffer.putInt(orderId);
-		this.sendBuffer.putInt(targetHandleId);
-		this.sendBuffer.putFloat(x);
-		this.sendBuffer.putFloat(y);
-		this.sendBuffer.put(queue ? (byte) 1 : (byte) 0);
+		set(ServerToClientEnvelope.newBuilder().setIssueDropItemOrder(ServerIssueDropItemOrder.newBuilder()
+				.setPlayerIndex(playerIndex).setUnitHandleId(unitHandleId).setAbilityHandleId(abilityHandleId)
+				.setOrderId(orderId).setTargetHandleId(targetHandleId).setX(x).setY(y).setQueue(queue)));
 	}
 
 	@Override
 	public void issueDropItemAtTargetOrder(final int playerIndex, final int unitHandleId, final int abilityHandleId,
 			final int orderId, final int targetHandleId, final int targetHeroHandleId, final boolean queue) {
-		this.sendBuffer.clear();
-		this.sendBuffer.putInt(4 + 4 + 4 + 4 + 4 + 4 + 4 + 1);
-		this.sendBuffer.putInt(ServerToClientProtocol.ISSUE_DROP_ITEM_ON_TARGET_ORDER);
-		this.sendBuffer.putInt(playerIndex);
-		this.sendBuffer.putInt(unitHandleId);
-		this.sendBuffer.putInt(abilityHandleId);
-		this.sendBuffer.putInt(orderId);
-		this.sendBuffer.putInt(targetHandleId);
-		this.sendBuffer.putInt(targetHeroHandleId);
-		this.sendBuffer.put(queue ? (byte) 1 : (byte) 0);
+		set(ServerToClientEnvelope.newBuilder()
+				.setIssueDropItemOnTargetOrder(ServerIssueDropItemOnTargetOrder.newBuilder()
+						.setPlayerIndex(playerIndex).setUnitHandleId(unitHandleId)
+						.setAbilityHandleId(abilityHandleId).setOrderId(orderId).setTargetHandleId(targetHandleId)
+						.setTargetHeroHandleId(targetHeroHandleId).setQueue(queue)));
 	}
 
 	@Override
 	public void issueImmediateOrder(final int playerIndex, final int unitHandleId, final int abilityHandleId,
 			final int orderId, final boolean queue) {
-		this.sendBuffer.clear();
-		this.sendBuffer.putInt(4 + 4 + 4 + 4 + 4 + 1);
-		this.sendBuffer.putInt(ServerToClientProtocol.ISSUE_IMMEDIATE_ORDER);
-		this.sendBuffer.putInt(playerIndex);
-		this.sendBuffer.putInt(unitHandleId);
-		this.sendBuffer.putInt(abilityHandleId);
-		this.sendBuffer.putInt(orderId);
-		this.sendBuffer.put(queue ? (byte) 1 : (byte) 0);
+		set(ServerToClientEnvelope.newBuilder().setIssueImmediateOrder(ServerIssueImmediateOrder.newBuilder()
+				.setPlayerIndex(playerIndex).setUnitHandleId(unitHandleId).setAbilityHandleId(abilityHandleId)
+				.setOrderId(orderId).setQueue(queue)));
 	}
 
 	@Override
 	public void unitCancelTrainingItem(final int playerIndex, final int unitHandleId, final int cancelIndex) {
-		this.sendBuffer.clear();
-		this.sendBuffer.putInt(4 + 4 + 4 + 4);
-		this.sendBuffer.putInt(ServerToClientProtocol.UNIT_CANCEL_TRAINING);
-		this.sendBuffer.putInt(playerIndex);
-		this.sendBuffer.putInt(unitHandleId);
-		this.sendBuffer.putInt(cancelIndex);
+		set(ServerToClientEnvelope.newBuilder().setUnitCancelTraining(ServerUnitCancelTraining.newBuilder()
+				.setPlayerIndex(playerIndex).setUnitHandleId(unitHandleId).setCancelIndex(cancelIndex)));
 	}
 
 	@Override
 	public void issueGuiPlayerEvent(final int playerIndex, final int eventId) {
-		this.sendBuffer.clear();
-		this.sendBuffer.putInt(4 + 4 + 4);
-		this.sendBuffer.putInt(ServerToClientProtocol.ISSUE_GUI_PLAYER_EVENT);
-		this.sendBuffer.putInt(playerIndex);
-		this.sendBuffer.putInt(eventId);
+		set(ServerToClientEnvelope.newBuilder().setIssueGuiPlayerEvent(ServerIssueGuiPlayerEvent.newBuilder()
+				.setPlayerIndex(playerIndex).setEventId(eventId)));
 	}
 
 	@Override
 	public void finishedTurn(final int gameTurnTick) {
-		this.sendBuffer.clear();
-		this.sendBuffer.putInt(4 + 4);
-		this.sendBuffer.putInt(ServerToClientProtocol.FINISHED_TURN);
-		this.sendBuffer.putInt(gameTurnTick);
+		set(ServerToClientEnvelope.newBuilder()
+				.setFinishedTurn(ServerFinishedTurn.newBuilder().setGameTurnTick(gameTurnTick)));
 	}
 
 	@Override
 	public void heartbeat() {
-		this.sendBuffer.clear();
-		this.sendBuffer.putInt(4);
-		this.sendBuffer.putInt(ServerToClientProtocol.HEARTBEAT);
+		set(ServerToClientEnvelope.newBuilder().setHeartbeat(
+				com.etheller.warsmash.networking.proto.ServerHeartbeat.getDefaultInstance()));
 	}
 
 	@Override
 	public void acceptJoin(final int playerIndex) {
-		this.sendBuffer.clear();
-		this.sendBuffer.putInt(4 + 4);
-		this.sendBuffer.putInt(ServerToClientProtocol.ACCEPT_JOIN);
-		this.sendBuffer.putInt(playerIndex);
+		set(ServerToClientEnvelope.newBuilder()
+				.setAcceptJoin(ServerAcceptJoin.newBuilder().setPlayerIndex(playerIndex)));
 	}
 
 	@Override
 	public void startGame() {
-		this.sendBuffer.clear();
-		this.sendBuffer.putInt(4);
-		this.sendBuffer.putInt(ServerToClientProtocol.START_GAME);
+		set(ServerToClientEnvelope.newBuilder().setStartGame(ServerStartGame.getDefaultInstance()));
 	}
 
 	public void send(final SocketAddress sourceAddress) {
-		this.sendBuffer.flip();
-		try {
-			this.server.send(sourceAddress, this.sendBuffer);
-		}
-		catch (final IOException e) {
-			throw new RuntimeException(e);
+		if (this.pendingEnvelope != null) {
+			this.channel.writeAndFlush(new GameOutboundMessage(sourceAddress, this.pendingEnvelope));
+			this.pendingEnvelope = null;
 		}
 	}
 
 	public void send() {
-		this.sendBuffer.flip();
-		try {
+		if (this.pendingEnvelope != null) {
 			for (final SocketAddress address : this.allKnownAddressesToSend) {
-				final int pos = this.sendBuffer.position();
-				final int limit = this.sendBuffer.limit();
-				this.server.send(address, this.sendBuffer);
-				this.sendBuffer.position(pos);
-				this.sendBuffer.limit(limit);
+				this.channel.writeAndFlush(new GameOutboundMessage(address, this.pendingEnvelope));
 			}
-		}
-		catch (final IOException e) {
-			throw new RuntimeException(e);
+			this.pendingEnvelope = null;
 		}
 	}
-
 }

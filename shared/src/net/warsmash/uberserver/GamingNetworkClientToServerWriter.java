@@ -1,26 +1,45 @@
 package net.warsmash.uberserver;
 
 import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
 
+import com.etheller.warsmash.networking.codec.GameProtocolVersion;
+import com.etheller.warsmash.networking.codec.LobbyValueCodec;
+import com.etheller.warsmash.networking.proto.lobby.LobbyChatMessage;
+import com.etheller.warsmash.networking.proto.lobby.LobbyClientGameLobbySetPlayerRace;
+import com.etheller.warsmash.networking.proto.lobby.LobbyClientToServerEnvelope;
+import com.etheller.warsmash.networking.proto.lobby.LobbyCreateAccount;
+import com.etheller.warsmash.networking.proto.lobby.LobbyCreateGame;
+import com.etheller.warsmash.networking.proto.lobby.LobbyEmoteMessage;
+import com.etheller.warsmash.networking.proto.lobby.LobbyGameLobbySetPlayerRace;
+import com.etheller.warsmash.networking.proto.lobby.LobbyGameLobbySetPlayerSlot;
+import com.etheller.warsmash.networking.proto.lobby.LobbyGameLobbyStartGame;
+import com.etheller.warsmash.networking.proto.lobby.LobbyHandshake;
+import com.etheller.warsmash.networking.proto.lobby.LobbyJoinChannel;
+import com.etheller.warsmash.networking.proto.lobby.LobbyJoinGame;
+import com.etheller.warsmash.networking.proto.lobby.LobbyLogin;
+import com.etheller.warsmash.networking.proto.lobby.LobbyQueryGameInfo;
+import com.etheller.warsmash.networking.proto.lobby.LobbyUploadMapData;
+import com.etheller.warsmash.networking.proto.lobby.LobbyUploadMapDataDone;
 import com.etheller.warsmash.util.War3ID;
+import com.google.protobuf.ByteString;
 
-import net.warsmash.networking.util.AbstractWriter;
-import net.warsmash.nio.channels.WritableOutput;
+import io.netty.channel.Channel;
 
-public class GamingNetworkClientToServerWriter extends AbstractWriter implements GamingNetworkClientToServerListener {
+public class GamingNetworkClientToServerWriter implements GamingNetworkClientToServerListener {
+	private final Channel channel;
 
-	public GamingNetworkClientToServerWriter(final WritableOutput writableOutput) {
-		super(writableOutput);
+	public GamingNetworkClientToServerWriter(final Channel channel) {
+		this.channel = channel;
+	}
+
+	private void send(final LobbyClientToServerEnvelope.Builder builder) {
+		this.channel.writeAndFlush(builder.setProtocolVersion(GameProtocolVersion.CURRENT).build());
 	}
 
 	@Override
 	public void handshake(final String gameId, final int version) {
-		final War3ID war3Id = War3ID.fromString(gameId);
-		beginMessage(GamingNetworkClientToServerListenerProtocol2.HANDSHAKE, 4 + 4);
-		this.writeBuffer.putInt(war3Id.getValue());
-		this.writeBuffer.putInt(version);
-		send();
+		send(LobbyClientToServerEnvelope.newBuilder().setHandshake(LobbyHandshake.newBuilder()
+				.setGameId(War3ID.fromString(gameId).getValue()).setVersion(version)));
 	}
 
 	@Override
@@ -28,16 +47,8 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 		if (username.length() > GamingNetwork.USERNAME_MAX_LENGTH) {
 			username = username.substring(0, GamingNetwork.USERNAME_MAX_LENGTH);
 		}
-		final byte[] usernameBytes = username.getBytes();
-		final int passwordHashUsedBytes = Math.min(passwordHash.length, GamingNetwork.PASSWORD_DATA_MAX_LENGTH);
-		beginMessage(GamingNetworkClientToServerListenerProtocol2.LOGIN, 4 + usernameBytes.length + 4 + (passwordHashUsedBytes * 2));
-		this.writeBuffer.putInt(usernameBytes.length);
-		this.writeBuffer.put(usernameBytes);
-		this.writeBuffer.putInt(passwordHashUsedBytes);
-		for (int i = 0; i < passwordHashUsedBytes; i++) {
-			this.writeBuffer.putChar(passwordHash[i]);
-		}
-		send();
+		send(LobbyClientToServerEnvelope.newBuilder().setLogin(LobbyLogin.newBuilder().setUsername(username)
+				.setPasswordHash(LobbyValueCodec.hashToBytes(passwordHash))));
 	}
 
 	@Override
@@ -45,12 +56,8 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 		if (channelName.length() > GamingNetwork.CHANNEL_NAME_MAX_LENGTH) {
 			channelName = channelName.substring(0, GamingNetwork.CHANNEL_NAME_MAX_LENGTH);
 		}
-		final byte[] channelNameBytes = channelName.getBytes(Charset.forName("utf-8"));
-		beginMessage(GamingNetworkClientToServerListenerProtocol2.JOIN_CHANNEL, 8 + 4 + channelNameBytes.length);
-		this.writeBuffer.putLong(sessionToken);
-		this.writeBuffer.putInt(channelNameBytes.length);
-		this.writeBuffer.put(channelNameBytes);
-		send();
+		send(LobbyClientToServerEnvelope.newBuilder().setJoinChannel(
+				LobbyJoinChannel.newBuilder().setSessionToken(sessionToken).setChannelName(channelName)));
 	}
 
 	@Override
@@ -58,12 +65,8 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 		if (text.length() > GamingNetwork.MESSAGE_MAX_LENGTH) {
 			text = text.substring(0, GamingNetwork.MESSAGE_MAX_LENGTH);
 		}
-		final byte[] bytes = text.getBytes(Charset.forName("utf-8"));
-		beginMessage(GamingNetworkClientToServerListenerProtocol2.EMOTE_MESSAGE, 8 + 4 + bytes.length);
-		this.writeBuffer.putLong(sessionToken);
-		this.writeBuffer.putInt(bytes.length);
-		this.writeBuffer.put(bytes);
-		send();
+		send(LobbyClientToServerEnvelope.newBuilder().setEmoteMessage(
+				LobbyEmoteMessage.newBuilder().setSessionToken(sessionToken).setText(text)));
 	}
 
 	@Override
@@ -71,12 +74,8 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 		if (text.length() > GamingNetwork.MESSAGE_MAX_LENGTH) {
 			text = text.substring(0, GamingNetwork.MESSAGE_MAX_LENGTH);
 		}
-		final byte[] bytes = text.getBytes(Charset.forName("utf-8"));
-		beginMessage(GamingNetworkClientToServerListenerProtocol2.CHAT_MESSAGE, 8 + 4 + bytes.length);
-		this.writeBuffer.putLong(sessionToken);
-		this.writeBuffer.putInt(bytes.length);
-		this.writeBuffer.put(bytes);
-		send();
+		send(LobbyClientToServerEnvelope.newBuilder().setChatMessage(
+				LobbyChatMessage.newBuilder().setSessionToken(sessionToken).setText(text)));
 	}
 
 	@Override
@@ -84,23 +83,15 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 		if (username.length() > GamingNetwork.USERNAME_MAX_LENGTH) {
 			username = username.substring(0, GamingNetwork.USERNAME_MAX_LENGTH);
 		}
-		final byte[] usernameBytes = username.getBytes();
-		final int passwordHashUsedBytes = Math.min(passwordHash.length, GamingNetwork.PASSWORD_DATA_MAX_LENGTH);
-		beginMessage(GamingNetworkClientToServerListenerProtocol2.CREATE_ACCOUNT, 4 + usernameBytes.length + 4 + (passwordHashUsedBytes * 2));
-		this.writeBuffer.putInt(usernameBytes.length);
-		this.writeBuffer.put(usernameBytes);
-		this.writeBuffer.putInt(passwordHashUsedBytes);
-		for (int i = 0; i < passwordHashUsedBytes; i++) {
-			this.writeBuffer.putChar(passwordHash[i]);
-		}
-		send();
+		send(LobbyClientToServerEnvelope.newBuilder().setCreateAccount(LobbyCreateAccount.newBuilder()
+				.setUsername(username).setPasswordHash(LobbyValueCodec.hashToBytes(passwordHash))));
 	}
 
 	@Override
 	public void queryGamesList(final long sessionToken) {
-		beginMessage(GamingNetworkClientToServerListenerProtocol2.QUERY_GAMES_LIST, 8);
-		this.writeBuffer.putLong(sessionToken);
-		send();
+		send(LobbyClientToServerEnvelope.newBuilder().setQueryGamesList(
+				com.etheller.warsmash.networking.proto.lobby.LobbyQueryGamesList.newBuilder()
+						.setSessionToken(sessionToken)));
 	}
 
 	@Override
@@ -108,12 +99,8 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 		if (gameName.length() > GamingNetwork.CHANNEL_NAME_MAX_LENGTH) {
 			gameName = gameName.substring(0, GamingNetwork.CHANNEL_NAME_MAX_LENGTH);
 		}
-		final byte[] channelNameBytes = gameName.getBytes(Charset.forName("utf-8"));
-		beginMessage(GamingNetworkClientToServerListenerProtocol2.QUERY_GAME_INFO, 8 + 4 + channelNameBytes.length);
-		this.writeBuffer.putLong(sessionToken);
-		this.writeBuffer.putInt(channelNameBytes.length);
-		this.writeBuffer.put(channelNameBytes);
-		send();
+		send(LobbyClientToServerEnvelope.newBuilder().setQueryGameInfo(LobbyQueryGameInfo.newBuilder()
+				.setSessionToken(sessionToken).setGameName(gameName)));
 	}
 
 	@Override
@@ -121,96 +108,81 @@ public class GamingNetworkClientToServerWriter extends AbstractWriter implements
 		if (gameName.length() > GamingNetwork.CHANNEL_NAME_MAX_LENGTH) {
 			gameName = gameName.substring(0, GamingNetwork.CHANNEL_NAME_MAX_LENGTH);
 		}
-		final byte[] channelNameBytes = gameName.getBytes(Charset.forName("utf-8"));
-		beginMessage(GamingNetworkClientToServerListenerProtocol2.JOIN_GAME, 8 + 4 + channelNameBytes.length);
-		this.writeBuffer.putLong(sessionToken);
-		this.writeBuffer.putInt(channelNameBytes.length);
-		this.writeBuffer.put(channelNameBytes);
-		send();
+		send(LobbyClientToServerEnvelope.newBuilder()
+				.setJoinGame(LobbyJoinGame.newBuilder().setSessionToken(sessionToken).setGameName(gameName)));
 	}
 
 	@Override
 	public void createGame(final long sessionToken, String gameName, String mapName, final int totalSlots,
-			final LobbyGameSpeed gameSpeed, final HostedGameVisibility visibility, long mapChecksum) {
+			final LobbyGameSpeed gameSpeed, final HostedGameVisibility visibility, final long mapChecksum) {
 		if (gameName.length() > GamingNetwork.CHANNEL_NAME_MAX_LENGTH) {
 			gameName = gameName.substring(0, GamingNetwork.CHANNEL_NAME_MAX_LENGTH);
 		}
-		final byte[] channelNameBytes = gameName.getBytes(Charset.forName("utf-8"));
 		if (mapName.length() > GamingNetwork.MAP_NAME_MAX_LENGTH) {
 			mapName = mapName.substring(0, GamingNetwork.MAP_NAME_MAX_LENGTH);
 		}
-		final byte[] mapNameBytes = mapName.getBytes(Charset.forName("utf-8"));
-		beginMessage(GamingNetworkClientToServerListenerProtocol2.CREATE_GAME, 8 + 4 + channelNameBytes.length + 4 + mapNameBytes.length + 4 + 4 + 4 + 8);
-		this.writeBuffer.putLong(sessionToken);
-		this.writeBuffer.putInt(channelNameBytes.length);
-		this.writeBuffer.put(channelNameBytes);
-		this.writeBuffer.putInt(mapNameBytes.length);
-		this.writeBuffer.put(mapNameBytes);
-		this.writeBuffer.putInt(totalSlots);
-		this.writeBuffer.putInt(gameSpeed.ordinal());
-		this.writeBuffer.putInt(visibility.ordinal());
-		this.writeBuffer.putLong(mapChecksum);
-		send();
+		send(LobbyClientToServerEnvelope.newBuilder().setCreateGame(LobbyCreateGame.newBuilder()
+				.setSessionToken(sessionToken).setGameName(gameName).setMapName(mapName)
+				.setTotalSlots(totalSlots)
+				.setGameSpeed(com.etheller.warsmash.networking.proto.lobby.LobbyGameSpeed
+						.forNumber(gameSpeed.ordinal()))
+				.setVisibility(com.etheller.warsmash.networking.proto.lobby.HostedGameVisibility
+						.forNumber(visibility.ordinal()))
+				.setMapChecksum(mapChecksum)));
 	}
 
 	@Override
-	public void leaveGame(long sessionToken) {
-		beginMessage(GamingNetworkClientToServerListenerProtocol2.LEAVE_GAME, 8);
-		this.writeBuffer.putLong(sessionToken);
-		send();
+	public void leaveGame(final long sessionToken) {
+		send(LobbyClientToServerEnvelope.newBuilder().setLeaveGame(
+				com.etheller.warsmash.networking.proto.lobby.LobbyLeaveGame.newBuilder()
+						.setSessionToken(sessionToken)));
 	}
 
 	@Override
-	public void uploadMapData(long sessionToken, int sequenceNumber, ByteBuffer data) {
-		beginMessage(GamingNetworkClientToServerListenerProtocol2.UPLOAD_MAP_DATA, 8 + 4 + data.remaining());
-		this.writeBuffer.putLong(sessionToken);
-		this.writeBuffer.putInt(sequenceNumber);
-		this.writeBuffer.put(data);
-		send();
+	public void uploadMapData(final long sessionToken, final int sequenceNumber, final ByteBuffer data) {
+		send(LobbyClientToServerEnvelope.newBuilder().setUploadMapData(LobbyUploadMapData.newBuilder()
+				.setSessionToken(sessionToken).setSequenceNumber(sequenceNumber)
+				.setData(ByteString.copyFrom(data))));
 	}
 
 	@Override
-	public void mapDone(long sessionToken, int sequenceNumber) {
-		beginMessage(GamingNetworkClientToServerListenerProtocol2.UPLOAD_MAP_DATA_DONE, 8 + 4);
-		this.writeBuffer.putLong(sessionToken);
-		this.writeBuffer.putInt(sequenceNumber);
-		send();
+	public void mapDone(final long sessionToken, final int sequenceNumber) {
+		send(LobbyClientToServerEnvelope.newBuilder().setUploadMapDataDone(
+				LobbyUploadMapDataDone.newBuilder().setSessionToken(sessionToken)
+						.setSequenceNumber(sequenceNumber)));
 	}
 
 	@Override
-	public void requestMap(long sessionToken) {
-		beginMessage(GamingNetworkClientToServerListenerProtocol2.REQUEST_MAP, 8);
-		this.writeBuffer.putLong(sessionToken);
-		send();
+	public void requestMap(final long sessionToken) {
+		send(LobbyClientToServerEnvelope.newBuilder().setRequestMap(
+				com.etheller.warsmash.networking.proto.lobby.LobbyRequestMap.newBuilder()
+						.setSessionToken(sessionToken)));
 	}
 
 	@Override
-	public void gameLobbySetPlayerSlot(long sessionToken, int slot, LobbyPlayerType lobbyPlayerType) {
-		beginMessage(GamingNetworkClientToServerListenerProtocol2.GAME_LOBBY_SET_PLAYER_SLOT, 8 + 4 + 4);
-		this.writeBuffer.putLong(sessionToken);
-		this.writeBuffer.putInt(slot);
-		this.writeBuffer.putInt(lobbyPlayerType.ordinal());
-		send();
+	public void gameLobbySetPlayerSlot(final long sessionToken, final int slot,
+			final LobbyPlayerType lobbyPlayerType) {
+		send(LobbyClientToServerEnvelope.newBuilder().setGameLobbySetPlayerSlot(
+				LobbyGameLobbySetPlayerSlot.newBuilder().setSessionToken(sessionToken).setSlot(slot)
+						.setPlayerType(com.etheller.warsmash.networking.proto.lobby.LobbyPlayerType
+								.forNumber(lobbyPlayerType.ordinal()))));
 	}
 
 	@Override
-	public void gameLobbySetPlayerRace(long sessionToken, int slot, int raceItemIndex) {
-		beginMessage(GamingNetworkClientToServerListenerProtocol2.GAME_LOBBY_SET_PLAYER_RACE, 8 + 4 + 4);
-		this.writeBuffer.putLong(sessionToken);
-		this.writeBuffer.putInt(slot);
-		this.writeBuffer.putInt(raceItemIndex);
-		send();
+	public void gameLobbySetPlayerRace(final long sessionToken, final int slot, final int raceItemIndex) {
+		send(LobbyClientToServerEnvelope.newBuilder().setGameLobbySetPlayerRace(
+				LobbyClientGameLobbySetPlayerRace.newBuilder().setSessionToken(sessionToken).setSlot(slot)
+						.setRaceItemIndex(raceItemIndex)));
 	}
 
 	@Override
-	public void gameLobbyStartGame(long sessionToken) {
-		beginMessage(GamingNetworkClientToServerListenerProtocol2.GAME_LOBBY_START_GAME, 8);
-		this.writeBuffer.putLong(sessionToken);
-		send();
+	public void gameLobbyStartGame(final long sessionToken) {
+		send(LobbyClientToServerEnvelope.newBuilder().setGameLobbyStartGame(
+				LobbyGameLobbyStartGame.newBuilder().setSessionToken(sessionToken)));
 	}
 
 	@Override
 	public void disconnected() {
-		throw new UnsupportedOperationException();
+		this.channel.close();
 	}
 }

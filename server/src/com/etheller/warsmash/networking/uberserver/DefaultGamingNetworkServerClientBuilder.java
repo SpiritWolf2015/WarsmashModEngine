@@ -1,13 +1,7 @@
 package com.etheller.warsmash.networking.uberserver;
 
-import java.nio.ByteBuffer;
-
-import net.warsmash.nio.channels.WritableOutput;
-import net.warsmash.nio.channels.WritableSocketOutput;
+import io.netty.channel.Channel;
 import net.warsmash.uberserver.GamingNetworkClientToServerListener;
-import net.warsmash.uberserver.HostedGameVisibility;
-import net.warsmash.uberserver.LobbyGameSpeed;
-import net.warsmash.uberserver.LobbyPlayerType;
 
 public class DefaultGamingNetworkServerClientBuilder implements GamingNetworkServerClientBuilder {
 	final GamingNetworkServerBusinessLogicImpl businessLogicImpl;
@@ -17,8 +11,8 @@ public class DefaultGamingNetworkServerClientBuilder implements GamingNetworkSer
 	}
 
 	@Override
-	public GamingNetworkClientToServerListener createClient(final WritableSocketOutput output) {
-		final GamingNetworkServerToClientWriter writer = new GamingNetworkServerToClientWriter(output);
+	public GamingNetworkClientToServerListener createClient(final Channel channel) {
+		final GamingNetworkServerToClientWriter writer = new GamingNetworkServerToClientWriter(channel);
 		return new DefaultGamingNetworkServerClientBuilderAnon701(this, writer);
 	}
 

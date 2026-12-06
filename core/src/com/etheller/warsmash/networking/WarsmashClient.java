@@ -5,6 +5,7 @@ import org.apache.logging.log4j.Logger;
 
 import java.io.IOException;
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
 import java.net.UnknownHostException;
 import java.util.ArrayDeque;
 import java.util.HashMap;
@@ -17,12 +18,14 @@ import com.etheller.warsmash.util.WarsmashConstants;
 import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CPlayerUnitOrderExecutor;
 
-import net.warsmash.networking.udp.OrderedUdpClient;
+import com.etheller.warsmash.networking.transport.GameClientBootstrap;
+
+import io.netty.channel.Channel;
 
 public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 	static final Logger LOGGER = LogManager.getLogger(WarsmashClient.class);
 
-	private final OrderedUdpClient udpClient;
+	private final Channel channel;
 	final War3MapViewer game;
 	private final Map<Integer, CPlayerUnitOrderExecutor> indexToExecutor = new HashMap<>();
 	int latestCompletedTurn = -1;
@@ -33,9 +36,10 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 
 	public WarsmashClient(final InetAddress serverAddress, final int udpPort, final War3MapViewer game,
 			final long sessionToken, final IntIntMap serverSlotToMapSlot) throws UnknownHostException, IOException {
-		this.udpClient = new OrderedUdpClient(serverAddress, udpPort, new WarsmashClientParser(this));
+		this.channel = GameClientBootstrap.bind(this);
 		this.game = game;
-		this.writer = new WarsmashClientWriter(this.udpClient, sessionToken);
+		this.writer = new WarsmashClientWriter(this.channel, new InetSocketAddress(serverAddress, udpPort),
+				sessionToken);
 		this.serverSlotToMapSlot = serverSlotToMapSlot;
 	}
 
@@ -50,7 +54,7 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 	}
 
 	public void startThread() {
-		new Thread(this.udpClient).start();
+		// Netty EventLoop 在构造期间绑定通道时已经启动，不再需要额外的接收线程。
 	}
 
 	@Override

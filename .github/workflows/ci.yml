@@ -20,7 +20,7 @@ jobs:
           python-version: '3.12'
       - name: Install OpenSpec CLI
         run: npm install -g @fission-ai/openspec@2.3.0
-      - name: Run repository checks
+      - name: Run repository checks (including .proto)
         run: python tools/check_all.py
       - name: Validate OpenSpec artifacts
         run: openspec validate --all --strict --no-interactive
@@ -38,7 +38,7 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: gradle
-      - name: Build
+      - name: Build and run Protobuf compatibility tests
         run: ./gradlew build
 
   verify-windows:

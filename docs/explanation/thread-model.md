@@ -1,21 +1,21 @@
 ---
 title: 线程模型
-last_updated: 2026-12-04
+last_updated: 2026-12-06
 status: complete
 ---
 
 # 线程模型
 
-项目采用**单线程状态 + 网络线程 I/O + `postRunnable` 回投**的 Actor 式模型：所有游戏状态只在渲染线程访问，网络线程只做 I/O 和回调分发，实际状态变更通过 `Gdx.app.postRunnable()` 回投到渲染线程。
+项目采用**单线程状态 + Netty EventLoop I/O + `postRunnable` 回投**的 Actor 式模型：所有游戏状态只在渲染线程访问，EventLoop 线程只做 I/O、Protobuf 编解码与回调分发，实际状态变更通过 `Gdx.app.postRunnable()` 回投到渲染线程。v0.0.3 起自研的 `new Thread` / `select()` 循环被 `NioEventLoopGroup` 取代，但 `postRunnable` 的分布与迁移前一致（42 处 / 6 个文件）。
 
 ## 一、运行时线程清单
 
 | 线程 | 创建位置 | 职责 | 模式 |
 |---|---|---|---|
 | LWJGL 主循环 | `LwjglApplication.java:133` | 渲染、游戏循环、UI、模拟、JASS、消费 runnable 队列 | 平台线程，全程 |
-| UDP 对局接收（客户端） | `WarsmashClient.java:48` | 阻塞 `receive()` → 解析 → 回调 | 平台线程，联网期间 |
-| UDP 对局接收（服务端） | `WarsmashServer.java:47` | `Selector` 单线程事件循环 | 平台线程，server 进程 |
-| TCP 大厅网络 | `GamingNetworkConnectionImpl.java:55` | `select(100)` 轮询 → listener 回调 | 平台线程，登录期间 |
+| UDP 对局（客户端） | `GameClientBootstrap` / `NioEventLoopGroup` | `NioDatagramChannel` 上跑有序层 handler、Protobuf 解码与回调分发 | EventLoop 线程，联网期间 |
+| UDP 对局（服务端） | `GameServerBootstrap` / `NioEventLoopGroup` | 有序层交付、envelope 分发、回合 barrier 推进 | EventLoop 线程，server 进程 |
+| TCP 大厅网络 | `LobbyClientPipeline` / `LobbyServerPipeline` | `LengthFieldBasedFrameDecoder` + Protobuf codec + listener 回调 | EventLoop 线程，登录期间 |
 | AWT EDT | 编辑器独立程序 | Swing UI | 独立进程 |
 
 测试 main 中的线程不计入运行时。
@@ -31,13 +31,13 @@ flowchart LR
         Q["runnables 队列"]
     end
 
-    subgraph NetThreads["网络线程"]
-        U["UDP 对局接收 (客户端)"]
-        L["TCP 大厅轮询"]
+    subgraph NetThreads["Netty EventLoop 线程"]
+        U["UDP 对局 (客户端): 有序层 + codec"]
+        L["TCP 大厅: framing + codec"]
     end
 
     subgraph ServerProcess["server 进程"]
-        S["UDP 单线程事件循环"]
+        S["UDP EventLoop: 有序层 + barrier"]
     end
 
     H["uberserver 大厅服务器"]
@@ -111,16 +111,16 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant NT as 大厅网络线程
-    participant Sel as SelectableChannelOpener
+    participant NT as 大厅 EventLoop
+    participant P as LobbyClientPipeline
     participant L as MenuUI listener
     participant Q as runnables 队列
     participant R as 渲染线程
 
-    loop 每 100ms
-        NT->>Sel: select(100)
-        Sel-->>NT: selected keys
-        NT->>L: KeyAttachment.selected() → listener 回调
+    loop 每次入站消息
+        NT->>P: LengthFieldBasedFrameDecoder → LobbyFrameDecoder
+        P-->>NT: LobbyServerToClientEnvelope
+        NT->>L: LobbyClientHandler 分发回调
         L->>Q: Gdx.app.postRunnable()
         Q-->>R: 下一帧 executeRunnables()
         R->>R: 更新 UI / 菜单状态
@@ -142,22 +142,21 @@ flowchart TD
     H -->|"否"| J["停止, 等待下一回合"]
 ```
 
-### 2.7 TCP 写缓冲的跨线程共享
+### 2.7 出站 codec pipeline
 
 ```mermaid
 flowchart LR
     subgraph Caller["调用线程 (渲染线程)"]
-        W["写入 writeBuffer"]
+        W["构造不可变 Protobuf envelope"]
     end
 
-    subgraph Net["网络线程"]
-        F["selected(): flip + channel.write"]
+    subgraph Net["EventLoop 线程"]
+        F["GameFrameEncoder: length 前缀 + 字节"]
+        G["channel.writeAndFlush"]
     end
 
-    B[("writeBuffer")]
-
-    W -->|"synchronized writeBufferLock"| B
-    B -->|"synchronized writeBufferLock"| F
+    W -->|"writeAndFlush(envelope)"| F
+    F --> G
 ```
 
 ### 2.8 数据竞争风险点
@@ -186,25 +185,25 @@ sequenceDiagram
 - `WarsmashClient` 的 9 个 `ServerToClientListener` 回调**全部**用 postRunnable
 - `MenuUI` 的大厅回调（`disconnected`、`loginOk`、`loginFailed` 等数十个）**全部**用 postRunnable
 
-因此 `WarsmashClientWriter` 的共享 `ByteBuffer` 实际上只在渲染线程使用，不需要额外同步。这与锁步机制直接衔接：回合完成上报在渲染线程发出，订单下发通过网络线程回投，见 [帧同步实现](lockstep-simulation.md)。
+因此 writer 构造 Protobuf envelope 后由 EventLoop 写出，不再有跨线程共享的 `ByteBuffer` 写缓冲。这与锁步机制直接衔接：回合完成上报在渲染线程发出，订单下发通过 EventLoop 回投，见 [帧同步实现](lockstep-simulation.md)。
 
 ## 四、各子系统细节
 
 ### UDP 对局
 
-- 客户端 `UdpClient` 阻塞 `DatagramChannel.receive()`
-- 服务端 `UdpServer` 用 `Selector` 非阻塞单线程处理所有客户端，回合 barrier 也在这个线程推进
-- 可靠有序 UDP 层见 [帧同步实现](lockstep-simulation.md#传输层可靠有序-udp)
+- 客户端与服务端都由 `NioDatagramChannel` + `NioEventLoopGroup` 驱动，不再 `new Thread` 或自写 `select()` 循环
+- `OrderedGameDatagramHandler` 负责序号、缺口重传请求与按序交付；`GameDatagramDecoder` 解析 length-prefixed envelope；`WarsmashClientParser` / `WarsmashServerParser` 分发到 listener
+- 服务端回合 barrier 仍在同一 EventLoop 线程推进，可靠有序 UDP 层语义见 [帧同步实现](lockstep-simulation.md#传输层可靠有序-udp)
 
 ### TCP 大厅
 
-- `GamingNetworkConnectionImpl` 的线程执行 `selectableChannelOpener.select(100)`
-- `SelectableChannelOpener.select()`（`:109-130`）用 `selector.select(timeout)` 阻塞并同步触发 `KeyAttachment.selected()`
-- listener 回调在网络线程，因此 `MenuUI` 一律 postRunnable
+- 客户端 `LobbyClientPipeline` 与服务端 `LobbyServerPipeline` 装配 `LengthFieldBasedFrameDecoder`、`LobbyFrameDecoder`、分发 handler 与 `GameFrameEncoder`
+- `channelInactive` 触发 `disconnected()`，大厅 listener 回调在 EventLoop 线程，因此 `MenuUI` 一律 postRunnable
+- 不再有 `SelectableChannelOpener` / `KeyAttachment` / 手写 `writeBufferLock`
 
-### TCP 写缓冲
+### 出站编码
 
-`TCPClientKeyAttachment.java:85` 用 `synchronized(writeBufferLock)` 保护写缓冲——写入来自调用线程，flush 在网络线程的 `selected()` 中，这是真正的跨线程共享点。
+出站由 codec pipeline 完成：对局走 `OrderedGameDatagramHandler` 加序号头并封装 `DatagramPacket`，大厅走 `GameFrameEncoder` 写 4 字节 length 前缀 + Protobuf 字节。writer 只在调用线程构造不可变的 envelope 对象。
 
 ### 大厅服务器
 
@@ -216,7 +215,6 @@ sequenceDiagram
 |---|---|---|
 | `synchronized(runnables)` | `LwjglApplication:299,396` | postRunnable 队列 |
 | `synchronized(lifecycleListeners)` | `LwjglApplication:184,195` 等 | 生命周期回调 |
-| `synchronized(writeBufferLock)` | `TCPClientKeyAttachment:85,137` | TCP 写缓冲 |
 | `synchronized(users)` | `InRAMUserManager:63` | 大厅用户表 |
 | `synchronized` | CASC `Storage` / `VirtualFileSystem` | 资源加载 |
 | `AtomicInteger` | `CCollisionProjectile` / `CPsuedoProjectile` | 局部计数，非跨线程同步 |
@@ -227,17 +225,17 @@ sequenceDiagram
 
 - `latestCompletedTurn`、`latestLocallyRequestedTurn`、`queuedMessages`、`indexToExecutor` 都通过 postRunnable 在渲染线程读写
 - writer 单线程使用
-- 服务端状态在单个 UDP 线程
+- 服务端状态在单个 EventLoop 线程
 
-**潜在隐患**：`WarsmashClient.getExecutor(playerIndex)`（`:37-45`）在 `issue*` 回调**开头**执行，即在网络线程访问 `indexToExecutor` HashMap 和 `serverSlotToMapSlot`；而其他访问发生在 postRunnable 的渲染线程执行体中。虽然只有一个 UDP 线程降低了实际冲突概率，但这是跨线程无同步访问可变 HashMap，理论上存在竞争风险，见 2.8 节图示。
+**潜在隐患**：`WarsmashClient.getExecutor(playerIndex)` 在 `issue*` 回调**开头**执行，即在 EventLoop 线程访问 `indexToExecutor` HashMap 和 `serverSlotToMapSlot`；而其他访问发生在 postRunnable 的渲染线程执行体中。虽然只有一个 EventLoop 线程降低了实际冲突概率，但这是跨线程无同步访问可变 HashMap，理论上存在竞争风险，见 2.8 节图示。
 
 ## 七、设计评价
 
 **优点**：单线程状态模型简单，避免大量锁；与锁步确定性天然契合；postRunnable 是成熟 UI 线程模式。
 
-**缺点**：每个连接一个平台线程，扩展性有限；网络线程承担解析与回调分发，渲染线程队列可能积压；少量同步点缺乏明确文档；`getExecutor` 的跨线程 HashMap 访问是隐患。
+**缺点**：EventLoop 线程仍承担解码与回调分发，渲染线程队列可能积压；`getExecutor` 的跨线程 HashMap 访问是隐患；协议版本与消息契约需额外维护 `.proto` 与基线。
 
-这也解释了 [JDK 25 迁移与虚拟线程评估](../development/jdk25-migration.md) 的结论：唯一适合替换为虚拟线程的是 UDP 客户端那个阻塞接收线程，其余线程要么是单线程事件循环（无收益），要么绝对不能动（渲染主循环）。
+Netty 是异步非阻塞 EventLoop，迁移后"每连接阻塞线程"消失，[JDK 25 迁移与虚拟线程评估](../development/jdk25-migration.md) 中唯一适合虚拟线程的 UDP 接收线程也不复存在，虚拟线程无适用场景。渲染主循环仍绝对不能动。
 
 ## See also
 

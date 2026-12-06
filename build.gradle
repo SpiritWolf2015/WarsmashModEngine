@@ -1,14 +1,17 @@
 buildscript {
     repositories {
         mavenLocal()
-		flatDir {
-			dirs "$rootProject.projectDir/jars"
-		}
+                flatDir {
+                        dirs "$rootProject.projectDir/jars"
+                }
         mavenCentral()
         gradlePluginPortal()
         maven { url = "https://oss.sonatype.org/content/repositories/snapshots/" }
         maven { url = "https://maven.nikr.net/" }
         google()
+    }
+    dependencies {
+        classpath "com.google.protobuf:protobuf-gradle-plugin:0.10.1"
     }
 }
 
@@ -23,6 +26,8 @@ allprojects {
         antlrVersion = '4.7'
         xstreamVersion = '1.4.19'
         log4j2Version = '2.26.1'
+        nettyVersion = '4.2.21.Final'
+        protobufVersion = '4.36.2'
     }
 
     repositories {
@@ -82,10 +87,22 @@ project(":core") {
 
 project(":shared") {
     apply plugin: "java-library"
+    apply plugin: "com.google.protobuf"
+
+    protobuf {
+        protoc {
+            artifact = "com.google.protobuf:protoc:$protobufVersion"
+        }
+    }
+
+    sourceSets.main.proto.srcDirs = ["proto/"]
 
     dependencies {
         api "org.apache.logging.log4j:log4j-api:$log4j2Version"
         runtimeOnly "org.apache.logging.log4j:log4j-core:$log4j2Version"
+        api "io.netty:netty-codec-base:$nettyVersion"
+        api "io.netty:netty-transport:$nettyVersion"
+        api "com.google.protobuf:protobuf-java:$protobufVersion"
     }
 }
 

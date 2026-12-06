@@ -5,25 +5,29 @@ import org.apache.logging.log4j.Logger;
 
 import java.io.IOException;
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
 
-import net.warsmash.networking.udp.OrderedUdpClient;
+import com.etheller.warsmash.networking.transport.GameClientBootstrap;
+
+import io.netty.channel.Channel;
 import net.warsmash.uberserver.GamingNetwork;
 
 public class WarsmashClientTestingUtility implements ServerToClientListener {
 	private static final Logger LOGGER = LogManager.getLogger(WarsmashClientTestingUtility.class);
 
-	private final OrderedUdpClient udpClient;
+	private final Channel channel;
 	private final WarsmashClientWriter writer;
 	private int myTurn = -1;
 
 	public WarsmashClientTestingUtility(final InetAddress serverHost, final int udpSingleGamePort,
 			final long sessionToken) throws IOException {
-		udpClient = new OrderedUdpClient(serverHost, udpSingleGamePort, new WarsmashClientParser(this));
-		writer = new WarsmashClientWriter(udpClient, sessionToken);
+		this.channel = GameClientBootstrap.bind(this);
+		this.writer = new WarsmashClientWriter(this.channel, new InetSocketAddress(serverHost, udpSingleGamePort),
+				sessionToken);
 	}
 
 	public void startThread() {
-		new Thread(this.udpClient).start();
+		// Netty EventLoop 在构造期间绑定通道时已经启动。
 	}
 
 	public WarsmashClientWriter getWriter() {

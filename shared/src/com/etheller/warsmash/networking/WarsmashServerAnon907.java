@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 import java.util.Set;
-import net.warsmash.networking.udp.OrderedUdpServer;
 import net.warsmash.uberserver.GamingNetwork;
 
 public class WarsmashServerAnon907 implements Runnable {

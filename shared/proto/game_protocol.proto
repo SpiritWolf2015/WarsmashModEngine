@@ -1,0 +1,195 @@
+syntax = "proto3";
+
+package warsmash.game;
+
+option java_package = "com.etheller.warsmash.networking.proto";
+option java_outer_classname = "GameProtocol";
+option java_multiple_files = true;
+
+// The oneof field numbers mirror the legacy ClientToServerProtocol /
+// ServerToClientProtocol message type constants, so the wire contract can be
+// audited against docs/reference/network-protocol.md.
+// 12 to 19 are reserved for future message types; 20 carries the handshake.
+
+message ClientToServerEnvelope {
+  reserved 12 to 19;
+  int32 protocol_version = 20;
+
+  oneof payload {
+    ClientIssueTargetOrder issue_target_order = 1;
+    ClientIssuePointOrder issue_point_order = 2;
+    ClientIssueDropItemOrder issue_drop_item_order = 3;
+    ClientIssueImmediateOrder issue_immediate_order = 4;
+    ClientUnitCancelTraining unit_cancel_training = 5;
+    ClientFinishedTurn finished_turn = 6;
+    ClientJoinGame join_game = 7;
+    ClientFramesSkipped frames_skipped = 8;
+    ClientIssueDropItemOnTargetOrder issue_drop_item_on_target_order = 9;
+    ClientIssueGuiPlayerEvent issue_gui_player_event = 10;
+  }
+}
+
+message ServerToClientEnvelope {
+  reserved 12 to 19;
+  int32 protocol_version = 20;
+
+  oneof payload {
+    ServerIssueTargetOrder issue_target_order = 1;
+    ServerIssuePointOrder issue_point_order = 2;
+    ServerIssueDropItemOrder issue_drop_item_order = 3;
+    ServerIssueImmediateOrder issue_immediate_order = 4;
+    ServerUnitCancelTraining unit_cancel_training = 5;
+    ServerFinishedTurn finished_turn = 6;
+    ServerAcceptJoin accept_join = 7;
+    ServerStartGame start_game = 8;
+    ServerHeartbeat heartbeat = 9;
+    ServerIssueDropItemOnTargetOrder issue_drop_item_on_target_order = 10;
+    ServerIssueGuiPlayerEvent issue_gui_player_event = 11;
+  }
+}
+
+message ClientIssueTargetOrder {
+  int64 session_token = 1;
+  int32 unit_handle_id = 2;
+  int32 ability_handle_id = 3;
+  int32 order_id = 4;
+  int32 target_handle_id = 5;
+  bool queue = 6;
+}
+
+message ClientIssuePointOrder {
+  int64 session_token = 1;
+  int32 unit_handle_id = 2;
+  int32 ability_handle_id = 3;
+  int32 order_id = 4;
+  float x = 5;
+  float y = 6;
+  bool queue = 7;
+}
+
+message ClientIssueDropItemOrder {
+  int64 session_token = 1;
+  int32 unit_handle_id = 2;
+  int32 ability_handle_id = 3;
+  int32 order_id = 4;
+  int32 target_handle_id = 5;
+  float x = 6;
+  float y = 7;
+  bool queue = 8;
+}
+
+message ClientIssueImmediateOrder {
+  int64 session_token = 1;
+  int32 unit_handle_id = 2;
+  int32 ability_handle_id = 3;
+  int32 order_id = 4;
+  bool queue = 5;
+}
+
+message ClientUnitCancelTraining {
+  int64 session_token = 1;
+  int32 unit_handle_id = 2;
+  int32 cancel_index = 3;
+}
+
+message ClientFinishedTurn {
+  int64 session_token = 1;
+  int32 game_turn_tick = 2;
+}
+
+message ClientJoinGame {
+  int64 session_token = 1;
+}
+
+message ClientFramesSkipped {
+  int64 session_token = 1;
+  int32 skipped_count = 2;
+}
+
+message ClientIssueDropItemOnTargetOrder {
+  int64 session_token = 1;
+  int32 unit_handle_id = 2;
+  int32 ability_handle_id = 3;
+  int32 order_id = 4;
+  int32 target_handle_id = 5;
+  int32 target_hero_handle_id = 6;
+  bool queue = 7;
+}
+
+message ClientIssueGuiPlayerEvent {
+  int64 session_token = 1;
+  int32 event_id = 2;
+}
+
+message ServerIssueTargetOrder {
+  int32 player_index = 1;
+  int32 unit_handle_id = 2;
+  int32 ability_handle_id = 3;
+  int32 order_id = 4;
+  int32 target_handle_id = 5;
+  bool queue = 6;
+}
+
+message ServerIssuePointOrder {
+  int32 player_index = 1;
+  int32 unit_handle_id = 2;
+  int32 ability_handle_id = 3;
+  int32 order_id = 4;
+  float x = 5;
+  float y = 6;
+  bool queue = 7;
+}
+
+message ServerIssueDropItemOrder {
+  int32 player_index = 1;
+  int32 unit_handle_id = 2;
+  int32 ability_handle_id = 3;
+  int32 order_id = 4;
+  int32 target_handle_id = 5;
+  float x = 6;
+  float y = 7;
+  bool queue = 8;
+}
+
+message ServerIssueImmediateOrder {
+  int32 player_index = 1;
+  int32 unit_handle_id = 2;
+  int32 ability_handle_id = 3;
+  int32 order_id = 4;
+  bool queue = 5;
+}
+
+message ServerUnitCancelTraining {
+  int32 player_index = 1;
+  int32 unit_handle_id = 2;
+  int32 cancel_index = 3;
+}
+
+message ServerFinishedTurn {
+  int32 game_turn_tick = 1;
+}
+
+message ServerAcceptJoin {
+  int32 player_index = 1;
+}
+
+message ServerStartGame {
+}
+
+message ServerHeartbeat {
+}
+
+message ServerIssueDropItemOnTargetOrder {
+  int32 player_index = 1;
+  int32 unit_handle_id = 2;
+  int32 ability_handle_id = 3;
+  int32 order_id = 4;
+  int32 target_handle_id = 5;
+  int32 target_hero_handle_id = 6;
+  bool queue = 7;
+}
+
+message ServerIssueGuiPlayerEvent {
+  int32 player_index = 1;
+  int32 event_id = 2;
+}

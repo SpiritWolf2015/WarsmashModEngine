@@ -1,0 +1,272 @@
+syntax = "proto3";
+
+package warsmash.lobby;
+
+import "lobby_common.proto";
+
+option java_package = "com.etheller.warsmash.networking.proto.lobby";
+option java_outer_classname = "LobbyProtocol";
+option java_multiple_files = true;
+
+// The oneof field numbers mirror the legacy
+// GamingNetworkClientToServerListenerProtocol2 /
+// GamingNetworkServerToClientListenerProtocol2 message type constants.
+
+message LobbyClientToServerEnvelope {
+  reserved 17 to 20;
+  reserved 22 to 39;
+  int32 protocol_version = 40;
+
+  oneof payload {
+    LobbyHandshake handshake = 1;
+    LobbyCreateAccount create_account = 2;
+    LobbyLogin login = 3;
+    LobbyJoinChannel join_channel = 4;
+    LobbyChatMessage chat_message = 5;
+    LobbyEmoteMessage emote_message = 6;
+    LobbyQueryGamesList query_games_list = 7;
+    LobbyQueryGameInfo query_game_info = 8;
+    LobbyJoinGame join_game = 9;
+    LobbyCreateGame create_game = 10;
+    LobbyLeaveGame leave_game = 11;
+    LobbyUploadMapData upload_map_data = 12;
+    LobbyUploadMapDataDone upload_map_data_done = 13;
+    LobbyRequestMap request_map = 14;
+    LobbyGameLobbySetPlayerSlot game_lobby_set_player_slot = 15;
+    LobbyClientGameLobbySetPlayerRace game_lobby_set_player_race = 16;
+    LobbyGameLobbyStartGame game_lobby_start_game = 21;
+  }
+}
+
+message LobbyServerToClientEnvelope {
+  reserved 26 to 29;
+  reserved 31 to 39;
+  int32 protocol_version = 40;
+
+  oneof payload {
+    LobbyHandshakeAccepted handshake_accepted = 1;
+    LobbyHandshakeDenied handshake_denied = 2;
+    LobbyAccountCreationOk account_creation_ok = 3;
+    LobbyAccountCreationFailed account_creation_failed = 4;
+    LobbyLoginOk login_ok = 5;
+    LobbyLoginFailed login_failed = 6;
+    LobbyJoinedChannel joined_channel = 7;
+    LobbyBadSession bad_session = 8;
+    LobbyChannelMessage channel_message = 9;
+    LobbyChannelEmote channel_emote = 10;
+    LobbyBeginGamesList begin_games_list = 11;
+    LobbyGamesListItem games_list_item = 12;
+    LobbyEndGamesList end_games_list = 13;
+    LobbyJoinedGame joined_game = 14;
+    LobbyJoinGameFailed join_game_failed = 15;
+    LobbyGameCreationOk game_creation_ok = 16;
+    LobbyGameCreationFailed game_creation_failed = 17;
+    LobbyChannelServerMessage channel_server_message = 18;
+    LobbyBeginSendMap begin_send_map = 19;
+    LobbySendMapData send_map_data = 20;
+    LobbyEndSendMap end_send_map = 21;
+    LobbyServerErrorMessage server_error_message = 22;
+    LobbyGameLobbySetPlayer game_lobby_set_player = 23;
+    LobbyGameLobbySetPlayerType game_lobby_set_player_type = 24;
+    LobbyGameLobbySetPlayerRace game_lobby_set_player_race = 25;
+    LobbyGameLobbyStartGameNotice game_lobby_start_game = 30;
+  }
+}
+
+message LobbyHandshake {
+  int32 game_id = 1;
+  int32 version = 2;
+}
+
+message LobbyCreateAccount {
+  string username = 1;
+  bytes password_hash = 2;
+}
+
+message LobbyLogin {
+  string username = 1;
+  bytes password_hash = 2;
+}
+
+message LobbyJoinChannel {
+  int64 session_token = 1;
+  string channel_name = 2;
+}
+
+message LobbyChatMessage {
+  int64 session_token = 1;
+  string text = 2;
+}
+
+message LobbyEmoteMessage {
+  int64 session_token = 1;
+  string text = 2;
+}
+
+message LobbyQueryGamesList {
+  int64 session_token = 1;
+}
+
+message LobbyQueryGameInfo {
+  int64 session_token = 1;
+  string game_name = 2;
+}
+
+message LobbyJoinGame {
+  int64 session_token = 1;
+  string game_name = 2;
+}
+
+message LobbyCreateGame {
+  int64 session_token = 1;
+  string game_name = 2;
+  string map_name = 3;
+  int32 total_slots = 4;
+  LobbyGameSpeed game_speed = 5;
+  HostedGameVisibility visibility = 6;
+  int64 map_checksum = 7;
+}
+
+message LobbyLeaveGame {
+  int64 session_token = 1;
+}
+
+message LobbyUploadMapData {
+  int64 session_token = 1;
+  int32 sequence_number = 2;
+  bytes data = 3;
+}
+
+message LobbyUploadMapDataDone {
+  int64 session_token = 1;
+  int32 sequence_number = 2;
+}
+
+message LobbyRequestMap {
+  int64 session_token = 1;
+}
+
+message LobbyGameLobbySetPlayerSlot {
+  int64 session_token = 1;
+  int32 slot = 2;
+  LobbyPlayerType player_type = 3;
+}
+
+message LobbyClientGameLobbySetPlayerRace {
+  int64 session_token = 1;
+  int32 slot = 2;
+  int32 race_item_index = 3;
+}
+
+message LobbyGameLobbyStartGame {
+  int64 session_token = 1;
+}
+
+message LobbyHandshakeAccepted {
+}
+
+message LobbyHandshakeDenied {
+  HandshakeDeniedReason reason = 1;
+}
+
+message LobbyAccountCreationOk {
+}
+
+message LobbyAccountCreationFailed {
+  AccountCreationFailureReason reason = 1;
+}
+
+message LobbyLoginOk {
+  int64 session_token = 1;
+  string welcome_message = 2;
+}
+
+message LobbyLoginFailed {
+  LoginFailureReason reason = 1;
+}
+
+message LobbyJoinedChannel {
+  string channel_name = 1;
+}
+
+message LobbyBadSession {
+}
+
+message LobbyChannelMessage {
+  string user_name = 1;
+  string message = 2;
+}
+
+message LobbyChannelEmote {
+  string user_name = 1;
+  string message = 2;
+}
+
+message LobbyBeginGamesList {
+}
+
+message LobbyGamesListItem {
+  GamesListItem item = 1;
+}
+
+message LobbyEndGamesList {
+}
+
+message LobbyJoinedGame {
+  string game_name = 1;
+  string map_name = 2;
+  int64 map_checksum = 3;
+}
+
+message LobbyJoinGameFailed {
+  JoinGameFailureReason reason = 1;
+}
+
+message LobbyGameCreationOk {
+}
+
+message LobbyGameCreationFailed {
+  GameCreationFailureReason reason = 1;
+}
+
+message LobbyChannelServerMessage {
+  string user_name = 1;
+  ChannelServerMessageType message_type = 2;
+}
+
+message LobbyBeginSendMap {
+}
+
+message LobbySendMapData {
+  int32 sequence_number = 1;
+  bytes data = 2;
+}
+
+message LobbyEndSendMap {
+  int32 sequence_number = 1;
+}
+
+message LobbyServerErrorMessage {
+  ServerErrorMessageType message_type = 1;
+}
+
+message LobbyGameLobbySetPlayer {
+  int32 slot = 1;
+  string user_name = 2;
+}
+
+message LobbyGameLobbySetPlayerType {
+  int32 slot = 1;
+  LobbyPlayerType player_type = 2;
+}
+
+message LobbyGameLobbySetPlayerRace {
+  int32 slot = 1;
+  int32 race_item_index = 2;
+}
+
+message LobbyGameLobbyStartGameNotice {
+  bytes host_ip_address = 1;
+  int32 host_udp_port = 2;
+  int32 your_server_player_slot = 3;
+}

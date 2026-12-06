@@ -1,0 +1,1023 @@
+{
+  "shared/proto/game_protocol.proto|ClientFinishedTurn": {
+    "game_turn_tick": {
+      "number": 2,
+      "type": "int32"
+    },
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    }
+  },
+  "shared/proto/game_protocol.proto|ClientFramesSkipped": {
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    },
+    "skipped_count": {
+      "number": 2,
+      "type": "int32"
+    }
+  },
+  "shared/proto/game_protocol.proto|ClientIssueDropItemOnTargetOrder": {
+    "ability_handle_id": {
+      "number": 3,
+      "type": "int32"
+    },
+    "order_id": {
+      "number": 4,
+      "type": "int32"
+    },
+    "queue": {
+      "number": 7,
+      "type": "bool"
+    },
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    },
+    "target_handle_id": {
+      "number": 5,
+      "type": "int32"
+    },
+    "target_hero_handle_id": {
+      "number": 6,
+      "type": "int32"
+    },
+    "unit_handle_id": {
+      "number": 2,
+      "type": "int32"
+    }
+  },
+  "shared/proto/game_protocol.proto|ClientIssueDropItemOrder": {
+    "ability_handle_id": {
+      "number": 3,
+      "type": "int32"
+    },
+    "order_id": {
+      "number": 4,
+      "type": "int32"
+    },
+    "queue": {
+      "number": 8,
+      "type": "bool"
+    },
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    },
+    "target_handle_id": {
+      "number": 5,
+      "type": "int32"
+    },
+    "unit_handle_id": {
+      "number": 2,
+      "type": "int32"
+    },
+    "x": {
+      "number": 6,
+      "type": "float"
+    },
+    "y": {
+      "number": 7,
+      "type": "float"
+    }
+  },
+  "shared/proto/game_protocol.proto|ClientIssueGuiPlayerEvent": {
+    "event_id": {
+      "number": 2,
+      "type": "int32"
+    },
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    }
+  },
+  "shared/proto/game_protocol.proto|ClientIssueImmediateOrder": {
+    "ability_handle_id": {
+      "number": 3,
+      "type": "int32"
+    },
+    "order_id": {
+      "number": 4,
+      "type": "int32"
+    },
+    "queue": {
+      "number": 5,
+      "type": "bool"
+    },
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    },
+    "unit_handle_id": {
+      "number": 2,
+      "type": "int32"
+    }
+  },
+  "shared/proto/game_protocol.proto|ClientIssuePointOrder": {
+    "ability_handle_id": {
+      "number": 3,
+      "type": "int32"
+    },
+    "order_id": {
+      "number": 4,
+      "type": "int32"
+    },
+    "queue": {
+      "number": 7,
+      "type": "bool"
+    },
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    },
+    "unit_handle_id": {
+      "number": 2,
+      "type": "int32"
+    },
+    "x": {
+      "number": 5,
+      "type": "float"
+    },
+    "y": {
+      "number": 6,
+      "type": "float"
+    }
+  },
+  "shared/proto/game_protocol.proto|ClientIssueTargetOrder": {
+    "ability_handle_id": {
+      "number": 3,
+      "type": "int32"
+    },
+    "order_id": {
+      "number": 4,
+      "type": "int32"
+    },
+    "queue": {
+      "number": 6,
+      "type": "bool"
+    },
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    },
+    "target_handle_id": {
+      "number": 5,
+      "type": "int32"
+    },
+    "unit_handle_id": {
+      "number": 2,
+      "type": "int32"
+    }
+  },
+  "shared/proto/game_protocol.proto|ClientJoinGame": {
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    }
+  },
+  "shared/proto/game_protocol.proto|ClientToServerEnvelope": {
+    "finished_turn": {
+      "number": 6,
+      "type": "ClientFinishedTurn"
+    },
+    "frames_skipped": {
+      "number": 8,
+      "type": "ClientFramesSkipped"
+    },
+    "issue_drop_item_on_target_order": {
+      "number": 9,
+      "type": "ClientIssueDropItemOnTargetOrder"
+    },
+    "issue_drop_item_order": {
+      "number": 3,
+      "type": "ClientIssueDropItemOrder"
+    },
+    "issue_gui_player_event": {
+      "number": 10,
+      "type": "ClientIssueGuiPlayerEvent"
+    },
+    "issue_immediate_order": {
+      "number": 4,
+      "type": "ClientIssueImmediateOrder"
+    },
+    "issue_point_order": {
+      "number": 2,
+      "type": "ClientIssuePointOrder"
+    },
+    "issue_target_order": {
+      "number": 1,
+      "type": "ClientIssueTargetOrder"
+    },
+    "join_game": {
+      "number": 7,
+      "type": "ClientJoinGame"
+    },
+    "protocol_version": {
+      "number": 20,
+      "type": "int32"
+    },
+    "unit_cancel_training": {
+      "number": 5,
+      "type": "ClientUnitCancelTraining"
+    }
+  },
+  "shared/proto/game_protocol.proto|ClientUnitCancelTraining": {
+    "cancel_index": {
+      "number": 3,
+      "type": "int32"
+    },
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    },
+    "unit_handle_id": {
+      "number": 2,
+      "type": "int32"
+    }
+  },
+  "shared/proto/game_protocol.proto|ServerAcceptJoin": {
+    "player_index": {
+      "number": 1,
+      "type": "int32"
+    }
+  },
+  "shared/proto/game_protocol.proto|ServerFinishedTurn": {
+    "game_turn_tick": {
+      "number": 1,
+      "type": "int32"
+    }
+  },
+  "shared/proto/game_protocol.proto|ServerHeartbeat": {},
+  "shared/proto/game_protocol.proto|ServerIssueDropItemOnTargetOrder": {
+    "ability_handle_id": {
+      "number": 3,
+      "type": "int32"
+    },
+    "order_id": {
+      "number": 4,
+      "type": "int32"
+    },
+    "player_index": {
+      "number": 1,
+      "type": "int32"
+    },
+    "queue": {
+      "number": 7,
+      "type": "bool"
+    },
+    "target_handle_id": {
+      "number": 5,
+      "type": "int32"
+    },
+    "target_hero_handle_id": {
+      "number": 6,
+      "type": "int32"
+    },
+    "unit_handle_id": {
+      "number": 2,
+      "type": "int32"
+    }
+  },
+  "shared/proto/game_protocol.proto|ServerIssueDropItemOrder": {
+    "ability_handle_id": {
+      "number": 3,
+      "type": "int32"
+    },
+    "order_id": {
+      "number": 4,
+      "type": "int32"
+    },
+    "player_index": {
+      "number": 1,
+      "type": "int32"
+    },
+    "queue": {
+      "number": 8,
+      "type": "bool"
+    },
+    "target_handle_id": {
+      "number": 5,
+      "type": "int32"
+    },
+    "unit_handle_id": {
+      "number": 2,
+      "type": "int32"
+    },
+    "x": {
+      "number": 6,
+      "type": "float"
+    },
+    "y": {
+      "number": 7,
+      "type": "float"
+    }
+  },
+  "shared/proto/game_protocol.proto|ServerIssueGuiPlayerEvent": {
+    "event_id": {
+      "number": 2,
+      "type": "int32"
+    },
+    "player_index": {
+      "number": 1,
+      "type": "int32"
+    }
+  },
+  "shared/proto/game_protocol.proto|ServerIssueImmediateOrder": {
+    "ability_handle_id": {
+      "number": 3,
+      "type": "int32"
+    },
+    "order_id": {
+      "number": 4,
+      "type": "int32"
+    },
+    "player_index": {
+      "number": 1,
+      "type": "int32"
+    },
+    "queue": {
+      "number": 5,
+      "type": "bool"
+    },
+    "unit_handle_id": {
+      "number": 2,
+      "type": "int32"
+    }
+  },
+  "shared/proto/game_protocol.proto|ServerIssuePointOrder": {
+    "ability_handle_id": {
+      "number": 3,
+      "type": "int32"
+    },
+    "order_id": {
+      "number": 4,
+      "type": "int32"
+    },
+    "player_index": {
+      "number": 1,
+      "type": "int32"
+    },
+    "queue": {
+      "number": 7,
+      "type": "bool"
+    },
+    "unit_handle_id": {
+      "number": 2,
+      "type": "int32"
+    },
+    "x": {
+      "number": 5,
+      "type": "float"
+    },
+    "y": {
+      "number": 6,
+      "type": "float"
+    }
+  },
+  "shared/proto/game_protocol.proto|ServerIssueTargetOrder": {
+    "ability_handle_id": {
+      "number": 3,
+      "type": "int32"
+    },
+    "order_id": {
+      "number": 4,
+      "type": "int32"
+    },
+    "player_index": {
+      "number": 1,
+      "type": "int32"
+    },
+    "queue": {
+      "number": 6,
+      "type": "bool"
+    },
+    "target_handle_id": {
+      "number": 5,
+      "type": "int32"
+    },
+    "unit_handle_id": {
+      "number": 2,
+      "type": "int32"
+    }
+  },
+  "shared/proto/game_protocol.proto|ServerStartGame": {},
+  "shared/proto/game_protocol.proto|ServerToClientEnvelope": {
+    "accept_join": {
+      "number": 7,
+      "type": "ServerAcceptJoin"
+    },
+    "finished_turn": {
+      "number": 6,
+      "type": "ServerFinishedTurn"
+    },
+    "heartbeat": {
+      "number": 9,
+      "type": "ServerHeartbeat"
+    },
+    "issue_drop_item_on_target_order": {
+      "number": 10,
+      "type": "ServerIssueDropItemOnTargetOrder"
+    },
+    "issue_drop_item_order": {
+      "number": 3,
+      "type": "ServerIssueDropItemOrder"
+    },
+    "issue_gui_player_event": {
+      "number": 11,
+      "type": "ServerIssueGuiPlayerEvent"
+    },
+    "issue_immediate_order": {
+      "number": 4,
+      "type": "ServerIssueImmediateOrder"
+    },
+    "issue_point_order": {
+      "number": 2,
+      "type": "ServerIssuePointOrder"
+    },
+    "issue_target_order": {
+      "number": 1,
+      "type": "ServerIssueTargetOrder"
+    },
+    "protocol_version": {
+      "number": 20,
+      "type": "int32"
+    },
+    "start_game": {
+      "number": 8,
+      "type": "ServerStartGame"
+    },
+    "unit_cancel_training": {
+      "number": 5,
+      "type": "ServerUnitCancelTraining"
+    }
+  },
+  "shared/proto/game_protocol.proto|ServerUnitCancelTraining": {
+    "cancel_index": {
+      "number": 3,
+      "type": "int32"
+    },
+    "player_index": {
+      "number": 1,
+      "type": "int32"
+    },
+    "unit_handle_id": {
+      "number": 2,
+      "type": "int32"
+    }
+  },
+  "shared/proto/lobby_common.proto|GamesListItem": {
+    "game_name": {
+      "number": 1,
+      "type": "string"
+    },
+    "open_slots": {
+      "number": 2,
+      "type": "int32"
+    },
+    "total_slots": {
+      "number": 3,
+      "type": "int32"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyAccountCreationFailed": {
+    "reason": {
+      "number": 1,
+      "type": "AccountCreationFailureReason"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyAccountCreationOk": {},
+  "shared/proto/lobby_protocol.proto|LobbyBadSession": {},
+  "shared/proto/lobby_protocol.proto|LobbyBeginGamesList": {},
+  "shared/proto/lobby_protocol.proto|LobbyBeginSendMap": {},
+  "shared/proto/lobby_protocol.proto|LobbyChannelEmote": {
+    "message": {
+      "number": 2,
+      "type": "string"
+    },
+    "user_name": {
+      "number": 1,
+      "type": "string"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyChannelMessage": {
+    "message": {
+      "number": 2,
+      "type": "string"
+    },
+    "user_name": {
+      "number": 1,
+      "type": "string"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyChannelServerMessage": {
+    "message_type": {
+      "number": 2,
+      "type": "ChannelServerMessageType"
+    },
+    "user_name": {
+      "number": 1,
+      "type": "string"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyChatMessage": {
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    },
+    "text": {
+      "number": 2,
+      "type": "string"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyClientGameLobbySetPlayerRace": {
+    "race_item_index": {
+      "number": 3,
+      "type": "int32"
+    },
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    },
+    "slot": {
+      "number": 2,
+      "type": "int32"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyClientToServerEnvelope": {
+    "chat_message": {
+      "number": 5,
+      "type": "LobbyChatMessage"
+    },
+    "create_account": {
+      "number": 2,
+      "type": "LobbyCreateAccount"
+    },
+    "create_game": {
+      "number": 10,
+      "type": "LobbyCreateGame"
+    },
+    "emote_message": {
+      "number": 6,
+      "type": "LobbyEmoteMessage"
+    },
+    "game_lobby_set_player_race": {
+      "number": 16,
+      "type": "LobbyClientGameLobbySetPlayerRace"
+    },
+    "game_lobby_set_player_slot": {
+      "number": 15,
+      "type": "LobbyGameLobbySetPlayerSlot"
+    },
+    "game_lobby_start_game": {
+      "number": 21,
+      "type": "LobbyGameLobbyStartGame"
+    },
+    "handshake": {
+      "number": 1,
+      "type": "LobbyHandshake"
+    },
+    "join_channel": {
+      "number": 4,
+      "type": "LobbyJoinChannel"
+    },
+    "join_game": {
+      "number": 9,
+      "type": "LobbyJoinGame"
+    },
+    "leave_game": {
+      "number": 11,
+      "type": "LobbyLeaveGame"
+    },
+    "login": {
+      "number": 3,
+      "type": "LobbyLogin"
+    },
+    "protocol_version": {
+      "number": 40,
+      "type": "int32"
+    },
+    "query_game_info": {
+      "number": 8,
+      "type": "LobbyQueryGameInfo"
+    },
+    "query_games_list": {
+      "number": 7,
+      "type": "LobbyQueryGamesList"
+    },
+    "request_map": {
+      "number": 14,
+      "type": "LobbyRequestMap"
+    },
+    "upload_map_data": {
+      "number": 12,
+      "type": "LobbyUploadMapData"
+    },
+    "upload_map_data_done": {
+      "number": 13,
+      "type": "LobbyUploadMapDataDone"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyCreateAccount": {
+    "password_hash": {
+      "number": 2,
+      "type": "bytes"
+    },
+    "username": {
+      "number": 1,
+      "type": "string"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyCreateGame": {
+    "game_name": {
+      "number": 2,
+      "type": "string"
+    },
+    "game_speed": {
+      "number": 5,
+      "type": "LobbyGameSpeed"
+    },
+    "map_checksum": {
+      "number": 7,
+      "type": "int64"
+    },
+    "map_name": {
+      "number": 3,
+      "type": "string"
+    },
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    },
+    "total_slots": {
+      "number": 4,
+      "type": "int32"
+    },
+    "visibility": {
+      "number": 6,
+      "type": "HostedGameVisibility"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyEmoteMessage": {
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    },
+    "text": {
+      "number": 2,
+      "type": "string"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyEndGamesList": {},
+  "shared/proto/lobby_protocol.proto|LobbyEndSendMap": {
+    "sequence_number": {
+      "number": 1,
+      "type": "int32"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyGameCreationFailed": {
+    "reason": {
+      "number": 1,
+      "type": "GameCreationFailureReason"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyGameCreationOk": {},
+  "shared/proto/lobby_protocol.proto|LobbyGameLobbySetPlayer": {
+    "slot": {
+      "number": 1,
+      "type": "int32"
+    },
+    "user_name": {
+      "number": 2,
+      "type": "string"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyGameLobbySetPlayerRace": {
+    "race_item_index": {
+      "number": 2,
+      "type": "int32"
+    },
+    "slot": {
+      "number": 1,
+      "type": "int32"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyGameLobbySetPlayerSlot": {
+    "player_type": {
+      "number": 3,
+      "type": "LobbyPlayerType"
+    },
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    },
+    "slot": {
+      "number": 2,
+      "type": "int32"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyGameLobbySetPlayerType": {
+    "player_type": {
+      "number": 2,
+      "type": "LobbyPlayerType"
+    },
+    "slot": {
+      "number": 1,
+      "type": "int32"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyGameLobbyStartGame": {
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyGameLobbyStartGameNotice": {
+    "host_ip_address": {
+      "number": 1,
+      "type": "bytes"
+    },
+    "host_udp_port": {
+      "number": 2,
+      "type": "int32"
+    },
+    "your_server_player_slot": {
+      "number": 3,
+      "type": "int32"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyGamesListItem": {
+    "item": {
+      "number": 1,
+      "type": "GamesListItem"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyHandshake": {
+    "game_id": {
+      "number": 1,
+      "type": "int32"
+    },
+    "version": {
+      "number": 2,
+      "type": "int32"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyHandshakeAccepted": {},
+  "shared/proto/lobby_protocol.proto|LobbyHandshakeDenied": {
+    "reason": {
+      "number": 1,
+      "type": "HandshakeDeniedReason"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyJoinChannel": {
+    "channel_name": {
+      "number": 2,
+      "type": "string"
+    },
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyJoinGame": {
+    "game_name": {
+      "number": 2,
+      "type": "string"
+    },
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyJoinGameFailed": {
+    "reason": {
+      "number": 1,
+      "type": "JoinGameFailureReason"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyJoinedChannel": {
+    "channel_name": {
+      "number": 1,
+      "type": "string"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyJoinedGame": {
+    "game_name": {
+      "number": 1,
+      "type": "string"
+    },
+    "map_checksum": {
+      "number": 3,
+      "type": "int64"
+    },
+    "map_name": {
+      "number": 2,
+      "type": "string"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyLeaveGame": {
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyLogin": {
+    "password_hash": {
+      "number": 2,
+      "type": "bytes"
+    },
+    "username": {
+      "number": 1,
+      "type": "string"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyLoginFailed": {
+    "reason": {
+      "number": 1,
+      "type": "LoginFailureReason"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyLoginOk": {
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    },
+    "welcome_message": {
+      "number": 2,
+      "type": "string"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyQueryGameInfo": {
+    "game_name": {
+      "number": 2,
+      "type": "string"
+    },
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyQueryGamesList": {
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyRequestMap": {
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbySendMapData": {
+    "data": {
+      "number": 2,
+      "type": "bytes"
+    },
+    "sequence_number": {
+      "number": 1,
+      "type": "int32"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyServerErrorMessage": {
+    "message_type": {
+      "number": 1,
+      "type": "ServerErrorMessageType"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyServerToClientEnvelope": {
+    "account_creation_failed": {
+      "number": 4,
+      "type": "LobbyAccountCreationFailed"
+    },
+    "account_creation_ok": {
+      "number": 3,
+      "type": "LobbyAccountCreationOk"
+    },
+    "bad_session": {
+      "number": 8,
+      "type": "LobbyBadSession"
+    },
+    "begin_games_list": {
+      "number": 11,
+      "type": "LobbyBeginGamesList"
+    },
+    "begin_send_map": {
+      "number": 19,
+      "type": "LobbyBeginSendMap"
+    },
+    "channel_emote": {
+      "number": 10,
+      "type": "LobbyChannelEmote"
+    },
+    "channel_message": {
+      "number": 9,
+      "type": "LobbyChannelMessage"
+    },
+    "channel_server_message": {
+      "number": 18,
+      "type": "LobbyChannelServerMessage"
+    },
+    "end_games_list": {
+      "number": 13,
+      "type": "LobbyEndGamesList"
+    },
+    "end_send_map": {
+      "number": 21,
+      "type": "LobbyEndSendMap"
+    },
+    "game_creation_failed": {
+      "number": 17,
+      "type": "LobbyGameCreationFailed"
+    },
+    "game_creation_ok": {
+      "number": 16,
+      "type": "LobbyGameCreationOk"
+    },
+    "game_lobby_set_player": {
+      "number": 23,
+      "type": "LobbyGameLobbySetPlayer"
+    },
+    "game_lobby_set_player_race": {
+      "number": 25,
+      "type": "LobbyGameLobbySetPlayerRace"
+    },
+    "game_lobby_set_player_type": {
+      "number": 24,
+      "type": "LobbyGameLobbySetPlayerType"
+    },
+    "game_lobby_start_game": {
+      "number": 30,
+      "type": "LobbyGameLobbyStartGameNotice"
+    },
+    "games_list_item": {
+      "number": 12,
+      "type": "LobbyGamesListItem"
+    },
+    "handshake_accepted": {
+      "number": 1,
+      "type": "LobbyHandshakeAccepted"
+    },
+    "handshake_denied": {
+      "number": 2,
+      "type": "LobbyHandshakeDenied"
+    },
+    "join_game_failed": {
+      "number": 15,
+      "type": "LobbyJoinGameFailed"
+    },
+    "joined_channel": {
+      "number": 7,
+      "type": "LobbyJoinedChannel"
+    },
+    "joined_game": {
+      "number": 14,
+      "type": "LobbyJoinedGame"
+    },
+    "login_failed": {
+      "number": 6,
+      "type": "LobbyLoginFailed"
+    },
+    "login_ok": {
+      "number": 5,
+      "type": "LobbyLoginOk"
+    },
+    "protocol_version": {
+      "number": 40,
+      "type": "int32"
+    },
+    "send_map_data": {
+      "number": 20,
+      "type": "LobbySendMapData"
+    },
+    "server_error_message": {
+      "number": 22,
+      "type": "LobbyServerErrorMessage"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyUploadMapData": {
+    "data": {
+      "number": 3,
+      "type": "bytes"
+    },
+    "sequence_number": {
+      "number": 2,
+      "type": "int32"
+    },
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    }
+  },
+  "shared/proto/lobby_protocol.proto|LobbyUploadMapDataDone": {
+    "sequence_number": {
+      "number": 2,
+      "type": "int32"
+    },
+    "session_token": {
+      "number": 1,
+      "type": "int64"
+    }
+  }
+}

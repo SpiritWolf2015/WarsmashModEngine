@@ -1,64 +1,71 @@
 package com.etheller.warsmash.networking.uberserver;
-import net.warsmash.uberserver.GamingNetworkServerToClientListenerProtocol2;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
-
-import java.net.SocketAddress;
 import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
 
-import net.warsmash.networking.util.AbstractWriter;
-import net.warsmash.nio.channels.WritableOutput;
-import net.warsmash.nio.channels.WritableSocketOutput;
-import net.warsmash.uberserver.*;
+import com.etheller.warsmash.networking.codec.GameProtocolVersion;
+import com.etheller.warsmash.networking.proto.lobby.AccountCreationFailureReason;
+import com.etheller.warsmash.networking.proto.lobby.ChannelServerMessageType;
+import com.etheller.warsmash.networking.proto.lobby.GameCreationFailureReason;
+import com.etheller.warsmash.networking.proto.lobby.GamesListItem;
+import com.etheller.warsmash.networking.proto.lobby.HandshakeDeniedReason;
+import com.etheller.warsmash.networking.proto.lobby.HostedGameVisibility;
+import com.etheller.warsmash.networking.proto.lobby.JoinGameFailureReason;
+import com.etheller.warsmash.networking.proto.lobby.LobbyGameLobbySetPlayer;
+import com.etheller.warsmash.networking.proto.lobby.LobbyGameLobbySetPlayerRace;
+import com.etheller.warsmash.networking.proto.lobby.LobbyGameLobbySetPlayerType;
+import com.etheller.warsmash.networking.proto.lobby.LobbyGameLobbyStartGameNotice;
+import com.etheller.warsmash.networking.proto.lobby.LobbyGamesListItem;
+import com.etheller.warsmash.networking.proto.lobby.LobbyJoinedChannel;
+import com.etheller.warsmash.networking.proto.lobby.LobbyJoinedGame;
+import com.etheller.warsmash.networking.proto.lobby.LobbyLoginOk;
+import com.etheller.warsmash.networking.proto.lobby.LobbyPlayerType;
+import com.etheller.warsmash.networking.proto.lobby.LobbySendMapData;
+import com.etheller.warsmash.networking.proto.lobby.LobbyServerToClientEnvelope;
+import com.etheller.warsmash.networking.proto.lobby.LoginFailureReason;
+import com.etheller.warsmash.networking.proto.lobby.ServerErrorMessageType;
+import com.google.protobuf.ByteString;
 
-public class GamingNetworkServerToClientWriter extends AbstractWriter implements GamingNetworkClientConnectionContext {
-	private static final Logger LOGGER = LogManager.getLogger(GamingNetworkServerToClientWriter.class);
+import io.netty.channel.Channel;
+import net.warsmash.uberserver.GamingNetwork;
+import net.warsmash.uberserver.GamingNetworkClientConnectionContext;
 
+public class GamingNetworkServerToClientWriter implements GamingNetworkClientConnectionContext {
+	private final Channel channel;
 	private final String addressString;
 
-	public GamingNetworkServerToClientWriter(final WritableSocketOutput writableOutput) {
-		super(writableOutput);
-		SocketAddress remoteAddress;
-		try {
-			remoteAddress = writableOutput.getRemoteAddress();
-		} catch (Exception exc) {
-			LOGGER.catching(exc);
-			remoteAddress = null;
-		}
-		if (remoteAddress != null) {
-			this.addressString = remoteAddress.toString();
-		} else {
-			this.addressString = "<getRemoteAddress() failed>";
-		}
+	public GamingNetworkServerToClientWriter(final Channel channel) {
+		this.channel = channel;
+		this.addressString = String.valueOf(channel.remoteAddress());
+	}
+
+	private void send(final LobbyServerToClientEnvelope.Builder builder) {
+		this.channel.writeAndFlush(builder.setProtocolVersion(GameProtocolVersion.CURRENT).build());
 	}
 
 	@Override
 	public void handshakeAccepted() {
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.HANDSHAKE_ACCEPTED, 0);
-		send();
+		send(LobbyServerToClientEnvelope.newBuilder().setHandshakeAccepted(
+				com.etheller.warsmash.networking.proto.lobby.LobbyHandshakeAccepted.getDefaultInstance()));
 	}
 
 	@Override
-	public void handshakeDenied(final HandshakeDeniedReason reason) {
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.HANDSHAKE_DENIED, 4);
-		this.writeBuffer.putInt(reason.ordinal());
-		send();
-
+	public void handshakeDenied(final net.warsmash.uberserver.HandshakeDeniedReason reason) {
+		send(LobbyServerToClientEnvelope.newBuilder().setHandshakeDenied(
+				com.etheller.warsmash.networking.proto.lobby.LobbyHandshakeDenied.newBuilder()
+						.setReason(HandshakeDeniedReason.forNumber(reason.ordinal()))));
 	}
 
 	@Override
 	public void accountCreationOk() {
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.ACCOUNT_CREATION_OK, 0);
-		send();
+		send(LobbyServerToClientEnvelope.newBuilder().setAccountCreationOk(
+				com.etheller.warsmash.networking.proto.lobby.LobbyAccountCreationOk.getDefaultInstance()));
 	}
 
 	@Override
-	public void accountCreationFailed(final AccountCreationFailureReason reason) {
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.ACCOUNT_CREATION_FAILED, 4);
-		this.writeBuffer.putInt(reason.ordinal());
-		send();
+	public void accountCreationFailed(final net.warsmash.uberserver.AccountCreationFailureReason reason) {
+		send(LobbyServerToClientEnvelope.newBuilder().setAccountCreationFailed(
+				com.etheller.warsmash.networking.proto.lobby.LobbyAccountCreationFailed.newBuilder()
+						.setReason(AccountCreationFailureReason.forNumber(reason.ordinal()))));
 	}
 
 	@Override
@@ -66,19 +73,15 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 		if (welcomeMessage.length() > GamingNetwork.MESSAGE_MAX_LENGTH) {
 			welcomeMessage = welcomeMessage.substring(0, GamingNetwork.MESSAGE_MAX_LENGTH);
 		}
-		final byte[] bytes = welcomeMessage.getBytes();
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.LOGIN_OK, 8 + 4 + bytes.length);
-		this.writeBuffer.putLong(sessionToken);
-		this.writeBuffer.putInt(bytes.length);
-		this.writeBuffer.put(bytes);
-		send();
+		send(LobbyServerToClientEnvelope.newBuilder().setLoginOk(LobbyLoginOk.newBuilder()
+				.setSessionToken(sessionToken).setWelcomeMessage(welcomeMessage)));
 	}
 
 	@Override
-	public void loginFailed(final LoginFailureReason loginFailureReason) {
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.LOGIN_FAILED, 4);
-		this.writeBuffer.putInt(loginFailureReason.ordinal());
-		send();
+	public void loginFailed(final net.warsmash.uberserver.LoginFailureReason loginFailureReason) {
+		send(LobbyServerToClientEnvelope.newBuilder().setLoginFailed(
+				com.etheller.warsmash.networking.proto.lobby.LobbyLoginFailed.newBuilder()
+						.setReason(LoginFailureReason.forNumber(loginFailureReason.ordinal()))));
 	}
 
 	@Override
@@ -86,17 +89,14 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 		if (channelName.length() > GamingNetwork.CHANNEL_NAME_MAX_LENGTH) {
 			channelName = channelName.substring(0, GamingNetwork.CHANNEL_NAME_MAX_LENGTH);
 		}
-		final byte[] bytes = channelName.getBytes(Charset.forName("utf-8"));
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.JOINED_CHANNEL, 4 + bytes.length);
-		this.writeBuffer.putInt(bytes.length);
-		this.writeBuffer.put(bytes);
-		send();
+		send(LobbyServerToClientEnvelope.newBuilder()
+				.setJoinedChannel(LobbyJoinedChannel.newBuilder().setChannelName(channelName)));
 	}
 
 	@Override
 	public void badSession() {
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.BAD_SESSION, 0);
-		send();
+		send(LobbyServerToClientEnvelope.newBuilder()
+				.setBadSession(com.etheller.warsmash.networking.proto.lobby.LobbyBadSession.getDefaultInstance()));
 	}
 
 	@Override
@@ -107,14 +107,9 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 		if (message.length() > GamingNetwork.MESSAGE_MAX_LENGTH) {
 			message = message.substring(0, GamingNetwork.MESSAGE_MAX_LENGTH);
 		}
-		final byte[] userNameBytes = userName.getBytes();
-		final byte[] messageBytes = message.getBytes(Charset.forName("utf-8"));
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.CHANNEL_MESSAGE, 4 + userNameBytes.length + 4 + messageBytes.length);
-		this.writeBuffer.putInt(userNameBytes.length);
-		this.writeBuffer.put(userNameBytes);
-		this.writeBuffer.putInt(messageBytes.length);
-		this.writeBuffer.put(messageBytes);
-		send();
+		send(LobbyServerToClientEnvelope.newBuilder().setChannelMessage(
+				com.etheller.warsmash.networking.proto.lobby.LobbyChannelMessage.newBuilder()
+						.setUserName(userName).setMessage(message)));
 	}
 
 	@Override
@@ -125,20 +120,15 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 		if (message.length() > GamingNetwork.MESSAGE_MAX_LENGTH) {
 			message = message.substring(0, GamingNetwork.MESSAGE_MAX_LENGTH);
 		}
-		final byte[] userNameBytes = userName.getBytes();
-		final byte[] messageBytes = message.getBytes(Charset.forName("utf-8"));
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.CHANNEL_EMOTE, 4 + userNameBytes.length + 4 + messageBytes.length);
-		this.writeBuffer.putInt(userNameBytes.length);
-		this.writeBuffer.put(userNameBytes);
-		this.writeBuffer.putInt(messageBytes.length);
-		this.writeBuffer.put(messageBytes);
-		send();
+		send(LobbyServerToClientEnvelope.newBuilder().setChannelEmote(
+				com.etheller.warsmash.networking.proto.lobby.LobbyChannelEmote.newBuilder()
+						.setUserName(userName).setMessage(message)));
 	}
 
 	@Override
 	public void beginGamesList() {
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.BEGIN_GAMES_LIST, 0);
-		send();
+		send(LobbyServerToClientEnvelope.newBuilder().setBeginGamesList(
+				com.etheller.warsmash.networking.proto.lobby.LobbyBeginGamesList.getDefaultInstance()));
 	}
 
 	@Override
@@ -146,19 +136,15 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 		if (gameName.length() > GamingNetwork.CHANNEL_NAME_MAX_LENGTH) {
 			gameName = gameName.substring(0, GamingNetwork.CHANNEL_NAME_MAX_LENGTH);
 		}
-		final byte[] gameNameBytes = gameName.getBytes();
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.GAMES_LIST_ITEM, 4 + gameNameBytes.length + 4 + 4);
-		this.writeBuffer.putInt(gameNameBytes.length);
-		this.writeBuffer.put(gameNameBytes);
-		this.writeBuffer.putInt(openSlots);
-		this.writeBuffer.putInt(totalSlots);
-		send();
+		send(LobbyServerToClientEnvelope.newBuilder()
+				.setGamesListItem(LobbyGamesListItem.newBuilder().setItem(GamesListItem.newBuilder()
+						.setGameName(gameName).setOpenSlots(openSlots).setTotalSlots(totalSlots))));
 	}
 
 	@Override
 	public void endGamesList() {
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.END_GAMES_LIST, 0);
-		send();
+		send(LobbyServerToClientEnvelope.newBuilder().setEndGamesList(
+				com.etheller.warsmash.networking.proto.lobby.LobbyEndGamesList.getDefaultInstance()));
 	}
 
 	@Override
@@ -166,84 +152,73 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 		if (gameName.length() > GamingNetwork.CHANNEL_NAME_MAX_LENGTH) {
 			gameName = gameName.substring(0, GamingNetwork.CHANNEL_NAME_MAX_LENGTH);
 		}
-		final byte[] bytes = gameName.getBytes(Charset.forName("utf-8"));
 		if (mapName.length() > GamingNetwork.MAP_NAME_MAX_LENGTH) {
 			mapName = mapName.substring(0, GamingNetwork.MAP_NAME_MAX_LENGTH);
 		}
-		final byte[] mapNameBytes = mapName.getBytes(Charset.forName("utf-8"));
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.JOINED_GAME, 4 + bytes.length + 4 + mapNameBytes.length + 8);
-		this.writeBuffer.putInt(bytes.length);
-		this.writeBuffer.put(bytes);
-		this.writeBuffer.putInt(mapNameBytes.length);
-		this.writeBuffer.put(mapNameBytes);
-		this.writeBuffer.putLong(mapChecksum);
-		send();
+		send(LobbyServerToClientEnvelope.newBuilder().setJoinedGame(LobbyJoinedGame.newBuilder()
+				.setGameName(gameName).setMapName(mapName).setMapChecksum(mapChecksum)));
 	}
 
 	@Override
-	public void joinGameFailed(final JoinGameFailureReason joinGameFailureReason) {
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.JOIN_GAME_FAILED, 4);
-		this.writeBuffer.putInt(joinGameFailureReason.ordinal());
-		send();
+	public void joinGameFailed(final net.warsmash.uberserver.JoinGameFailureReason joinGameFailureReason) {
+		send(LobbyServerToClientEnvelope.newBuilder().setJoinGameFailed(
+				com.etheller.warsmash.networking.proto.lobby.LobbyJoinGameFailed.newBuilder()
+						.setReason(JoinGameFailureReason.forNumber(joinGameFailureReason.ordinal()))));
 	}
 
 	@Override
 	public void disconnected() {
-		close();
+		this.channel.close();
 	}
 
 	@Override
-	public void gameCreationFailed(final GameCreationFailureReason reason) {
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.GAME_CREATION_FAILED, 4);
-		this.writeBuffer.putInt(reason.ordinal());
-		send();
+	public void gameCreationFailed(final net.warsmash.uberserver.GameCreationFailureReason reason) {
+		send(LobbyServerToClientEnvelope.newBuilder().setGameCreationFailed(
+				com.etheller.warsmash.networking.proto.lobby.LobbyGameCreationFailed.newBuilder()
+						.setReason(GameCreationFailureReason.forNumber(reason.ordinal()))));
 	}
 
 	@Override
 	public void gameCreationOk() {
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.GAME_CREATION_OK, 0);
-		send();
+		send(LobbyServerToClientEnvelope.newBuilder().setGameCreationOk(
+				com.etheller.warsmash.networking.proto.lobby.LobbyGameCreationOk.getDefaultInstance()));
 	}
 
 	@Override
-	public void channelServerMessage(String userName, final ChannelServerMessageType messageType) {
+	public void channelServerMessage(String userName, final net.warsmash.uberserver.ChannelServerMessageType messageType) {
 		if (userName.length() > GamingNetwork.USERNAME_MAX_LENGTH) {
 			userName = userName.substring(0, GamingNetwork.USERNAME_MAX_LENGTH);
 		}
-		final byte[] userNameBytes = userName.getBytes();
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.CHANNEL_SERVER_MESSAGE, 4 + userNameBytes.length + 4);
-		this.writeBuffer.putInt(userNameBytes.length);
-		this.writeBuffer.put(userNameBytes);
-		this.writeBuffer.putInt(messageType.ordinal());
-		send();
+		send(LobbyServerToClientEnvelope.newBuilder().setChannelServerMessage(
+				com.etheller.warsmash.networking.proto.lobby.LobbyChannelServerMessage.newBuilder()
+						.setUserName(userName).setMessageType(
+								ChannelServerMessageType.forNumber(messageType.ordinal()))));
 	}
 
 	@Override
 	public void beginSendMap() {
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.BEGIN_SEND_MAP, 0);
-		send();
+		send(LobbyServerToClientEnvelope.newBuilder().setBeginSendMap(
+				com.etheller.warsmash.networking.proto.lobby.LobbyBeginSendMap.getDefaultInstance()));
 	}
 
 	@Override
 	public void sendMapData(final int sequenceNumber, final ByteBuffer data) {
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.SEND_MAP_DATA, 4 + data.remaining());
-		this.writeBuffer.putInt(sequenceNumber);
-		this.writeBuffer.put(data);
-		send();
+		send(LobbyServerToClientEnvelope.newBuilder().setSendMapData(LobbySendMapData.newBuilder()
+				.setSequenceNumber(sequenceNumber).setData(ByteString.copyFrom(data))));
 	}
 
 	@Override
 	public void endSendMap(final int sequenceNumber) {
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.END_SEND_MAP, 4);
-		this.writeBuffer.putInt(sequenceNumber);
-		send();
+		send(LobbyServerToClientEnvelope.newBuilder().setEndSendMap(
+				com.etheller.warsmash.networking.proto.lobby.LobbyEndSendMap.newBuilder()
+						.setSequenceNumber(sequenceNumber)));
 	}
 
 	@Override
-	public void serverErrorMessage(final ServerErrorMessageType messageType) {
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.SERVER_ERROR_MESSAGE, 4);
-		this.writeBuffer.putInt(messageType.ordinal());
-		send();
+	public void serverErrorMessage(final net.warsmash.uberserver.ServerErrorMessageType messageType) {
+		send(LobbyServerToClientEnvelope.newBuilder().setServerErrorMessage(
+				com.etheller.warsmash.networking.proto.lobby.LobbyServerErrorMessage.newBuilder()
+						.setMessageType(ServerErrorMessageType.forNumber(messageType.ordinal()))));
 	}
 
 	@Override
@@ -251,44 +226,33 @@ public class GamingNetworkServerToClientWriter extends AbstractWriter implements
 		if (userName.length() > GamingNetwork.USERNAME_MAX_LENGTH) {
 			userName = userName.substring(0, GamingNetwork.USERNAME_MAX_LENGTH);
 		}
-		final byte[] userNameBytes = userName.getBytes();
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.GAME_LOBBY_SET_PLAYER, 4 + 4 + userNameBytes.length);
-		this.writeBuffer.putInt(slot);
-		this.writeBuffer.putInt(userNameBytes.length);
-		this.writeBuffer.put(userNameBytes);
-		send();
-
+		send(LobbyServerToClientEnvelope.newBuilder().setGameLobbySetPlayer(
+				LobbyGameLobbySetPlayer.newBuilder().setSlot(slot).setUserName(userName)));
 	}
 
 	@Override
-	public void gameLobbySlotSetPlayerType(final int slot, final LobbyPlayerType playerType) {
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.GAME_LOBBY_SET_PLAYER_TYPE, 4 + 4);
-		this.writeBuffer.putInt(slot);
-		this.writeBuffer.putInt(playerType.ordinal());
-		send();
+	public void gameLobbySlotSetPlayerType(final int slot, final net.warsmash.uberserver.LobbyPlayerType playerType) {
+		send(LobbyServerToClientEnvelope.newBuilder().setGameLobbySetPlayerType(
+				LobbyGameLobbySetPlayerType.newBuilder().setSlot(slot)
+						.setPlayerType(LobbyPlayerType.forNumber(playerType.ordinal()))));
 	}
 
 	@Override
 	public void gameLobbySlotSetPlayerRace(final int slot, final int raceItemIndex) {
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.GAME_LOBBY_SET_PLAYER_RACE, 4 + 4);
-		this.writeBuffer.putInt(slot);
-		this.writeBuffer.putInt(raceItemIndex);
-		send();
+		send(LobbyServerToClientEnvelope.newBuilder().setGameLobbySetPlayerRace(
+				LobbyGameLobbySetPlayerRace.newBuilder().setSlot(slot).setRaceItemIndex(raceItemIndex)));
 	}
 
 	@Override
 	public void gameLobbyStartGame(final byte[] hostIpAddressBytes, final short hostUdpPort,
 			final int yourServerPlayerSlot) {
-		beginMessage(GamingNetworkServerToClientListenerProtocol2.GAME_LOBBY_START_GAME, 4 + hostIpAddressBytes.length + 2 + 4);
-		this.writeBuffer.putInt(hostIpAddressBytes.length);
-		this.writeBuffer.put(hostIpAddressBytes);
-		this.writeBuffer.putShort(hostUdpPort);
-		this.writeBuffer.putInt(yourServerPlayerSlot);
-		send();
+		send(LobbyServerToClientEnvelope.newBuilder().setGameLobbyStartGame(
+				LobbyGameLobbyStartGameNotice.newBuilder().setHostIpAddress(ByteString.copyFrom(hostIpAddressBytes))
+						.setHostUdpPort(hostUdpPort).setYourServerPlayerSlot(yourServerPlayerSlot)));
 	}
 
 	@Override
 	public String getAddressString() {
-		return addressString;
+		return this.addressString;
 	}
 }

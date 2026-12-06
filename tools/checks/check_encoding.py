@@ -9,7 +9,7 @@ Windows 上 core.autocrlf=true 会把签出文件转成 CRLF，此时按 Git 的
 import subprocess
 from pathlib import Path
 
-INCLUDED_PREFIXES = ("tools/", "docs/", "openspec/", ".github/workflows/")
+INCLUDED_PREFIXES = ("tools/", "docs/", "openspec/", ".github/workflows/", "shared/proto/")
 INCLUDED_FILES = {"CODEBUDDY.md"}
 BINARY_SUFFIXES = {
     ".jar", ".pyc", ".class", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".bmp",

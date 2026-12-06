@@ -13,7 +13,6 @@ import com.badlogic.gdx.utils.IntIntMap;
 import com.etheller.warsmash.util.WarsmashConstants;
 import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CPlayerUnitOrderExecutor;
-import net.warsmash.networking.udp.OrderedUdpClient;
 
 public class WarsmashClientRunnable1 implements Runnable {
 	private final WarsmashClient outer;

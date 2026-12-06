@@ -3,14 +3,9 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 
-import java.net.InetSocketAddress;
 import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
 
-import net.warsmash.nio.channels.SelectableChannelOpener;
-import net.warsmash.nio.channels.WritableOutput;
-import net.warsmash.nio.util.ExceptionListener;
-import net.warsmash.uberserver.GamingNetwork;
+import io.netty.channel.Channel;
 import net.warsmash.uberserver.GamingNetworkClientToServerWriter;
 import net.warsmash.uberserver.GamingNetworkConnection;
 import net.warsmash.uberserver.GamingNetworkServerToClientListener;
@@ -18,21 +13,17 @@ import net.warsmash.uberserver.GamingNetworkServerToClientNotifier;
 import net.warsmash.uberserver.HostedGameVisibility;
 import net.warsmash.uberserver.LobbyGameSpeed;
 import net.warsmash.uberserver.LobbyPlayerType;
-import net.warsmash.uberserver.TCPGamingNetworkServerToClientParser;
 
 public class GamingNetworkConnectionImpl implements GamingNetworkConnection {
 	static final Logger LOGGER = LogManager.getLogger(GamingNetworkConnectionImpl.class);
 
-	WritableOutput tcpChannel = null;
-	final SelectableChannelOpener selectableChannelOpener;
-	private Thread networkThread;
+	Channel tcpChannel = null;
 	private final GamingNetworkServerToClientNotifier notifier;
 	GamingNetworkClientToServerWriter gamingNetworkClientToServerWriter;
 	private final String gateway;
 
 	public GamingNetworkConnectionImpl(final String gateway) {
 		this.gateway = gateway;
-		this.selectableChannelOpener = new SelectableChannelOpener();
 		this.notifier = new GamingNetworkServerToClientNotifier();
 
 		// Below: Add a notifier to ourself to clear out the "tcp" channel field,
@@ -45,13 +36,8 @@ public class GamingNetworkConnectionImpl implements GamingNetworkConnection {
 	}
 
 	public void start() {
-		this.tcpChannel = this.selectableChannelOpener.openTCPClientChannel(
-				new InetSocketAddress(this.gateway, GamingNetwork.PORT),
-				new TCPGamingNetworkServerToClientParser(this.notifier), ExceptionListener.THROW_RUNTIME,
-				8 * 1024 * 1024, ByteOrder.LITTLE_ENDIAN);
+		this.tcpChannel = LobbyClientBootstrap.connect(this.gateway, this.notifier);
 		this.gamingNetworkClientToServerWriter = new GamingNetworkClientToServerWriter(this.tcpChannel);
-		this.networkThread = new Thread(new GamingNetworkConnectionImplRunnable1(this));
-		this.networkThread.start();
 	}
 
 	public void stop() {
@@ -59,10 +45,6 @@ public class GamingNetworkConnectionImpl implements GamingNetworkConnection {
 			this.tcpChannel.close();
 			this.tcpChannel = null;
 			this.gamingNetworkClientToServerWriter = null;
-		}
-		if (this.networkThread != null) {
-			this.networkThread.interrupt();
-			this.networkThread = null;
 		}
 	}
 

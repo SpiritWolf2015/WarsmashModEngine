@@ -14,7 +14,9 @@ import java.util.Map;
 import java.util.Scanner;
 import java.util.Set;
 
-import net.warsmash.networking.udp.OrderedUdpServer;
+import com.etheller.warsmash.networking.transport.GameServerBootstrap;
+
+import io.netty.channel.Channel;
 import net.warsmash.uberserver.GamingNetwork;
 
 public class WarsmashServer implements ClientToServerListener {
@@ -22,7 +24,7 @@ public class WarsmashServer implements ClientToServerListener {
 
 	private static final boolean VERBOSE_LOGGING = false;
 	private static final int MAGIC_DELAY_OFFSET = 4; // 4
-	private final OrderedUdpServer udpServer;
+	private final Channel channel;
 	private final Set<SocketAddress> socketAddressesKnown = new HashSet<>();
 	private final Map<Long, Integer> sessionTokenToPermittedSlot;
 	private final Map<SocketAddress, Integer> clientToTurnFinished = new HashMap<>();
@@ -34,22 +36,30 @@ public class WarsmashServer implements ClientToServerListener {
 	private int joinCount = 0;
 
 	public WarsmashServer(final int port, final Map<Long, Integer> sessionTokenToPermittedSlot) throws IOException {
-		this.udpServer = new OrderedUdpServer(port, new WarsmashServerParser(this));
-		this.writer = new WarsmashServerWriter(this.udpServer, this.socketAddressesKnown);
+		this.channel = GameServerBootstrap.bind(port, this);
+		this.writer = new WarsmashServerWriter(this.channel, this.socketAddressesKnown);
 		this.sessionTokenToPermittedSlot = sessionTokenToPermittedSlot;
 	}
 
 	// Useful for if they pass 0 as port and get an auto-assigned one
 	public int getPort() {
-		return this.udpServer.getPort();
+		return ((InetSocketAddress) this.channel.localAddress()).getPort();
 	}
 
 	public InetSocketAddress getLocalAddress() {
-		return this.udpServer.getLocalAddress();
+		return (InetSocketAddress) this.channel.localAddress();
 	}
 
 	public void startThread() {
-		new Thread(this.udpServer).start();
+		// Netty EventLoop 在构造期间绑定通道时已经启动，不再需要额外的接收线程。
+	}
+
+	public int getCurrentTurnTick() {
+		return this.currentTurnTick;
+	}
+
+	public void close() {
+		this.channel.close().syncUninterruptibly();
 	}
 
 	public void startGame() {

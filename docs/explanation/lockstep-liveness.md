@@ -1,16 +1,16 @@
 ---
 title: 帧同步的活性与卡死风险
-last_updated: 2026-12-04
+last_updated: 2026-12-06
 status: complete
 ---
 
 # 帧同步的活性与卡死风险
 
-项目的帧同步是**悲观锁式（全员 barrier）**，而且比 War3 更"简陋"——只有等待，没有超时、没有踢人、也没有跳过卡住玩家的输入。
+项目的帧同步是**悲观锁式（全员 barrier）**，而且比 War3 更"简陋"——只有等待，没有超时、没有踢人、也没有跳过卡住玩家的输入。v0.0.3 的 Netty + Protobuf 迁移只替换了传输与编解码层：指令现在由 `ClientToServerEnvelope` / `ServerToClientEnvelope` 承载并经有序层 handler 交付，但 `WarsmashServer` 的 barrier、心跳与 `framesSkipped()` 联系机制原样保留，因此本文的活性结论不变。
 
 ## 一、核心证据：barrier 等待所有客户端
 
-`WarsmashServer.java:216-240` 的 `finishedTurn()`：
+`WarsmashServer.java` 的 `finishedTurn()`（由 `WarsmashServerParser` 分发 `finished_turn` envelope 后调用）：
 
 ```java
 this.clientToTurnFinished.put(sourceAddress, gameTurnTick);
@@ -51,9 +51,9 @@ if (allDone) {
 
 ## 三、心跳不解决问题
 
-`framesSkipped`（`WarsmashServer.java:243-255`）的注释是 `// dont care for now`，仅用于 3 秒间隔发一次心跳维持联系；客户端 `heartbeat()`（`WarsmashClient.java:298-305`）是空操作，只打印一行日志。
+`framesSkipped`（`WarsmashServer.java`）的注释是 `// dont care for now`，仅用于 3 秒间隔发一次心跳维持联系；客户端 `heartbeat()`（`WarsmashClient.java`）是空操作，只打印一行日志。心跳 envelope 由 `WarsmashServerWriter.heartbeat()` 构造，经有序层 handler 发送。
 
-心跳只让 UDP 中间层重传丢包（见 [帧同步实现](lockstep-simulation.md#传输层可靠有序-udp)），**不参与回合推进判定**，也没有"心跳超时 → 判定掉线 → 移出等待集合"的逻辑。
+心跳只让有序层 handler 重传丢包（见 [帧同步实现](lockstep-simulation.md#传输层可靠有序-udp) 与 [网络消息协议](../reference/network-protocol.md)），**不参与回合推进判定**，也没有"心跳超时 → 判定掉线 → 移出等待集合"的逻辑。
 
 ## 四、与 War3 的对比
 
