@@ -17,6 +17,7 @@ status: complete
 7. **JVM 热更友好结构（H1/H2/H3）** — 每个 `.java` 恰好一个顶层类型，禁止嵌套类/接口/枚举/注解、局部类与匿名内部类；禁止 lambda 与方法引用；禁止任何 `switch` 语法（箭头/冒号、enum/int/String、语句/表达式一律禁）。替代写法见 [架构设计原则](architecture-principles.md) 与 `CODEBUDDY.md`。生成源码与 `build/generated-src` 等构建产物不纳入门禁。
 8. **源规模红线** — 单类 ≤2000、单方法 ≤200 有效行；有效行只剔除注释与空行，字符串/文本块内容与 `import`/`package` 行算代码；阈值严格大于才违规。由 `python tools/check_all.py` 全量硬门禁判定。
 9. **架构原则** — agent 写代码与 PR 评审遵循 SRP/OCP/LSP/DIP/ISP/LoD/CARP，提交前按 [架构设计原则](architecture-principles.md) 的检查表自查；原则不得放宽热更结构、规模红线与 20 Hz 锁步确定性。
+10. **Java 格式规范** — 手写 Java 源码按 [Java 代码格式规范](java-code-format.md) 排版：TAB 缩进、120 行宽、K&R 大括号、import 分组与命名等；`tools/checks/check_java_format.py` 只对相对 `origin/main` 有变更的文件做增量门禁，改动到哪个文件就收敛哪个文件。
 
 ## 源码布局
 
@@ -30,16 +31,9 @@ status: complete
 
 ## 格式化配置
 
-仓库根目录提供：
+仓库根目录只提供 `.editorconfig`（通用编辑器配置：`indent_style = tab`、UTF-8、LF、末尾换行、去行尾空格）。仓库并未提供 `.clang-format`、`.rustfmt.toml`、`.pylintrc`，也没有引入 Spotless / Checkstyle / Eclipse formatter 等 Java 自动格式化器。
 
-| 文件 | 用途 |
-|---|---|
-| `.clang-format` | C/C++ 风格配置（项目内 C 相关代码） |
-| `.editorconfig` | 通用编辑器配置 |
-| `.rustfmt.toml` | Rust 代码配置 |
-| `.pylintrc` | Python 代码配置 |
-
-Java 侧没有引入自动格式化器，保持与既有代码一致的 4 空格缩进与换行风格。
+Java 侧以 TAB 缩进为基线（实测绝大多数存量文件如此），不用 4 空格缩进；可枚举排版规则由 `tools/checks/check_java_format.py` 增量检查，详见 [Java 代码格式规范](java-code-format.md)。
 
 ## 命名
 

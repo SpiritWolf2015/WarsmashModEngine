@@ -14,6 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # 增量 ratchet (origin/main) 与提交信息校验依赖完整历史
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -22,6 +23,8 @@ jobs:
         run: npm install -g @fission-ai/openspec@2.3.0
       - name: Run repository checks (including .proto)
         run: python tools/check_all.py
+      - name: Run Java source format gate (ratchet origin/main)
+        run: python tools/checks/check_java_format.py --base origin/main
       - name: Validate OpenSpec artifacts
         run: openspec validate --all --strict --no-interactive
       - name: Check commit messages

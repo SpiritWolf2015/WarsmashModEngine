@@ -114,6 +114,7 @@ test { useJUnitPlatform() }
 - **仅用标准库且跨平台**：检查脚本只用 Python 标准库，在 Windows 与 Linux 上用同一入口运行；用 `sys.executable` 调用解释器、`shutil.which()` 解析外部 CLI、`pathlib` 处理路径、`os.pathsep` 处理分隔符，`subprocess` 一律列表形式，禁止 `shell=True` 与字符串命令。
 - **禁止平台专属脚本承载检查逻辑**：不得为检查逻辑新增 `.ps1` / `.sh` / `.bat` / `.cmd` 入仓；现有 `gradlew.bat`、`welaunch.bat` 是 Gradle wrapper 与启动入口，不在此列。
 - **提交信息**：描述需含中文；`check_commit_messages.py` 只按 `--base` 校验增量提交，无 base 时输出 SKIP 而不阻断。
+- **Java 源码格式**：手写 Java 源按 `docs/development/java-code-format.md` 排版（TAB 缩进且禁用空格缩进、行尾空白/恰好一个末尾换行/连续空行 ≤2、120 行宽与 package/import/URL/长字符串例外、K&R 且控制体必带大括号、禁通配符与未使用 import、import 分组有序、包/类/方法/常量命名、注释紧贴元素）；根目录 `.editorconfig` 提供 IDE 对齐。`check_java_format.py` 是**增量 ratchet**：默认基线 `origin/main`，可由 `--base` 或 `CHECK_JAVA_FORMAT_BASE` 指定，只检查相对基线有变更且在 `java_source_common.java_source_files()` 范围内的手写 Java 文件，生成源码与构建产物排除（注释里的 auto-generated 字样不构成豁免），基线不可解析或无变更 Java 文件时输出 `SKIP:` 不阻断；改动到哪个文件就收敛哪个文件，存量缺陷不追溯整改，结构性 Javadoc 完整性由 review 负责。Java 文件的行尾空白与末尾换行由该门禁在增量范围内覆盖，`check_encoding.py` 白名单不扩到 `<module>/src`，避免重复诊断。
 - **统一入口**：`python tools/check_all.py` 自动发现 `tools/checks/check_*.py` 并调用 `run(root)` 返回 `(errors, notes)`；检查结果为 `[PASS]` / `[FAIL]` / `[SKIP]`（notes 中 `SKIP:` 前缀标识跳过），任一 FAIL 即非零退出。可用 `--root` 指定仓库根。
 - **制品门禁**：apply / archive 前运行 `python tools/check_all.py` 与 `openspec validate --strict`；CI 固定 Python 3.12 与 `@fission-ai/openspec@2.3.0`。
 
