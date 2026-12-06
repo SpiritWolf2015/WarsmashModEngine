@@ -8,7 +8,7 @@ Establishes automated static checks for repository content and their execution o
 
 ### Requirement: Local repository check suite
 
-The repository SHALL provide a locally runnable check entry point covering ini configuration, protocol definitions, documentation links, source copyright headers, encoding baseline, check script conventions, commit messages, and OpenSpec artifact validation. Each check MUST report PASS, FAIL, or SKIP with English diagnostics, and the suite MUST exit non-zero on any failure.
+The repository SHALL provide a locally runnable check entry point covering ini configuration, protocol definitions, documentation links, source copyright headers, encoding baseline, check script conventions, commit messages, OpenSpec artifact validation, Java hot-swap shape, and Java source size. Each check MUST report PASS, FAIL, or SKIP with English diagnostics, and the suite MUST exit non-zero on any failure.
 
 #### Scenario: Clean repository
 - **WHEN** a maintainer runs the check entry point on a clean checkout
@@ -29,6 +29,14 @@ The repository SHALL provide a locally runnable check entry point covering ini c
 #### Scenario: Custom root
 - **WHEN** the entry point runs with an explicit repository root argument
 - **THEN** it evaluates that root and produces the same result as running from the default root
+
+#### Scenario: Java source defect
+- **WHEN** a Java file gains a lambda, nested type, switch, or exceeds the effective-line limits
+- **THEN** the corresponding Java check fails and names the file
+
+#### Scenario: Full-scan coverage
+- **WHEN** the entry point runs on a checkout whose Java sources are unchanged relative to the base branch
+- **THEN** the Java shape and size checks still evaluate every Java file
 
 ### Requirement: Protobuf definition check
 
