@@ -29,6 +29,12 @@ context: |
     import/package lines count, and the limit is strict greater-than). Generated and
     build-output sources (build/generated-src, ANTLR/Bison/JFlex/protobuf output,
     SmashJassParser.java, SmashJassLexer.java) are excluded from both gates.
+  - Subagent workflow (authoritative section "Subagent 工作流" in CODEBUDDY.md): multi-agent
+    orchestration is opt-in only, the leader orchestrates without writing files, bypass-permission
+    modes are forbidden, roles in .codebuddy/agents/ declare disjoint writable scopes, side effects
+    (staging/commit, check_all.py, gradlew build, archive, CI and permission config) are leader-only,
+    and remote synchronization stays human-only. Enforced by .codebuddy/workflows/,
+    check_subagent_workflow.py and an explicit CI step with Windows auto-discovery.
   - Git operation boundary (authoritative section "Git 操作边界" in CODEBUDDY.md): AI may run
     local read-only and local-write Git commands and MUST report the local commit hash as unpushed;
     every remote-syncing command (push/fetch/pull/clone/submodule update/remote/gh/glab) is

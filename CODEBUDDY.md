@@ -114,6 +114,18 @@ test { useJUnitPlatform() }
 - **禁止间接形式**：不得借助脚本、CI 配置与 `run` 步骤、Git alias、IDE 或 MCP 的「同步/发布」入口等任何间接途径完成远端同步；CI 的 `run` 步骤不得出现远端同步命令。
 - **三层强制**：文档约定（本小节 + `docs/development/contributing.md` + `openspec/config.yaml` 的 context）→ 工具层（`.codebuddy/settings.json` 的 `permissions.deny` 与 `hooks.PreToolUse` 挂载的 `tools/guard_git_remote.py`，`deny` 优先级最高且配置本身禁止 AI 编辑）→ 机械门禁（`tools/checks/check_git_boundary.py` 由 `python tools/check_all.py` 自动发现，CI 的 `conventions` job 显式执行、`verify-windows` job 自动覆盖）。配置随仓库分发，新检出机器自动加载；会话启动时加载，若改动 hook 配置需重启 IDE/CLI。门禁只做静态文本与配置一致性检查，不代程序员执行任何远端同步动作。
 
+## Subagent 工作流
+
+本小节是仓库内多 agent 编排的**单一权威**说明，与 `docs/development/contributing.md`、`openspec/config.yaml`、`.codebuddy/agents/`、`.codebuddy/workflows/`、`tools/checks/check_subagent_workflow.py` 同口径；只借鉴参考项目的流程形态，不复制其代码与文档。
+
+- **显式 opt-in**：**仅当用户显式要求多 agent 编排或调用指定工作流（`scriptPath`）时启动**，日常任务用单个 `Agent`；leader 只编排不写项目文件；不使用 `bypassPermissions`；所有 subagent 继承 `permissions.deny` 与 `PreToolUse` hook，远端同步仍归程序员手动、例外无。
+- **角色与所有权**：`.codebuddy/agents/` 下每个定义用 frontmatter 的 `tools` / `disallowedTools` 落实「可写范围 / 不得修改 / 验收命令 / 禁止」；只读 `critic` 与 `runtime-verifier` 不得获得 Write / Edit；约束内联复制，改动一条需同步全部定义，由门禁校验一致性。可写角色为 `spec-steward`、`simulation-owner`、`render-owner`、`data-owner`、`parser-owner`、`net-owner`、`gate-owner`、`docs-owner`。
+- **并行判据**：能写出交集为空的「agent → 文件集合」manifest 才并行；出现交集就合并成一组或改串行。`shared` 行（`CODEBUDDY.md`、根 `build.gradle`、`settings.gradle`、`.github/workflows/ci.yml`、`tools/check_all.py`）只能 leader 单点改；发现越界问题只写进报告的「越界发现」，不动手改。
+- **leader 单点副作用**：`git add` / `commit`、`python tools/check_all.py`、`./gradlew build`、`openspec archive`、CI 与权限配置改动，均在并行阶段结束后由 leader 执行一次并用 `git diff --stat` 抽查；并发期禁止 gradle 全量构建与 staging（`check_encoding.py` 按 `git ls-files` 取文件，本机 `core.autocrlf=true`）。
+- **产出与对抗验证**：`.codebuddy/workflows/change-review.js` 为只读评审（Scout 锁定范围 → 8 维度并行 → 每条 finding 对抗验证 → 汇总），`parallel-implement.js` 按 manifest 分组实施；产出用「prompt 钉死 JSON 字段名 + 文本解析」，不用 `schema`；对抗验证默认 `refuted=true`，解析失败按不成立；空范围中止、null 结果 `.filter(Boolean)` 并 log 未覆盖项、禁批量 `sed -i`、越界写入回退。规格门/代码门/人拍板/归档是编排层串行链，不写进 JS。
+- **三层强制**：文档约定（本小节 + `contributing.md` + `openspec/config.yaml` 的 context）→ 工具层（角色 frontmatter、`settings.json` 的 deny 与 hook）→ 机械门禁（`tools/checks/check_subagent_workflow.py` 由 `python tools/check_all.py` 自动发现，检查数由 14 增至 15；CI 的 `conventions` job 显式执行、`verify-windows` 自动覆盖）。配置随仓库分发，新检出机器自动加载；会话启动时加载，改动 `agents/` 或 hook 配置需重启 IDE/CLI。门禁只做静态配置一致性与自测，不证明工作流在真实会话中已加载。
+- **试点顺序**：只读 `critic` + `change-review.js` 先行 → 门禁与 CI → 固化全部角色 → 最后在文件集确实不相交的小 change 上试 `parallel-implement.js`。
+
 ## 仓库校验与工具脚本约定
 
 本小节是仓库规范的单一权威；贡献者细则见 `docs/development/contributing.md`，由 `python tools/check_all.py` 与 CI 共同强制。

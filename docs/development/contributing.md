@@ -26,7 +26,7 @@ status: complete
 1. 从 `main` 创建分支
 2. 改动代码与对应文档（**docs-as-code**：文档与代码同 PR 更新）
 3. 按 [代码风格](code-style.md) 与 [Java 代码格式规范](java-code-format.md) 检查格式、编码基线、注释语言（全量手写源码）、H1/H2/H3 结构、2000/200 有效行与版权头，并按 [架构设计原则](architecture-principles.md) 的检查表逐条自查 SRP/OCP/LSP/DIP/ISP/LoD/CARP；design.md 需写明「架构原则合规」声明，偏离原则时写明理由
-4. 运行 `python tools/check_all.py` 通过全部静态校验：ini 配置、协议定义、文档链接、版权头、`.proto` 定义与引用、编码基线、检查脚本约定、**注释语言**、提交信息、OpenSpec 制品、**Java 源码格式**、**Java 热更形态**、**Java 源规模**、**Git 操作边界**。后两项为全量硬门禁，扫描全部手写 Java 源码（`build/generated-src` 与带生成器头的生成源码排除），无 allowlist、不按增量抽样；**Java 源码格式**是增量 ratchet，只检查相对 `origin/main` 有变更的手写 Java 文件。检查逐项打印 `[PASS]` / `[FAIL]` / `[SKIP]`，任一 FAIL 即非零退出；无 `.proto`、无提交 base、无 OpenSpec CLI、无格式基线或无变更 Java 文件时对应检查打印 `[SKIP]` 而不阻断
+4. 运行 `python tools/check_all.py` 通过全部静态校验：ini 配置、协议定义、文档链接、版权头、`.proto` 定义与引用、编码基线、检查脚本约定、**注释语言**、提交信息、OpenSpec 制品、**Java 源码格式**、**Java 热更形态**、**Java 源规模**、**Git 操作边界**、**Subagent 工作流**。后两项为全量硬门禁，扫描全部手写 Java 源码（`build/generated-src` 与带生成器头的生成源码排除），无 allowlist、不按增量抽样；**Java 源码格式**是增量 ratchet，只检查相对 `origin/main` 有变更的手写 Java 文件。检查逐项打印 `[PASS]` / `[FAIL]` / `[SKIP]`，任一 FAIL 即非零退出；无 `.proto`、无提交 base、无 OpenSpec CLI、无格式基线或无变更 Java 文件时对应检查打印 `[SKIP]` 而不阻断
 5. 运行 `openspec validate --all --strict --no-interactive` 严格校验制品格式
 6. 运行 `./gradlew build` 验证编译
 7. 提交 PR，说明改了什么、为什么、如何验证；CI 会在 PR 与 `main` 推送上自动重跑第 4～6 步，任一失败即阻断合并
@@ -37,15 +37,29 @@ status: complete
 
 | Job | 运行环境 | 内容 |
 |---|---|---|
-| `conventions` | Ubuntu + Python 3.12 | 不装 JDK/Gradle；只读权限与完整 checkout；`python tools/check_all.py`、显式的 `Run Git operation boundary gate`、显式的 Java 格式增量门禁、提交信息增量检查、`openspec validate` 严格校验 |
+| `conventions` | Ubuntu + Python 3.12 | 不装 JDK/Gradle；只读权限与完整 checkout；`python tools/check_all.py`、显式的 `Run Git operation boundary gate`、`Run subagent workflow gate`、显式的 Java 格式增量门禁、提交信息增量检查、`openspec validate` 严格校验 |
 | `build` | Ubuntu + Temurin 25 | `./gradlew build` |
-| `verify-windows` | Windows + Python 3.12 | 重跑 `python tools/check_all.py`，自动发现同一 Java 格式门禁与 Git 操作边界门禁，复验双平台同口径 |
+| `verify-windows` | Windows + Python 3.12 | 重跑 `python tools/check_all.py`，自动发现同一 Java 格式门禁、Git 操作边界与 Subagent 工作流门禁，复验双平台同口径 |
 
 `conventions` 固定 `@fission-ai/openspec@2.3.0` 与 Python 3.12，与本地使用同一检查入口，不在 YAML 里另写检查逻辑。CI 的 `run` 只放单行命令、不含 shell 语法，也不含远端同步命令。三个 job 的 `fetch-depth: 0` 保留完整历史，供增量基线解析。
 
 ### Git 操作边界
 
 Git 权限边界以根目录 [`CODEBUDDY.md`](../../CODEBUDDY.md) 的「Git 操作边界」小节为单一权威：AI 只做本地只读与本地写入操作（含提交后报告本地 hash 与「未推送」），`push` / `fetch` / `pull` / `clone` / `remote` / `gh` / `glab` 等远端同步命令**仅程序员手动执行、例外无**，且禁止脚本、CI、alias、IDE/MCP 等间接形式。工具层由 `.codebuddy/settings.json` 的 `permissions.deny` 与 `PreToolUse` hook `tools/guard_git_remote.py` 兜底；`tools/checks/check_git_boundary.py` 由 `check_all.py` 自动发现（检查数由 13 增至 14），并在 `conventions` job 以 `Run Git operation boundary gate` 显式执行、`verify-windows` 自动覆盖。配置与拦截脚本随仓库分发，改动 hook 后需重启 IDE/CLI 才会加载。
+
+### Subagent 工作流
+
+多 agent 编排以根目录 [`CODEBUDDY.md`](../../CODEBUDDY.md) 的「Subagent 工作流」小节为单一权威：**仅用户显式要求或调用指定工作流时启动**，leader 只编排不写，不用 `bypassPermissions`，所有 subagent 继承 `permissions.deny` 与 hook。角色定义在 `.codebuddy/agents/`（只读 `critic` / `runtime-verifier` 无 Write/Edit），编排脚本在 `.codebuddy/workflows/`；并行的唯一判据是「agent → 文件集合」manifest 交集为空，`shared` 行与 staging / 全量 `check_all.py` / `./gradlew build` / 归档一律 leader 单点。`tools/checks/check_subagent_workflow.py` 由 `check_all.py` 自动发现（检查数由 14 增至 15），在 `conventions` job 以 `Run subagent workflow gate` 显式执行、`verify-windows` 自动覆盖。配置随仓库分发，改动 `agents/` 或 hook 后需重启 IDE/CLI 才会加载。
+
+#### 串行编排链与规格门
+
+`/opsx:propose`（或 `/openspec-propose`）→ `spec-steward` 产出四件套 → **规格门**：只读 `critic` 按清单第 6 项核四件套一致性与 `design.md`「架构原则合规」表，**由人拍板（不拿沉默当授权）**，无证据项 MUST NOT 写成「用户已确认」→ `/openspec-apply-change`（对应 owner）→ `critic` **代码门**（全清单）→ leader 本地 commit 并报告 hash 与「未推送」→ **人工 push** → 双平台 CI 跑 `python tools/check_all.py` → `/openspec-archive-change`。
+
+实现期确需改动四件套任一 artifact 即视为**规格解锁**：MUST 同步回查其余三份，由 `spec-steward` 修订后**重走规格门**（重新出报告、重新由人拍板），不得由实现方自行放行。目标与方向已清楚的小改动、纯文档 / 规则改动可显式声明省略规格门，但人工清单如实标注与 `python tools/check_all.py` 门禁不可省。
+
+#### 试点顺序
+
+按风险递增：① 只读 `critic` + `change-review.js`（零写入风险，先用已归档的小 change 验证输出格式、对抗验证与静默失败防线）→ ② `check_subagent_workflow.py` + CI 显式步骤 + 双平台验证 → ③ 固化全部角色 → ④ 在文件集确实不相交的小 change 上试 `parallel-implement.js`。一次性全上无法定位是哪一层出问题。
 
 ### Java 格式门禁口径与豁免
 
@@ -69,7 +83,7 @@ Git 权限边界以根目录 [`CODEBUDDY.md`](../../CODEBUDDY.md) 的「Git 操�
 - `CODEOWNERS` 尚未配置
 - markdownlint 尚未接入
 
-CI 已接入编码基线、检查脚本约定、注释语言、提交信息、OpenSpec 制品、Java 源码格式（增量）、Java 热更形态、Java 源规模、Git 操作边界、文档链接、ini 配置、版权头与协议定义校验，见 [如何撰写文档](writing-docs.md) 的校验脚本一节。
+CI 已接入编码基线、检查脚本约定、注释语言、提交信息、OpenSpec 制品、Java 源码格式（增量）、Java 热更形态、Java 源规模、Git 操作边界、Subagent 工作流、文档链接、ini 配置、版权头与协议定义校验，见 [如何撰写文档](writing-docs.md) 的校验脚本一节。
 
 ### 整改期 CI 说明
 

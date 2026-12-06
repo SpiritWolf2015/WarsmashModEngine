@@ -25,6 +25,8 @@ jobs:
         run: python tools/check_all.py
       - name: Run Git operation boundary gate
         run: python tools/checks/check_git_boundary.py
+      - name: Run subagent workflow gate
+        run: python tools/checks/check_subagent_workflow.py
       - name: Run Java source format gate (ratchet origin/main)
         run: python tools/checks/check_java_format.py --base origin/main
       - name: Validate OpenSpec artifacts
