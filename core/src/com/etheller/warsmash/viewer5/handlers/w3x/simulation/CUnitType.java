@@ -43,15 +43,15 @@ public class CUnitType {
 	private final EnumSet<CUnitClassification> classifications;
 	private final List<CUnitAttack> attacks;
 	private final int attacksEnabled;
-	private final String armorType; // used for audio
+	private final String armorType; // 用于音频
 	private final boolean raise;
 	private final boolean decay;
 	private final CDefenseType defenseType;
 	private final float impactZ;
 	private final float deathTime;
 
-	// TODO: this should probably not be stored as game state, i.e., is it really
-	// game data? can we store it in a cleaner way?
+	// 待办：这大概不该作为游戏状态存储，它真的是
+	// 游戏数据吗？能否用更干净的方式保存？
 	private final BufferedImage buildingPathingPixelMap;
 	private final EnumSet<CTargetType> targetedAs;
 	private final float defaultAcquisitionRange;
@@ -516,7 +516,7 @@ public class CUnitType {
 		return this.castPoint;
 	}
 
-	// "isCan" - these method names are computer generated, cut me some slack
+	// "isCan"——这些方法名是自动生成的，请多包涵
 	public boolean isCanBeBuiltOnThem() {
 		return this.canBeBuiltOnThem;
 	}

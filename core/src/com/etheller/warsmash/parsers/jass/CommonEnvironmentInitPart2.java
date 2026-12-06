@@ -274,7 +274,7 @@ new CommonEnvironmentInitPart1(this.outer, jassProgramVisitor, war3MapViewer).ru
 					new JassNative954_ResumeTimer(this.outer));
 
 			// ============================================================================
-			// Group API
+			// 单位组 API
 			//
 			jassProgramVisitor.getJassNativeManager().createNative("CreateGroup", new Jass2Anon703(this.outer.groupType));
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyGroup",
@@ -305,8 +305,8 @@ new CommonEnvironmentInitPart1(this.outer, jassProgramVisitor, war3MapViewer).ru
 					new JassNative943_IssuePointOrderLoc(this.outer));
 			this.outer.issuePointOrderById = new JassNative942_IssuePointOrderLoc(this.outer);
 			jassProgramVisitor.getJassNativeManager().createNative("IssuePointOrderById", this.outer.issuePointOrderById);
-			// TODO if BuildOrderById is actually different from PointOrderById then this.outer
-			// needs to be fixed:
+			// 待办：如果 BuildOrderById 与 PointOrderById 实际不同，那么 this.outer
+			// 需要修正：
 			jassProgramVisitor.getJassNativeManager().createNative("IssueBuildOrderById", this.outer.issuePointOrderById);
 			jassProgramVisitor.getJassNativeManager().createNative("IssueTargetOrder",
 					new JassNative941_IssueTargetOrder(this.outer));
@@ -353,7 +353,7 @@ new CommonEnvironmentInitPart1(this.outer, jassProgramVisitor, war3MapViewer).ru
 			jassProgramVisitor.getJassNativeManager().createNative("FirstOfGroup",
 					new JassNative920_FirstOfGroup(this.outer.unitType));
 			// ============================================================================
-			// Force API
+			// 玩家势力 API
 			//
 			jassProgramVisitor.getJassNativeManager().createNative("CreateForce",
 					new JassNative919_CreateForce(this.outer.forceType));
@@ -376,7 +376,7 @@ new CommonEnvironmentInitPart1(this.outer, jassProgramVisitor, war3MapViewer).ru
 			jassProgramVisitor.getJassNativeManager().createNative("ForForce",
 					new JassNative910_ForForce());
 			// ============================================================================
-			// Region and Location API
+			// 区域与位置 API
 			//
 			jassProgramVisitor.getJassNativeManager().createNative("Rect", new JassNative909_Rect(this.outer.rectType));
 			jassProgramVisitor.getJassNativeManager().createNative("RectFromLoc",
@@ -438,7 +438,7 @@ new CommonEnvironmentInitPart1(this.outer, jassProgramVisitor, war3MapViewer).ru
 			jassProgramVisitor.getJassNativeManager().createNative("GetWorldBounds",
 					new JassNative881_GetWorldBounds(this.outer.rectType, this.outer));
 			// ============================================================================
-			// Native trigger interface
+			// 原生触发器接口
 			//
 			setupTriggerAPI(jassProgramVisitor, this.outer.triggerType, this.outer.triggeractionType, this.outer.triggerconditionType, this.outer.boolexprType,
 					this.outer.conditionfuncType, this.outer.filterfuncType, this.outer.eventidType);
@@ -456,7 +456,7 @@ new CommonEnvironmentInitPart1(this.outer, jassProgramVisitor, war3MapViewer).ru
 					new JassNative875_GetEnumItem(this.outer.itemType));
 
 			// ============================================================================
-			// Trigger Game Event API
+			// 触发器游戏事件 API
 			// ============================================================================
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterVariableEvent",
 					new JassNative874_TriggerRegisterVariableEvent(this.outer.eventType));

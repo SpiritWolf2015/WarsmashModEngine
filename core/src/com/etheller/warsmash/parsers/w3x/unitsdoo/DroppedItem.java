@@ -7,9 +7,7 @@ import com.etheller.warsmash.util.War3ID;
 import com.google.common.io.LittleEndianDataInputStream;
 import com.google.common.io.LittleEndianDataOutputStream;
 
-/**
- * A dropped item.
- */
+/** 掉落的物品。 */
 public class DroppedItem {
 	private War3ID id;
 	private int chance;

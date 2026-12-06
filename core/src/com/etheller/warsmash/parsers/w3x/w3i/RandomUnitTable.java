@@ -16,7 +16,7 @@ public class RandomUnitTable {
 	private final List<RandomUnit> units = new ArrayList<>();
 
 	public void load(final LittleEndianDataInputStream stream) throws IOException {
-		this.id = stream.readInt(); // TODO is this a War3ID?
+		this.id = stream.readInt(); // 待办：这是 War3ID 吗？
 		this.name = ParseUtils.readUntilNull(stream);
 		this.positions = stream.readInt();
 		this.columnTypes = ParseUtils.readInt32Array(stream, this.positions);

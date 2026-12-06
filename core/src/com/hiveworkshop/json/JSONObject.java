@@ -101,21 +101,15 @@ import java.util.regex.Pattern;
  * @version 2016-08-15
  */
 public class JSONObject {
-    /**
-     * JSONObject.NULL is equivalent to the value that JavaScript calls null,
-     * whilst Java's null is equivalent to the value that JavaScript calls
-     * undefined.
+    /** JSONObject.NULL 等价于 JavaScript 所称的 null，而 Java 的 null 等价于 JavaScript 所称的 undefined。
      */
 
     
-    /**
-     *  Regular Expression Pattern that matches JSON Numbers. This is primarily used for
-     *  output to guarantee that we are always writing valid JSON. 
+    /** 匹配 JSON 数字的正则表达式，主要用于输出时保证始终写出合法 JSON。
      */
     static final Pattern NUMBER_PATTERN = Pattern.compile("-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?");
 
-    /**
-     * The map where the JSONObject's properties are kept.
+    /** 保存 JSONObject 各属性的映射。
      */
     private final Map<String, Object> map;
 
@@ -127,28 +121,19 @@ public class JSONObject {
      */
     public static final Object NULL = new Null();
 
-    /**
-     * Construct an empty JSONObject.
+    /** 构造空 JSONObject。
      */
     public JSONObject() {
-        // HashMap is used on purpose to ensure that elements are unordered by 
-        // the specification.
-        // JSON tends to be a portable transfer format to allows the container 
-        // implementations to rearrange their items for a faster element 
-        // retrieval based on associative access.
-        // Therefore, an implementation mustn't rely on the order of the item.
+        // 特意使用 HashMap，以确保按规范
+        // 元素无序。
+        // JSON 倾向于作为可移植的传输格式，允许容器
+        // 实现重新排列元素，以便基于关联访问
+        // 更快地取元素。
+        // 因此实现不得依赖元素的顺序。
         this.map = new HashMap<String, Object>();
     }
 
-    /**
-     * Construct a JSONObject from a subset of another JSONObject. An array of
-     * strings is used to identify the keys that should be copied. Missing keys
-     * are ignored.
-     *
-     * @param jo
-     *            A JSONObject.
-     * @param names
-     *            An array of strings.
+    /** 由另一个 JSONObject 的子集构造 JSONObject。用字符串数组指定应复制的键，缺失的键被忽略。@param jo 为 JSONObject，@param names 为字符串数组。
      */
     public JSONObject(JSONObject jo, String[] names) {
         this(names.length);
@@ -160,14 +145,7 @@ public class JSONObject {
         }
     }
 
-    /**
-     * Construct a JSONObject from a JSONTokener.
-     *
-     * @param x
-     *            A JSONTokener object containing the source string.
-     * @throws JSONException
-     *             If there is a syntax error in the source string or a
-     *             duplicated key.
+    /** 由 JSONTokener 构造 JSONObject。@param x 为含源字符串的 JSONTokener 对象，@throws JSONException 表示源字符串有语法错误或键重复。
      */
     public JSONObject(JSONTokener x) throws JSONException {
         this();
@@ -199,7 +177,7 @@ public class JSONObject {
             		}
             }
 
-            // The key is followed by ':'.
+            // 键后面跟 ':'。
 
             c = x.nextClean();
             if (c != ':') {
@@ -209,19 +187,19 @@ public class JSONObject {
             // Use syntaxError(..) to include error location
             
             if (key != null) {
-                // Check if key exists
+                // 检查键是否存在
                 if (this.opt(key) != null) {
-                    // key already exists
+                    // 键已存在
                     throw x.syntaxError("Duplicate key \"" + key + "\"");
                 }
-                // Only add value if non-null
+                // 仅在值非 null 时添加
                 Object value = x.nextValue();
                 if (value!=null) {
                     this.put(key, value);
                 }
             }
 
-            // Pairs are separated by ','.
+            // 键值对以 ',' 分隔。
 
                         {
             	final Object _sw136 = x.nextClean();
@@ -248,16 +226,7 @@ public class JSONObject {
         }
     }
 
-    /**
-     * Construct a JSONObject from a Map.
-     *
-     * @param m
-     *            A map object that can be used to initialize the contents of
-     *            the JSONObject.
-     * @throws JSONException
-     *            If a value in the map is non-finite number.
-     * @throws NullPointerException
-     *            If a key in the map is <code>null</code>
+    /** 由 Map 构造 JSONObject。@param m 为用于初始化 JSONObject 内容的映射对象，@throws JSONException 表示映射中有非有限数，@throws NullPointerException 表示映射中有 null 键。
      */
     public JSONObject(Map<?, ?> m) {
         if (m == null) {
@@ -339,19 +308,7 @@ public class JSONObject {
         this.populateMap(bean);
     }
 
-    /**
-     * Construct a JSONObject from an Object, using reflection to find the
-     * public members. The resulting JSONObject's keys will be the strings from
-     * the names array, and the values will be the field values associated with
-     * those keys in the object. If a key is not found or not visible, then it
-     * will not be copied into the new JSONObject.
-     *
-     * @param object
-     *            An object that has fields that should be used to make a
-     *            JSONObject.
-     * @param names
-     *            An array of strings, the names of the fields to be obtained
-     *            from the object.
+    /** 由 Object 通过反射查找公有成员构造 JSONObject。所得 JSONObject 的键是 names 数组中的字符串，值是对象中与这些键关联的字段值；键未找到或不可见时不会复制到新 JSONObject。@param object 为含用于生成 JSONObject 字段的对象，@param names 为字符串数组，即要从对象获取的字段名。
      */
     public JSONObject(Object object, String names[]) {
         this(names.length);
@@ -381,31 +338,23 @@ public class JSONObject {
         this(new JSONTokener(source));
     }
 
-    /**
-     * Construct a JSONObject from a ResourceBundle.
-     *
-     * @param baseName
-     *            The ResourceBundle base name.
-     * @param locale
-     *            The Locale to load the ResourceBundle for.
-     * @throws JSONException
-     *             If any JSONExceptions are detected.
+    /** 由 ResourceBundle 构造 JSONObject。@param baseName 为 ResourceBundle 基名，@param locale 为加载 ResourceBundle 所用的 Locale，@throws JSONException 表示检测到 JSONException。
      */
     public JSONObject(String baseName, Locale locale) throws JSONException {
         this();
         ResourceBundle bundle = ResourceBundle.getBundle(baseName, locale,
                 Thread.currentThread().getContextClassLoader());
 
-// Iterate through the keys in the bundle.
+// 遍历 bundle 中的键。
 
         Enumeration<String> keys = bundle.getKeys();
         while (keys.hasMoreElements()) {
             Object key = keys.nextElement();
             if (key != null) {
 
-// Go through the path, ensuring that there is a nested JSONObject for each
-// segment except the last. Add the value using the last segment's name into
-// the deepest nested JSONObject.
+// 沿路径逐段检查，确保除最后一段外每段都有嵌套 JSONObject，
+// 然后用最后一段的名称把值加入
+// 最深的嵌套 JSONObject。
 
                 String[] path = ((String) key).split("\\.");
                 int last = path.length - 1;
@@ -424,37 +373,13 @@ public class JSONObject {
         }
     }
     
-    /**
-     * Constructor to specify an initial capacity of the internal map. Useful for library 
-     * internal calls where we know, or at least can best guess, how big this JSONObject
-     * will be.
-     * 
-     * @param initialCapacity initial capacity of the internal map.
+    /** 指定内部映射初始容量的构造器。适用于库内部调用，那时我们已知或至少能大致估计该 JSONObject 会有多大。@param initialCapacity 为内部映射的初始容量。
      */
     protected JSONObject(int initialCapacity){
         this.map = new HashMap<String, Object>(initialCapacity);
     }
 
-    /**
-     * Accumulate values under a key. It is similar to the put method except
-     * that if there is already an object stored under the key then a JSONArray
-     * is stored under the key to hold all of the accumulated values. If there
-     * is already a JSONArray, then the new value is appended to it. In
-     * contrast, the put method replaces the previous value.
-     *
-     * If only one value is accumulated that is not a JSONArray, then the result
-     * will be the same as using put. But if multiple values are accumulated,
-     * then the result will be like append.
-     *
-     * @param key
-     *            A key string.
-     * @param value
-     *            An object to be accumulated under the key.
-     * @return this.
-     * @throws JSONException
-     *            If the value is non-finite number.
-     * @throws NullPointerException
-     *            If the key is <code>null</code>.
+    /** 按键累加值。与 put 类似，区别在于若该键下已有对象，则会在该键下存放 JSONArray 以容纳所有累加值；若已有 JSONArray，则把新值追加进去。相反，put 会替换旧值。若只累加了一个非 JSONArray 的值，结果与 put 相同；若累加多个值，结果类似 append。@param key 为键字符串，@param value 为要在该键下累加的对象，@return 返回 this，@throws JSONException 表示值为非有限数，@throws NullPointerException 表示键为 null。
      */
     public JSONObject accumulate(String key, Object value) throws JSONException {
         testValidity(value);
@@ -471,22 +396,7 @@ public class JSONObject {
         return this;
     }
 
-    /**
-     * Append values to the array under a key. If the key does not exist in the
-     * JSONObject, then the key is put in the JSONObject with its value being a
-     * JSONArray containing the value parameter. If the key was already
-     * associated with a JSONArray, then the value parameter is appended to it.
-     *
-     * @param key
-     *            A key string.
-     * @param value
-     *            An object to be accumulated under the key.
-     * @return this.
-     * @throws JSONException
-     *            If the value is non-finite number or if the current value associated with
-     *             the key is not a JSONArray.
-     * @throws NullPointerException
-     *            If the key is <code>null</code>.
+    /** 向某键下的数组追加值。若 JSONObject 中不存在该键，则以含 value 参数的 JSONArray 作为其值放入；若该键已关联 JSONArray，则把 value 参数追加进去。@param key 为键字符串，@param value 为要在该键下累加的对象，@return 返回 this，@throws JSONException 表示值为非有限数或该键当前关联值不是 JSONArray，@throws NullPointerException 表示键为 null。
      */
     public JSONObject append(String key, Object value) throws JSONException {
         testValidity(value);
@@ -502,20 +412,14 @@ public class JSONObject {
         return this;
     }
 
-    /**
-     * Produce a string from a double. The string "null" will be returned if the
-     * number is not finite.
-     *
-     * @param d
-     *            A double.
-     * @return A String.
+    /** 由 double 生成字符串，数值非有限时返回字符串 "null"。@param d 为 double，@return 返回 String。
      */
     public static String doubleToString(double d) {
         if (Double.isInfinite(d) || Double.isNaN(d)) {
             return "null";
         }
 
-// Shave off trailing zeros and decimal point, if possible.
+// 尽可能去掉末尾的零与小数点。
 
         String string = Double.toString(d);
         if (string.indexOf('.') > 0 && string.indexOf('e') < 0
@@ -530,14 +434,7 @@ public class JSONObject {
         return string;
     }
 
-    /**
-     * Get the value object associated with a key.
-     *
-     * @param key
-     *            A key string.
-     * @return The object associated with the key.
-     * @throws JSONException
-     *             if the key is not found.
+    /** 取与键关联的值对象。@param key 为键字符串，@return 返回与该键关联的对象，@throws JSONException 表示未找到该键。
      */
     public Object get(String key) throws JSONException {
         if (key == null) {
@@ -550,26 +447,14 @@ public class JSONObject {
         return object;
     }
 
-    /**
-     * Get the enum value associated with a key.
-     * 
-     * @param <E>
-     *            Enum Type
-     * @param clazz
-     *           The type of enum to retrieve.
-     * @param key
-     *           A key string.
-     * @return The enum value associated with the key
-     * @throws JSONException
-     *             if the key is not found or if the value cannot be converted
-     *             to an enum.
+    /** 取与键关联的枚举值。@param <E> 为枚举类型，@param clazz 为要取的枚举类型，@param key 为键字符串，@return 返回与该键关联的枚举值，@throws JSONException 表示未找到键或值不能转换为枚举。
      */
     public <E extends Enum<E>> E getEnum(Class<E> clazz, String key) throws JSONException {
         E val = optEnum(clazz, key);
         if(val==null) {
-            // JSONException should really take a throwable argument.
-            // If it did, I would re-implement this with the Enum.valueOf
-            // method and place any thrown exception in the JSONException
+            // JSONException 本应支持传入 throwable 参数。
+            // 若支持，则会改用 Enum.valueOf 重新实现
+            // 方法，并把抛出的异常放进 JSONException
             throw new JSONException("JSONObject[" + quote(key)
                     + "] is not an enum of type " + quote(clazz.getSimpleName())
                     + ".");
@@ -577,15 +462,7 @@ public class JSONObject {
         return val;
     }
 
-    /**
-     * Get the boolean value associated with a key.
-     *
-     * @param key
-     *            A key string.
-     * @return The truth.
-     * @throws JSONException
-     *             if the value is not a Boolean or the String "true" or
-     *             "false".
+    /** 取与键关联的 boolean 值。@param key 为键字符串，@return 返回真假值，@throws JSONException 表示值不是 Boolean 或字符串 "true"、"false"。
      */
     public boolean getBoolean(String key) throws JSONException {
         Object object = this.get(key);
@@ -602,15 +479,7 @@ public class JSONObject {
                 + "] is not a Boolean.");
     }
 
-    /**
-     * Get the BigInteger value associated with a key.
-     *
-     * @param key
-     *            A key string.
-     * @return The numeric value.
-     * @throws JSONException
-     *             if the key is not found or if the value cannot 
-     *             be converted to BigInteger.
+    /** 取与键关联的 BigInteger 值。@param key 为键字符串，@return 返回数值，@throws JSONException 表示未找到键或值不能转换为 BigInteger。
      */
     public BigInteger getBigInteger(String key) throws JSONException {
         Object object = this.get(key);
@@ -645,43 +514,19 @@ public class JSONObject {
                 + "] could not be converted to BigDecimal (" + object + ").");
     }
 
-    /**
-     * Get the double value associated with a key.
-     *
-     * @param key
-     *            A key string.
-     * @return The numeric value.
-     * @throws JSONException
-     *             if the key is not found or if the value is not a Number
-     *             object and cannot be converted to a number.
+    /** 取与键关联的 double 值。@param key 为键字符串，@return 返回数值，@throws JSONException 表示未找到键，或值不是 Number 且不能转换为数字。
      */
     public double getDouble(String key) throws JSONException {
         return this.getNumber(key).doubleValue();
     }
 
-    /**
-     * Get the float value associated with a key.
-     *
-     * @param key
-     *            A key string.
-     * @return The numeric value.
-     * @throws JSONException
-     *             if the key is not found or if the value is not a Number
-     *             object and cannot be converted to a number.
+    /** 取与键关联的 float 值。@param key 为键字符串，@return 返回数值，@throws JSONException 表示未找到键，或值不是 Number 且不能转换为数字。
      */
     public float getFloat(String key) throws JSONException {
         return this.getNumber(key).floatValue();
     }
 
-    /**
-     * Get the Number value associated with a key.
-     *
-     * @param key
-     *            A key string.
-     * @return The numeric value.
-     * @throws JSONException
-     *             if the key is not found or if the value is not a Number
-     *             object and cannot be converted to a number.
+    /** 取与键关联的 Number 值。@param key 为键字符串，@return 返回数值，@throws JSONException 表示未找到键，或值不是 Number 且不能转换为数字。
      */
     public Number getNumber(String key) throws JSONException {
         Object object = this.get(key);
@@ -696,28 +541,13 @@ public class JSONObject {
         }
     }
 
-    /**
-     * Get the int value associated with a key.
-     *
-     * @param key
-     *            A key string.
-     * @return The integer value.
-     * @throws JSONException
-     *             if the key is not found or if the value cannot be converted
-     *             to an integer.
+    /** 取与键关联的 int 值。@param key 为键字符串，@return 返回整数值，@throws JSONException 表示未找到键或值不能转换为整数。
      */
     public int getInt(String key) throws JSONException {
         return this.getNumber(key).intValue();
     }
 
-    /**
-     * Get the JSONArray value associated with a key.
-     *
-     * @param key
-     *            A key string.
-     * @return A JSONArray which is the value.
-     * @throws JSONException
-     *             if the key is not found or if the value is not a JSONArray.
+    /** 取与键关联的 JSONArray 值。@param key 为键字符串，@return 返回作为值的 JSONArray，@throws JSONException 表示未找到键或值不是 JSONArray。
      */
     public JSONArray getJSONArray(String key) throws JSONException {
         Object object = this.get(key);
@@ -728,14 +558,7 @@ public class JSONObject {
                 + "] is not a JSONArray.");
     }
 
-    /**
-     * Get the JSONObject value associated with a key.
-     *
-     * @param key
-     *            A key string.
-     * @return A JSONObject which is the value.
-     * @throws JSONException
-     *             if the key is not found or if the value is not a JSONObject.
+    /** 取与键关联的 JSONObject 值。@param key 为键字符串，@return 返回作为值的 JSONObject，@throws JSONException 表示未找到键或值不是 JSONObject。
      */
     public JSONObject getJSONObject(String key) throws JSONException {
         Object object = this.get(key);
@@ -746,26 +569,13 @@ public class JSONObject {
                 + "] is not a JSONObject.");
     }
 
-    /**
-     * Get the long value associated with a key.
-     *
-     * @param key
-     *            A key string.
-     * @return The long value.
-     * @throws JSONException
-     *             if the key is not found or if the value cannot be converted
-     *             to a long.
+    /** 取与键关联的 long 值。@param key 为键字符串，@return 返回 long 值，@throws JSONException 表示未找到键或值不能转换为 long。
      */
     public long getLong(String key) throws JSONException {
         return this.getNumber(key).longValue();
     }
 
-    /**
-     * Get an array of field names from a JSONObject.
-     *
-     * @param jo
-     *            JSON object
-     * @return An array of field names, or null if there are no names.
+    /** 由 JSONObject 取字段名数组。@param jo 为 JSON 对象，@return 返回字段名数组，无名称时返回 null。
      */
     public static String[] getNames(JSONObject jo) {
         if (jo.isEmpty()) {
@@ -774,12 +584,7 @@ public class JSONObject {
         return jo.keySet().toArray(new String[jo.length()]);
     }
 
-    /**
-     * Get an array of public field names from an Object.
-     *
-     * @param object
-     *            object to read
-     * @return An array of field names, or null if there are no names.
+    /** 由 Object 取公有字段名数组。@param object 为待读取对象，@return 返回字段名数组，无名称时返回 null。
      */
     public static String[] getNames(Object object) {
         if (object == null) {
@@ -798,14 +603,7 @@ public class JSONObject {
         return names;
     }
 
-    /**
-     * Get the string associated with a key.
-     *
-     * @param key
-     *            A key string.
-     * @return A string which is the value.
-     * @throws JSONException
-     *             if there is no string value for the key.
+    /** 取与键关联的字符串。@param key 为键字符串，@return 返回作为值的字符串，@throws JSONException 表示该键没有字符串值。
      */
     public String getString(String key) throws JSONException {
         Object object = this.get(key);
@@ -815,28 +613,13 @@ public class JSONObject {
         throw new JSONException("JSONObject[" + quote(key) + "] not a string.");
     }
 
-    /**
-     * Determine if the JSONObject contains a specific key.
-     *
-     * @param key
-     *            A key string.
-     * @return true if the key exists in the JSONObject.
+    /** 判断 JSONObject 是否含指定键。@param key 为键字符串，@return 键存在时返回 true。
      */
     public boolean has(String key) {
         return this.map.containsKey(key);
     }
 
-    /**
-     * Increment a property of a JSONObject. If there is no such property,
-     * create one with a value of 1. If there is such a property, and if it is
-     * an Integer, Long, Double, or Float, then add one to it.
-     *
-     * @param key
-     *            A key string.
-     * @return this.
-     * @throws JSONException
-     *             If there is already a property with this name that is not an
-     *             Integer, Long, Double, or Float.
+    /** 递增 JSONObject 的某个属性。若无该属性则以 1 创建；若已存在且为 Integer、Long、Double 或 Float，则加一。@param key 为键字符串，@return 返回 this，@throws JSONException 表示同名属性不是上述数值类型。
      */
     public JSONObject increment(String key) throws JSONException {
         Object value = this.opt(key);
@@ -860,14 +643,7 @@ public class JSONObject {
         return this;
     }
 
-    /**
-     * Determine if the value associated with the key is <code>null</code> or if there is no
-     * value.
-     *
-     * @param key
-     *            A key string.
-     * @return true if there is no value associated with the key or if the value
-     *        is the JSONObject.NULL object.
+    /** 判断与键关联的值是否为 null 或无值。@param key 为键字符串，@return 该键无值或值为 JSONObject.NULL 时返回 true。
      */
     public boolean isNull(String key) {
         return JSONObject.NULL.equals(this.opt(key));
@@ -913,30 +689,19 @@ public class JSONObject {
         return this.map.entrySet();
     }
 
-    /**
-     * Get the number of keys stored in the JSONObject.
-     *
-     * @return The number of keys in the JSONObject.
+    /** 取 JSONObject 中保存的键数量。@return 返回键数量。
      */
     public int length() {
         return this.map.size();
     }
 
-    /**
-     * Check if JSONObject is empty.
-     *
-     * @return true if JSONObject is empty, otherwise false.
+    /** 检查 JSONObject 是否为空。@return 为空返回 true，否则返回 false。
      */
     public boolean isEmpty() {
         return this.map.isEmpty();
     }
 
-    /**
-     * Produce a JSONArray containing the names of the elements of this
-     * JSONObject.
-     *
-     * @return A JSONArray containing the key strings, or null if the JSONObject
-     *        is empty.
+    /** 生成含本 JSONObject 各元素名称的 JSONArray。@return 返回含键字符串的 JSONArray，JSONObject 为空时返回 null。
      */
     public JSONArray names() {
     	if(this.map.isEmpty()) {
@@ -945,14 +710,7 @@ public class JSONObject {
         return new JSONArray(this.map.keySet());
     }
 
-    /**
-     * Produce a string from a Number.
-     *
-     * @param number
-     *            A Number
-     * @return A String.
-     * @throws JSONException
-     *             If n is a non-finite number.
+    /** 由 Number 生成字符串。@param number 为 Number，@return 返回 String，@throws JSONException 表示 n 为非有限数。
      */
     public static String numberToString(Number number) throws JSONException {
         if (number == null) {
@@ -960,7 +718,7 @@ public class JSONObject {
         }
         testValidity(number);
 
-        // Shave off trailing zeros and decimal point, if possible.
+        // 尽可能去掉末尾的零与小数点。
 
         String string = number.toString();
         if (string.indexOf('.') > 0 && string.indexOf('e') < 0
@@ -975,45 +733,19 @@ public class JSONObject {
         return string;
     }
 
-    /**
-     * Get an optional value associated with a key.
-     *
-     * @param key
-     *            A key string.
-     * @return An object which is the value, or null if there is no value.
+    /** 取与键关联的可选值。@param key 为键字符串，@return 返回作为值的对象，无值则返回 null。
      */
     public Object opt(String key) {
         return key == null ? null : this.map.get(key);
     }
 
-    /**
-     * Get the enum value associated with a key.
-     * 
-     * @param <E>
-     *            Enum Type
-     * @param clazz
-     *            The type of enum to retrieve.
-     * @param key
-     *            A key string.
-     * @return The enum value associated with the key or null if not found
+    /** 取与键关联的枚举值。@param <E> 为枚举类型，@param clazz 为要取的枚举类型，@param key 为键字符串，@return 返回与该键关联的枚举值，未找到返回 null。
      */
     public <E extends Enum<E>> E optEnum(Class<E> clazz, String key) {
         return this.optEnum(clazz, key, null);
     }
 
-    /**
-     * Get the enum value associated with a key.
-     * 
-     * @param <E>
-     *            Enum Type
-     * @param clazz
-     *            The type of enum to retrieve.
-     * @param key
-     *            A key string.
-     * @param defaultValue
-     *            The default in case the value is not found
-     * @return The enum value associated with the key or defaultValue
-     *            if the value is not found or cannot be assigned to <code>clazz</code>
+    /** 取与键关联的枚举值。@param <E> 为枚举类型，@param clazz 为要取的枚举类型，@param key 为键字符串，@param defaultValue 为未找到时的默认值，@return 返回与该键关联的枚举值，未找到或不能赋给 clazz 时返回 defaultValue。
      */
     public <E extends Enum<E>> E optEnum(Class<E> clazz, String key, E defaultValue) {
         try {
@@ -1022,7 +754,7 @@ public class JSONObject {
                 return defaultValue;
             }
             if (clazz.isAssignableFrom(val.getClass())) {
-                // we just checked it!
+                // 我们刚检查过它！
                 @SuppressWarnings("unchecked")
                 E myE = (E) val;
                 return myE;
@@ -1035,13 +767,7 @@ public class JSONObject {
         }
     }
 
-    /**
-     * Get an optional boolean associated with a key. It returns false if there
-     * is no such key, or if the value is not Boolean.TRUE or the String "true".
-     *
-     * @param key
-     *            A key string.
-     * @return The truth.
+    /** 取与键关联的可选 boolean。无该键或值不是 Boolean.TRUE、字符串 "true" 时返回 false。@param key 为键字符串，@return 返回真假值。
      */
     public boolean optBoolean(String key) {
         return this.optBoolean(key, false);
@@ -1067,7 +793,7 @@ public class JSONObject {
             return ((Boolean) val).booleanValue();
         }
         try {
-            // we'll use the get anyway because it does string conversion.
+            // 仍使用 get，因为它会做字符串转换。
             return this.getBoolean(key);
         } catch (Exception e) {
             return defaultValue;
@@ -1120,7 +846,7 @@ public class JSONObject {
                 || val instanceof Short || val instanceof Byte){
             return new BigDecimal(((Number) val).longValue());
         }
-        // don't check if it's a string in case of unchecked Number subclasses
+        // 对于未检查的 Number 子类，不判断是否为字符串
         try {
             return new BigDecimal(val.toString());
         } catch (Exception e) {
@@ -1128,16 +854,7 @@ public class JSONObject {
         }
     }
 
-    /**
-     * Get an optional BigInteger associated with a key, or the defaultValue if
-     * there is no such key or if its value is not a number. If the value is a
-     * string, an attempt will be made to evaluate it as a number.
-     *
-     * @param key
-     *            A key string.
-     * @param defaultValue
-     *            The default.
-     * @return An object which is the value.
+    /** 取与键关联的可选 BigInteger，无该键或值不是数字时返回 defaultValue。若值是字符串，会尝试按数值解析。@param key 为键字符串，@param defaultValue 为默认值，@return 返回作为值的对象。
      */
     public BigInteger optBigInteger(String key, BigInteger defaultValue) {
         Object val = this.opt(key);
@@ -1171,13 +888,13 @@ public class JSONObject {
                 || val instanceof Short || val instanceof Byte){
             return BigInteger.valueOf(((Number) val).longValue());
         }
-        // don't check if it's a string in case of unchecked Number subclasses
+        // 对于未检查的 Number 子类，不判断是否为字符串
         try {
-            // the other opt functions handle implicit conversions, i.e. 
+            // 其它 opt 函数会处理隐式转换，即
             // jo.put("double",1.1d);
             // jo.optInt("double"); -- will return 1, not an error
-            // this conversion to BigDecimal then to BigInteger is to maintain
-            // that type cast support that may truncate the decimal.
+            // 这里先转 BigDecimal 再转 BigInteger，是为了保持
+            // 那种可能截断小数部分的类型转换支持。
             final String valStr = val.toString();
             if(isDecimalNotation(valStr)) {
                 return new BigDecimal(valStr).toBigInteger();
@@ -1188,29 +905,13 @@ public class JSONObject {
         }
     }
 
-    /**
-     * Get an optional double associated with a key, or NaN if there is no such
-     * key or if its value is not a number. If the value is a string, an attempt
-     * will be made to evaluate it as a number.
-     *
-     * @param key
-     *            A string which is the key.
-     * @return An object which is the value.
+    /** 取与键关联的可选 double，无该键或值不是数字时返回 NaN。若值是字符串，会尝试按数值解析。@param key 为作为键的字符串，@return 返回作为值的对象。
      */
     public double optDouble(String key) {
         return this.optDouble(key, Double.NaN);
     }
 
-    /**
-     * Get an optional double associated with a key, or the defaultValue if
-     * there is no such key or if its value is not a number. If the value is a
-     * string, an attempt will be made to evaluate it as a number.
-     *
-     * @param key
-     *            A key string.
-     * @param defaultValue
-     *            The default.
-     * @return An object which is the value.
+    /** 取与键关联的可选 double，无该键或值不是数字时返回 defaultValue。若值是字符串，会尝试按数值解析。@param key 为键字符串，@param defaultValue 为默认值，@return 返回作为值的对象。
      */
     public double optDouble(String key, double defaultValue) {
         Number val = this.optNumber(key);
@@ -1224,29 +925,13 @@ public class JSONObject {
         return doubleValue;
     }
 
-    /**
-     * Get the optional double value associated with an index. NaN is returned
-     * if there is no value for the index, or if the value is not a number and
-     * cannot be converted to a number.
-     *
-     * @param key
-     *            A key string.
-     * @return The value.
+    /** 取与下标关联的可选 double 值。该下标无值、或值不是数字且不能转换为数字时返回 NaN。@param key 为键字符串，@return 返回取值。
      */
     public float optFloat(String key) {
         return this.optFloat(key, Float.NaN);
     }
 
-    /**
-     * Get the optional double value associated with an index. The defaultValue
-     * is returned if there is no value for the index, or if the value is not a
-     * number and cannot be converted to a number.
-     *
-     * @param key
-     *            A key string.
-     * @param defaultValue
-     *            The default value.
-     * @return The value.
+    /** 取与下标关联的可选 double 值。该下标无值、或值不是数字且不能转换为数字时返回 defaultValue。@param key 为键字符串，@param defaultValue 为默认值，@return 返回取值。
      */
     public float optFloat(String key, float defaultValue) {
         Number val = this.optNumber(key);
@@ -1260,29 +945,13 @@ public class JSONObject {
         return floatValue;
     }
 
-    /**
-     * Get an optional int value associated with a key, or zero if there is no
-     * such key or if the value is not a number. If the value is a string, an
-     * attempt will be made to evaluate it as a number.
-     *
-     * @param key
-     *            A key string.
-     * @return An object which is the value.
+    /** 取与键关联的可选 int 值，无该键或值不是数字时返回 0。若值是字符串，会尝试按数值解析。@param key 为键字符串，@return 返回作为值的对象。
      */
     public int optInt(String key) {
         return this.optInt(key, 0);
     }
 
-    /**
-     * Get an optional int value associated with a key, or the default if there
-     * is no such key or if the value is not a number. If the value is a string,
-     * an attempt will be made to evaluate it as a number.
-     *
-     * @param key
-     *            A key string.
-     * @param defaultValue
-     *            The default.
-     * @return An object which is the value.
+    /** 取与键关联的可选 int 值，无该键或值不是数字时返回默认值。若值是字符串，会尝试按数值解析。@param key 为键字符串，@param defaultValue 为默认值，@return 返回作为值的对象。
      */
     public int optInt(String key, int defaultValue) {
         final Number val = this.optNumber(key, null);
@@ -1292,55 +961,27 @@ public class JSONObject {
         return val.intValue();
     }
 
-    /**
-     * Get an optional JSONArray associated with a key. It returns null if there
-     * is no such key, or if its value is not a JSONArray.
-     *
-     * @param key
-     *            A key string.
-     * @return A JSONArray which is the value.
+    /** 取与键关联的可选 JSONArray。无该键或值不是 JSONArray 时返回 null。@param key 为键字符串，@return 返回作为值的 JSONArray。
      */
     public JSONArray optJSONArray(String key) {
         Object o = this.opt(key);
         return o instanceof JSONArray ? (JSONArray) o : null;
     }
 
-    /**
-     * Get an optional JSONObject associated with a key. It returns null if
-     * there is no such key, or if its value is not a JSONObject.
-     *
-     * @param key
-     *            A key string.
-     * @return A JSONObject which is the value.
+    /** 取与键关联的可选 JSONObject。无该键或值不是 JSONObject 时返回 null。@param key 为键字符串，@return 返回作为值的 JSONObject。
      */
     public JSONObject optJSONObject(String key) {
         Object object = this.opt(key);
         return object instanceof JSONObject ? (JSONObject) object : null;
     }
 
-    /**
-     * Get an optional long value associated with a key, or zero if there is no
-     * such key or if the value is not a number. If the value is a string, an
-     * attempt will be made to evaluate it as a number.
-     *
-     * @param key
-     *            A key string.
-     * @return An object which is the value.
+    /** 取与键关联的可选 long 值，无该键或值不是数字时返回 0。若值是字符串，会尝试按数值解析。@param key 为键字符串，@return 返回作为值的对象。
      */
     public long optLong(String key) {
         return this.optLong(key, 0);
     }
 
-    /**
-     * Get an optional long value associated with a key, or the default if there
-     * is no such key or if the value is not a number. If the value is a string,
-     * an attempt will be made to evaluate it as a number.
-     *
-     * @param key
-     *            A key string.
-     * @param defaultValue
-     *            The default.
-     * @return An object which is the value.
+    /** 取与键关联的可选 long 值，无该键或值不是数字时返回默认值。若值是字符串，会尝试按数值解析。@param key 为键字符串，@param defaultValue 为默认值，@return 返回作为值的对象。
      */
     public long optLong(String key, long defaultValue) {
         final Number val = this.optNumber(key, null);
@@ -1393,28 +1034,13 @@ public class JSONObject {
         }
     }
     
-    /**
-     * Get an optional string associated with a key. It returns an empty string
-     * if there is no such key. If the value is not a string and is not null,
-     * then it is converted to a string.
-     *
-     * @param key
-     *            A key string.
-     * @return A string which is the value.
+    /** 取与键关联的可选字符串，无该键时返回空字符串。若值不是字符串且非 null，则转换为字符串。@param key 为键字符串，@return 返回作为值的字符串。
      */
     public String optString(String key) {
         return this.optString(key, "");
     }
 
-    /**
-     * Get an optional string associated with a key. It returns the defaultValue
-     * if there is no such key.
-     *
-     * @param key
-     *            A key string.
-     * @param defaultValue
-     *            The default.
-     * @return A string which is the value.
+    /** 取与键关联的可选字符串，无该键时返回 defaultValue。@param key 为键字符串，@param defaultValue 为默认值，@return 返回作为值的字符串。
      */
     public String optString(String key, String defaultValue) {
         Object object = this.opt(key);
@@ -1433,7 +1059,7 @@ public class JSONObject {
     private void populateMap(Object bean) {
         Class<?> klass = bean.getClass();
 
-        // If klass is a System class then set includeSuperClass to false.
+        // 若 klass 是 System 类，则把 includeSuperClass 设为 false。
 
         boolean includeSuperClass = klass.getClassLoader() != null;
 
@@ -1452,9 +1078,9 @@ public class JSONObject {
                         final Object result = method.invoke(bean);
                         if (result != null) {
                             this.map.put(key, wrap(result));
-                            // we don't use the result anywhere outside of wrap
-                            // if it's a resource we should be sure to close it
-                            // after calling toString
+                            // 除 wrap 之外我们不在任何地方使用该结果
+                            // 若是资源，务必在
+                            // 调用 toString 之后关闭它
                             if (result instanceof Closeable) {
                                 try {
                                     ((Closeable) result).close();
@@ -1480,8 +1106,8 @@ public class JSONObject {
         if (ignoreDepth > 0) {
             final int forcedNameDepth = getAnnotationDepth(method, JSONPropertyName.class);
             if (forcedNameDepth < 0 || ignoreDepth <= forcedNameDepth) {
-                // the hierarchy asked to ignore, and the nearest name override
-                // was higher or non-existent
+                // 层级要求忽略，且最近的名称覆盖
+                // 更靠上或不存在
                 return null;
             }
         }
@@ -1498,8 +1124,8 @@ public class JSONObject {
         } else {
             return null;
         }
-        // if the first letter in the key is not uppercase, then skip.
-        // This is to maintain backwards compatibility before PR406
+        // 若键的首字母不是大写，则跳过。
+        // 这是为了保持 PR406 之前的向后兼容
         // (https://github.com/stleary/JSON-java/pull/406/)
         if (Character.isLowerCase(key.charAt(0))) {
             return null;
@@ -1527,7 +1153,7 @@ public class JSONObject {
      *         or one of it's super class definitions
      */
     private static <A extends Annotation> A getAnnotation(final Method m, final Class<A> annotationClass) {
-        // if we have invalid data the result is null
+        // 若数据非法，结果为 null
         if (m == null || annotationClass == null) {
             return null;
         }
@@ -1542,7 +1168,7 @@ public class JSONObject {
             return null;
         }
 
-        // check directly implemented interfaces for the method being checked
+        // 检查被校验方法所在类直接实现的接口
         for (Class<?> i : c.getInterfaces()) {
             try {
                 Method im = i.getMethod(m.getName(), m.getParameterTypes());
@@ -1565,22 +1191,10 @@ public class JSONObject {
         }
     }
 
-    /**
-     * Searches the class hierarchy to see if the method or it's super
-     * implementations and interfaces has the annotation. Returns the depth of the
-     * annotation in the hierarchy.
-     *
-     * @param <A>
-     *            type of the annotation
-     *
-     * @param m
-     *            method to check
-     * @param annotationClass
-     *            annotation to look for
-     * @return Depth of the annotation or -1 if the annotation is not on the method.
+    /** 沿类层级搜索该方法、其父类实现与接口是否带有该注解，返回注解在层级中的深度。@param <A> 为注解类型，@param m 为待检查方法，@param annotationClass 为要查找的注解，@return 返回注解深度，方法上无该注解时返回 -1。
      */
     private static int getAnnotationDepth(final Method m, final Class<? extends Annotation> annotationClass) {
-        // if we have invalid data the result is -1
+        // 若数据非法，结果为 -1
         if (m == null || annotationClass == null) {
             return -1;
         }
@@ -1595,13 +1209,13 @@ public class JSONObject {
             return -1;
         }
 
-        // check directly implemented interfaces for the method being checked
+        // 检查被校验方法所在类直接实现的接口
         for (Class<?> i : c.getInterfaces()) {
             try {
                 Method im = i.getMethod(m.getName(), m.getParameterTypes());
                 int d = getAnnotationDepth(im, annotationClass);
                 if (d > 0) {
-                    // since the annotation was on the interface, add 1
+                    // 由于注解在接口上，加 1
                     return d + 1;
                 }
             } catch (final SecurityException ex) {
@@ -1616,7 +1230,7 @@ public class JSONObject {
                     c.getSuperclass().getMethod(m.getName(), m.getParameterTypes()),
                     annotationClass);
             if (d > 0) {
-                // since the annotation was on the superclass, add 1
+                // 由于注解在父类上，加 1
                 return d + 1;
             }
             return -1;
@@ -1627,142 +1241,49 @@ public class JSONObject {
         }
     }
 
-    /**
-     * Put a key/boolean pair in the JSONObject.
-     *
-     * @param key
-     *            A key string.
-     * @param value
-     *            A boolean which is the value.
-     * @return this.
-     * @throws JSONException
-     *            If the value is non-finite number.
-     * @throws NullPointerException
-     *            If the key is <code>null</code>.
+    /** 把键与 boolean 组成的键值对放入 JSONObject。@param key 为键字符串，@param value 为作为值的 boolean，@return 返回 this，@throws JSONException 表示值为非有限数，@throws NullPointerException 表示键为 null。
      */
     public JSONObject put(String key, boolean value) throws JSONException {
         return this.put(key, value ? Boolean.TRUE : Boolean.FALSE);
     }
 
-    /**
-     * Put a key/value pair in the JSONObject, where the value will be a
-     * JSONArray which is produced from a Collection.
-     *
-     * @param key
-     *            A key string.
-     * @param value
-     *            A Collection value.
-     * @return this.
-     * @throws JSONException
-     *            If the value is non-finite number.
-     * @throws NullPointerException
-     *            If the key is <code>null</code>.
+    /** 向 JSONObject 放入键值对，其值是由 Collection 生成的 JSONArray。@param key 为键字符串，@param value 为 Collection 值，@return 返回 this，@throws JSONException 表示值为非有限数，@throws NullPointerException 表示键为 null。
      */
     public JSONObject put(String key, Collection<?> value) throws JSONException {
         return this.put(key, new JSONArray(value));
     }
 
-    /**
-     * Put a key/double pair in the JSONObject.
-     *
-     * @param key
-     *            A key string.
-     * @param value
-     *            A double which is the value.
-     * @return this.
-     * @throws JSONException
-     *            If the value is non-finite number.
-     * @throws NullPointerException
-     *            If the key is <code>null</code>.
+    /** 把键与 double 组成的键值对放入 JSONObject。@param key 为键字符串，@param value 为作为值的 double，@return 返回 this，@throws JSONException 表示值为非有限数，@throws NullPointerException 表示键为 null。
      */
     public JSONObject put(String key, double value) throws JSONException {
         return this.put(key, Double.valueOf(value));
     }
     
-    /**
-     * Put a key/float pair in the JSONObject.
-     *
-     * @param key
-     *            A key string.
-     * @param value
-     *            A float which is the value.
-     * @return this.
-     * @throws JSONException
-     *            If the value is non-finite number.
-     * @throws NullPointerException
-     *            If the key is <code>null</code>.
+    /** 把键与 float 组成的键值对放入 JSONObject。@param key 为键字符串，@param value 为作为值的 float，@return 返回 this，@throws JSONException 表示值为非有限数，@throws NullPointerException 表示键为 null。
      */
     public JSONObject put(String key, float value) throws JSONException {
         return this.put(key, Float.valueOf(value));
     }
 
-    /**
-     * Put a key/int pair in the JSONObject.
-     *
-     * @param key
-     *            A key string.
-     * @param value
-     *            An int which is the value.
-     * @return this.
-     * @throws JSONException
-     *            If the value is non-finite number.
-     * @throws NullPointerException
-     *            If the key is <code>null</code>.
+    /** 把键与 int 组成的键值对放入 JSONObject。@param key 为键字符串，@param value 为作为值的 int，@return 返回 this，@throws JSONException 表示值为非有限数，@throws NullPointerException 表示键为 null。
      */
     public JSONObject put(String key, int value) throws JSONException {
         return this.put(key, Integer.valueOf(value));
     }
 
-    /**
-     * Put a key/long pair in the JSONObject.
-     *
-     * @param key
-     *            A key string.
-     * @param value
-     *            A long which is the value.
-     * @return this.
-     * @throws JSONException
-     *            If the value is non-finite number.
-     * @throws NullPointerException
-     *            If the key is <code>null</code>.
+    /** 把键与 long 组成的键值对放入 JSONObject。@param key 为键字符串，@param value 为作为值的 long，@return 返回 this，@throws JSONException 表示值为非有限数，@throws NullPointerException 表示键为 null。
      */
     public JSONObject put(String key, long value) throws JSONException {
         return this.put(key, Long.valueOf(value));
     }
 
-    /**
-     * Put a key/value pair in the JSONObject, where the value will be a
-     * JSONObject which is produced from a Map.
-     *
-     * @param key
-     *            A key string.
-     * @param value
-     *            A Map value.
-     * @return this.
-     * @throws JSONException
-     *            If the value is non-finite number.
-     * @throws NullPointerException
-     *            If the key is <code>null</code>.
+    /** 向 JSONObject 放入键值对，其值是由 Map 生成的 JSONObject。@param key 为键字符串，@param value 为 Map 值，@return 返回 this，@throws JSONException 表示值为非有限数，@throws NullPointerException 表示键为 null。
      */
     public JSONObject put(String key, Map<?, ?> value) throws JSONException {
         return this.put(key, new JSONObject(value));
     }
 
-    /**
-     * Put a key/value pair in the JSONObject. If the value is <code>null</code>, then the
-     * key will be removed from the JSONObject if it is present.
-     *
-     * @param key
-     *            A key string.
-     * @param value
-     *            An object which is the value. It should be of one of these
-     *            types: Boolean, Double, Integer, JSONArray, JSONObject, Long,
-     *            String, or the JSONObject.NULL object.
-     * @return this.
-     * @throws JSONException
-     *            If the value is non-finite number.
-     * @throws NullPointerException
-     *            If the key is <code>null</code>.
+    /** 向 JSONObject 放入键值对。若 value 为 null，则该键存在时会被从 JSONObject 中移除。@param key 为键字符串，@param value 为作为值的对象，应为 Boolean、Double、Integer、JSONArray、JSONObject、Long、String 或 JSONObject.NULL，@return 返回 this，@throws JSONException 表示值为非有限数，@throws NullPointerException 表示键为 null。
      */
     public JSONObject put(String key, Object value) throws JSONException {
         if (key == null) {
@@ -1777,18 +1298,7 @@ public class JSONObject {
         return this;
     }
 
-    /**
-     * Put a key/value pair in the JSONObject, but only if the key and the value
-     * are both non-null, and only if there is not already a member with that
-     * name.
-     *
-     * @param key
-     *            key to insert into
-     * @param value
-     *            value to insert
-     * @return this.
-     * @throws JSONException
-     *             if the key is a duplicate
+    /** 向 JSONObject 放入键值对，但仅在键与值都非 null、且尚不存在同名成员时。@param key 为待插入的键，@param value 为待插入的值，@return 返回 this，@throws JSONException 表示键重复。
      */
     public JSONObject putOnce(String key, Object value) throws JSONException {
         if (key != null && value != null) {
@@ -1800,19 +1310,7 @@ public class JSONObject {
         return this;
     }
 
-    /**
-     * Put a key/value pair in the JSONObject, but only if the key and the value
-     * are both non-null.
-     *
-     * @param key
-     *            A key string.
-     * @param value
-     *            An object which is the value. It should be of one of these
-     *            types: Boolean, Double, Integer, JSONArray, JSONObject, Long,
-     *            String, or the JSONObject.NULL object.
-     * @return this.
-     * @throws JSONException
-     *             If the value is a non-finite number.
+    /** 向 JSONObject 放入键值对，但仅在键与值都非 null 时。@param key 为键字符串，@param value 为作为值的对象，应为 Boolean、Double、Integer、JSONArray、JSONObject、Long、String 或 JSONObject.NULL，@return 返回 this，@throws JSONException 表示值为非有限数。
      */
     public JSONObject putOpt(String key, Object value) throws JSONException {
         if (key != null && value != null) {
@@ -1911,7 +1409,7 @@ public class JSONObject {
             try {
                 return quote(string, sw).toString();
             } catch (IOException ignored) {
-                // will never happen - we are writing to a string writer
+                // 永远不会发生——我们是在向字符串 writer 写入
                 return "";
             }
         }
@@ -2000,25 +1498,13 @@ public class JSONObject {
         return w;
     }
 
-    /**
-     * Remove a name and its value, if present.
-     *
-     * @param key
-     *            The name to be removed.
-     * @return The value that was associated with the name, or null if there was
-     *         no value.
+    /** 移除名称及其值（若存在）。@param key 为待移除的名称，@return 返回与该名称关联的值，无值则返回 null。
      */
     public Object remove(String key) {
         return this.map.remove(key);
     }
 
-    /**
-     * Determine if two JSONObjects are similar.
-     * They must contain the same set of names which must be associated with
-     * similar values.
-     *
-     * @param other The other JSONObject
-     * @return true if they are equal
+    /** 判断两个 JSONObject 是否相似，它们必须含相同的名称集合且关联相似的值。@param other 为另一个 JSONObject，@return 相等时返回 true。
      */
     public boolean similar(Object other) {
         try {
@@ -2056,11 +1542,7 @@ public class JSONObject {
         }
     }
     
-    /**
-     * Tests if the value should be tried as a decimal. It makes no test if there are actual digits.
-     * 
-     * @param val value to test
-     * @return true if the string is "-0" or if it contains '.', 'e', or 'E', false otherwise.
+    /** 测试某值是否应按小数尝试解析，不检测是否真有数字。@param val 为待测试值，@return 字符串为 "-0" 或含 '.'、'e'、'E' 时返回 true，否则返回 false。
      */
     protected static boolean isDecimalNotation(final String val) {
         return val.indexOf('.') > -1 || val.indexOf('e') > -1
@@ -2080,32 +1562,32 @@ public class JSONObject {
     protected static Number stringToNumber(final String val) throws NumberFormatException {
         char initial = val.charAt(0);
         if ((initial >= '0' && initial <= '9') || initial == '-') {
-            // decimal representation
+            // 小数表示
             if (isDecimalNotation(val)) {
-                // quick dirty way to see if we need a BigDecimal instead of a Double
-                // this only handles some cases of overflow or underflow
+                // 快速粗略地判断是否需要用 BigDecimal 而不是 Double
+                // 这只处理部分上溢或下溢情形
                 if (val.length()>14) {
                     return new BigDecimal(val);
                 }
                 final Double d = Double.valueOf(val);
                 if (d.isInfinite() || d.isNaN()) {
-                    // if we can't parse it as a double, go up to BigDecimal
-                    // this is probably due to underflow like 4.32e-678
-                    // or overflow like 4.65e5324. The size of the string is small
-                    // but can't be held in a Double.
+                    // 若不能按 double 解析，就升级到 BigDecimal
+                    // 这大概是因为 4.32e-678 这类下溢
+                    // 或 4.65e5324 这类上溢。字符串很小，
+                    // 却无法用 Double 容纳。
                     return new BigDecimal(val);
                 }
                 return d;
             }
-            // integer representation.
-            // This will narrow any values to the smallest reasonable Object representation
+            // 整数表示。
+            // 这会把任意值收窄到最合理的最小对象表示
             // (Integer, Long, or BigInteger)
             
-            // string version
-            // The compare string length method reduces GC,
-            // but leads to smaller integers being placed in larger wrappers even though not
-            // needed. i.e. 1,000,000,000 -> Long even though it's an Integer
-            // 1,000,000,000,000,000,000 -> BigInteger even though it's a Long
+            // 字符串版本
+            // 比较字符串长度的方法可减少 GC，
+            // 但会导致较小的整数被放进更大的包装类，即使
+            // 并无必要，例如 1,000,000,000 变成 Long 而它本是 Integer
+            // 1,000,000,000,000,000,000 变成 BigInteger 而它本是 Long
             //if(val.length()<=9){
             //    return Integer.valueOf(val);
             //}
@@ -2114,11 +1596,11 @@ public class JSONObject {
             //}
             //return new BigInteger(val);
             
-            // BigInteger version: We use a similar bitLenth compare as
-            // BigInteger#intValueExact uses. Increases GC, but objects hold
-            // only what they need. i.e. Less runtime overhead if the value is
-            // long lived. Which is the better tradeoff? This is closer to what's
-            // in stringToValue.
+            // BigInteger 版本：使用与
+            // BigInteger#intValueExact 类似的位长比较。会增加 GC，但对象
+            // 只保存其所需内容，即值长期存活时运行时开销更小。
+            // 哪种取舍更好？这更接近
+            // stringToValue 中的做法。
             BigInteger bi = new BigInteger(val);
             if(bi.bitLength()<=31){
                 return Integer.valueOf(bi.intValue());
@@ -2131,24 +1613,16 @@ public class JSONObject {
         throw new NumberFormatException("val ["+val+"] is not a valid number.");
     }
 
-    /**
-     * Try to convert a string into a number, boolean, or null. If the string
-     * can't be converted, return the string.
-     *
-     * @param string
-     *            A String. can not be null.
-     * @return A simple JSON value.
-     * @throws NullPointerException
-     *             Thrown if the string is null.
+    /** 尝试把字符串转换为数字、boolean 或 null，无法转换则返回原字符串。@param string 为不可为 null 的 String，@return 返回简单 JSON 值，@throws NullPointerException 表示字符串为 null。
      */
-    // Changes to this method must be copied to the corresponding method in
-    // the XML class to keep full support for Android
+    // 对此方法的改动必须同步复制到
+    // XML 类中的对应方法，以保持对 Android 的完整支持
     public static Object stringToValue(String string) {
         if ("".equals(string)) {
             return string;
         }
 
-        // check JSON key words true/false/null
+        // 检查 JSON 关键字 true、false、null
         if ("true".equalsIgnoreCase(string)) {
             return Boolean.TRUE;
         }
@@ -2159,16 +1633,14 @@ public class JSONObject {
             return JSONObject.NULL;
         }
 
-        /*
-         * If it might be a number, try converting it. If a number cannot be
-         * produced, then the value will just be a string.
+        /* 若可能是数字，尝试转换；若无法得到数字，则该值仍是字符串。
          */
 
         char initial = string.charAt(0);
         if ((initial >= '0' && initial <= '9') || initial == '-') {
             try {
-                // if we want full Big Number support the contents of this
-                // `try` block can be replaced with:
+                // 若想完整支持大数，这里
+                // `try` 块的内容可替换为：
                 // return stringToNumber(string);
                 if (isDecimalNotation(string)) {
                     Double d = Double.valueOf(string);
@@ -2190,13 +1662,7 @@ public class JSONObject {
         return string;
     }
 
-    /**
-     * Throw an exception if the object is a NaN or infinite number.
-     *
-     * @param o
-     *            The object to test.
-     * @throws JSONException
-     *             If o is a non-finite number.
+    /** 若对象是 NaN 或无穷数则抛异常。@param o 为待测试对象，@throws JSONException 表示 o 为非有限数。
      */
     public static void testValidity(Object o) throws JSONException {
         if (o != null) {
@@ -2214,16 +1680,7 @@ public class JSONObject {
         }
     }
 
-    /**
-     * Produce a JSONArray containing the values of the members of this
-     * JSONObject.
-     *
-     * @param names
-     *            A JSONArray containing a list of key strings. This determines
-     *            the sequence of the values in the result.
-     * @return A JSONArray of values.
-     * @throws JSONException
-     *             If any of the values are non-finite numbers.
+    /** 生成含本 JSONObject 各成员值的 JSONArray。@param names 为含键字符串列表的 JSONArray，决定结果中值的顺序，@return 返回由值组成的 JSONArray，@throws JSONException 表示有值为非有限数。
      */
     public JSONArray toJSONArray(JSONArray names) throws JSONException {
         if (names == null || names.isEmpty()) {
@@ -2316,10 +1773,10 @@ public class JSONObject {
      *             If the value is or contains an invalid number.
      */
     public static String valueToString(Object value) throws JSONException {
-    	// moves the implementation to JSONWriter as:
-    	// 1. It makes more sense to be part of the writer class
-    	// 2. For Android support this method is not available. By implementing it in the Writer
-    	//    Android users can use the writer with the built in Android JSONObject implementation.
+    	// 把实现移到 JSONWriter，理由是：
+    	// 1. 作为 writer 类的一部分更合理
+    	// 2. 为支持 Android，该方法不可用。在 Writer 中实现后，
+    	// Android 用户即可配合内置的 Android JSONObject 实现使用该 writer。
         return JSONWriter.valueToString(value);
     }
 
@@ -2376,15 +1833,7 @@ public class JSONObject {
         }
     }
 
-    /**
-     * Write the contents of the JSONObject as JSON text to a writer. For
-     * compactness, no whitespace is added.
-     * <p><b>
-     * Warning: This method assumes that the data structure is acyclical.
-     * </b>
-     * 
-     * @return The writer.
-     * @throws JSONException
+    /** 把 JSONObject 的内容以 JSON 文本写入 writer。为紧凑起见不添加空白。警告：此方法假定数据结构无环。@return 返回该 writer，@throws JSONException 表示写入失败。
      */
     public Writer write(Writer writer) throws JSONException {
         return this.write(writer, 0, 0);
@@ -2403,13 +1852,13 @@ public class JSONObject {
             }
             writer.write(o != null ? o.toString() : quote(value.toString()));
         } else if (value instanceof Number) {
-            // not all Numbers may match actual JSON Numbers. i.e. fractions or Imaginary
+            // 并非所有 Number 都对应真正的 JSON 数字，例如分数或虚数
             final String numberAsString = numberToString((Number) value);
             if(NUMBER_PATTERN.matcher(numberAsString).matches()) {
                 writer.write(numberAsString);
             } else {
-                // The Number value is not a valid JSON number.
-                // Instead we will quote it as a string
+                // 该 Number 值不是合法的 JSON 数字。
+                // 改为把它当作字符串引用
                 quote(numberAsString, writer);
             }
         } else if (value instanceof Boolean) {
@@ -2521,14 +1970,7 @@ public class JSONObject {
         }
     }
 
-    /**
-     * Returns a java.util.Map containing all of the entries in this object.
-     * If an entry in the object is a JSONArray or JSONObject it will also
-     * be converted.
-     * <p>
-     * Warning: This method assumes that the data structure is acyclical.
-     *
-     * @return a java.util.Map containing the entries of this object
+    /** 返回含本对象全部条目的 java.util.Map。若条目是 JSONArray 或 JSONObject 也会被转换。警告：此方法假定数据结构无环。@return 返回含本对象条目的 java.util.Map。
      */
     public Map<String, Object> toMap() {
         Map<String, Object> results = new HashMap<String, Object>();

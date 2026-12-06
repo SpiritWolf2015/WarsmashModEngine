@@ -169,15 +169,15 @@ public class CUnitUpdatePart2 {
 										(revivingHero.getMaximumMana() * gameplayConstants.getHeroReviveManaFactor())
 												+ (gameplayConstants.getHeroReviveManaStart()
 														* trainedUnitType.getManaInitial()));
-								// dont add food cost to player 2x
+								// 不要给玩家重复计入两次人口占用
 								revivingHero.setFoodUsed(trainedUnitType.getFoodUsed());
 								player = game.getPlayer(this.outer.playerIndex);
 								player.setUnitFoodMade(revivingHero, trainedUnitType.getFoodMade());
-								// NOTE: Dont "add techtree unlocked" here, because hero doesn't lose that
-								// status upon death
-								// nudge the trained unit out around us
+								// 注意：不要在这里"添加科技树已解锁"，因为英雄死亡时
+								// 不会失去该状态
+								// 把训练出的单位从自身周围推开
 								revivingHero.nudgeAround(game, this.outer);
-								game.unitRepositioned(revivingHero); // dont blend animation
+								game.unitRepositioned(revivingHero); // 不混合动画
 								game.heroReviveEvent(this.outer, revivingHero);
 								if (this.outer.rallyPoint != null) {
 									final int rallyOrderId = OrderIds.smart;

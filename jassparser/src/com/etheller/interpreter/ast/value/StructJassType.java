@@ -44,7 +44,7 @@ public class StructJassType implements JassType, StructJassTypeInterface {
 	private final List<JassStructMemberType> memberTypes = new ArrayList<>();
 	private final List<Integer> methodTable = new ArrayList<>();
 	private final Map<String, Integer> methodNameToTableIndex = new HashMap<>();
-	// for use during setup
+	// 供初始化期间使用
 	private final List<JassMethodDefinitionBlock> methods = new ArrayList<>();
 	private final List<JassStatement> defaultMemberInitializerStatements = new ArrayList<>();
 	private final Map<String, JassMethodDefinitionBlock> nameToMethod = new HashMap<>();
@@ -74,10 +74,10 @@ public class StructJassType implements JassType, StructJassTypeInterface {
 		this.nameToMethod.put(methodBlock.getName(), methodBlock);
 		Integer tableIndex = this.methodNameToTableIndex.get(methodBlock.getName());
 		if (tableIndex == null) {
-			// this method not is an override, needs its own index
+			// 此方法并非重写，需要有自己的索引
 			tableIndex = this.methodTable.size();
 			this.methodNameToTableIndex.put(methodBlock.getName(), tableIndex);
-			this.methodTable.add(-1); // to be set later
+			this.methodTable.add(-1); // 稍后设置
 		}
 	}
 
@@ -377,9 +377,9 @@ public class StructJassType implements JassType, StructJassTypeInterface {
 		return -1;
 	}
 
-	// NOTE: the below methods were changed to hash maps for performance, but in
-	// general do not use them outside of "pseudocompile" load time... These are not
-	// for dynamic calling other than maybe executeFunc
+	// 注意：下面这些方法为性能改成了哈希映射，但一般不要在
+	// "pseudocompile" 加载期之外使用……除 executeFunc 之类，
+	// 它们不用于动态调用
 
 	public JassMethodDefinitionBlock getMethodByName(final String name) {
 		final JassMethodDefinitionBlock method = tryGetMethodByName(name);

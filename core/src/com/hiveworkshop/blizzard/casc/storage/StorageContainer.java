@@ -9,17 +9,14 @@ import com.hiveworkshop.blizzard.casc.Key;
 import com.hiveworkshop.blizzard.casc.nio.HashMismatchException;
 import com.hiveworkshop.blizzard.casc.nio.MalformedCASCStructureException;
 
-/**
- * High level storage container representing a storage entry.
+/** 表示某个存储项的高层存储容器。
  */
 public class StorageContainer {
-	/**
-	 * Size of storage encoding key in bytes.
+	/** 存储编码键的字节大小。
 	 */
 	private static final int ENCODING_KEY_SIZE = 16;
 
-	/**
-	 * Container encoding key.
+	/** 容器编码键。
 	 */
 	private Key key;
 	private long size;
@@ -29,7 +26,7 @@ public class StorageContainer {
 		final ByteBuffer containerBuffer = storageBuffer.slice();
 		containerBuffer.order(ByteOrder.LITTLE_ENDIAN);
 
-		// key is in reversed byte order
+		// 键采用反序字节序
 		final int checksumA;
 		final int checksumB;
 		try {
@@ -51,8 +48,8 @@ public class StorageContainer {
 			throw new MalformedCASCStructureException("storage buffer too small");
 		}
 
-		final int computedA = checksumA; // TODO compute this
-		final int computedB = checksumB; // TODO compute this
+		final int computedA = checksumA; // 待办：计算该值
+		final int computedB = checksumB; // 待办：计算该值
 		if (checksumA != computedA) {
 			throw new HashMismatchException("container checksum A mismatch");
 		}

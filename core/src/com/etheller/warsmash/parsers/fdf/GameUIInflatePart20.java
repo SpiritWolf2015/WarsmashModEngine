@@ -107,9 +107,9 @@ public class GameUIInflatePart20 {
 										if (backgroundArt != null) {
 											this.outer.setSpriteFrameModel(spriteFrame, backgroundArt);
 										}
-										viewport2 = this.outer.viewport; // TODO was fdfCoordinateResolutionDummyViewport here previously, but is
+										viewport2 = this.outer.viewport; // 待办：此前这里是 fdfCoordinateResolutionDummyViewport，但现在
 																	// that
-										// a good idea?
+										// 是否是个好主意？
 										this.outer.nameToFrame.put(frameDefinition.getName(), spriteFrame);
 										for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
 											spriteFrame.add(this.outer.inflate(childDefinition, spriteFrame, frameDefinition,

@@ -27,7 +27,7 @@ public enum NonStackingStatBuffType implements CHandle {
 	MAXMP,
 	MAXMPPCT,
 
-	ALLATK, // These are for parsing
+	ALLATK, // 这些用于解析
 	ALLATKPCT;
 
 	@Override

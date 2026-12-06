@@ -44,7 +44,7 @@ public class CascDataSource implements DataSource {
 				try (InputStream stream = this.getResourceAsStream("filealiases.json")) {
 					stream.mark(4);
 					if ('\ufeff' != stream.read()) {
-						stream.reset(); // not the BOM marker
+						stream.reset(); // 不是 BOM 标记
 					}
 					final JSONArray jsonObject = new JSONArray(new JSONTokener(stream));
 					for (int i = 0; i < jsonObject.length(); i++) {
@@ -56,15 +56,15 @@ public class CascDataSource implements DataSource {
 						if ((src.toLowerCase(Locale.US).contains(".blp")
 								|| dest.toLowerCase(Locale.US).contains(".blp"))
 								&& (!alias.has("assetType") || "Texture".equals(alias.getString("assetType")))) {
-							// This case: I saw a texture that resolves in game but was failing in our code
-							// here, because of this entry:
+							// 这一情形：我见到一个纹理在游戏里能解析，但在我们的代码
+							// 这里解析失败，因为这个条目：
 							// {"src":"Units/Human/WarWagon/SiegeEngine.blp",
 							// "dest":"Textures/Steamtank.blp", "assetType": "Texture"},
-							// Our repo here checks BLP then DDS at a high-up application level thing, and
-							// the problem is that this entry is written using .BLP but we must be able to
-							// resolve .DDS when we go to look it up. The actual model is .BLP so maybe
-							// that's how the game does it, but my alias mapping is happening after the
-							// .BLP->.DDS dynamic fix, and not before.
+							// 我们的仓库在较上层先检查 BLP 再检查 DDS，
+							// 问题在于该条目写的是 .BLP，但查找时必须能
+							// 解析 .DDS。实际模型是 .BLP，所以也许
+							// 游戏就是这么做的，但我的别名映射发生在
+							// .BLP 到 .DDS 的动态修正之后，而不是之前。
 							this.fileAliases.put(src.toLowerCase(Locale.US).replace('/', '\\').replace(".blp", ".dds"),
 									dest.toLowerCase(Locale.US).replace('/', '\\').replace(".blp", ".dds"));
 						}

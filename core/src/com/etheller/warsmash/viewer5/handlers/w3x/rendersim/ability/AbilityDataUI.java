@@ -26,83 +26,83 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.def
 public class AbilityDataUI {
 	private static final Logger LOGGER = LogManager.getLogger(AbilityDataUI.class);
 
-	// Standard ability icon fields
-	private static final String ICON_NORMAL_XY = "Buttonpos"; // replaced from 'abpx'
-	private static final String ICON_NORMAL = "Art"; // replaced from 'aart'
-	private static final String ICON_TURN_OFF = "Unart"; // replaced from 'auar'
-	private static final String ICON_TURN_OFF_XY = "UnButtonpos"; // replaced from 'aubx'
-	private static final String ICON_RESEARCH = "ResearchArt"; // replaced from 'arar'
-	private static final String ICON_RESEARCH_XY = "Researchbuttonpos"; // replaced from 'arpx'
-	private static final String ABILITY_TIP = "Tip"; // replaced from 'atp1'
-	private static final String ABILITY_UBER_TIP = "Ubertip"; // replaced from 'aub1'
-	private static final String ABILITY_UN_TIP = "Untip"; // replaced from 'aut1'
-	private static final String ABILITY_UN_UBER_TIP = "Unubertip"; // replaced from 'auu1'
-	private static final String ABILITY_RESEARCH_TIP = "Researchtip"; // replaced from 'aret'
-	private static final String ABILITY_RESEARCH_UBER_TIP = "Researchubertip"; // replaced from 'arut'
-	private static final String ABILITY_EFFECT_SOUND = "Effectsound"; // replaced from 'aefs'
-	private static final String ABILITY_EFFECT_SOUND_LOOPED = "Effectsoundlooped"; // replaced from 'aefl'
+	// 标准技能图标字段
+	private static final String ICON_NORMAL_XY = "Buttonpos"; // 由 'abpx' 替换而来
+	private static final String ICON_NORMAL = "Art"; // 由 'aart' 替换而来
+	private static final String ICON_TURN_OFF = "Unart"; // 由 'auar' 替换而来
+	private static final String ICON_TURN_OFF_XY = "UnButtonpos"; // 由 'aubx' 替换而来
+	private static final String ICON_RESEARCH = "ResearchArt"; // 由 'arar' 替换而来
+	private static final String ICON_RESEARCH_XY = "Researchbuttonpos"; // 由 'arpx' 替换而来
+	private static final String ABILITY_TIP = "Tip"; // 由 'atp1' 替换而来
+	private static final String ABILITY_UBER_TIP = "Ubertip"; // 由 'aub1' 替换而来
+	private static final String ABILITY_UN_TIP = "Untip"; // 由 'aut1' 替换而来
+	private static final String ABILITY_UN_UBER_TIP = "Unubertip"; // 由 'auu1' 替换而来
+	private static final String ABILITY_RESEARCH_TIP = "Researchtip"; // 由 'aret' 替换而来
+	private static final String ABILITY_RESEARCH_UBER_TIP = "Researchubertip"; // 由 'arut' 替换而来
+	private static final String ABILITY_EFFECT_SOUND = "Effectsound"; // 由 'aefs' 替换而来
+	private static final String ABILITY_EFFECT_SOUND_LOOPED = "Effectsoundlooped"; // 由 'aefl' 替换而来
 
-	private static final String ABILITY_HOTKEY_NORMAL = "Hotkey"; // replaced from 'ahky'
-	private static final String ABILITY_HOTKEY_TURNOFF = "Unhotkey"; // replaced from 'auhk'
-	private static final String ABILITY_HOTKEY_LEARN = "Researchhotkey"; // replaced from 'arhk'
+	private static final String ABILITY_HOTKEY_NORMAL = "Hotkey"; // 由 'ahky' 替换而来
+	private static final String ABILITY_HOTKEY_TURNOFF = "Unhotkey"; // 由 'auhk' 替换而来
+	private static final String ABILITY_HOTKEY_LEARN = "Researchhotkey"; // 由 'arhk' 替换而来
 
-	private static final String CASTER_ART = "CasterArt"; // replaced from 'acat'
-	private static final String[] CASTER_ART_ATTACHMENT_POINT = { "Casterattach", // replaced from 'acap'
-			"Casterattach1" }; // replaced from 'aca1'
-	private static final String CASTER_ART_ATTACHMENT_COUNT = "Casterattachcount"; // replaced from 'acac'
-	private static final String TARGET_ART = "TargetArt"; // replaced from 'atat'
+	private static final String CASTER_ART = "CasterArt"; // 由 'acat' 替换而来
+	private static final String[] CASTER_ART_ATTACHMENT_POINT = { "Casterattach", // 由 'acap' 替换而来
+			"Casterattach1" }; // 由 'aca1' 替换而来
+	private static final String CASTER_ART_ATTACHMENT_COUNT = "Casterattachcount"; // 由 'acac' 替换而来
+	private static final String TARGET_ART = "TargetArt"; // 由 'atat' 替换而来
 	private static final String[] TARGET_ART_ATTACHMENT_POINT = { "Targetattach", "Targetattach1",
-			// replaced from 'ata0'
-			"Targetattach2", "Targetattach3", "Targetattach4", // replaced from 'ata2'
-			"Targetattach5" }; // replaced from 'ata5'
-	private static final String TARGET_ART_ATTACHMENT_COUNT = "Targetattachcount"; // replaced from 'atac'
-	private static final String SPECIAL_ART = "SpecialArt"; // replaced from 'asat'
-	private static final String SPECIAL_ART_ATTACHMENT_POINT = "Specialattach"; // replaced from 'aspt'
-	private static final String EFFECT_ART = "EffectArt"; // replaced from 'aeat'
-	private static final String AREA_EFFECT_ART = "Areaeffectart"; // replaced from 'aaea'
-	private static final String MISSILE_ART = "Missileart"; // replaced from 'amat'
-	private static final String MISSILE_ARC = "Missilearc"; // replaced from 'amac'
+			// 由 'ata0' 替换而来
+			"Targetattach2", "Targetattach3", "Targetattach4", // 由 'ata2' 替换而来
+			"Targetattach5" }; // 由 'ata5' 替换而来
+	private static final String TARGET_ART_ATTACHMENT_COUNT = "Targetattachcount"; // 由 'atac' 替换而来
+	private static final String SPECIAL_ART = "SpecialArt"; // 由 'asat' 替换而来
+	private static final String SPECIAL_ART_ATTACHMENT_POINT = "Specialattach"; // 由 'aspt' 替换而来
+	private static final String EFFECT_ART = "EffectArt"; // 由 'aeat' 替换而来
+	private static final String AREA_EFFECT_ART = "Areaeffectart"; // 由 'aaea' 替换而来
+	private static final String MISSILE_ART = "Missileart"; // 由 'amat' 替换而来
+	private static final String MISSILE_ARC = "Missilearc"; // 由 'amac' 替换而来
 	private static final String LIGHTNING_EFFECTS = "LightningEffect";
 
-	// Standard buff icon fields
-	private static final String BUFF_ICON_NORMAL = "Buffart"; // replaced from 'fart'
-	private static final String BUFF_ABILITY_TIP = "Bufftip"; // replaced from 'ftip'
-	private static final String BUFF_ABILITY_UBER_TIP = "Buffubertip"; // replaced from 'fube'
-	private static final String BUFF_ABILITY_EFFECT_SOUND = "Effectsound"; // replaced from 'fefs'
-	private static final String BUFF_ABILITY_EFFECT_SOUND_LOOPED = "Effectsoundlooped"; // replaced from 'fefl'
+	// 标准 buff 图标字段
+	private static final String BUFF_ICON_NORMAL = "Buffart"; // 由 'fart' 替换而来
+	private static final String BUFF_ABILITY_TIP = "Bufftip"; // 由 'ftip' 替换而来
+	private static final String BUFF_ABILITY_UBER_TIP = "Buffubertip"; // 由 'fube' 替换而来
+	private static final String BUFF_ABILITY_EFFECT_SOUND = "Effectsound"; // 由 'fefs' 替换而来
+	private static final String BUFF_ABILITY_EFFECT_SOUND_LOOPED = "Effectsoundlooped"; // 由 'fefl' 替换而来
 
-	private static final String BUFF_TARGET_ART = "TargetArt"; // replaced from 'ftat'
-	private static final String[] BUFF_TARGET_ART_ATTACHMENT_POINT = { "Targetattach", // replaced from 'fta0'
-			"Targetattach1", "Targetattach2", "Targetattach3", "Targetattach4", // replaced from 'fta1'
-			"Targetattach5" }; // replaced from 'fta5'
-	private static final String BUFF_TARGET_ART_ATTACHMENT_COUNT = "Targetattachcount"; // replaced from 'ftac'
-	private static final String BUFF_SPECIAL_ART = "SpecialArt"; // replaced from 'fsat'
-	private static final String BUFF_SPECIAL_ART_ATTACHMENT_POINT = "Specialattach"; // replaced from 'fspt'
-	private static final String BUFF_EFFECT_ART = "EffectArt"; // replaced from 'feat'
-	private static final String BUFF_EFFECT_ART_ATTACHMENT_POINT = "Effectattach"; // replaced from 'feft'
-	private static final String BUFF_MISSILE_ART = "Missileart"; // replaced from 'fmat'
+	private static final String BUFF_TARGET_ART = "TargetArt"; // 由 'ftat' 替换而来
+	private static final String[] BUFF_TARGET_ART_ATTACHMENT_POINT = { "Targetattach", // 由 'fta0' 替换而来
+			"Targetattach1", "Targetattach2", "Targetattach3", "Targetattach4", // 由 'fta1' 替换而来
+			"Targetattach5" }; // 由 'fta5' 替换而来
+	private static final String BUFF_TARGET_ART_ATTACHMENT_COUNT = "Targetattachcount"; // 由 'ftac' 替换而来
+	private static final String BUFF_SPECIAL_ART = "SpecialArt"; // 由 'fsat' 替换而来
+	private static final String BUFF_SPECIAL_ART_ATTACHMENT_POINT = "Specialattach"; // 由 'fspt' 替换而来
+	private static final String BUFF_EFFECT_ART = "EffectArt"; // 由 'feat' 替换而来
+	private static final String BUFF_EFFECT_ART_ATTACHMENT_POINT = "Effectattach"; // 由 'feft' 替换而来
+	private static final String BUFF_MISSILE_ART = "Missileart"; // 由 'fmat' 替换而来
 
-	private static final String UNIT_ICON_NORMAL_XY = "Buttonpos"; // replaced from 'ubpx'
-	private static final String UNIT_ICON_NORMAL = "Art"; // replaced from 'uico'
-	private static final String UNIT_TIP = "Tip"; // replaced from 'utip'
-	private static final String UNIT_REVIVE_TIP = "Revivetip"; // replaced from 'utpr'
-	private static final String UNIT_AWAKEN_TIP = "Awakentip"; // replaced from 'uawt'
-	private static final String UNIT_UBER_TIP = "Ubertip"; // replaced from 'utub'
-	private static final String UNIT_HOTKEY = "Hotkey"; // replaced from 'uhot'
+	private static final String UNIT_ICON_NORMAL_XY = "Buttonpos"; // 由 'ubpx' 替换而来
+	private static final String UNIT_ICON_NORMAL = "Art"; // 由 'uico' 替换而来
+	private static final String UNIT_TIP = "Tip"; // 由 'utip' 替换而来
+	private static final String UNIT_REVIVE_TIP = "Revivetip"; // 由 'utpr' 替换而来
+	private static final String UNIT_AWAKEN_TIP = "Awakentip"; // 由 'uawt' 替换而来
+	private static final String UNIT_UBER_TIP = "Ubertip"; // 由 'utub' 替换而来
+	private static final String UNIT_HOTKEY = "Hotkey"; // 由 'uhot' 替换而来
 
-	private static final String ITEM_ICON_NORMAL_XY = "Buttonpos"; // replaced from 'ubpx'
-	private static final String ITEM_ICON_NORMAL = "Art"; // replaced from 'iico'
-	private static final String ITEM_TIP = "Tip"; // replaced from 'utip'
-	private static final String ITEM_UBER_TIP = "Ubertip"; // replaced from 'utub'
-	private static final String ITEM_DESCRIPTION = "Description"; // replaced from 'ides'
-	private static final String ITEM_HOTKEY = "Hotkey"; // replaced from 'uhot'
+	private static final String ITEM_ICON_NORMAL_XY = "Buttonpos"; // 由 'ubpx' 替换而来
+	private static final String ITEM_ICON_NORMAL = "Art"; // 由 'iico' 替换而来
+	private static final String ITEM_TIP = "Tip"; // 由 'utip' 替换而来
+	private static final String ITEM_UBER_TIP = "Ubertip"; // 由 'utub' 替换而来
+	private static final String ITEM_DESCRIPTION = "Description"; // 由 'ides' 替换而来
+	private static final String ITEM_HOTKEY = "Hotkey"; // 由 'uhot' 替换而来
 
-	private static final String UPGRADE_ICON_NORMAL_XY = "Buttonpos"; // replaced from 'gbpx'
-	private static final String UPGRADE_ICON_NORMAL = "Art"; // replaced from 'gar1'
-	private static final String UPGRADE_LEVELS = "maxlevel"; // replaced from 'glvl'
-	private static final String UPGRADE_TIP = "Tip"; // replaced from 'gtp1'
-	private static final String UPGRADE_UBER_TIP = "Ubertip"; // replaced from 'gub1'
-	private static final String UPGRADE_HOTKEY = "Hotkey"; // replaced from 'ghk1'
+	private static final String UPGRADE_ICON_NORMAL_XY = "Buttonpos"; // 由 'gbpx' 替换而来
+	private static final String UPGRADE_ICON_NORMAL = "Art"; // 由 'gar1' 替换而来
+	private static final String UPGRADE_LEVELS = "maxlevel"; // 由 'glvl' 替换而来
+	private static final String UPGRADE_TIP = "Tip"; // 由 'gtp1' 替换而来
+	private static final String UPGRADE_UBER_TIP = "Ubertip"; // 由 'gub1' 替换而来
+	private static final String UPGRADE_HOTKEY = "Hotkey"; // 由 'ghk1' 替换而来
 
 	 final Map<War3ID, AbilityUI> rawcodeToUI = new HashMap<>();
 	private final Map<War3ID, BuffUI> rawcodeToBuffUI = new HashMap<>();
@@ -142,9 +142,9 @@ public class AbilityDataUI {
 			final GameObject abilityTypeData = abilityData.get(alias);new AbilityDataUIAbilityDataUIPart1(this, ICON_TURN_OFF, ICON_RESEARCH, gameUI, abilityTypeData, ICON_NORMAL).run();
 		}
 		for (final String alias : buffData.keySet()) {
-			// TODO pretty sure that in WC3 the buffs and abilities are stored in the same
-			// table, but I was already using an object editor tab emulator that I wrote
-			// previously and so it has these divided...
+			// 待办：基本可以确定 WC3 里 buff 与技能存在同一张
+			// 表里，但我此前已经用了自己写的对象编辑器标签页模拟器，
+			// 所以这里把它们分开了……
 			final GameObject abilityTypeData = buffData.get(alias);
 			final String iconNormalPath = gameUI.trySkinField(abilityTypeData.getFieldAsString(BUFF_ICON_NORMAL, 0));
 			final String iconTip = abilityTypeData.getFieldAsString(BUFF_ABILITY_TIP, 0);
@@ -179,8 +179,8 @@ public class AbilityDataUI {
 					.asList(abilityTypeData.getFieldAsString(BUFF_EFFECT_ART, 0).split(","));
 			for (int i = 0; i < effectArtPaths.size(); i++) {
 				final String modelPath = effectArtPaths.get(i);
-				// TODO so if this is used with buffs or whatever, it would break because of
-				// using ability meta on buff meta, just bad in a lot of ways
+				// 待办：如果这里用于 buff 之类，就会因为
+				// 在 buff 元数据上使用技能元数据，很多地方都不妥
 				final String effectAttach = abilityTypeData.readSLKTag("Effectattach");
 				final List<String> attachmentPoints = ((effectAttach == null) || effectAttach.isEmpty())
 						? Collections.emptyList()
@@ -309,8 +309,8 @@ public class AbilityDataUI {
 				}
 			}
 
-			// TODO less java.lang.String memory allocation here could be achieved using one
-			// string builder for all loop iterations
+			// 待办：若所有循环迭代共用一个
+			// StringBuilder，可减少 java.lang.String 的内存分配
 			tooltipText = textBefore + valueText + textAfter;
 
 			openBracketIndex = tooltipText.indexOf('<');

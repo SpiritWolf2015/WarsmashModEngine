@@ -2,8 +2,7 @@ package com.hiveworkshop.blizzard.casc.vfs;
 
 import java.util.List;
 
-/**
- * TVFS file containing file system path nodes.
+/** 含文件系统路径节点的 TVFS 文件。
  */
 public class TVFSFile {
 	private final byte version;

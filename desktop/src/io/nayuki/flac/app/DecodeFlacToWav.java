@@ -53,7 +53,7 @@ public final class DecodeFlacToWav {
 
 	
 	public static void main(String[] args) throws IOException {
-		// Handle command line arguments
+		// 处理命令行参数
 		if (args.length != 2) {
 			LOGGER.error("Usage: java DecodeFlacToWav InFile.flac OutFile.wav");
 			System.exit(1);
@@ -62,18 +62,18 @@ public final class DecodeFlacToWav {
 		File inFile  = new File(args[0]);
 		File outFile = new File(args[1]);
 		
-		// Decode input FLAC file
+		// 解码输入的 FLAC 文件
 		StreamInfo streamInfo;
 		int[][] samples;
 		try (FlacDecoder dec = new FlacDecoder(inFile)) {
 			
-			// Handle metadata header blocks
+			// 处理元数据头块
 			while (dec.readAndHandleMetadataBlock() != null);
 			streamInfo = dec.streamInfo;
 			if (streamInfo.sampleDepth % 8 != 0)
 				throw new UnsupportedOperationException("Only whole-byte sample depth supported");
 			
-			// Decode every block
+			// 解码每个数据块
 			samples = new int[streamInfo.numChannels][(int)streamInfo.numSamples];
 			for (int off = 0; ;) {
 				int len = dec.readAudioBlock(samples, off);
@@ -83,27 +83,27 @@ public final class DecodeFlacToWav {
 			}
 		}
 		
-		// Check audio MD5 hash
+		// 校验音频 MD5 哈希
 		byte[] expectHash = streamInfo.md5Hash;
 		if (Arrays.equals(expectHash, new byte[16]))
 			LOGGER.error("Warning: MD5 hash field was blank");
 		else if (!Arrays.equals(StreamInfo.getMd5Hash(samples, streamInfo.sampleDepth), expectHash))
 			throw new DataFormatException("MD5 hash check failed");
-		// Else the hash check passed
+		// 否则说明哈希校验通过
 		
-		// Start writing WAV output file
+		// 开始写入 WAV 输出文件
 		int bytesPerSample = streamInfo.sampleDepth / 8;
 		try (DataOutputStream out = new DataOutputStream(
 				new BufferedOutputStream(new FileOutputStream(outFile)))) {
 			DecodeFlacToWav.out = out;
 			
-			// Header chunk
+			// 头部块
 			int sampleDataLen = samples[0].length * streamInfo.numChannels * bytesPerSample;
 			out.writeInt(0x52494646);  // "RIFF"
 			writeLittleInt32(sampleDataLen + 36);
 			out.writeInt(0x57415645);  // "WAVE"
 			
-			// Metadata chunk
+			// 元数据块
 			out.writeInt(0x666D7420);  // "fmt "
 			writeLittleInt32(16);
 			writeLittleInt16(0x0001);
@@ -120,10 +120,10 @@ public final class DecodeFlacToWav {
 				for (int j = 0; j < samples.length; j++) {
 					int val = samples[j][i];
 					if (bytesPerSample == 1)
-						out.write(val + 128);  // Convert to unsigned, as per WAV PCM conventions
+						out.write(val + 128);  // 按 WAV PCM 约定转换为无符号值
 					else {  // 2 <= bytesPerSample <= 4
 						for (int k = 0; k < bytesPerSample; k++)
-							out.write(val >>> (k * 8));  // Little endian
+							out.write(val >>> (k * 8));  // 小端序
 					}
 				}
 			}
@@ -131,7 +131,7 @@ public final class DecodeFlacToWav {
 	}
 	
 	
-	// Helper members for writing WAV files
+	// 写入 WAV 文件的辅助成员
 	
 	private static DataOutputStream out;
 	

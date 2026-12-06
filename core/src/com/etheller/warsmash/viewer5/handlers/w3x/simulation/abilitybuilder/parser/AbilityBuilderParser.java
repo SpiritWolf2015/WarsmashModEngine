@@ -40,7 +40,7 @@ public class AbilityBuilderParser {
 	private List<ABAction> onChannelTick;
 	private List<ABAction> onEndChannel;
 	
-	//Template only
+	// 仅模板
 	private AbilityBuilderParserTemplateFields templateFields;
 
 	public List<AbilityBuilderDupe> getIds() {

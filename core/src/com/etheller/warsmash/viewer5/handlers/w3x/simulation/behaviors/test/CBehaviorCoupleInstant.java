@@ -54,7 +54,7 @@ public class CBehaviorCoupleInstant extends CAbstractRangedBehavior {
 		final CBehavior targetBehavior = ((CUnit) this.target).getCurrentBehavior();
 		if (targetBehavior instanceof CBehaviorCoupleInstant) {
 			if (((CBehaviorCoupleInstant) targetBehavior).isWithinRange(simulation)) {
-				// we are both within range
+				// 我们都在范围内
 				final int goldCost = this.abilityCoupleInstant.getGoldCost();
 				final int lumberCost = this.abilityCoupleInstant.getLumberCost();
 				if (((goldCost == 0) && (lumberCost == 0))

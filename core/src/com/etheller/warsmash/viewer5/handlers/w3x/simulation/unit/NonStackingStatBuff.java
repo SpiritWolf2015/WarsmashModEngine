@@ -42,7 +42,7 @@ public class NonStackingStatBuff implements CHandle {
 
 	@Override
 	public int getHandleId() {
-		// NOTE: these are all zero right now, so jass doesnt crash, but it's useless
+		// 注意：这些目前全是 0，以免 jass 崩溃，但没什么用
 		return 0;
 	}
 }

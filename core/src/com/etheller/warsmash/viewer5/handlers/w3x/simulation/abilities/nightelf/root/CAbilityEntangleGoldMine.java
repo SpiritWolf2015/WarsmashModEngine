@@ -68,7 +68,7 @@ public class CAbilityEntangleGoldMine extends CAbilityTargetSpellBase {
 		setCastingSecondaryTags(SequenceUtils.EMPTY);
 
 		final EnumSet<CTargetType> targetsAllowed = getTargetsAllowed();
-		// this ability ignores vulnerabilities, and will target invulnerable mines
+		// 该技能无视弱点，会瞄准无敌的地雷
 		targetsAllowed.add(CTargetType.INVULNERABLE);
 		targetsAllowed.add(CTargetType.VULNERABLE);
 		setTargetsAllowed(targetsAllowed);
@@ -125,7 +125,7 @@ public class CAbilityEntangleGoldMine extends CAbilityTargetSpellBase {
 			if (goldMineData != null && goldMineData.isBaseMine()) {
 				unitTarget.setHidden(true);
 				unitTarget.setPaused(true);
-				// == stuff copied from build behavior ==
+				// == 从建造行为复制的部分 ==
 				this.entangledMine = simulation.createUnit(this.resultingTypeId, unit.getPlayerIndex(),
 						unitTarget.getX(), unitTarget.getY(), simulation.getGameplayConstants().getBuildingAngle());
 
@@ -153,7 +153,7 @@ public class CAbilityEntangleGoldMine extends CAbilityTargetSpellBase {
 				setIconShowing(false);
 				setPermanent(true);
 				// TODO maybe don't literally use a Trigger type (?) or else use it for
-				// everything to be consistent:
+				// 一切保持一致：
 				if (this.mineDeathEvent != null) {
 					this.mineDeathEvent.remove();
 				}
@@ -187,9 +187,9 @@ public class CAbilityEntangleGoldMine extends CAbilityTargetSpellBase {
 	public void onSetUnitType(final CSimulation game, final CUnit cUnit) {
 		super.onSetUnitType(game, cUnit);
 		if (this.entangledMine != null) {
-			// NOTE: this is getting used here as a quick solution to a problem that is
+			// 注意：这里只是把该用法当作某个问题的快速解决办法，
 			// better solved later by making setters (setIconShowing, etc, whatever)
-			// use some type of increasing/decreasing count
+			// 用某种递增或递减的计数
 			setIconShowing(false);
 		}
 	}

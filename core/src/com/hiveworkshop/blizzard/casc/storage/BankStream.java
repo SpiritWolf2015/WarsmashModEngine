@@ -11,9 +11,7 @@ import java.util.zip.Inflater;
 import com.hiveworkshop.blizzard.casc.Key;
 import com.hiveworkshop.blizzard.casc.nio.MalformedCASCStructureException;
 
-/**
- * Allows high level access to stored file data banks. These data banks can be
- * assembled using higher level logic into a continuous file.
+/** 支持对已存储文件数据块的高层访问，这些数据块可由更上层逻辑拼装成连续文件。
  */
 public class BankStream {
 	private final StorageContainer container;
@@ -22,16 +20,7 @@ public class BankStream {
 	private int bank = 0;
 	private boolean hasBanks;
 
-	/**
-	 * Constructs a bank steam from the given buffer. An optional key can be used to
-	 * verify the right file is being processed. If a key is provided it is assumed
-	 * the remaining size of the buffer exactly matches the container size.
-	 *
-	 * @param storageBuffer Storage buffer, as specified by an index file.
-	 * @param key           File encoding key to check contents with, or null if no
-	 *                      such check is required.
-	 * @throws IOException If an exception occurs during decoding of the
-	 *                     storageBuffer.
+	/** 由给定缓冲区构造块流。可选键用于校验处理的是否为正确文件；若提供键，则假定缓冲区剩余大小恰好等于容器大小。@param storageBuffer 为索引文件指定的存储缓冲区，@param key 为校验内容用的文件编码键，无需校验时为 null，@throws IOException 表示解码存储缓冲区时发生异常。
 	 */
 	public BankStream(final ByteBuffer storageBuffer, final Key encodingKey) throws IOException {
 		ByteBuffer streamBuffer = storageBuffer.slice();
@@ -48,7 +37,7 @@ public class BankStream {
 		} else if ((encodingKey != null) && (storageSizeDiff != 0)) {
 			throw new MalformedCASCStructureException("container buffer size mismatch");
 		} else if (storageSizeDiff > 0) {
-			// resize buffer to match file
+			// 调整缓冲区大小以匹配文件
 			final int streamPos = streamBuffer.position();
 			streamBuffer.limit(storageSize);
 			streamBuffer.position(0);
@@ -68,11 +57,7 @@ public class BankStream {
 		storageBuffer.position(storageBuffer.position() + streamBuffer.capacity());
 	}
 
-	/**
-	 * Get the length of the next bank in bytes.
-	 *
-	 * @return Length of bank in bytes.
-	 * @throws EOFException If there are no more banks in this stream.
+	/** 取下一个块的字节长度。@return 返回块的字节长度，@throws EOFException 表示该流中已无更多块。
 	 */
 	public long getNextBankLength() throws EOFException {
 		if (!hasNextBank()) {
@@ -82,17 +67,7 @@ public class BankStream {
 		return content.length != 0 ? content[bank].getDecompressedSize() : streamBuffer.remaining();
 	}
 
-	/**
-	 * Decode a bank from the stream. The bank buffer must be large enough to
-	 * receive the bank data as specified by getNextBankLength. A null buffer will
-	 * automatically allocate one large enough. The position of the bank buffer will
-	 * be advanced as appropriate, potentially allowing for many banks to be fetched
-	 * in sequence.
-	 *
-	 * @param bankBuffer Buffer to receive bank data.
-	 * @return If null then a new suitable buffer, otherwise bankBuffer.
-	 * @throws IOException  If something goes wrong during bank extraction.
-	 * @throws EOFException If there are no more banks in this stream.
+	/** 从流中解码一个块。块缓冲区须足够大以容纳 getNextBankLength 指定的数据；传 null 会自动分配足够大的缓冲区。块缓冲区的位置会相应前移，从而可连续取多个块。@param bankBuffer 为接收块数据的缓冲区，@return 为 null 时返回新建的合适缓冲区，否则返回 bankBuffer，@throws IOException 表示取块出错，@throws EOFException 表示已无更多块。
 	 */
 	public ByteBuffer getBank(ByteBuffer bankBuffer) throws IOException {
 		if (!hasNextBank()) {
@@ -125,7 +100,7 @@ public class BankStream {
 				final Object _sw132 = encodingMode;
 					if ((((Character) _sw132) == 'N')) {
 
-										// uncompressed data
+										// 未压缩数据
 										if (encodedBuffer.remaining() != decodedSize) {
 											throw new MalformedCASCStructureException("not enough uncompressed bytes");
 										}
@@ -135,7 +110,7 @@ public class BankStream {
 					}
 					else if ((((Character) _sw132) == 'Z')) {
 
-										// zlib compressed data
+										// zlib 压缩数据
 										final Inflater zlib = new Inflater();
 										encodedBuffer.get(intermediateEncodedCopy, 0, encodedBuffer.remaining());
 										zlib.setInput(intermediateEncodedCopy);
@@ -169,7 +144,7 @@ public class BankStream {
 				hasBanks = false;
 			}
 		} else {
-			// this logic is guessed and requires confirmation
+			// 此逻辑系猜测，需确认
 			if (bankBuffer == null) {
 				bankBuffer = ByteBuffer.allocate(streamBuffer.remaining());
 			} else if (bankBuffer.remaining() < streamBuffer.remaining()) {
@@ -183,11 +158,7 @@ public class BankStream {
 		return bankBuffer;
 	}
 
-	/**
-	 * Returns true while one or more banks are remaining to be streamed. Only valid
-	 * if hasBanks returns true.
-	 *
-	 * @return True if another bank can be decoded, otherwise false.
+	/** 当还有一个或多个块待流式读取时返回 true，仅在 hasBanks 为 true 时有效。@return 返回是否还能解码一个块。
 	 */
 	public boolean hasNextBank() {
 		return hasBanks;

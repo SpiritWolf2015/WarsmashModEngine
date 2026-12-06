@@ -11,8 +11,8 @@ public final class GenericResource extends Resource {
 	private static final Logger LOGGER = LogManager.getLogger(GenericResource.class);
 
 
-	public Object data; // TODO this likely won't work, just brainstorming until I get to the part of
-						// using the data
+	public Object data; // 待办：这大概行不通，只是我在用到该数据之前的
+						// 临时构想
 	private final LoadGenericCallback callback;
 
 	public GenericResource(final ModelViewer viewer, final String extension, final PathSolver pathSolver,

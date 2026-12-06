@@ -271,13 +271,13 @@ public class JassNative564_DestructableRestoreLife implements JassFunction {
 								.visit(ObjectJassValueVisitor.getInstance());
 						final float life = arguments.get(1).visit(RealJassValueVisitor.getInstance()).floatValue();
 						final boolean birth = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());
-						// TODO this "restore" function, is it a summation or assignment below???
-						// Guessing assign is OK
+						// 待办：下面这个 "restore" 函数是求和还是赋值？？？
+						// 猜测用赋值是可以的
 						whichDestructable.setLife(outer.simulation, life);
 						if (!birth) {
 							final RenderDestructable renderPeer = war3MapViewer.getRenderPeer(whichDestructable);
 							renderPeer.notifyLifeRestored();
-						} // else birth plays automatically
+						} // 否则出生动画自动播放
 						return null;
 
 	}

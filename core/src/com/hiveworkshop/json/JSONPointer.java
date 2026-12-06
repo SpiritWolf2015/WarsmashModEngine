@@ -33,32 +33,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
 
-/**
- * A JSON Pointer is a simple query language defined for JSON documents by
- * <a href="https://tools.ietf.org/html/rfc6901">RFC 6901</a>.
- * 
- * In a nutshell, JSONPointer allows the user to navigate into a JSON document
- * using strings, and retrieve targeted objects, like a simple form of XPATH.
- * Path segments are separated by the '/' char, which signifies the root of
- * the document when it appears as the first char of the string. Array 
- * elements are navigated using ordinals, counting from 0. JSONPointer strings
- * may be extended to any arbitrary number of segments. If the navigation
- * is successful, the matched item is returned. A matched item may be a
- * JSONObject, a JSONArray, or a JSON value. If the JSONPointer string building 
- * fails, an appropriate exception is thrown. If the navigation fails to find
- * a match, a JSONPointerException is thrown. 
- * 
- * @author JSON.org
- * @version 2016-05-14
+/** JSON Pointer 是 RFC 6901 为 JSON 文档定义的简单查询语言。简言之，它允许用户用字符串在 JSON 文档中导航并取回目标对象，类似简化版 XPATH。路径段以 '/' 字符分隔，出现在字符串首字符时表示文档根；数组元素用从 0 开始的下标导航。JSONPointer 字符串可扩展到任意段数。导航成功则返回匹配项，匹配项可以是 JSONObject、JSONArray 或 JSON 值；构建字符串失败会抛出相应异常，导航找不到匹配则抛 JSONPointerException。@author JSON.org，@version 2016-05-14
  */
 public class JSONPointer {
 
-    // used for URL encoding and decoding
+    // 用于 URL 编码与解码
     private static final String ENCODING = "utf-8";
 
-    /**
-     * This class allows the user to build a JSONPointer in steps, using
-     * exactly one segment in each step.
+    /** 此类允许用户分步骤构建 JSONPointer，每步恰好一个段。
      */
 
 
@@ -81,7 +63,7 @@ public class JSONPointer {
         return new Builder();
     }
 
-    // Segments for the JSONPointer string
+    // JSONPointer 字符串的各段
     private final List<String> refTokens;
 
     /**
@@ -127,12 +109,12 @@ public class JSONPointer {
                 final String token = refs.substring(prevSlashIdx, slashIdx);
                 this.refTokens.add(unescape(token));
             } else {
-                // last item after separator, or no separator at all.
+                // 分隔符之后的最后一项，或根本没有分隔符。
                 final String token = refs.substring(prevSlashIdx);
                 this.refTokens.add(unescape(token));
             }
         } while (slashIdx >= 0);
-        // using split does not take into account consecutive separators or "ending nulls"
+        // 用 split 不会考虑连续分隔符或"结尾的 null"
         //for (String token : refs.split("/")) {
         //    this.refTokens.add(unescape(token));
         //}
@@ -177,12 +159,7 @@ public class JSONPointer {
         return current;
     }
 
-    /**
-     * Matches a JSONArray element by ordinal position
-     * @param current the JSONArray to be evaluated
-     * @param indexToken the array index in string form
-     * @return the matched object. If no matching item is found a
-     * @throws JSONPointerException is thrown if the index is out of bounds
+    /** 按下标位置匹配 JSONArray 元素。@param current 为待求值的 JSONArray，@param indexToken 为字符串形式的数组下标，@return 返回匹配的对象，未找到匹配项时抛 JSONPointerException，下标越界时同样抛出
      */
     private Object readByIndexToken(Object current, String indexToken) throws JSONPointerException {
         try {
@@ -202,9 +179,7 @@ public class JSONPointer {
         }
     }
 
-    /**
-     * Returns a string representing the JSONPointer path value using string
-     * representation
+    /** 以字符串表示形式返回代表 JSONPointer 路径值的字符串
      */
     @Override
     public String toString() {
@@ -215,13 +190,7 @@ public class JSONPointer {
         return rval.toString();
     }
 
-    /**
-     * Escapes path segment values to an unambiguous form.
-     * The escape char to be inserted is '~'. The chars to be escaped 
-     * are ~, which maps to ~0, and /, which maps to ~1. Backslashes
-     * and double quote chars are also escaped.
-     * @param token the JSONPointer segment value to be escaped
-     * @return the escaped value for the token
+    /** 把路径段的值转义为无歧义形式。插入的转义字符是 '~'，需转义的字符是 ~（映射为 ~0）与 /（映射为 ~1），反斜杠与双引号也会被转义。@param token 为待转义的 JSONPointer 段值，@return 返回该段的转义结果
      */
     private String escape(String token) {
         return token.replace("~", "~0")
@@ -230,9 +199,7 @@ public class JSONPointer {
                 .replace("\"", "\\\"");
     }
 
-    /**
-     * Returns a string representing the JSONPointer path value using URI
-     * fragment identifier representation
+    /** 以 URI 片段标识表示形式返回代表 JSONPointer 路径值的字符串
      */
     public String toURIFragment() {
         try {

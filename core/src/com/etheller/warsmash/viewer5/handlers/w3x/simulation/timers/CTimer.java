@@ -87,11 +87,11 @@ public abstract class CTimer {
 	public abstract void onFire(final CSimulation simulation);
 
 	public void fire(final CSimulation simulation) {
-		// its implied that we will have "unregisterTimer" happen automatically
-		// before this is called
+		// 按约定 "unregisterTimer" 会在
+		// 此处调用之前自动发生
 		this.running = false;
-		// the value of this.repeats is snapshotted before firing, because it is allowed
-		// to change
+		// this.repeats 的值在触发前会快照，因为它允许
+		// 被修改
 		// while firing (we might recycle this timer object)
 		final boolean repeats = this.repeats;
 		onFire(simulation);

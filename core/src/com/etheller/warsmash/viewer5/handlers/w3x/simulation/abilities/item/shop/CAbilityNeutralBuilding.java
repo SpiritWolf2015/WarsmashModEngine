@@ -53,13 +53,13 @@ public class CAbilityNeutralBuilding extends AbstractGenericAliasedAbility {
 
 	@Override
 	public void onAdd(final CSimulation game, final CUnit unit) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 
 	}
 
 	@Override
 	public void onRemove(final CSimulation game, final CUnit unit) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 
 	}
 
@@ -125,13 +125,13 @@ public class CAbilityNeutralBuilding extends AbstractGenericAliasedAbility {
 
 	@Override
 	public void onDeath(final CSimulation game, final CUnit cUnit) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 
 	}
 
 	@Override
 	public void onCancelFromQueue(final CSimulation game, final CUnit unit, final int orderId) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 
 	}
 
@@ -149,13 +149,13 @@ public class CAbilityNeutralBuilding extends AbstractGenericAliasedAbility {
 	@Override
 	public CBehavior begin(final CSimulation game, final CUnit caster, final int orderId,
 			final AbilityPointTarget point) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return null;
 	}
 
 	@Override
 	public CBehavior beginNoTarget(final CSimulation game, final CUnit caster, final int orderId) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return null;
 	}
 

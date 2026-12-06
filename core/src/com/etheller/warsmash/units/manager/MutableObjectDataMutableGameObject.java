@@ -154,8 +154,8 @@ public final MutableObjectData outer;
 				matchingChange.setId(field);
 				matchingChange.setLevel(level);
 				if (this.outer.editorData.extended()) {
-					// dunno why, but Blizzard sure likes those dataptrs in the ability data
-					// my code should grab 0 when the metadata lacks this field
+					// 不知为何，但暴雪确实喜欢在技能数据里放那些 dataptr
+					// 元数据缺少该字段时，我的代码应取 0
 					matchingChange.setDataptr(
 							this.outer.sourceSLKMetaData.get(field.asStringValue()).getFieldValue("data"));
 				}
@@ -192,7 +192,7 @@ public final MutableObjectData outer;
 				}
 				return matchingChange.getStrval();
 			}
-			// no luck with custom data, look at the standard data
+			// 自定义数据未成功，改用标准数据
 			return getFieldStringFromSLKs(field, level);
 		}
 
@@ -491,7 +491,7 @@ public final MutableObjectData outer;
 				}
 				return matchingChange.getLongval();
 			}
-			// no luck with custom data, look at the standard data
+			// 自定义数据未成功，改用标准数据
 			try {
 				return Integer.parseInt(getFieldStringFromSLKs(field, level));
 			}
@@ -515,7 +515,7 @@ public final MutableObjectData outer;
 				}
 				return matchingChange.isBoolval();
 			}
-			// no luck with custom data, look at the standard data
+			// 自定义数据未成功，改用标准数据
 			try {
 				return Integer.parseInt(getFieldStringFromSLKs(field, level)) == 1;
 			}
@@ -535,7 +535,7 @@ public final MutableObjectData outer;
 				}
 				return matchingChange.getRealval();
 			}
-			// no luck with custom data, look at the standard data
+			// 自定义数据未成功，改用标准数据
 			try {
 				return Float.parseFloat(getFieldStringFromSLKs(field, level));
 			}

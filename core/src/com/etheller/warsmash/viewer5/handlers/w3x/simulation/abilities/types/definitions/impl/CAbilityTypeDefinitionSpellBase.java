@@ -26,7 +26,7 @@ public class CAbilityTypeDefinitionSpellBase implements CAbilityTypeDefinition {
 		final List<CAbilityTypeLevelData> emptyLevelDatas = new ArrayList<>();
 		final int levels = abilityEditorData.getFieldAsInteger(AbilityFields.LEVELS, 0);
 		for (int i = 0; i < levels; i++) {
-			// NOTE: for now, size of this list is getting used for ability's max level for
+			// 注意：目前用该列表的大小表示技能最大等级
 			// heroes
 			emptyLevelDatas.add(null);
 		}

@@ -12,9 +12,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CBehavior
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityActivationReceiver;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityTargetCheckReceiver;
 
-/**
- * Represents an ability from the object data
- */
+/** 表示对象数据中的一个技能 */
 public class AbilityGenericSingleIconPassiveAbility extends AbstractGenericAliasedAbility implements GenericSingleIconPassiveAbility {
 
 	public AbilityGenericSingleIconPassiveAbility(final War3ID code, final War3ID alias, final int handleId) {

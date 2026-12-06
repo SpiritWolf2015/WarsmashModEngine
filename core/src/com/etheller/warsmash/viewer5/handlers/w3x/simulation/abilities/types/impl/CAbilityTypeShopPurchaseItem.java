@@ -27,7 +27,7 @@ public class CAbilityTypeShopPurchaseItem extends CAbilityType<CAbilityTypeLevel
 	public void setLevel(final CSimulation game, final CUnit unit, final CLevelingAbility existingAbility, final int level) {
 		final CLevelingAbility heroAbility = (existingAbility);
 
-		// TODO ignores fields
+		// 待办：忽略字段
 
 		heroAbility.setLevel(game, unit, level);
 

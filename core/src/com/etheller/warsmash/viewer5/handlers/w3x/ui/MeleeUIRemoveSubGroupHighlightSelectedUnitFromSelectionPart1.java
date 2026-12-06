@@ -225,7 +225,7 @@ public class MeleeUIRemoveSubGroupHighlightSelectedUnitFromSelectionPart1 {
 		this.outer.selectWidgets(newSelection);
 		this.outer.war3MapViewer.doSelectUnit(newSelection);
 
-		// clear active commands
+		// 清空活动命令
 		this.outer.activeCommandUnit = null;
 		this.outer.activeCommand = null;
 		this.outer.activeCommandOrderId = -1;

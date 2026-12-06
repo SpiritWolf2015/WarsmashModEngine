@@ -26,7 +26,7 @@ public class StringList extends ArrayList<StringJassValue> implements CHandle {
 	}
 
 	public List<String> asJavaValue() {
-		// bad for performance
+		// 性能不好
 		final List<String> javaList = new ArrayList<>();
 		for (final StringJassValue stringJass : this) {
 			javaList.add(stringJass.getValue());

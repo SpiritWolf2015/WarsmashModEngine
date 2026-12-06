@@ -6,231 +6,174 @@ import java.util.Map;
 import com.etheller.warsmash.util.War3ID;
 import com.hiveworkshop.rms.parsers.mdlx.mdl.MdlUtils;
 
-/**
- * A map from MDX animation tags to their equivalent MDL tokens, and the
- * implementation objects.
- *
- * <p>
- * Based on the works of Chananya Freiman.
+/** 从 MDX 动画标签到对应 MDL token 及实现对象的映射。基于 Chananya Freiman 的成果。
  */
 public enum AnimationMap {
 	// Layer
-	/**
-	 * Layer texture ID
+	/** 层纹理 ID
 	 */
 	KMTF(MdlUtils.TOKEN_TEXTURE_ID, MdlxTimelineDescriptor.UINT32_TIMELINE),
-	/**
-	 * Layer alpha
+	/** 层透明度
 	 */
 	KMTA(MdlUtils.TOKEN_ALPHA, MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Layer emissive gain
+	/** 层自发光增益
 	 */
 	KMTE("EmissiveGain", MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Layer fresnel color
+	/** 层菲涅尔颜色
 	 */
 	KFC3("FresnelColor", MdlxTimelineDescriptor.VECTOR3_TIMELINE),
-	/**
-	 * Layer fresnel opacity
+	/** 层菲涅尔不透明度
 	 */
 	KFCA("FresnelOpacity", MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Layer fresnel team color
+	/** 层菲涅尔队伍颜色
 	 */
 	KFTC("FresnelTeamColor", MdlxTimelineDescriptor.UINT32_TIMELINE),
 	// TextureAnimation
-	/**
-	 * Texture animation translation
+	/** 纹理动画平移
 	 */
 	KTAT(MdlUtils.TOKEN_TRANSLATION, MdlxTimelineDescriptor.VECTOR3_TIMELINE),
-	/**
-	 * Texture animation rotation
+	/** 纹理动画旋转
 	 */
 	KTAR(MdlUtils.TOKEN_ROTATION, MdlxTimelineDescriptor.VECTOR4_TIMELINE),
-	/**
-	 * Texture animation scaling
+	/** 纹理动画缩放
 	 */
 	KTAS(MdlUtils.TOKEN_SCALING, MdlxTimelineDescriptor.VECTOR3_TIMELINE),
 	// GeosetAnimation
-	/**
-	 * Geoset animation alpha
+	/** Geoset 动画透明度
 	 */
 	KGAO(MdlUtils.TOKEN_ALPHA, MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Geoset animation color
+	/** Geoset 动画颜色
 	 */
 	KGAC(MdlUtils.TOKEN_COLOR, MdlxTimelineDescriptor.VECTOR3_TIMELINE),
 	// Light
-	/**
-	 * Light attenuation start
+	/** 光照衰减起点
 	 */
 	KLAS(MdlUtils.TOKEN_ATTENUATION_START, MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Light attenuation end
+	/** 光照衰减终点
 	 */
 	KLAE(MdlUtils.TOKEN_ATTENUATION_END, MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Light color
+	/** 光照颜色
 	 */
 	KLAC(MdlUtils.TOKEN_COLOR, MdlxTimelineDescriptor.VECTOR3_TIMELINE),
-	/**
-	 * Light intensity
+	/** 光照强度
 	 */
 	KLAI(MdlUtils.TOKEN_INTENSITY, MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Light ambient intensity
+	/** 环境光强度
 	 */
 	KLBI(MdlUtils.TOKEN_AMB_INTENSITY, MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Light ambient color
+	/** 环境光颜色
 	 */
 	KLBC(MdlUtils.TOKEN_AMB_COLOR, MdlxTimelineDescriptor.VECTOR3_TIMELINE),
-	/**
-	 * Light visibility
+	/** 光照可见性
 	 */
 	KLAV(MdlUtils.TOKEN_VISIBILITY, MdlxTimelineDescriptor.FLOAT_TIMELINE),
 	// Attachment
-	/**
-	 * Attachment visibility
+	/** attachment 可见性
 	 */
 	KATV(MdlUtils.TOKEN_VISIBILITY, MdlxTimelineDescriptor.FLOAT_TIMELINE),
 	// ParticleEmitter
-	/**
-	 * Particle emitter emission rate
+	/** 粒子发射器发射速率
 	 */
 	KPEE(MdlUtils.TOKEN_EMISSION_RATE, MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Particle emitter gravity
+	/** 粒子发射器重力
 	 */
 	KPEG(MdlUtils.TOKEN_GRAVITY, MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Particle emitter longitude
+	/** 粒子发射器经度
 	 */
 	KPLN(MdlUtils.TOKEN_LONGITUDE, MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Particle emitter latitude
+	/** 粒子发射器纬度
 	 */
 	KPLT(MdlUtils.TOKEN_LATITUDE, MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Particle emitter lifespan
+	/** 粒子发射器寿命
 	 */
 	KPEL(MdlUtils.TOKEN_LIFE_SPAN, MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Particle emitter initial velocity
+	/** 粒子发射器初速度
 	 */
 	KPES(MdlUtils.TOKEN_INIT_VELOCITY, MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Particle emitter visibility
+	/** 粒子发射器可见性
 	 */
 	KPEV(MdlUtils.TOKEN_VISIBILITY, MdlxTimelineDescriptor.FLOAT_TIMELINE),
 	// ParticleEmitter2
-	/**
-	 * Particle emitter 2 speed
+	/** 粒子发射器 2 速度
 	 */
 	KP2S("Speed", MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Particle emitter 2 variation
+	/** 粒子发射器 2 变化量
 	 */
 	KP2R("Variation", MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Particle emitter 2 latitude
+	/** 粒子发射器 2 纬度
 	 */
 	KP2L("Latitude", MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Particle emitter 2 gravity
+	/** 粒子发射器 2 重力
 	 */
 	KP2G("Gravity", MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Particle emitter 2 emission rate
+	/** 粒子发射器 2 发射速率
 	 */
 	KP2E("EmissionRate", MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Particle emitter 2 length
+	/** 粒子发射器 2 长度
 	 */
 	KP2N("Length", MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Particle emitter 2 width
+	/** 粒子发射器 2 宽度
 	 */
 	KP2W("Width", MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Particle emitter 2 visibility
+	/** 粒子发射器 2 可见性
 	 */
 	KP2V("Visibility", MdlxTimelineDescriptor.FLOAT_TIMELINE),
 	// ParticleEmitterCorn
-	/**
-	 * Popcorn emitter alpha
+	/** 爆米花发射器透明度
 	 */
 	KPPA("Alpha", MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Popcorn emitter color
+	/** 爆米花发射器颜色
 	 */
 	KPPC("Color", MdlxTimelineDescriptor.VECTOR3_TIMELINE),
-	/**
-	 * Popcorn emitter emission rate
+	/** 爆米花发射器发射速率
 	 */
 	KPPE("EmissionRate", MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Popcorn emitter lifespan
+	/** 爆米花发射器寿命
 	 */
 	KPPL("LifeSpan", MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Popcorn emitter speed
+	/** 爆米花发射器速度
 	 */
 	KPPS("Speed", MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Popcorn emitter visibility
+	/** 爆米花发射器可见性
 	 */
 	KPPV("Visibility", MdlxTimelineDescriptor.FLOAT_TIMELINE),
 	// RibbonEmitter
-	/**
-	 * Ribbon emitter height above
+	/** 飘带发射器上方高度
 	 */
 	KRHA("HeightAbove", MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Ribbon emitter height below
+	/** 飘带发射器下方高度
 	 */
 	KRHB("HeightBelow", MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Ribbon emitter alpha
+	/** 飘带发射器透明度
 	 */
 	KRAL("Alpha", MdlxTimelineDescriptor.FLOAT_TIMELINE),
-	/**
-	 * Ribbon emitter color
+	/** 飘带发射器颜色
 	 */
 	KRCO("Color", MdlxTimelineDescriptor.VECTOR3_TIMELINE),
-	/**
-	 * Ribbon emitter texture slot
+	/** 飘带发射器纹理槽
 	 */
 	KRTX("TextureSlot", MdlxTimelineDescriptor.UINT32_TIMELINE),
-	/**
-	 * Ribbon emitter visibility
+	/** 飘带发射器可见性
 	 */
 	KRVS("Visibility", MdlxTimelineDescriptor.FLOAT_TIMELINE),
 	// Camera
-	/**
-	 * Camera source translation
+	/** 相机源平移
 	 */
 	KCTR(MdlUtils.TOKEN_TRANSLATION, MdlxTimelineDescriptor.VECTOR3_TIMELINE),
-	/**
-	 * Camera target translation
+	/** 相机目标平移
 	 */
 	KTTR(MdlUtils.TOKEN_TRANSLATION, MdlxTimelineDescriptor.VECTOR3_TIMELINE),
-	/**
-	 * Camera source rotation
+	/** 相机源旋转
 	 */
 	KCRL(MdlUtils.TOKEN_ROTATION, MdlxTimelineDescriptor.FLOAT_TIMELINE),
 	// GenericObject
-	/**
-	 * Generic object translation
+	/** 泛型对象平移
 	 */
 	KGTR(MdlUtils.TOKEN_TRANSLATION, MdlxTimelineDescriptor.VECTOR3_TIMELINE),
-	/**
-	 * Generic object rotation
+	/** 泛型对象旋转
 	 */
 	KGRT(MdlUtils.TOKEN_ROTATION, MdlxTimelineDescriptor.VECTOR4_TIMELINE),
-	/**
-	 * Generic object scaling
+	/** 泛型对象缩放
 	 */
 	KGSC(MdlUtils.TOKEN_SCALING, MdlxTimelineDescriptor.VECTOR3_TIMELINE);
 

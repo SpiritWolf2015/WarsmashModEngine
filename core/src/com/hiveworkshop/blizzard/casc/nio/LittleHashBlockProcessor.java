@@ -24,7 +24,7 @@ public class LittleHashBlockProcessor {
 			throw new MalformedCASCStructureException("little hash block header out of bounds");
 		}
 
-		final int actualHash = expectedHash; // TODO generate actual hash
+		final int actualHash = expectedHash; // 待办：生成实际哈希
 
 		if (actualHash != expectedHash) {
 			return -length;
@@ -33,13 +33,7 @@ public class LittleHashBlockProcessor {
 		return length;
 	}
 
-	/**
-	 * Get a little hash guarded block from the source buffer.
-	 *
-	 * @param sourceBuffer Buffer to retrieve block from.
-	 * @return Guarded block.
-	 * @throws MalformedCASCStructureException If the file is malformed.
-	 * @throws HashMismatchException           If the block is corrupt.
+	/** 从源缓冲区取一块带哈希校验的数据。@param sourceBuffer 为取块的缓冲区，@return 返回受校验的块，@throws MalformedCASCStructureException 表示文件格式错误，@throws HashMismatchException 表示块已损坏。
 	 */
 	public ByteBuffer getBlock(final ByteBuffer sourceBuffer) throws IOException {
 		final ByteBuffer workingBuffer = sourceBuffer.slice();
@@ -63,7 +57,7 @@ public class LittleHashBlockProcessor {
 		workingBuffer.position(workingBuffer.limit());
 		workingBuffer.limit(workingBuffer.capacity());
 
-		final int actualHash = expectedHash; // TODO generate actual hash
+		final int actualHash = expectedHash; // 待办：生成实际哈希
 
 		if (actualHash != expectedHash) {
 			throw new HashMismatchException("little hash block");

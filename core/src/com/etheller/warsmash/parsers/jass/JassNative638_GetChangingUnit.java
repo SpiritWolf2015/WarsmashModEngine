@@ -265,9 +265,9 @@ public class JassNative638_GetChangingUnit implements JassFunction {
 	public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
 			final TriggerExecutionScope triggerScope) {
 
-						// TODO this is supposed to have some magic nonsense going on where apparently
-						// EVENT_WIDGET_DEATH
-						// assigns to the return value of this and fires itself upon changing owner!!??
+						// 待办：这里本应有一些特殊的隐式逻辑
+						// EVENT_WIDGET_DEATH 事件
+						// 对返回值赋值，并在变更所有者时自行触发！！？？
 						return unitType.getNullValue();
 
 	}

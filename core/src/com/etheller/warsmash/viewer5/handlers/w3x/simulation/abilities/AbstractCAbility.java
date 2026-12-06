@@ -87,12 +87,12 @@ public abstract class AbstractCAbility extends CExtensibleHandleAbstract impleme
 
 	@Override
 	public void setItemAbility(final CItem item, final int slot) {
-		// do nothing
+		// 不做任何处理
 	}
 
 	@Override
 	public CItem getItem() {
-		// do nothing
+		// 不做任何处理
 		return null;
 	}
 
@@ -128,11 +128,11 @@ public abstract class AbstractCAbility extends CExtensibleHandleAbstract impleme
 
 	@Override
 	public void onAddDisabled(final CSimulation game, final CUnit unit) {
-		// do nothing
+		// 不做任何处理
 	}
 
 	@Override
 	public void onRemoveDisabled(final CSimulation game, final CUnit unit) {
-		// do nothing
+		// 不做任何处理
 	}
 }

@@ -25,43 +25,27 @@ import java.util.regex.Pattern;
 
     public  final class Null {
 
-        /**
-         * There is only intended to be a single instance of the NULL object,
-         * so the clone method returns itself.
-         *
-         * @return NULL.
+        /** NULL 对象本意只存在单个实例，因此 clone 方法返回自身。@return 返回 NULL。
          */
         @Override
         protected final Object clone() {
             return this;
         }
 
-        /**
-         * A Null object is equal to the null value and to itself.
-         *
-         * @param object
-         *            An object to test for nullness.
-         * @return true if the object parameter is the JSONObject.NULL object or
-         *         null.
+        /** Null 对象与 null 值及其自身相等。@param object 为待检测是否为 null 的对象，@return 参数对象是 JSONObject.NULL 或 null 时返回 true。
          */
         @Override
         public boolean equals(Object object) {
             return object == null || object == this;
         }
-        /**
-         * A Null object is equal to the null value and to itself.
-         *
-         * @return always returns 0.
+        /** Null 对象与 null 值及其自身相等。@return 始终返回 0。
          */
         @Override
         public int hashCode() {
             return 0;
         }
 
-        /**
-         * Get the "null" string value.
-         *
-         * @return The string "null".
+        /** 取 "null" 字符串值。@return 返回字符串 "null"。
          */
         @Override
         public String toString() {

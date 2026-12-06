@@ -86,7 +86,7 @@ public class WarsmashPreviewApplication extends ApplicationAdapter implements Ca
 		this.cameraManager.horizontalAngle = (float) ((Math.PI) / 2);
 
 		LOGGER.info("Loaded");
-		Gdx.gl30.glClearColor(0.5f, 0.5f, 0.5f, 1); // TODO remove white background
+		Gdx.gl30.glClearColor(0.5f, 0.5f, 0.5f, 1); // 待办：移除白色背景
 
 		this.font = new BitmapFont();
 		this.batch = new SpriteBatch();

@@ -107,8 +107,8 @@ public class GameUIInflatePart16 {
 									}
 									final EditBoxFrame editBoxFrame = new EditBoxFrame(frameDefinition.getName(), parent, editBorderSize,
 											editCursorColor);
-									// TODO: we should not need to put ourselves in this.outer map 2x, but we do
-									// since there are nested inflate calls happening before the general case
+									// 待办：本不该把自身重复放入 this.outer 映射两次，但目前确实如此
+									// 因为通用分支之前已发生嵌套的 inflate 调用
 									// mapping
 									this.outer.nameToFrame.put(frameDefinition.getName(), editBoxFrame);
 									final String controlBackdropKey = frameDefinition.getString("ControlBackdrop");
@@ -122,7 +122,7 @@ public class GameUIInflatePart16 {
 									}
 
 									// TODO this.outer is probably the only case where the this.outer.inflate() call is hardcoding a
-									// template by name, in the future probably this.outer should not hardcode by name
+									// 按名称取模板，将来 this.outer 大概不该按名称硬编码
 									final FrameDefinition battleNetEditBoxTextTemplate = this.outer.templates
 											.getFrame("BattleNetEditBoxTextTemplate");
 									final UIFrame inflatedChild = this.outer.inflate(battleNetEditBoxTextTemplate, editBoxFrame, frameDefinition,

@@ -11,9 +11,9 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.generic.C
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CTargetType;
 
 public abstract class CAbilityType<TYPE_LEVEL_DATA extends CAbilityTypeLevelData> {
-	/* alias: defines which ability editor ability to use */
+	/* alias：定义使用对象编辑器中的哪个技能 */
 	private final War3ID alias;
-	/* code: defines which CAbility class to use */
+	/* code：定义使用哪个 CAbility 类 */
 	private final War3ID code;
 
 	private final List<TYPE_LEVEL_DATA> levelData;

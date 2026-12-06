@@ -26,11 +26,11 @@ public class GamingNetworkConnectionImpl implements GamingNetworkConnection {
 		this.gateway = gateway;
 		this.notifier = new GamingNetworkServerToClientNotifier();
 
-		// Below: Add a notifier to ourself to clear out the "tcp" channel field,
-		// this may seem weird put prior to adding this there was a bug after the server
-		// would drop the connection, and we did not set "tcpChannel" to null, then stop
+		// 下面：给自己加一个通知器，用来清空 "tcp" 通道字段，
+		// 这看起来可能奇怪，但在加它之前有个 bug：服务器
+		// 断开连接后，我们没有把 "tcpChannel" 置为 null，随后停止
 		// would be called and try to call "close()" on an already closed "tcpChannel"
-		// and crash.
+		// 并崩溃。
 		this.notifier
 				.addSubscriber(new GamingNetworkConnectionImplAnon201(this));
 	}

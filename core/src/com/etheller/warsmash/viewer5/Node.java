@@ -85,8 +85,8 @@ public abstract class Node extends GenericNode {
 	}
 
 	public Node setTransformation(final Vector3 location, final Quaternion rotation, final Vector3 scale) {
-		// TODO for performance, Ghostwolf did a direct field write on everything here.
-		// I'm hoping we can get Java's JIT to just figure it out and do it on its own
+		// 待办：为提升性能，Ghostwolf 在这里对所有内容直接写字段。
+		// 我希望 Java 的 JIT 能自行推断并完成，
 		this.localLocation.set(location);
 		this.localRotation.set(rotation);
 		this.localScale.set(scale);
@@ -265,23 +265,23 @@ public abstract class Node extends GenericNode {
 			}
 		}
 
-		// Inverse world rotation
+		// 世界旋转的逆
 		this.inverseWorldRotation.x = -this.worldRotation.x;
 		this.inverseWorldRotation.y = -this.worldRotation.y;
 		this.inverseWorldRotation.z = -this.worldRotation.z;
 		this.inverseWorldRotation.w = this.worldRotation.w;
 
-		// Inverse world scale
+		// 世界缩放的逆
 		this.inverseWorldScale.x = 1 / this.worldScale.x;
 		this.inverseWorldScale.y = 1 / this.worldScale.y;
 		this.inverseWorldScale.z = 1 / this.worldScale.z;
 
-		// World location
+		// 世界坐标位置
 		this.worldLocation.x = this.worldMatrix.val[Matrix4.M03];
 		this.worldLocation.y = this.worldMatrix.val[Matrix4.M13];
 		this.worldLocation.z = this.worldMatrix.val[Matrix4.M23];
 
-		// Inverse world location
+		// 世界坐标位置的逆
 		this.inverseWorldLocation.x = -this.worldLocation.x;
 		this.inverseWorldLocation.y = -this.worldLocation.y;
 		this.inverseWorldLocation.z = -this.worldLocation.z;
@@ -291,7 +291,7 @@ public abstract class Node extends GenericNode {
 	@Override
 	public void update(final float dt, final Scene scene) {
 		if (this.dirty || ((this.parent != null) && this.parent.wasDirty)) {
-			this.dirty = true; // in case this node isn't dirty, but the parent was
+			this.dirty = true; // 用于本节点不脏但父节点脏的情形
 			this.wasDirty = true;
 			recalculateTransformation();
 		}

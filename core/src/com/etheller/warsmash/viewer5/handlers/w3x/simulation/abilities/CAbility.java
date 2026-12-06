@@ -10,30 +10,29 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CBehavior;
 
 public interface CAbility extends CAbilityView, CExtensibleHandle {
-	/* should fire when ability added to unit */
+	/* 技能添加到单位时应触发 */
 	void onAddDisabled(CSimulation game, CUnit unit);
 	
-	/* should fire when ability added to unit only if the ability is not disabled at the time */
+	/* 仅当技能当时未被禁用时，技能添加到单位才应触发 */
 	void onAdd(CSimulation game, CUnit unit);
 
-	/* should fire when ability removed from unit only if the ability is not disabled at the time */
+	/* 仅当技能当时未被禁用时，技能从单位移除才应触发 */
 	void onRemove(CSimulation game, CUnit unit);
 
-	/* should fire when ability removed from unit */
+	/* 技能从单位移除时应触发 */
 	void onRemoveDisabled(CSimulation game, CUnit unit);
 
 	void onTick(CSimulation game, CUnit unit);
 
 	void onDeath(CSimulation game, CUnit cUnit);
 
-	/*
-	 * should fire for "permanent" abilities that are kept across unit type change
+	/* 应对单位类型变化后保留的"永久"技能触发
 	 */
 	void onSetUnitType(CSimulation game, CUnit cUnit);
 
 	void onCancelFromQueue(CSimulation game, CUnit unit, int orderId);
 
-	/* return false to not do anything, such as for toggling autocast */
+	/* 返回 false 表示不做任何处理，例如切换自动施法 */
 	boolean checkBeforeQueue(CSimulation game, CUnit caster, int orderId, AbilityTarget target);
 
 	CBehavior begin(CSimulation game, CUnit caster, int orderId, CWidget target);

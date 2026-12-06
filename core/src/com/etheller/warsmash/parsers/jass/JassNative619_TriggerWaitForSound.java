@@ -272,7 +272,7 @@ public class JassNative619_TriggerWaitForSound implements JassFunction {
 									.floatValue();
 							float seconds = 0;
 							if (sound != null) {
-								seconds = sound.getRemainingTimeToPlayOnTheDesyncLocalComputer() - offset; // PRONE TO
+								seconds = sound.getRemainingTimeToPlayOnTheDesyncLocalComputer() - offset; // 容易出
 																											// DESYNC
 																											// (?)
 							}

@@ -19,10 +19,7 @@ import com.etheller.warsmash.parsers.fdf.datamodel.fields.visitor.GetTextJustify
 import com.etheller.warsmash.parsers.fdf.datamodel.fields.visitor.GetVector2FieldVisitor;
 import com.etheller.warsmash.parsers.fdf.datamodel.fields.visitor.GetVector4FieldVisitor;
 
-/**
- * Pretty sure this is probably not how it works in-game but this silly
- * everything class might help get a prototype running fast until I have a
- * better understanding of how I want these classes designed.
+/** 基本可以确定游戏里大概不是这样工作的，但等我更清楚想如何设计这些类之前，这个包办一切的傻类也许能让原型快速跑起来。
  */
 public class FrameDefinition {
 	private final FrameClass frameClass;

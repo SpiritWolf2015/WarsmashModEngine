@@ -271,7 +271,7 @@ public class JassNative668_CreateFogModifierRadiusLoc implements JassFunction {
 						final CFogState whichState = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						final AbilityPointTarget center = arguments.get(2).visit(ObjectJassValueVisitor.getInstance());
 						final float radius = arguments.get(3).visit(RealJassValueVisitor.getInstance()).floatValue();
-						// TODO share vision thing will be busted after change of player alliance
+						// 待办：玩家联盟变更后共享视野会失效
 						final boolean sharedVision = arguments.get(4).visit(BooleanJassValueVisitor.getInstance());
 						final boolean afterUnits = arguments.get(5).visit(BooleanJassValueVisitor.getInstance());
 						final float centerX = center.x;

@@ -24,17 +24,14 @@ package io.nayuki.flac.encode;
 import java.io.IOException;
 
 
-/* 
- * Under the constant coding mode, this provides size calculations on and bitstream encoding of audio sample data.
- * Note that unlike the other subframe encoders which are fully general, not all data can be encoded using constant mode.
- * The encoded size depends on the shift and bit depth, but not on the data length or contents.
+/* 在常量编码模式下，提供对音频采样数据的大小计算与比特流编码。注意与其它完全通用的子帧编码器不同，并非所有数据都能用常量模式编码；编码大小取决于移位与位深，而与数据长度或内容无关。
  */
 final class ConstantEncoder extends SubframeEncoder {
 	
-	// Computes the best way to encode the given values under the constant coding mode,
-	// returning an exact size plus a new encoder object associated with the input arguments.
-	// However if the sample data is non-constant then null is returned instead,
-	// to indicate that the data is impossible to represent in this mode.
+	// 计算在常量编码模式下编码给定值的最佳方式，
+	// 返回精确大小以及一个与输入参数关联的新编码器对象。
+	// 但若采样数据不是常量，则改为返回 null，
+	// 以表示无法用该模式表示这些数据。
 	public static SizeEstimate<SubframeEncoder> computeBest(long[] samples, int shift, int depth) {
 		if (!isConstant(samples))
 			return null;
@@ -44,13 +41,13 @@ final class ConstantEncoder extends SubframeEncoder {
 	}
 	
 	
-	// Constructs a constant encoder for the given data, right shift, and sample depth.
+	// 按给定数据、右移位数与采样深度构造常量编码器。
 	public ConstantEncoder(long[] samples, int shift, int depth) {
 		super(shift, depth);
 	}
 	
 	
-	// Encodes the given vector of audio sample data to the given bit output stream using
+	// 把给定的音频采样数据向量按指定方式编码到给定的位输出流
 	// the this encoding method (and the superclass fields sampleShift and sampleDepth).
 	// This requires the data array to have the same values (but not necessarily
 	// the same object reference) as the array that was passed to the constructor.
@@ -64,7 +61,7 @@ final class ConstantEncoder extends SubframeEncoder {
 	}
 	
 	
-	// Returns true iff the set of unique values in the array has size exactly 1. Pure function.
+	// 当且仅当数组中唯一值的集合大小恰为 1 时返回 true。纯函数。
 	private static boolean isConstant(long[] data) {
 		if (data.length == 0)
 			return false;

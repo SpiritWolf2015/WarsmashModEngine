@@ -2,8 +2,7 @@ package com.hiveworkshop.blizzard.casc.vfs;
 
 import java.util.List;
 
-/**
- * A file system node containing a logical file.
+/** 含逻辑文件的文件系统节点。
  */
 public class FileNode extends PathNode {
 	private final StorageReference[] references;

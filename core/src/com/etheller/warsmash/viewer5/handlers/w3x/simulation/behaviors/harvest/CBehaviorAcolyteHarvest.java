@@ -50,7 +50,7 @@ public class CBehaviorAcolyteHarvest extends CAbstractRangedBehavior {
 			if ((this.harvestStandX != this.unit.getX()) || (this.harvestStandY != this.unit.getY())) {
 				this.unit.setX(this.harvestStandX, simulation.getWorldCollision(), simulation.getRegionManager());
 				this.unit.setY(this.harvestStandY, simulation.getWorldCollision(), simulation.getRegionManager());
-				simulation.unitRepositioned(this.unit); // dont interpolate, instant jump
+				simulation.unitRepositioned(this.unit); // 不插值，直接跳变
 			}
 			this.unit.getUnitAnimationListener().playAnimation(false, PrimaryTag.STAND, SequenceUtils.WORK, 1.0f, true);
 		}
@@ -58,7 +58,7 @@ public class CBehaviorAcolyteHarvest extends CAbstractRangedBehavior {
 	}
 
 	private HarvestStartResult onStartHarvesting(final CSimulation simulation) {
-		// TODO maybe use visitor instead of cast
+		// 待办：也许改用访问者模式代替强制转换
 		final CUnit targetUnit = (CUnit) this.target;
 		for (final CAbility ability : targetUnit.getAbilities()) {
 			if ((ability instanceof CAbilityBlightedGoldMine) && !ability.isDisabled()) {

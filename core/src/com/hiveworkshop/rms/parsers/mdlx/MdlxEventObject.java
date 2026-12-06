@@ -21,7 +21,7 @@ public class MdlxEventObject extends MdlxGenericObject {
 	public void readMdx(final BinaryReader reader, final int version) {
 		super.readMdx(reader, version);
 
-		reader.readInt32(); // KEVT skipped
+		reader.readInt32(); // KEVT 已跳过
 
 		final long count = reader.readUInt32();
 

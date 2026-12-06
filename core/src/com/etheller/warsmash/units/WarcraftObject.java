@@ -190,7 +190,7 @@ import com.etheller.warsmash.util.WorldEditStrings;
 					return element.getFieldAsList(field, objectData);
 				}
 			}
-			return new ArrayList<>();// empty list if not found
+			return new ArrayList<>();// 未找到时返回空列表
 		}
 
 		@Override

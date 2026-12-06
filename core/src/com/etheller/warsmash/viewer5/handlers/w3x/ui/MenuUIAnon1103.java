@@ -214,7 +214,7 @@ public class MenuUIAnon1103 implements GamingNetworkServerToClientListener {
 			@Override
 			public void gameCreationOk() {
 				MenuUI.LOGGER.info("NOTE: Server says we created a game OK");
-				// NOTE: immediately following this the server should tell us we joined a game
+				// 注意：紧接着服务器应告知我们已加入游戏
 				Gdx.app.postRunnable(new MenuUIAnon916(this.outer, creatingGame));
 			}
 

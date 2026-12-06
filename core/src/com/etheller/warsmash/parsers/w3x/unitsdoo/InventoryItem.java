@@ -7,9 +7,7 @@ import com.etheller.warsmash.util.War3ID;
 import com.google.common.io.LittleEndianDataInputStream;
 import com.google.common.io.LittleEndianDataOutputStream;
 
-/**
- * An inventory item.
- */
+/** 物品栏中的物品。 */
 public class InventoryItem {
 	private int slot;
 	private War3ID id;

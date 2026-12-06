@@ -17,21 +17,14 @@ import com.hiveworkshop.blizzard.casc.vfs.VirtualFileSystemPathResult;
 	public class WarcraftIIICASCFileSystem {
 public final WarcraftIIICASC outer;
 
-		/**
-		 * Private constructor, currently not used.
+		/** 私有构造器，目前未使用。
 		 */
 		 WarcraftIIICASCFileSystem(final WarcraftIIICASC outer) {
 		this.outer = outer;
 
 		}
 
-		/**
-		 * Enumerate all file paths contained in this file system.
-		 * <p>
-		 * This operation might be quite slow.
-		 *
-		 * @return A list containing all file paths contained in this file system.
-		 * @throws IOException In an exception occurs when resolving files.
+		/** 枚举该文件系统中的全部文件路径。此操作可能相当慢。@return 返回含全部文件路径的列表，@throws IOException 表示解析文件时发生异常。
 		 */
 		public List<String> enumerateFiles() throws IOException {
 			final List<VirtualFileSystemPathResult> pathResults = this.outer.vfs.getAllFiles();
@@ -44,12 +37,7 @@ public final WarcraftIIICASC outer;
 			return filePathStrings;
 		}
 
-		/**
-		 * Test if the specified file path is a file.
-		 *
-		 * @param filePath Path of file to test.
-		 * @return True if path represents a file, otherwise false.
-		 * @throws IOException In an exception occurs when resolving files.
+		/** 测试指定文件路径是否为文件。@param filePath 为待测试路径，@return 路径表示文件时返回 true，@throws IOException 表示解析文件时发生异常。
 		 */
 		public boolean isFile(final String filePath) throws IOException {
 			final byte[][] pathFragments = VirtualFileSystem.convertFilePath(filePath);
@@ -61,12 +49,7 @@ public final WarcraftIIICASC outer;
 			}
 		}
 
-		/**
-		 * Test if the specified file path is available from local storage.
-		 *
-		 * @param filePath Path of file to test.
-		 * @return True if path represents a file inside local storage, otherwise false.
-		 * @throws IOException In an exception occurs when resolving files.
+		/** 测试指定文件路径在本地存储中是否可用。@param filePath 为待测试路径，@return 路径表示本地存储内文件时返回 true，@throws IOException 表示解析文件时发生异常。
 		 */
 		public boolean isFileAvailable(final String filePath) throws IOException {
 			final byte[][] pathFragments = VirtualFileSystem.convertFilePath(filePath);
@@ -74,18 +57,7 @@ public final WarcraftIIICASC outer;
 			return resolveResult.existsInStorage();
 		}
 
-		/**
-		 * Test if the specified file path is a nested file system.
-		 * <p>
-		 * If true a file system can be resolved from the file path which files can be
-		 * resolved from more efficiently than from higher up file systems.
-		 * <p>
-		 * Support for this feature is not yet implemented. Please resolve everything
-		 * from the root.
-		 *
-		 * @param filePath Path of file to test.
-		 * @return True if file is a nested file system, otherwise false.
-		 * @throws IOException In an exception occurs when resolving files.
+		/** 测试指定文件路径是否为嵌套文件系统。若为 true，可从该路径解析出文件系统，其文件解析效率高于从更上层文件系统解析。此特性尚未实现，请一律从根解析。@param filePath 为待测试路径，@return 为嵌套文件系统时返回 true，@throws IOException 表示解析文件时发生异常。
 		 */
 		public boolean isNestedFileSystem(final String filePath) throws IOException {
 			final byte[][] pathFragments = VirtualFileSystem.convertFilePath(filePath);
@@ -97,12 +69,7 @@ public final WarcraftIIICASC outer;
 			}
 		}
 
-		/**
-		 * Fully read the file at the specified file path into memory.
-		 *
-		 * @param filePath File path of file to read.
-		 * @return Buffer containing file data.
-		 * @throws IOException If an error occurs when reading the file.
+		/** 把指定路径的文件完整读入内存。@param filePath 为待读文件路径，@return 返回含文件数据的缓冲区，@throws IOException 表示读取出错。
 		 */
 		public ByteBuffer readFileData(final String filePath) throws IOException {
 			final byte[][] pathFragments = VirtualFileSystem.convertFilePath(filePath);

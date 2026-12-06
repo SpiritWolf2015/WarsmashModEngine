@@ -41,7 +41,7 @@ public final CAbilityCoupleInstant outer;
 						final CAbilityCoupleInstant otherCoupleInstant = (CAbilityCoupleInstant) ability;
 						if (otherCoupleInstant.partnerUnitType.equals(this.unit.getTypeId())) {
 							if (this.outer.partnerUnitType.equals(otherUnit.getTypeId())) {
-								// we're a pair, make sure other unit is not already actively pairing
+								// 我们是一对，需确保另一单位没有正在主动配对
 								if (!(otherUnit.getCurrentBehavior() instanceof CBehaviorCoupleInstant)) {
 									if (otherUnit.distance(this.unit) <= this.outer.area) {
 										this.pairMatchFound = otherUnit;

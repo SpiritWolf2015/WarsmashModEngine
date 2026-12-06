@@ -104,7 +104,7 @@ public abstract class CAbstractRangedBehavior implements CRangedBehavior {
 				this.wasWithinPropWindow = true;
 			}
 			else {
-				// If this happens, the unit is facing the wrong way, and has to turn before
+				// 若发生此情况，单位朝向错误，需先转身
 				// moving.
 				this.wasWithinPropWindow = false;
 			}

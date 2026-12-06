@@ -27,16 +27,16 @@ public class AttachmentInstance implements UpdatableObject {
 						this.instance.counter);
 
 				if (visbilityHeap[0] > 0.1) {
-					// The parent instance might not actually be in a scene.
-					// This happens if loading a local model, where loading is instant and adding to
-					// a scene always comes afterwards.
-					// Therefore, do it here dynamically.
+					// 父实例可能实际上并不在场景中。
+					// 加载本地模型时会发生这种情况：加载是即时的，而加入
+					// 场景总是在之后进行。
+					// 因此在这里动态处理。
 					this.instance.scene.addInstance(internalInstance);
 
 					if (internalInstance.hidden()) {
 						internalInstance.show();
 
-						// Every time the attachment becomes visible again, restart its first sequence.
+						// 每当 attachment 再次变为可见，就重启它的第一个序列。
 						internalInstance.setSequence(0);
 					}
 				}

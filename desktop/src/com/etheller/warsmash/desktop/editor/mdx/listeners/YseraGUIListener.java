@@ -6,7 +6,7 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxModel;
 public interface YseraGUIListener {
 	void openModel(MdlxModel model);
 
-	// probably repaint
+	// 大概需要重绘
 	void stateChanged();
 
 

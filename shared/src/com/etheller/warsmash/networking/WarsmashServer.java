@@ -41,7 +41,7 @@ public class WarsmashServer implements ClientToServerListener {
 		this.sessionTokenToPermittedSlot = sessionTokenToPermittedSlot;
 	}
 
-	// Useful for if they pass 0 as port and get an auto-assigned one
+	// 当他们把端口传 0 而获得自动分配端口时很有用
 	public int getPort() {
 		return ((InetSocketAddress) this.channel.localAddress()).getPort();
 	}
@@ -210,10 +210,10 @@ public class WarsmashServer implements ClientToServerListener {
 	@Override
 	public void framesSkipped(final long sessionToken, final int nFramesSkipped) {
 		if (this.sessionTokenToPermittedSlot.containsKey(sessionToken)) {
-			// dont care for now
+			// 暂时不关心
 			final long currentTimeMillis = System.currentTimeMillis();
 			if ((currentTimeMillis - this.lastServerHeartbeatTime) > 3000) {
-				// 3 seconds of frame skipping, make sure we keep in contact with client
+				// 3 秒的跳帧，确保我们与客户端保持联系
 				LOGGER.info("sending server heartbeat()");
 				WarsmashServer.this.writer.heartbeat();
 				WarsmashServer.this.writer.send();

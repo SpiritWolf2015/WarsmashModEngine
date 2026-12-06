@@ -5,7 +5,7 @@ public interface LobbySetupListener {
 
 	void addForce(String name);
 
-	// NOTE: below, pass null for lobbyRace if you want it to be specially
+	// 注意：下面，若希望 lobbyRace 被特殊处理，可传 null
 	// selectable
 	void addSlot(int playerIndex, LobbySlotType slotType, LobbyRace lobbyRace, int forceIndex);
 

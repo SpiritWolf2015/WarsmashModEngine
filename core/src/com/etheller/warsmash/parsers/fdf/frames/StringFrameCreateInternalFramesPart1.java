@@ -91,6 +91,6 @@ public class StringFrameCreateInternalFramesPart1 {
 																						currentXCoordForFrames = currentXCoordForWord;
 
 																						currentColor = new Color((colorInt << 8) | (colorInt >>> 24)
-																								| 0xFF /* always show, hacky setting alpha=1 */);
+																								| 0xFF /* 始终显示，权宜地把 alpha 设为 1 */);
 	}
 }

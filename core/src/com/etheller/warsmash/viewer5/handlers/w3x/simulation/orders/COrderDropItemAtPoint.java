@@ -112,7 +112,7 @@ public class COrderDropItemAtPoint implements COrder {
 
 	@Override
 	public void fireEvents(final CSimulation game, final CUnit unit) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 	}
 
 }

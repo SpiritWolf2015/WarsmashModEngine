@@ -30,7 +30,7 @@ public class LockTargetRenderGeometry implements LockTarget {
 
 	@Override
 	public void apply(GenericNode turretBone, Quaternion overrideWorldRotation) {
-		// NOTE: there's probably a better/simpler way to calculate this
+		// 注意：这个计算大概有更好或更简单的做法
 		final float dx = getX() - turretBone.worldLocation.x;
 		final float dy = getY() - turretBone.worldLocation.y;
 		final float dz = getZ() - turretBone.worldLocation.z;

@@ -28,8 +28,8 @@ public class EmittedObjectUpdater {
 
 				object.emitter.kill(object);
 
-				// Swap between this object and the last living object.
-				// Decrement the iterator so the swapped object is updated this frame.
+				// 在本对象与最后一个存活对象之间交换位置。
+				// 递减迭代器，使被交换的对象在本帧得到更新。
 				if (i != this.alive) {
 					this.objects.set(i, this.objects.remove(this.alive));
 					i -= 1;

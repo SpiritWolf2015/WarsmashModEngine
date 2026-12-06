@@ -234,10 +234,10 @@ public final War3MapViewer outer;
 				int gameDataSet = this.w3iFile.getGameDataSet();
 
 				try {
-					// Slightly complex. Here's the theory:
+					// 稍复杂，原理如下：
 					// 1.) Copy map into RAM
 					// 2.) Setup a Data Source that will read assets
-					// from either the map or the game, giving the map priority.
+					// 来自地图或游戏，其中地图优先。
 					SeekableByteChannel sbc;
 					final DataSource compoundDataSource = this.war3Map.getCompoundDataSource();
 					final List<DataSource> dataSources = new ArrayList<>();
@@ -270,12 +270,12 @@ public final War3MapViewer outer;
 						gameDataSet = this.w3iFile.hasFlag(War3MapW3iFlags.MELEE_MAP) ? 2 : 1;
 					}
 					if (gameDataSet == 1) {
-						// Custom data
+						// 自定义数据
 						dataSources.add(new SubdirDataSource(compoundDataSource,
 								"Custom_V" + WarsmashConstants.GAME_VERSION + "\\"));
 					}
 					else {
-						// Melee data
+						// 对战数据
 						dataSources.add(new SubdirDataSource(compoundDataSource,
 								"Melee_V" + WarsmashConstants.GAME_VERSION + "\\"));
 					}
@@ -333,7 +333,7 @@ public final War3MapViewer outer;
 				this.outer.anyReady = true;
 				this.outer.cliffsReady = true;
 
-				// Override the grid based on the map.
+				// 按地图覆盖网格。
 				this.outer.worldScene.grid = new Grid(centerOffset[0], centerOffset[1],
 						(mapSize[0] * 128) - 128, (mapSize[1] * 128) - 128, 16 * 128, 16 * 128);
 				}

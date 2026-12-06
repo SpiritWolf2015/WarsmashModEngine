@@ -220,11 +220,11 @@ public class LwjglCanvas implements Application {
 	protected void start() {
 	}
 
-	/** Called when the canvas size changes. */
+	/** 画布尺寸变化时调用。 */
 	protected void resize(final int width, final int height) {
 	}
 
-	/** Called when the game loop has stopped. */
+	/** 游戏循环停止时调用。 */
 	protected void stopped() {
 	}
 

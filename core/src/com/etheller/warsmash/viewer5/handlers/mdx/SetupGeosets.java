@@ -124,21 +124,21 @@ public class SetupGeosets {
 						final short[] vertexGroups = geoset.getVertexGroups();
 						final List<long[]> matrixGroups = new ArrayList<>();
 						int offset = 0;
-						// Normally the shader supports up to 4 bones per vertex.
-						// This is enough for almost every existing Warcraft 3 model.
-						// That being said, there are a few models with geosets that need more, for
-						// example the Water Elemental.
-						// These geosets use a different shader, which support up to 8 bones per vertex.
+						// 通常着色器每顶点最多支持 4 根骨骼。
+						// 这对几乎全部现存 Warcraft 3 模型都够用。
+						// 话虽如此，少数模型的 geoset 需要更多骨骼，
+						// 例如水元素。
+						// 这些 geoset 使用另一种着色器，每顶点最多支持 8 根骨骼。
 
 						skin = new int[vertices * (maxBones + 1)];
 
-						// Slice the matrix groups
+						// 切分矩阵组
 						for (final long size : geoset.getMatrixGroups()) {
 							matrixGroups.add(Arrays.copyOfRange(matrixIndices, offset, (int) (offset + size)));
 							offset += size;
 						}
 
-						// Parse the skinning.
+						// 解析蒙皮数据。
 						for (int si = 0; si < vertices; si++) {
 							final short vertexGroup = vertexGroups[si];
 							final long[] matrixGroup = (vertexGroup >= matrixGroups.size()) ? null
@@ -146,15 +146,15 @@ public class SetupGeosets {
 
 							offset = si * (maxBones + 1);
 
-							// Somehow in some bad models a vertex group index refers to an invalid matrix
+							// 某些劣质模型中，顶点组索引会指向无效的矩阵
 							// group.
-							// Such models are still loaded by the game.
+							// 游戏仍会加载这类模型。
 							if (matrixGroup != null) {
 								final int bones = Math.min(matrixGroup.length, maxBones);
 
 								for (int j = 0; j < bones; j++) {
-									skin[offset + j] = (int) (matrixGroup[j] + 1); // 1 is added to diffrentiate
-																					// between matrix 0, and no matrix.
+									skin[offset + j] = (int) (matrixGroup[j] + 1); // 1 加入该值以作区分
+																					// 矩阵 0 与无矩阵。
 								}
 
 								skin[offset + maxBones] = bones;
@@ -191,7 +191,7 @@ public class SetupGeosets {
 							RenderMathUtils.wrap(normals));
 					normalOffset += normals.length * 4;
 
-					// Texture coordinates.
+					// 纹理坐标。
 					for (final float[] uvSet : uvSets) {
 						gl.glBufferSubData(GL20.GL_ARRAY_BUFFER, uvOffset, uvSet.length, RenderMathUtils.wrap(uvSet));
 						uvOffset += uvSet.length * 4;

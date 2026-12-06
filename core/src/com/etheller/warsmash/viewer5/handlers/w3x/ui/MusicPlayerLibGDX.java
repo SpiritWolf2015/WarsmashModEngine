@@ -113,8 +113,8 @@ public class MusicPlayerLibGDX implements MusicPlayer {
 		final String[] semicolonMusics = musicField.split(";");
 		final List<String> musicPaths = new ArrayList<>();
 		for (String musicPath : semicolonMusics) {
-			// dumb support for comma as well as semicolon, I wonder if we can
-			// clean this up, simplify?
+			// 简单支持逗号与分号，不知能否改进
+			// 整理并简化此处？
 			if (this.musicSLK.get(musicPath) != null) {
 				musicPath = this.musicSLK.get(musicPath).getField("FileNames");
 			}

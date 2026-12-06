@@ -32,7 +32,7 @@ public class BuffBarIcon extends AbstractClickableActionFrame implements Clickab
 		setVisible(true);
 	}
 
-	public void clear(/* final Texture texture */) {
+	public void clear(/* final Texture texture 字段 */) {
 //		this.iconFrame.setTexture(texture);
 		setVisible(false);
 //		setVisible(true);

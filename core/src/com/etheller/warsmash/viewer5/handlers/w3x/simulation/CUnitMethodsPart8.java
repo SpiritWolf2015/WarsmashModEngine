@@ -146,18 +146,18 @@ public class CUnitMethodsPart8 {
 			final Object _sw62 = whichUnitType;
 				if ((((Enum<?>) _sw62).name().equals("HERO")) || (((Enum<?>) _sw62).name().equals("ATTACKS_FLYING")) || (((Enum<?>) _sw62).name().equals("ATTACKS_GROUND")) || (((Enum<?>) _sw62).name().equals("MELEE_ATTACKER")) || (((Enum<?>) _sw62).name().equals("RANGED_ATTACKER")) || (((Enum<?>) _sw62).name().equals("PLAGUED")) || (((Enum<?>) _sw62).name().equals("POISONED")) || (((Enum<?>) _sw62).name().equals("POLYMORPHED"))) {
 
-								// types which we are not allowing them to add and remove
-								// I read online on a Hive thing that maybe users expect the API for these types
+								// 这些类型不允许它们添加和移除
+								// 在 Hive 上看到用户可能期望这些类型具备相应 API
 								// to be something that doesn't work, i.e. "IsUnitType(UNIT_TYPE_STUNNED)" would
-								// return false on a stunned unit, but would return true if they use
+								// 对眩晕单位返回 false，但若使用它们
 								// "UnitAddType(UNIT_TYPE_STUNNED)"
-								// then check for it. Seems extremely bogus but it's possible some custom
-								// content might
-								// depend on the pointless "feature" of adding and remove a setting that doesn't
+								// 再检查则会返回 true。看起来极其不合理，但某些自定义
+								// 内容可能
+								// 依赖那种无意义的"特性"：添加又移除某项设置
 								// work.
-								// If you are here reading this.outer because you're playing something that depends on
+								// 若你因为运行依赖而读到 this.outer 这里
 								// this.outer
-								// "feature" then this.outer would be the place to add it
+								// 若需要该"特性"，应在 this.outer 处添加
 								return false;
 
 				}
@@ -188,8 +188,8 @@ public class CUnitMethodsPart8 {
 				else if ((((Enum<?>) _sw62).name().equals("STRUCTURE"))) {
 
 								if (this.outer.isBuilding()) {
-									// below is maybe not what wc3 actually does. the "Factory" ability
-									// for pocket factory sets it to structure kind of like this.outer,
+									// 下面也许并非 War3 的实际行为：Factory 技能
+									// 对于口袋工厂，把它设为类似 this.outer 的结构
 									// but probably doesn't interact with its world collision (?)
 									game.getWorldCollision().removeUnit(this.outer);new CUnitRemoveUnitTypePart1(this.outer, game).run();
 									return true;

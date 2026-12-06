@@ -112,7 +112,7 @@ public class AbilityBuilderConfigTree extends JTree {
 	public void generateInto(DefaultMutableTreeNode actionsNode, Object action) {
 		Class<?> clazz = action.getClass();
 		DefaultMutableTreeNode nodeForAction = new DefaultMutableTreeNode(describe(action));
-		// generate child nodes
+		// 生成子节点
 		Field[] fields = clazz.getDeclaredFields();
 		for (Field field : fields) {
 			field.setAccessible(true);

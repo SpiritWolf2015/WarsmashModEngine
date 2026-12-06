@@ -4,8 +4,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 public abstract class SubscriberSetNotifier<LISTENER_TYPE> {
-	protected final Set<LISTENER_TYPE> set; // bad for iteration but there
-											// should never be a dude subscribed
+	protected final Set<LISTENER_TYPE> set; // 不利于迭代，但那里
+											// 本不该有订阅者
 											// 2x
 
 	public SubscriberSetNotifier() {

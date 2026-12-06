@@ -62,14 +62,14 @@ public class MdlxAttachment extends MdlxGenericObject {
 		stream.startObjectBlock(MdlUtils.TOKEN_ATTACHMENT, this.name);
 		writeGenericHeader(stream);
 
-		// flowtsohg asks in his JS:
-		// Is this needed? MDX supplies it, but MdlxConv does not use it.
+		// flowtsohg 在他的 JS 里问：
+		// 这有必要吗？MDX 提供了它，但 MdlxConv 不使用。
 		// Retera:
-		// I tried to preserve it when it was shown, but omit it when it was omitted
-		// for MDL in Matrix Eater. Matrix Eater's MDL -> MDX is generating them
-		// and discarding what was read from the MDL. The Matrix Eater is notably
-		// buggy from a cursory read through, and would always omit AttachmentID 0
-		// in MDL output.
+		// 在 Matrix Eater 里，它出现时我尽量保留，省略时
+		// 就省略；Matrix Eater 的 MDL 转 MDX 会生成它们，
+		// 并丢弃从 MDL 读到的内容。粗略通读可见 Matrix Eater
+		// 明显有 bug，且在 MDL 输出中总会省略
+		// 即 AttachmentID 0。
 		stream.writeAttrib(MdlUtils.TOKEN_ATTACHMENT_ID, this.attachmentId);
 
 		if ((this.path != null) && (this.path.length() > 0)) {

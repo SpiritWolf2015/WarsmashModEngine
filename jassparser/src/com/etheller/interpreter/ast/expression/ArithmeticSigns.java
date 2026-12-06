@@ -837,8 +837,8 @@ public enum ArithmeticSigns implements ArithmeticSign {
 	}
 
 	private static boolean isEqual(final HandleJassValue left, final HandleJassValue right) {
-		// NOTE: removed the type check on handle equality so that a unit and widget
-		// variable who are the same will return as being equal
+		// 注意：移除了句柄相等性上的类型检查，使同一个单位与 widget
+		// 变量会被判定为相等
 		return (left.getJavaValue() == right.getJavaValue());// && (left.getType() == right.getType());
 	}
 

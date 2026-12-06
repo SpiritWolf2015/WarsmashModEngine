@@ -37,12 +37,12 @@ public class SimpleScene extends Scene {
 	@Override
 	protected void innerUpdate(final float dt, final int frame) {
 
-		// Update and collect all of the visible instances.
+		// 更新并收集全部可见实例。
 		for (final ModelInstance instance : new ArrayList<>(this.allInstances)) {
-			// Below: current SimpleScene is not checking instance visibility.
-			// It's meant to be simple. Low number of models. Render everything,
+			// 下面：目前的 SimpleScene 不检查实例可见性。
+			// 它本就追求简单、模型数量少、渲染一切，
 			// dont check visible. Then I had to add a call to isVisible() because it
-			// assigns depth, which is crazy.
+			// 并赋予深度，这挺疯狂的。
 			instance.isVisible(this.camera);
 			if (instance.rendered && (instance.cullFrame < frame)) {
 				instance.cullFrame = frame;
@@ -50,7 +50,7 @@ public class SimpleScene extends Scene {
 				if (instance.updateFrame < frame) {
 					instance.update(dt, this);
 					if (!instance.rendered) {
-						// it became hidden while it updated
+						// 它在更新期间变为隐藏
 						continue;
 					}
 				}

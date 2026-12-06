@@ -22,7 +22,7 @@ public class ABCallbackGetDamageTypeFromString extends ABDamageTypeCallback {
 	@Override
 	public String generateJassEquivalent(final JassTextGenerator jassTextGenerator) {
 		if (this.id instanceof ABCallbackRawString) {
-			// if possible, convert it directly, no shenanigans
+			// 如有可能直接转换，不要绕弯子
 			final String value = ((ABCallbackRawString) this.id).getValue();
 			return "DAMAGE_TYPE_" + value;
 		}

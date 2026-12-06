@@ -60,7 +60,7 @@ public class CBehaviorMoveIntoRangeFor extends CAbstractRangedBehavior {
 					targetUnit.order(simulation, new COrderTargetWidget(partnerAbility.getHandleId(), OrderIds.smart,
 							this.unit.getHandleId(), queue), queue);
 					return this.unit.pollNextOrderBehavior(simulation);
-				} // else we might be looping the queueing and that's wasteful
+				} // 否则可能是在循环排队，那很浪费
 			}
 		}
 		this.unit.getUnitAnimationListener().playAnimation(false, PrimaryTag.STAND, SequenceUtils.EMPTY, 1.0f, false);

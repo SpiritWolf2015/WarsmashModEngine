@@ -3,18 +3,15 @@ package com.hiveworkshop.blizzard.casc.storage;
 import com.hiveworkshop.blizzard.casc.Key;
 
 public class IndexEntry {
-	/**
-	 * Index encoding key.
+	/** 索引编码键。
 	 */
 	private final Key key;
 
-	/**
-	 * Logical offset of storage container.
+	/** 存储容器的逻辑偏移。
 	 */
 	private final long dataOffset;
 
-	/**
-	 * Size of storage container.
+	/** 存储容器的大小。
 	 */
 	private final long fileSize;
 

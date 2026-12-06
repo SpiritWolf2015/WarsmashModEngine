@@ -148,8 +148,8 @@ public class CUnitOnRemovePart1 {
 	public void run() {
 
 		if (WarsmashConstants.FIRE_DEATH_EVENTS_ON_REMOVEUNIT) {
-			// Firing userspace triggers here causes items to appear around the player bases
-			// in melee games.
+			// 在此触发用户空间触发器会让对战游戏里玩家基地周围
+			// 出现物品。
 			// (See "Remove creeps and critters from used start locations" implementation)
 			this.outer.setLife(simulation, 0);
 		}
@@ -161,10 +161,10 @@ public class CUnitOnRemovePart1 {
 				else {
 					player.removeTechtreeUnlocked(simulation, this.outer.unitType.getTypeId());
 				}
-			} // else techtree was removed upon death
+			} // 否则科技树在死亡时被移除
 			this.outer.setHidden(true);
-			// setting hidden to let things that refer to this.outer before it gets garbage
-			// collected see it as basically worthless
+			// 设为隐藏，使在它被垃圾回收之前引用 this.outer 的对象
+			// 把它视为基本无用的东西
 		}
 		simulation.getWorldCollision().removeUnit(this.outer);
 	}

@@ -818,7 +818,7 @@ RuntimeTypeAdapterFactory<ABUnitGroupCallback> unitGroupCallbackTypeFactory = _s
 		registerConditions(conditionTypeFactory);
 		gsonBuilder.registerTypeAdapterFactory(conditionTypeFactory);
 
-		// ENUM CALLBACKS
+		// 枚举回调
 		final RuntimeTypeAdapterFactory<ABNonStackingStatBuffTypeCallback> nssbtTypeFactory = RuntimeTypeAdapterFactory
 				.of(ABNonStackingStatBuffTypeCallback.class, "type");
 		nssbtTypeFactory.registerSubtype(ABCallbackGetNonStackingStatBuffTypeFromString.class,

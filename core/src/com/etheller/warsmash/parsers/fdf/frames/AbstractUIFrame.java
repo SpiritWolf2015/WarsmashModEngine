@@ -64,8 +64,8 @@ public abstract class AbstractUIFrame extends AbstractRenderableFrame implements
 	@Override
 	public UIFrame touchDown(final float screenX, final float screenY, final int button) {
 		if (isVisible()) {
-			// we render from front to back, then back is showing as top. So we iterate back
-			// to front, so that we mouse interact with something corresponding to its
+			// 按从前到后渲染，后绘制的显示在上方，因此反向迭代
+			// 移到前面，使鼠标交互对应到它
 			// order.
 			final ListIterator<UIFrame> reverseIterator = this.childFrames.listIterator(this.childFrames.size());
 			while (reverseIterator.hasPrevious()) {
@@ -82,8 +82,8 @@ public abstract class AbstractUIFrame extends AbstractRenderableFrame implements
 	@Override
 	public UIFrame touchUp(final float screenX, final float screenY, final int button) {
 		if (isVisible()) {
-			// we render from front to back, then back is showing as top. So we iterate back
-			// to front, so that we mouse interact with something corresponding to its
+			// 按从前到后渲染，后绘制的显示在上方，因此反向迭代
+			// 移到前面，使鼠标交互对应到它
 			// order.
 			final ListIterator<UIFrame> reverseIterator = this.childFrames.listIterator(this.childFrames.size());
 			while (reverseIterator.hasPrevious()) {
@@ -100,8 +100,8 @@ public abstract class AbstractUIFrame extends AbstractRenderableFrame implements
 	@Override
 	public UIFrame getFrameChildUnderMouse(final float screenX, final float screenY) {
 		if (isVisible()) {
-			// we render from front to back, then back is showing as top. So we iterate back
-			// to front, so that we mouse interact with something corresponding to its
+			// 按从前到后渲染，后绘制的显示在上方，因此反向迭代
+			// 移到前面，使鼠标交互对应到它
 			// order.
 			final ListIterator<UIFrame> reverseIterator = this.childFrames.listIterator(this.childFrames.size());
 			while (reverseIterator.hasPrevious()) {

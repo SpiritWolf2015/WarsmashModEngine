@@ -49,12 +49,12 @@ public class ArchivedFileStream implements SeekableByteChannel{
 	@Override
 	public SeekableByteChannel position(long newPosition)
 			throws IOException {
-		// *** argument validation as described by SeekableByteChannel interface
+		// 按 SeekableByteChannel 接口所述做参数校验
 		if( newPosition < 0 ) throw new IllegalArgumentException("files cannot have a negative positon");
 		
-		// update stream position
+		// 更新流位置
 		position = newPosition;
-		// try and update the buffer position of loaded sectors
+		// 尝试更新已加载扇区的缓冲区位置
 		if( currentBlock != -1 ){		
 			if( currentBlock != newPosition / buffer.capacity() )
 				currentBlock = -1;
@@ -62,7 +62,7 @@ public class ArchivedFileStream implements SeekableByteChannel{
 				buffer.position((int) (newPosition % buffer.capacity()));
 		}
 		
-		// *** return value as described by SeekableByteChannel interface
+		// 按 SeekableByteChannel 接口所述返回取值
 		return this;
 	}
 
@@ -70,10 +70,10 @@ public class ArchivedFileStream implements SeekableByteChannel{
 	public int read(ByteBuffer dst) throws IOException {
 		// closed
 		if( !open ) throw new ClosedChannelException();
-		// end of stream
+		// 流结束
 		if( position >= file.fileSize ) return -1;
 		
-		// load current block if no block is currently loaded
+		// 若当前未加载任何块则加载当前块
 		if( currentBlock == -1 ){
 			currentBlock = (int) (position / buffer.capacity());
 			buffer.clear();

@@ -13,39 +13,25 @@ import java.util.Scanner;
 import com.hiveworkshop.blizzard.casc.nio.MalformedCASCStructureException;
 import com.hiveworkshop.nio.ByteBufferInputStream;
 
-/**
- * File containing CASC configuration information. This is basically a
- * collection of keys with their assigned value. What the values mean depends on
- * the purpose of the key.
+/** 存放 CASC 配置信息的文件，本质上是键值集合，值的含义取决于键的用途。
  */
 public class ConfigurationFile {
-	/**
-	 * The name of the data folder containing the configuration files.
-	 */
+	/** 存放配置文件的数据目录名称。 */
 	public static final String CONFIGURATION_FOLDER_NAME = "config";
 
-	/**
-	 * Character encoding used by configuration files.
+	/** 配置文件使用的字符编码。
 	 */
 	public static final Charset FILE_ENCODING = Charset.forName("UTF8");
 
-	/**
-	 * Length of the configuration bucket folder names.
+	/** 配置桶文件夹名的长度。
 	 */
 	public static final int BUCKET_NAME_LENGTH = 2;
 
-	/**
-	 * Number of configuration bucket folder tiers.
+	/** 配置桶文件夹层级的数量。
 	 */
 	public static final int BUCKET_TIERS = 2;
 
-	/**
-	 * Retrieve a configuration file from the data folder by its key.
-	 *
-	 * @param dataFolder Path of the CASC data folder.
-	 * @param keyHex     Key for configuration file as a hexadecimal string.
-	 * @return The requested configuration file.
-	 * @throws IOException If an exception occurs when retrieving the file.
+	/** 按键从数据文件夹取配置文件。@param dataFolder 为 CASC 数据文件夹路径，@param keyHex 为十六进制字符串形式的配置文件键，@return 返回所请求的配置文件，@throws IOException 表示取文件时发生异常。
 	 */
 	public static ConfigurationFile lookupConfigurationFile(final Path dataFolder, final String keyHex)
 			throws IOException {
@@ -63,16 +49,11 @@ public class ConfigurationFile {
 		return new ConfigurationFile(fileBuffer);
 	}
 
-	/**
-	 * Underlying map holding the configuration data.
+	/** 保存配置数据的底层映射。
 	 */
 	private final Map<String, String> configuration = new HashMap<>();
 
-	/**
-	 * Construct a configuration file by decoding a file buffer.
-	 *
-	 * @param fileBuffer File buffer to decode from.
-	 * @throws IOException If one or more IO errors occur.
+	/** 通过解码文件缓冲区构造配置文件。@param fileBuffer 为待解码的文件缓冲区，@throws IOException 表示发生一处或多处 IO 错误。
 	 */
 	public ConfigurationFile(final ByteBuffer fileBuffer) throws IOException {
 		try (final ByteBufferInputStream fileStream = new ByteBufferInputStream(fileBuffer);
@@ -106,10 +87,7 @@ public class ConfigurationFile {
 		}
 	}
 
-	/**
-	 * Get the configuration defined by the file.
-	 *
-	 * @return Configuration map.
+	/** 获取该文件所定义的配置。@return 返回配置映射。
 	 */
 	public Map<String, String> getConfiguration() {
 		return configuration;

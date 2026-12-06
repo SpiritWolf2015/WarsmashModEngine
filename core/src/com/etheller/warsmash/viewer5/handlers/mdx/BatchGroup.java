@@ -77,7 +77,7 @@ public class BatchGroup extends GenericGroup {
 		shader.setUniformf("u_lightCount", lightManager.getUnitLightCount());
 		shader.setUniformf("u_lightTextureHeight", unitLightsTexture.getHeight());
 
-		// Instances of models with no bones don't have a bone texture.
+		// 没有骨骼的模型实例不带骨骼纹理。
 		if (boneTexture != null) {
 			boneTexture.bind(15);
 
@@ -146,10 +146,10 @@ public class BatchGroup extends GenericGroup {
 
 				if ((geosetColor[3] > 0.01) && (layerAlpha > 0.01)) {
 					// BELOW: I updated it to "Math.max(0," because MDL and MDX parser for PRSCMOD
-					// menu screen behaved differently,
-					// the MDL case was getting "no data" for default value when unanimated, and "no
-					// data" resolved to -1,
-					// whereas MDX binary contained an "unused" 0 value.
+					// 菜单屏幕表现不同，
+					// MDL 情形下无动画时默认值取到 "no data"，而 "no
+					// data" 解析为 -1，
+					// MDX 二进制里则含一个 "unused" 的 0 值。
 					final int layerTexture = Math.max(0, instance.layerTextures[layerIndex]);
 					final float[] uvAnim = instance.uvAnims[layerIndex];
 
@@ -177,7 +177,7 @@ public class BatchGroup extends GenericGroup {
 						layer.bind(shader);
 					}
 
-					final Integer replaceable = replaceables.get(layerTexture); // TODO is this OK?
+					final Integer replaceable = replaceables.get(layerTexture); // 待办：这样可以吗？
 					Texture texture;
 
 					if ((replaceable > 0) && (replaceable < WarsmashConstants.REPLACEABLE_TEXTURE_LIMIT)

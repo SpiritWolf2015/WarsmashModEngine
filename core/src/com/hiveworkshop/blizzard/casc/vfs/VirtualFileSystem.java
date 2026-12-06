@@ -23,35 +23,26 @@ import com.hiveworkshop.blizzard.casc.nio.MalformedCASCStructureException;
 import com.hiveworkshop.blizzard.casc.storage.BankStream;
 import com.hiveworkshop.blizzard.casc.storage.Storage;
 
-/**
- * High level file system API using TVFS directories to extract files from a
- * store.
+/** 使用 TVFS 目录从存储中提取文件的高层文件系统 API。
  */
 public final class VirtualFileSystem {
-	/**
-	 * A result of a file path lookup operation in a TVFS file system.
-	 * <p>
-	 * Can be used to fetch the data of a file.
+	/** 在 TVFS 文件系统中查找文件路径的结果，可用于取文件数据。
 	 */
 
 
-	/**
-	 * VFS storage reference key prefix.
+	/** VFS 存储引用键前缀。
 	 */
 	public static final String CONFIGURATION_KEY_PREFIX = "vfs-";
 
-	/**
-	 * Root VFS storage reference.
+	/** 根 VFS 存储引用。
 	 */
 	public static final String ROOT_KEY = "root";
 
-	/**
-	 * Character encoding used internally by file paths.
+	/** 文件路径内部使用的字符编码。
 	 */
 	public static final Charset PATH_ENCODING = Charset.forName("UTF8");
 
-	/**
-	 * Path separator used by path strings.
+	/** 路径字符串使用的路径分隔符。
 	 */
 	public static final String PATH_SEPERATOR = "\\";
 
@@ -74,27 +65,21 @@ public final class VirtualFileSystem {
 			final int fragmentOffset, final PathNode node) {
 		final int nodeFragmentCount = node.getPathFragmentCount();
 		if (nodeFragmentCount == 0) {
-			// nodes without fragments have no path fragment presence so always match
+			// 没有片段的节点不含路径片段，因此总是匹配
 			return 0;
 		}
 
 		final byte[] nodeFragment = node.getFragment(0);
 		final byte[] fragment = pathFragments[fragmentIndex];
 		if ((nodeFragment.length == 0) && ((fragment.length - fragmentOffset) > 0)) {
-			// node with termination fragment are always before all other child nodes
+			// 带终止片段的节点始终排在所有其它子节点之前
 			return 1;
 		}
 		return ReteraCASCUtils.arraysCompareUnsigned(fragment, fragmentOffset,
 				Math.min(fragmentOffset + nodeFragment.length, fragment.length), nodeFragment, 0, nodeFragment.length);
 	}
 
-	/**
-	 * Convert a path string into path fragments for resolution in the VFS.
-	 *
-	 * @param filePath Path string to convert.
-	 * @return Path fragments.
-	 * @throws CharacterCodingException If the path string cannot be encoded into
-	 *                                  fragments.
+	/** 把路径字符串转换为路径片段以便在 VFS 中解析。@param filePath 为待转换的路径字符串，@return 返回路径片段，@throws CharacterCodingException 表示路径字符串无法编码为片段。
 	 */
 	public static byte[][] convertFilePath(final String filePath) throws CharacterCodingException {
 		final String[] fragmentStrings = filePath.toLowerCase(Locale.ROOT).split("\\" + PATH_SEPERATOR);
@@ -107,10 +92,10 @@ public final class VirtualFileSystem {
 			final ByteBuffer fragmentBuffer = encoder.encode(CharBuffer.wrap(fragmentStrings[index]));
 			if (fragmentBuffer.hasArray() && (fragmentBuffer.limit() == fragmentBuffer.capacity())
 					&& (fragmentBuffer.position() == 0)) {
-				// can use underlying array
+				// 可以直接使用底层数组
 				pathFragments[index] = fragmentBuffer.array();
 			} else {
-				// copy into array
+				// 复制进数组
 				final byte[] pathFragment = new byte[fragmentBuffer.remaining()];
 				fragmentBuffer.get(pathFragment);
 				pathFragments[index] = pathFragment;
@@ -120,13 +105,7 @@ public final class VirtualFileSystem {
 		return pathFragments;
 	}
 
-	/**
-	 * Convert path fragments used internally by VFS into a path string.
-	 *
-	 * @param pathFragments Path fragments to convert.
-	 * @return Path string.
-	 * @throws CharacterCodingException If the path fragments cannot be decoded into
-	 *                                  a valid String.
+	/** 把 VFS 内部使用的路径片段转换为路径字符串。@param pathFragments 为待转换的路径片段，@return 返回路径字符串，@throws CharacterCodingException 表示片段无法解码为合法 String。
 	 */
 	public static String convertPathFragments(final byte[][] pathFragments) throws CharacterCodingException {
 		final String[] fragmentStrings = new String[pathFragments.length];
@@ -142,28 +121,21 @@ public final class VirtualFileSystem {
 		return String.join(PATH_SEPERATOR, fragmentStrings);
 	}
 
-	/**
-	 * Test the path fragments of a node form a section of file path fragments.
-	 *
-	 * @param pathFragments  Path fragments of a file path.
-	 * @param fragmentIndex  Index of fragment where to start testing at.
-	 * @param fragmentOffset Offset into fragment to start testing at.
-	 * @param node           Node which is being tested.
-	 * @return True if the node is contained in the path fragments, otherwise false.
+	/** 测试某节点的路径片段是否构成文件路径片段的一段。@param pathFragments 为文件路径的片段，@param fragmentIndex 为开始测试的片段索引，@param fragmentOffset 为片段内开始测试的偏移，@param node 为待测节点，@return 节点包含在这些路径片段中时返回 true。
 	 */
 	private static boolean equalNodePathFragments(final byte[][] pathFragments, final int fragmentIndex,
 			int fragmentOffset, final PathNode node) {
 		final int nodeFragmentCount = node.getPathFragmentCount();
 		if (nodeFragmentCount == 0) {
-			// nodes without fragments have no path fragment presence so always match
+			// 没有片段的节点不含路径片段，因此总是匹配
 			return true;
 		}
 
 		if ((nodeFragmentCount == 1) && (node.getFragment(0).length == 0)) {
-			// node with termination fragment
+			// 带终止片段的节点
 			return fragmentOffset == pathFragments[fragmentIndex].length;
 		} else if (pathFragments.length < (fragmentIndex + nodeFragmentCount)) {
-			// fragment too short
+			// 片段太短
 			return false;
 		}
 
@@ -182,42 +154,27 @@ public final class VirtualFileSystem {
 		return result;
 	}
 
-	/**
-	 * Local CASC storage. Used to retrieve file data.
+	/** 本地 CASC 存储，用于取回文件数据。
 	 */
 	 final Storage storage;
 
-	/**
-	 * Decoder used to load TVFS files in the TVFS tree.
+	/** 用于加载 TVFS 树中 TVFS 文件的解码器。
 	 */
 	private final TVFSDecoder decoder = new TVFSDecoder();
 
-	/**
-	 * TVFS file containing the root directory for the file system.
+	/** 含文件系统根目录的 TVFS 文件。
 	 */
 	private final TVFSFile tvfsRoot;
 
-	/**
-	 * TVFS file cache. Holds all loaded TVFS files for this file system. This
-	 * allows the TVFS files to be loaded lazily which could potentially reduce
-	 * loading times and memory usage when only some branches of the TVFS file tree
-	 * are accessed.
+	/** TVFS 文件缓存，保存该文件系统已加载的全部 TVFS 文件，使其可延迟加载；当只访问 TVFS 文件树的部分分支时，可能减少加载时间与内存占用。
 	 */
 	private final TreeMap<Key, TVFSFile> tvfsCache = new TreeMap<>();
 
-	/**
-	 * Map of all TVFS files used by the TVFS file tree. Keys that are not in this
-	 * map are treated as leaf files rather than a nested TVFS file.
+	/** TVFS 文件树所用全部 TVFS 文件的映射，不在该映射中的键被视为叶文件而非嵌套 TVFS 文件。
 	 */
 	 final TreeMap<Key, com.hiveworkshop.blizzard.casc.StorageReference> tvfsStorageReferences = new TreeMap<>();
 
-	/**
-	 * Construct a TVFS file system from a CASC local storage and build
-	 * configuration.
-	 *
-	 * @param storage            CASC local storage to source files from.
-	 * @param buildConfiguration Build configuration of CASC archive.
-	 * @throws IOException If an exception occurs when loading the file system.
+	/** 由 CASC 本地存储与构建配置构造 TVFS 文件系统。@param storage 为提供文件的 CASC 本地存储，@param buildConfiguration 为 CASC 归档的构建配置，@throws IOException 表示加载文件系统时发生异常。
 	 */
 	public VirtualFileSystem(final Storage storage, final Map<String, String> buildConfiguration) throws IOException {
 		this.storage = storage;
@@ -239,12 +196,7 @@ public final class VirtualFileSystem {
 		tvfsCache.put(rootReference.getEncodingKey(), tvfsRoot);
 	}
 
-	/**
-	 * Resolves a TVFS storage reference into a data buffer from the local storage.
-	 *
-	 * @param storageReference TVFS storage reference.
-	 * @return Data buffer containing refered content.
-	 * @throws IOException If an exception occurs when fetching the data buffer.
+	/** 把 TVFS 存储引用解析为本地存储中的数据缓冲区。@param storageReference 为 TVFS 存储引用，@return 返回含所引用内容的缓冲区，@throws IOException 表示取缓冲区时发生异常。
 	 */
 	private ByteBuffer fetchStoredBuffer(final com.hiveworkshop.blizzard.casc.StorageReference storageReference)
 			throws IOException {
@@ -271,12 +223,7 @@ public final class VirtualFileSystem {
 		return storedBuffer;
 	}
 
-	/**
-	 * Method to get all files in the file system.
-	 *
-	 * @return List of file path results for every file in the file system.
-	 * @throws IOException If an exception is thrown when loading a TVFS file or
-	 *                     decoding path fragments into a path string.
+	/** 取文件系统中全部文件的方法。@return 返回文件系统中每个文件的路径结果列表，@throws IOException 表示加载 TVFS 文件或把路径片段解码为路径字符串时抛异常。
 	 */
 	public List<VirtualFileSystemPathResult> getAllFiles() throws IOException {
 		final ArrayList<VirtualFileSystemPathResult> pathStringList = new ArrayList<VirtualFileSystemPathResult>();
@@ -290,34 +237,27 @@ public final class VirtualFileSystem {
 		return pathStringList;
 	}
 
-	/**
-	 * Recursive function to traverse the TVFS tree and resolve all files in the
-	 * file system.
-	 *
-	 * @param parentPathFragments Path fragments of parent node.
-	 * @param resultList          Result list.
-	 * @param currentNode         The child node to process.
-	 * @throws IOException If an exception occurs when processing the node.
+	/** 递归遍历 TVFS 树并解析文件系统中全部文件的函数。@param parentPathFragments 为父节点路径片段，@param resultList 为结果列表，@param currentNode 为待处理子节点，@throws IOException 表示处理节点时发生异常。
 	 */
 	private void recursiveFilePathRetrieve(final byte[][] parentPathFragments, final ArrayList<VirtualFileSystemPathResult> resultList,
 			final PathNode currentNode) throws IOException {
 		byte[][] currentPathFragments = parentPathFragments;
 
-		// process path fragments
+		// 处理路径片段
 		final int fragmentCount = currentNode.getPathFragmentCount();
 		if (fragmentCount > 0) {
 			int fragmentIndex = 0;
 			final byte[] fragment = currentNode.getFragment(fragmentIndex++);
 
-			// expand path fragment array
+			// 扩展路径片段数组
 			int basePathFragmentsIndex = currentPathFragments.length;
 			if ((fragmentCount > 1) || (fragment.length > 0)) {
-				// first fragment of the node gets merged with last path fragment
+				// 节点的第一个片段与上一个路径片段合并
 				basePathFragmentsIndex -= 1;
 			}
 			currentPathFragments = Arrays.copyOf(currentPathFragments, basePathFragmentsIndex + fragmentCount);
 
-			// merge fragment
+			// 合并片段
 			final byte[] sourceFragment = currentPathFragments[basePathFragmentsIndex];
 			byte[] joinedFragment = fragment;
 			if (sourceFragment != null) {
@@ -329,7 +269,7 @@ public final class VirtualFileSystem {
 				}
 			}
 
-			// append path fragments
+			// 追加路径片段
 			currentPathFragments[basePathFragmentsIndex] = joinedFragment;
 			for (; fragmentIndex < fragmentCount; fragmentIndex += 1) {
 				currentPathFragments[basePathFragmentsIndex + fragmentIndex] = currentNode.getFragment(fragmentIndex);
@@ -348,12 +288,12 @@ public final class VirtualFileSystem {
 
 			final int fileReferenceCount = fileNode.getFileReferenceCount();
 			if (fileReferenceCount == 1) {
-				// check if nested VFS
+				// 检查是否为嵌套虚拟文件系统
 				final Key encodingKey = fileNode.getFileReference(0).getEncodingKey();
 				final TVFSFile tvfsFile = resolveTVFS(encodingKey);
 
 				if (tvfsFile != null) {
-					// file is also a folder
+					// 文件同时也是文件夹
 					final byte[][] folderPathFragments = Arrays.copyOf(currentPathFragments,
 							currentPathFragments.length + 1);
 					folderPathFragments[currentPathFragments.length] = new byte[0];
@@ -372,46 +312,37 @@ public final class VirtualFileSystem {
 		}
 	}
 
-	/**
-	 * Recursive function to resolve a file node in a TVFS tree from path fragments
-	 * representing a file system file path.
-	 *
-	 * @param pathFragments  Path fragments of a file path.
-	 * @param fragmentIndex  Index of fragment where currently testing.
-	 * @param fragmentOffset Offset into fragment where currently testing.
-	 * @param node           Node which is being tested.
-	 * @return Resolved file node.
-	 * @throws IOException If an exception occurs when testing the node.
+	/** 由表示文件系统文件路径的片段递归解析 TVFS 树中文件节点的函数。@param pathFragments 为文件路径片段，@param fragmentIndex 为当前测试的片段索引，@param fragmentOffset 为当前测试的片段内偏移，@param node 为待测节点，@return 返回解析出的文件节点，@throws IOException 表示测试节点时发生异常。
 	 */
 	private FileNode recursiveResolvePathFragments(final byte[][] pathFragments, int fragmentIndex, int fragmentOffset,
 			final PathNode node) throws IOException {
 		if (!equalNodePathFragments(pathFragments, fragmentIndex, fragmentOffset, node)) {
-			// node not on path
+			// 节点不在路径上
 			return null;
 		}
 
-		// advance fragment position
+		// 推进片段位置
 		final int nodeFragmentCount = node.getPathFragmentCount();
 		if (nodeFragmentCount == 1) {
 			final byte[] nodeFragment = node.getFragment(0);
 			if (nodeFragment.length == 0) {
-				// node with termination fragment
+				// 带终止片段的节点
 				fragmentIndex += 1;
 				fragmentOffset = 0;
 			} else {
-				// node with less than a whole fragment
+				// 不足一个完整片段的节点
 				fragmentOffset += nodeFragment.length;
 			}
 
 		} else if (nodeFragmentCount > 1) {
-			// node which completes 1 or more fragments.
+			// 完成一个或多个片段的节点。
 			fragmentIndex += nodeFragmentCount - 1;
 			fragmentOffset = node.getFragment(nodeFragmentCount - 1).length;
 		}
 
-		// process node
+		// 处理节点
 		if (node instanceof PrefixNode) {
-			// apply binary search to prefix node to find next node
+			// 对前缀节点做二分查找以找到下一个节点
 			final PrefixNode prefixNode = (PrefixNode) node;
 			final int childCount = prefixNode.getNodeCount();
 
@@ -423,7 +354,7 @@ public final class VirtualFileSystem {
 				final int result = compareNodePathFragments(pathFragments, fragmentIndex, fragmentOffset, searchNode);
 
 				if (result == 0) {
-					// possible match
+					// 可能匹配
 					return recursiveResolvePathFragments(pathFragments, fragmentIndex, fragmentOffset, searchNode);
 				} else if (result < 0) {
 					high = middle - 1;
@@ -437,18 +368,18 @@ public final class VirtualFileSystem {
 
 			if ((fragmentIndex == (pathFragments.length - 1))
 					&& (fragmentOffset == pathFragments[pathFragments.length - 1].length)) {
-				// file found
+				// 找到文件
 				return fileNode;
 			} else if (fragmentOffset == pathFragments[fragmentIndex].length) {
-				// nested TVFS file
+				// 嵌套 TVFS 文件
 				final int fileReferenceCount = fileNode.getFileReferenceCount();
 				if (fileReferenceCount == 1) {
-					// check if nested VFS
+					// 检查是否为嵌套虚拟文件系统
 					final Key encodingKey = fileNode.getFileReference(0).getEncodingKey();
 					final TVFSFile tvfsFile = resolveTVFS(encodingKey);
 
 					if (tvfsFile != null) {
-						// TVFS file to recursively resolve
+						// 需递归解析的 TVFS 文件
 						if (tvfsFile.getRootNodeCount() != 1) {
 							throw new MalformedCASCStructureException("logic only defined for 1 TVFS root node");
 						}
@@ -465,20 +396,11 @@ public final class VirtualFileSystem {
 			throw new IllegalArgumentException("unsupported node type");
 		}
 
-		// file not found
+		// 未找到文件
 		return null;
 	}
 
-	/**
-	 * Resolves a file from the specified path fragments representing a file system
-	 * file path.
-	 *
-	 * @param pathFragments File path fragments.
-	 * @return Path result for a file.
-	 * @throws FileNotFoundException If the file does not exist in the file system.
-	 * @throws IOException           If an exception occurs when resolving the path
-	 *                               fragments.
-	 *
+	/** 由表示文件系统文件路径的指定片段解析文件。@param pathFragments 为文件路径片段，@return 返回文件的路径结果，@throws FileNotFoundException 表示文件不在文件系统中，@throws IOException 表示解析路径片段时发生异常。
 	 */
 	public VirtualFileSystemPathResult resolvePath(final byte[][] pathFragments) throws IOException {
 		if (pathFragments.length == 0) {
@@ -497,26 +419,17 @@ public final class VirtualFileSystem {
 		return new VirtualFileSystemPathResult(this, result, pathFragments);
 	}
 
-	/**
-	 * Resolves a TVFS file from an encoding key. The key is checked if it is a TVFS
-	 * file in this file system and then resolved in local storage. The resulting
-	 * file is then decoded as a TVFS file and returned. Decoded TVFS files are
-	 * cached for improved performance. This method can be called concurrently.
-	 *
-	 * @param encodingKey Encoding key of TVFS file to resolve.
-	 * @return The resolved TVFS file, or null if the encoding key is not for a TVFS
-	 *         file of this file system.
-	 * @throws IOException If an error occurs when resolving the TVFS file.
+	/** 由编码键解析 TVFS 文件。先检查该键是否属于本文件系统中的 TVFS 文件，再在本地存储中解析，随后把结果解码为 TVFS 文件返回。已解码的 TVFS 文件会缓存以提升性能，此方法可并发调用。@param encodingKey 为待解析 TVFS 文件的编码键，@return 返回解析出的 TVFS 文件，若该编码键不属于本文件系统的 TVFS 文件则返回 null，@throws IOException 表示解析出错。
 	 */
 	private TVFSFile resolveTVFS(final Key encodingKey) throws IOException {
 		TVFSFile tvfsFile = null;
 		final com.hiveworkshop.blizzard.casc.StorageReference storageReference = tvfsStorageReferences.get(encodingKey);
 		if (storageReference != null) {
-			// is a TVFS file of this file system
+			// 是本文件系统中的 TVFS 文件
 			synchronized (this) {
 				tvfsFile = tvfsCache.get(encodingKey);
 				if (tvfsFile == null) {
-					// decode TVFS from storage
+					// 从存储解码 TVFS
 					final ByteBuffer rootBuffer = fetchStoredBuffer(storageReference);
 					tvfsFile = decoder.loadFile(rootBuffer);
 

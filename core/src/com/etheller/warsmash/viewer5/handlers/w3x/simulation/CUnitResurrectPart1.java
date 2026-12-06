@@ -152,7 +152,7 @@ public class CUnitResurrectPart1 {
 		this.outer.explodesOnDeathBuffId = null;
 		this.outer.setLife(simulation, this.outer.getMaximumLife());
 		simulation.getWorldCollision().addUnit(this.outer);
-		simulation.unitUpdatedType(this.outer, this.outer.typeId); // clear out some state
+		simulation.unitUpdatedType(this.outer, this.outer.typeId); // 清理部分状态
 		this.outer.unitAnimationListener.playAnimation(true, PrimaryTag.STAND, SequenceUtils.EMPTY, 0.0f, true);
 	}
 }

@@ -26,7 +26,7 @@ this.outer = outer;
 				if (instance.updateFrame < frame) {
 					instance.update(dt, this.outer);
 					if (!instance.rendered) {
-						// it became hidden while it updated
+						// 它在更新期间变为隐藏
 						return;
 					}
 				}

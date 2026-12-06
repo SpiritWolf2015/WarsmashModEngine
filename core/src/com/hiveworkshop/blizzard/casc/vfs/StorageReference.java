@@ -2,32 +2,26 @@ package com.hiveworkshop.blizzard.casc.vfs;
 
 import com.hiveworkshop.blizzard.casc.Key;
 
-/**
- * A reference to a file in CASC storage.
+/** 对 CASC 存储中某个文件的引用。
  */
 public class StorageReference {
-	/**
-	 * Logical offset of this chunk.
+	/** 该块的逻辑偏移。
 	 */
 	private long offset = 0;
 
-	/**
-	 * Logical size of this chunk.
+	/** 该块的逻辑大小。
 	 */
 	private long size = 0;
 
-	/**
-	 * Encoding key of chunk.
+	/** 块的编码键。
 	 */
 	private Key encodingKey = null;
 
-	/**
-	 * Physical size of stored data.
+	/** 已存储数据的物理大小。
 	 */
 	private long physicalSize = 0;
 
-	/**
-	 * Total size of all decompressed data banks.
+	/** 全部解压数据块的总大小。
 	 */
 	private long actualSize = 0;
 

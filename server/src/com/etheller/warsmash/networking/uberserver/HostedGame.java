@@ -141,7 +141,7 @@ import net.warsmash.uberserver.*;
 
 				for (int i = 0; i < this.userSessionSlots.length; i++) {
 					if ((this.userSessionSlots[i] != null) && (this.userSessionSlots[i] != session)) {
-						// upon adding user X, we do not send to himself. At the moment, that is handled
+						// 添加用户 X 时不向他自己发送。目前这由
 						// elsewhere...
 						this.userSessionSlots[i].mostRecentConnectionContext.gameLobbySlotSetPlayerType(returnIndex,
 								LobbyPlayerType.USER);

@@ -54,17 +54,17 @@ public class MdxComplexInstance extends ModelInstance {
 	public SkeletalNode[] sortedNodes;
 	public int frame = 0;
 	public float floatingFrame = 0;
-	// Global sequences
+	// 全局序列
 	public int counter = 0;
 	public int sequence = -1;
 	public SequenceLoopMode sequenceLoopMode = SequenceLoopMode.NEVER_LOOP;
 	public boolean sequenceEnded = false;
 	public float[] vertexColor = { 1, 1, 1, 1 };
-	// Particles do not spawn when the sequence is -1, or when the sequence finished
-	// and it's not repeating
+	// 序列为 -1、或序列结束
+	// 且不循环时，不生成粒子
 	public boolean allowParticleSpawn = false;
-	// If forced is true, everything will update regardless of variancy.
-	// Any later non-forced update can then use variancy to skip updating things.
+	// 若 forced 为 true，则无论 variancy 如何全部更新。
+	// 之后任何非强制更新都可用 variancy 跳过部分更新。
 	// It is set to true every time the sequence is set with setSequence().
 	public boolean forced = true;
 	public float[][] geosetColors;
@@ -109,19 +109,19 @@ public class MdxComplexInstance extends ModelInstance {
 			this.uvAnims[i] = new float[5];
 		}
 
-		// Create the needed amount of shared nodes.
+		// 创建所需数量的共享节点。
 		final Object[] sharedNodeData = Node.createSkeletalNodes(model.genericObjects.size(),
 				MdxNodeDescriptor.INSTANCE);
 		final List<MdxNode> nodes = (List<MdxNode>) sharedNodeData[0];
 		int nodeIndex = 0;
 		this.nodes = nodes.toArray(new MdxNode[nodes.size()]);
 
-		// A shared typed array for all world matrices of the internal nodes.
+		// 为内部节点的全部世界矩阵准备一个共享的类型化数组。
 		this.worldMatrices = ((List<Matrix4>) sharedNodeData[1]).toArray(new Matrix4[0]);
 		this.worldMatricesCopyHeap = ByteBuffer.allocateDirect(16 * this.worldMatrices.length * 4)
 				.order(ByteOrder.nativeOrder()).asFloatBuffer();
 
-		// And now initialize all of the nodes and objects
+		// 现在初始化全部节点与对象
 		for (final Bone bone : model.bones) {
 			this.initNode(this.nodes, this.nodes[nodeIndex++], bone);
 		}
@@ -139,8 +139,8 @@ public class MdxComplexInstance extends ModelInstance {
 		for (final Attachment attachment : model.attachments) {
 			AttachmentInstance attachmentInstance = null;
 
-			// Attachments may have game models attached to them, such as Undead and
-			// Nightelf building animations.
+			// attachment 上可能挂有游戏模型，例如亡灵与
+			// 暗夜精灵的建筑动画。
 			if (attachment.internalModel != null) {
 				attachmentInstance = new AttachmentInstance(this, attachment);
 
@@ -200,9 +200,9 @@ public class MdxComplexInstance extends ModelInstance {
 			this.initNode(this.nodes, this.nodes[nodeIndex++], collisionShape);
 		}
 
-		// Save a sorted array of all of the nodes, such that every child node comes
-		// after its parent.
-		// This allows for flat iteration when updating.
+		// 保存一个包含全部节点的有序数组，使每个子节点
+		// 都排在其父节点之后。
+		// 这样更新时可以扁平迭代。
 		final List<Integer> hierarchy = model.hierarchy;
 
 		this.sortedNodes = new SkeletalNode[nodes.size()];
@@ -210,15 +210,15 @@ public class MdxComplexInstance extends ModelInstance {
 			this.sortedNodes[i] = this.nodes[hierarchy.get(i)];
 		}
 
-		// Below, we allow attachments to initialize after the node tree
+		// 下面允许 attachment 在节点树之后初始化，
 		// is finished building. This allows "internalInstance.setParent(...)"
-		// to link the child model instance to the parent
+		// 以便把子模型实例链接到父实例
 		for (final AttachmentInstance attachment : this.attachments) {
 			attachment.initialize();
 		}
 
-		// If the sequence was changed before the model was loaded, reset it now that
-		// the model loaded.
+		// 若模型加载前序列被改过，则加载完成后现在重置它。
+		// 模型已加载。
 		setSequence(this.sequence);
 
 		if (model.bones.size() != 0) {
@@ -226,9 +226,7 @@ public class MdxComplexInstance extends ModelInstance {
 		}
 	}
 
-	/*
-	 * Clear all of the emitted objects that belong to this instance.
-	 */
+	/* 清空属于该实例的全部已发射对象。 */
 	@Override
 	public void clearEmittedObjects() {
 		for (final ParticleEmitter emitter : this.particleEmitters) {
@@ -252,9 +250,7 @@ public class MdxComplexInstance extends ModelInstance {
 		this.initNode(nodes, node, genericObject, null);
 	}
 
-	/**
-	 * Initialize a skeletal node.
-	 */
+	/** 初始化骨骼节点。 */
 	private void initNode(final MdxNode[] nodes, final MdxNode node, final GenericObject genericObject,
 			final UpdatableObject object) {
 		node.name = genericObject.name;
@@ -290,9 +286,7 @@ public class MdxComplexInstance extends ModelInstance {
 
 	}
 
-	/*
-	 * Overriden to hide also attachment models.
-	 */
+	/* 重写以同时隐藏 attachment 模型。 */
 	@Override
 	public void hide() {
 		super.hide();
@@ -302,11 +296,7 @@ public class MdxComplexInstance extends ModelInstance {
 		}
 	}
 
-	/**
-	 * Updates all of this instance internal nodes and objects. Nodes that are
-	 * determined to not be visible will not be updated, nor will any of their
-	 * children down the hierarchy.
-	 */
+	/** 更新该实例的全部内部节点与对象。被判定为不可见的节点及其层级下的所有子节点都不会更新。 */
 	public void updateNodes(final float dt, final boolean forced) {
 		if (!this.model.ok) {
 			return;
@@ -319,7 +309,7 @@ public class MdxComplexInstance extends ModelInstance {
 		final List<GenericObject> sortedGenericObjects = model.sortedGenericObjects;
 		final Scene scene = this.scene;
 
-		// Update the nodes
+		// 更新节点
 		for (int i = 0, l = sortedNodes.length; i < l; i++) {
 			final GenericObject genericObject = sortedGenericObjects.get(i);
 			final SkeletalNode node = sortedNodes[i];
@@ -332,10 +322,10 @@ public class MdxComplexInstance extends ModelInstance {
 
 			node.visible = nodeVisible;
 
-			// Every node only needs to be updated if this is a forced update, or if both
-			// the parent node and the generic object corresponding to this node are
+			// 每个节点仅在强制更新，或同时满足
+			// 父节点与该节点对应的泛型对象
 			// visible.
-			// Incoming messy code for optimizations!
+			// 下面是为了优化而写的凌乱代码！
 			if (nodeVisible) {
 				boolean wasDirty = false;
 				final GenericObjectVariants variants = genericObject.variants;
@@ -344,7 +334,7 @@ public class MdxComplexInstance extends ModelInstance {
 				final Quaternion overrideWorldRotation = node.overrideWorldRotation;
 				final Vector3 localScale = node.localScale;
 
-				// Only update the local node data if there is a need to
+				// 仅在必要时更新局部节点数据
 				if (forced || variants.generic[sequence]) {
 					wasDirty = true;
 
@@ -391,32 +381,30 @@ public class MdxComplexInstance extends ModelInstance {
 
 				node.wasDirty = wasReallyDirty;
 
-				// If this is a forced update, or this node's local data was updated, or the
-				// parent node was updated, do a full world update.
+				// 若是强制更新、或本节点局部数据已更新、或
+				// 父节点已更新，则做一次完整的世界更新。
 				if (wasReallyDirty) {
 					node.recalculateTransformation(scene, this.blendTimeRemaining / this.blendTime);
 				}
 
-				// If there is an instance object associated with this node, and the node is
+				// 若存在与本节点关联的实例对象，且该节点
 				// visible (which might not be the case for a forced update!), update the
 				// object.
-				// This includes attachments and emitters.
+				// 这包括 attachment 与发射器。
 				final UpdatableObject object = node.object;
 
 				if (object != null) {
 					object.update(dt, objectVisible);
 				}
 
-				// Update all of the node's non-skeletal children, which will update their
-				// children, and so on.
+				// 更新该节点的全部非骨骼子节点，它们又会更新
+				// 各自的子节点，依此类推。
 				node.updateChildren(dt, scene);
 			}
 		}
 	}
 
-	/**
-	 * Update the batch data.
-	 */
+	/** 更新批次数据。 */
 	public void updateBatches(final boolean forced) {
 		final int sequence = this.sequence;
 		final int frame = this.frame;
@@ -476,7 +464,7 @@ public class MdxComplexInstance extends ModelInstance {
 				layerAlphas[i] = alphaHeap[0];
 			}
 
-			// Sprite animation
+			// 精灵动画
 			if (forced || (layer.variants.get("textureId")[sequence] != 0)) {
 				layer.getTextureId(textureIdHeap, sequence, frame, counter);
 
@@ -484,7 +472,7 @@ public class MdxComplexInstance extends ModelInstance {
 			}
 
 			if (textureAnimation != null) {
-				// UV translation animation
+				// UV 平移动画
 				if (forced || (textureAnimation.variants.get("translation")[sequence] != 0)) {
 					textureAnimation.getTranslation(translationHeap, sequence, frame, counter);
 
@@ -492,7 +480,7 @@ public class MdxComplexInstance extends ModelInstance {
 					uvAnim[1] = translationHeap[1];
 				}
 
-				// UV rotation animation
+				// UV 旋转动画
 				if (forced || (textureAnimation.variants.get("rotation")[sequence] != 0)) {
 					textureAnimation.getRotation(rotationHeap, sequence, frame, counter);
 
@@ -500,7 +488,7 @@ public class MdxComplexInstance extends ModelInstance {
 					uvAnim[3] = rotationHeap[3];
 				}
 
-				// UV scale animation
+				// UV 缩放动画
 				if (forced || (textureAnimation.variants.get("scale")[sequence] != 0)) {
 					textureAnimation.getScale(scaleHeap, sequence, frame, counter);
 
@@ -608,18 +596,18 @@ public class MdxComplexInstance extends ModelInstance {
 				boolean sequenceRestarted = false;
 				if ((this.sequenceLoopMode == SequenceLoopMode.ALWAYS_LOOP)
 						|| ((this.sequenceLoopMode == SequenceLoopMode.MODEL_LOOP) && (sequence.getFlags() == 0))) {
-					this.floatingFrame = this.frame = (int) interval[0]; // TODO not cast
+					this.floatingFrame = this.frame = (int) interval[0]; // 待办：不做类型转换
 
 					resetEventEmitters();
 					sequenceRestarted = true;
 				}
-				else if (this.sequenceLoopMode == SequenceLoopMode.LOOP_TO_NEXT_ANIMATION) { // faux queued animation
+				else if (this.sequenceLoopMode == SequenceLoopMode.LOOP_TO_NEXT_ANIMATION) { // 伪排队动画
 					// mode
 					final float framesPast = this.floatingFrame - animEnd;
 
 					final List<Sequence> sequences = model.sequences;
 					this.sequence = (this.sequence + 1) % sequences.size();
-					this.floatingFrame = sequences.get(this.sequence).getInterval()[0] + framesPast; // TODO not cast
+					this.floatingFrame = sequences.get(this.sequence).getInterval()[0] + framesPast; // 待办：不做类型转换
 					this.frame = (int) this.floatingFrame;
 					this.sequenceEnded = false;
 					resetEventEmitters();
@@ -627,7 +615,7 @@ public class MdxComplexInstance extends ModelInstance {
 					sequenceRestarted = true;
 				}
 				else {
-					this.floatingFrame = this.frame = (int) animEnd; // TODO not cast
+					this.floatingFrame = this.frame = (int) animEnd; // 待办：不做类型转换
 					this.counter -= integerFrameTime;
 					this.allowParticleSpawn = false;
 				}
@@ -646,12 +634,12 @@ public class MdxComplexInstance extends ModelInstance {
 
 		if (sequenceId == -1) {
 			if (forced) {
-				// Update the nodes
+				// 更新节点
 				updateNodes(dt, forced);
 
 				updateBoneTexture();
 
-				// Update the batches
+				// 更新批次
 				updateBatches(forced);
 			}
 		}
@@ -659,14 +647,14 @@ public class MdxComplexInstance extends ModelInstance {
 			// let variants = model.variants;
 
 			// if (forced || variants.nodes[sequenceId]) {
-			// Update the nodes
+			// 更新节点
 			updateNodes(dt, forced);
 
 			updateBoneTexture();
 			// }
 
 			// if (forced || variants.batches[sequenceId]) {
-			// Update the batches
+			// 更新批次
 			updateBatches(forced);
 			// }
 		}
@@ -692,9 +680,7 @@ public class MdxComplexInstance extends ModelInstance {
 		}
 	}
 
-	/**
-	 * Set the team color of this instance.
-	 */
+	/** 设置该实例的队伍颜色。 */
 	public MdxComplexInstance setTeamColor(final int id) {
 		this.replaceableTextures[1] = (Texture) this.model.viewer.load(
 				"ReplaceableTextures\\" + ReplaceableIds.getPathString(1) + ReplaceableIds.getIdString(id) + ".blp",
@@ -726,18 +712,14 @@ public class MdxComplexInstance extends ModelInstance {
 				.load(replaceableTextureFile + "_orm.dds", PathSolver.DEFAULT, null);
 	}
 
-	/**
-	 * Set the vertex color of this instance.
-	 */
+	/** 设置该实例的顶点颜色。 */
 	public MdxComplexInstance setVertexColor(final float[] color) {
 		System.arraycopy(color, 0, this.vertexColor, 0, color.length);
 
 		return this;
 	}
 
-	/**
-	 * Set the vertex color of this instance.
-	 */
+	/** 设置该实例的顶点颜色。 */
 	public MdxComplexInstance setVertexColor(final Color color) {
 		this.vertexColor[0] = color.r;
 		this.vertexColor[1] = color.g;
@@ -760,9 +742,7 @@ public class MdxComplexInstance extends ModelInstance {
 		return this;
 	}
 
-	/**
-	 * Set the sequence of this instance.
-	 */
+	/** 设置该实例的序列。 */
 	public MdxComplexInstance setSequence(final int id) {
 		final MdxModel model = (MdxModel) this.model;
 
@@ -790,7 +770,7 @@ public class MdxComplexInstance extends ModelInstance {
 					}
 				}
 
-				this.frame = (int) sequences.get(id).getInterval()[0]; // TODO not cast
+				this.frame = (int) sequences.get(id).getInterval()[0]; // 待办：不做类型转换
 				this.floatingFrame = this.frame;
 				this.sequenceEnded = false;
 			}
@@ -803,20 +783,14 @@ public class MdxComplexInstance extends ModelInstance {
 		return this;
 	}
 
-	/**
-	 * Set the seuqnece loop mode. 0 to never loop, 1 to loop based on the model,
-	 * and 2 to always loop. 3 was added by Retera as "hide after done" for gameplay
-	 * spawned effects
-	 */
+	/** 设置序列循环模式：0 表示不循环，1 表示按模型循环，2 表示始终循环。3 由 Retera 加入，表示玩法生成特效"完成后隐藏" */
 	public MdxComplexInstance setSequenceLoopMode(final SequenceLoopMode mode) {
 		this.sequenceLoopMode = mode;
 
 		return this;
 	}
 
-	/**
-	 * Get an attachment node.
-	 */
+	/** 获取 attachment 节点。 */
 	public MdxNode getAttachment(final int id) {
 		final MdxModel model = (MdxModel) this.model;
 		final Attachment attachment = model.attachments.get(id);
@@ -828,14 +802,9 @@ public class MdxComplexInstance extends ModelInstance {
 		return null;
 	}
 
-	/**
-	 * Event emitters depend on keyframe index changes to emit, rather than only
-	 * values. To work, they need to check what the last keyframe was, and only if
-	 * it's a different one, do something. When changing sequences, these states
-	 * need to be reset, so they can immediately emit things if needed.
-	 */
+	/** 事件发射器依赖关键帧索引变化来发射，而不只看数值。它必须检查上一关键帧，仅在不同时才动作。切换序列时这些状态需重置，以便必要时立即发射。 */
 	private void resetEventEmitters() {
-		/// TODO: Update this. Said Ghostwolf.
+		// / 待办：更新此处。Ghostwolf 如此说。
 		for (final EventObjectEmitter<?, ?> eventObjectEmitter : this.eventObjectEmitters) {
 			eventObjectEmitter.reset();
 		}
@@ -869,13 +838,7 @@ public class MdxComplexInstance extends ModelInstance {
 		return CollisionShape.intersectRayBounds(getBounds(), this.worldMatrix, ray, intersection);
 	}
 
-	/**
-	 * Intersects a world ray with the model's CollisionShapes. Only ever call this
-	 * function on the Gdx thread because it uses static variables to hold state
-	 * while processing.
-	 *
-	 * @param ray
-	 */
+	/** 求世界射线与模型 CollisionShapes 的交点。处理过程使用静态变量保存状态，因此只能在 Gdx 线程调用；参数 ray 为射线。 */
 	public boolean intersectRayWithCollisionSimple(final Ray ray, final Vector3 intersection) {
 		final MdxModel mdxModel = (MdxModel) this.model;
 		final List<CollisionShape> collisionShapes = mdxModel.collisionShapes;
@@ -893,13 +856,7 @@ public class MdxComplexInstance extends ModelInstance {
 		return intersected || (collisionShapes.isEmpty() && intersectRayBounds(ray, intersection));
 	}
 
-	/**
-	 * Intersects a world ray with the model's geosets. Only ever call this function
-	 * on the Gdx thread because it uses static variables to hold state while
-	 * processing.
-	 *
-	 * @param ray
-	 */
+	/** 求世界射线与模型 geoset 的交点。处理过程使用静态变量保存状态，因此只能在 Gdx 线程调用。@param ray 为射线 */
 	public boolean intersectRayWithMeshSlow(final Ray ray, final Vector3 intersection) {
 		final MdxModel mdxModel = (MdxModel) this.model;
 		boolean intersected = false;
@@ -922,13 +879,7 @@ public class MdxComplexInstance extends ModelInstance {
 		return intersected;
 	}
 
-	/**
-	 * Intersects a world ray with the model's CollisionShapes. Only ever call this
-	 * function on the Gdx thread because it uses static variables to hold state
-	 * while processing.
-	 *
-	 * @param ray
-	 */
+	/** 求世界射线与模型 CollisionShapes 的交点。处理过程使用静态变量保存状态，因此只能在 Gdx 线程调用；参数 ray 为射线。 */
 	public boolean intersectRayWithCollision(final Ray ray, final Vector3 intersection, final boolean alwaysUseMesh,
 			final boolean onlyUseMesh) {
 		final MdxModel mdxModel = (MdxModel) this.model;

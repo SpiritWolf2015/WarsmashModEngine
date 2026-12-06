@@ -85,7 +85,7 @@ public class MakeMeTFTBeROC {
 
 							}
 							else {
-								 // treat as string
+								 // 当作字符串处理
 
 
 

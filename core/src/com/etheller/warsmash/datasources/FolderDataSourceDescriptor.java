@@ -3,9 +3,7 @@ package com.etheller.warsmash.datasources;
 import java.nio.file.Paths;
 
 public class FolderDataSourceDescriptor implements DataSourceDescriptor {
-	/**
-	 * Generated serial id
-	 */
+	/** 生成的序列化标识 */
 	private static final long serialVersionUID = -476724730967709309L;
 	private final String folderPath;
 

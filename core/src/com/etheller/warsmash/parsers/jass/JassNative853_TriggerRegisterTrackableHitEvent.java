@@ -265,8 +265,8 @@ public class JassNative853_TriggerRegisterTrackableHitEvent implements JassFunct
 
 						throw new UnsupportedOperationException(
 								"TriggerRegisterTrackableHitEvent not yet implemented ???");
-						// dont feel like implementing this atm, although it probably wouldnt be that
-						// hard to do
+						// 暂时不想实现这个，虽然做起来大概并不
+						// 太难
 
 	}
 }

@@ -38,7 +38,7 @@ public abstract class AbstractListItemDisplay {
         return parentFrame;
     }
 
-    // ===== Frame-related important functions ===== //
+    // ===== 帧相关的重要函数 ===== //
 
     public void internalRender(final SpriteBatch batch, final BitmapFont baseFont, final GlyphLayout glyphLayout) {
         parentFrame.render(batch, baseFont, glyphLayout);

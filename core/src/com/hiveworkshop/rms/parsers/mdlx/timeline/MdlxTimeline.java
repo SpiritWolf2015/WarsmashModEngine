@@ -19,9 +19,7 @@ public abstract class MdlxTimeline<TYPE> {
 	public TYPE[] inTans;
 	public TYPE[] outTans;
 
-	/**
-	 * Restricts us to only be able to parse models on one thread at a time, in
-	 * return for high performance.
+	/** 作为换取高性能的代价，这限制我们一次只能在一个线程上解析模型。
 	 */
 	private static final StringBuffer STRING_BUFFER_HEAP = new StringBuffer();
 

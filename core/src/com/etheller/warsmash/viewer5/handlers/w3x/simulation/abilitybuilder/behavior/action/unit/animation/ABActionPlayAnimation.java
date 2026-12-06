@@ -44,7 +44,7 @@ public class ABActionPlayAnimation implements ABSingleAction {
 
 	@Override
 	public String generateJassEquivalent(JassTextGenerator jassTextGenerator) {
-		// TODO: the stuff exposed by warsmash below is not in jass yet
+		// 待办：下面 warsmash 暴露的内容尚未进入 jass
 		if ((this.force != null) && !this.force.generateJassEquivalent(jassTextGenerator).equals("true")) {
 			throw new UnsupportedOperationException();
 		}

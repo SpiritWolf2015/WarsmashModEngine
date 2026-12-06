@@ -23,18 +23,18 @@ public class Cryption {
 		}
 	}
 
-	// different types of hashes to make with HashString
+	// 用 HashString 生成的不同类型哈希
 	public static final int MPQ_HASH_TABLE_OFFSET = 0;
 	public static final int MPQ_HASH_NAME_A = 1;
 	public static final int MPQ_HASH_NAME_B = 2;
 	public static final int MPQ_HASH_FILE_KEY = 3;
 
-	// cached hashes
+	// 已缓存的哈希
 	public static final int KEY_HASH_TABLE = HashString("(hash table)", MPQ_HASH_FILE_KEY);
 	public static final int KEY_BLOCK_TABLE = HashString("(block table)", MPQ_HASH_FILE_KEY);
 
 	public static void cryptData(ByteBuffer in, ByteBuffer out, int length, int key, final boolean de) {
-		// prepare platform independent views
+		// 准备平台无关的视图
 		in = in.asReadOnlyBuffer().order(ByteOrder.LITTLE_ENDIAN);
 		out = out.duplicate().order(ByteOrder.LITTLE_ENDIAN);
 		// cryption
@@ -42,11 +42,11 @@ public class Cryption {
 		length /= 4;
 		while (length-- > 0) {
 			seed += CRYPT_TABLE[0x400 + (key & 0xFF)];
-			// basic algorithm
+			// 基本算法
 			final int read = in.getInt();
 			final int ch = read ^ (key + seed);
 			out.putInt(ch);
-			// generation for next iteration
+			// 为下一轮迭代生成
 			seed += (de ? ch : read) + (seed << 5) + 3;
 			key = ((~key << 21) + 0x11111111) | (key >>> 11);
 		}
@@ -62,22 +62,22 @@ public class Cryption {
 	}
 
 	public static void cryptData(ByteBuffer in, ByteBuffer out, int key, final boolean de) {
-		// prepare platform independent views
+		// 准备平台无关的视图
 		in = in.asReadOnlyBuffer().order(ByteOrder.LITTLE_ENDIAN);
 		out = out.duplicate().order(ByteOrder.LITTLE_ENDIAN);
 
-		// round to last dword to prevent buffer underflow
+		// 向下取整到最后一个 dword，以防缓冲区下溢
 		in.limit(in.limit() & ~0x03);
 
 		// cryption
 		int seed = 0xEEEEEEEE;
 		while (in.hasRemaining()) {
 			seed += CRYPT_TABLE[0x400 + (key & 0xFF)];
-			// basic algorithm
+			// 基本算法
 			final int read = in.getInt();
 			final int ch = read ^ (key + seed);
 			out.putInt(ch);
-			// generation for next iteration
+			// 为下一轮迭代生成
 			seed += (de ? ch : read) + (seed << 5) + 3;
 			key = ((~key << 21) + 0x11111111) | (key >>> 11);
 		}
@@ -92,14 +92,14 @@ public class Cryption {
 	}
 
 	public static byte[] stringToHashable(final String in) {
-		return in.toUpperCase(Locale.US).getBytes(StandardCharsets.UTF_8); // UTF_8 defined for platform independence
+		return in.toUpperCase(Locale.US).getBytes(StandardCharsets.UTF_8); // 为平台无关而定义 UTF_8
 	}
 
 	public static int HashString(final String in, final int HashType) {
 		return HashString(stringToHashable(in), HashType);
 	}
 
-	// Based on code from StormLib.
+	// 基于 StormLib 的代码。
 	public static int HashString(final byte[] in, final int HashType) {
 		int seed1 = 0x7FED7FED;
 		int seed2 = 0xEEEEEEEE;

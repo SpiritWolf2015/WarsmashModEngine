@@ -6,12 +6,7 @@ public final class RawcodeUtils {
 	private RawcodeUtils() {
 	}
 
-	/**
-	 * Convert a four character string into an integer.<br>
-	 * Do not use characters outside the ASCII character set.
-	 *
-	 * @param id the string to convert
-	 * @return integer representation of the string.
+	/** 把四字符字符串转换为整数。不要使用 ASCII 字符集之外的字符。@param id 为待转换字符串，@return 返回该字符串的整数表示。
 	 */
 	public final static int toInt(final String id) {
 		final byte[] bytes = id.getBytes(StandardCharsets.US_ASCII);
@@ -31,11 +26,7 @@ public final class RawcodeUtils {
 		return result;
 	}
 
-	/**
-	 * Convert an integer into a four character string.
-	 *
-	 * @param id the integer to convert
-	 * @return four character string representing the integer.
+	/** 把整数转换为四字符字符串。@param id 为待转换整数，@return 返回表示该整数的四字符字符串。
 	 */
 	public final static String toString(final int id) {
 		final StringBuffer result = new StringBuffer(4);
@@ -43,13 +34,7 @@ public final class RawcodeUtils {
 		return toString(id, result);
 	}
 
-	/**
-	 * Convert an integer into a four character string using an existing
-	 * StringBuffer.
-	 *
-	 * @param id
-	 * @param result
-	 * @return
+	/** 用已有的 StringBuffer 把整数转换为四字符字符串。@param id 为整数，@param result 为缓冲区，@return 返回结果。
 	 */
 	public static String toString(final int id, final StringBuffer result) {
 		result.append((char) ((id >> 24) & 0xFF));

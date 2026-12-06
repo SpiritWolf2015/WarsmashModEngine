@@ -102,7 +102,7 @@ public class SetupGroups {
 //		    return (object instanceof ReforgedBatch) && (object.material.shader === group.shader);
 		}
 		else {
-			// All of the emitter objects are generic objects.
+			// 全部发射器对象都是泛型对象。
 			return (object instanceof GenericObject);
 		}
 	}
@@ -122,8 +122,8 @@ public class SetupGroups {
 		final List<Batch> opaqueBatches = new ArrayList<>();
 		final List<Batch> translucentBatches = new ArrayList<>();
 
-		for (final Batch batch : model.batches) {// TODO reforged
-			if (/* batch instanceof ReforgedBatch || */batch.layer.filterMode < 2) {
+		for (final Batch batch : model.batches) {// 待办：重制版相关
+			if (/* batch instanceof ReforgedBatch 或 */batch.layer.filterMode < 2) {
 				opaqueBatches.add(batch);
 			}
 			else {
@@ -146,7 +146,7 @@ public class SetupGroups {
 			currentGroup.objects.add(index);
 		}
 
-		// Sort between all of the translucent batches and emitters that have priority
+		// 在全部半透明批次与带优先级的发射器之间排序
 		// planes
 		final List<Object> sorted = new ArrayList<>();
 		sorted.addAll(translucentBatches);
@@ -154,7 +154,7 @@ public class SetupGroups {
 		sorted.addAll(model.ribbonEmitters);
 		Collections.sort(sorted, new SetupGroupsAnon901());
 
-		// Event objects have no priority planes, so they might as well always be
+		// 事件对象没有优先级平面，所以不妨总是
 		// first/last.
 		final List<Object> objects = new ArrayList<>();
 		objects.addAll(model.eventObjects);
@@ -162,8 +162,8 @@ public class SetupGroups {
 
 		currentGroup = null;
 
-		for (final Object object : objects) { // TODO reforged
-			if ((object instanceof Batch /* || object instanceof ReforgedBatch */)
+		for (final Object object : objects) { // 待办：重制版相关
+			if ((object instanceof Batch /* 或 object instanceof ReforgedBatch */)
 					|| (object instanceof EmitterObject)) {
 				if ((currentGroup == null) || !matchingGroup(currentGroup, object)) {
 					currentGroup = createMatchingGroup(model, object);

@@ -152,7 +152,7 @@ public class CAbilityRoot extends AbstractGenericSingleIconNoSmartActiveAbility 
 
 	@Override
 	public void onRemove(final CSimulation game, final CUnit unit) {
-		// TODO reset unit settings here
+		// 待办：在此重置单位设置
 	}
 
 	@Override

@@ -274,7 +274,7 @@ public class JassNative626_IncUnitAbilityLevel implements JassFunction {
 							whichWidget.add(outer.simulation,
 									outer.simulation.getAbilityData().createAbility(war3id,
 											outer.simulation.getHandleIdAllocator().createId()));
-							// TODO below code is very stupid!!
+							// 待办：以下代码写法很差！！
 							return IntegerJassValue.of(1);
 						}
 						else {

@@ -3,32 +3,20 @@ package com.hiveworkshop.blizzard.casc;
 import com.hiveworkshop.ReteraCASCUtils;
 import com.hiveworkshop.lang.Hex;
 
-/**
- * Class representing a CASC related key such as an encoding key.
- * <p>
- * When testing equality and comparing the length of the shortest key is used.
+/** 表示 CASC 相关键（例如编码键）的类。比较相等与长度时使用较短键的长度。
  */
 public final class Key implements Comparable<Key> {
-	/**
-	 * Key array.
+	/** 键数组。
 	 */
 	private final byte[] key;
 
-	/**
-	 * Wraps a byte array into a key. The array is used directly so must not be
-	 * modified.
-	 *
-	 * @param key Key array.
+	/** 把字节数组包装成键，直接使用该数组，因此不得修改。@param key 为键数组。
 	 */
 	public Key(final byte[] key) {
 		this.key = key;
 	}
 
-	/**
-	 * Constructs a key from a hexadecimal key string. Bytes are order in the order
-	 * they appear in the string, which can be considered big endian.
-	 *
-	 * @param keyString hexadecimal key form of key.
+	/** 由十六进制键字符串构造键，字节顺序与字符串中出现顺序一致，可视为大端序。@param keyString 为键的十六进制字符串形式。
 	 */
 	public Key(final CharSequence key) {
 		this.key = Hex.decodeHex(key);
@@ -55,10 +43,7 @@ public final class Key implements Comparable<Key> {
 		return true;
 	}
 
-	/**
-	 * Return the wrapped key array for low level interaction.
-	 *
-	 * @return Key array.
+	/** 返回被包装的键数组，供底层交互使用。@return 返回键数组。
 	 */
 	public byte[] getKey() {
 		return key.clone();

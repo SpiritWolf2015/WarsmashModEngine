@@ -19,15 +19,11 @@ import io.nayuki.flac.encode.BitOutputStream;
 		 */
 		public long sampleOffset;
 
-		/**
-		 * The byte offset relative to the start of the foremost frame, a uint64 value.
-		 * If sampleOffset is -1, then this value is ignored.
+		/** 相对最前帧起点的字节偏移，为 uint64 值。若 sampleOffset 为 -1，则忽略该值。
 		 */
 		public long fileOffset;
 
-		/**
-		 * The number of audio samples in the target block/frame, a uint16 value.
-		 * If sampleOffset is -1, then this value is ignored.
+		/** 目标块或帧中的音频采样数，为 uint16 值。若 sampleOffset 为 -1，则忽略该值。
 		 */
 		public int frameSamples;
 

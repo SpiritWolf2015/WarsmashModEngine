@@ -159,7 +159,7 @@ public class CUnitRegeneratePathingInstancePart1 {
 			unitY += 32f;
 		}
 		this.outer.pathingInstance = game.getPathingGrid().blitRemovablePathingOverlayTexture(unitX, unitY,
-				270 /* no rotation, face forward */, buildingPathingPixelMap);
+				270 /* 不旋转，保持朝前 */, buildingPathingPixelMap);
 		this.outer.setX(unitX);
 		this.outer.setY(unitY);
 	}

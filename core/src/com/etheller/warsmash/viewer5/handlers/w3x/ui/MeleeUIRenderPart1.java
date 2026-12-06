@@ -224,8 +224,8 @@ public class MeleeUIRenderPart1 {
 
 					unprojected.add(textTag.getScreenCoordTravelOffset());
 					this.outer.textTagFontParam.size = (int) GameUI.convertY(this.outer.uiViewport, textTag.getFontHeight() * 0.5f);
-					// below: generateFont is a caching call, so hopefully this.outer is not allocating
-					// font object on every loop, which would be wasteful
+					// 下面：generateFont 是带缓存的调用，希望 this.outer 不会在
+					// 每轮循环都分配字体对象，那会很浪费
 					final BitmapFont myTextTagFont = this.outer.rootFrame.getFontGenerator()
 							.generateFont(this.outer.textTagFontParam);
 					myTextTagFont.setColor(0, 0, 0, textTag.getColor().a);

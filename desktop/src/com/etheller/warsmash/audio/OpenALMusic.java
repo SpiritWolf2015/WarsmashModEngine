@@ -116,7 +116,7 @@ public abstract class OpenALMusic implements Music {
 			alSourcei(this.sourceID, AL_LOOPING, AL_FALSE);
 			setPan(this.pan, this.volume);
 
-			boolean filled = false; // Check if there's anything to actually play.
+			boolean filled = false; // 检查是否真有内容需要播放。
 			for (int i = 0; i < bufferCount; i++) {
 				final int bufferID = this.buffers.get(i);
 				if (!fill(bufferID)) {
@@ -280,13 +280,11 @@ public abstract class OpenALMusic implements Music {
 		return this.renderedSeconds + alGetSourcef(this.sourceID, AL11.AL_SEC_OFFSET);
 	}
 
-	/**
-	 * Fills as much of the buffer as possible and returns the number of bytes
-	 * filled. Returns <= 0 to indicate the end of the stream.
+	/** 尽可能填满缓冲区并返回填充的字节数，返回 <= 0 表示流结束。
 	 */
 	abstract public int read(byte[] buffer);
 
-	/** Resets the stream to the beginning. */
+	/** 把流重置到开头。 */
 	abstract public void reset();
 
 	/**
@@ -338,7 +336,7 @@ public abstract class OpenALMusic implements Music {
 			}
 		}
 
-		// A buffer underflow will cause the source to stop.
+		// 缓冲区下溢会导致数据源停止。
 		if (this.isPlaying && (alGetSourcei(this.sourceID, AL_SOURCE_STATE) != AL_PLAYING)) {
 			alSourcePlay(this.sourceID);
 		}

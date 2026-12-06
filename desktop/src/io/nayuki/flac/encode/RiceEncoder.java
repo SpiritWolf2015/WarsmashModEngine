@@ -25,19 +25,18 @@ import java.io.IOException;
 import java.util.Objects;
 
 
-/* 
- * Calculates/estimates the encoded size of a vector of residuals, and also performs the encoding to an output stream.
+/* 计算或估计残差向量的编码大小，并执行到输出流的编码。
  */
 final class RiceEncoder {
 	
-	/*---- Functions for size calculation ---*/
+	/* ---- 大小计算函数 --- */
 	
-	// Calculates the best number of bits and partition order needed to encode the values data[warmup : data.length].
-	// Each value in that subrange of data must fit in a signed 53-bit integer. The result is packed in the form
+	// 计算编码 data[warmup : data.length] 中数值所需的最佳位数与分区阶数。
+	// 该子区间内每个值都必须能放入有符号 53 位整数，结果按
 	// ((bestSize << 4) | bestOrder), where bestSize is an unsigned integer and bestOrder is a uint4.
-	// Note that the partition orders searched, and hence the resulting bestOrder, are in the range [0, maxPartOrder].
+	// 注意所搜索的分区阶数以及由此得到的 bestOrder 都在范围 [0, maxPartOrder] 内。
 	public static long computeBestSizeAndOrder(long[] data, int warmup, int maxPartOrder) {
-		// Check arguments strictly
+		// 严格检查参数
 		Objects.requireNonNull(data);
 		if (warmup < 0 || warmup > data.length)
 			throw new IllegalArgumentException();
@@ -45,7 +44,7 @@ final class RiceEncoder {
 			throw new IllegalArgumentException();
 		for (long x : data) {
 			x >>= 52;
-			if (x != 0 && x != -1)  // Check that it fits in a signed int53
+			if (x != 0 && x != -1)  // 检查是否能放入有符号 int53
 				throw new IllegalArgumentException();
 		}
 		
@@ -60,7 +59,7 @@ final class RiceEncoder {
 				continue;
 			int numPartitions = 1 << order;
 			
-			if (escapeBits == null) {  // And bitsAtParam == null
+			if (escapeBits == null) {  // 且 bitsAtParam 为 null
 				escapeBits = new int[numPartitions];
 				bitsAtParam = new int[numPartitions * 16];
 				for (int i = warmup; i < data.length; i++) {
@@ -71,7 +70,7 @@ final class RiceEncoder {
 					for (int param = 0; param < 15; param++, val >>>= 1)
 						bitsAtParam[param + j * 16] += val + 1 + param;
 				}
-			} else {  // Both arrays are non-null
+			} else {  // 两个数组都非 null
 				// Logically halve the size of both arrays (but without reallocating to the true new size)
 				for (int i = 0; i < numPartitions; i++) {
 					int j = i << 1;
@@ -102,12 +101,12 @@ final class RiceEncoder {
 	}
 	
 	
-	// Calculates the number of bits needed to encode the sequence of values
-	// data[start : end] with an optimally chosen Rice parameter.
+	// 计算以最优 Rice 参数编码数值序列
+	// data[start : end] 所需的位数。
 	private static long computeBestSizeAndParam(long[] data, int start, int end) {
 		assert data != null && 0 <= start && start <= end && end <= data.length;
 		
-		// Use escape code
+		// 使用转义码
 		int bestParam;
 		long bestSize;
 		{
@@ -129,7 +128,7 @@ final class RiceEncoder {
 			}
 		}
 		
-		// Use Rice coding
+		// 使用 Rice 编码
 		for (int param = 0; param <= 14; param++) {
 			long size = 4;
 			for (int i = start; i < end; i++) {
@@ -150,12 +149,12 @@ final class RiceEncoder {
 	
 	
 	
-	/*---- Functions for encoding data ---*/
+	/* ---- 数据编码函数 --- */
 	
-	// Encodes the sequence of values data[warmup : data.length] with an appropriately chosen order and Rice parameters.
-	// Each value in data must fit in a signed 53-bit integer.
+	// 以恰当选择的阶数与 Rice 参数编码数值序列 data[warmup : data.length]。
+	// data 中每个值都必须能放入有符号 53 位整数。
 	public static void encode(long[] data, int warmup, int order, BitOutputStream out) throws IOException {
-		// Check arguments strictly
+		// 严格检查参数
 		Objects.requireNonNull(data);
 		Objects.requireNonNull(out);
 		if (warmup < 0 || warmup > data.length)
@@ -164,7 +163,7 @@ final class RiceEncoder {
 			throw new IllegalArgumentException();
 		for (long x : data) {
 			x >>= 52;
-			if (x != 0 && x != -1)  // Check that it fits in a signed int53
+			if (x != 0 && x != -1)  // 检查是否能放入有符号 int53
 				throw new IllegalArgumentException();
 		}
 		
@@ -182,7 +181,7 @@ final class RiceEncoder {
 	}
 	
 	
-	// Encodes the sequence of values data[start : end] with the given Rice parameter.
+	// 以给定 Rice 参数编码数值序列 data[start : end]。
 	private static void encode(long[] data, int start, int end, int param, BitOutputStream out) throws IOException {
 		assert 0 <= param && param <= 31 && data != null && out != null;
 		assert 0 <= start && start <= end && end <= data.length;
@@ -203,7 +202,7 @@ final class RiceEncoder {
 	
 	private static void writeRiceSignedInt(long val, int param, BitOutputStream out) throws IOException {
 		assert 0 <= param && param <= 31 && out != null;
-		assert (val >> 52) == 0 || (val >> 52) == -1;  // Fits in a signed int53
+		assert (val >> 52) == 0 || (val >> 52) == -1;  // 能放入有符号 int53
 		
 		long unsigned = val >= 0 ? val << 1 : ((-val) << 1) - 1;
 		int unary = (int)(unsigned >>> param);

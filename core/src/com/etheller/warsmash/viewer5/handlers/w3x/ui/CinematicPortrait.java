@@ -211,7 +211,7 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxLayerFilterMode2;
 		final EnumSet<SecondaryTag> recycleSet = EnumSet
 				.noneOf(SecondaryTag.class);
 		EnumSet<SecondaryTag> secondaryTags;
-		// If animationTargetDuration is 0, it will play the whole animation.
+		// animationTargetDuration 为 0 时播放完整动画。
 		long portraitTargetDuration = 0;
 		long portraitCurrentDuration = 0;
 		long portraitShowDuration = -1;
@@ -262,8 +262,8 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxLayerFilterMode2;
 		}
 
 		public void talk(final UnitSound us, float extraDuration) {
-			// TODO we somehow called talk from null by clicking a unit right at the same
-			// time it died, so I do a null check here until I study that case further.
+			// 待办：点击单位时曾在同一时刻从空值调用了 talk
+			// 它死亡的时间，所以在进一步研究该情形前这里先做空值检查。
 			this.recycleSet.clear();
 			this.recycleSet.addAll(this.secondaryTags);
 			this.recycleSet.add(SecondaryTag.TALK);

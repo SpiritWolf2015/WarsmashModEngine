@@ -16,11 +16,11 @@ public class ArchivedFile implements Serializable {
 
 	private static final long serialVersionUID = 5033693351138253083L;
 	
-	// CRC is Adler?
-	// CRC requires version safety check.
-	// Specification is unclear when [CRC block size > archive block size]. Assuming this never happens. May need to handle as special case.
+	// CRC 是 Adler 吗？
+	// CRC 需要版本安全检查。
+	// 规范未说明 CRC 块大小大于归档块大小的情形，假定它永不发生，可能需要作为特例处理。
 	// Specification is unclear when [(file is single unit) equals TRUE AND (file uses CRC) equals TRUE]. Assuming flag is ignored.
-	// Single Unit requires version safety check.
+	// 单单元文件需要版本安全检查。
 	
 	public boolean ready;
 	public final int blockShift;
@@ -34,13 +34,13 @@ public class ArchivedFile implements Serializable {
 	public final byte compression;
 	
 	public ArchivedFile( MPQArchive archive, HashLookup search, BlockTableEntry file ) throws MPQException{
-		// *** load simple values
+		// 加载简单值
 		compressedSize = file.compressedSize;
 		fileSize = file.fileSize;
 		flags = file.flags;
 		fileOffset = file.filePosition + archive.getArchiveOffset();
 		
-		// *** load complex values
+		// 加载复杂值
 		if( hasFlag(BlockTable.FLAG_SINGLE_UNIT) ) blockShift = -fileSize;
 		else blockShift = archive.getBlockShift();
 		
@@ -54,10 +54,10 @@ public class ArchivedFile implements Serializable {
 			key = 0;
 		
 		if( hasFlag(BlockTable.FLAG_COMPRESS | BlockTable.FLAG_IMPLODE) ){
-			// blocks cannot be both compressed and imploded
+			// 块不能同时被压缩和 implode
 			if( hasFlag(BlockTable.FLAG_COMPRESS) && hasFlag(BlockTable.FLAG_IMPLODE) ) throw new MPQException("invalid block: a block is both compressed and imploded");
 			
-			// determine the type of sector compression to use
+			// 确定要使用的扇区压缩类型
 			if( hasFlag(BlockTable.FLAG_COMPRESS) ){
 				if( archive.getVersion() > 1 ) compression = 3;
 				else compression = 2;
@@ -65,19 +65,19 @@ public class ArchivedFile implements Serializable {
 				compression = 1;
 			}
 			
-			// all compressed files use sector tables for standardization
-			// single unit files have a known table
+			// 为统一处理，所有压缩文件都使用扇区表
+			// 单单元文件有已知的扇区表
 			if( hasFlag(BlockTable.FLAG_SINGLE_UNIT) ){
 				
 				blockOffsets = new int[2];
 				blockOffsets[1] = compressedSize;
 				blockChecksums = null;
 				ready = true;
-			// table will need to be looked up
+			// 扇区表需要查找
 			}else{
 				int blockn = (fileSize + (512 << blockShift) - 1) / (512 << blockShift);
 				
-				// if CRC is used, there is an additional checksum sector with checksums for all other sectors.
+				// 若使用 CRC，会有一个额外的校验扇区，含其它所有扇区的校验和。
 				if( hasFlag(BlockTable.FLAG_SECTOR_CRC) ) blockn+= 1;
 				
 				blockOffsets = new int[blockn+1];
@@ -91,7 +91,7 @@ public class ArchivedFile implements Serializable {
 	}
 	
 	public void loadOffsets( SeekableByteChannel in ) throws IOException, MPQException{
-		// read sector table from file
+		// 从文件读取扇区表
 		ByteBuffer temp = ByteBuffer.allocate(blockOffsets.length * 4);
 		in.position( fileOffset );
 		while( temp.hasRemaining() )
@@ -99,15 +99,15 @@ public class ArchivedFile implements Serializable {
 				break;
 		temp.rewind();
 		
-		// decrypt if required
+		// 需要时解密
 		if( hasFlag(BlockTable.FLAG_ENCRYPTED) ){
 			Cryption.decryptData(temp, temp, key - 1);
 		}
 		
-		// interpret sector table
+		// 解析扇区表
 		RawArrays.getArray(temp, blockOffsets);
 		
-		// validate offsets in case of corruption
+		// 校验偏移量以防数据损坏
 		if( blockOffsets[0] >= 0 && blockOffsets[0] < blockOffsets.length * 4 ||
 				blockOffsets[0] < 0 && blockOffsets[blockOffsets.length - 1] > 0 ) throw new MPQException("block sector intersects sector offset table");
 		else if( blockOffsets[0] < 0 || blockOffsets[0] > blockOffsets.length * 4 ) 
@@ -121,7 +121,7 @@ public class ArchivedFile implements Serializable {
 			prevoff = curroff;
 		}
 		
-		// load CRC sector if present
+		// 若存在 CRC 扇区则加载
 		if( hasFlag(BlockTable.FLAG_SECTOR_CRC) && blockOffsets[blockOffsets.length - 1] != blockOffsets[blockOffsets.length - 2] ){
 			LOGGER.error("block sector CRC reading currently not supported");
 		}

@@ -625,7 +625,7 @@ public HandleJassType conditionfuncType;
 			jassProgramVisitor.getJassNativeManager().createNative("IsUnitInRangeLoc",
 					new JassNative688_IsUnitInRangeLoc());
 
-			// Bit Operations
+			// 位运算
 			jassProgramVisitor.getJassNativeManager().createNative("BlzBitOr",
 					new JassNative687_BlzBitOr());
 			jassProgramVisitor.getJassNativeManager().createNative("BlzBitAnd",
@@ -976,7 +976,7 @@ public HandleJassType conditionfuncType;
 			jassProgramVisitor.getJassNativeManager().createNative("IsUnitInGroup",
 					new JassNative515_IsUnitInGroup());
 
-			// Patch 1.23+ crap
+			// 1.23+ 补丁的杂项
 			// jassProgramVisitor.getJassNativeManager().createNative("InitHashtable", new
 			// JassFunction() {
 			// @Override
@@ -1156,7 +1156,7 @@ public HandleJassType conditionfuncType;
 			jassProgramVisitor.getJassNativeManager().createNative("IsNoDefeatCheat",
 					new JassNative507_IsNoDefeatCheat());
 
-			// Warsmash Ability API
+			// Warsmash 技能 API
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitMoveFollowBehavior",
 					new JassNative506_GetUnitMoveFollowBehavior(abilitybehaviorType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitMovePointBehavior",
@@ -1358,7 +1358,7 @@ public HandleJassType conditionfuncType;
 					new JassNative416_StringListSize());
 			jassProgramVisitor.getJassNativeManager().createNative("StringListGet",
 					new JassNative415_StringListGet());
-			// Script file natives
+			// 脚本文件原生函数
 			jassProgramVisitor.getJassNativeManager().createNative("LoadScriptFile",
 					new JassNative414_LoadScriptFile(dataSource, jassProgramVisitor, meleeUI, originalFiles, uiScene, uiViewport, war3MapViewer));
 			jassProgramVisitor.getJassNativeManager().createNative("ForFiles",
@@ -1366,7 +1366,7 @@ public HandleJassType conditionfuncType;
 			jassProgramVisitor.getJassNativeManager().createNative("GetEnumFilePath",
 					new JassNative412_GetEnumFilePath());
 
-			// Ability Builder from jass natives:
+			// 来自 jass 原生函数的技能构建器：
 			jassProgramVisitor.getJassNativeManager().createNative("IntExpr",
 					new JassNative411_IntExpr(intexprType));
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyIntExpr",
@@ -1421,7 +1421,7 @@ public HandleJassType conditionfuncType;
 			registerAbilityUserDataHandleNatives(jassProgramVisitor, timerType, "Timer");
 			registerAbilityUserDataHandleNatives(jassProgramVisitor, abtimerType, "ABTimer");
 			registerAbilityUserDataHandleNatives(jassProgramVisitor, localstoreType, "LocalStore");
-			// TODO below is overwriting what already exists
+			// 待办：下面覆盖了已有内容
 			jassProgramVisitor.getJassNativeManager().createNative("GetLocalStoreLocationHandle",
 					new JassNative392_GetLocalStoreLocationHandle(locationType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("SetLocalStoreHandle",
@@ -1439,7 +1439,7 @@ public HandleJassType conditionfuncType;
 			jassProgramVisitor.getJassNativeManager().createNative("FlushChildAbilityUserData",
 					new JassNative385_FlushChildAbilityUserData());
 
-			// ===== local store =====
+			// ===== 本地存储 =====
 			jassProgramVisitor.getJassNativeManager().createNative("CreateLocalStore",
 					new JassNative384_CreateLocalStore(localstoreType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetLocalStoreString",
@@ -1478,9 +1478,9 @@ public HandleJassType conditionfuncType;
 
 			jassProgramVisitor.getJassNativeManager().createNative("GetTriggerLocalStore",
 					new JassNative368_GetTriggerLocalStore(localstoreType));
-			// ==== end of local store ====
+			// ==== 本地存储结束 ====
 
-			// Ability Builder Configuration
+			// 技能构建器配置
 			jassProgramVisitor.getJassNativeManager().createNative("CreateAbilityBuilderConfiguration",
 					new JassNative367_CreateAbilityBuilderConfiguration(abilitybuilderconfigurationType));
 
@@ -1543,7 +1543,7 @@ public HandleJassType conditionfuncType;
 
 			jassProgramVisitor.getJassNativeManager().createNative("AddABConfEndChannelAction",
 					new JassNative345_AddABConfEndChannelAction());
-			// ==== end section of generated code ===
+			// ==== 生成代码段结束 ===
 
 			jassProgramVisitor.getJassNativeManager().createNative("RegisterABConf",
 					new JassNative344_RegisterABConf(CommonEnvironment.this));
@@ -1660,7 +1660,7 @@ public HandleJassType conditionfuncType;
 
 			jassProgramVisitor.getJassNativeManager().createNative("SetAbilityCastRange",
 					new JassNative306_SetAbilityCastRange());
-			// projectile api
+			// 投射物 API
 			jassProgramVisitor.getJassNativeManager().createNative("CreateLocationTargetedCollisionProjectile",
 					new JassNative305_CreateLocationTargetedCollisionProjectil(projectileType, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateLocationTargetedProjectile",
@@ -1694,7 +1694,7 @@ public HandleJassType conditionfuncType;
 			projectileType.setConstructorNative(new HandleJassTypeConstructor("CreateJassProjectile"));
 			projectileType.setDestructorNative(new HandleJassTypeConstructor("SetProjectileDone"));
 
-			// buff api
+			// buff 接口
 			jassProgramVisitor.getJassNativeManager().createNative("AddUnitNonStackingDisplayBuff",
 					new JassNative290_AddUnitNonStackingDisplayBuff(CommonEnvironment.this));
 
@@ -1742,7 +1742,7 @@ public HandleJassType conditionfuncType;
 			jassProgramVisitor.getJassNativeManager().createNative("UnregisterABTimeOfDayEvent",
 					new JassNative272_UnregisterABTimeOfDayEvent(CommonEnvironment.this));
 
-			// AB floating text
+			// 技能构建器浮动文字
 			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagCentered",
 					new JassNative271_SetTextTagCentered());
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertTextTagConfigType",
@@ -1761,7 +1761,7 @@ public HandleJassType conditionfuncType;
 			jassProgramVisitor.getJassNativeManager().createNative("GetSimulationStepTime",
 					new JassNative265_GetSimulationStepTime());
 
-			// SLK and game objects
+			// SLK 与游戏对象
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertWorldEditorDataType",
 					new JassNative264_ConvertWorldEditorDataType(worldeditordatatypeType));
 			jassProgramVisitor.getJassNativeManager().createNative("GetGameObjectById",
@@ -1785,7 +1785,7 @@ public HandleJassType conditionfuncType;
 			jassProgramVisitor.getJassNativeManager().createNative("ParseTargetType",
 					new JassNative254_ParseTargetType(targettypeType));
 
-			// unit api
+			// 单位 API
 			jassProgramVisitor.getJassNativeManager().createNative("CheckUnitForAbilityEffectReaction",
 					new JassNative253_CheckUnitForAbilityEffectReaction(CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("CheckUnitForAbilityProjReaction",
@@ -1873,13 +1873,13 @@ public HandleJassType conditionfuncType;
 
 			jassProgramVisitor.getJassNativeManager().createNative("String2DamageType",
 					new JassNative214_String2DamageType(damagetypeType));
-			// unit group extensions
+			// 单位组扩展
 			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsInRangeOfUnit",
 					new JassNative213_GroupEnumUnitsInRangeOfUnit(tempRect, CommonEnvironment.this));
 			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsInRangeOfUnitCounted",
 					new JassNative212_GroupEnumUnitsInRangeOfUnitCounted(tempRect, CommonEnvironment.this));
 
-			// non stacking stat buffs
+			// 不叠加的属性 buff
 			jassProgramVisitor.getJassNativeManager().createNative("String2NonStackingStatBonusType",
 					new JassNative211_String2NonStackingStatBonusType(nonstackingstatbuffType));
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertNonStackingStatBonusType",
@@ -1897,7 +1897,7 @@ public HandleJassType conditionfuncType;
 			jassProgramVisitor.getJassNativeManager().createNative("GetNonStackingStatBonusType",
 					new JassNative204_GetNonStackingStatBonusType(nonstackingstatbufftypeType));
 
-			// state mod buffs
+			// 状态修改 buff
 			jassProgramVisitor.getJassNativeManager().createNative("String2StateModType",
 					new JassNative203_String2StateModType(statemodtypeType));
 			jassProgramVisitor.getJassNativeManager().createNative("ConvertStateModType",
@@ -1913,7 +1913,7 @@ public HandleJassType conditionfuncType;
 			jassProgramVisitor.getJassNativeManager().createNative("UpdateStateMod",
 					new JassNative197_UpdateStateMod());
 
-			// code api
+			// 代码 API
 			jassProgramVisitor.getJassNativeManager().createNative("StartThread",
 					new JassNative196_StartThread());
 			jassProgramVisitor.getJassNativeManager().createNative("StartAbilityBuilderThread",

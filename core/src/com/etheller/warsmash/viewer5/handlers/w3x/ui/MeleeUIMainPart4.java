@@ -246,15 +246,15 @@ public class MeleeUIMainPart4 {
 				"Neutral");
 
 		// =================================
-		// Load major UI components
+		// 加载主要界面组件
 		// =================================
-		// Console UI is the background with the racial theme
+		// 控制台界面是带种族主题的背景
 		this.outer.consoleUI = this.outer.rootFrame.createSimpleFrame("ConsoleUI", this.outer.rootFrame, 0);
 		this.outer.consoleUI.setSetAllPoints(true);
 
-		// Resource bar is a 3 part bar with Gold, Lumber, and Food.
-		// Its template does not specify where to put it, so we must
-		// put it in the "TOPRIGHT" corner.
+		// 资源条是含黄金、木材与人口的三段式条。
+		// 其模板没有指定摆放位置，所以我们必须
+		// 把它放在 "TOPRIGHT" 角。
 		this.outer.resourceBar = this.outer.rootFrame.createSimpleFrame("ResourceBarFrame", this.outer.consoleUI, 0);
 		this.outer.resourceBar.addSetPoint(new SetPoint(FramePoint.TOPRIGHT, this.outer.consoleUI, FramePoint.TOPRIGHT, 0, 0));
 		this.outer.resourceBarGoldText = (StringFrame) this.outer.rootFrame.getFrameByName("ResourceBarGoldText", 0);
@@ -344,10 +344,10 @@ public class MeleeUIMainPart4 {
 
 		// Create the Time Indicator (clock)
 		this.outer.timeIndicator = (SpriteFrame) this.outer.rootFrame.createFrame("TimeOfDayIndicator", this.outer.rootFrame, 0, 0);
-		this.outer.timeIndicator.setSequence(0); // play the stand
-		this.outer.timeIndicator.setAnimationSpeed(0.0f); // do not advance automatically
+		this.outer.timeIndicator.setSequence(0); // 播放站立动画
+		this.outer.timeIndicator.setAnimationSpeed(0.0f); // 不自动推进
 
-		// Create the unit portrait stuff
+		// 创建单位头像相关内容
 		this.outer.portrait = new Portrait(this.outer.war3MapViewer, this.outer.portraitScene);
 		this.outer.unitPortrait = (SimpleFrame) this.outer.rootFrame.createSimpleFrame("UnitPortrait", this.outer.consoleUI, 0);
 		final SimpleFrame unitPortraitModel = (SimpleFrame) this.outer.rootFrame.getFrameByName("UnitPortraitModel", 0);
@@ -367,7 +367,7 @@ public class MeleeUIMainPart4 {
 		this.outer.smashSimpleInfoPanel.setWidth(infoPanelUnitDetailWidth);
 		this.outer.smashSimpleInfoPanel.setHeight(infoPanelUnitDetailHeight);
 
-		// Create Simple Info Unit Detail
+		// 创建简易信息面板的单位详情
 		this.outer.simpleInfoPanelUnitDetail = (SimpleFrame) this.outer.rootFrame.createSimpleFrame("SimpleInfoPanelUnitDetail",
 				this.outer.smashSimpleInfoPanel, 0);
 		this.outer.simpleNameValue = (StringFrame) this.outer.rootFrame.getFrameByName("SimpleNameValue", 0);

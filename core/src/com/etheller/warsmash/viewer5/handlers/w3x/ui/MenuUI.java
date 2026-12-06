@@ -294,13 +294,10 @@ public class MenuUI {
 		return this.heightRatioCorrection;
 	}
 
-	/**
-	 * Called "main" because this was originally written in JASS so that maps could
-	 * override it, and I may convert it back to the JASS at some point.
-	 */
+	/** 之所以叫 main，是因为最初用 JASS 编写以便地图覆盖，之后可能再转回 JASS。 */
 	public void main() {
 		// =================================
-		// Load skins and templates
+		// 加载皮肤与模板
 		// =================================
 		this.rootFrame = new GameUI(this.dataSource, GameUI.loadSkin(this.dataSource, WarsmashConstants.GAME_VERSION),
 				this.uiViewport, this.uiScene, this.viewer, 0, WTS.DO_NOTHING);
@@ -341,7 +338,7 @@ public class MenuUI {
 			}
 		}
 
-		// Create main menu
+		// 创建主菜单
 		this.mainMenuFrame = this.rootFrame.createFrame("MainMenuFrame", this.rootFrame, 0, 0);
 
 		this.warcraftIIILogo = (SpriteFrame) this.rootFrame.getFrameByName("WarCraftIIILogo", 0);
@@ -426,10 +423,10 @@ public class MenuUI {
 						break;
 					}
 				}
-				// NOTE: this is a heavy reload to get the user skin, because MeleeUI loads it
-				// again so much later in the map load pipeline. It's probably possible to
-				// optimize that, so that the stuff we load here is passed downstream to MeleeUI
-				// and only loaded once.
+				// 注意：为取得用户皮肤，这里是一次很重的重载，因为 MeleeUI 在
+				// 地图加载流程里晚得多又加载了一次。大概可以
+				// 优化：把这里加载的内容向下传给 MeleeUI，
+				// 只加载一次。
 				final GameSkin userSkin = GameUI.loadSkin(map, skinKey);
 				campaignScreenModel = userSkin.getSkin().getField("LoadingMeleeBackground");
 			}
@@ -796,7 +793,7 @@ _s45e.run();
 
 	public boolean keyUp(final int keycode) {
 		if (keycode == Input.Keys.TAB) {
-			// accessibility tab focus ui
+			// 无障碍标签页焦点界面
 			final List<FocusableFrame> focusableFrames = this.rootFrame.getFocusableFrames();
 			final int indexOf = focusableFrames.indexOf(this.focusUIFrame) + 1;
 			for (int i = indexOf; i < focusableFrames.size(); i++) {
@@ -896,7 +893,7 @@ _s45e.run();
 		final int raceId = cursorId + 1;
 		final CRace race = WarsmashConstants.RACE_MANAGER.getRace(raceId);
 		if (race == null) {
-			return WarsmashConstants.RACE_MANAGER.getRace(1); // when in doubt, default to human
+			return WarsmashConstants.RACE_MANAGER.getRace(1); // 拿不准时默认用人类
 		}
 		return race;
 	}
@@ -930,8 +927,8 @@ _s45e.run();
 			final String[] semicolonMusics = musicField.split(";");
 			final List<String> musicPaths = new ArrayList<>();
 			for (String musicPath : semicolonMusics) {
-				// dumb support for comma as well as semicolon, I wonder if we can
-				// clean this up, simplify?
+				// 简单支持逗号与分号，不知能否改进
+				// 整理并简化此处？
 				if (this.musicSLK.get(musicPath) != null) {
 					musicPath = this.musicSLK.get(musicPath).getField("FileNames");
 				}

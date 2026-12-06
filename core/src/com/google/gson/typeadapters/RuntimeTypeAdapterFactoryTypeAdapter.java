@@ -62,7 +62,7 @@ public class RuntimeTypeAdapterFactoryTypeAdapter<T, R> extends TypeAdapter<R> {
               + " because it does not define a field named " + typeFieldName);
         }
         String label = labelJsonElement.getAsString();
-        @SuppressWarnings("unchecked") // registration requires that subtype extends T
+        @SuppressWarnings("unchecked") // 注册要求子类型继承 T
         TypeAdapter<R> delegate = (TypeAdapter<R>) labelToDelegate.get(label);
         if (delegate == null) {
           throw new JsonParseException("cannot deserialize " + baseType + " subtype named "
@@ -74,7 +74,7 @@ public class RuntimeTypeAdapterFactoryTypeAdapter<T, R> extends TypeAdapter<R> {
       @Override public void write(JsonWriter out, R value) throws IOException {
         Class<?> srcType = value.getClass();
         String label = subtypeToLabel.get(srcType);
-        @SuppressWarnings("unchecked") // registration requires that subtype extends T
+        @SuppressWarnings("unchecked") // 注册要求子类型继承 T
         TypeAdapter<R> delegate = (TypeAdapter<R>) subtypeToDelegate.get(srcType);
         if (delegate == null) {
           throw new JsonParseException("cannot serialize " + srcType.getName()

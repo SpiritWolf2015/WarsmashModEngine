@@ -112,7 +112,7 @@ public class MdlxGeosetAnimation extends MdlxAnimatedObject {
 			}
 		}
 
-		if (this.geosetId != -1) { // TODO Retera added -1 check here, why wasn't it there before in JS???
+		if (this.geosetId != -1) { // 待办：Retera 在这里加了 -1 检查，为什么之前的 JS 里没有？？？
 			stream.writeAttrib(MdlUtils.TOKEN_GEOSETID, this.geosetId);
 		}
 

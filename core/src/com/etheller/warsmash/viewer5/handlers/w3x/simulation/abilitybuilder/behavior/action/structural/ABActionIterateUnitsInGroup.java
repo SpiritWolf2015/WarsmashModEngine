@@ -121,7 +121,7 @@ public class ABActionIterateUnitsInGroup implements ABAction {
 			jassTextGenerator.println(sb.toString());
 		}
 		else {
-			// else use ForGroup
+			// 否则使用 ForGroup
 			final List<JassTextGeneratorStmt> modifiedActionList = new ArrayList<>(this.iterationActions);
 			modifiedActionList.add(0, new ABActionIterateUnitsInGroupAnon201(ABActionIterateUnitsInGroup.this));
 			final String iterationActionsName = jassTextGenerator.createAnonymousFunction(modifiedActionList,

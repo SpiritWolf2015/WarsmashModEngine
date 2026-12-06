@@ -116,11 +116,11 @@ public abstract class RawOpenGLTextureResource extends Texture {
 		for (int y = 0; y < imageHeight; y++) {
 			for (int x = 0; x < imageWidth; x++) {
 				final int pixel = pixels[(y * imageWidth) + x];
-				buffer.put((byte) ((pixel >> 16) & 0xFF)); // Red component
-				buffer.put((byte) ((pixel >> 8) & 0xFF)); // Green component
-				buffer.put((byte) (pixel & 0xFF)); // Blue component
-				buffer.put((byte) ((pixel >> 24) & 0xFF)); // Alpha component.
-				// Only for RGBA
+				buffer.put((byte) ((pixel >> 16) & 0xFF)); // 红色分量
+				buffer.put((byte) ((pixel >> 8) & 0xFF)); // 绿色分量
+				buffer.put((byte) (pixel & 0xFF)); // 蓝色分量
+				buffer.put((byte) ((pixel >> 24) & 0xFF)); // 透明度分量。
+				// 仅适用于 RGBA
 			}
 		}
 

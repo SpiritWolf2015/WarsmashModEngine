@@ -96,7 +96,7 @@ public class CliffMesh {
 		this.gl.glDrawElementsInstanced(GL20.GL_TRIANGLES, this.indices, GL30.GL_UNSIGNED_SHORT, 0,
 				this.renderJobs.remaining() / 4);
 
-		this.gl.glVertexAttribDivisor(offsetAttributeLocation, 0); // ToDo use vao
+		this.gl.glVertexAttribDivisor(offsetAttributeLocation, 0); // 待办：使用 vao
 
 		this.renderJobs.clear();
 	}

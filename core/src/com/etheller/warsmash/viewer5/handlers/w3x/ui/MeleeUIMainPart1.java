@@ -360,7 +360,7 @@ public class MeleeUIMainPart1 {
 			this.outer.tooltipResourceFrames[i].addSetPoint(new SetPoint(FramePoint.TOPLEFT, this.outer.tooltipText,
 					FramePoint.BOTTOMLEFT, GameUI.convertX(this.outer.uiViewport, 0.004f + (0.032f * i)),
 					GameUI.convertY(this.outer.uiViewport, -0.001f)));
-			// have we really no better API than the below???
+			// 难道真的没有比下面更好的 API 了吗？？？
 			((AbstractUIFrame) this.outer.tooltipFrame).add(this.outer.tooltipResourceFrames[i]);
 			this.outer.rootFrame.remove(this.outer.tooltipResourceFrames[i]);
 		}

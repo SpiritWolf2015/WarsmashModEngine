@@ -11,7 +11,7 @@ public abstract class GenericGroup {
 	public abstract void render(MdxComplexInstance instance, Matrix4 mvp);
 
 	public GenericGroup() {
-		this.objects = new ArrayList<>(); // TODO IntArrayList
+		this.objects = new ArrayList<>(); // 待办：IntArrayList
 	}
 
 }

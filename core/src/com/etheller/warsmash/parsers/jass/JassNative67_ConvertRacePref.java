@@ -268,7 +268,7 @@ public class JassNative67_ConvertRacePref implements JassFunction {
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					CRacePreference racePreference = WarsmashConstants.RACE_MANAGER.getRacePreference(i);
 					if (racePreference == null) {
-						racePreference = new CRacePreference(i); // Give them a placeholder!
+						racePreference = new CRacePreference(i); // 给它们一个占位值！
 					}
 					return new HandleJassValue(racepreferenceType, racePreference);
 

@@ -78,11 +78,11 @@ this.outer = outer;
 		private Quaternion quatHeap;
 		private Quaternion quatHeap2;
 
-		// An orbit camera setup example.
-		// Left mouse button controls the orbit itself.
-		// The right mouse button allows to move the camera and the point it's looking
-		// at on the XY plane.
-		// Scrolling zooms in and out.
+		// 环绕相机配置示例。
+		// 鼠标左键控制环绕本身。
+		// 鼠标右键用于移动相机及其注视点
+		// 位于 XY 平面上。
+		// 滚轮用于缩放。
 		 void setupCamera(final Scene scene) {
 			this.canvas = scene.viewer.canvas;
 			this.camera = scene.camera;
@@ -106,8 +106,8 @@ this.outer = outer;
 		}
 
 		 void updateCamera() {
-			// Limit the vertical angle so it doesn't flip.
-			// Since the camera uses a quaternion, flips don't matter to it, but this feels
+			// 限制垂直角度以避免翻转。
+			// 相机使用四元数，翻转对其无影响，但这样处理更稳妥
 			// better.
 			this.verticalAngle = (float) Math.min(Math.max(0.01, this.verticalAngle), Math.PI - 0.01);
 

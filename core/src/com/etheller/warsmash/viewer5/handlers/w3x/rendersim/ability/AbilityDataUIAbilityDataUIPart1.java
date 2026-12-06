@@ -174,8 +174,8 @@ public class AbilityDataUIAbilityDataUIPart1 {
 					.asList(abilityTypeData.getFieldAsString(EFFECT_ART, 0).split(","));
 			for (int i = 0; i < effectArtPaths.size(); i++) {
 				final String modelPath = effectArtPaths.get(i);
-				// TODO so if this.outer is used with buffs or whatever, it would break because of
-				// using ability meta on buff meta, just bad in a lot of ways
+				// 待办：如果 this.outer 用于 buff 之类，就会因为
+				// 在 buff 元数据上使用技能元数据，很多地方都不妥
 				final String effectAttach = abilityTypeData.readSLKTag("Effectattach");
 				final List<String> attachmentPoints = ((effectAttach == null) || effectAttach.isEmpty())
 						? Collections.emptyList()

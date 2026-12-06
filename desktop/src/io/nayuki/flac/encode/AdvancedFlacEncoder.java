@@ -38,7 +38,7 @@ public final class AdvancedFlacEncoder {
 	public AdvancedFlacEncoder(StreamInfo info, int[][] samples, int baseSize, int[] sizeMultiples, SearchOptions opts, BitOutputStream out) throws IOException {
 		int numSamples = samples[0].length;
 		
-		// Calculate compressed sizes for many block positions and sizes
+		// 为许多块位置与大小计算压缩后大小
 		@SuppressWarnings("unchecked")
 		SizeEstimate<FrameEncoder>[][] encoderInfo = new SizeEstimate[sizeMultiples.length][(numSamples + baseSize - 1) / baseSize];
 		long startTime = System.currentTimeMillis();
@@ -56,12 +56,12 @@ public final class AdvancedFlacEncoder {
 		}
 		LOGGER.error("");
 		
-		// Initialize arrays to prepare for dynamic programming
+		// 初始化数组以准备动态规划
 		FrameEncoder[] bestEncoders = new FrameEncoder[encoderInfo[0].length];
 		long[] bestSizes = new long[bestEncoders.length];
 		Arrays.fill(bestSizes, Long.MAX_VALUE);
 		
-		// Use dynamic programming to calculate optimum block size switching
+		// 用动态规划计算最优块大小切换
 		for (int i = 0; i < encoderInfo.length; i++) {
 			for (int j = bestSizes.length - 1; j >= 0; j--) {
 				long size = encoderInfo[i][j].sizeEstimate;
@@ -74,7 +74,7 @@ public final class AdvancedFlacEncoder {
 			}
 		}
 		
-		// Do the actual encoding and writing
+		// 执行实际的编码与写出
 		info.minBlockSize = 0;
 		info.maxBlockSize = 0;
 		info.minFrameSize = 0;
@@ -105,7 +105,7 @@ public final class AdvancedFlacEncoder {
 	}
 	
 	
-	// Returns the subrange array[ : ][off : off + len] upcasted to long.
+	// 返回按 long 提升后的子区间 array[ : ][off : off + len]。
 	private static long[][] getRange(int[][] array, int off, int len) {
 		long[][] result = new long[array.length][len];
 		for (int i = 0; i < array.length; i++) {

@@ -3,12 +3,7 @@ package com.etheller.warsmash.viewer5.handlers.w3x.simulation;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * We think in the original WC3 sourcecode, these are probably referred to as
- * "Unit Types", but the community turn of phrase "Unit Type" has come to refer
- * to what WC3 sourcecode calls "Unit Class", hence this is now named "Unit
- * Classification" instead of "Unit Type" or "Unit Class" to disambiguate. This
- * is consistent with the World Editor naming: "Stats - Unit Classification".
+/** 我们认为在 WC3 原始源码里这些大概叫 "Unit Types"，但社区习惯用语 "Unit Type" 指的是 WC3 源码所称的 "Unit Class"，因此这里改名为 "Unit Classification" 而非 "Unit Type" 或 "Unit Class" 以消除歧义。这与地图编辑器命名一致："Stats - Unit Classification"。
  */
 public enum CUnitClassification {
 	GIANT("giant", "GiantClass"),

@@ -24,7 +24,7 @@ public class TypeCastToStructJassValueVisitor implements JassValueVisitor<JassVa
 
 	@Override
 	public JassValue accept(final IntegerJassValue value) {
-		// NOTE: in the future, maybe structs are convertible to int here
+		// 注意：将来此处也许支持把结构体转换为整型
 		return this.destinationType.getNullValue();
 	}
 

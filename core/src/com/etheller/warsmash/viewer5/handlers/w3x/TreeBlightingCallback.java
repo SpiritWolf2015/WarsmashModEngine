@@ -17,7 +17,7 @@ public final class TreeBlightingCallback implements CDestructableEnumFunction {
 	public boolean call(final CDestructable destructable) {
 		final boolean checkIsOnBlight = destructable.checkIsOnBlight(this.simulation);
 		if (checkIsOnBlight) {
-			// no mechanic to unblight so this is intentionally one-way
+			// 没有去除荒芜化的机制，所以这是有意的单向操作
 			destructable.setBlighted(true);
 		}
 		return false;

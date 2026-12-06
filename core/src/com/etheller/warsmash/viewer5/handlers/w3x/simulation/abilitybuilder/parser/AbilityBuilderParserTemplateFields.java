@@ -9,13 +9,13 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.pars
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.parser.template.StatBuffFromDataField;
 
 public class AbilityBuilderParserTemplateFields {
-	//Template only
+	// 仅模板
 	private AbilityBuilderTemplateType templateType;
-	//Aura template
+	// 光环模板
 	private List<ABAction> addToAuraActions;
 	private List<ABAction> updateAuraLevelActions;
 	private List<ABAction> removeFromAuraActions;
-	//Simple Aura Template
+	// 简单光环模板
 	private Map<Integer,List<War3ID>> abilityIdsToAddPerLevel;
 	private List<War3ID> levellingAbilityIdsToAdd;
 	//StatList

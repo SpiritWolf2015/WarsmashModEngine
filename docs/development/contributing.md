@@ -25,7 +25,7 @@ status: complete
 
 1. 从 `main` 创建分支
 2. 改动代码与对应文档（**docs-as-code**：文档与代码同 PR 更新）
-3. 按 [代码风格](code-style.md) 检查格式、编码基线、注释语言、H1/H2/H3 结构、2000/200 有效行与版权头，并按 [架构设计原则](architecture-principles.md) 的检查表逐条自查 SRP/OCP/LSP/DIP/ISP/LoD/CARP；design.md 需写明「架构原则合规」声明，偏离原则时写明理由。新增源码目录需登记到 `check_comment_language.py` 的受管清单
+3. 按 [代码风格](code-style.md) 检查格式、编码基线、注释语言（全量手写源码）、H1/H2/H3 结构、2000/200 有效行与版权头，并按 [架构设计原则](architecture-principles.md) 的检查表逐条自查 SRP/OCP/LSP/DIP/ISP/LoD/CARP；design.md 需写明「架构原则合规」声明，偏离原则时写明理由
 4. 运行 `python tools/check_all.py` 通过全部静态校验：ini 配置、协议定义、文档链接、版权头、`.proto` 定义与引用、编码基线、检查脚本约定、**注释语言**、提交信息、OpenSpec 制品、**Java 热更形态**、**Java 源规模**。后两项为全量硬门禁，扫描全部手写 Java 源码（`build/generated-src` 与带生成器头的生成源码排除），无 allowlist、不按增量抽样。检查逐项打印 `[PASS]` / `[FAIL]` / `[SKIP]`，任一 FAIL 即非零退出；无 `.proto`、无提交 base、无 OpenSpec CLI 时对应检查打印 `[SKIP]` 而不阻断
 5. 运行 `openspec validate --all --strict --no-interactive` 严格校验制品格式
 6. 运行 `./gradlew build` 验证编译

@@ -6,12 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
-/**
- * A structure that holds mapped data from INI and SLK files.
- *
- * In the case of SLK files, the first row is expected to hold the names of the
- * columns.
- */
+/** 保存从 INI 与 SLK 文件映射出的数据的结构。对 SLK 文件，预期第一行是列名。 */
 public class MappedData implements Iterable<Map.Entry<String, MappedDataRow>> {
 	private final Map<String, MappedDataRow> map = new HashMap<>();
 
@@ -25,11 +20,7 @@ public class MappedData implements Iterable<Map.Entry<String, MappedDataRow>> {
 		}
 	}
 
-	/**
-	 * Load data from an SLK file or an INI file.
-	 *
-	 * Note that this may override previous properties!
-	 */
+	/** 从 SLK 或 INI 文件加载数据。注意这可能覆盖已有属性！ */
 	public void load(final String buffer) {
 		if (buffer.startsWith("ID;")) {
 			final SlkFile file = new SlkFile(buffer);
@@ -61,7 +52,7 @@ public class MappedData implements Iterable<Map.Entry<String, MappedDataRow>> {
 							final Object headerObj = header.get(j);
 							String key = headerObj == null ? null : headerObj.toString();
 
-							// UnitBalance.slk doesn't define the name of one row.
+							// UnitBalance.slk 没有定义其中一行的名称。
 							if (key == null) {
 								key = "column" + j;
 							}

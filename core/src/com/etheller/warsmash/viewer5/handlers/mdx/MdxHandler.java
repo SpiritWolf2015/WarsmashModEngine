@@ -42,10 +42,10 @@ public class MdxHandler extends ModelHandler {
 		// Shaders.simple = viewer.webGL.createShaderProgram(MdxShaders.vsSimple,
 		// MdxShaders.fsSimple);
 		this.shaders.hd = viewer.webGL.createShaderProgram(MdxShaders.vsHd, MdxShaders.fsHd());
-		// TODO HD reforged
+		// 待办：高清重制版
 
-		// If a shader failed to compile, don't allow the handler to be registered, and
-		// send an error instead.
+		// 若着色器编译失败，则不允许注册该处理器，
+		// 并改为发出错误。
 		return this.shaders.complex.isCompiled() && this.shaders.extended.isCompiled()
 				&& this.shaders.particles.isCompiled()
 		/* && Shaders.simple.isCompiled() && Shaders.hd.isCompiled() */;

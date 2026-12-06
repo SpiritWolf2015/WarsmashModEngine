@@ -360,7 +360,7 @@ import net.warsmash.parsers.jass.SmashJassParser;
 			final HandleJassType frameHandleType = globals.registerHandleType("framehandle");
 			final HandleJassType minimapiconType = globals.registerHandleType("minimapicon");
 
-			// Warsmash Ability API
+			// Warsmash 技能 API
 			final HandleJassType abilitytypeType = globals.registerHandleType("abilitytype");
 			final HandleJassType orderbuttonType = globals.registerHandleType("orderbutton");
 			final HandleJassType orderbuttontypeType = globals.registerHandleType("orderbuttontype");
@@ -368,7 +368,7 @@ import net.warsmash.parsers.jass.SmashJassParser;
 			final HandleJassType behaviorexprType = globals.registerHandleType("behaviorexpr");
 			final HandleJassType iconuiType = globals.registerHandleType("iconui");
 
-			// Warsmash Ability API 2 "Ability Builder ported to Jass"
+			// Warsmash 技能 API 2：移植到 Jass 的技能构建器
 			final HandleJassType abilitytypeleveldataType = globals.registerHandleType("abilitytypeleveldata");
 			final HandleJassType targettypeType = globals.registerHandleType("targettype");
 			final HandleJassType targettypesType = globals.registerHandleType("targettypes");
@@ -392,7 +392,7 @@ import net.warsmash.parsers.jass.SmashJassParser;
 			final HandleJassType resourcetypeType = globals.registerHandleType("resourcetype");
 			final HandleJassType intexprType = globals.registerHandleType("intexpr");
 
-			// Warsmash Ability API 3
+			// Warsmash 技能 API 3
 			final HandleJassType handlelistType = globals.registerHandleType("handlelist");
 			final HandleJassType behaviorcategoryType = globals.registerHandleType("behaviorcategory");
 			final HandleJassType abilitycategoryType = globals.registerHandleType("abilitycategory");

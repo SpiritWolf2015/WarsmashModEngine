@@ -265,7 +265,7 @@ public class JassNative644_EnableWeatherEffect implements JassFunction {
 
 						final Rectangle where = nullable(arguments, 0, ObjectJassValueVisitor.getInstance());
 						final boolean enable = arguments.get(1).visit(BooleanJassValueVisitor.getInstance());
-						// TODO NYI
+						// 待办：尚未实现
 						return null;
 
 	}

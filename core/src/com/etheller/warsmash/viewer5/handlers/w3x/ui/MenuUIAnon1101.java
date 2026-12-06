@@ -222,7 +222,7 @@ public class MenuUIAnon1101 implements BattleNetUIActionListener {
 							this.outer.dialog.showError("NETERROR_NOPASSWORD", null);
 						}
 						else if (username.length() < 3) {
-							// TODO checks like this should be server side!!!
+							// 待办：这类检查应放到服务端！！！
 							this.outer.dialog.showError("NETERROR_USERNAMETOOSHORT", null);
 						}
 						else if (password.length() < 3) {

@@ -8,13 +8,7 @@ import java.awt.image.BufferedImage;
 
 public class ImageUtils {
 
-	/**
-	 * Takes an images as input and generates an array containing this image and all
-	 * possible mipmaps
-	 *
-	 * @param input
-	 * @return
-	 */
+	/** 以一张图像为输入，生成包含该图像及全部可能 mipmap 的数组。@param input 为输入图像，@return 返回结果数组 */
 	public static BufferedImage[] generateMipMaps(final BufferedImage input) {
 		int num = 0;
 		int curWidth = input.getWidth();
@@ -42,16 +36,7 @@ public class ImageUtils {
 		return result;
 	}
 
-	/**
-	 * Scales an Image
-	 *
-	 * @param img
-	 * @param targetWidth
-	 * @param targetHeight
-	 * @param hint          Rendering Hint
-	 * @param higherQuality
-	 * @return
-	 */
+	/** 缩放 Image。@param img 为图像，@param targetWidth 为目标宽度，@param targetHeight 为目标高度，@param hint 为渲染提示，@param higherQuality 为是否高质量，@return 返回结果 */
 	public static BufferedImage getScaledInstance(final BufferedImage img, final int targetWidth,
 			final int targetHeight, final Object hint, final boolean higherQuality) {
 		final int type = img.getTransparency() == 1 ? 1 : 2;
@@ -89,8 +74,8 @@ public class ImageUtils {
 				g2.dispose();
 			}
 			else {
-				// Necessary because otherwise Bilinear resize would couse transparent pixel to
-				// change color
+				// 必须如此，否则双线性缩放会使透明像素
+				// 改变颜色
 				tmp = resizeWorkAround(ret, w, h, hint);
 			}
 

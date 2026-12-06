@@ -17,12 +17,12 @@ public class Doodad {
 	private final float[] location = new float[3];
 	private float angle;
 	private final float[] scale = { 1f, 1f, 1f };
-	private short flags; // short to store unsigned byte, java problem
-	private short life; // short to store unsigned byte, java problem
-	private long itemTable = -1; // long to store unsigned int32, java problem
+	private short flags; // 用 short 存储无符号字节，属于 Java 的限制
+	private short life; // 用 short 存储无符号字节，属于 Java 的限制
+	private long itemTable = -1; // 用 long 存储无符号 int32，属于 Java 的限制
 	private final List<RandomItemSet> itemSets = new ArrayList<>();
 	private int editorId;
-	private final short[] u1 = new short[8]; // short to store unsigned byte, java problem
+	private final short[] u1 = new short[8]; // 用 short 存储无符号字节，属于 Java 的限制
 
 	public void load(final LittleEndianDataInputStream stream, final int version, final War3MapW3i mapInformation)
 			throws IOException {

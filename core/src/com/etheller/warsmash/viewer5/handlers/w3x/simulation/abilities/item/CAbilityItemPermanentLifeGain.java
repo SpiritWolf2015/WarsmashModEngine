@@ -49,7 +49,7 @@ public class CAbilityItemPermanentLifeGain extends CAbilitySpellBase {
 
 	@Override
 	public boolean doEffect(final CSimulation simulation, final CUnit unit, final AbilityTarget target) {
-		return false; // handled in "checkBeforeQueue"
+		return false; // 在 checkBeforeQueue 中处理
 	}
 
 	@Override

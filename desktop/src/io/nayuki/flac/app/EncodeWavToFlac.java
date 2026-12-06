@@ -58,7 +58,7 @@ public final class EncodeWavToFlac {
 
 	
 	public static void main(String[] args) throws IOException {
-		// Handle command line arguments
+		// 处理命令行参数
 		if (args.length != 2) {
 			LOGGER.error("Usage: java EncodeWavToFlac InFile.wav OutFile.flac");
 			System.exit(1);
@@ -67,19 +67,19 @@ public final class EncodeWavToFlac {
 		File inFile  = new File(args[0]);
 		File outFile = new File(args[1]);
 		
-		// Read WAV file headers and audio sample data
+		// 读取 WAV 文件头与音频采样数据
 		int[][] samples;
 		int sampleRate;
 		int sampleDepth;
 		try (InputStream in = new BufferedInputStream(new FileInputStream(inFile))) {
-			// Parse and check WAV header
+			// 解析并校验 WAV 头
 			if (!readString(in, 4).equals("RIFF"))
 				throw new DataFormatException("Invalid RIFF file header");
-			readLittleUint(in, 4);  // Remaining data length
+			readLittleUint(in, 4);  // 剩余数据长度
 			if (!readString(in, 4).equals("WAVE"))
 				throw new DataFormatException("Invalid WAV file header");
 			
-			// Handle the format chunk
+			// 处理 format 块
 			if (!readString(in, 4).equals("fmt "))
 				throw new DataFormatException("Unrecognized WAV file chunk");
 			if (readLittleUint(in, 4) != 16)
@@ -103,7 +103,7 @@ public final class EncodeWavToFlac {
 			if (bytesPerSample * numChannels * sampleRate != byteRate)
 				throw new RuntimeException("Invalid byte rate value");
 			
-			// Handle the data chunk
+			// 处理 data 块
 			if (!readString(in, 4).equals("data"))
 				throw new DataFormatException("Unrecognized WAV file chunk");
 			int sampleDataLen = readLittleUint(in, 4);
@@ -121,17 +121,17 @@ public final class EncodeWavToFlac {
 					samples[ch][i] = val;
 				}
 			}
-			// Note: There might be chunks after "data", but they can be ignored
+			// 注意："data" 之后可能还有其它块，可忽略
 		}
 		
-		// Open output file and encode samples to FLAC
+		// 打开输出文件并把采样编码为 FLAC
 		try (RandomAccessFile raf = new RandomAccessFile(outFile, "rw")) {
-			raf.setLength(0);  // Truncate an existing file
+			raf.setLength(0);  // 截断已存在的文件
 			BitOutputStream out = new BitOutputStream(
 				new BufferedOutputStream(new RandomAccessFileOutputStream(raf)));
 			out.writeInt(32, 0x664C6143);
 			
-			// Populate and write the stream info structure
+			// 填充并写出流信息结构
 			StreamInfo info = new StreamInfo();
 			info.sampleRate = sampleRate;
 			info.numChannels = samples.length;
@@ -140,12 +140,12 @@ public final class EncodeWavToFlac {
 			info.md5Hash = StreamInfo.getMd5Hash(samples, sampleDepth);
 			info.write(true, out);
 			
-			// Encode all frames
+			// 编码全部帧
 			new FlacEncoder(info, samples, 4096, SearchOptions.SUBSET_BEST, out);
 			out.flush();
 			
-			// Rewrite the stream info metadata block, which is
-			// located at a fixed offset in the file by definition
+			// 重写流信息元数据块，按定义它
+			// 位于文件中的固定偏移处
 			raf.seek(4);
 			info.write(true, out);
 			out.flush();
@@ -153,7 +153,7 @@ public final class EncodeWavToFlac {
 	}
 	
 	
-	// Reads len bytes from the given stream and interprets them as a UTF-8 string.
+	// 从给定流读取 len 字节并按 UTF-8 字符串解释。
 	private static String readString(InputStream in, int len) throws IOException {
 		byte[] temp = new byte[len];
 		for (int i = 0; i < temp.length; i++) {
@@ -167,7 +167,7 @@ public final class EncodeWavToFlac {
 	
 	
 	// Reads n bytes (0 <= n <= 4) from the given stream, interpreting
-	// them as an unsigned integer encoded in little endian.
+	// 按小端编码的无符号整数解释它们。
 	private static int readLittleUint(InputStream in, int n) throws IOException {
 		int result = 0;
 		for (int i = 0; i < n; i++) {

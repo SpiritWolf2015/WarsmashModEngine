@@ -86,7 +86,7 @@ public class LocalDataFiles implements Closeable {
 		fileEntry.dataFile = dataFile;
 		fileEntry.fileOffset = fileOffset;
 
-		// key is in reversed byte order
+		// 键采用反序字节序
 		final byte[] key = new byte[16];
 		int keyPos = fileHeader.position() + key.length;
 		fileHeader.position(keyPos);
@@ -101,7 +101,7 @@ public class LocalDataFiles implements Closeable {
 		fileEntry.size = Integer.toUnsignedLong(fileHeader.getInt());
 		fileEntry.flags = fileHeader.getShort();
 
-		// TODO actually check these
+		// 待办：真正校验这些
 		final int ChecksumA = fileHeader.getInt();
 		final int ChecksumB = fileHeader.getInt();
 
@@ -157,7 +157,7 @@ public class LocalDataFiles implements Closeable {
 			if (flags != 0xF) {
 				throw new MalformedCASCStructureException("unknown BLTE flags");
 			}
-			// BE24 read
+			// 读取 24 位大端数据
 			blteHeaderBody.reset();
 			blteHeaderBody.put((byte) 0);
 			blteHeaderBody.reset();
@@ -196,7 +196,7 @@ public class LocalDataFiles implements Closeable {
 			chunk.compressedSize = blteLimit - currentOffset;
 			chunk.decompressedOffset = 0;
 
-			// unknown values, needs experimentation
+			// 未知取值，需要试验
 			chunk.decompressedSize = chunk.compressedSize;
 			chunk.checksumHash = null;
 			chunks[0] = chunk;

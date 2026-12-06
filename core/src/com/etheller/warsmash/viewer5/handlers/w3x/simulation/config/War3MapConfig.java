@@ -29,8 +29,8 @@ public class War3MapConfig implements CPlayerAPI {
 	private CGameType gameTypeSelected;
 
 	public War3MapConfig(final int maxPlayers) {
-		// TODO should this be WarsmashConstants.MAX_PLAYERS instead of local
-		// constructor arg?
+		// 待办：这里该用 WarsmashConstants.MAX_PLAYERS 而不是局部
+		// 构造器参数？
 		this.startLocations = new War3MapConfigStartLoc[maxPlayers];
 		this.players = new CBasePlayer[maxPlayers];
 		for (int i = 0; i < maxPlayers; i++) {

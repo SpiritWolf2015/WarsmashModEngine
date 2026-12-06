@@ -27,28 +27,27 @@ import java.util.Arrays;
 import java.util.Objects;
 
 
-/**
- * A basic implementation of most functionality required by FlacLowLevelInpuut.
+/** FlacLowLevelInpuut 所需大部分功能的基础实现。
  */
 public abstract class AbstractFlacLowLevelInput implements FlacLowLevelInput {
 	
 	/*---- Fields ----*/
 	
-	// Data from the underlying stream is first stored into this byte buffer before further processing.
+	// 底层流的数据先存入该字节缓冲区，再作进一步处理。
 	private long byteBufferStartPos;
 	private byte[] byteBuffer;
 	private int byteBufferLen;
 	private int byteBufferIndex;
 	
-	// The buffer of next bits to return to a reader. Note that byteBufferIndex is incremented when byte
-	// values are put into the bit buffer, but they might not have been consumed by the ultimate reader yet.
+	// 待返回给读取者的下一批位的缓冲区。注意把字节值放入位缓冲区时 byteBufferIndex 会递增，
+	// 但最终读取者可能尚未消耗它们。
 	private long bitBuffer;  // Only the bottom bitBufferLen bits are valid; the top bits are garbage.
-	private int bitBufferLen;  // Always in the range [0, 64].
+	private int bitBufferLen;  // 始终在 [0, 64] 范围内。
 	
-	// Current state of the CRC calculations.
-	private int crc8;  // Always a uint8 value.
-	private int crc16;  // Always a uint16 value.
-	private int crcStartIndex;  // In the range [0, byteBufferLen], unless byteBufferLen = -1.
+	// CRC 计算的当前状态。
+	private int crc8;  // 始终为 uint8 值。
+	private int crc16;  // 始终为 uint16 值。
+	private int crcStartIndex;  // 范围 [0, byteBufferLen]，除非 byteBufferLen = -1。
 	
 	
 	
@@ -63,7 +62,7 @@ public abstract class AbstractFlacLowLevelInput implements FlacLowLevelInput {
 	
 	/*---- Methods ----*/
 	
-	/*-- Stream position --*/
+	/* -- 流位置 -- */
 	
 	public long getPosition() {
 		return byteBufferStartPos + byteBufferIndex - (bitBufferLen + 7) / 8;
@@ -76,26 +75,26 @@ public abstract class AbstractFlacLowLevelInput implements FlacLowLevelInput {
 	
 	
 	// When a subclass handles seekTo() and didn't throw UnsupportedOperationException,
-	// it must call this method to flush the buffers of upcoming data.
+	// 它必须调用此方法来清空即将到来的数据缓冲区。
 	protected void positionChanged(long pos) {
 		byteBufferStartPos = pos;
-		Arrays.fill(byteBuffer, (byte)0);  // Defensive clearing, should have no visible effect outside of debugging
+		Arrays.fill(byteBuffer, (byte)0);  // 防御性清理，除调试外不应有可见影响
 		byteBufferLen = 0;
 		byteBufferIndex = 0;
-		bitBuffer = 0;  // Defensive clearing, should have no visible effect outside of debugging
+		bitBuffer = 0;  // 防御性清理，除调试外不应有可见影响
 		bitBufferLen = 0;
 		resetCrcs();
 	}
 	
 	
-	// Either returns silently or throws an exception.
+	// 要么静默返回，要么抛出异常。
 	private void checkByteAligned() {
 		if (bitBufferLen % 8 != 0)
 			throw new IllegalStateException("Not at a byte boundary");
 	}
 	
 	
-	/*-- Reading bitwise integers --*/
+	/* -- 按位读取整数 -- */
 	
 	public int readUint(int n) throws IOException {
 		if (n < 0 || n > 32)
@@ -142,7 +141,7 @@ public abstract class AbstractFlacLowLevelInput implements FlacLowLevelInput {
 						break;
 				}
 				for (int i = 0; i < RICE_DECODING_CHUNK; i++, start++) {
-					// Fast decoder
+					// 快速解码器
 					int extractedBits = (int)(bitBuffer >>> (bitBufferLen - RICE_DECODING_TABLE_BITS)) & RICE_DECODING_TABLE_MASK;
 					int consumed = consumeTable[extractedBits];
 					if (consumed == 0)
@@ -152,31 +151,31 @@ public abstract class AbstractFlacLowLevelInput implements FlacLowLevelInput {
 				}
 			}
 			
-			// Slow decoder
+			// 慢速解码器
 			if (start >= end)
 				break;
 			long val = 0;
 			while (readUint(1) == 0) {
 				if (val >= unaryLimit) {
-					// At this point, the final decoded value would be so large that the result of the
+					// 此时最终解码值会大到使
 					// downstream restoreLpc() calculation would not fit in the output sample's bit depth -
-					// hence why we stop early and throw an exception. However, this check is conservative
-					// and doesn't catch all the cases where the post-LPC result wouldn't fit.
+					// 结果溢出，因此我们提前终止并抛异常。不过该检查是保守的，
+					// 并不能覆盖所有 LPC 后结果放不下的情形。
 					throw new DataFormatException("Residual value too large");
 				}
 				val++;
 			}
-			val = (val << param) | readUint(param);  // Note: Long masking unnecessary because param <= 31
-			assert (val >>> 53) == 0;  // Must fit a uint53 by design due to unaryLimit
-			val = (val >>> 1) ^ -(val & 1);  // Transform uint53 to int53 according to Rice coding of signed numbers
-			assert (val >> 52) == 0 || (val >> 52) == -1;  // Must fit a signed int53 by design
+			val = (val << param) | readUint(param);  // 注意：因参数不超过 31，无需长整型掩码
+			assert (val >>> 53) == 0;  // 按 unaryLimit 的设计必须能放入 uint53
+			val = (val >>> 1) ^ -(val & 1);  // 按有符号数的 Rice 编码把 uint53 转换为 int53
+			assert (val >> 52) == 0 || (val >> 52) == -1;  // 按设计必须能放入有符号 int53
 			result[start] = val;
 			start++;
 		}
 	}
 	
 	
-	// Appends at least 8 bits to the bit buffer, or throws EOFException.
+	// 向位缓冲区追加至少 8 位，否则抛 EOFException。
 	private void fillBitBuffer() throws IOException {
 		int i = byteBufferIndex;
 		int n = Math.min((64 - bitBufferLen) >>> 3, byteBufferLen - i);
@@ -197,7 +196,7 @@ public abstract class AbstractFlacLowLevelInput implements FlacLowLevelInput {
 	}
 	
 	
-	/*-- Reading bytes --*/
+	/* -- 读取字节 -- */
 	
 	public int readByte() throws IOException {
 		checkByteAligned();
@@ -238,12 +237,12 @@ public abstract class AbstractFlacLowLevelInput implements FlacLowLevelInput {
 	}
 	
 	
-	// Reads up to 'len' bytes from the underlying byte-based input stream into the given array subrange.
-	// Returns a value in the range [0, len] for a successful read, or -1 if the end of stream was reached.
+	// 从底层基于字节的输入流最多读取 'len' 字节到给定数组的子区间。
+	// 成功读取时返回 [0, len] 范围内的值，到达流末尾时返回 -1。
 	protected abstract int readUnderlying(byte[] buf, int off, int len) throws IOException;
 	
 	
-	/*-- CRC calculations --*/
+	/* -- CRC 计算 -- */
 	
 	public void resetCrcs() {
 		checkByteAligned();
@@ -271,7 +270,7 @@ public abstract class AbstractFlacLowLevelInput implements FlacLowLevelInput {
 	}
 	
 	
-	// Updates the two CRC values with data in byteBuffer[crcStartIndex : byteBufferIndex - unusedTrailingBytes].
+	// 用 byteBuffer[crcStartIndex : byteBufferIndex - unusedTrailingBytes] 的数据更新两个 CRC 值。
 	private void updateCrcs(int unusedTrailingBytes) {
 		int end = byteBufferIndex - unusedTrailingBytes;
 		for (int i = crcStartIndex; i < end; i++) {
@@ -287,7 +286,7 @@ public abstract class AbstractFlacLowLevelInput implements FlacLowLevelInput {
 	
 	/*-- Miscellaneous --*/
 	
-	// Note: This class only uses memory and has no native resources. It's not strictly necessary to
+	// 注意：此类只使用内存、没有原生资源，并非必须
 	// call the implementation of AbstractFlacLowLevelInput.close() here, but it's a good habit anyway.
 	public void close() throws IOException {
 		byteBuffer = null;
@@ -302,15 +301,15 @@ public abstract class AbstractFlacLowLevelInput implements FlacLowLevelInput {
 	
 	
 	
-	/*---- Tables of constants ----*/
+	/* ---- 常量表 ---- */
 	
-	// For Rice decoding
+	// 用于 Rice 解码
 	
-	private static final int RICE_DECODING_TABLE_BITS = 13;  // Configurable, must be positive
+	private static final int RICE_DECODING_TABLE_BITS = 13;  // 可配置，必须为正
 	private static final int RICE_DECODING_TABLE_MASK = (1 << RICE_DECODING_TABLE_BITS) - 1;
 	private static final byte[][] RICE_DECODING_CONSUMED_TABLES = new byte[31][1 << RICE_DECODING_TABLE_BITS];
 	private static final int[][] RICE_DECODING_VALUE_TABLES = new int[31][1 << RICE_DECODING_TABLE_BITS];
-	private static final int RICE_DECODING_CHUNK = 4;  // Configurable, must be positive, and RICE_DECODING_CHUNK * RICE_DECODING_TABLE_BITS <= 64
+	private static final int RICE_DECODING_CHUNK = 4;  // 可配置，必须为正，且 RICE_DECODING_CHUNK 乘 RICE_DECODING_TABLE_BITS 不超过 64
 	
 	static {
 		for (int param = 0; param < RICE_DECODING_CONSUMED_TABLES.length; param++) {
@@ -333,7 +332,7 @@ public abstract class AbstractFlacLowLevelInput implements FlacLowLevelInput {
 	}
 	
 	
-	// For CRC calculations
+	// 用于 CRC 计算
 	
 	private static byte[] CRC8_TABLE  = new byte[256];
 	private static char[] CRC16_TABLE = new char[256];

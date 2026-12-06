@@ -9,14 +9,7 @@ import com.hiveworkshop.rms.parsers.mdlx.timeline.MdlxTimeline;
 import com.hiveworkshop.rms.util.BinaryReader;
 import com.hiveworkshop.rms.util.BinaryWriter;
 
-/**
- * A generic object.
- * <p>
- * The parent class for all objects that exist in the world, and may contain
- * spatial animations. This includes bones, particle emitters, and many other
- * things.
- * <p>
- * Based on the works of Chananya Freiman.
+/** 泛型对象。它是世界中所有对象、且可能包含空间动画的对象的父类，包括骨骼、粒子发射器等许多类型。基于 Chananya Freiman 的成果。
  */
 public abstract class MdlxGenericObject extends MdlxAnimatedObject {
 	public String name = "";

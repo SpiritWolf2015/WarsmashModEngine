@@ -110,8 +110,8 @@ public class CBehaviorMove implements CBehavior {
 			return this.unit.finishMoveBehavior(simulation, this.rangedBehavior);
 		}
 		if (this.firstUpdate) {
-			// when units start moving, if they're on top of other units, maybe push them to
-			// the side
+			// 单位开始移动时，若与其它单位重叠，也许把它们推到
+			// 一边
 			this.unit.setPointAndCheckUnstuck(this.unit.getX(), this.unit.getY(), simulation);
 			this.firstUpdate = false;
 		}
@@ -157,7 +157,7 @@ double goalAngleRad = _s45h.goalAngleRad;MovementType movementType = _s45h.movem
 						&& !worldCollision.intersectsAnythingOtherThan(tempRect, this.unit, movementType, false))) {
 					this.unit.setPoint(nextX, nextY, worldCollision, simulation.getRegionManager());
 					if (done) {
-						// if we're making headway along the path then it's OK to start thinking fast
+						// 若沿路径确有进展，就可以开始考虑提速
 						// again
 						if (travelDistance > 0) {
 							this.searchCycles = 0;
@@ -246,7 +246,7 @@ double goalAngleRad = _s45h.goalAngleRad;MovementType movementType = _s45h.movem
 			while (continueDistance > 0);
 		}
 		else {
-			// If this happens, the unit is facing the wrong way, and has to turn before
+			// 若发生此情况，单位朝向错误，需先转身
 			// moving.
 			if (this.wasWithinPropWindow) {
 				this.unit.getUnitAnimationListener().playAnimation(false, PrimaryTag.STAND, SequenceUtils.EMPTY, 1.0f,
@@ -314,7 +314,7 @@ double goalAngleRad = _s45h.goalAngleRad;MovementType movementType = _s45h.movem
 		if (this.firstPathfindJob) {
 			this.firstPathfindJob = false;
 			LOGGER.info("init path " + this.path);
-			// check for smoothing
+			// 检查是否需要平滑处理
 			if (!this.path.isEmpty()) {
 				float lastX = startFloatingX;
 				float lastY = startFloatingY;

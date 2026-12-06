@@ -5,12 +5,12 @@ import com.hiveworkshop.rms.parsers.mdlx.AnimationMap;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxLight;
 
 	public  enum Type {
-		// Omnidirectional light used for in-game sun
+		// 用于游戏内太阳的全向光
 		OMNIDIRECTIONAL,
-		// Directional light used for torches in the game world, and similar objects
-		// that "glow"
+		// 用于游戏世界中火把及类似物体的方向光
+		// 会"发光"的物体
 		DIRECTIONAL,
-		// Directional ambient light used for torches in the game world, and similar
-		// objects that "glow"
+		// 用于游戏世界中火把及类似物体的方向环境光
+		// 会"发光"的物体
 		AMBIENT;
 	}

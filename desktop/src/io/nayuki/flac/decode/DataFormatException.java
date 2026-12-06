@@ -22,8 +22,7 @@
 package io.nayuki.flac.decode;
 
 
-/**
- * Thrown when data being read violates the FLAC file format.
+/** 读到的数据违反 FLAC 文件格式时抛出。
  */
 @SuppressWarnings("serial")
 public class DataFormatException extends RuntimeException {

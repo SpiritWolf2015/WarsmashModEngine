@@ -16,23 +16,23 @@ public class ArchivedFileExtractor {
 	private Compression decompress = new Compression();
 	
 	public ByteBuffer readBlock(ByteBuffer bufferold, SeekableByteChannel in, ArchivedFile file, int block) throws IOException, MPQException{
-		// *** calculate the current block size
+		// 计算当前块大小
 		int currentSize;
 		if( file.fileSize < (block + 1) * bufferold.capacity() )
 			currentSize = file.fileSize % bufferold.capacity();
 		else
 			currentSize = bufferold.capacity();
 		
-		// *** read block
+		// 读取块
 		if( file.blockOffsets != null ){
-			// use block offset table
+			// 使用块偏移表
 			if( !file.ready ){
 				file.loadOffsets(in);
 			}
 			bufferold.limit(file.blockOffsets[block+1] - file.blockOffsets[block]);
 			in.position(file.fileOffset + file.blockOffsets[block]);
 		}else{
-			// compute offset
+			// 计算偏移量
 			bufferold.limit(currentSize);
 			in.position(file.fileOffset + bufferold.capacity() * block);
 		}
@@ -41,22 +41,22 @@ public class ArchivedFileExtractor {
 				break;
 		bufferold.rewind();
 		
-		// *** decrypt if required
+		// 需要时解密
 		if( file.key != 0 ){
 			Cryption.decryptData(bufferold, bufferold, file.key + block);
 		}
 		
-		// *** CRC check goes here
+		// CRC 校验在此处进行
 		if( file.blockChecksums != null ){
-			// TODO add support for CRC
+			// 待办：补充 CRC 支持
 			LOGGER.error("block sector CRC validation currently not supported");
 		}
 				
-		// *** decompress if required
+		// 需要时解压
 		if( file.compression > 0 ){
-			// only decompress if block is compressed
+			// 仅在块被压缩时解压
 			if( bufferold.limit() < currentSize ){				
-				// decompress block
+				// 解压块
 				if( file.compression >= 3 ){
 					bufferold = decompress.blockDecompress3(bufferold, file.blockShift);
 				}else if( file.compression == 2 ){

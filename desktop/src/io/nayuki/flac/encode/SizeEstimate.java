@@ -24,15 +24,14 @@ package io.nayuki.flac.encode;
 import java.util.Objects;
 
 
-/* 
- * Pairs an integer with an arbitrary object. Immutable structure.
+/* 把整数与任意对象配对，为不可变结构。
  */
 final class SizeEstimate<E> {
 	
 	/*---- Fields ----*/
 	
 	public final long sizeEstimate;  // Non-negative
-	public final E encoder;  // Not null
+	public final E encoder;  // 非 null
 	
 	
 	
@@ -49,7 +48,7 @@ final class SizeEstimate<E> {
 	
 	/*---- Methods ----*/
 	
-	// Returns this object if the size is less than or equal to the other object, otherwise returns other.
+	// 若自身大小小于或等于另一对象则返回自身，否则返回另一对象。
 	public SizeEstimate<E> minimum(SizeEstimate<E> other) {
 		Objects.requireNonNull(other);
 		if (sizeEstimate <= other.sizeEstimate)

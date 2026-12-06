@@ -83,25 +83,17 @@ import java.util.Map;
  */
 public class JSONArray implements Iterable<Object> {
 
-    /**
-     * The arrayList where the JSONArray's properties are kept.
+    /** 保存 JSONArray 各属性的 arrayList。
      */
     private final ArrayList<Object> myArrayList;
 
-    /**
-     * Construct an empty JSONArray.
+    /** 构造空 JSONArray。
      */
     public JSONArray() {
         this.myArrayList = new ArrayList<Object>();
     }
 
-    /**
-     * Construct a JSONArray from a JSONTokener.
-     *
-     * @param x
-     *            A JSONTokener
-     * @throws JSONException
-     *             If there is a syntax error.
+    /** 由 JSONTokener 构造 JSONArray。@param x 为 JSONTokener，@throws JSONException 表示存在语法错误。
      */
     public JSONArray(JSONTokener x) throws JSONException {
         this();
@@ -111,7 +103,7 @@ public class JSONArray implements Iterable<Object> {
         
         char nextChar = x.nextClean();
         if (nextChar == 0) {
-            // array is unclosed. No ']' found, instead EOF
+            // 数组未闭合：未找到 ']'，而是读到文件末尾
             throw x.syntaxError("Expected a ',' or ']'");
         }
         if (nextChar != ']') {
@@ -128,7 +120,7 @@ public class JSONArray implements Iterable<Object> {
                 	final Object _sw134 = x.nextClean();
                 		if ((((Character) _sw134) == 0)) {
 
-                			                    // array is unclosed. No ']' found, instead EOF
+                			                    // 数组未闭合：未找到 ']'，而是读到文件末尾
                 			                    throw x.syntaxError("Expected a ',' or ']'");
 
                 		}
@@ -136,7 +128,7 @@ public class JSONArray implements Iterable<Object> {
 
                 			                    nextChar = x.nextClean();
                 			                    if (nextChar == 0) {
-                			                        // array is unclosed. No ']' found, instead EOF
+                			                        // 数组未闭合：未找到 ']'，而是读到文件末尾
                 			                        throw x.syntaxError("Expected a ',' or ']'");
                 			                    }
                 			                    if (nextChar == ']') {
@@ -175,11 +167,7 @@ public class JSONArray implements Iterable<Object> {
         this(new JSONTokener(source));
     }
 
-    /**
-     * Construct a JSONArray from a Collection.
-     *
-     * @param collection
-     *            A Collection.
+    /** 由 Collection 构造 JSONArray。@param collection 为 Collection。
      */
     public JSONArray(Collection<?> collection) {
         if (collection == null) {
@@ -192,17 +180,7 @@ public class JSONArray implements Iterable<Object> {
         }
     }
 
-    /**
-     * Construct a JSONArray from an array.
-     *
-     * @param array
-     *            Array. If the parameter passed is null, or not an array, an
-     *            exception will be thrown.
-     *
-     * @throws JSONException
-     *            If not an array or if an array value is non-finite number.
-     * @throws NullPointerException
-     *            Thrown if the array parameter is null.
+    /** 由数组构造 JSONArray。@param array 为数组；若传入 null 或不是数组则抛异常。@throws JSONException 表示不是数组或数组元素为非有限数，@throws NullPointerException 表示数组参数为 null。
      */
     public JSONArray(Object array) throws JSONException {
         this();
@@ -332,9 +310,9 @@ public class JSONArray implements Iterable<Object> {
     public <E extends Enum<E>> E getEnum(Class<E> clazz, int index) throws JSONException {
         E val = optEnum(clazz, index);
         if(val==null) {
-            // JSONException should really take a throwable argument.
-            // If it did, I would re-implement this with the Enum.valueOf
-            // method and place any thrown exception in the JSONException
+            // JSONException 本应支持传入 throwable 参数。
+            // 若支持，则会改用 Enum.valueOf 重新实现
+            // 方法，并把抛出的异常放进 JSONException
             throw new JSONException("JSONArray[" + index + "] is not an enum of type "
                     + JSONObject.quote(clazz.getSimpleName()) + ".");
         }
@@ -415,15 +393,7 @@ public class JSONArray implements Iterable<Object> {
         throw new JSONException("JSONArray[" + index + "] is not a JSONArray.");
     }
 
-    /**
-     * Get the JSONObject associated with an index.
-     *
-     * @param index
-     *            subscript
-     * @return A JSONObject value.
-     * @throws JSONException
-     *             If there is no value for the index or if the value is not a
-     *             JSONObject
+    /** 取与下标关联的 JSONObject。@param index 为下标，@return 返回 JSONObject 值，@throws JSONException 表示该下标无值或值不是 JSONObject。
      */
     public JSONObject getJSONObject(int index) throws JSONException {
         Object object = this.get(index);
@@ -475,16 +445,7 @@ public class JSONArray implements Iterable<Object> {
         return JSONObject.NULL.equals(this.opt(index));
     }
 
-    /**
-     * Make a string from the contents of this JSONArray. The
-     * <code>separator</code> string is inserted between each element. Warning:
-     * This method assumes that the data structure is acyclical.
-     *
-     * @param separator
-     *            A string that will be inserted between the elements.
-     * @return a string.
-     * @throws JSONException
-     *             If the array contains an invalid number.
+    /** 由该 JSONArray 的内容生成字符串，元素间插入 separator 字符串。警告：此方法假定数据结构无环。@param separator 为插入元素间的字符串，@return 返回字符串，@throws JSONException 表示数组含非法数字。
      */
     public String join(String separator) throws JSONException {
         int len = this.length();
@@ -568,16 +529,7 @@ public class JSONArray implements Iterable<Object> {
         return this.optDouble(index, Double.NaN);
     }
 
-    /**
-     * Get the optional double value associated with an index. The defaultValue
-     * is returned if there is no value for the index, or if the value is not a
-     * number and cannot be converted to a number.
-     *
-     * @param index
-     *            subscript
-     * @param defaultValue
-     *            The default value.
-     * @return The value.
+    /** 取与下标关联的可选 double 值。若该下标无值、或值不是数字且不能转换为数字，则返回 defaultValue。@param index 为下标，@param defaultValue 为默认值，@return 返回取值。
      */
     public double optDouble(int index, double defaultValue) {
         final Number val = this.optNumber(index, null);
@@ -604,16 +556,7 @@ public class JSONArray implements Iterable<Object> {
         return this.optFloat(index, Float.NaN);
     }
 
-    /**
-     * Get the optional float value associated with an index. The defaultValue
-     * is returned if there is no value for the index, or if the value is not a
-     * number and cannot be converted to a number.
-     *
-     * @param index
-     *            subscript
-     * @param defaultValue
-     *            The default value.
-     * @return The value.
+    /** 取与下标关联的可选 float 值。若该下标无值、或值不是数字且不能转换为数字，则返回 defaultValue。@param index 为下标，@param defaultValue 为默认值，@return 返回取值。
      */
     public float optFloat(int index, float defaultValue) {
         final Number val = this.optNumber(index, null);
@@ -695,7 +638,7 @@ public class JSONArray implements Iterable<Object> {
                 return defaultValue;
             }
             if (clazz.isAssignableFrom(val.getClass())) {
-                // we just checked it!
+                // 我们刚检查过它！
                 @SuppressWarnings("unchecked")
                 E myE = (E) val;
                 return myE;
@@ -743,13 +686,7 @@ public class JSONArray implements Iterable<Object> {
         return JSONObject.objectToBigDecimal(val, defaultValue);
     }
 
-    /**
-     * Get the optional JSONArray associated with an index.
-     *
-     * @param index
-     *            subscript
-     * @return A JSONArray value, or null if the index has no value, or if the
-     *         value is not a JSONArray.
+    /** 取与下标关联的可选 JSONArray。@param index 为下标，@return 返回 JSONArray 值，该下标无值或值不是 JSONArray 时返回 null。
      */
     public JSONArray optJSONArray(int index) {
         Object o = this.opt(index);
@@ -876,105 +813,49 @@ public class JSONArray implements Iterable<Object> {
                 .toString();
     }
 
-    /**
-     * Append a boolean value. This increases the array's length by one.
-     *
-     * @param value
-     *            A boolean value.
-     * @return this.
+    /** 追加 boolean 值，使数组长度加一。@param value 为 boolean 值，@return 返回 this。
      */
     public JSONArray put(boolean value) {
         return this.put(value ? Boolean.TRUE : Boolean.FALSE);
     }
 
-    /**
-     * Put a value in the JSONArray, where the value will be a JSONArray which
-     * is produced from a Collection.
-     *
-     * @param value
-     *            A Collection value.
-     * @return this.
-     * @throws JSONException
-     *            If the value is non-finite number.
+    /** 向 JSONArray 放入一个值，该值是由 Collection 生成的 JSONArray。@param value 为 Collection 值，@return 返回 this，@throws JSONException 表示值为非有限数。
      */
     public JSONArray put(Collection<?> value) {
         return this.put(new JSONArray(value));
     }
 
-    /**
-     * Append a double value. This increases the array's length by one.
-     *
-     * @param value
-     *            A double value.
-     * @return this.
-     * @throws JSONException
-     *             if the value is not finite.
+    /** 追加 double 值，使数组长度加一。@param value 为 double 值，@return 返回 this，@throws JSONException 表示值不是有限数。
      */
     public JSONArray put(double value) throws JSONException {
         return this.put(Double.valueOf(value));
     }
     
-    /**
-     * Append a float value. This increases the array's length by one.
-     *
-     * @param value
-     *            A float value.
-     * @return this.
-     * @throws JSONException
-     *             if the value is not finite.
+    /** 追加 float 值，使数组长度加一。@param value 为 float 值，@return 返回 this，@throws JSONException 表示值不是有限数。
      */
     public JSONArray put(float value) throws JSONException {
         return this.put(Float.valueOf(value));
     }
 
-    /**
-     * Append an int value. This increases the array's length by one.
-     *
-     * @param value
-     *            An int value.
-     * @return this.
+    /** 追加 int 值，使数组长度加一。@param value 为 int 值，@return 返回 this。
      */
     public JSONArray put(int value) {
         return this.put(Integer.valueOf(value));
     }
 
-    /**
-     * Append an long value. This increases the array's length by one.
-     *
-     * @param value
-     *            A long value.
-     * @return this.
+    /** 追加 long 值，使数组长度加一。@param value 为 long 值，@return 返回 this。
      */
     public JSONArray put(long value) {
         return this.put(Long.valueOf(value));
     }
 
-    /**
-     * Put a value in the JSONArray, where the value will be a JSONObject which
-     * is produced from a Map.
-     *
-     * @param value
-     *            A Map value.
-     * @return this.
-     * @throws JSONException
-     *            If a value in the map is non-finite number.
-     * @throws NullPointerException
-     *            If a key in the map is <code>null</code>
+    /** 向 JSONArray 放入一个值，该值是由 Map 生成的 JSONObject。@param value 为 Map 值，@return 返回 this，@throws JSONException 表示映射中有非有限数，@throws NullPointerException 表示映射中有 null 键。
      */
     public JSONArray put(Map<?, ?> value) {
         return this.put(new JSONObject(value));
     }
 
-    /**
-     * Append an object value. This increases the array's length by one.
-     *
-     * @param value
-     *            An object value. The value should be a Boolean, Double,
-     *            Integer, JSONArray, JSONObject, Long, or String, or the
-     *            JSONObject.NULL object.
-     * @return this.
-     * @throws JSONException
-     *            If the value is non-finite number.
+    /** 追加对象值，使数组长度加一。@param value 为对象值，应为 Boolean、Double、Integer、JSONArray、JSONObject、Long、String 或 JSONObject.NULL，@return 返回 this，@throws JSONException 表示值为非有限数。
      */
     public JSONArray put(Object value) {
         JSONObject.testValidity(value);
@@ -982,142 +863,50 @@ public class JSONArray implements Iterable<Object> {
         return this;
     }
 
-    /**
-     * Put or replace a boolean value in the JSONArray. If the index is greater
-     * than the length of the JSONArray, then null elements will be added as
-     * necessary to pad it out.
-     *
-     * @param index
-     *            The subscript.
-     * @param value
-     *            A boolean value.
-     * @return this.
-     * @throws JSONException
-     *             If the index is negative.
+    /** 在 JSONArray 中放入或替换 boolean 值。若下标大于数组长度，会按需补 null 元素。@param index 为下标，@param value 为 boolean 值，@return 返回 this，@throws JSONException 表示下标为负。
      */
     public JSONArray put(int index, boolean value) throws JSONException {
         return this.put(index, value ? Boolean.TRUE : Boolean.FALSE);
     }
 
-    /**
-     * Put a value in the JSONArray, where the value will be a JSONArray which
-     * is produced from a Collection.
-     *
-     * @param index
-     *            The subscript.
-     * @param value
-     *            A Collection value.
-     * @return this.
-     * @throws JSONException
-     *             If the index is negative or if the value is non-finite.
+    /** 向 JSONArray 放入一个值，该值是由 Collection 生成的 JSONArray。@param index 为下标，@param value 为 Collection 值，@return 返回 this，@throws JSONException 表示下标为负或值为非有限数。
      */
     public JSONArray put(int index, Collection<?> value) throws JSONException {
         return this.put(index, new JSONArray(value));
     }
 
-    /**
-     * Put or replace a double value. If the index is greater than the length of
-     * the JSONArray, then null elements will be added as necessary to pad it
-     * out.
-     *
-     * @param index
-     *            The subscript.
-     * @param value
-     *            A double value.
-     * @return this.
-     * @throws JSONException
-     *             If the index is negative or if the value is non-finite.
+    /** 放入或替换 double 值。若下标大于数组长度，会按需补 null 元素。@param index 为下标，@param value 为 double 值，@return 返回 this，@throws JSONException 表示下标为负或值为非有限数。
      */
     public JSONArray put(int index, double value) throws JSONException {
         return this.put(index, Double.valueOf(value));
     }
 
-    /**
-     * Put or replace a float value. If the index is greater than the length of
-     * the JSONArray, then null elements will be added as necessary to pad it
-     * out.
-     *
-     * @param index
-     *            The subscript.
-     * @param value
-     *            A float value.
-     * @return this.
-     * @throws JSONException
-     *             If the index is negative or if the value is non-finite.
+    /** 放入或替换 float 值。若下标大于数组长度，会按需补 null 元素。@param index 为下标，@param value 为 float 值，@return 返回 this，@throws JSONException 表示下标为负或值为非有限数。
      */
     public JSONArray put(int index, float value) throws JSONException {
         return this.put(index, Float.valueOf(value));
     }
 
-    /**
-     * Put or replace an int value. If the index is greater than the length of
-     * the JSONArray, then null elements will be added as necessary to pad it
-     * out.
-     *
-     * @param index
-     *            The subscript.
-     * @param value
-     *            An int value.
-     * @return this.
-     * @throws JSONException
-     *             If the index is negative.
+    /** 放入或替换 int 值。若下标大于数组长度，会按需补 null 元素。@param index 为下标，@param value 为 int 值，@return 返回 this，@throws JSONException 表示下标为负。
      */
     public JSONArray put(int index, int value) throws JSONException {
         return this.put(index, Integer.valueOf(value));
     }
 
-    /**
-     * Put or replace a long value. If the index is greater than the length of
-     * the JSONArray, then null elements will be added as necessary to pad it
-     * out.
-     *
-     * @param index
-     *            The subscript.
-     * @param value
-     *            A long value.
-     * @return this.
-     * @throws JSONException
-     *             If the index is negative.
+    /** 放入或替换 long 值。若下标大于数组长度，会按需补 null 元素。@param index 为下标，@param value 为 long 值，@return 返回 this，@throws JSONException 表示下标为负。
      */
     public JSONArray put(int index, long value) throws JSONException {
         return this.put(index, Long.valueOf(value));
     }
 
-    /**
-     * Put a value in the JSONArray, where the value will be a JSONObject that
-     * is produced from a Map.
-     *
-     * @param index
-     *            The subscript.
-     * @param value
-     *            The Map value.
-     * @return this.
-     * @throws JSONException
-     *             If the index is negative or if the the value is an invalid
-     *             number.
-     * @throws NullPointerException
-     *             If a key in the map is <code>null</code>
+    /** 向 JSONArray 放入一个值，该值是由 Map 生成的 JSONObject。@param index 为下标，@param value 为 Map 值，@return 返回 this，@throws JSONException 表示下标为负或值为非法数字，@throws NullPointerException 表示映射中有 null 键。
      */
     public JSONArray put(int index, Map<?, ?> value) throws JSONException {
         this.put(index, new JSONObject(value));
         return this;
     }
 
-    /**
-     * Put or replace an object value in the JSONArray. If the index is greater
-     * than the length of the JSONArray, then null elements will be added as
-     * necessary to pad it out.
-     *
-     * @param index
-     *            The subscript.
-     * @param value
-     *            The value to put into the array. The value should be a
-     *            Boolean, Double, Integer, JSONArray, JSONObject, Long, or
-     *            String, or the JSONObject.NULL object.
-     * @return this.
-     * @throws JSONException
-     *             If the index is negative or if the the value is an invalid
-     *             number.
+    /** 放入或替换对象值。若下标大于数组长度，会按需补 null 元素。@param index 为下标，@param value 为待放入数组的值，应为 Boolean、Double、Integer、JSONArray、JSONObject、Long、String 或 JSONObject.NULL，@return 返回 this，@throws JSONException 表示下标为负或值为非法数字。
      */
     public JSONArray put(int index, Object value) throws JSONException {
         if (index < 0) {
@@ -1129,14 +918,14 @@ public class JSONArray implements Iterable<Object> {
             return this;
         }
         if(index == this.length()){
-            // simple append
+            // 简单追加
             return this.put(value);
         }
-        // if we are inserting past the length, we want to grow the array all at once
-        // instead of incrementally.
+        // 若插入位置超出长度，希望一次性扩展数组，
+        // 而不是逐步增长。
         this.myArrayList.ensureCapacity(index + 1);
         while (index != this.length()) {
-            // we don't need to test validity of NULL objects
+            // 无需检测 NULL 对象的合法性
             this.myArrayList.add(JSONObject.NULL);
         }
         return this.put(value);
@@ -1216,13 +1005,7 @@ public class JSONArray implements Iterable<Object> {
         }
     }
 
-    /**
-     * Remove an index and close the hole.
-     *
-     * @param index
-     *            The index of the element to be removed.
-     * @return The value that was associated with the index, or null if there
-     *         was no value.
+    /** 移除某个下标并补上空缺。@param index 为待移除元素的下标，@return 返回与该下标关联的值，无值则返回 null。
      */
     public Object remove(int index) {
         return index >= 0 && index < this.length()
@@ -1230,12 +1013,7 @@ public class JSONArray implements Iterable<Object> {
             : null;
     }
 
-    /**
-     * Determine if two JSONArrays are similar.
-     * They must contain similar sequences.
-     *
-     * @param other The other JSONArray
-     * @return true if they are equal
+    /** 判断两个 JSONArray 是否相似，它们必须含相似的序列。@param other 为另一个 JSONArray，@return 相等时返回 true。
      */
     public boolean similar(Object other) {
         if (!(other instanceof JSONArray)) {
@@ -1269,17 +1047,7 @@ public class JSONArray implements Iterable<Object> {
         return true;
     }
 
-    /**
-     * Produce a JSONObject by combining a JSONArray of names with the values of
-     * this JSONArray.
-     *
-     * @param names
-     *            A JSONArray containing a list of key strings. These will be
-     *            paired with the values.
-     * @return A JSONObject, or null if there are no names or if this JSONArray
-     *         has no values.
-     * @throws JSONException
-     *             If any of the names are null.
+    /** 把名称 JSONArray 与本 JSONArray 的值组合生成 JSONObject。@param names 为含键字符串列表的 JSONArray，这些键将与值配对，@return 返回 JSONObject，无名称或本数组无值时返回 null，@throws JSONException 表示有名称为 null。
      */
     public JSONObject toJSONObject(JSONArray names) throws JSONException {
         if (names == null || names.isEmpty() || this.isEmpty()) {
@@ -1292,17 +1060,7 @@ public class JSONArray implements Iterable<Object> {
         return jo;
     }
 
-    /**
-     * Make a JSON text of this JSONArray. For compactness, no unnecessary
-     * whitespace is added. If it is not possible to produce a syntactically
-     * correct JSON text then null will be returned instead. This could occur if
-     * the array contains an invalid number.
-     * <p><b>
-     * Warning: This method assumes that the data structure is acyclical.
-     * </b>
-     *
-     * @return a printable, displayable, transmittable representation of the
-     *         array.
+    /** 生成该 JSONArray 的 JSON 文本。为紧凑起见不添加多余空白；若无法生成语法正确的 JSON 文本则返回 null，例如数组含非法数字时。警告：此方法假定数据结构无环。@return 返回该数组可打印、可显示、可传输的表示。
      */
     @Override
     public String toString() {
@@ -1347,15 +1105,7 @@ public class JSONArray implements Iterable<Object> {
         }
     }
 
-    /**
-     * Write the contents of the JSONArray as JSON text to a writer. For
-     * compactness, no whitespace is added.
-     * <p><b>
-     * Warning: This method assumes that the data structure is acyclical.
-     *</b>
-     *
-     * @return The writer.
-     * @throws JSONException
+    /** 把 JSONArray 的内容以 JSON 文本写入 writer。为紧凑起见不添加空白。警告：此方法假定数据结构无环。@return 返回该 writer，@throws JSONException 表示写入失败。
      */
     public Writer write(Writer writer) throws JSONException {
         return this.write(writer, 0, 0);
@@ -1434,14 +1184,7 @@ public class JSONArray implements Iterable<Object> {
         }
     }
 
-    /**
-     * Returns a java.util.List containing all of the elements in this array.
-     * If an element in the array is a JSONArray or JSONObject it will also
-     * be converted.
-     * <p>
-     * Warning: This method assumes that the data structure is acyclical.
-     *
-     * @return a java.util.List containing the elements of this array
+    /** 返回含本数组全部元素的 java.util.List。若元素是 JSONArray 或 JSONObject 也会被转换。警告：此方法假定数据结构无环。@return 返回含数组元素的 java.util.List。
      */
     public List<Object> toList() {
         List<Object> results = new ArrayList<Object>(this.myArrayList.size());
@@ -1459,10 +1202,7 @@ public class JSONArray implements Iterable<Object> {
         return results;
     }
 
-    /**
-     * Check if JSONArray is empty.
-     *
-     * @return true if JSONArray is empty, otherwise false.
+    /** 检查 JSONArray 是否为空。@return 为空返回 true，否则返回 false。
      */
     public boolean isEmpty() {
         return this.myArrayList.isEmpty();

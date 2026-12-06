@@ -70,7 +70,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.vision.CPla
 
 		final String typeKey;
 
-		// TODO windwalk pathing type can walk through units but not through items
+		// 待办：疾风步的寻路类型可穿过单位但不能穿过物品
 
 		MovementType(final String typeKey) {
 			this.typeKey = typeKey;

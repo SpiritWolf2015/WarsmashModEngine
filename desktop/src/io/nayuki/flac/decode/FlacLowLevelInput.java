@@ -32,40 +32,40 @@ import java.io.IOException;
  */
 public interface FlacLowLevelInput extends AutoCloseable {
 	
-	/*---- Stream position ----*/
+	/* 返回此输入流所表示的 FLAC 文件的总字节数。 */
 	
-	// Returns the total number of bytes in the FLAC file represented by this input stream.
+	// 它旨在支持不使用 seek table 的盲跳转，例如对
 	// This number should not change for the lifetime of this object. Implementing this is optional;
-	// it's intended to support blind seeking without the use of seek tables, such as binary searching
-	// the whole file. A class may choose to throw UnsupportedOperationException instead,
-	// such as for a non-seekable network input stream of unknown length.
+	// 整个文件做二分查找。类也可以选择抛 UnsupportedOperationException，
+	// 例如长度未知的不可跳转网络输入流。
+	// 返回流中的当前字节位置，为非负值。
 	public long getLength();
 	
 	
-	// Returns the current byte position in the stream, a non-negative value.
-	// This increments after every 8 bits read, and a partially read byte is treated as unread.
+	// 每读取 8 位递增一次，部分读取的字节视为未读。
+	// 返回当前字节中已消耗的位数。从 0 开始，
 	// This value is 0 initially, is set directly by seekTo(), and potentially increases
 	// after every call to a read*() method. Other methods do not affect this value.
 	public long getPosition();
 	
 	
-	// Returns the current number of consumed bits in the current byte. This starts at 0,
-	// increments for each bit consumed, maxes out at 7, then resets to 0 and repeats.
+	// 每消耗一位递增，最大到 7，然后归零重复。
+	// 把下一次读取的位置改为距流起点的给定字节偏移。
 	public int getBitPosition();
 	
 	
-	// Changes the position of the next read to the given byte offset from the start of the stream.
-	// This also resets CRCs and sets the bit position to 0.
+	// 这也会重置 CRC 并把位位置设为 0。
+	// 类也可以选择抛 UnsupportedOperationException。
 	// Implementing this is optional; it is intended to support playback seeking.
-	// A class may choose to throw UnsupportedOperationException instead.
+	// ---- 按位读取整数 ----
 	public void seekTo(long pos) throws IOException;
 	
 	
 	
-	/*---- Reading bitwise integers ----*/
+	/* 但在 n = 32 时，结果是表示 uint32 的有符号整数。 */
 	
 	// Reads the next given number of bits (0 <= n <= 32) as an unsigned integer (i.e. zero-extended to int32).
-	// However in the case of n = 32, the result will be a signed integer that represents a uint32.
+	// 读取并解码下一批 Rice 编码的有符号整数。注意任一 Rice 编码整数可能读到较大
 	public int readUint(int n) throws IOException;
 	
 	
@@ -73,7 +73,7 @@ public interface FlacLowLevelInput extends AutoCloseable {
 	public int readSignedInt(int n) throws IOException;
 	
 	
-	// Reads and decodes the next batch of Rice-coded signed integers. Note that any Rice-coded integer might read a large
+	// ---- 读取字节 ----
 	// number of bits from the underlying stream (but not in practice because it would be a very inefficient encoding).
 	// Every new value stored into the array is guaranteed to fit into a signed int53 - see FrameDecoder.restoreLpc()
 	// for an explanation of why this is a necessary (but not sufficient) bound on the range of decoded values.
@@ -81,34 +81,34 @@ public interface FlacLowLevelInput extends AutoCloseable {
 	
 	
 	
-	/*---- Reading bytes ----*/
+	/* 丢弃任何不完整的位，然后完整读取给定数组或抛 EOFException。 */
 	
 	// Returns the next unsigned byte value (in the range [0, 255]) or -1 for EOF.
 	// Must be called at a byte boundary (i.e. getBitPosition() == 0), otherwise IllegalStateException is thrown.
 	public int readByte() throws IOException;
 	
 	
-	// Discards any partial bits, then reads the given array fully or throws EOFException.
+	// ---- CRC 计算 ----
 	// Must be called at a byte boundary (i.e. getBitPosition() == 0), otherwise IllegalStateException is thrown.
 	public void readFully(byte[] b) throws IOException;
 	
 	
 	
-	/*---- CRC calculations ----*/
+	/* 把当前字节位置标记为两个 CRC 计算的起点。 */
 	
-	// Marks the current byte position as the start of both CRC calculations.
+	// 返回自最近一次
 	// The effect of resetCrcs() is implied at the beginning of stream and when seekTo() is called.
 	// Must be called at a byte boundary (i.e. getBitPosition() == 0), otherwise IllegalStateException is thrown.
 	public void resetCrcs();
 	
 	
-	// Returns the CRC-8 hash of all the bytes read since the most recent time one of these
+	// 起所读全部字节的 CRC-8 哈希。
 	// events occurred: a call to resetCrcs(), a call to seekTo(), the beginning of stream.
 	// Must be called at a byte boundary (i.e. getBitPosition() == 0), otherwise IllegalStateException is thrown.
 	public int getCrc8();
 	
 	
-	// Returns the CRC-16 hash of all the bytes read since the most recent time one of these
+	// 返回自最近一次
 	// events occurred: a call to resetCrcs(), a call to seekTo(), the beginning of stream.
 	// Must be called at a byte boundary (i.e. getBitPosition() == 0), otherwise IllegalStateException is thrown.
 	public int getCrc16();
@@ -117,13 +117,13 @@ public interface FlacLowLevelInput extends AutoCloseable {
 	
 	/*---- Miscellaneous ----*/
 	
-	// Closes underlying objects / native resources, and possibly discards memory buffers.
-	// Generally speaking, this operation invalidates this input stream, so calling methods
+	// 起所读全部字节的 CRC-16 哈希。
+	// 关闭底层对象或原生资源，并可能丢弃内存缓冲区。
 	// (other than close()) or accessing fields thereafter should be forbidden.
 	// The close() method must be idempotent and safe when called more than once.
-	// If an implementation does not have native or time-sensitive resources, it is okay for the class user
+	// 一般而言此操作会使该输入流失效，因此调用方法
 	// to skip calling close() and simply let the object be garbage-collected. But out of good habit, it is
-	// recommended to always close a FlacLowLevelInput stream so that the logic works correctly on all types.
+	// 若实现没有原生或时效敏感的资源，类使用者可以不关闭
 	public void close() throws IOException;
 	
 }

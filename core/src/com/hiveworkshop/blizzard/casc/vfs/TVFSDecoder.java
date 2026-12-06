@@ -10,28 +10,18 @@ import java.util.List;
 import com.hiveworkshop.blizzard.casc.Key;
 import com.hiveworkshop.blizzard.casc.nio.MalformedCASCStructureException;
 
-/**
- * Decodes file data for file value nodes.
- * <p>
- * This is done by collating together data. First the file is resolved from the
- * file buffer then the data describing its contents is resolved from the
- * contents buffer.
+/** 为文件值节点解码文件数据。做法是把数据汇总起来：先从文件缓冲区解析出文件，再从内容缓冲区解析出描述其内容的数据。
  */
 public class TVFSDecoder {
-	/**
-	 * TVFS file identifier located at start of TVFS files.
+	/** 位于 TVFS 文件开头的 TVFS 文件标识。
 	 */
 	private static final ByteBuffer IDENTIFIER = ByteBuffer.wrap(new byte[] { 'T', 'V', 'F', 'S' });
 
-	/**
-	 * Flag for container values. If set inside a value then the value is a
-	 * container of other nodes otherwise it is a file.
+	/** 容器值标志。若在某个值中设置，则该值是其它节点的容器，否则是文件。
 	 */
 	private static final int VALUE_CONTAINER_FLAG = 0x80000000;
 
-	/**
-	 * Specifier for path node value. If path string length is this then value
-	 * follows.
+	/** 路径节点值的说明符。若路径字符串长度为此值，则其后跟随取值。
 	 */
 	private static final int VALUE_PATH_STRING_LENGTH = 0xFF;
 
@@ -52,11 +42,7 @@ public class TVFSDecoder {
 	private ByteBuffer logicalBuffer = null;
 	private ByteBuffer storageBuffer = null;
 
-	/**
-	 * The offset into the content buffer is a special type that uses the minimum
-	 * number of bytes to hold the largest offset. Hence non-standard types such as
-	 * 3 bytes long big-endian integer are possible so a special buffer is needed to
-	 * decode these numbers.
+	/** 内容缓冲区中的偏移量是一种特殊类型，用最少字节数容纳最大偏移量，因此可能出现 3 字节大端整数这类非标准类型，需要专门的缓冲区来解码这些数值。
 	 */
 	private final ByteBuffer contentsOffsetDecoder;
 
@@ -93,7 +79,7 @@ public class TVFSDecoder {
 
 			final int value = pathBuffer.getInt();
 			if ((value & VALUE_CONTAINER_FLAG) != 0) {
-				// prefix node
+				// 前缀节点
 				final int containerSize = value & ~VALUE_CONTAINER_FLAG;
 				pathBuffer.position(pathBuffer.position() - Integer.BYTES);
 
@@ -114,7 +100,7 @@ public class TVFSDecoder {
 
 				node = new PrefixNode(pathFragments, nodes);
 			} else {
-				// file value
+				// 文件值
 				final StorageReference[] fileReferences = getFileReferences(value);
 
 				node = new FileNode(pathFragments, Arrays.asList(fileReferences));
@@ -175,14 +161,14 @@ public class TVFSDecoder {
 	public TVFSFile loadFile(final ByteBuffer fileBuffer) throws IOException {
 		final ByteBuffer localBuffer = fileBuffer.slice();
 
-		// check identifier
+		// 检查标识符
 
 		if ((localBuffer.remaining() < IDENTIFIER.remaining())
 				|| !localBuffer.limit(IDENTIFIER.remaining()).equals(IDENTIFIER)) {
 			throw new MalformedCASCStructureException("missing TVFS identifier");
 		}
 
-		// decode header
+		// 解码头部
 
 		localBuffer.limit(localBuffer.capacity());
 		localBuffer.position(IDENTIFIER.remaining());

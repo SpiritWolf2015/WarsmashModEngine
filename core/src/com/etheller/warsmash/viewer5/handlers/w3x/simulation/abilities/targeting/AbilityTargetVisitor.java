@@ -13,7 +13,7 @@ public interface AbilityTargetVisitor<T> {
 
 	T accept(CItem target);
 
-	// simple cast
+	// 简单施法
 	AbilityTargetVisitor<CUnit> UNIT = new AbilityTargetVisitorAnon704();
 
 	AbilityTargetVisitor<CDestructable> DESTRUCTABLE = new AbilityTargetVisitorAnon703();

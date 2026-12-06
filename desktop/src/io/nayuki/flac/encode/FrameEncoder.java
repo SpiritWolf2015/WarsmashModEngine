@@ -33,7 +33,7 @@ import io.nayuki.flac.common.FrameInfo;
  */
 final class FrameEncoder {
 	
-	/*---- Static functions ----*/
+	/* ---- 静态函数 ---- */
 	
 	public static SizeEstimate<FrameEncoder> computeBest(int sampleOffset, long[][] samples, int sampleDepth, int sampleRate, SearchOptions opt) {
 		FrameEncoder enc = new FrameEncoder(sampleOffset, samples, sampleDepth, sampleRate);
@@ -44,7 +44,7 @@ final class FrameEncoder {
 			enc.metadata.channelAssignment = numChannels - 1;
 			for (int i = 0; i < encoderInfo.length; i++)
 				encoderInfo[i] = SubframeEncoder.computeBest(samples[i], sampleDepth, opt);
-		} else {  // Explore the 4 stereo encoding modes
+		} else {  // 探查 4 种立体声编码模式
 			long[] left  = samples[0];
 			long[] right = samples[1];
 			long[] mid  = new long[samples[0].length];
@@ -82,7 +82,7 @@ final class FrameEncoder {
 				throw new AssertionError();
 		}
 		
-		// Add up subframe sizes
+		// 累加各子帧大小
 		long size = 0;
 		enc.subEncoders = new SubframeEncoder[encoderInfo.length];
 		for (int i = 0; i < enc.subEncoders.length; i++) {
@@ -102,8 +102,8 @@ final class FrameEncoder {
 			throw new AssertionError(e);
 		}
 		
-		// Count padding and footer
-		size = (size + 7) / 8;  // Round up to nearest byte
+		// 计入填充与帧尾
+		size = (size + 7) / 8;  // 向上取整到最近的字节
 		size += 2;  // CRC-16
 		return new SizeEstimate<>(size, enc);
 	}
@@ -130,10 +130,10 @@ final class FrameEncoder {
 	
 	
 	
-	/*---- Public methods ----*/
+	/* ---- 公有方法 ---- */
 	
 	public void encode(long[][] samples, BitOutputStream out) throws IOException {
-		// Check arguments
+		// 检查参数
 		Objects.requireNonNull(samples);
 		Objects.requireNonNull(out);
 		if (samples[0].length != metadata.blockSize)

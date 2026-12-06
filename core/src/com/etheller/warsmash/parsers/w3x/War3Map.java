@@ -41,10 +41,10 @@ public class War3Map implements DataSource {
 
 	public War3Map(final DataSource dataSource, final String mapFileName) {
 		try {
-			// Slightly complex. Here's the theory:
+			// 稍复杂，原理如下：
 			// 1.) Copy map into RAM
 			// 2.) Setup a Data Source that will read assets
-			// from either the map or the game, giving the map priority.
+			// 来自地图或游戏，其中地图优先。
 
 			SeekableByteChannel sbc;
 			sbc = new SeekableInMemoryByteChannel(dataSource.read(mapFileName).array());
@@ -66,10 +66,10 @@ public class War3Map implements DataSource {
 				this.internalMpqContentsDataSource = new FolderDataSource(mapFileName.toPath());
 			}
 			else {
-				// Slightly complex. Here's the theory:
+				// 稍复杂，原理如下：
 				// 1.) Copy map into RAM
 				// 2.) Setup a Data Source that will read assets
-				// from either the map or the game, giving the map priority.
+				// 来自地图或游戏，其中地图优先。
 				SeekableByteChannel sbc;
 				try (InputStream mapStream = new FileInputStream(mapFileName)) {
 					final byte[] mapData = IOUtils.toByteArray(mapStream);
@@ -89,7 +89,7 @@ public class War3Map implements DataSource {
 	}
 
 	public MpqDataSource getInternalMpqContentsDataSource() {
-		// TODO remove cast
+		// 待办：移除强制转换
 		return (MpqDataSource) this.internalMpqContentsDataSource;
 	}
 

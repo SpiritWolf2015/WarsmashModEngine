@@ -60,9 +60,7 @@ SOFTWARE.
 public class JSONWriter {
     private static final int maxdepth = 200;
 
-    /**
-     * The comma flag determines if a comma should be output before the next
-     * value.
+    /** 逗号标志决定下一个值之前是否应输出逗号。
      */
     private boolean comma;
 
@@ -76,23 +74,19 @@ public class JSONWriter {
      */
     protected char mode;
 
-    /**
-     * The object/array stack.
+    /** 对象与数组的栈。
      */
     private final JSONObject stack[];
 
-    /**
-     * The stack top index. A value of 0 indicates that the stack is empty.
+    /** 栈顶索引，值为 0 表示栈为空。
      */
     private int top;
 
-    /**
-     * The writer that will receive the output.
+    /** 接收输出的 writer。
      */
     protected Appendable writer;
 
-    /**
-     * Make a fresh JSONWriter. It can be used to build one JSON text.
+    /** 创建新的 JSONWriter，可用于构建一段 JSON 文本。
      */
     public JSONWriter(Appendable w) {
         this.comma = false;
@@ -102,11 +96,7 @@ public class JSONWriter {
         this.writer = w;
     }
 
-    /**
-     * Append a value.
-     * @param string A string value.
-     * @return this
-     * @throws JSONException If the value is out of sequence.
+    /** 追加一个值。@param string 为字符串值，@return 返回 this，@throws JSONException 表示值顺序不对。
      */
     private JSONWriter append(String string) throws JSONException {
         if (string == null) {
@@ -119,9 +109,9 @@ public class JSONWriter {
                 }
                 this.writer.append(string);
             } catch (IOException e) {
-            	// Android as of API 25 does not support this exception constructor
-            	// however we won't worry about it. If an exception is happening here
-            	// it will just throw a "Method not found" exception instead.
+            	// Android API 25 不支持该异常构造器
+            	// 不过暂不处理；若此处发生异常
+            	// 而会直接抛出 Method not found 异常。
                 throw new JSONException(e);
             }
             if (this.mode == 'o') {
@@ -152,12 +142,7 @@ public class JSONWriter {
         throw new JSONException("Misplaced array.");
     }
 
-    /**
-     * End something.
-     * @param m Mode
-     * @param c Closing character
-     * @return this
-     * @throws JSONException If unbalanced.
+    /** 结束某个结构。@param m 为模式，@param c 为结束字符，@return 返回 this，@throws JSONException 表示不平衡。
      */
     private JSONWriter end(char m, char c) throws JSONException {
         if (this.mode != m) {
@@ -169,42 +154,28 @@ public class JSONWriter {
         try {
             this.writer.append(c);
         } catch (IOException e) {
-        	// Android as of API 25 does not support this exception constructor
-        	// however we won't worry about it. If an exception is happening here
-        	// it will just throw a "Method not found" exception instead.
+        	// Android API 25 不支持该异常构造器
+        	// 不过暂不处理；若此处发生异常
+        	// 而会直接抛出 Method not found 异常。
             throw new JSONException(e);
         }
         this.comma = true;
         return this;
     }
 
-    /**
-     * End an array. This method most be called to balance calls to
-     * <code>array</code>.
-     * @return this
-     * @throws JSONException If incorrectly nested.
+    /** 结束数组。必须调用此方法以与 array 的调用配对。@return 返回 this，@throws JSONException 表示嵌套不正确。
      */
     public JSONWriter endArray() throws JSONException {
         return this.end('a', ']');
     }
 
-    /**
-     * End an object. This method most be called to balance calls to
-     * <code>object</code>.
-     * @return this
-     * @throws JSONException If incorrectly nested.
+    /** 结束对象。必须调用此方法以与 object 的调用配对。@return 返回 this，@throws JSONException 表示嵌套不正确。
      */
     public JSONWriter endObject() throws JSONException {
         return this.end('k', '}');
     }
 
-    /**
-     * Append a key. The key will be associated with the next value. In an
-     * object, every value must be preceded by a key.
-     * @param string A key string.
-     * @return this
-     * @throws JSONException If the key is out of place. For example, keys
-     *  do not belong in arrays or if the key is null.
+    /** 追加一个键，该键将与下一个值关联。在对象中每个值前都必须有键。@param string 为键字符串，@return 返回 this，@throws JSONException 表示键位置不当，例如键不属于数组或键为 null。
      */
     public JSONWriter key(String string) throws JSONException {
         if (string == null) {
@@ -213,7 +184,7 @@ public class JSONWriter {
         if (this.mode == 'k') {
             try {
                 JSONObject topObject = this.stack[this.top - 1];
-                // don't use the built in putOnce method to maintain Android support
+                // 不要使用内置的 putOnce 方法，以保持对 Android 的支持
 				if(topObject.has(string)) {
 					throw new JSONException("Duplicate key \"" + string + "\"");
 				}
@@ -227,9 +198,9 @@ public class JSONWriter {
                 this.mode = 'o';
                 return this;
             } catch (IOException e) {
-            	// Android as of API 25 does not support this exception constructor
-            	// however we won't worry about it. If an exception is happening here
-            	// it will just throw a "Method not found" exception instead.
+            	// Android API 25 不支持该异常构造器
+            	// 不过暂不处理；若此处发生异常
+            	// 而会直接抛出 Method not found 异常。
                 throw new JSONException(e);
             }
         }
@@ -261,10 +232,7 @@ public class JSONWriter {
     }
 
 
-    /**
-     * Pop an array or object scope.
-     * @param c The scope to close.
-     * @throws JSONException If nesting is wrong.
+    /** 弹出数组或对象作用域。@param c 为待关闭的作用域，@throws JSONException 表示嵌套错误。
      */
     private void pop(char c) throws JSONException {
         if (this.top <= 0) {
@@ -282,10 +250,7 @@ public class JSONWriter {
             : 'k';
     }
 
-    /**
-     * Push an array or object scope.
-     * @param jo The scope to open.
-     * @throws JSONException If nesting is too deep.
+    /** 压入数组或对象作用域。@param jo 为待打开的作用域，@throws JSONException 表示嵌套过深。
      */
     private void push(JSONObject jo) throws JSONException {
         if (this.top >= maxdepth) {
@@ -337,14 +302,14 @@ public class JSONWriter {
             throw new JSONException("Bad value from toJSONString: " + object);
         }
         if (value instanceof Number) {
-            // not all Numbers may match actual JSON Numbers. i.e. Fractions or Complex
+            // 并非所有 Number 都对应真正的 JSON 数字，例如分数或复数
             final String numberAsString = JSONObject.numberToString((Number) value);
             if(JSONObject.NUMBER_PATTERN.matcher(numberAsString).matches()) {
-                // Close enough to a JSON number that we will return it unquoted
+                // 足够接近 JSON 数字，可以原样不加引号返回
                 return numberAsString;
             }
-            // The Number value is not a valid JSON number.
-            // Instead we will quote it as a string
+            // 该 Number 值不是合法的 JSON 数字。
+            // 改为把它当作字符串引用
             return JSONObject.quote(numberAsString);
         }
         if (value instanceof Boolean || value instanceof JSONObject
@@ -368,44 +333,26 @@ public class JSONWriter {
         return JSONObject.quote(value.toString());
     }
 
-    /**
-     * Append either the value <code>true</code> or the value
-     * <code>false</code>.
-     * @param b A boolean.
-     * @return this
-     * @throws JSONException
+    /** 追加 true 或 false 值。@param b 为 boolean，@return 返回 this，@throws JSONException 表示写入失败。
      */
     public JSONWriter value(boolean b) throws JSONException {
         return this.append(b ? "true" : "false");
     }
 
-    /**
-     * Append a double value.
-     * @param d A double.
-     * @return this
-     * @throws JSONException If the number is not finite.
+    /** 追加 double 值。@param d 为 double，@return 返回 this，@throws JSONException 表示数值非有限。
      */
     public JSONWriter value(double d) throws JSONException {
         return this.value(Double.valueOf(d));
     }
 
-    /**
-     * Append a long value.
-     * @param l A long.
-     * @return this
-     * @throws JSONException
+    /** 追加 long 值。@param l 为 long，@return 返回 this，@throws JSONException 表示写入失败。
      */
     public JSONWriter value(long l) throws JSONException {
         return this.append(Long.toString(l));
     }
 
 
-    /**
-     * Append an object value.
-     * @param object The object to append. It can be null, or a Boolean, Number,
-     *   String, JSONObject, or JSONArray, or an object that implements JSONString.
-     * @return this
-     * @throws JSONException If the value is out of sequence.
+    /** 追加对象值。@param object 为待追加对象，可为 null、Boolean、Number、String、JSONObject、JSONArray 或实现 JSONString 的对象，@return 返回 this，@throws JSONException 表示值顺序不对。
      */
     public JSONWriter value(Object object) throws JSONException {
         return this.append(valueToString(object));

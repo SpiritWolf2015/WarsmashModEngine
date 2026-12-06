@@ -181,7 +181,7 @@ public class CUnitSetTypeIdPart1 {
 		sharedAbilities.addAll(previousUnitType.getHeroAbilityList());
 		final List<War3ID> newIds = new ArrayList<War3ID>(this.outer.unitType.getAbilityList());
 		newIds.addAll(this.outer.unitType.getHeroAbilityList());
-		sharedAbilities.retainAll(newIds); // TODO Seems wasteful, but need to avoid messing up heros on transform
+		sharedAbilities.retainAll(newIds); // 待办：看起来很浪费，但必须避免变形时把英雄弄乱
 		final List<CAbility> persistedAbilities = new ArrayList<>();
 		final List<CAbility> removedAbilities = new ArrayList<>();
 		final List<CAbility> startingAbilities = new ArrayList<>(this.outer.abilities);
@@ -203,11 +203,11 @@ public class CUnitSetTypeIdPart1 {
 		game.getUnitData().addMissingDefaultAbilitiesToUnit(game, game.getHandleIdAllocator(), this.outer.unitType, false, -1,
 				this.outer.speed, this.outer);
 		{
-			// Remove and add the persisted abilities, so that some stuff like move and
-			// attack are "first" in the end resulting list. This is "dumb" and a better
+			// 移除并重新加入需持久化的技能，使移动与
+			// 攻击等"排"在最终列表前面。这做法很"笨"，
 			// design later might be worth considering; it fixes a bug where otherwise
-			// `Chaos` used on a worker into another near identical worker was changing the
-			// ability order used by "smart" such that the unit would prefer Attack over
+			// 对几乎相同的另一工人使用 `Chaos` 会改变
+			// "smart" 所用的技能顺序，使单位更倾向攻击而非
 			// Harvest
 			for (final CAbility persisted : persistedAbilities) {
 				this.outer.abilities.remove(persisted);

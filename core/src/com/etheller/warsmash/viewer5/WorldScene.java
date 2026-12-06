@@ -40,14 +40,14 @@ public class WorldScene extends Scene {
 
 	@Override
 	public void clear() {
-		// First remove references to this scene stored in the instances.
+		// 先移除实例中保存的对该场景的引用。
 		for (final GridCell cell : this.grid.cells) {
 			for (final ModelInstance instance : cell.instances) {
 				instance.scene = null;
 			}
 		}
 
-		// Then remove references to the instances.
+		// 再移除对实例的引用。
 		this.grid.clear();
 	}
 
@@ -56,7 +56,7 @@ public class WorldScene extends Scene {
 		this.visibleCells = 0;
 		this.visibleInstances = 0;
 
-		// Update and collect all of the visible instances.
+		// 更新并收集全部可见实例。
 		instanceProcessor.reset(dt, frame);
 		for (final GridCell cell : this.grid.cells) {
 			if (cell.isVisible(this.camera) || true) {

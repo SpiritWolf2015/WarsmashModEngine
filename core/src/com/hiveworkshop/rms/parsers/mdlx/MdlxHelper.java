@@ -6,8 +6,8 @@ import com.hiveworkshop.rms.parsers.mdlx.mdl.MdlUtils;
 
 public class MdlxHelper extends MdlxGenericObject {
 	public MdlxHelper() {
-		super(0x0); // NOTE: ghostwolf JS didn't pass the 0x1 flag????
-		// ANOTHER NOTE: setting the 0x1 flag causes other fan programs to spam error
+		super(0x0); // 注意：ghostwolf 的 JS 没有传 0x1 标志？？？？
+		// 另一条注意：设置 0x1 标志会让其它转换程序疯狂报错
 		// messages
 	}
 

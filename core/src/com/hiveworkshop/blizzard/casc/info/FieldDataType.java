@@ -1,25 +1,18 @@
 package com.hiveworkshop.blizzard.casc.info;
 
-/**
- * Field data types to help with decoding values.
+/** 用于辅助解码取值的字段数据类型。
  */
 public enum FieldDataType {
-	/**
-	 * Field contains textual data. Size ignored.
+	/** 字段含文本数据，忽略大小。
 	 */
 	STRING,
-	/**
-	 * Field is a decimal number. Size determines number of bytes used to represent
-	 * it.
+	/** 字段是十进制数，大小决定表示它所用的字节数。
 	 */
 	DEC,
-	/**
-	 * Field is a hexadecimal string. Size is number of bytes used to represent it
-	 * with every 2 characters representing 1 byte.
+	/** 字段是十六进制字符串，大小是表示它所用的字节数，每 2 个字符表示 1 字节。
 	 */
 	HEX,
-	/**
-	 * This field type is currently not supported.
+	/** 目前不支持该字段类型。
 	 */
 	UNSUPPORTED
 }

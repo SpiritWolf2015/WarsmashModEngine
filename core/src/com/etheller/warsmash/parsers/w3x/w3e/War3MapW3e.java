@@ -9,9 +9,7 @@ import com.etheller.warsmash.util.War3ID;
 import com.google.common.io.LittleEndianDataInputStream;
 import com.google.common.io.LittleEndianDataOutputStream;
 
-/**
- * war3map.w3e - the environment file.
- */
+/** war3map.w3e —— 环境文件。 */
 public class War3MapW3e {
 	private static final War3ID MAGIC_NUMBER = War3ID.fromString("W3E!");
 	private int version;

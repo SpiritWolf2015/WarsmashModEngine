@@ -36,7 +36,7 @@ public class CBehaviorWispHarvest extends CAbstractRangedBehavior {
 		if ((this.target.getX() != this.unit.getX()) || (this.target.getY() != this.unit.getY())) {
 			this.unit.setX(this.target.getX(), simulation.getWorldCollision(), simulation.getRegionManager());
 			this.unit.setY(this.target.getY(), simulation.getWorldCollision(), simulation.getRegionManager());
-			simulation.unitRepositioned(this.unit); // dont interpolate, instant jump
+			simulation.unitRepositioned(this.unit); // 不插值，直接跳变
 		}
 		final int gameTurnTick = simulation.getGameTurnTick();
 		if ((gameTurnTick - this.lastIncomeTick) >= this.abilityWispHarvest.getPeriodicIntervalLengthTicks()) {
@@ -58,7 +58,7 @@ public class CBehaviorWispHarvest extends CAbstractRangedBehavior {
 			this.unit.getUnitAnimationListener().forceResetCurrentAnimation();
 		}
 		simulation.unitLoopSoundEffectEvent(this.unit, this.abilityWispHarvest.getAlias());
-		// TODO maybe use visitor instead of cast
+		// 待办：也许改用访问者模式代替强制转换
 		this.spellEffectOverDestructable = simulation.createSpellEffectOverDestructable(this.unit,
 				(CDestructable) this.target, this.abilityWispHarvest.getAlias(),
 				this.abilityWispHarvest.getArtAttachmentHeight());
@@ -71,7 +71,7 @@ public class CBehaviorWispHarvest extends CAbstractRangedBehavior {
 		}
 		simulation.unitStopSoundEffectEvent(this.unit, this.abilityWispHarvest.getAlias());
 		simulation.untagTreeOwned((CDestructable) this.target);
-		// TODO maybe use visitor instead of cast
+		// 待办：也许改用访问者模式代替强制转换
 		if (this.spellEffectOverDestructable != null) {
 			this.spellEffectOverDestructable.remove();
 			this.spellEffectOverDestructable = null;

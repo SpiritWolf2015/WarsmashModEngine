@@ -12,14 +12,14 @@ public class HashLookup implements Serializable {
 	public final int index;
 	
 	public HashLookup(String path){
-		// *** convert string to 8 bit ascii
+		// 把字符串转换为 8 位 ascii
 		byte[] raw = Cryption.stringToHashable(path);
 		
-		// *** generate hashtable lookup arguments
+		// 生成哈希表查找参数
 		hash = Cryption.HashString(raw, Cryption.MPQ_HASH_NAME_A) & 0xFFFFFFFFL | (long)Cryption.HashString(raw, Cryption.MPQ_HASH_NAME_B)<<32;
 		index = Cryption.HashString(raw, Cryption.MPQ_HASH_TABLE_OFFSET);
 		
-		// *** find file name		
+		// 查找文件名
 		int index = 0;
 		for( int i = raw.length ; --i >= 0 ; ){
 			if( raw[i] == (byte) '\\' || raw[i] == (byte) '/' ){
@@ -28,7 +28,7 @@ public class HashLookup implements Serializable {
 			}
 		}
 		
-		// *** save raw ascii file name in-case file is encrypted
+		// 保存原始 ascii 文件名，以防文件被加密
 		lookup = new byte[raw.length - index];
 		System.arraycopy(raw, index, lookup, 0, lookup.length);		
 	}

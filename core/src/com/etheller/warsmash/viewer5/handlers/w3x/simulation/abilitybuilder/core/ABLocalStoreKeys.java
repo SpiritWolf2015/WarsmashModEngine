@@ -1,7 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.core;
 
 public class ABLocalStoreKeys {
-	// Core values
+	// 核心数值
 	public static final String ABILITYEDITORDATA = "_abilityEditorData";
 	public static final String LEVELDATA = "_levelData";
 	public static final String PARENTLEVELDATA = "_parentLevelData";
@@ -32,21 +32,21 @@ public class ABLocalStoreKeys {
 	public static final String FLEXABILITY = "_flexAbility";
 	public static final String PAIRABILITY = "_pairAbility";
 	
-	// Aura Template
+	// 光环模板
 	public static final String AURAGROUP = "_auraGroup";
 	
-	// FX names
+	// 特效名称
 	public static final String LASTCREATEDFX = "_lastCreatedFx";
 	public static final String LASTCREATEDLIGHTNING = "_lastCreatedLtng";
 	
-	// Unit Names
+	// 单位名称
 	public static final String ENUMUNIT = "_enumUnit#";
 	public static final String MATCHINGUNIT = "_matchingUnit#";
 	public static final String LASTCREATEDUNIT = "_lastCreatedUnit";
 	public static final String LASTADDEDUNIT = "_lastAddedUnit";
 	public static final String LASTREMOVEDDUNIT = "_lastRemovedUnit";
 	
-	// Ability Names
+	// 技能名称
 	public static final String LASTCREATEDABILITY = "_lastCreatedAbility";
 	public static final String LASTCREATEDBUFF = "_lastCreatedBuff";
 	public static final String LASTADDEDABILITY = "_lastAddedAbility";
@@ -58,7 +58,7 @@ public class ABLocalStoreKeys {
 
 	public static final String LASTCREATEDDESTBUFF = "_lastCreatedDestBuff";
 	
-	//Generic Targeting
+	// 通用目标选取
 	public static final String ATTACKINGUNIT = "_attackingUnit#";
 	public static final String ATTACKEDUNIT = "_attackedUnit#";
 	public static final String ABILITYTARGETEDUNIT = "_abilityTargetedUnit#";
@@ -66,7 +66,7 @@ public class ABLocalStoreKeys {
 	public static final String ABILITYTARGETEDITEM = "_abilityTargetedItem#";
 	public static final String ABILITYTARGETEDLOCATION = "_abilityTargetedLocation#";
 
-	//Event Targeting
+	// 事件目标选取
 	public static final String EVENTABILITY = "_eventAbility#";
 	public static final String EVENTABILITYID = "_eventAbilityId#";
 	public static final String EVENTCASTINGUNIT = "_eventCastingUnit#";
@@ -75,7 +75,7 @@ public class ABLocalStoreKeys {
 	public static final String EVENTTARGETEDITEM = "_eventTargetedItem#";
 	public static final String EVENTTARGETEDLOCATION = "_eventTargetedLocation#";
 	
-	//Generic Attacks
+	// 通用攻击
 	public static final String BASEDAMAGEDEALT = "_baseDamageDealt#";
 	public static final String BONUSDAMAGEDEALT = "_bonusDamageDealt#";
 	public static final String TOTALDAMAGEDEALT = "_totalDamageDealt#";
@@ -92,7 +92,7 @@ public class ABLocalStoreKeys {
 	public static final String LASTCREATEDTODEVENT = "_lastCreatedToDEvent";
 	
 
-	// Dest Names
+	// 可破坏物名称
 	public static final String BUFFEDDEST = "_buffedDest#";
 	public static final String ENUMDESTRUCTABLE = "_enumDest#";
 	
@@ -119,43 +119,43 @@ public class ABLocalStoreKeys {
 	
 	
 
-	// NonStackingStatBuff Names
+	// 不叠加属性 buff 名称
 	public static final String LASTCREATEDNSSB = "_lastCreatedNSSB";
 	
-	// StateModBuff Names
+	// 状态修改 buff 名称
 	public static final String LASTCREATEDSMB = "_lastCreatedSMB";
 
-	// AttackEvasionListener Names
+	// 攻击闪避监听器名称
 	public static final String LASTCREATEDAEL = "_lastCreatedAEL";
 	public static final String DAMAGEISATTACK = "_damageIsAttack#";
 	public static final String DAMAGEISRANGED = "_damageIsRanged#";
 
-	// AttackPostDamageListener Names
+	// 攻击后伤害监听器名称
 	public static final String LASTCREATEDAPoDL = "_lastCreatedAPoDL";
 
-	// AttackPreDamageListener Names
+	// 攻击前伤害监听器名称
 	public static final String LASTCREATEDAPrDL = "_lastCreatedAPrDL";
 	public static final String PREDAMAGERESULT = "_preDamageResult#";
 	public static final String PREDAMAGESTACKING = "_preDamageStacking#";
 	
-	// DamageTakenListener Names
+	// 承受伤害监听器名称
 	public static final String LASTCREATEDDTL = "_lastCreatedDTL";
 
-	// DamageTakenModificationListener Names
+	// DamageTakenModificationListener 名称
 	public static final String LASTCREATEDDTML = "_lastCreatedDTML";
 	public static final String DAMAGEMODRESULT = "_damageModResult#";
 
-	// DamageTakenModificationListener Names
+	// DamageTakenModificationListener 名称
 	public static final String LASTCREATEDFDTML = "_lastCreatedFDTML";
 	
-	// DeathReplacementEffect Names
+	// 死亡替代效果名称
 	public static final String LASTCREATEDDRE = "_lastCreatedDRE";
 	public static final String KILLINGUNIT = "_killingUnit#";
 	public static final String DYINGUNIT = "_dyingUnit#";
 	public static final String DEATHRESULT = "_deathResult#";
 	public static final String DEATHSTACKING = "_deathStacking#";
 	
-	// Reaction Names
+	// 反应名称
 	public static final String LASTCREATEDAtkPRL = "_lastCreatedAtkPRL";
 	public static final String LASTCREATEDAbPRL = "_lastCreatedAbPRL";
 	public static final String LASTCREATEDAbERL = "_lastCreatedAbERL";
@@ -166,7 +166,7 @@ public class ABLocalStoreKeys {
 	public static final String REACTIONABILITYCASTER = "_reactionAbilityCaster#";
 	public static final String REACTIONABILITYTARGET = "_reactionAbilityTarget#";
 	
-	// Behavior Change Names
+	// 行为变更名称
 	public static final String LASTCREATEDBCL = "_lastCreatedBCL";
 	public static final String PRECHANGEBEHAVIOR = "_preChangeBehavior#";
 	public static final String POSTCHANGEBEHAVIOR = "_postChangeBehaviorj#";

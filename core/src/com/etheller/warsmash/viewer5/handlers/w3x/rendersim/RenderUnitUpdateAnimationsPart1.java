@@ -69,11 +69,11 @@ public class RenderUnitUpdateAnimationsPart1 {
 	public void run() {
 
 		if (invisible && !this.outer.invisible) {
-			// turn invisible instantly
+			// 立即变为隐形
 			colorNeedsUpdate = true;
 		}
 		else if (!invisible && this.outer.invisible) {
-			// show instantly
+			// 立即显示
 			colorNeedsUpdate = true;
 		}
 		else if ((this.outer.simulationUnit.getFadeTimer() != null) && this.outer.simulationUnit.getFadeTimer().isRunning()) {

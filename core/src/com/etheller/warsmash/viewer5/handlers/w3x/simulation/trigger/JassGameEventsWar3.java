@@ -3,23 +3,23 @@ package com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger;
 import com.etheller.interpreter.ast.util.CHandle;
 
 //===================================================
-//Game, Player and Unit Events
+// 游戏、玩家与单位事件
 //
-//When an event causes a trigger to fire these
-//values allow the action code to determine which
-//event was dispatched and therefore which set of
-//native functions should be used to get information
-//about the event.
+// 当某个事件使触发器触发时，这些
+// 值让动作代码判断
+// 分发了哪个事件，从而决定
+// 应使用哪一组
+// 原生函数来获取
 //
-//Do NOT change the order or value of these constants
-//without insuring that the JASS_GAME_EVENTS_WAR3 enum
-//is changed to match.
+// 不要改动这些常量的顺序或取值，
+// 除非确保 JASS_GAME_EVENTS_WAR3 枚举
+// 也相应改动。
 //
 //===================================================
 
 public enum JassGameEventsWar3 implements CHandle {
 	// ===================================================
-	// For use with TriggerRegisterGameEvent
+	// 配合 TriggerRegisterGameEvent 使用
 	// ===================================================
 	EVENT_GAME_VICTORY, EVENT_GAME_END_LEVEL,
 
@@ -34,14 +34,14 @@ public enum JassGameEventsWar3 implements CHandle {
 	EVENT_GAME_SHOW_SKILL, EVENT_GAME_BUILD_SUBMENU,
 
 	// ===================================================
-	// For use with TriggerRegisterPlayerEvent
+	// 配合 TriggerRegisterPlayerEvent 使用
 	// ===================================================
 	EVENT_PLAYER_STATE_LIMIT, EVENT_PLAYER_ALLIANCE_CHANGED,
 
 	EVENT_PLAYER_DEFEAT, EVENT_PLAYER_VICTORY, EVENT_PLAYER_LEAVE, EVENT_PLAYER_CHAT, EVENT_PLAYER_END_CINEMATIC,
 
 	// ===================================================
-	// For use with TriggerRegisterPlayerUnitEvent
+	// 配合 TriggerRegisterPlayerUnitEvent 使用
 	// ===================================================
 	EVENT_PLAYER_UNIT_ATTACKED, EVENT_PLAYER_UNIT_RESCUED,
 
@@ -69,7 +69,7 @@ public enum JassGameEventsWar3 implements CHandle {
 	EVENT_PLAYER_UNIT_LOADED,
 
 	// ===================================================
-	// For use with TriggerRegisterUnitEvent
+	// 配合 TriggerRegisterUnitEvent 使用
 	// ===================================================
 
 	EVENT_UNIT_DAMAGED, EVENT_UNIT_DEATH, EVENT_UNIT_DECAY, EVENT_UNIT_DETECTED, EVENT_UNIT_HIDDEN, EVENT_UNIT_SELECTED,
@@ -77,7 +77,7 @@ public enum JassGameEventsWar3 implements CHandle {
 
 	EVENT_UNIT_STATE_LIMIT,
 
-	// Events which may have a filter for the "other unit"
+	// 可能带"其它单位"过滤器的事件
 	//
 	EVENT_UNIT_ACQUIRED_TARGET, EVENT_UNIT_TARGET_IN_RANGE, EVENT_UNIT_ATTACKED, EVENT_UNIT_RESCUED,
 
@@ -85,8 +85,8 @@ public enum JassGameEventsWar3 implements CHandle {
 
 	EVENT_UNIT_UPGRADE_START, EVENT_UNIT_UPGRADE_CANCEL, EVENT_UNIT_UPGRADE_FINISH,
 
-// Events which involve the specified unit performing
-// training of other units
+// 涉及指定单位执行
+// 训练其它单位的事件
 //
 	EVENT_UNIT_TRAIN_START, EVENT_UNIT_TRAIN_CANCEL, EVENT_UNIT_TRAIN_FINISH,
 
@@ -110,12 +110,12 @@ public enum JassGameEventsWar3 implements CHandle {
 	EVENT_DIALOG_BUTTON_CLICK, EVENT_DIALOG_CLICK,
 
 	// ===================================================
-	// Frozen Throne Expansion Events
-	// Need to be added here to preserve compat
+	// 冰封王座资料片事件
+	// 为保持兼容需加在这里
 	// ===================================================
 
 	// ===================================================
-	// For use with TriggerRegisterGameEvent
+	// 配合 TriggerRegisterGameEvent 使用
 	// ===================================================
 
 	EVENT_GAME_LOADED, EVENT_GAME_TOURNAMENT_FINISH_SOON, EVENT_GAME_TOURNAMENT_FINISH_NOW, EVENT_GAME_SAVE,
@@ -123,7 +123,7 @@ public enum JassGameEventsWar3 implements CHandle {
 	EVENT_UNKNOWN_TFT_CODE_260,
 
 	// ===================================================
-	// For use with TriggerRegisterPlayerEvent
+	// 配合 TriggerRegisterPlayerEvent 使用
 	// ===================================================
 
 	EVENT_PLAYER_ARROW_LEFT_DOWN, EVENT_PLAYER_ARROW_LEFT_UP, EVENT_PLAYER_ARROW_RIGHT_DOWN,
@@ -131,7 +131,7 @@ public enum JassGameEventsWar3 implements CHandle {
 	EVENT_PLAYER_ARROW_UP_UP,
 
 	// ===================================================
-	// For use with TriggerRegisterPlayerUnitEvent
+	// 配合 TriggerRegisterPlayerUnitEvent 使用
 	// ===================================================
 
 	EVENT_PLAYER_UNIT_SELL, EVENT_PLAYER_UNIT_CHANGE_OWNER, EVENT_PLAYER_UNIT_SELL_ITEM,
@@ -142,7 +142,7 @@ public enum JassGameEventsWar3 implements CHandle {
 	EVENT_UNKNOWN_TFT_CODE_282, EVENT_UNKNOWN_TFT_CODE_283, EVENT_UNKNOWN_TFT_CODE_284, EVENT_UNKNOWN_TFT_CODE_285,
 
 	// ===================================================
-	// For use with TriggerRegisterUnitEvent
+	// 配合 TriggerRegisterUnitEvent 使用
 	// ===================================================
 
 	EVENT_UNIT_SELL, EVENT_UNIT_CHANGE_OWNER, EVENT_UNIT_SELL_ITEM, EVENT_UNIT_SPELL_CHANNEL, EVENT_UNIT_SPELL_CAST,
@@ -150,38 +150,38 @@ public enum JassGameEventsWar3 implements CHandle {
 
 	// ===================================================
 	// ===================================================
-	// Below are for 1.32 emulation support
+	// 下面用于 1.32 模拟支持
 	EVENT_UNKNOWN_RF_CODE_295, EVENT_UNKNOWN_RF_CODE_296, EVENT_UNKNOWN_RF_CODE_297, EVENT_UNKNOWN_RF_CODE_298,
 	EVENT_UNKNOWN_RF_CODE_299, EVENT_UNKNOWN_RF_CODE_300, EVENT_UNKNOWN_RF_CODE_301, EVENT_UNKNOWN_RF_CODE_302,
 	EVENT_UNKNOWN_RF_CODE_303, EVENT_UNKNOWN_RF_CODE_304,
 
-	// use TriggerRegisterPlayerEvent
+	// 使用 TriggerRegisterPlayerEvent
 	EVENT_PLAYER_MOUSE_DOWN, EVENT_PLAYER_MOUSE_UP, EVENT_PLAYER_MOUSE_MOVE,
 
-	// use TriggerRegisterPlayerUnitEvent
+	// 使用 TriggerRegisterPlayerUnitEvent
 	EVENT_PLAYER_UNIT_DAMAGED,
 
-	// use TriggerRegisterPlayerEvent
+	// 使用 TriggerRegisterPlayerEvent
 	EVENT_PLAYER_SYNC_DATA,
 
-	// use TriggerRegisterGameEvent
+	// 使用 TriggerRegisterGameEvent
 	EVENT_GAME_CUSTOM_UI_FRAME,
 
-	// use TriggerRegisterPlayerEvent
+	// 使用 TriggerRegisterPlayerEvent
 	EVENT_PLAYER_KEY, EVENT_PLAYER_KEY_DOWN, EVENT_PLAYER_KEY_UP,
 
-	// use TriggerRegisterUnitEvent
+	// 使用 TriggerRegisterUnitEvent
 	EVENT_UNIT_DAMAGING,
 
-	// use TriggerRegisterPlayerUnitEvent
+	// 使用 TriggerRegisterPlayerUnitEvent
 	EVENT_PLAYER_UNIT_DAMAGING,
 
 	EVENT_UNKNOWN_RF_CODE_316, EVENT_UNKNOWN_RF_CODE_317,
 
-	// use TriggerRegisterUnitEvent
+	// 使用 TriggerRegisterUnitEvent
 	EVENT_UNIT_STACK_ITEM,
 
-	// use TriggerRegisterPlayerUnitEvent
+	// 使用 TriggerRegisterPlayerUnitEvent
 	EVENT_PLAYER_UNIT_STACK_ITEM,
 
 	;

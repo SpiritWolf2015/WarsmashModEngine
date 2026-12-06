@@ -272,9 +272,9 @@ public class CAbilityHero extends AbstractCAbility {
 		unit.internalPublishHeroStatsChanged();
 	}
 
-	// In the original engine setXp is only called if the passed xp value > the
-	// hero's current xp.
-	// setXp cannot be used to decrease the hero's xp or level.
+	// 原版引擎中仅当传入经验值大于英雄
+	// 当前经验时才调用 setXp。
+	// setXp 不能用于降低英雄的经验或等级。
 	public void setXp(final CSimulation simulation, final CUnit unit, final int xp, boolean showEyeCandy) {
 		final int newXpVal = xp * Math.round(simulation.getPlayer(unit.getPlayerIndex()).getHandicapXP());
 		if (newXpVal > this.xp) {
@@ -293,7 +293,7 @@ public class CAbilityHero extends AbstractCAbility {
 					showEffect);
 		}
 		else {
-			// remove xp TODO
+			// 待办：移除经验
 		}
 	}
 

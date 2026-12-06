@@ -5,7 +5,7 @@ import com.etheller.interpreter.ast.statement.JassReturnNothingStatement;
 public interface JassType {
 	<TYPE> TYPE visit(JassTypeVisitor<TYPE> visitor);
 
-	String getName(); // used for error messages
+	String getName(); // 用于错误消息
 
 	boolean isAssignableFrom(JassType value);
 

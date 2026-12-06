@@ -451,7 +451,7 @@ public class CommonEnvironmentInitPart1 {
 			this.outer.frameHandleType = this.outer.globals.registerHandleType("framehandle");
 			this.outer.minimapiconType = this.outer.globals.registerHandleType("minimapicon");
 
-			// Warsmash Ability API
+			// Warsmash 技能 API
 			this.outer.abilitytypeType = this.outer.globals.registerHandleType("abilitytype");
 			this.outer.orderbuttonType = this.outer.globals.registerHandleType("orderbutton");
 			this.outer.orderbuttontypeType = this.outer.globals.registerHandleType("orderbuttontype");
@@ -459,7 +459,7 @@ public class CommonEnvironmentInitPart1 {
 			this.outer.behaviorexprType = this.outer.globals.registerHandleType("behaviorexpr");
 			this.outer.iconuiType = this.outer.globals.registerHandleType("iconui");
 
-			// Warsmash Ability API 2 "Ability Builder ported to Jass"
+			// Warsmash 技能 API 2：移植到 Jass 的技能构建器
 			this.outer.abilitytypeleveldataType = this.outer.globals.registerHandleType("abilitytypeleveldata");
 			this.outer.targettypeType = this.outer.globals.registerHandleType("targettype");
 			this.outer.targettypesType = this.outer.globals.registerHandleType("targettypes");
@@ -486,7 +486,7 @@ public class CommonEnvironmentInitPart1 {
 			this.outer.resourcetypeType = this.outer.globals.registerHandleType("resourcetype");
 			this.outer.intexprType = this.outer.globals.registerHandleType("intexpr");
 
-			// Warsmash Ability API 3
+			// Warsmash 技能 API 3
 			this.outer.handlelistType = this.outer.globals.registerHandleType("handlelist");
 			this.outer.behaviorcategoryType = this.outer.globals.registerHandleType("behaviorcategory");
 			this.outer.abilitycategoryType = this.outer.globals.registerHandleType("abilitycategory");
@@ -533,7 +533,7 @@ public class CommonEnvironmentInitPart1 {
 					this.outer.mapcontrolType, this.outer.playerslotstateType, this.outer.simulation, this.outer.simulation.getHandleIdAllocator());
 
 			// ============================================================================
-			// Timer API
+			// 计时器 API
 			//
 			this.outer.createTimerFxn = new JassNative961_GetUnitName(this.outer.timerType, this.outer);
 			jassProgramVisitor.getJassNativeManager().createNative("CreateTimer", this.outer.createTimerFxn);

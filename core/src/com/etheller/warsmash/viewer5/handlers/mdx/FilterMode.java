@@ -28,7 +28,7 @@ public class FilterMode {
 				}
 				else if ((((Enum<?>) _sw38).name().equals("ADDALPHA"))) {
 
-								return ADDITIVE_ALPHA; // Add alpha
+								return ADDITIVE_ALPHA; // 增加透明度分量
 
 				}
 				else if ((((Enum<?>) _sw38).name().equals("MODULATE"))) {
@@ -59,7 +59,7 @@ public class FilterMode {
 				}
 				else if ((((Enum<?>) _sw37).name().equals("ADDITIVE"))) {
 
-								return ADDITIVE_ALPHA; // Add alpha
+								return ADDITIVE_ALPHA; // 增加透明度分量
 
 				}
 				else if ((((Enum<?>) _sw37).name().equals("MODULATE"))) {
@@ -74,7 +74,7 @@ public class FilterMode {
 				}
 				else if ((((Enum<?>) _sw37).name().equals("ALPHAKEY"))) {
 
-								return BLEND; // Add alpha
+								return BLEND; // 增加透明度分量
 
 				}
 				else {

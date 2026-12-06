@@ -28,11 +28,11 @@ public abstract class CameraManager {
 	public CameraManager() {
 	}
 
-	// An orbit camera setup example.
-	// Left mouse button controls the orbit itself.
-	// The right mouse button allows to move the camera and the point it's looking
-	// at on the XY plane.
-	// Scrolling zooms in and out.
+	// 环绕相机配置示例。
+	// 鼠标左键控制环绕本身。
+	// 鼠标右键用于移动相机及其注视点
+	// 位于 XY 平面上。
+	// 滚轮用于缩放。
 	public void setupCamera(final Scene scene) {
 		this.canvas = scene.viewer.canvas;
 		this.camera = scene.camera;

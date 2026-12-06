@@ -13,7 +13,7 @@ import com.etheller.warsmash.parsers.fdf.datamodel.FramePoint;
 import com.etheller.warsmash.parsers.fdf.datamodel.TextJustify;
 
 public class TextAreaFrame extends ControlFrame implements ScrollBarFrameScrollBarChangeListener {
-	// TODO where are these colors in the UI definition files?
+	// 待办：这些颜色在 UI 定义文件的什么位置？
 	private final List<String> listItems = new ArrayList<>();
 	private final List<StringFrame> stringFrames = new ArrayList<>();
 	private BitmapFont frameFont;
@@ -48,7 +48,7 @@ public class TextAreaFrame extends ControlFrame implements ScrollBarFrameScrollB
 
 	public void setScrollBarFrame(final ScrollBarFrame scrollBarFrame) {
 		this.scrollBarFrame = scrollBarFrame;
-		// TODO might be a better place to add these set points, but we definitely need
+		// 待办：这些设置点也许有更合适的位置，但确实需要
 		// them
 		scrollBarFrame
 				.addSetPoint(new SetPoint(FramePoint.TOPRIGHT, this, FramePoint.TOPRIGHT, -this.inset, -this.inset));
@@ -96,7 +96,7 @@ public class TextAreaFrame extends ControlFrame implements ScrollBarFrameScrollB
 	public void addItem(final String item, final GameUI gameUI, final Viewport viewport) {
 		this.listItems.add(item);
 		while (this.listItems.size() > this.maxLines) {
-			// TODO this is not performant
+			// 待办：这里性能不好
 			this.listItems.remove(0);
 		}
 		updateUI(gameUI, viewport);

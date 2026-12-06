@@ -51,7 +51,7 @@ public class CAbilityEatTree extends CAbilityTargetSpellBase {
 		final float castRange = getCastRange();
 		final float closeEnoughRange = game.getGameplayConstants().getCloseEnoughRange();
 		if (castRange < closeEnoughRange) {
-			// help with large collision size of buildings... someday maybe this shouldnt be
+			// 帮助处理建筑较大的碰撞尺寸……也许以后不该
 			// needed
 			setCastRange(castRange + closeEnoughRange);
 		}

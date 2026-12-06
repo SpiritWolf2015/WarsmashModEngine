@@ -128,7 +128,7 @@ public class OpenALAudioDevice implements AudioDevice {
 			}
 			alSourcei(this.sourceID, AL_LOOPING, AL_FALSE);
 			alSourcef(this.sourceID, AL_GAIN, this.volume);
-			// Fill initial buffers.
+			// 填充初始缓冲区。
 			int queuedBuffers = 0;
 			for (int i = 0; i < this.bufferCount; i++) {
 				final int bufferID = this.buffers.get(i);
@@ -141,7 +141,7 @@ public class OpenALAudioDevice implements AudioDevice {
 				offset += written;
 				queuedBuffers++;
 			}
-			// Queue rest of buffers, empty.
+			// 把其余空缓冲区入队。
 			this.tempBuffer.clear().flip();
 			for (int i = queuedBuffers; i < this.bufferCount; i++) {
 				final int bufferID = this.buffers.get(i);
@@ -159,7 +159,7 @@ public class OpenALAudioDevice implements AudioDevice {
 		}
 	}
 
-	/** Blocks until some of the data could be buffered. */
+	/** 阻塞直到有部分数据可被缓冲。 */
 	private int fillBuffer(final byte[] data, final int offset, final int length) {
 		final int written = Math.min(this.bufferSize, length);
 
@@ -179,7 +179,7 @@ public class OpenALAudioDevice implements AudioDevice {
 				alSourceQueueBuffers(this.sourceID, bufferID);
 				break outer;
 			}
-			// Wait for buffer to be free.
+			// 等待缓冲区空闲。
 			try {
 				Thread.sleep((long) (1000 * this.secondsPerBuffer));
 			}
@@ -187,7 +187,7 @@ public class OpenALAudioDevice implements AudioDevice {
 			}
 		}
 
-		// A buffer underflow will cause the source to stop.
+		// 缓冲区下溢会导致数据源停止。
 		if (!this.isPlaying || (alGetSourcei(this.sourceID, AL_SOURCE_STATE) != AL_PLAYING)) {
 			alSourcePlay(this.sourceID);
 			this.isPlaying = true;
@@ -265,11 +265,11 @@ public class OpenALAudioDevice implements AudioDevice {
 
 	@Override
 	public void pause() {
-		// A buffer underflow will cause the source to stop.
+		// 缓冲区下溢会导致数据源停止。
 	}
 
 	@Override
 	public void resume() {
-		// Automatically resumes when samples are written
+		// 写入采样后自动恢复
 	}
 }

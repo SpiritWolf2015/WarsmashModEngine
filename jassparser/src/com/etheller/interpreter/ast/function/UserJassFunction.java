@@ -7,11 +7,7 @@ import com.etheller.interpreter.ast.qualifier.JassQualifier;
 import com.etheller.interpreter.ast.statement.JassStatement;
 import com.etheller.interpreter.ast.value.JassType;
 
-/**
- * Not a native
- *
- * @author Retera
- *
+/** 并非原生函数。@author Retera
  */
 public final class UserJassFunction {
 	private final EnumSet<JassQualifier> qualifiers;

@@ -20,45 +20,45 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.item.CItemTypeJass;
 public class CItemData {
 	private static final Logger LOGGER = LogManager.getLogger(CItemData.class);
 
-	private static final String ABILITY_LIST = "abilList"; // replaced from 'iabi'
-	private static final String COOLDOWN_GROUP = "cooldownID"; // replaced from 'icid'
-	private static final String IGNORE_COOLDOWN = "ignoreCD"; // replaced from 'iicd'
-	private static final String NUMBER_OF_CHARGES = "uses"; // replaced from 'iuse'
-	private static final String ACTIVELY_USED = "usable"; // replaced from 'iusa'
-	private static final String PERISHABLE = "perishable"; // replaced from 'iper'
-	private static final String USE_AUTOMATICALLY_WHEN_ACQUIRED = "powerup"; // replaced from 'ipow'
+	private static final String ABILITY_LIST = "abilList"; // 由 'iabi' 替换而来
+	private static final String COOLDOWN_GROUP = "cooldownID"; // 由 'icid' 替换而来
+	private static final String IGNORE_COOLDOWN = "ignoreCD"; // 由 'iicd' 替换而来
+	private static final String NUMBER_OF_CHARGES = "uses"; // 由 'iuse' 替换而来
+	private static final String ACTIVELY_USED = "usable"; // 由 'iusa' 替换而来
+	private static final String PERISHABLE = "perishable"; // 由 'iper' 替换而来
+	private static final String USE_AUTOMATICALLY_WHEN_ACQUIRED = "powerup"; // 由 'ipow' 替换而来
 
-	private static final String GOLD_COST = "goldcost"; // replaced from 'igol'
-	private static final String LUMBER_COST = "lumbercost"; // replaced from 'ilum'
-	private static final String STOCK_MAX = "stockMax"; // replaced from 'isto'
-	private static final String STOCK_REPLENISH_INTERVAL = "stockRegen"; // replaced from 'istr'
-	private static final String STOCK_START_DELAY = "stockStart"; // replaced from 'isst'
+	private static final String GOLD_COST = "goldcost"; // 由 'igol' 替换而来
+	private static final String LUMBER_COST = "lumbercost"; // 由 'ilum' 替换而来
+	private static final String STOCK_MAX = "stockMax"; // 由 'isto' 替换而来
+	private static final String STOCK_REPLENISH_INTERVAL = "stockRegen"; // 由 'istr' 替换而来
+	private static final String STOCK_START_DELAY = "stockStart"; // 由 'isst' 替换而来
 
-	private static final String HIT_POINTS = "HP"; // replaced from 'ihtp'
-	private static final String ARMOR_TYPE = "armor"; // replaced from 'iarm'
+	private static final String HIT_POINTS = "HP"; // 由 'ihtp' 替换而来
+	private static final String ARMOR_TYPE = "armor"; // 由 'iarm' 替换而来
 
-	private static final String LEVEL = "Level"; // replaced from 'ilev'
-	private static final String LEVEL_UNCLASSIFIED = "oldLevel"; // replaced from 'ilvo'
-	private static final String PRIORITY = "prio"; // replaced from 'ipri'
+	private static final String LEVEL = "Level"; // 由 'ilev' 替换而来
+	private static final String LEVEL_UNCLASSIFIED = "oldLevel"; // 由 'ilvo' 替换而来
+	private static final String PRIORITY = "prio"; // 由 'ipri' 替换而来
 
-	private static final String SELLABLE = "sellable"; // replaced from 'isel'
-	private static final String PAWNABLE = "pawnable"; // replaced from 'ipaw'
+	private static final String SELLABLE = "sellable"; // 由 'isel' 替换而来
+	private static final String PAWNABLE = "pawnable"; // 由 'ipaw' 替换而来
 
-	private static final String DROPPED_WHEN_CARRIER_DIES = "drop"; // replaced from 'idrp'
-	private static final String CAN_BE_DROPPED = "droppable"; // replaced from 'idro'
+	private static final String DROPPED_WHEN_CARRIER_DIES = "drop"; // 由 'idrp' 替换而来
+	private static final String CAN_BE_DROPPED = "droppable"; // 由 'idro' 替换而来
 
-	private static final String VALID_TARGET_FOR_TRANSFORMATION = "morph"; // replaced from 'imor'
-	private static final String INCLUDE_AS_RANDOM_CHOICE = "pickRandom"; // replaced from 'iprn'
+	private static final String VALID_TARGET_FOR_TRANSFORMATION = "morph"; // 由 'imor' 替换而来
+	private static final String INCLUDE_AS_RANDOM_CHOICE = "pickRandom"; // 由 'iprn' 替换而来
 
 	private final Map<Integer, RandomItemSet> levelToRandomChoices = new HashMap<>();
-	private static final String CLASSIFICATION = "class"; // replaced from 'icla'
+	private static final String CLASSIFICATION = "class"; // 由 'icla' 替换而来
 
 	private final Map<War3ID, CItemType> itemIdToItemType = new HashMap<>();
 	private final ObjectData itemData;
 
 	public CItemData(final ObjectData itemData) {
 		this.itemData = itemData;
-		// TODO the below is a bit hacky, but needed to build the list of random choices
+		// 待办：下面有点取巧，但要构造随机选项列表又不得不如此
 		for (final String key : this.itemData.keySet()) {
 			final GameObject mutableGameObject = this.itemData.get(key);
 			getItemTypeInstance(War3ID.fromString(key), mutableGameObject);

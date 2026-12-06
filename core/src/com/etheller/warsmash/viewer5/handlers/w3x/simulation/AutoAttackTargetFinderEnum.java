@@ -155,9 +155,9 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.SimulationRend
 		public boolean call(final CUnit unit) {
 			if ((this.source.getAttackBehavior() != null)
 					&& !this.source.getFirstAbilityOfType(CAbilityAttack.class).isDisabled()) {
-				// TODO this "attack behavior null" check was added for some weird Root edge
-				// case with NE, maybe
-				// refactor it later
+				// 待办：这个 "attack behavior null" 检查是为某个诡异的缠绕边界情形加的，
+				// 也许是暗夜精灵相关
+				// 以后重构
 				if (!this.game.getPlayer(this.source.getPlayerIndex()).hasAlliance(unit.getPlayerIndex(),
 						CAllianceType.PASSIVE) && !unit.isDead() && !unit.isInvulnerable()
 						&& !unit.isUnitType(CUnitTypeJass.SLEEPING)) {

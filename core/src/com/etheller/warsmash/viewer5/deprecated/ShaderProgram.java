@@ -9,7 +9,7 @@ public class ShaderProgram {
 	public int webglResource;
 
 	public ShaderProgram(final WebGL webGL, final ShaderUnitDeprecated vertexShader, final ShaderUnitDeprecated fragmentShader) {
-		// TODO Auto-generated constructor stub
+		// 待办：自动生成的构造器存根
 	}
 
 }

@@ -64,7 +64,7 @@ public class BattleNetUIAnon907 implements Runnable {
 			@Override
 			public void run() {
 
-				// clear these out when leaving a screen
+				// 离开屏幕时清空这些
 				this.outer.customCreateCurrentMapConfig = null;
 				this.outer.customCreateCurrentMapInfo = null;
 				this.outer.customCreateCurrentMap = null;

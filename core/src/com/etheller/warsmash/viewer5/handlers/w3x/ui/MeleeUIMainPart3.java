@@ -247,7 +247,7 @@ public class MeleeUIMainPart3 {
 			this.outer.buffBarIcons[i] = buffBarIcon;
 		}
 
-		// Create Simple Info Panel Building Detail
+		// 创建简易信息面板的建筑详情
 		this.outer.simpleInfoPanelBuildingDetail = this.outer.rootFrame.createSimpleFrame("SimpleInfoPanelBuildingDetail",
 				this.outer.smashSimpleInfoPanel, 0);
 		this.outer.simpleBuildingNameValue = (StringFrame) this.outer.rootFrame.getFrameByName("SimpleBuildingNameValue", 0);
@@ -270,14 +270,14 @@ public class MeleeUIMainPart3 {
 		this.outer.simpleBuildQueueBackdrop.setHeight(infoPanelUnitDetailWidth * 0.5f);
 		this.outer.simpleBuildQueueBackdrop.setVisible(false);
 
-		// Create Simple Info Panel Item Detail
+		// 创建简易信息面板的物品详情
 		this.outer.simpleInfoPanelItemDetail = this.outer.rootFrame.createSimpleFrame("SimpleInfoPanelItemDetail",
 				this.outer.smashSimpleInfoPanel, 0);
 		this.outer.simpleItemNameValue = (StringFrame) this.outer.rootFrame.getFrameByName("SimpleItemNameValue", 0);
 		this.outer.simpleItemDescriptionValue = (StringFrame) this.outer.rootFrame.getFrameByName("SimpleItemDescriptionValue", 0);
 		this.outer.simpleInfoPanelItemDetail.setVisible(false);
 
-		// Create Simple Info Panel Destructable Detail
+		// 创建简易信息面板的可破坏物详情
 		this.outer.simpleInfoPanelDestructableDetail = this.outer.rootFrame.createSimpleFrame("SimpleInfoPanelDestructableDetail",
 				this.outer.smashSimpleInfoPanel, 0);
 		this.outer.simpleDestructableNameValue = (StringFrame) this.outer.rootFrame.getFrameByName("SimpleDestructableNameValue",

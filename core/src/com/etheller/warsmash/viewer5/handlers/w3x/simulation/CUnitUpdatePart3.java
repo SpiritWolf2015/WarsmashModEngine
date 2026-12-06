@@ -155,14 +155,14 @@ public class CUnitUpdatePart3 {
 
 								game.removeUnit(this.outer.getWorker());
 
-								// dont add food cost to player 2x
+								// 不要给玩家重复计入两次人口占用
 								trainedUnit.setFoodUsed(trainedUnitType.getFoodUsed());
 								player = game.getPlayer(this.outer.playerIndex);
 								player.setUnitFoodMade(trainedUnit, trainedUnitType.getFoodMade());
 								player.removeTechtreeInProgress(queuedRawcode);
 								player.addTechtreeUnlocked(game, queuedRawcode);
 								this.outer.fireTrainFinishEvents(game, trainedUnit);
-								// nudge the trained unit out around us
+								// 把训练出的单位从自身周围推开
 								trainedUnit.nudgeAround(game, this.outer);
 								game.unitTrainedEvent(this.outer, trainedUnit);
 								if (this.outer.rallyPoint != null) {

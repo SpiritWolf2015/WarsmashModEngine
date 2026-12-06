@@ -38,9 +38,9 @@ public class CAbilityItemWandOfManaStealing extends CAbilityTargetSpellBase {
 		final boolean fullMana = unit.getMana() >= unit.getMaximumMana();
 		final boolean fullHealth = unit.getLife() >= unit.getMaximumLife();
 		if (leaveTargetAlive) {
-			// Observed some bizarre edge case in testing that was attempted to be repeated
-			// here, but it
-			// might be incorrect
+			// 测试中观察到过某个试图复现的奇怪边界情形
+			// 在这里，但它
+			// 可能不正确
 			if ((lifeConvertedToMana != 0) && fullMana) {
 				if (lifeConvertedToLife != 0) {
 					if (fullHealth) {
@@ -59,10 +59,10 @@ public class CAbilityItemWandOfManaStealing extends CAbilityTargetSpellBase {
 			}
 		}
 		else {
-			// Below is the sane case, so if you have a problem with the "leave target
-			// alive" branch above
+			// 下面是正常情形；若对 leave target 有问题
+			// 上面的 alive 分支
 			// (which to my knowledge is not used in melee emulation) then maybe copy the
-			// following as the only
+			// 以下作为唯一
 			// used case (since that would be sane anyway)
 			if (lifeConvertedToLife != 0) {
 				if (lifeConvertedToMana != 0) {

@@ -316,7 +316,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 	RenderUnit selectedUnit;
 	 final List<Integer> subMenuOrderIdStack = new ArrayList<>();
 
-	// TODO remove this & replace with FDF
+	// 待办：移除此处并改用 FDF
 	  Texture activeButtonTexture;
 	 UIFrame inventoryCover;
 	 SpriteFrame cursorFrame;
@@ -346,8 +346,8 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 	 int selectedSoundCount = 0;
 	  MeleeUIActiveCommandUnitTargetFilter activeCommandUnitTargetFilter;
 
-	// TODO these corrections are used for old hardcoded UI stuff, we should
-	// probably remove them later
+	// 待办：这些修正用于旧的硬编码界面代码，以后
+	// 大概该移除
 	  float widthRatioCorrection;
 	  float heightRatioCorrection;
 	 ClickableFrame mouseDownUIFrame;
@@ -496,14 +496,11 @@ String musicSLKPath = _s45h.musicSLKPath;
 		return new MeleeUIMinimap(minimapDisplayArea, playableMapArea, minimapTexture, teamColors, specialIcons);
 	}
 
-	/**
-	 * Called "main" because this was originally written in JASS so that maps could
-	 * override it, and I may convert it back to the JASS at some point.
-	 */
+	/** 之所以叫 main，是因为最初用 JASS 编写以便地图覆盖，之后可能再转回 JASS。 */
 	@Override
 	public void main() {
 		// =================================
-		// Load skins and templates
+		// 加载皮肤与模板
 		// =================================
 		 CRace race = this.localPlayer.getRace();final MeleeUIMainPart4 _s45h = new MeleeUIMainPart4(this, race);
 _s45h.run();
@@ -1431,7 +1428,7 @@ AbilityTarget target = _s45hB.target;
 						 ItemUI itemUI = this.war3MapViewer.getAbilityDataUI().getItemUI(item.getTypeId());
 						final IconUI iconUI = itemUI.getIconUI();
 						final CItemType itemType = item.getItemType();
-						// TODO: below we set menu=false, this is bad, item should be based on item abil
+						// 待办：下面把 menu 设为 false，这不好，物品应基于物品技能
 						final boolean activelyUsed = itemType.isActivelyUsed() && inventoryEnabled;
 						final boolean pawnable = item.isPawnable();
 						final String uberTip = iconUI.getUberTip();
@@ -1618,7 +1615,7 @@ new MeleeUIMethodsPart4(this).run();
 
 	@Override
 	public void heroTokensChanged() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 	}
 
 	@Override
@@ -1875,7 +1872,7 @@ rallied = _s45r2.rallied;
 					int index = 0;
 					for (final RenderUnit renderUnit : selectedUnits) {
 						if (index >= 12) {
-							break; // TODO handle >12 unit selections
+							break; // 待办：处理超过 12 个单位被选中的情形
 						}
 						final MeleeUIMultiSelectUnitStateListener multiSelectUnitStateListener = new MeleeUIMultiSelectUnitStateListener(this, renderUnit, index++);
 						renderUnit.getSimulationUnit().addStateListener(multiSelectUnitStateListener);
@@ -2118,7 +2115,7 @@ StringFrame scriptDialogTextFrame = _s45p2.scriptDialogTextFrame;
 	@Override
 	public CScriptDialogButton createScriptDialogButton(final CScriptDialog scriptDialog, final String text,
 			final char hotkey) {
-		// TODO use hotkey
+		// 待办：使用热键
 		final GlueTextButtonFrame scriptDialogButton = (GlueTextButtonFrame) this.rootFrame
 				.createFrame("ScriptDialogButton", scriptDialog.getScriptDialogFrame(), 0, 0);final MeleeUICreateScriptDialogButtonPart2 _s45h = new MeleeUICreateScriptDialogButtonPart2(this, scriptDialogButton, text, scriptDialog);
 _s45h.run();
@@ -2151,7 +2148,7 @@ StringFrame scriptDialogTextFrame = _s45h.scriptDialogTextFrame;
 
 	@Override
 	public void removedItem(final CItem whichItem) {
-		// TODO unselect an item if it exists
+		// 待办：若存在物品则取消选中
 	}
 
 

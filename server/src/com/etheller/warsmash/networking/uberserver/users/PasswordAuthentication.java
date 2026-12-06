@@ -13,23 +13,15 @@ import javax.crypto.spec.PBEKeySpec;
 
 import org.apache.commons.codec.binary.Base64;
 
-/**
- * Hash passwords for storage, and test passwords against password tokens.
- *
- * Instances of this class can be used concurrently by multiple threads.
- *
- * @author erickson
- * @see <a href="http://stackoverflow.com/a/2861125/3474">StackOverflow</a>
+/** 为存储而哈希密码，并用密码 token 校验密码。此类的实例可被多线程并发使用。@author erickson，@see http://stackoverflow.com/a/2861125/3474 上的 StackOverflow
  */
 public final class PasswordAuthentication {
 
-	/**
-	 * Each token produced by this class uses this identifier as a prefix.
+	/** 此类生成的每个 token 都以该标识作为前缀。
 	 */
 	public static final String ID = "$31$";
 
-	/**
-	 * The minimum recommended cost, used by default
+	/** 默认使用的最小推荐代价
 	 */
 	public static final int DEFAULT_COST = 16;
 
@@ -47,13 +39,10 @@ public final class PasswordAuthentication {
 		this(DEFAULT_COST);
 	}
 
-	/**
-	 * Create a password manager with a specified cost
-	 *
-	 * @param cost the exponential computational cost of hashing a password, 0 to 30
+	/** 以指定代价创建密码管理器。@param cost 为哈希密码的指数级计算代价，范围 0 到 30
 	 */
 	public PasswordAuthentication(final int cost) {
-		iterations(cost); /* Validate cost */
+		iterations(cost); /* 校验代价 */
 		this.cost = cost;
 		this.random = new SecureRandom();
 	}
@@ -65,10 +54,7 @@ public final class PasswordAuthentication {
 		return 1 << cost;
 	}
 
-	/**
-	 * Hash a password for storage.
-	 *
-	 * @return a secure authentication token to be stored for later authentication
+	/** 为存储而哈希密码。@return 返回供日后认证使用的安全认证 token。
 	 */
 	public String hash(final char[] password) {
 		final byte[] salt = new byte[SIZE / 8];
@@ -81,10 +67,7 @@ public final class PasswordAuthentication {
 		return ID + this.cost + '$' + Base64.encodeBase64URLSafeString(hash);
 	}
 
-	/**
-	 * Authenticate with a password and a stored password token.
-	 *
-	 * @return true if the password and token match
+	/** 用密码与已存储的密码 token 做认证。@return 密码与 token 匹配时返回 true。
 	 */
 	public static boolean authenticate(final char[] password, final String token) {
 		final Matcher m = layout.matcher(token);

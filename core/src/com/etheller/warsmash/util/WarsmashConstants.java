@@ -11,10 +11,7 @@ import net.warsmash.uberserver.GamingNetwork;
 
 public class WarsmashConstants {
 	public static int MAX_PLAYERS = 28;
-	/*
-	 * With version, we use 0 for RoC, 1 for TFT emulation, and probably 2+ or
-	 * whatever for custom mods and other stuff
-	 */
+	/* 版本值：0 表示混乱之治，1 表示冰封王座模拟，2 及以上大概用于自定义 mod 等 */
 	public static int GAME_VERSION = 1;
 	public static final int REPLACEABLE_TEXTURE_LIMIT = 64;
 	public static final float SIMULATION_STEP_TIME = 1 / 20f;
@@ -22,16 +19,16 @@ public class WarsmashConstants {
 	public static final float BUILDING_CONSTRUCT_START_LIFE = 0.1f;
 	public static final int BUILD_QUEUE_SIZE = 7;
 	public static final int MAX_SELECTION_SIZE = 18;
-	// It looks like in Patch 1.22, "Particle" in video settings will change this
+	// 看起来在 1.22 补丁中，视频设置里的 "Particle" 会改变这个值
 	// factor:
-	// Low - unknown ?
+	// 低——未知？
 	// Medium - 1.0f
 	// High - 1.5f
 	public static final float MODEL_DETAIL_PARTICLE_FACTOR = 1.5f;
 	public static final float MODEL_DETAIL_PARTICLE_FACTOR_INVERSE = 1f / MODEL_DETAIL_PARTICLE_FACTOR;
 
-	// I know this default string is from somewhere, maybe a language file? Didn't
-	// find it yet so I used this
+	// 我知道这个默认字符串出自某处，也许是语言文件？还没
+	// 找到，所以先用了这个
 	public static final String DEFAULT_STRING = "Default string";
 
 	public static boolean CATCH_CURSOR = false;
@@ -40,11 +37,11 @@ public class WarsmashConstants {
 	public static final boolean ENABLE_DEBUG = false;
 	public static final char SPECIAL_ESCAPE_KEYCODE = 0x7E;
 
-	// My tileset loader is "always on top", even for local files. This is different
-	// from some MPQ loader engines that would use
-	// load index as a numeric value and could be changed. For now, I have this
-	// workaround to fix it if you need the local files
-	// to take priority over built-ins for tilesets.
+	// 我的 tileset 加载器"始终置顶"，对本地文件也是如此。这与
+	// 某些 MPQ 加载引擎不同，它们会采用
+	// 加载索引作为数值且可更改。目前我加了这个
+	// 变通处理，以便在需要让本地文件
+	// 对 tileset 优先于内置资源时修复该问题。
 	public static boolean FIX_FLAT_FILES_TILESET_LOADING = false;
 	public static boolean ENABLE_MUSIC = false;
 	public static boolean LOAD_UNITS_FROM_WORLDEDIT_DATA = false;

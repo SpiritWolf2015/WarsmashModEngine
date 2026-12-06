@@ -9,7 +9,7 @@ import com.etheller.warsmash.util.QuadtreeIntersector;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.MovementType;
 
 public class CWorldCollision {
-	private static final float MINIMUM_COLLISION_SIZE = 0.001f /* THIS IS TO STOP QUADTREE FROM BUSTING */;
+	private static final float MINIMUM_COLLISION_SIZE = 0.001f /* 这是为了阻止四叉树出问题 */;
 	private static final Rectangle tempRect = new Rectangle();
 	private final Quadtree<CUnit> deadUnitCollision;
 	private final Quadtree<CUnit> groundUnitCollision;
@@ -58,8 +58,8 @@ public class CWorldCollision {
 		else {
 			this.anyUnitEnumerableCollision.add(unit, bounds);
 			if (unit.isBuilding()) {
-				// buildings are here so that we can include them when enumerating all units in
-				// a rect, but they don't really move dynamically, this is kind of pointless
+				// 建筑放在这里，以便枚举矩形内全部单位时把它们算进去，
+				// 但它们并不真正动态移动，所以这有点多余
 				this.buildingUnitCollision.add(unit, bounds);
 			}
 			else {
@@ -190,21 +190,21 @@ public class CWorldCollision {
 	}
 
 	public void enumUnitsInRect(final Rectangle rect, final CUnitEnumFunction callback) {
-		// NOTE: allocation here seems quite wasteful, but when it was a recycled
-		// value there were times this function looped units in rect, killed a few,
-		// then entered the function again to apply xp gain in an area iterated
-		// around the killed units before finishing the other iteration...
-		// and so a recycled allocation did not work
+		// 注意：此处分配看起来很浪费，但以前用回收
+		// 对象时，曾出现该函数遍历矩形内单位、杀掉几个，
+		// 然后又进入该函数对被杀单位周围区域施加经验，
+		// 而外层迭代尚未结束……
+		// 因此回收式分配行不通
 		this.anyUnitEnumerableCollision.intersect(rect, new CWorldCollisionUniqueUnitIntersector(callback));
 	}
 
 	public void enumCorpsesInRect(final Rectangle rect, final CUnitEnumFunction callback) {
-		// NOTE: allocation here seems quite wasteful, see note on enumUnitsInRect
+		// 注意：此处分配看起来很浪费，参见 enumUnitsInRect 的说明
 		this.deadUnitCollision.intersect(rect, new CWorldCollisionUniqueUnitIntersector(callback));
 	}
 	
 	public void enumUnitsOrCorpsesInRect(final Rectangle rect, final CUnitEnumFunction callback) {
-		// NOTE: allocation here seems quite wasteful, see note on enumUnitsInRect
+		// 注意：此处分配看起来很浪费，参见 enumUnitsInRect 的说明
 		final QuadtreeIntersector<CUnit> intersectorFxn = new CWorldCollisionUniqueUnitIntersector(callback);
 		if (!this.anyUnitEnumerableCollision.intersect(rect, intersectorFxn)) {
 			this.deadUnitCollision.intersect(rect, intersectorFxn);
@@ -378,7 +378,7 @@ public class CWorldCollision {
 					}
 				}
 			}
-		} // else probably moving a dead unit that isn't corpse yet
+		} // 否则大概是在移动尚未成为尸体的死亡单位
 	}
 
 	public void translate(final CItem item, final float xShift, final float yShift) {

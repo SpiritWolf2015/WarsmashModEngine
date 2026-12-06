@@ -70,7 +70,7 @@ public class FolderDataSource implements DataSource {
 	public boolean has(String filepath) {
 		filepath = fixFilepath(filepath);
 		if ("".equals(filepath)) {
-			return false; // special case for folder data source, dont do this
+			return false; // 文件夹数据源的特殊情形，不要这样做
 		}
 		final Path resolvedPath = this.folderPath.resolve(filepath);
 		return Files.exists(resolvedPath) && !Files.isDirectory(resolvedPath);

@@ -110,7 +110,7 @@ test { useJUnitPlatform() }
 本小节是仓库规范的单一权威；贡献者细则见 `docs/development/contributing.md`，由 `python tools/check_all.py` 与 CI 共同强制。
 
 - **编码基线**：入库文本文件一律 UTF-8 无 BOM、LF 行尾、末尾换行、无行尾空格；二进制文件、`jars/*.jar` 与 `build/generated-src` 等生成物不纳入检查。
-- **注释与运行输出语言**：`tools/` 下检查脚本的注释与 docstring、以及新增/修改源码（含 `.proto` 与手写 Java）的注释用简体中文；运行时的诊断、日志、notes、状态行与摘要一律英文；`docs/` 下的中文文档不受运行输出规则约束。存量第三方转写文件的英文版权头与既有英文注释不追溯整改；新增源码目录需登记到 `check_comment_language.py` 的受管清单，由 `python tools/check_all.py` 自动发现并执行。
+- **注释与运行输出语言**：全部手写源码（Java 源码、`.proto`、`tools/` 下 Python 脚本）的自然语言注释与 docstring 用简体中文；运行时的诊断、日志、notes、状态行与摘要一律英文；`docs/` 下的中文文档不受运行输出规则约束。第三方自动生成源码、开源许可与版权声明注释、Javadoc 标签与纯符号结构行不在此列；由 `python tools/check_all.py` 自动发现 `check_comment_language.py` 全量执行。
 - **仅用标准库且跨平台**：检查脚本只用 Python 标准库，在 Windows 与 Linux 上用同一入口运行；用 `sys.executable` 调用解释器、`shutil.which()` 解析外部 CLI、`pathlib` 处理路径、`os.pathsep` 处理分隔符，`subprocess` 一律列表形式，禁止 `shell=True` 与字符串命令。
 - **禁止平台专属脚本承载检查逻辑**：不得为检查逻辑新增 `.ps1` / `.sh` / `.bat` / `.cmd` 入仓；现有 `gradlew.bat`、`welaunch.bat` 是 Gradle wrapper 与启动入口，不在此列。
 - **提交信息**：描述需含中文；`check_commit_messages.py` 只按 `--base` 校验增量提交，无 base 时输出 SKIP 而不阻断。

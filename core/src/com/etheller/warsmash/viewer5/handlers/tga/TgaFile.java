@@ -1,7 +1,4 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
+/* 要修改此模板，请选择 Tools | Templates 并在编辑器中打开该模板。 */
 package com.etheller.warsmash.viewer5.handlers.tga;
 
 import java.awt.image.BufferedImage;
@@ -22,34 +19,20 @@ import java.io.RandomAccessFile;
  */
 public class TgaFile {
 
-	/**
-	 * Read a TGA image from a file
-	 *
-	 * @param file
-	 * @return
-	 * @throws FileNotFoundException
-	 * @throws IOException
-	 */
+	/** 从文件读取 TGA 图像。@param file 为文件，@return 返回图像，@throws FileNotFoundException 表示文件不存在，@throws IOException 表示读取失败 */
 	public static BufferedImage readTGA(final File file) throws FileNotFoundException, IOException {
 		return readTGA(file.getName(), new FileInputStream(file));
 
 	}
 
-	/**
-	 * Read a TGA image from an input stream.
-	 *
-	 * @param name
-	 * @param stream
-	 * @return
-	 * @throws IOException
-	 */
+	/** 从输入流读取 TGA 图像。@param name 为名称，@param stream 为流，@return 返回图像，@throws IOException 表示读取失败 */
 	public static BufferedImage readTGA(final String name, final InputStream stream) throws IOException {
 
-		// Read Header
+		// 读取头部
 		final byte[] header = new byte[18];
 		stream.read(header);
 
-		// Read pixel data
+		// 读取像素数据
 		final ByteArrayOutputStream buffer = new ByteArrayOutputStream();
 		int nRead;
 		byte[] data = new byte[16384];
@@ -60,7 +43,7 @@ public class TgaFile {
 		buffer.flush();
 		data = buffer.toByteArray();
 
-		// Verify Header
+		// 校验头部
 		if ((header[0] | header[1]) != 0) {
 			throw new IllegalStateException("Error " + name);
 		}
@@ -119,7 +102,7 @@ public class TgaFile {
 			// ok
 		}
 		else if ((header[17] >> 4) == 0) {
-			// flip horizontally
+			// 水平翻转
 
 			for (int y = 0; y < h; y++) {
 				final int w2 = w / 2;
@@ -133,7 +116,7 @@ public class TgaFile {
 			}
 		}
 		else if ((header[17] >> 4) == 2) {
-			// flip horizontally and vertically
+			// 水平并垂直翻转
 
 			for (int y = 0; y < h; y++) {
 				final int w2 = w / 2;
@@ -154,14 +137,7 @@ public class TgaFile {
 		return dst;
 	}
 
-	/**
-	 * Write a BufferedImage to a TGA file BufferedImages should be TYPE_INT_ARGB or
-	 * TYPE_INT_RGB
-	 *
-	 * @param src
-	 * @param file
-	 * @throws IOException
-	 */
+	/** 把 BufferedImage 写入 TGA 文件，BufferedImage 应为 TYPE_INT_ARGB 或 TYPE_INT_RGB。@param src 为源图像，@param file 为目标文件，@throws IOException 表示写入失败 */
 	public static void writeTGA(BufferedImage src, final File file) throws IOException {
 
 		final boolean alpha = src.getColorModel().hasAlpha();
@@ -172,7 +148,7 @@ public class TgaFile {
 
 		if (buffer instanceof DataBufferByte) {
 
-			// Not used anymore because convert to standard image type => Buffer is int
+			// 因转换为标准图像类型后缓冲区是 int，故不再使用
 			final byte[] pixels = ((DataBufferByte) src.getRaster().getDataBuffer()).getData();
 			if (pixels.length != (src.getWidth() * src.getHeight() * (alpha ? 4 : 3))) {
 				throw new IllegalStateException();
@@ -215,12 +191,12 @@ public class TgaFile {
 		}
 
 		final byte[] header = new byte[18];
-		header[2] = 2; // uncompressed, true-color image
+		header[2] = 2; // 未压缩的真彩色图像
 		header[12] = (byte) ((src.getWidth() >> 0) & 0xFF);
 		header[13] = (byte) ((src.getWidth() >> 8) & 0xFF);
 		header[14] = (byte) ((src.getHeight() >> 0) & 0xFF);
 		header[15] = (byte) ((src.getHeight() >> 8) & 0xFF);
-		header[16] = (byte) (alpha ? 32 : 24); // bits per pixel
+		header[16] = (byte) (alpha ? 32 : 24); // 每像素位数
 		header[17] = (byte) ((alpha ? 8 : 0) | (2 << 4));
 
 		final RandomAccessFile raf = new RandomAccessFile(file, "rw");

@@ -149,7 +149,7 @@ public class CUnitKillPart2 {
 		this.outer.popoutWorker(simulation);
 		for (int i = this.outer.abilities.size() - 1; i >= 0; i--) {
 			// okay if it removes self from this.outer during onDeath() because of reverse
-			// iteration order
+			// 迭代顺序
 			this.outer.abilities.get(i).onDeath(simulation, this.outer);
 		}
 		simulation.getPlayer(this.outer.playerIndex).addFogModifer(simulation, new CUnitDeathVisionFogModifier(this.outer), false);

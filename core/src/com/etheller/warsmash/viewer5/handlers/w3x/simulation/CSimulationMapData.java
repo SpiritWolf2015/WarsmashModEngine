@@ -1,9 +1,6 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation;
 
-/**
- * Provides limited access to game map data when necessary for the game
- * simulation logic. Do not add methods to this to query anything that isn't
- * going to be network sync'ed.
+/** 在游戏模拟逻辑需要时提供对地图数据的有限访问。不要在此添加查询任何不需要网络同步内容的方法。
  */
 public interface CSimulationMapData {
 	short getTerrainPathing(float x, float y);

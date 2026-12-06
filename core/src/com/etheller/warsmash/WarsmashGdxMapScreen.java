@@ -68,7 +68,7 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 	final War3MapViewer viewer;
 	private final Rectangle tempRect = new Rectangle();
 
-	// libGDX stuff
+	// libGDX 相关代码
 	private OrthographicCamera uiCamera;
 	private SpriteBatch batch;
 	private ExtendViewport uiViewport;
@@ -135,7 +135,7 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 		}
 
 		LOGGER.info("Loaded");
-		Gdx.gl30.glClearColor(0.0f, 0.0f, 0.0f, 1); // TODO remove white background
+		Gdx.gl30.glClearColor(0.0f, 0.0f, 0.0f, 1); // 待办：移除白色背景
 		Gdx.gl30.glEnable(GL30.GL_SCISSOR_TEST);
 
 		final Scene portraitScene = this.viewer.addSimpleScene();
@@ -147,15 +147,15 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 
 //		this.mainModel = (MdxModel) this.viewer.load("UI\\Glues\\MainMenu\\MainMenu3D_exp\\MainMenu3D_exp.mdx",
 
-		// libGDX stuff
+		// libGDX 相关代码
 		final int width = Gdx.graphics.getWidth();
 		final int height = Gdx.graphics.getHeight();
 
 		this.glyphLayout = new GlyphLayout();
 
-		// Constructs a new OrthographicCamera, using the given viewport width and
+		// 按给定视口宽度构造新的正交相机
 		// height
-		// Height is multiplied by aspect ratio.
+		// 高度按宽高比缩放。
 		this.uiCamera = new OrthographicCamera();
 		int aspect3By4Width;
 		int aspect3By4Height;

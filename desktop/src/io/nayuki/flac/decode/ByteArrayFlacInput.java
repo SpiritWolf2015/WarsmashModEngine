@@ -25,14 +25,13 @@ import java.io.IOException;
 import java.util.Objects;
 
 
-/**
- * A FLAC input stream based on a fixed byte array.
+/** 基于固定字节数组的 FLAC 输入流。
  */
 public final class ByteArrayFlacInput extends AbstractFlacLowLevelInput {
 	
 	/*---- Fields ----*/
 	
-	// The underlying byte array to read from.
+	// 要读取的底层字节数组。
 	private byte[] data;
 	private int offset;
 	
@@ -73,8 +72,8 @@ public final class ByteArrayFlacInput extends AbstractFlacLowLevelInput {
 	}
 	
 	
-	// Discards data buffers and invalidates this stream. Because this class and its superclass
-	// only use memory and have no native resources, it's okay to simply let a ByteArrayFlacInput
+	// 丢弃数据缓冲区并使该流失效。由于此类及其父类
+	// 只使用内存、没有原生资源，因此直接让 ByteArrayFlacInput
 	// be garbage-collected without calling close().
 	public void close() throws IOException {
 		if (data != null) {

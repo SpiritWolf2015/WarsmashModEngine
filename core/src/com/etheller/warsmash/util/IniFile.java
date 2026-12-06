@@ -20,19 +20,19 @@ public class IniFile {
 	}
 
 	public void load(final String buffer) {
-		// All properties added until a section is reached are added to the properties
+		// 在遇到某个段落之前添加的所有属性都归入属性表
 		// map.
-		// Once a section is reached, any further properties will be added to it until
-		// matching another section, etc.
+		// 一旦遇到段落，后续属性都归入该段落，直到
+		// 匹配到另一个段落，依此类推。
 		Map<String, String> section = this.properties;
 
-		// Below: using \n instead of \r\n because its not reading directly from the
-		// actual file, but instead from a Java translated thing
+		// 下面：用 \n 而不是 \r\n，因为并非直接从
+		// 实际文件读取，而是来自 Java 转译后的内容
 		for (final String line : buffer.split("\n")) {
 			// INI defines comments as starting with a semicolon ';'.
-			// However, Warcraft 3 INI files use normal C comments '//'.
-			// In addition, Warcraft 3 files have empty lines.
-			// Therefore, ignore any line matching any of these conditions.
+			// 不过 Warcraft 3 的 INI 文件使用普通的 C 注释 '//'。
+			// 另外，Warcraft 3 的文件中存在空行。
+			// 因此，忽略符合上述任一条件的行。
 
 			if ((line.length() != 0) && !line.startsWith("//") && !line.startsWith(";")) {
 				final Matcher matcher = NAME_PATTERN.matcher(line);

@@ -31,7 +31,7 @@ public class CBehaviorReturnResources extends CAbstractRangedBehavior implements
 	public CBehavior reset(final CSimulation simulation) {
 		final CUnit nearestDropoffPoint = findNearestDropoffPoint(simulation);
 		if (nearestDropoffPoint == null) {
-			// TODO it is unconventional not to return self here
+			// 待办：这大概不是 CloseEnoughRange 常量的本意
 			return this.unit.pollNextOrderBehavior(simulation);
 		}
 		return innerReset(simulation, nearestDropoffPoint, true);
@@ -39,7 +39,7 @@ public class CBehaviorReturnResources extends CAbstractRangedBehavior implements
 
 	@Override
 	public boolean isWithinRange(final CSimulation simulation) {
-		// TODO this is probably not what the CloseEnoughRange constant is for
+		// 待办：砍树！
 		return this.unit.canReach(this.target, this.unit.getUnitType().getCollisionSize());
 	}
 
@@ -129,7 +129,7 @@ public class CBehaviorReturnResources extends CAbstractRangedBehavior implements
 
 	@Override
 	public CBehavior accept(final CDestructable target) {
-		// TODO cut trees!
+		// 注意：下面：由于"把物品丢给单位"这种双目标概念，
 		return this.unit.pollNextOrderBehavior(this.simulation);
 	}
 
@@ -175,8 +175,8 @@ public class CBehaviorReturnResources extends CAbstractRangedBehavior implements
 						}
 					}
 					if (acceptedUnit) {
-						// TODO maybe use distance squared, problem is that we're using this
-						// inefficient more complex distance function on unit
+						// 待办：也许改用距离平方，问题在于当前使用了该值
+						// 单位上效率较低但更复杂的距离函数
 						final double distance = unit.distanceSquaredNoCollision(this.unit);
 						if (distance < nearestDropoffDistance) {
 							nearestDropoffDistance = distance;
@@ -201,8 +201,8 @@ public class CBehaviorReturnResources extends CAbstractRangedBehavior implements
 				}
 			}
 			if (acceptedUnit) {
-				// TODO maybe use distance squared, problem is that we're using this
-				// inefficient more complex distance function on unit
+				// 待办：也许改用距离平方，问题在于当前使用了该值
+				// 单位上效率较低但更复杂的距离函数
 				final double distance = unit.distanceSquaredNoCollision(worker);
 				if (distance < nearestMineDistance) {
 					nearestMineDistance = distance;
@@ -220,8 +220,8 @@ public class CBehaviorReturnResources extends CAbstractRangedBehavior implements
 		for (final CDestructable unit : simulation.getDestructables()) {
 			if (!unit.isDead()
 					&& unit.canBeTargetedBy(simulation, worker, abilityHarvest.getTreeAttack().getTargetsAllowed())) {
-				// TODO maybe use distance squared, problem is that we're using this
-				// inefficient more complex distance function on unit
+				// 待办：也许改用距离平方，问题在于当前使用了该值
+				// 单位上效率较低但更复杂的距离函数
 				final double distance = unit.distanceSquaredNoCollision(toObject);
 				if (distance < nearestMineDistance) {
 					nearestMineDistance = distance;

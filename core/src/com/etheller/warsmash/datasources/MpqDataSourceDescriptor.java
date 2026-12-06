@@ -11,9 +11,7 @@ import mpq.MPQArchive;
 import mpq.MPQException;
 
 public class MpqDataSourceDescriptor implements DataSourceDescriptor {
-	/**
-	 * Generated serial id
-	 */
+	/** 生成的序列化标识 */
 	private static final long serialVersionUID = 8424254987711783598L;
 	private final String mpqFilePath;
 

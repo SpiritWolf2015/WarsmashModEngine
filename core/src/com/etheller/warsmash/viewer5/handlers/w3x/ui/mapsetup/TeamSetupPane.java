@@ -55,7 +55,7 @@ public class TeamSetupPane {
 				glueTextButton.setHeight(GameUI.convertY(uiViewport, 0.01f));
 
 				this.container.add(glueTextButton);
-				// remove these 2, to be managed by GlueTextButton
+				// 移除这两个，交由 GlueTextButton 管理
 				rootFrame.remove(forceLabelString);
 				rootFrame.setText(forceLabelString, rootFrame.getTrigStr(force.getName()));
 				glueTextButton.setButtonText(forceLabelString);

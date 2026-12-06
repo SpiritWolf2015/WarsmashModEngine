@@ -56,7 +56,7 @@ public class CBehaviorRoot extends CAbstractRangedBehavior {
 	protected CBehavior update(final CSimulation simulation, final boolean withinFacingWindow) {
 		final float duration = this.abilityRoot.getDuration();
 		if (this.rootStartTick == -1) {
-			// plus one half sec of animation cheese, short delay
+			// 再加上半秒动画上的取巧，作为短暂延迟
 			this.unit.setPoint(this.target.getX(), this.target.getY(), simulation.getWorldCollision(),
 					simulation.getRegionManager());
 			this.rootStartTick = simulation.getGameTurnTick()

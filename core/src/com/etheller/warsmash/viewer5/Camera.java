@@ -35,25 +35,15 @@ public class Camera {
 	public final Quaternion rotation;
 
 	public Quaternion inverseRotation;
-	/**
-	 * World -> View.
-	 */
+	/** 世界坐标到视图坐标。 */
 	public final Matrix4 viewMatrix;
-	/**
-	 * View -> Clip.
-	 */
+	/** 视图坐标到裁剪坐标。 */
 	private final Matrix4 projectionMatrix;
-	/**
-	 * World -> Clip.
-	 */
+	/** 世界坐标到裁剪坐标。 */
 	public final Matrix4 viewProjectionMatrix;
-	/**
-	 * View -> World.
-	 */
+	/** 视图坐标到世界坐标。 */
 	private final Matrix4 inverseViewMatrix;
-	/**
-	 * Clip -> World.
-	 */
+	/** 裁剪坐标到世界坐标。 */
 	private final Matrix4 inverseViewProjectionMatrix;
 	public final Vector3 directionX;
 	public final Vector3 directionY;
@@ -66,30 +56,30 @@ public class Camera {
 	private boolean dirty;
 
 	public Camera() {
-		// rencered viewport
+		// 已渲染的视口
 		this.rect = new Rectangle();
 
-		// perspective values
+		// 透视投影参数
 		this.isPerspective = true;
 		this.fov = 0;
 		this.aspect = 0;
 
-		// Orthogonal values
+		// 正交投影参数
 		this.isOrtho = false;
 		this.leftClipPlane = 0f;
 		this.rightClipPlane = 0f;
 		this.bottomClipPlane = 0f;
 		this.topClipPlane = 0f;
 
-		// Shared values
+		// 共享参数
 		this.nearClipPlane = 0f;
 		this.farClipPlane = 0f;
 
-		// World values
+		// 世界空间参数
 		this.location = new Vector3();
 		this.rotation = new Quaternion();
 
-		// Derived values.
+		// 派生参数。
 		this.inverseRotation = new Quaternion();
 		this.viewMatrix = new Matrix4();
 		this.projectionMatrix = new Matrix4();
@@ -100,20 +90,20 @@ public class Camera {
 		this.directionY = new Vector3();
 		this.directionZ = new Vector3();
 
-		// First four vectors are the corners of a 2x2 rectangle, the last three vectors
-		// are the unit axes
+		// 前四个向量是 2x2 矩形的角点，后三个向量
+		// 是单位轴
 		this.vectors = new Vector3[] { new Vector3(-1, -1, 0), new Vector3(-1, 1, 0), new Vector3(1, 1, 0),
 				new Vector3(1, -1, 0), new Vector3(1, 0, 0), new Vector3(0, 1, 0), new Vector3(0, 0, 1) };
 		this.billboardedVectorsBase = new Vector3[] { new Vector3(1, 1, 0), new Vector3(-1, 1, 0),
 				new Vector3(-1, -1, 0), new Vector3(1, -1, 0), new Vector3(1, 0, 0), new Vector3(0, 1, 0),
 				new Vector3(0, 0, 1) };
 
-		// First four vectors are the corners of a 2x2 rectangle billboarded to the
-		// camera, the last three vectors are the unit axes billboarded
+		// 前四个向量是朝向相机的 2x2 矩形角点，
+		// 后三个向量是朝向相机的单位轴
 		this.billboardedVectors = new Vector3[] { new Vector3(), new Vector3(), new Vector3(), new Vector3(),
 				new Vector3(), new Vector3(), new Vector3() };
 
-		// Left, right, top, bottom, near, far
+		// 左、右、上、下、近、远
 		this.planes = new Vector4[] { new Vector4(), new Vector4(), new Vector4(), new Vector4(), new Vector4(),
 				new Vector4() };
 
@@ -264,15 +254,15 @@ public class Camera {
 			viewMatrix.translate(vectorHeap.set(location).scl(-1));
 			inverseRotation.set(rotation).conjugate();
 
-			// World projection matrix
-			// World space -> NDC space
+			// 世界投影矩阵
+			// 世界空间到 NDC 空间
 			viewProjectionMatrix.set(projectionMatrix).mul(viewMatrix);
 
-			// Recalculate the camera's frustum planes
+			// 重新计算相机视锥平面
 			RenderMathUtils.unpackPlanes(this.planes, viewProjectionMatrix);
 
-			// Inverse world matrix
-			// Camera space -> world space
+			// 世界矩阵的逆
+			// 相机空间到世界空间
 			this.inverseViewMatrix.set(viewMatrix).inv();
 
 			this.directionX.set(RenderMathUtils.VEC3_UNIT_X);
@@ -282,8 +272,8 @@ public class Camera {
 			this.directionZ.set(RenderMathUtils.VEC3_UNIT_Z);
 			inverseRotation.transform(this.directionZ);
 
-			// Inverse world projection matrix
-			// NDC space -> World space
+			// 世界投影矩阵的逆
+			// NDC 空间到世界空间
 			this.inverseViewProjectionMatrix.set(viewProjectionMatrix);
 			this.inverseViewProjectionMatrix.inv();
 
@@ -333,10 +323,10 @@ public class Camera {
 		final float y = v.y;
 		final Rectangle viewport = this.rect;
 
-		// Intersection on the near-plane
+		// 近平面上的交点
 		RenderMathUtils.unproject(a, c.set(x, y, 0), this.inverseViewProjectionMatrix, viewport);
 
-		// Intersection on the far-plane
+		// 远平面上的交点
 		RenderMathUtils.unproject(b, c.set(x, y, 1), this.inverseViewProjectionMatrix, viewport);
 
 		out[0] = a.x;

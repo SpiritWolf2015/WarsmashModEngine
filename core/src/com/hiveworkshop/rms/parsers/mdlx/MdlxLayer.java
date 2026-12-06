@@ -40,7 +40,7 @@ public class MdlxLayer extends MdlxAnimatedObject {
 		final long size = reader.readUInt32();
 
 		this.filterMode = MdlxLayerFilterMode2.fromId(reader.readInt32());
-		this.flags = reader.readInt32(); // UInt32 in JS
+		this.flags = reader.readInt32(); // JS 中为 UInt32
 		this.textureId = reader.readInt32();
 		this.textureAnimationId = reader.readInt32();
 		this.coordId = reader.readInt32();

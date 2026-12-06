@@ -267,8 +267,8 @@ public class MeleeUIUpdatePart1 {
 				}
 				if (this.outer.mouseOverUnit.getSimulationWidget().isInvulnerable()
 						|| (this.outer.mouseOverUnit instanceof RenderItem)) {
-					// this.outer is a bit silly, for now I'm using it to position the "Gold" text on gold
-					// mines even though they are invulnerable
+					// this.outer 有点傻，目前我用它把 "Gold" 文本定位到金矿上，
+					// 尽管金矿是无敌的
 					simpleStatusBarFrame.setVisible(false);
 				}
 			}
@@ -303,7 +303,7 @@ public class MeleeUIUpdatePart1 {
 			this.outer.hpBarFrames.get(i).setVisible(false);
 		}
 		if (this.outer.simpleProgressIndicator.isVisible() && (this.outer.simpleProgressIndicatorDurationRemaining > 0)) {
-			// NOTE: this.outer is some approximation, not an accurate bar visual
+			// 注意：this.outer 只是某种近似，不是精确的进度条视觉
 			this.outer.simpleProgressIndicatorDurationRemaining -= deltaTime;
 			this.outer.simpleProgressIndicator
 					.setValue(this.outer.simpleProgressIndicatorDurationRemaining / this.outer.simpleProgressIndicatorDurationMax);
@@ -399,7 +399,7 @@ public class MeleeUIUpdatePart1 {
 		this.outer.cameraManager.updateTargetZ(groundHeight);
 		this.outer.cameraManager.updateCamera();
 		if (this.outer.allowDrag && (this.outer.draggingMouseButton == Input.Buttons.MIDDLE)) {
-			// in case camera updates while dragging mouse, update where we think mouse is
+			// 以防拖动鼠标时相机更新，同步更新我们认为的鼠标位置
 			// in 3d
 			this.outer.lastMouseDragCameraTargetStart.set(this.outer.cameraManager.target);
 		}

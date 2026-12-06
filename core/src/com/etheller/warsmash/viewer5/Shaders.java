@@ -174,9 +174,9 @@ public class Shaders {
 		}
 		String rgbModification;
 		if (fogIncreasesPixelColorBranchCondition != null) {
-			// additive particles and geoset materials would become giant white squares
-			// if we allowed fog to increase their pixel color like how it does to solid
-			// objects, so for those cases we introduce a branch
+			// 加法粒子与 geoset 材质会变成巨大的白色方块
+			// 若允许雾像作用于实心对象那样提高它们的像素颜色
+			// 所以对这些情形引入一个分支
 			rgbModification = //
 					"        if (" + fogIncreasesPixelColorBranchCondition + ") {\r\n" + //
 							"          color.rgb = color.rgb * (1.0 - fogAmount) + u_fogColor.rgb * fogAmount;\r\n" + //
@@ -187,8 +187,8 @@ public class Shaders {
 			;
 		}
 		else {
-			// if no additive support, we do the simple equation for adding to the pixel
-			// color proportionally
+			// 若不支持加法混合，就按比例给像素
+			// 颜色做简单加法
 			rgbModification = //
 					"        color.rgb = color.rgb * (1.0 - fogAmount) + u_fogColor.rgb * fogAmount;\r\n" //
 			;

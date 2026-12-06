@@ -419,7 +419,7 @@ public class Jass2 {
 			final HandleJassType boolexprType, final HandleJassType conditionfuncType,
 			final HandleJassType filterfuncType, final HandleJassType eventidType) {
 		// ============================================================================
-		// Native trigger interface
+		// 原生触发器接口
 		//
 		jassProgramVisitor.getJassNativeManager().createNative("CreateTrigger",
 				new JassNative155_CreateTrigger(triggerType));
@@ -505,7 +505,7 @@ public class Jass2 {
 		}
 		final Integer loadedPtr = jassProgramVisitor.getGlobals().getUserFunctionInstructionPtr(mainFunction);
 		if (prevPtr != loadedPtr) {
-			// else we didn't actually load a new fxn
+			// 否则说明并未真正加载新函数
 			try {
 				final JassThread preloadThread = jassProgramVisitor.getGlobals().createThread(mainFunction,
 						Collections.emptyList(), TriggerExecutionScope.EMPTY);

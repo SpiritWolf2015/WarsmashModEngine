@@ -67,7 +67,7 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 	private WarsmashGdxFDFTestRenderScreenCameraManager2 cameraManager;
 	private final Rectangle tempRect = new Rectangle();
 
-	// libGDX stuff
+	// libGDX 相关代码
 	private OrthographicCamera uiCamera;
 	private SpriteBatch batch;
 	private Viewport uiViewport;
@@ -125,9 +125,9 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 
 			this.glyphLayout = new GlyphLayout();
 
-			// Constructs a new OrthographicCamera, using the given viewport width and
+			// 按给定视口宽度构造新的正交相机
 			// height
-			// Height is multiplied by aspect ratio.
+			// 高度按宽高比缩放。
 			this.uiCamera = new OrthographicCamera();
 			int aspect3By4Width;
 			int aspect3By4Height;
@@ -277,11 +277,11 @@ public class WarsmashGdxFDFTestRenderScreen implements InputProcessor, Screen, S
 			singleModelScene(this.scene, path, "birth");
 			WarsmashGdxFDFTestRenderScreen.this.modelCamera = WarsmashGdxFDFTestRenderScreen.this.mainModel.cameras
 					.get(0);
-			// this hack is because we only have the queued animation system in RenderWidget
-			// which is stupid and back and needs to get moved to the model instance
-			// itself... our model instance class is a
-			// hacky replica of a model viewer tool with a bunch of irrelevant loop type
-			// settings instead of what it should be
+			// 这种权宜写法是因为排队动画系统只存在于 RenderWidget 中
+			// 这很糟糕且落伍，需要移到模型实例里
+			// 它本身……我们的模型实例类只是
+			// 模型查看器工具的粗糙复制，带了一堆无关的循环类型
+			// 设置，而不是它本该有的样子
 			this.hasPlayedStandHack = false;
 		}
 		if (fogSettings != null) {

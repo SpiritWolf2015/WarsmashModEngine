@@ -16,12 +16,7 @@ public class RibbonEmitterObject extends GenericObject implements EmitterObject 
 	public float gravity;
 	public long columns;
 	public long rows;
-	/**
-	 * Even if the internal texture isn't loaded, it's fine to run emitters based on
-	 * this emitter object.
-	 *
-	 * The ribbons will simply be black.
-	 */
+	/** 即使内部纹理未加载，基于该发射器对象运行发射器也无妨；飘带只是显示为黑色。 */
 	public boolean ok = true;
 
 	public RibbonEmitterObject(final MdxModel model, final MdlxRibbonEmitter emitter, final int index) {

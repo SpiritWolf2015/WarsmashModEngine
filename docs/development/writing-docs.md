@@ -62,7 +62,7 @@ PR 上的 CI 使用同一入口，见 [贡献指南](contributing.md)。
 - 文档相对链接检查（`check_doc_links.py`）
 - 第三方版权头、ini 配置与网络协议常量校验
 - 编码基线（`check_encoding.py`）与检查脚本约定自检（`check_script_conventions.py`）
-- 注释语言（`check_comment_language.py`）：受管新增源码与 `.proto` 的注释须为中文、运行时输出为英文
+- 注释语言（`check_comment_language.py`）：全量手写 Java / Python 源码与 `.proto` 的注释须为中文、运行时输出为英文；生成源码、许可与版权声明、Javadoc 标签与符号行豁免
 - 提交信息增量校验（`check_commit_messages.py`）与 OpenSpec 制品严格校验（`check_openspec.py`）
 - Java 热更形态全量门禁（`check_java_hotswap_shape.py`）：一文件一主体、禁 lambda/方法引用、禁 switch
 - Java 源规模全量门禁（`check_java_size.py`）：单类 2000 / 单方法 200 有效行，只剔注释与空行

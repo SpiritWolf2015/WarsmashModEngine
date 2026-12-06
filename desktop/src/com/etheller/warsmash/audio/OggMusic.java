@@ -38,7 +38,7 @@ import com.badlogic.gdx.utils.StreamUtils;
 			if (this.input == null) {
 				this.input = new OggInputStream(this.file.read(), this.previousInput);
 				setup(this.input.getChannels(), this.input.getSampleRate());
-				this.previousInput = null; // release this reference
+				this.previousInput = null; // 释放该引用
 			}
 			return this.input.read(buffer);
 		}

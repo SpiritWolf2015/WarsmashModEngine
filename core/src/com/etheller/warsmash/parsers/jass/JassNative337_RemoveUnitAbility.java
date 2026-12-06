@@ -268,9 +268,9 @@ public class JassNative337_RemoveUnitAbility implements JassFunction {
 						final CUnit unit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						final CAbility ability = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						if (ability instanceof CBuff) {
-							// NOTE: Retera writing this native, but I was not author of
+							// 注意：这个原生函数由 Retera 编写，我不是
 							// the remove(CBuff) function being independent from remove(CAbility).
-							// The difference is probably dumb.
+							// 这个差别大概很没意义。
 							unit.remove(outer.simulation, (CBuff) ability);
 						}
 						else {

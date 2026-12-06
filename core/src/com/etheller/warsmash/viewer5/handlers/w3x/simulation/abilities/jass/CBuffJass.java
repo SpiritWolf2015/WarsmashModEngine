@@ -60,7 +60,7 @@ public class CBuffJass extends AbstractCBuff implements CBuff {
 		final List<JassValue> arguments = new ArrayList<>();
 		final StructJassValue structValue = getStructValue();
 		arguments.add(structValue);
-		// TODO avoid cast
+		// 待办：避免强制类型转换
 		arguments.add(new HandleJassValue((HandleJassType) this.globalScope.parseType("unit"), unit));
 		final Integer instructionPtr = structValue.getType().getMethodTable().get(this.onAddIdxVtable);
 		this.globalScope.runThreadUntilCompletion(
@@ -72,7 +72,7 @@ public class CBuffJass extends AbstractCBuff implements CBuff {
 		final List<JassValue> arguments = new ArrayList<>();
 		final StructJassValue structValue = getStructValue();
 		arguments.add(structValue);
-		// TODO avoid cast
+		// 待办：避免强制类型转换
 		arguments.add(new HandleJassValue((HandleJassType) this.globalScope.parseType("unit"), unit));
 		final Integer instructionPtr = structValue.getType().getMethodTable().get(this.onRemoveIdxVtable);
 		this.globalScope.runThreadUntilCompletion(
@@ -128,7 +128,7 @@ public class CBuffJass extends AbstractCBuff implements CBuff {
 		final List<JassValue> arguments = new ArrayList<>();
 		final StructJassValue structValue = getStructValue();
 		arguments.add(structValue);
-		// TODO avoid cast
+		// 待办：避免强制类型转换
 		arguments.add(new HandleJassValue(this.globalScope.getHandleType("unit"), unit));
 		final Integer instructionPtr = structValue.getType().getMethodTable().get(this.onDeathIdxVtable);
 		this.globalScope.runThreadUntilCompletion(

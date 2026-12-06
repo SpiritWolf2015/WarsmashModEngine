@@ -2,14 +2,10 @@ package com.hiveworkshop.blizzard.casc.vfs;
 
 import java.util.List;
 
-/**
- * Represents a path node. Path nodes can either be prefix nodes or file nodes.
+/** 表示路径节点。路径节点可以是前缀节点或文件节点。
  */
 public abstract class PathNode {
-	/**
-	 * Array of path fragments. Each fragment represents part of a path string. Due
-	 * to the potential for multi byte encoding, one cannot assume that each
-	 * fragment can be assembled into a valid string.
+	/** 路径片段数组。每个片段代表路径字符串的一部分。由于可能存在多字节编码，不能假定每个片段都能拼成合法字符串。
 	 */
 	private final byte[][] pathFragments;
 

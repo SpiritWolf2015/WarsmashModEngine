@@ -77,28 +77,28 @@ public final class FlacDecoder implements AutoCloseable {
 
 	/*---- Constructors ----*/
 
-	// Constructs a new FLAC decoder to read the given file.
-	// This immediately reads the basic header but not metadata blocks.
+	// 构造新的 FLAC 解码器以读取给定文件。
+	// 此处立即读取基本头部，但不读取元数据块。
 	public FlacDecoder(final File file) throws IOException {
-		// Initialize streams
+		// 初始化流
 		Objects.requireNonNull(file);
 		this.input = new SeekableFileFlacInput(file);
 
-		// Read basic header
+		// 读取基本头部
 		if (this.input.readUint(32) != 0x664C6143) {
 			throw new DataFormatException("Invalid magic string");
 		}
 		this.metadataEndPos = -1;
 	}
 
-	// Constructs a new FLAC decoder to read the given file.
-	// This immediately reads the basic header but not metadata blocks.
+	// 构造新的 FLAC 解码器以读取给定文件。
+	// 此处立即读取基本头部，但不读取元数据块。
 	public FlacDecoder(final byte[] file) throws IOException {
-		// Initialize streams
+		// 初始化流
 		Objects.requireNonNull(file);
 		this.input = new ByteArrayFlacInput(file);
 
-		// Read basic header
+		// 读取基本头部
 		if (this.input.readUint(32) != 0x664C6143) {
 			throw new DataFormatException("Invalid magic string");
 		}
@@ -109,27 +109,27 @@ public final class FlacDecoder implements AutoCloseable {
 
 	// Reads, handles, and returns the next metadata block. Returns a pair (Integer
 	// type, byte[] data) if the
-	// next metadata block exists, otherwise returns null if the final metadata
-	// block was previously read.
-	// In addition to reading and returning data, this method also updates the
-	// internal state
-	// of this object to reflect the new data seen, and throws exceptions for
-	// situations such as
-	// not starting with a stream info metadata block or encountering duplicates of
-	// certain blocks.
+	// 存在下一个元数据块；若此前已读到最后一个元数据
+	// 块则返回 null。
+	// 除读取并返回数据外，该方法还会更新
+	// 本对象的内部状态
+	// 以反映新见到的数据，并对
+	// 诸如
+	// 不以流信息元数据块开头、或遇到某些块
+	// 重复等情形抛异常。
 	public Object[] readAndHandleMetadataBlock() throws IOException {
 		if (this.metadataEndPos != -1) {
-			return null; // All metadata already consumed
+			return null; // 全部元数据已消耗
 		}
 
-		// Read entire block
+		// 读取整个块
 		final boolean last = this.input.readUint(1) != 0;
 		final int type = this.input.readUint(7);
 		final int length = this.input.readUint(24);
 		final byte[] data = new byte[length];
 		this.input.readFully(data);
 
-		// Handle recognized block
+		// 处理可识别的块
 		if (type == 0) {
 			if (this.streamInfo != null) {
 				throw new DataFormatException("Duplicate stream info metadata block");
@@ -155,12 +155,12 @@ public final class FlacDecoder implements AutoCloseable {
 		return new Object[] { type, data };
 	}
 
-	// Reads and decodes the next block of audio samples into the given buffer,
-	// returning the number of samples in the block. The return value is 0 if the
+	// 把下一段音频采样读取并解码到给定缓冲区，
+	// 返回该块的采样数。若从流末尾
 	// read
-	// started at the end of stream, or a number in the range [1, 65536] for a valid
+	// 开始则返回 0，有效时返回范围 [1, 65536] 内的
 	// block.
-	// All metadata blocks must be read before starting to read audio blocks.
+	// 开始读取音频块之前必须先读完所有元数据块。
 	public int readAudioBlock(final int[][] samples, final int off) throws IOException {
 		if (this.frameDec == null) {
 			throw new IllegalStateException("Metadata blocks not fully consumed yet");
@@ -170,22 +170,22 @@ public final class FlacDecoder implements AutoCloseable {
 			return 0;
 		}
 		else {
-			return frame.blockSize; // In the range [1, 65536]
+			return frame.blockSize; // 范围 [1, 65536]
 		}
 	}
 
-	// Seeks to the given sample position and reads audio samples into the given
+	// 跳转到给定采样位置并把音频采样读入给定
 	// buffer,
-	// returning the number of samples filled. If audio data is available then the
-	// return value
+	// 缓冲区，返回填充的采样数。若有音频数据可用，则
+	// 返回值
 	// is at least 1; otherwise 0 is returned to indicate the end of stream. Note
-	// that the
-	// sample position can land in the middle of a FLAC block and will still behave
+	// 保证
+	// 采样位置可以落在 FLAC 块中间且仍然正常，
 	// correctly.
 	// In theory this method subsumes the functionality of readAudioBlock(), but
-	// seeking can be
+	// 跳转可以是
 	// an expensive operation so readAudioBlock() should be used for ordinary
-	// contiguous streaming.
+	// 连续流式进行。
 	public int seekAndReadAudioBlock(final long pos, final int[][] samples, final int off) throws IOException {
 		if (this.frameDec == null) {
 			throw new IllegalStateException("Metadata blocks not fully consumed yet");
@@ -235,20 +235,20 @@ public final class FlacDecoder implements AutoCloseable {
 
 	// Returns a pair (sample offset, file position) such sampleOffset <= pos and
 	// abs(sampleOffset - pos)
-	// is a relatively small number compared to the total number of samples in the
-	// audio file.
-	// This method works by skipping to arbitrary places in the file, finding a sync
+	// 相对于音频文件中的总采样数是个
+	// 较小的数值。
+	// 此方法的做法是跳到文件中任意位置、查找同步
 	// sequence,
-	// decoding the frame header, examining the audio position stored in the frame,
-	// and possibly deciding
-	// to skip to other places and retrying. This changes the state of the input
-	// streams as a side effect.
-	// There is a small chance of finding a valid-looking frame header but causing
-	// erroneous decoding later.
+	// 并解码帧头、检查帧中保存的音频位置，
+	// 还可能决定
+	// 跳到别处重试。这会作为副作用改变输入流的状态。
+	// 有小概率找到一个看似合法的帧头，却在之后
+	// 导致错误解码。
+	// 二分查找
 	private long[] seekBySyncAndDecode(final long pos) throws IOException {
 		long start = this.metadataEndPos;
 		long end = this.input.getLength();
-		while ((end - start) > 100000) { // Binary search
+		while ((end - start) > 100000) { // 在给定文件偏移处，或在流末尾之前未找到帧时返回 null
 			final long mid = (start + end) >>> 1;
 			final long[] offsets = getNextFrameOffsets(mid);
 			if ((offsets == null) || (offsets[0] > pos)) {
@@ -263,19 +263,19 @@ public final class FlacDecoder implements AutoCloseable {
 
 	// Returns a pair (sample offset, file position) describing the next frame found
 	// starting
-	// at the given file offset, or null if no frame is found before the end of
+	// 这会作为副作用改变输入流的状态。
 	// stream.
-	// This changes the state of the input streams as a side effect.
+	// 反复查找同步
 	private long[] getNextFrameOffsets(long filePos) throws IOException {
 		if ((filePos < this.metadataEndPos) || (filePos > this.input.getLength())) {
 			throw new IllegalArgumentException("File position out of bounds");
 		}
 
-		// Repeatedly search for a sync
+		// 用有限状态机匹配 2 字节同步序列
 		while (true) {
 			this.input.seekTo(filePos);
 
-			// Finite state machine to match the 2-byte sync sequence
+			// 找到同步，回退 2 字节，尝试解码帧头
 			int state = 0;
 			while (true) {
 				final int b = this.input.readByte();
@@ -293,7 +293,7 @@ public final class FlacDecoder implements AutoCloseable {
 				}
 			}
 
-			// Sync found, rewind 2 bytes, try to decode frame header
+			// 越过同步并继续查找
 			filePos = this.input.getPosition() - 2;
 			this.input.seekTo(filePos);
 			try {
@@ -301,14 +301,14 @@ public final class FlacDecoder implements AutoCloseable {
 				return new long[] { getSampleOffset(frame), filePos };
 			}
 			catch (final DataFormatException e) {
-				// Advance past the sync and search again
+				// 计算给定帧的采样偏移，自动处理
 				filePos += 2;
 			}
 		}
 	}
 
-	// Calculates the sample offset of the given frame, automatically handling the
-	// constant-block-size case.
+	// 固定块大小的情形。
+	// 关闭底层输入流并丢弃对象数据。
 	private long getSampleOffset(final FrameInfo frame) {
 		Objects.requireNonNull(frame);
 		if (frame.sampleOffset != -1) {
@@ -322,8 +322,8 @@ public final class FlacDecoder implements AutoCloseable {
 		}
 	}
 
-	// Closes the underlying input streams and discards object data.
-	// This decoder object becomes invalid for any method calls or field usages.
+	// 此后该解码器对象的任何方法调用或字段使用均无效。
+	// ---- 流位置 ----
 	@Override
 	public void close() throws IOException {
 		if (this.input != null) {

@@ -57,8 +57,7 @@ import java.io.StringWriter;
  * @version 2015-12-09
  */
 public class JSONStringer extends JSONWriter {
-    /**
-     * Make a fresh JSONStringer. It can be used to build one JSON text.
+    /** 创建新的 JSONStringer，可用于构建一段 JSON 文本。
      */
     public JSONStringer() {
         super(new StringWriter());

@@ -92,11 +92,11 @@ public class JassGeneratorForType {
 							field.getName(), field.get(null)));
 				}
 				catch (final IllegalArgumentException e) {
-					// TODO Auto-generated catch block
+					// 待办：自动生成的异常捕获块
 					LOGGER.catching(e);
 				}
 				catch (final IllegalAccessException e) {
-					// TODO Auto-generated catch block
+					// 待办：自动生成的异常捕获块
 					LOGGER.catching(e);
 				}
 			}
@@ -110,11 +110,11 @@ public class JassGeneratorForType {
 							field.get(null)));
 				}
 				catch (final IllegalArgumentException e) {
-					// TODO Auto-generated catch block
+					// 待办：自动生成的异常捕获块
 					LOGGER.catching(e);
 				}
 				catch (final IllegalAccessException e) {
-					// TODO Auto-generated catch block
+					// 待办：自动生成的异常捕获块
 					LOGGER.catching(e);
 				}
 			}

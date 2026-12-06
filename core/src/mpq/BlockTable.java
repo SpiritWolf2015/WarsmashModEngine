@@ -14,7 +14,7 @@ public class BlockTable {
 	
 	private BlockTableEntry[] tableArray;
 	
-	// raw constructor, expects all entries to be non-null.
+	// 裸构造器，假定所有条目都非 null。
 	public BlockTable(BlockTableEntry[] entries){
 		tableArray = entries;
 	}

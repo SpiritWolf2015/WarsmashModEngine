@@ -142,7 +142,7 @@ public final class CAbilityReviveHero extends AbstractCAbility {
 
 	@Override
 	public void onDeath(final CSimulation game, final CUnit cUnit) {
-		// refund stuff when building dies
+		// 建筑死亡时退还相关资源
 		while (cUnit.getBuildQueueTypes()[0] != null) {
 			cUnit.cancelBuildQueueItem(game, 0);
 		}

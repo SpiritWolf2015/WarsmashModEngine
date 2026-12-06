@@ -45,7 +45,7 @@ public class CPlayer extends CBasePlayer {
 	private int heroTokens;
 	private int foodCap;
 	private int foodUsed;
-	private int foodCapCeiling = 101; // TODO should not have a default, I put 101 to make it stand out
+	private int foodCapCeiling = 101; // 待办：不该有默认值，我放 101 是为了显眼
 	private final Map<War3ID, Integer> rawcodeToTechtreeUnlocked = new HashMap<>();
 	private final Map<War3ID, Integer> rawcodeToTechtreeInProgress = new HashMap<>();
 	private final Map<War3ID, Integer> rawcodeToTechtreeMaxAllowed = new HashMap<>();
@@ -55,7 +55,7 @@ public class CPlayer extends CBasePlayer {
 	private final EnumMap<JassGameEventsWar3, List<CPlayerEvent>> eventTypeToEvents = new EnumMap<>(
 			JassGameEventsWar3.class);
 
-	// Player state data
+	// 玩家状态数据
 	private boolean givesBounty = false;
 	private boolean alliedVictory = false;
 	private int gameResult;
@@ -71,9 +71,9 @@ public class CPlayer extends CBasePlayer {
 
 	private final Set<War3ID> disabledAbilities = new HashSet<>();
 
-	// if you use triggers for this then the transient tag here becomes really
-	// questionable -- it already was -- but I meant for those to inform us
-	// which fields shouldn't be persisted if we do game state save later
+	// 如果这里用触发器，那么 transient 标记就变得很
+	// 可疑——本来就可疑——但我原本是想用它们告诉我们
+	// 若以后做游戏状态存档，哪些字段不该被持久化
 	private transient CPlayerStateNotifier stateNotifier = new CPlayerStateNotifier();
 	private float handicapXP = 1.0f;
 	private float handicap = 0.9f;
@@ -84,7 +84,7 @@ public class CPlayer extends CBasePlayer {
 		super(configPlayer);
 		this.race = race;
 		this.startLocation = startLocation;
-		// Below: 32x32 cells to find the number of 128x128 cells
+		// 下面：用 32x32 单元格求 128x128 单元格数量
 		this.fogOfWar = fogOfWar;
 	}
 
@@ -844,7 +844,7 @@ public class CPlayer extends CBasePlayer {
 	private void setTechToLevel(final CSimulation simulation, final War3ID techIdRawcodeId, final int setToLevel) {
 		final int previousLevel = getTechtreeUnlocked(techIdRawcodeId);
 		setTechtreeUnlocked(simulation, techIdRawcodeId, setToLevel);
-		// terminate in progress upgrades of this kind for player
+		// 终止该玩家正在进行的同类升级
 		final CUpgradeType upgradeType = simulation.getUpgradeData().getType(techIdRawcodeId);
 		if (upgradeType != null) {
 			for (final CUnit unit : simulation.getUnits()) {

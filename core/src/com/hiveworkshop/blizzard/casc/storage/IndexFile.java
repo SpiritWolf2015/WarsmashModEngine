@@ -13,8 +13,7 @@ import com.hiveworkshop.blizzard.casc.nio.LittleHashBlockProcessor;
 import com.hiveworkshop.blizzard.casc.nio.MalformedCASCStructureException;
 
 public class IndexFile {
-	/**
-	 * Alignment of the index entry block in bytes.
+	/** 索引项块的字节对齐。
 	 */
 	private static final int ENTRY_BLOCK_ALIGNMENT = 16;
 
@@ -39,7 +38,7 @@ public class IndexFile {
 	private void decode(final ByteBuffer fileBuffer) throws IOException {
 		final ByteBuffer sourceBuffer = fileBuffer.slice();
 
-		// decode header
+		// 解码头部
 
 		final LittleHashBlockProcessor hashBlockProcessor = new LittleHashBlockProcessor();
 
@@ -54,11 +53,11 @@ public class IndexFile {
 
 		try {
 			if (headerBuffer.getShort() != 7) {
-				// possibly malformed
+				// 可能格式有误
 			}
 			bucketIndex = Byte.toUnsignedInt(headerBuffer.get());
 			if (headerBuffer.get() != 0) {
-				// possibly malformed
+				// 可能格式有误
 			}
 			fileSizeLength = Byte.toUnsignedInt(headerBuffer.get());
 			dataOffsetLength = Byte.toUnsignedInt(headerBuffer.get());
@@ -69,7 +68,7 @@ public class IndexFile {
 			throw new MalformedCASCStructureException("header block too small");
 		}
 
-		// decode entries
+		// 解码各项
 
 		final int entriesAlignmentMask = ENTRY_BLOCK_ALIGNMENT - 1;
 		sourceBuffer.position((sourceBuffer.position() + entriesAlignmentMask) & ~entriesAlignmentMask);
@@ -100,7 +99,7 @@ public class IndexFile {
 			entryBuffer.get(decodeFileSizeBuffer.array(), 0, fileSizeLength);
 			final long fileSize = decodeFileSizeBuffer.getLong(0);
 
-			// this can be used to detect special cross linking entries
+			// 这可用于检测特殊的交叉引用条目
 			// if (getIndexNumber(entry.key, entry.key.length) != bucketIndex);
 			// System.out.println("Bad key index: index=" + i + ", entry=" + entry + ",
 			// bucket=" + getIndexNumber(entry.key, entry.key.length));

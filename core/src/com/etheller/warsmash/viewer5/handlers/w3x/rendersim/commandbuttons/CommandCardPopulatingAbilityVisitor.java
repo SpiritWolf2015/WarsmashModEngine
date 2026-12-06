@@ -503,7 +503,7 @@ public class CommandCardPopulatingAbilityVisitor implements CAbilityVisitor<Void
 			final float cooldownRemaining = this.previewCallback.getCooldownRemaining();
 			final float cooldownMax = this.previewCallback.getCooldownMax();
 			if (disabled) {
-				// dont show these on disabled
+				// 禁用时不显示这些
 				goldCost = 0;
 				lumberCost = 0;
 				foodCost = 0;

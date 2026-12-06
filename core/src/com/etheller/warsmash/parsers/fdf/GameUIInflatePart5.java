@@ -101,8 +101,8 @@ public class GameUIInflatePart5 {
 
 	public void run() {
 
-									// TODO: we should not need to put ourselves in this.outer map 2x, but we do
-									// since there are nested inflate calls happening before the general case
+									// 待办：本不该把自身重复放入 this.outer 映射两次，但目前确实如此
+									// 因为通用分支之前已发生嵌套的 inflate 调用
 									// mapping
 									this.outer.nameToFrame.put(frameDefinition.getName(), controlFrame);
 									final String controlBackdropKey = frameDefinition.getString("ControlBackdrop");
@@ -152,7 +152,7 @@ public class GameUIInflatePart5 {
 										}
 									}
 									if (controlFrame.getScrollBarFrame() == null) {
-										// TODO this.outer is probably not how this.outer should work
+										// 待办：this.outer 大概不该这样工作
 										for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
 											if (childDefinition.getFrameType().equals("SCROLLBAR")) {
 												final UIFrame inflatedChild = this.outer.inflate(childDefinition, controlFrame, frameDefinition,

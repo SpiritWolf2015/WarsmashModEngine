@@ -107,7 +107,7 @@ public class Geoset {
 	}
 
 	public void bind(final ShaderProgram shader, final int coordId) {
-		// TODO use indices instead of strings for attributes
+		// 待办：属性改用索引而非字符串
 		shader.setVertexAttribute("a_position", 3, GL20.GL_FLOAT, false, 0, this.positionOffset);
 		shader.setVertexAttribute("a_normal", 3, GL20.GL_FLOAT, false, 0, this.normalOffset);
 		shader.setVertexAttribute("a_uv", 2, GL20.GL_FLOAT, false, 0, this.uvOffset + (coordId * this.vertices * 8));
@@ -117,7 +117,7 @@ public class Geoset {
 	}
 
 	public void bindExtended(final ShaderProgram shader, final int coordId) {
-		// TODO use indices instead of strings for attributes
+		// 待办：属性改用索引而非字符串
 		shader.setVertexAttribute("a_position", 3, GL20.GL_FLOAT, false, 0, this.positionOffset);
 		shader.setVertexAttribute("a_normal", 3, GL20.GL_FLOAT, false, 0, this.normalOffset);
 		shader.setVertexAttribute("a_uv", 2, GL20.GL_FLOAT, false, 0, this.uvOffset + (coordId * this.vertices * 8));
@@ -152,7 +152,7 @@ public class Geoset {
 
 		shader.setVertexAttribute("a_tangent", 4, GL20.GL_FLOAT, false, 0, this.tangentOffset);
 
-		// TODO ghostwolf splits here and allows HD with non-skin, or SD with skin
+		// 待办：ghostwolf 在此做了拆分，允许高清非 skin 或标清 skin
 		shader.setVertexAttribute("a_bones", 4, GL20.GL_UNSIGNED_BYTE, false, 8, this.skinOffset);
 		shader.setVertexAttribute("a_weights", 4, GL20.GL_UNSIGNED_BYTE, true, 8, this.skinOffset + 4);
 	}

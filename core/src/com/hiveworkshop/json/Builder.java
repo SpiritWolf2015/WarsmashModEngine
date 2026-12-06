@@ -11,7 +11,7 @@ import java.util.List;
 
     public  class Builder {
 
-        // Segments for the eventual JSONPointer string
+        // 最终 JSONPointer 字符串的各段
         final List<String> refTokens = new ArrayList<String>();
 
         /**

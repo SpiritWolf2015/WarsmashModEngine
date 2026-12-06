@@ -265,7 +265,7 @@ public class JassNative950_GroupRemoveUnit implements JassFunction {
 
 				final List<CUnit> group = arguments.get(0).visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
 				final List<CUnit> addGroup = arguments.get(1).visit(ObjectJassValueVisitor.<List<CUnit>>getInstance());
-				// TODO: this is not fast. This is slow. use HashSet<Unit> to be fast.
+				// 待办：这不快，很慢，应改用 HashSet<Unit> 提速。
 				for (final CUnit unit : addGroup) {
 					if (!group.contains(unit)) {
 						group.add(unit);

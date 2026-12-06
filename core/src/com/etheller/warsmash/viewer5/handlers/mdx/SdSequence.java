@@ -37,16 +37,16 @@ public final class SdSequence<TYPE> {
 		final TYPE[] outTans = getOutTans(timeline);
 		final TYPE defval = sd.defval;
 
-		// When using a global sequence, where the first key is outside of the
-		// sequence's length, it becomes its constant value.
-		// When having one key in the sequence's range, and one key outside of
-		// it, results seem to be non-deterministic.
-		// Sometimes the second key is used too, sometimes not.
-		// It also differs depending where the model is viewed - the WE
-		// previewer, the WE itself, or the game.
-		// All three show different results, none of them make sense.
-		// Therefore, only handle the case where the first key is outside.
-		// This fixes problems spread over many models, e.g. HeroMountainKing
+		// 使用全局序列时，若第一个键超出
+		// 序列长度，则取其常量值。
+		// 若序列范围内有一个键、范围外有一个键，
+		// 结果似乎不确定。
+		// 有时用到第二个键，有时不用。
+		// 而且随模型查看位置不同而异：WE
+		// 预览器、WE 本身或游戏。
+		// 三者结果各不相同，且都不合理。
+		// 因此只处理第一个键在范围外的情形。
+		// 这修复了许多模型上的问题，例如 HeroMountainKing
 		// (compare in WE and in Magos).
 		if (isGlobalSequence && (frames.length > 0) && (frames[0] > end)) {
 			if (start == end) {
@@ -58,7 +58,7 @@ public final class SdSequence<TYPE> {
 			valuesBuilder.add(values[0]);
 		}
 
-		// Go over the keyframes, and add all of the ones that are in this
+		// 遍历关键帧，把落在此
 		// sequence (start <= frame <= end).
 		for (int i = 0, l = frames.length; i < l; i++) {
 			final long frame = frames[i];
@@ -77,20 +77,20 @@ public final class SdSequence<TYPE> {
 		final int keyframeCount = framesBuilder.size();
 
 		if (keyframeCount == 0) {
-			// if there are no keys, use the default value directly.
+			// 若没有关键帧，直接使用默认值。
 			this.constant = true;
 			framesBuilder.add(start);
 			valuesBuilder.add(defval);
 		}
 		else if (keyframeCount == 1) {
-			// If there's only one key, use it directly
+			// 若只有一个键，直接使用它
 			this.constant = true;
 		}
 		else {
 			final TYPE firstValue = valuesBuilder.get(0);
 
-			// If all of the values in this sequence are the same, might as well
-			// make it constant.
+			// 若该序列内所有值相同，不如
+			// 把它设为常量。
 			boolean allFramesMatch = true;
 			for (final TYPE value : valuesBuilder) {
 				if (!equals(firstValue, value)) {
@@ -100,8 +100,8 @@ public final class SdSequence<TYPE> {
 			this.constant = allFramesMatch;
 
 			if (!this.constant && INJECT_FRAMES_GHOSTWOLF_STYLE) {
-				// If there is no opening keyframe for this sequence, inject one
-				// with the default value.
+				// 若该序列没有起始关键帧，则注入一个
+				// 使用默认值。
 				final boolean hasStart = framesBuilder.get(0) == start;
 				if (!hasStart) {
 					framesBuilder.add(start);
@@ -113,8 +113,8 @@ public final class SdSequence<TYPE> {
 					}
 				}
 
-				// If there is no closing keyframe for this sequence, inject one
-				// with the default value.
+				// 若该序列没有结束关键帧，则注入一个
+				// 使用默认值。
 				if (framesBuilder.get(framesBuilder.size() - 1) != end) {
 					framesBuilder.add(end);
 					final int sourceIndex = hasStart ? 0 : (valuesBuilder.size() - 1);

@@ -17,7 +17,7 @@ public class FontGeneratorHolder {
 	public BitmapFont generateFont(final FreeTypeFontParameter parameter) {
 		BitmapFont font = this.sizeToFont.get(parameter.size);
 		if (font == null) {
-			parameter.incremental = true; //enable incremental to support non-ascii characters like chinese when free-type fonts contains the char.
+			parameter.incremental = true; // 启用增量式以支持非 ASCII 字符，例如 freetype 字体含中文字符时。
 			font = this.generator.generateFont(parameter);
 			this.sizeToFont.put(parameter.size, font);
 		}
@@ -26,6 +26,6 @@ public class FontGeneratorHolder {
 
 	public void dispose() {
 		this.generator.dispose();
-		// TODO maybe dispose the fonts
+		// 待办：也许需要释放字体
 	}
 }

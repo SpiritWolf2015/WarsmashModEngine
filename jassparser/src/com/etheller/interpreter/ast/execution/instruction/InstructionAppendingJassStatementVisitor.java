@@ -491,7 +491,7 @@ public class InstructionAppendingJassStatementVisitor
 	private void checkMemberAccess(final String identifier, final StructJassTypeInterface structJassType,
 			final JassStructMemberType memberType) {
 		if (memberType.getQualifiers().contains(JassQualifier.PRIVATE)) {
-			// ensure that caller is the same as enclosing type
+			// 确保调用者与外层类型一致
 			if ((this.enclosingStructType == null)
 					|| !this.enclosingStructType.canAccessPrivateMethodsOf(structJassType)) {
 				throw this.scope.createException(
@@ -511,7 +511,7 @@ public class InstructionAppendingJassStatementVisitor
 		final boolean shortCircuitAllowed = shortCircuitValue != null;
 		int conditionalBranchInstructionPtr = -1;
 		if (shortCircuitAllowed) {
-			// look for short circuit
+			// 寻找短路情形
 			this.instructions.add(new PeekInstruction());
 			conditionalBranchInstructionPtr = this.instructions.size();
 			this.instructions.add(null);
@@ -557,7 +557,7 @@ public class InstructionAppendingJassStatementVisitor
 			else if (methodDefinition.getQualifiers().contains(JassQualifier.STATIC)) {
 				// In some struct code, if they call `.doThing()` and `doThing()` is a static
 				// method,
-				// then we call it statically even if we were ourselves a non-static method
+				// 于是即便我们本身是非静态方法，也静态地调用它
 				insertCompileTimeStaticMethodCallInstructions(functionName, arguments, argumentCount,
 						this.enclosingStructType);
 			}
@@ -633,7 +633,7 @@ public class InstructionAppendingJassStatementVisitor
 			final List<JassExpression> arguments, final int argumentCount, final StructJassType staticType) {
 		final JassCodeDefinitionBlock methodDefinition = staticType.getMethodByName(functionName);
 		if (methodDefinition.getQualifiers().contains(JassQualifier.PRIVATE)) {
-			// ensure that caller is the same as enclosing type
+			// 确保调用者与外层类型一致
 			if ((this.enclosingStructType == null) || !this.enclosingStructType.canAccessPrivateMethodsOf(staticType)) {
 				throw this.scope.createException(
 						"Attempted to call private method when it is not allowed: " + functionName,
@@ -644,8 +644,8 @@ public class InstructionAppendingJassStatementVisitor
 		if (tableIndex == null) {
 			throw this.scope.createException("Undefined function: " + functionName, new IllegalArgumentException());
 		}
-		// TODO looking in method table here means that a static struct method call
-		// cannot be called recursively, nor from above its declaration
+		// 待办：此处查方法表意味着静态结构体方法调用
+		// 不可递归调用，也不可在其声明之前调用
 		final Integer nonvirtualBranchInstructionPtr = staticType.getMethodTable().get(tableIndex);
 		if (nonvirtualBranchInstructionPtr == -1) {
 			throw this.scope.createException(
@@ -666,7 +666,7 @@ public class InstructionAppendingJassStatementVisitor
 			final int argumentCount, final StructJassType structJassType,
 			final JassCodeDefinitionBlock methodDefinition) {
 		if (methodDefinition.getQualifiers().contains(JassQualifier.PRIVATE)) {
-			// ensure that caller is the same as enclosing type
+			// 确保调用者与外层类型一致
 			if ((this.enclosingStructType == null)
 					|| !this.enclosingStructType.canAccessPrivateMethodsOf(structJassType)) {
 				throw this.scope.createException(
@@ -747,8 +747,8 @@ public class InstructionAppendingJassStatementVisitor
 					.visit(StaticStructTypeJassTypeVisitor.getInstance());
 			final StructJassType staticType = staticStruct.getStaticType();
 			final Integer tableIndex = staticType.getMethodTableIndex(functionName);
-			// TODO looking in method table here means that a static struct method call
-			// cannot be called recursively, nor from above its declaration
+			// 待办：此处查方法表意味着静态结构体方法调用
+			// 不可递归调用，也不可在其声明之前调用
 			final Integer nonvirtualBranchInstructionPtr = staticType.getMethodTable().get(tableIndex);
 			this.instructions.add(new PushLiteralInstruction(new CodeJassValue(nonvirtualBranchInstructionPtr)));
 		}

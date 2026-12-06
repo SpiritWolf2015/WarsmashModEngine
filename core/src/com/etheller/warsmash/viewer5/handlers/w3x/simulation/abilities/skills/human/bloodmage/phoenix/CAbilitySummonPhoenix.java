@@ -22,9 +22,9 @@ public class CAbilitySummonPhoenix extends CAbilityNoTargetSpellBase {
 	private War3ID buffId;
 	private float areaOfEffect;
 
-	// TODO maybe "lastSummonHandleIds" instead, for ease of use with saving game,
-	// but then we have to track when they die or else risk re-used handle ID
-	// messing us up
+	// 待办：也许改用 lastSummonHandleIds 以便存档
+	// 但那样就得跟踪它们何时死亡，否则有句柄 ID 被复用的风险
+	// 把我们搞乱了
 	private final List<CUnit> lastSummonUnits = new ArrayList<>();
 
 	public CAbilitySummonPhoenix(final int handleId, final War3ID alias) {

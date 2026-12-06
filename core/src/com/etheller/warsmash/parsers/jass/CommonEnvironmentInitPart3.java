@@ -302,7 +302,7 @@ public class CommonEnvironmentInitPart3 {
 					new JassNative844_GetSaveBasicFilename());
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterPlayerEvent",
 					new JassNative843_TriggerRegisterPlayerEvent(eventType));
-			// TODO past this.outer point things are inconsistent about ordering
+			// 待办：this.outer 之后部分在顺序上不一致
 			jassProgramVisitor.getJassNativeManager().createNative("EnumDestructablesInRect",
 					new JassNative842_EnumDestructablesInRect(this.outer));
 
@@ -361,7 +361,7 @@ public class CommonEnvironmentInitPart3 {
 			jassProgramVisitor.getJassNativeManager().createNative("GetSoundDuration",
 					new JassNative815_GetSoundDuration());
 
-			// text tags
+			// 文字标签
 			jassProgramVisitor.getJassNativeManager().createNative("CreateTextTag",
 					new JassNative814_CreateTextTag(texttagType, this.outer));
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyTextTag",

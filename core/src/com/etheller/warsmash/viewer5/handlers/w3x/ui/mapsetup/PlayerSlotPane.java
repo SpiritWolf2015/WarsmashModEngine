@@ -51,8 +51,8 @@ public class PlayerSlotPane {
 		this.teamButtonFrame = (GlueButtonFrame) rootFrame.getFrameByName("TeamButton", index);
 		this.colorButtonFrame = (GlueButtonFrame) rootFrame.getFrameByName("ColorButton", index);
 
-		// TODO this is a hole in my API to need to do this -- instead it should
-		// probably inflate all frames within a frame by default
+		// 待办：需要这么做是我 API 的一个漏洞——其实大概应该
+		// 默认把某个帧内的所有帧都 inflate 出来
 		this.colorButtonValueFrame = (BackdropFrame) rootFrame.createFrame("ColorButtonValue", this.colorButtonFrame, 0,
 				index);
 		this.playerSlotFrame.add(this.colorButtonValueFrame);

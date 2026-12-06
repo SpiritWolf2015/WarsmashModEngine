@@ -168,9 +168,9 @@ public class CUnitMethodsPart1 {
 				final int gameTurnTick = game.getGameTurnTick();
 				if (!this.outer.corpse) {
 					if (this.outer.collisionRectangle != null) {
-						// Moved this.outer here because doing it on "kill" was able to happen in some cases
-						// while also iterating over the units that are in the collision system, and
-						// then it hit the "writing while iterating" problem.
+						// 把 this.outer 移到这里，是因为放在 "kill" 时可能
+						// 同时正在遍历碰撞系统中的单位，
+						// 于是撞上"迭代时写入"的问题。
 						game.getWorldCollision().removeUnit(this.outer);
 					}
 					if (gameTurnTick > (this.outer.deathTurnTick
@@ -178,12 +178,12 @@ public class CUnitMethodsPart1 {
 						this.outer.corpse = true;
 						if (!this.outer.isRaisable()) {
 							this.outer.boneCorpse = true;
-							// start final phase immediately for "cant raise" case
+							// 对"无法复活"情形立即进入最终阶段
 						}
 						if (!this.outer.unitType.isHero()) {
 							if (!this.outer.isDecays()) {
-								// if we dont raise AND dont decay, then now that death anim is over
-								// we just delete the unit
+								// 若既不复活也不腐烂，那么死亡动画结束后
+								// 就直接删除该单位
 								return true;
 							}
 						}
@@ -263,7 +263,7 @@ GlobalScope globalScope = _s45h.globalScope;
 			}
 			else if (!this.outer.constructing) {
 				// Paused units only allow passives to function. Buffs don't tick (except a few)
-				// Base and bonus life/mana regen function, but regen from Str/Int doesn't
+				// 基础与额外生命、魔法恢复生效，但力量或智力带来的恢复
 				if ((this.outer.life < this.outer.maximumLife)
 						|| ((this.outer.currentLifeRegenPerTick - this.outer.lifeRegenStrengthBonus) < 0)) {
 					final CRegenType lifeRegenType = this.outer.getUnitType().getLifeRegenType();
@@ -312,13 +312,13 @@ GlobalScope globalScope = _s45h.globalScope;
 							- (this.outer.manaRegenIntelligenceBonus * WarsmashConstants.SIMULATION_STEP_TIME);new CUnitUpdatePart6(this.outer, manaPlusRegen).run();
 				}
 
-				// try to remove the below line of code, once all the abilities are on tick
-				// triggers and none of them just magically assume tick to be called on all
+				// 等所有技能都改为按 tick 触发、且不再有谁想当然认为
+				// tick 会对所有对象调用之后，试着删掉下面这行代码
 				// abilities regardless of what they are (just add this.outer stuff as global,
 				// non-unit tick triggers)
 				for (int i = this.outer.abilities.size() - 1; i >= 0; i--) {
 					// okay if it removes self from this.outer during onTick() because of reverse
-					// iteration order
+					// 迭代顺序
 					if ((this.outer.abilities.get(i) instanceof AbilityGenericSingleIconPassiveAbility)
 							|| (this.outer.abilities.get(i) instanceof ABTimedTickingPausedBuff)) {
 						this.outer.abilities.get(i).onTick(game, this.outer);

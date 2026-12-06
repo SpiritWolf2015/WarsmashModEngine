@@ -1,8 +1,6 @@
 package com.etheller.warsmash.viewer5;
 
-/**
- * A batched model instance.
- */
+/** 批处理模型实例。 */
 public abstract class BatchedInstance extends ModelInstance {
 
 	public BatchedInstance(final Model model) {

@@ -274,8 +274,8 @@ public class JassNative963_GetObjectName implements JassFunction {
 						if (unitTypeTmp != null) {
 							return new StringJassValue(unitTypeTmp.getName());
 						}
-						// TODO for now this looks in the ability editor data, not the fast symbol table
-						// layer on top, because the layer on top forgot to have a name value...
+						// 待办：目前这里查的是技能编辑器数据，而不是快速符号表
+						// 上层，因为上层忘了带 name 值……
 						final GameObject abilityEditorData = war3MapViewer.getAllObjectData().getAbilities()
 								.get(war3id);
 						if (abilityEditorData != null) {

@@ -106,12 +106,12 @@ public class CAbilityInventory extends AbstractGenericNoIconAbility {
 				}
 				final boolean checkResult = cAbility.checkBeforeQueue(game, caster, forwardedOrderId, target);
 				if (!checkResult) {
-					// we will never call begin, so we need to consume a charge of perishables here
-					// assuming this is a no-queue instant use perishable... later if we have some
-					// other weird case where "check before queue" false is supposed to mean you
-					// can't use the skill, then this would consume charges without using it, and
-					// that would be stupid but I don't think we will do that since checkCanUse
-					// should be failing at that point. So then we should have never called
+					// 我们永远不会调用 begin，所以这里需要消耗一次消耗品
+					// 假定这是不入队的即时消耗品……以后若出现某种
+					// 奇怪情形，"check before queue" 为 false 本应表示
+					// 不能使用技能，那么就会白白消耗次数，
+					// 那很愚蠢，但我认为不会那样，因为届时 checkCanUse
+					// 本应已失败，于是不该走到这里
 					// checkBeforeQueue.
 					final CItem cItem = this.itemsHeld[slot];
 					consumePerishableCharge(game, caster, slot, cItem);
@@ -414,12 +414,7 @@ public class CAbilityInventory extends AbstractGenericNoIconAbility {
 		return giveItem(simulation, hero, item, 0, playUserUISounds);
 	}
 
-	/**
-	 * Attempts to give the hero the specified item, returning the item slot to
-	 * which the item is added or -1 if no available slot is found
-	 *
-	 * @param item
-	 * @return
+	/** 尝试把指定物品给予英雄，返回物品被放入的格子，若无空格则返回 -1。@param item 为物品，@return 返回格子编号
 	 */
 	public int giveItem(final CSimulation simulation, final CUnit hero, final CItem item, final int slotPreference,
 			final boolean playUserUISounds) {
@@ -428,7 +423,7 @@ public class CAbilityInventory extends AbstractGenericNoIconAbility {
 			if (this.canUseItems && itemType.isUseAutomaticallyWhenAcquired()) {
 				if (itemType.isActivelyUsed()) {
 					item.setLife(simulation, 0);
-					// TODO when we give unit ability here, then use ability
+					// 待办：这里给单位加技能后，再使用技能
 					final List<CAbility> addedAbilities = new ArrayList<>();
 					for (final War3ID abilityId : item.getItemType().getAbilityList()) {
 						final CAbilityType<?> abilityType = simulation.getAbilityData().getAbilityType(abilityId);

@@ -108,7 +108,7 @@ public final class UserImpl implements User {
 			this.userRanking.setRankedGamesWon(this.userRanking.getRankedGamesWon() + 1);
 		}
 		addExperience(225);
-		// add experience will call the notifyUsersUpdated for us, for now
+		// 目前增加经验会替我们调用 notifyUsersUpdated
 	}
 
 	@Override
@@ -120,7 +120,7 @@ public final class UserImpl implements User {
 			this.userRanking.setRankedGamesLost(this.userRanking.getRankedGamesLost() + 1);
 		}
 		addExperience(125);
-		// add experience will call the notifyUsersUpdated for us, for now
+		// 目前增加经验会替我们调用 notifyUsersUpdated
 	}
 
 	public List<String> getFriendUsernames() {

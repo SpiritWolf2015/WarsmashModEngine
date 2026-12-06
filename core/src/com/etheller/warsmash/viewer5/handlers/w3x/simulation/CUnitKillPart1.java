@@ -164,10 +164,10 @@ public class CUnitKillPart1 {
 				player.removeTechtreeUnlocked(simulation, this.outer.unitType.getTypeId());
 			}
 		}
-		// else its a hero and techtree "remains unlocked" which is currently meaning
-		// the "limit of 1" remains limited
+		// 否则它是英雄，科技树"保持已解锁"，目前意味着
+		// "限造 1 个"仍然受限
 
-		// Award hero experience
+		// 授予英雄经验
 		if (source != null) {
 			sourcePlayer = simulation.getPlayer(source.getPlayerIndex());
 			if (!sourcePlayer.hasAlliance(this.outer.playerIndex, CAllianceType.PASSIVE)) {

@@ -37,7 +37,7 @@ public final class CAbilitySellItems extends AbstractCAbility {
 	@Override
 	protected void innerCheckCanUse(final CSimulation game, final CUnit unit, final int orderId,
 			final AbilityActivationReceiver receiver) {
-		final int playerIndex = orderId & 0xFF; // TODO this is stupid, and should be passed as some "acting player" arg
+		final int playerIndex = orderId & 0xFF; // 待办：此写法不妥，应作为 acting player 参数传入
 		final int itemIndex = ((orderId & 0xFF00) >> 8) - 1;
 		if ((itemIndex >= 0) && (itemIndex < this.itemsSold.size())) {
 			final War3ID itemTypeId = this.itemsSold.get(itemIndex);
@@ -80,7 +80,7 @@ public final class CAbilitySellItems extends AbstractCAbility {
 	@Override
 	public final void checkCanTargetNoTarget(final CSimulation game, final CUnit unit, final int orderId,
 			final AbilityTargetCheckReceiver<Void> receiver) {
-		final int playerIndex = orderId & 0xFF; // TODO this is stupid, and should be passed as some "acting player" arg
+		final int playerIndex = orderId & 0xFF; // 待办：此写法不妥，应作为 acting player 参数传入
 		final int itemIndex = ((orderId & 0xFF00) >> 8) - 1;
 		if ((itemIndex >= 0) && (itemIndex < this.itemsSold.size())) {
 			receiver.targetOk(null);
@@ -123,7 +123,7 @@ public final class CAbilitySellItems extends AbstractCAbility {
 
 	@Override
 	public CBehavior beginNoTarget(final CSimulation game, final CUnit caster, final int orderId) {
-		final int playerIndex = orderId & 0xFF; // TODO this is stupid, and should be passed as some "acting player" arg
+		final int playerIndex = orderId & 0xFF; // 待办：此写法不妥，应作为 acting player 参数传入
 		final int itemIndex = ((orderId & 0xFF00) >> 8) - 1;
 		final CAbilityNeutralBuilding neutralBuildingData = caster.getNeutralBuildingData();
 		if ((itemIndex >= 0) && (itemIndex < this.itemsSold.size())) {
@@ -159,7 +159,7 @@ public final class CAbilitySellItems extends AbstractCAbility {
 
 	@Override
 	public void onSetUnitType(final CSimulation game, final CUnit cUnit) {
-		// NOTE: this method not actually used, because CAbilityQueue is not Aliased
+		// 注意：该方法实际未被使用，因为 CAbilityQueue 不是 Aliased
 		final CUnitType unitType = cUnit.getUnitType();
 		this.itemsSold.clear();
 		this.itemsSold.addAll(unitType.getItemsSold());

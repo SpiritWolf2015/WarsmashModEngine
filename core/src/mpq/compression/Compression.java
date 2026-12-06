@@ -35,22 +35,21 @@ public class Compression {
 	private Huffman huffmanDecompress = new Huffman();
 	private ADPCM adpcmDecompress = new ADPCM(2);
 	
-	// an array used to cache buffers of various regular sizes to reduce allocation overhead
+	// 用于缓存各种常规大小缓冲区以减少分配开销的数组
 	private final ByteBuffer[] bufferCache = new ByteBuffer[22];
 	
-	/*
-	 * Compression Masks
+	/* 压缩掩码
 	 */
-	/* Masks for Compression Type 2 */
+	/* 压缩类型 2 的掩码 */
 	private static final byte FLAG_HUFFMAN = 0x01;
 	private static final byte FLAG_DEFLATE = 0x02;
-	// 0x04 is unknown
+	// 0x04 含义未知
 	private static final byte FLAG_IMPLODE = 0x08;
-	private static final byte FLAG_BZIP2   = 0x10; // introduced in version 1
-	private static final byte FLAG_SPARSE  = 0x20; // introduced in version 2
+	private static final byte FLAG_BZIP2   = 0x10; // 版本 1 引入
+	private static final byte FLAG_SPARSE  = 0x20; // 版本 2 引入
 	private static final byte FLAG_ADPCM1C = 0x40;
 	private static final byte FLAG_ADPCM2C =-0x80;
-	/* Masks for Compresion Type 3 */
+	/* 压缩类型 3 的掩码 */
 	private static final byte FLAG_LZMA    = 0x12;
 	private static final byte FLAG_SPARSE_DEFLATE = FLAG_SPARSE  | FLAG_DEFLATE;
 	private static final byte FLAG_SPARSE_BZIP2   = FLAG_SPARSE  | FLAG_BZIP2  ;
@@ -67,15 +66,7 @@ public class Compression {
 		return out;
 	}
 	
-	/**
-	 * Decompresses a sector following compression specification 3 used in version 2 and later MPQs.
-	 * 
-	 * A lookup table is used to resolve compression.
-	 * 
-	 * @param in buffer with compressed sector
-	 * @param size sector size as bit shift or negative for sectors of irregular size
-	 * @return buffer with decompressed sector
-	 * @throws DecompressionException when decompression fails
+	/** 按版本 2 及以后 MPQ 所用的压缩规范 3 解压扇区。用查找表解析压缩方式。@param in 为含压缩扇区的缓冲区，@param size 为以位移表示的扇区大小，不规则扇区为负值，@return 返回含解压扇区的缓冲区，@throws DecompressionException 表示解压失败。
 	 */
 	public ByteBuffer blockDecompress3(ByteBuffer in, int size) throws DecompressionException{
 		byte mask = in.get();
@@ -83,7 +74,7 @@ public class Compression {
 		ByteBuffer out = fetchBuffer(size);
 		boolean flip = true;
 		
-		// lookup table for valid compression types
+		// 合法压缩类型的查找表
 				{
 			final Object _sw160 = mask;
 				if ((((Enum<?>) _sw160).name().equals("FLAG_DEFLATE"))) {
@@ -100,31 +91,31 @@ public class Compression {
 				}
 				else if ((((Enum<?>) _sw160).name().equals("FLAG_BZIP2"))) {
 
-								// TODO add support
+								// 待办：补充支持
 								throw new DecompressionException(in, "unsupported compression type: BZIP2");
 
 				}
 				else if ((((Enum<?>) _sw160).name().equals("FLAG_SPARSE"))) {
 
-								// TODO add support
+								// 待办：补充支持
 								throw new DecompressionException(in, "unsupported compression type: SPARSE");
 
 				}
 				else if ((((Enum<?>) _sw160).name().equals("FLAG_LZMA"))) {
 
-								// TODO add support
+								// 待办：补充支持
 								throw new DecompressionException(in, "unsupported compression type: LZMA");
 
 				}
 				else if ((((Enum<?>) _sw160).name().equals("FLAG_SPARSE_DEFLATE"))) {
 
-								// TODO add support
+								// 待办：补充支持
 								throw new DecompressionException(in, "unsupported compression type: SPARSE");
 
 				}
 				else if ((((Enum<?>) _sw160).name().equals("FLAG_SPARSE_BZIP2"))) {
 
-								// TODO add support
+								// 待办：补充支持
 								throw new DecompressionException(in, "unsupported compression type: SPARSE");
 
 				}
@@ -149,15 +140,7 @@ public class Compression {
 		return out;
 	}
 	
-	/**
-	 * Decompresses a sector following compression specification 2 used in version 0 and 1 MPQs.
-	 * 
-	 * Masks are evaluated in order to undo compression.
-	 * 
-	 * @param in buffer with compressed sector
-	 * @param size sector size as bit shift or negative for sectors of irregular size
-	 * @return buffer with decompressed sector
-	 * @throws DecompressionException when decompression fails
+	/** 按版本 0 与 1 MPQ 所用的压缩规范 2 解压扇区。按顺序求值掩码以撤销压缩。@param in 为含压缩扇区的缓冲区，@param size 为以位移表示的扇区大小，不规则扇区为负值，@return 返回含解压扇区的缓冲区，@throws DecompressionException 表示解压失败。
 	 */
 	public ByteBuffer blockDecompress2(ByteBuffer in, int size) throws DecompressionException{
 		byte mask = in.get();
@@ -165,9 +148,9 @@ public class Compression {
 		ByteBuffer out = fetchBuffer(size);
 		boolean flip = false;
 		
-		// apply decompression flag at a time
+		// 逐个应用解压标志
 		if( (mask & FLAG_BZIP2) != 0 ){
-			// TODO add support
+			// 待办：补充支持
 			throw new DecompressionException(in, "unsupported compression type: BZIP2");
 		}
 		if( (mask & FLAG_IMPLODE) != 0 ){
@@ -203,15 +186,7 @@ public class Compression {
 		}else return in;
 	}
 	
-	/**
-	 * Decompresses a sector following compression specification 1 used by imploded blocks.
-	 * 
-	 * pkware explode is always used on the input. A buffer flip always occurs.
-	 * 
-	 * @param in buffer with compressed sector
-	 * @param size sector size as bit shift or negative for sectors of irregular size
-	 * @return buffer with decompressed sector
-	 * @throws DecompressionException when decompression fails
+	/** 按 imploded 块所用的压缩规范 1 解压扇区。输入始终使用 pkware explode，并总会发生缓冲区 flip。@param in 为含压缩扇区的缓冲区，@param size 为以位移表示的扇区大小，不规则扇区为负值，@return 返回含解压扇区的缓冲区，@throws DecompressionException 表示解压失败。
 	 */
 	public ByteBuffer blockDecompress1(ByteBuffer in, int size) throws DecompressionException{
 		ByteBuffer out = fetchBuffer(size);
@@ -233,7 +208,7 @@ public class Compression {
 	
 	private void sectorInflate(ByteBuffer in, ByteBuffer out) throws DecompressionException{
 		try {
-			// a new inflater is needed for each sector as they cannot be recycled
+			// 每个扇区都需要新的 inflater，因为它们无法回收复用
 			Inflater zlibInflater = new Inflater();
 			zlibInflater.setInput(in.array(), in.position(), in.remaining());
 			out.position(zlibInflater.inflate(out.array()));
@@ -322,7 +297,7 @@ public class Compression {
 		
 		// BZIP2
 		if( (mask & 0x10) > 0 ){
-			// TODO add support
+			// 待办：补充支持
 			throw new DecompressionException(block, "unsupported compression type: BZIP2");
 		}
 		
@@ -411,7 +386,7 @@ public class Compression {
 		
 		// SPARSE
 		if( (mask & 0x20) > 0 ){
-			// TODO add support
+			// 待办：补充支持
 			throw new DecompressionException(block, "unsupported compression type: SPARSE");
 		}
 		

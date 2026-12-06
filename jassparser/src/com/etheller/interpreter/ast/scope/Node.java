@@ -17,9 +17,9 @@ import com.etheller.interpreter.ast.qualifier.JassQualifier;
 			this.namespace = namespace;
 			this.fullyQualifiedPublicName = fullyQualifiedPublicName;
 			this.prefixes = new ArrayList<>();
-			// check for private
+			// 检查 private
 			this.prefixes.add(getPrivatePrefix());
-			// check for public
+			// 检查 public
 			this.prefixes.add(getPublicPrefix());
 		}
 

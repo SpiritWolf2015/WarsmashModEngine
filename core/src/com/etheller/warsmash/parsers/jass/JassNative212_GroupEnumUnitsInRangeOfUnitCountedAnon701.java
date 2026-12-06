@@ -282,7 +282,7 @@ private final JassNative212_GroupEnumUnitsInRangeOfUnitCounted outer;
 										if (this.whichUnit.canReach(unit, this.radius)) {
 											if ((this.filter == null) || this.filter.evaluate(this.globalScope,
 													CommonTriggerExecutionScope.filterScope(this.triggerScope, unit))) {
-												// TODO the trigger scope for evaluation here might need to be a clean
+												// 待办：此处求值用的触发器作用域可能需要一个干净的作用域
 												// one?
 												this.group.add(unit);
 												this.count++;

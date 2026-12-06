@@ -1,8 +1,6 @@
 package com.etheller.warsmash.viewer5.gl;
 
-/**
- * TODO what is this?
- */
+/** 待办：这是什么？ */
 public interface ANGLEInstancedArrays {
 
 	void glVertexAttribDivisorANGLE(int index, int divisor);

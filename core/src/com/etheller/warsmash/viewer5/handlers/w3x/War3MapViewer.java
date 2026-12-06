@@ -175,8 +175,8 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 	static final War3ID ABILITY_REVIVE_RAWCODE = War3ID.fromString("Arev");
 	private static final Color PLACEHOLDER_LUMBER_COLOR = new Color(0.0f, 200f / 255f, 80f / 255f, 1.0f);
 	private static final Color PLACEHOLDER_GOLD_COLOR = new Color(1.0f, 220f / 255f, 0f, 1.0f);
-	private static final String DESTRUCTABLE_PATHING = "pathTex"; // replaced from 'bptx'
-	private static final String DESTRUCTABLE_PATHING_DEATH = "pathTexDeath"; // replaced from 'bptd'
+	private static final String DESTRUCTABLE_PATHING = "pathTex"; // 由 'bptx' 替换而来
+	private static final String DESTRUCTABLE_PATHING_DEATH = "pathTexDeath"; // 由 'bptd' 替换而来
 	private static final War3ID sloc = War3ID.fromString("sloc");
 	private static final LoadGenericCallback stringDataCallback = new StringDataCallbackImplementation();
 	private static final float[] rayHeap = new float[6];
@@ -239,7 +239,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 	public CSimulation simulation;
 	private float updateTime = 0;
 
-	// for World Editor, I think
+	// 我想是给地图编辑器用的
 	public Vector2[] startLocations = new Vector2[WarsmashConstants.MAX_PLAYERS];
 
 	private final DynamicShadowManager dynamicShadowManager = new DynamicShadowManager();
@@ -308,11 +308,11 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 		final GenericResource water = loadMapGeneric("TerrainArt\\Water.slk", FetchDataTypeName.SLK,
 				stringDataCallback);
 
-		// == when loaded, which is always in our system ==
+		// == 加载时，本系统中总是如此 ==
 		this.terrainData.load(terrain.data.toString());
 		this.cliffTypesData.load(cliffTypes.data.toString());
 		this.waterData.load(water.data.toString());
-		// emit terrain loaded??
+		// 发出地形已加载？？
 
 		final GenericResource doodads = loadMapGeneric("Doodads\\Doodads.slk", FetchDataTypeName.SLK,
 				stringDataCallback);
@@ -323,13 +323,13 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 		final GenericResource destructableMetaData = loadMapGeneric("Units\\DestructableMetaData.slk",
 				FetchDataTypeName.SLK, stringDataCallback);
 
-		// == when loaded, which is always in our system ==
+		// == 加载时，本系统中总是如此 ==
 		this.doodadsAndDestructiblesLoaded = true;
 		this.doodadsData.load(doodads.data.toString());
 		this.doodadMetaData.load(doodadMetaData.data.toString());
 		this.doodadsData.load(destructableData.data.toString());
 		this.destructableMetaData.load(destructableData.data.toString());
-		// emit doodads loaded
+		// 发出装饰物已加载
 
 		final GenericResource unitData = loadMapGeneric("Units\\UnitData.slk", FetchDataTypeName.SLK,
 				stringDataCallback);
@@ -341,13 +341,13 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 
 		loadLightningData(worldEditStrings);
 
-		// == when loaded, which is always in our system ==
+		// == 加载时，本系统中总是如此 ==
 		this.unitsAndItemsLoaded = true;
 		this.unitsData.load(unitData.data.toString());
 		this.unitsData.load(unitUi.data.toString());
 		this.unitsData.load(itemData.data.toString());
 		this.unitMetaData.load(unitMetaData.data.toString());
-		// emit loaded
+		// 发出已加载
 
 		this.unitAckSoundsTable = new DataTable(worldEditStrings);
 		try (InputStream terrainSlkStream = this.dataSource.getResourceAsStream("UI\\SoundInfo\\UnitAckSounds.slk")) {
@@ -380,7 +380,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 			}
 		}
 		this.misc = this.miscData.get("Misc");
-		// TODO Find the upkeep constants inside the assets files ?????
+		// 待办：在资产文件里找到维护费常量？？？？？
 		if (!this.misc.hasField("UpkeepUsage")) {
 			this.misc.setField("UpkeepUsage", "50,80,10000,10000,10000,10000,10000,10000,10000,10000");
 		}
@@ -557,12 +557,12 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 			final LightningEffectNode source = (LightningEffectNode) lightningEffectModel.addInstance();
 			final LightningEffectNode target = (LightningEffectNode) lightningEffectModel.addInstance();
 			// ----- NOTE -----
-			// Automatic ingame lightnings apply their builtin durations below. For user
-			// code, we DONT do the same
+			// 游戏内自动闪电会在下面应用其内置持续时间；对用户
+			// 代码我们不做同样处理
 			// on the other arbitrary (non-unit-bound) createLightning func.
-			// Later on we might want a user API for creating unit-attached lightnings that
-			// have a duration specified
-			// by user code
+			// 以后也许需要一个用户 API，用于创建附加在单位上、
+			// 且带有指定持续时间的闪电
+			// 由用户代码指定
 			if (duration != null) {
 				if (duration >= 0) {
 					source.setLifeSpanRemaining(duration);
@@ -665,8 +665,8 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 			throw new IllegalStateException("transcription of JS has not loaded a map and has no JS async promises");
 		}
 
-		// After we finish loading units, we need to update & create the stored shadow
-		// information for all unit shadows
+		// 单位加载完成后，需要为全部单位阴影更新并创建
+		// 已保存的阴影信息
 		this.terrain.initShadows();
 		this.terrain.setFogOfWarData(this.simulation, this.simulation.getPlayer(this.localPlayerIndex).getFogOfWar());
 		final CTimer fogUpdateTimer = new War3MapViewerAnon204(this);
@@ -702,7 +702,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 					scale);
 		}
 
-		// Cliff/Terrain doodads.
+		// 悬崖与地形装饰物。
 		for (final com.etheller.warsmash.parsers.w3x.doo.TerrainDoodad doodad : doo.getTerrainDoodads()) {
 			final GameObject row = modifications.getDoodads().get(doodad.getId());
 			String file = row.readSLKTag("file");//
@@ -740,7 +740,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 				pathingTextureImage = null;
 			}
 			if (pathingTextureImage != null) {
-				// blit out terrain cells under this TerrainDoodad
+				// 把该 TerrainDoodad 下方的地形单元格 blit 出去
 				final int textureWidth = pathingTextureImage.getWidth();
 				final int textureHeight = pathingTextureImage.getHeight();
 				final int textureWidthTerrainCells = textureWidth / 4;
@@ -827,7 +827,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 			final float angle = facingRadians;
 			BoundingBox boundingBox = model.bounds.getBoundingBox();
 			if (boundingBox == null) {
-				// TODO this is a hack and should be fixed later
+				// 待办：这是权宜写法，之后应修正
 				boundingBox = new BoundingBox(new Vector3(-10, -10, 0), new Vector3(10, 10, 0));
 			}
 			final Rectangle renderDestructableBounds = getRotatedBoundingBox(x, y, angle, boundingBox);
@@ -872,9 +872,9 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 		}
 
 		fileVar += ".mdx";
-		// First see if the model is local.
-		// Doodads referring to local models may have invalid variations, so if the
-		// variation doesn't exist, try without a variation.
+		// 先检查模型是否为本地模型。
+		// 引用本地模型的装饰物可能带有无效变体，因此若
+		// 变体不存在，就尝试不带变体。
 
 		String path;
 		if (this.mapMpq.has(fileVar)) {
@@ -928,7 +928,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 
 	private void applyModificationFile(final MappedData doodadsData2, final MappedData doodadMetaData2,
 			final ObjectData destructibles, final MutableObjectDataWorldEditorDataType dataType) {
-		// TODO condense ported MappedData from Ghostwolf and MutableObjectData from
+		// 待办：整合移植自 Ghostwolf 的 MappedData 与
 		// Retera
 
 	}
@@ -945,7 +945,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 		if (this.dataSource.has("war3mapUnits.doo") && WarsmashConstants.LOAD_UNITS_FROM_WORLDEDIT_DATA) {
 			final War3MapUnitsDoo dooFile = mpq.readUnits(mapInformation);
 
-			// Collect the units and items data.
+			// 收集单位与物品数据。
 			for (final com.etheller.warsmash.parsers.w3x.unitsdoo.Unit unit : dooFile.getUnits()) {
 				final War3ID unitId = unit.getId();
 				final float unitX = unit.getLocation()[0];
@@ -1504,7 +1504,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 		mousePosHeap.set(screenX, screenY);
 		this.worldScene.camera.screenToWorldRay(ray, mousePosHeap);
 		gdxRayHeap.set(ray[0], ray[1], ray[2], ray[3] - ray[0], ray[4] - ray[1], ray[5] - ray[2]);
-		gdxRayHeap.direction.nor();// needed for libgdx
+		gdxRayHeap.direction.nor();// libGDX 所需
 		if (intersectWithWater) {
 			RenderMathUtils.intersectRayTriangles(gdxRayHeap, this.terrain.softwareWaterAndGroundMesh.vertices,
 					this.terrain.softwareWaterAndGroundMesh.indices, 3, out);
@@ -1539,7 +1539,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 		mousePosHeap.set(screenX, screenY);
 		this.worldScene.camera.screenToWorldRay(ray, mousePosHeap);
 		gdxRayHeap.set(ray[0], ray[1], ray[2], ray[3] - ray[0], ray[4] - ray[1], ray[5] - ray[2]);
-		gdxRayHeap.direction.nor();// needed for libgdx
+		gdxRayHeap.direction.nor();// libGDX 所需
 		planeHeap.set(0, 0, -1, worldZ);
 		Intersector.intersectRayPlane(gdxRayHeap, planeHeap, out);
 	}
@@ -1563,7 +1563,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 		mousePosHeap.set(x, y);
 		this.worldScene.camera.screenToWorldRay(ray, mousePosHeap);
 		gdxRayHeap.set(ray[0], ray[1], ray[2], ray[3] - ray[0], ray[4] - ray[1], ray[5] - ray[2]);
-		gdxRayHeap.direction.nor();// needed for libgdx
+		gdxRayHeap.direction.nor();// libGDX 所需
 
 		RenderWidget entity = null;
 		intersectionHeap2.set(ray[3], ray[4], ray[5]);
@@ -1628,9 +1628,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 	RenderUnitTypeData renderUnitTypeData;
 	private RenderItemTypeData renderItemTypeData;
 
-	/**
-	 * Returns a power of two size for the given target capacity.
-	 */
+	/** 为给定目标容量返回一个 2 的幂大小。 */
 	private static final int pow2GreaterThan(final int capacity) {
 		int numElements = capacity - 1;
 		numElements |= numElements >>> 1;
@@ -1787,8 +1785,8 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 	}
 
 	public void setLocalPlayerIndex(final int playerIndex) {
-		// TODO this is HACKY to not do this on INIT, but it is a cheese way to try to
-		// do the networking for now!!!
+		// 待办：不在 INIT 阶段做这件事很取巧，但目前这是
+		// 尝试实现联网的权宜做法！！！
 		this.localPlayerIndex = playerIndex;
 	}
 
@@ -2097,7 +2095,7 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 							modelInstance.setLocation(0, 0, 0);
 						}
 						else {
-							// TODO This is not consistent with War3, is it? Should look nice though.
+							// 待办：这与 War3 不一致吧？不过看起来应该不错。
 							modelInstance.setLocation(renderUnit.location);
 							yaw = (float) Math.toRadians(renderUnit.getSimulationUnit().getFacing());
 						}
@@ -2117,11 +2115,11 @@ public class War3MapViewer extends AbstractMdxModelViewer implements MdxAssetLoa
 			}
 		}
 		else if (targetWidget instanceof CItem) {
-			// TODO this is stupid api, who would do this?
+			// 待办：这个 API 设计很糟，怎么会这样用？
 			throw new UnsupportedOperationException("API for addSpecialEffectTarget() on item is NYI");
 		}
 		else if (targetWidget instanceof CDestructable) {
-			// TODO this is stupid api, who would do this?
+			// 待办：这个 API 设计很糟，怎么会这样用？
 			throw new UnsupportedOperationException("API for addSpecialEffectTarget() on destructable is NYI");
 		}
 		return null;

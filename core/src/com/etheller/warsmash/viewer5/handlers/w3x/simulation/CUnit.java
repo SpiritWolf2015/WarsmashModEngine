@@ -211,9 +211,9 @@ public class CUnit extends CWidget {
 
 	 transient CUnitAnimationListener unitAnimationListener;
 
-	// if you use triggers for this then the transient tag here becomes really
-	// questionable -- it already was -- but I meant for those to inform us
-	// which fields shouldn't be persisted if we do game state save later
+	// 如果这里用触发器，那么 transient 标记就变得很
+	// 可疑——本来就可疑——但我原本是想用它们告诉我们
+	// 若以后做游戏状态存档，哪些字段不该被持久化
 	 transient CUnitStateNotifier stateNotifier = new CUnitStateNotifier();
 	 transient List<StateListenerUpdate> stateListenersUpdates = new ArrayList<>();
 	 float acquisitionRange;
@@ -687,8 +687,8 @@ CBuff currentBuff = _s45h.currentBuff;
 	}
 
 	public void setFacing(final float facing) {
-		// java modulo output can be negative, but not if we
-		// force positive and modulo again
+		// Java 取模结果可能为负，但如果我们
+		// 先强制取正再取模就不会
 		this.facing = ((facing % 360) + 360) % 360;
 	}
 
@@ -716,9 +716,7 @@ CBuff currentBuff = _s45h.currentBuff;
 		return this.speed + this.speedBonus;
 	}
 
-	/**
-	 * Updates one tick of simulation logic and return true if it's time to remove
-	 * this unit from the game.
+	/** 更新一帧模拟逻辑，返回 true 表示该把此单位从游戏中移除。
 	 */
 public boolean update(final CSimulation game) {
 return new CUnitMethodsPart1(this, LOGGER).run(game);
@@ -1216,7 +1214,7 @@ float targetY = _s45h13.targetY;float targetX = _s45h13.targetX;BufferedImage pa
 	}
 
 	public boolean canReach(final float x, final float y, final float range) {
-		return distance(x, y) <= range; // TODO use dist squared for performance
+		return distance(x, y) <= range; // 待办：为性能改用距离平方
 	}
 
 	public boolean canReachToPathing(final float range, final float rotationForPathing,
@@ -1330,9 +1328,9 @@ return new CUnitMethodsPart4(this).run(simulation, source, targeted, targetsAllo
 
 	public boolean isMovementDisabled() {
 		return (this.moveBehavior == null) || this.moveDisabled;
-		// TODO this used to directly return the state of whether our unit was a
-		// building. Will it be a problem that I changed it?
-		// I was trying to fix attack move on stationary units which was crashing
+		// 待办：这里以前直接返回我们的单位是否为
+		// 建筑的状态。我改掉了它，会有问题吗？
+		// 我当时在修静止单位的攻击移动崩溃问题
 	}
 
 	public boolean isMovementOnWaterAllowed() {
@@ -1343,13 +1341,13 @@ return new CUnitMethodsPart4(this).run(simulation, source, targeted, targetsAllo
 		if (isMovementDisabled()) {
 			return MovementType.DISABLED;
 		}
-		return this.movementOverride != null ? this.movementOverride : getUnitType().getMovementType(); // later maybe
-																										// it has unit
+		return this.movementOverride != null ? this.movementOverride : getUnitType().getMovementType(); // 以后也许
+																										// 它带有单位
 																										// instance
-																										// override for
-																										// windwalk, so
+																										// 为以下情形重写
+																										// 疾风步，所以
 																										// this
-		// wrapper exists to later mod
+		// 该包装类的存在便于以后修改
 	}
 
 	public void setNoCollisionMovementType(final boolean active) {
@@ -1451,8 +1449,8 @@ return new CUnitMethodsPart4(this).run(simulation, source, targeted, targetsAllo
 
 	public CBehavior pollNextOrderBehavior(final CSimulation game) {
 		if (this.defaultBehavior != this.stopBehavior) {
-			// kind of a stupid hack, meant to align in feel with some behaviors that were
-			// observed on War3
+			// 算是一种愚蠢的权宜写法，用来在手感上对齐某些
+			// 在 War3 上观察到的行为
 			return this.defaultBehavior;
 		}
 		if (this.interruptedBehavior != null) {
@@ -1995,14 +1993,14 @@ return new CUnitMethodsPart6(this).run(whichUnitType);
 }
 
 	public void addCheesyStateModBuff(final CSimulation game, final StateModBuffType type) {
-		// this might be less efficient than the original state mod buff system,
-		// and cannot access the Detector Levels, etc, with the value
+		// 这可能比原来的状态修改 buff 系统效率更低，
+		// 且无法用该值访问 Detector Levels 等数据
 		addStateModBuff(new StateModBuff(type, CHEESY_UNIQUE_NUMBER));new CUnitAddCheesyStateModBuffPart1(this, game, type).run();
 	}
 
 	public boolean removeCheesyStateModBuff(final CSimulation game, final StateModBuffType type) {
-		// this might be less efficient than the original state mod buff system,
-		// and cannot access the Detector Levels, etc, with the value
+		// 这可能比原来的状态修改 buff 系统效率更低，
+		// 且无法用该值访问 Detector Levels 等数据
 		StateModBuff toRemove = null;
 		for (final StateModBuff stateModBuff : this.stateModBuffs) {
 			if ((stateModBuff.getBuffType() == type) && (stateModBuff.getValue() == CHEESY_UNIQUE_NUMBER)) {
@@ -2162,7 +2160,7 @@ return new CUnitMethodsPart8(this).run(game, whichUnitType);
 	}
 
 	public boolean isHero() {
-		return getHeroData() != null; // in future maybe do this with better performance
+		return getHeroData() != null; // 以后也许用更好的性能实现
 	}
 
 	public boolean isUnitAlly(final CPlayer whichPlayer) {

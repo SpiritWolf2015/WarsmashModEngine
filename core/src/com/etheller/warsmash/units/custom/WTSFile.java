@@ -27,10 +27,10 @@ public class WTSFile implements WTS {
 				new InputStreamReader(this.source, Charset.forName("utf-8")));
 		ParseState state = ParseState.NEXT_TRIGSTR;
 
-		// WTS files may start with a Byte Order Mark, which we will have to skip.
+		// WTS 文件可能以字节序标记开头，需要跳过。
 		sourceReader.mark(4);
 		if (sourceReader.read() != 0xFEFF) {
-			// first character not a BOM, unread the character.
+			// 首字符不是 BOM，回退该字符。
 			sourceReader.reset();
 		}
 

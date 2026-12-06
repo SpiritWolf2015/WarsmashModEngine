@@ -9,6 +9,6 @@ import java.util.List;
 import com.etheller.interpreter.ast.qualifier.JassQualifier;
 
 	public  interface ScopeTreeHandler<T> {
-		// return non-null to interrupt
+		// 返回非 null 以中断
 		public T identifier(String identifier);
 	}

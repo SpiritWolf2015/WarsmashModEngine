@@ -83,7 +83,7 @@ public class CAbilityCarrionSwarmDummy extends AbstractGenericSingleIconNoSmartA
 			if(target.canBeTargetedBy(game, unit, this.targetsAllowed, receiver)) {
 				receiver.targetOk(target);
 			}
-			// else receiver called automatically
+			// 否则自动调用接收器
 		}
 		else {
 			receiver.targetCheckFailed(CommandStringErrorKeys.TARGET_IS_OUTSIDE_RANGE);

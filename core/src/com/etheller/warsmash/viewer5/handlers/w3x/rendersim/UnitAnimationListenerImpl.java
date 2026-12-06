@@ -197,10 +197,10 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting
 
 		public void update() {
 			if (this.instance.sequenceEnded || (this.instance.sequence == -1)) {
-				// animation done
+				// 动画结束
 				if ((this.instance.sequence != -1) && (((MdxModel) this.instance.model).getSequences()
 						.get(this.instance.sequence).getFlags() == 0)) {
-					// animation is a looping animation
+					// 动画是循环动画
 					playAnimation(true, this.currentAnimation, this.currentAnimationSecondaryTags,
 							this.currentSpeedRatio, this.currentlyAllowingRarityVariations);
 				}

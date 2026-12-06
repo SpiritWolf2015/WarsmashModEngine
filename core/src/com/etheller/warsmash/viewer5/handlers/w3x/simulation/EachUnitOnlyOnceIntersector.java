@@ -26,9 +26,9 @@ import com.etheller.warsmash.viewer5.handlers.w3x.environment.MovementType;
 				return false;
 			}
 			if (this.done) {
-				// This check is because we may use the intersector for multiple intersect
-				// calls, see "enumUnitsInRect" and how it uses this intersector first on the
-				// ground unit layer, then the flying unit layer, without recycling
+				// 这个检查是因为我们可能对同一相交器执行多次 intersect
+				// 调用，参见 "enumUnitsInRect"：它先对该相交器用于
+				// 地面单位层，再用于飞行单位层，中途不回收
 				return true;
 			}
 			if (this.intersectedUnits.add(intersectingObject)) {

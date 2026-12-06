@@ -132,10 +132,10 @@ public abstract class ModelInstance extends Node {
 
 	private void updateSceneGridLocationInfo() {
 		if (this.scene != null) {
-			// can't just use world location if it moves
+			// 若会移动就不能只使用世界坐标位置
 			float x, y;
 			if (this.dirty) {
-				// TODO this is an incorrect, predicted location for dirty case
+				// 待办：脏数据情形下此处预测位置不正确
 				if ((this.parent != null) && !this.dontInheritTranslation) {
 					x = this.parent.localLocation.x + this.localLocation.x;
 					y = this.parent.localLocation.y + this.localLocation.y;
@@ -190,11 +190,11 @@ public abstract class ModelInstance extends Node {
 	}
 
 	public boolean isVisible(final Camera camera) {
-		// can't just use world location if it moves
+		// 若会移动就不能只使用世界坐标位置
 		float x, y, z;
 		float sx, sy, sz;
 		if (this.dirty) {
-			// TODO this is an incorrect, predicted location for dirty case
+			// 待办：脏数据情形下此处预测位置不正确
 			if ((this.parent != null) && !this.dontInheritTranslation) {
 				x = this.parent.localLocation.x + this.localLocation.x;
 				y = this.parent.localLocation.y + this.localLocation.y;
@@ -220,7 +220,7 @@ public abstract class ModelInstance extends Node {
 			sy = this.worldScale.y;
 			sz = this.worldScale.z;
 		}
-		// Get the biggest scaling dimension.
+		// 取最大的缩放维度。
 		if (sy > sx) {
 			sx = sy;
 		}

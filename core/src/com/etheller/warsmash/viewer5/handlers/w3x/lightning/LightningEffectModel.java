@@ -110,7 +110,7 @@ public class LightningEffectModel extends Model<LightningEffectModelHandler> {
 
 			GL20 gl = Gdx.gl;
 			elementBuffer = gl.glGenBuffer();
-			// TODO probably dont need to bind here if we're not going to do some preliminary glBufferData call,
+			// 待办：如果不打算做预置的 glBufferData 调用，这里大概不必绑定
 			// but maybe we should do such a call (isn't this inefficient?)
 			gl.glBindBuffer(GL20.GL_ELEMENT_ARRAY_BUFFER, elementBuffer);
 		}

@@ -187,7 +187,7 @@ public final class CAbilityUpgrade extends AbstractCAbility {
 
 	@Override
 	public void onSetUnitType(final CSimulation game, final CUnit cUnit) {
-		// NOTE: this method not actually used, because CAbilityQueue is not Aliased
+		// 注意：该方法实际未被使用，因为 CAbilityQueue 不是 Aliased
 		final CUnitType unitType = cUnit.getUnitType();
 		this.upgradesTo.clear();
 		this.upgradesTo.addAll(unitType.getUpgradesTo());

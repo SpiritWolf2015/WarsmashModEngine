@@ -6,9 +6,7 @@ import com.badlogic.gdx.graphics.glutils.ShaderProgram;
 import com.hiveworkshop.rms.parsers.mdlx.AnimationMap;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxLayer;
 
-/**
- * An MDX layer.
- */
+/** MDX 层。 */
 public class Layer extends AnimatedObject {
 	public int index;
 	public int priorityPlane;

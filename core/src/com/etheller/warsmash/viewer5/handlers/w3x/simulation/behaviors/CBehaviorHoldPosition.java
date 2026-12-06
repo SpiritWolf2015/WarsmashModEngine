@@ -22,7 +22,7 @@ public class CBehaviorHoldPosition implements CBehavior {
 	@Override
 	public CBehavior update(final CSimulation game) {
 		if (this.unit.autoAcquireTargets(game, true)) {
-			// kind of a hack
+			// 算是一种权宜写法
 			return this.unit.getCurrentBehavior();
 		}
 		return this.unit.pollNextOrderBehavior(game);

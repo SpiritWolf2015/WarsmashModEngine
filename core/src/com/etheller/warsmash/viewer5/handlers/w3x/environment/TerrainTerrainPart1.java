@@ -93,7 +93,7 @@ public class TerrainTerrainPart1 {
 	public void run() throws java.io.IOException {
 
 
-		// prepare GPU data
+		// 准备 GPU 数据
 		this.outer.groundHeights = new float[width * height];
 		this.outer.groundCornerHeights = new float[width * height];
 		this.outer.groundTextureList = new short[(width - 1) * (height - 1) * 4];
@@ -182,7 +182,7 @@ public class TerrainTerrainPart1 {
 		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_MAG_FILTER, GL30.GL_NEAREST);
 		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_MIN_FILTER, GL30.GL_NEAREST);
 
-		// Water textures
+		// 水面纹理
 		this.outer.waterTextureArray = gl.glGenTexture();
 		gl.glBindTexture(GL30.GL_TEXTURE_2D_ARRAY, this.outer.waterTextureArray);
 

@@ -21,10 +21,10 @@ public class MdlxUnknownChunk implements MdlxChunk {
 
 	public void writeMdx(final BinaryWriter writer, final int version) {
 		writer.writeTag(this.tag.getValue());
-		// Below: Byte.BYTES used because it's mean as a UInt8 array. This is
-		// not using Short.BYTES, deliberately, despite using a short[] as the
-		// type for the array. This is a Java problem that did not exist in the original
-		// JavaScript implementation by Ghostwolf
+		// 下面：使用 Byte.BYTES 是因为它被当作 UInt8 数组。
+		// 尽管数组类型是 short[]，这里刻意
+		// 不用 Short.BYTES。这是 Ghostwolf 原始 JavaScript 实现中
+		// 不存在的 Java 问题
 		writer.writeUInt32(this.chunk.length * Byte.BYTES);
 		writer.writeUInt8Array(this.chunk);
 	}

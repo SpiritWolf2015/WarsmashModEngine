@@ -11,7 +11,7 @@ public enum CSoundVolumeGroup implements CHandle {
 	MUSIC,
 	AMBIENTSOUNDS,
 	FIRE,
-	// some reforged related thing below:
+	// 下面是一些重制版相关内容：
 	CINEMATIC_GENERAL,
 	CINEMATIC_AMBIENT,
 	CINEMATIC_MUSIC,

@@ -55,8 +55,8 @@ public class ABActionDamageDestructable implements ABSingleAction {
 
 	@Override
 	public String generateJassEquivalent(final JassTextGenerator jassTextGenerator) {
-		// TODO Auto-generated method stub
-//		native UnitDamageTarget takes unit whichUnit, widget target, real amount, boolean attack, boolean ranged, attacktype attackType, damagetype damageType, weapontype weaponType returns boolean
+		// 待办：自动生成的方法存根
+// 原生函数 UnitDamageTarget 的参数为 unit whichUnit、widget target、real amount、boolean attack、boolean ranged、attacktype attackType、damagetype damageType、weapontype weaponType，返回 boolean
 
 		String attackExpression = "false";
 		if (this.isAttack != null) {

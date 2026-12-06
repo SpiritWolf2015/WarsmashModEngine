@@ -46,7 +46,7 @@ public class CompoundDataSource implements DataSource {
 			}
 		}
 		catch (final IOException e) {
-			// TODO Auto-generated catch block
+			// 待办：自动生成的异常捕获块
 			LOGGER.catching(e);
 		}
 		return null;
@@ -64,7 +64,7 @@ public class CompoundDataSource implements DataSource {
 			}
 		}
 		catch (final IOException e) {
-			// TODO Auto-generated catch block
+			// 待办：自动生成的异常捕获块
 			LOGGER.catching(e);
 		}
 		return null;
@@ -82,7 +82,7 @@ public class CompoundDataSource implements DataSource {
 			}
 		}
 		catch (final IOException e) {
-			// TODO Auto-generated catch block
+			// 待办：自动生成的异常捕获块
 			LOGGER.catching(e);
 		}
 		return null;
@@ -100,7 +100,7 @@ public class CompoundDataSource implements DataSource {
 			}
 		}
 		catch (final IOException e) {
-			// TODO Auto-generated catch block
+			// 待办：自动生成的异常捕获块
 			LOGGER.catching(e);
 		}
 		return null;

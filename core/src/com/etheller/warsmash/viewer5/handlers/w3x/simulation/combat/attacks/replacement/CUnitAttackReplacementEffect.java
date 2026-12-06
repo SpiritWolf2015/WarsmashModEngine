@@ -12,22 +12,22 @@ public class CUnitAttackReplacementEffect {
 	}
 
 	public float getProjectileArc() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return 0;
 	}
 
 	public boolean isProjectileHomingEnabled() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return false;
 	}
 
 	public int getProjectileSpeed() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return 0;
 	}
 
 	public String getProjectileArt() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return null;
 	}
 	

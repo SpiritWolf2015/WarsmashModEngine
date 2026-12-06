@@ -29,7 +29,7 @@ public class ABActionInstantReturnResources implements ABSingleAction {
 				final Object _sw98 = harv.getCarriedResourceType();
 					if ((((Enum<?>) _sw98).name().equals("FOOD"))) {
 
-										// This might be a bad idea? Not sure it will ever matter
+										// 这可能不是好主意？不确定是否真有影响
 										pl.setFoodCap(Math.min(pl.getFoodCap() + harv.getCarriedResourceAmount(), pl.getFoodCapCeiling()));
 										game.unitGainResourceEvent(targetUnit, pl.getId(), harv.getCarriedResourceType(),
 												harv.getCarriedResourceAmount());

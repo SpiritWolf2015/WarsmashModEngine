@@ -33,22 +33,22 @@ public class ExternStringMsgAbilityActivationReceiver implements AbilityActivati
 
 	@Override
 	public void notAnActiveAbility() {
-		this.externStringKey = ""; // no error message
+		this.externStringKey = ""; // 无错误信息
 	}
 
 	@Override
 	public void missingRequirement(final War3ID type, final int level) {
-		this.externStringKey = ""; // no error message
+		this.externStringKey = ""; // 无错误信息
 	}
 
 	@Override
 	public void missingHeroLevelRequirement(final int level) {
-		this.externStringKey = ""; // no error message
+		this.externStringKey = ""; // 无错误信息
 	}
 
 	@Override
 	public void noHeroSkillPointsAvailable() {
-		this.externStringKey = ""; // no error message
+		this.externStringKey = ""; // 无错误信息
 	}
 
 	@Override

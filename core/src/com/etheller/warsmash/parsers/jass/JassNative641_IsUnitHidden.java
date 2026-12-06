@@ -265,7 +265,7 @@ public class JassNative641_IsUnitHidden implements JassFunction {
 
 						final CUnit unit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						if (unit == null) {
-							return BooleanJassValue.TRUE; // TODO this is a workaround, probably
+							return BooleanJassValue.TRUE; // 待办：这大概是一种变通写法
 						}
 						return BooleanJassValue.of(unit.isHidden());
 

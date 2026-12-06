@@ -19,8 +19,8 @@ public class CAbilityCargoHoldBurrow extends CAbilityCargoHold {
 
 	@Override
 	public void onAdd(final CSimulation game, final CUnit unit) {
-		// NOTE: this might have weird interactions with heroes, which
-		// also setup unit specific attack objects in memory
+		// 注意：这可能与英雄有诡异交互，英雄
+		// 也会在内存中建立单位专属攻击对象
 		final List<CUnitAttack> unitSpecificAttacks = unit.getUnitSpecificAttacks();
 		final int originalAttackCount = unitSpecificAttacks.size();
 		originalBaseAttackRates = new float[originalAttackCount];

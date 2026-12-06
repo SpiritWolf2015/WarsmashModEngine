@@ -1,11 +1,6 @@
 package com.hiveworkshop.rms.parsers.mdlx.mdl;
 
-/**
- * Constants for the tokens were used to prevent typos in token literals. It
- * would be very easy for me to type "Interval" in one place and "Intreval" in
- * another by mistake. With this paradigm, that mistake causes a compile error,
- * since TOKEN_INTREVAL does not exist.
- */
+/** 用常量表示各类 token 是为了防止字面量拼写错误：很容易一处写成 Interval、另一处写成 Intreval。采用这种方式后拼写错误会因 TOKEN_INTREVAL 不存在而在编译期暴露。 */
 public class MdlUtils {
 	public static final String TOKEN_VERSION = "Version";
 

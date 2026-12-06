@@ -17,7 +17,7 @@ public class RenderDoodad {
 	private static final int SAMPLE_RADIUS = 4;
 	private static final float[] VERTEX_COLOR_BLACK = { 0f, 0f, 0f, 1f };
 	private static final float[] VERTEX_COLOR_HEAP = { 0f, 0f, 0f, 1f };
-	private static final float[] VERTEX_COLOR_UNEXPLORED = VERTEX_COLOR_BLACK; // later optionally gray
+	private static final float[] VERTEX_COLOR_UNEXPLORED = VERTEX_COLOR_BLACK; // 以后可选地支持灰色
 	public final ModelInstance instance;
 	private final GameObject row;
 	private final float maxPitch;
@@ -26,9 +26,9 @@ public class RenderDoodad {
 	protected float y;
 	protected float selectionScale;
 
-	private static final String DOODAD_COLOR_RED = "vertR"; // replaced from 'dvr1'
-	private static final String DOODAD_COLOR_GREEN = "vertG"; // replaced from 'dvg1'
-	private static final String DOODAD_COLOR_BLUE = "vertB"; // replaced from 'dvb1'
+	private static final String DOODAD_COLOR_RED = "vertR"; // 由 'dvr1' 替换而来
+	private static final String DOODAD_COLOR_GREEN = "vertG"; // 由 'dvg1' 替换而来
+	private static final String DOODAD_COLOR_BLUE = "vertB"; // 由 'dvb1' 替换而来
 
 	private CFogState fogState;
 	private final float[] vertexColorBase;
@@ -51,11 +51,11 @@ public class RenderDoodad {
 		}
 
 		instance.move(location3D);
-		// TODO: the following pitch/roll system is a heuristic, and we probably want to
-		// revisit it later.
-		// Specifically, I was pretty convinced that whichever is applied first
+		// 待办：下面这套俯仰与翻滚系统是启发式做法，之后大概要
+		// 重新审视。
+		// 具体来说，我曾相当确信两者中先应用的那个
 		// (pitch/roll) should be used to do a projection onto the already-tilted plane
-		// to find the angle used for the other of the two
+		// 用于求出另一个所用的角度
 		// (instead of measuring down from an imaginary flat ground plane, as we do
 		// currently).
 		float pitch, roll;

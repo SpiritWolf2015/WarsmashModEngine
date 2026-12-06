@@ -86,12 +86,12 @@ public class CommonTriggerExecutionScope extends TriggerExecutionScope {
 	private CItem spellTargetItem;
 	private AbilityPointTarget spellTargetPoint;
 	private War3ID spellAbilityId;
-	private int spellAbilityOrderId; // Warsmash only
-	private JassOrderButtonType spellAbilityTargetType; // Warsmash only
-	private COrderButton spellAbilityOrderCommandCard; // Warsmash only
-	private String enumFilePath; // Warsmash only
-	private Map<String, Object> triggerLocalStore; // warsmash only
-	private int triggerCastId; // Warsmash only
+	private int spellAbilityOrderId; // 仅 Warsmash 使用
+	private JassOrderButtonType spellAbilityTargetType; // 仅 Warsmash 使用
+	private COrderButton spellAbilityOrderCommandCard; // 仅 Warsmash 使用
+	private String enumFilePath; // 仅 Warsmash 使用
+	private Map<String, Object> triggerLocalStore; // 仅 Warsmash 使用
+	private int triggerCastId; // 仅 Warsmash 使用
 
 	private JassGameEventsWar3 triggerEventId;
 
@@ -878,7 +878,7 @@ public class CommonTriggerExecutionScope extends TriggerExecutionScope {
 		scope.triggeringUnit = caster;
 		scope.triggerLocalStore = localStore;
 		scope.triggerCastId = castId;
-		// TODO: below: makes it easier on the outside, but it still is very bad for
+		// 待办：下面这样对外部更方便，但内部依然很糟糕，
 		// performance
 		scope.spellTargetUnit = (CUnit) localStore.get(ABLocalStoreKeys.ABILITYTARGETEDUNIT + castId);
 		scope.spellTargetItem = (CItem) localStore.get(ABLocalStoreKeys.ABILITYTARGETEDITEM + castId);

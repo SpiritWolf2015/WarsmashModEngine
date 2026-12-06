@@ -85,8 +85,8 @@ public class CBehaviorAttack extends CAbstractRangedBehavior {
 					final int damage = this.unitAttack.roll(simulation.getSeededRandom());
 					AbilityTarget target = this.target;
 					if (this.unitAttack.getWeaponType() == CWeaponType.ARTILLERY) {
-						// NOTE: adding this fixed a bunch of special cases in my code, but
-						// maybe we should re-use the point objects and not "new" here for
+						// 注意：加上它修好了我代码里的一堆特殊情形，但
+						// 也许这里该复用点对象而不要 "new"，
 						// better performance (maybe in a refactor in the future).
 						target = new AbilityPointTarget(target.getX(), target.getY());
 					}

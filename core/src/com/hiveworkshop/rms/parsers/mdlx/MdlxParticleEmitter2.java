@@ -26,7 +26,7 @@ public class MdlxParticleEmitter2 extends MdlxGenericObject {
 	public float tailLength = 0;
 	public float timeMiddle = 0;
 	public final float[][] segmentColors = new float[3][3];
-	public short[] segmentAlphas = new short[3]; // unsigned byte[]
+	public short[] segmentAlphas = new short[3]; // 无符号字节数组
 	public float[] segmentScaling = new float[3];
 	public long[][] headIntervals = new long[2][3];
 	public long[][] tailIntervals = new long[2][3];

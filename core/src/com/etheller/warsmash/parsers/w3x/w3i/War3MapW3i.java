@@ -8,9 +8,7 @@ import com.etheller.warsmash.util.ParseUtils;
 import com.google.common.io.LittleEndianDataInputStream;
 import com.google.common.io.LittleEndianDataOutputStream;
 
-/**
- * war3map.w3i - the general map information file.
- */
+/** war3map.w3i —— 地图通用信息文件。 */
 public class War3MapW3i {
 	private int version;
 	private int saves;
@@ -107,7 +105,7 @@ public class War3MapW3i {
 			ParseUtils.readFloatArray(stream, this.fogHeight);
 			this.fogDensity = stream.readFloat();
 			ParseUtils.readUInt8Array(stream, this.fogColor);
-			this.globalWeather = stream.readInt(); // TODO probably war3id, right?
+			this.globalWeather = stream.readInt(); // 待办：大概应该是 war3id 吧？
 			this.soundEnvironment = ParseUtils.readUntilNull(stream);
 			this.lightEnvironmentTileset = (char) stream.read();
 			ParseUtils.readUInt8Array(stream, this.waterVertexColor);
@@ -121,7 +119,7 @@ public class War3MapW3i {
 			this.gameDataVersion = ParseUtils.readUInt32(stream);
 		}
 		else {
-			this.gameDataVersion = -1; // indicate to the outside that this was unspecified
+			this.gameDataVersion = -1; // 向外部表明此处未指定
 		}
 
 		for (int i = 0, l = stream.readInt(); i < l; i++) {
@@ -141,7 +139,7 @@ public class War3MapW3i {
 		}
 
 		if (stream.available() == 1) {
-			// some kind of really stupid protected map???
+			// 某种很愚蠢的加密地图？？？
 			return;
 		}
 		if (stream.available() > 0) {
@@ -232,7 +230,7 @@ public class War3MapW3i {
 			ParseUtils.writeFloatArray(stream, this.fogHeight);
 			stream.writeFloat(this.fogDensity);
 			ParseUtils.writeUInt8Array(stream, this.fogColor);
-			stream.writeInt(this.globalWeather); // TODO War3ID???
+			stream.writeInt(this.globalWeather); // 待办：War3ID？？？
 			ParseUtils.writeWithNullTerminator(stream, this.soundEnvironment);
 			stream.write((byte) this.lightEnvironmentTileset);
 			ParseUtils.writeUInt8Array(stream, this.waterVertexColor);

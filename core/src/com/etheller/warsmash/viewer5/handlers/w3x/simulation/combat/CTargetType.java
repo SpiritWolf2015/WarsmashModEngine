@@ -37,7 +37,7 @@ public enum CTargetType implements CHandle {
 	FRIEND,
 	BRIDGE,
 	DECORATION,
-	// BELOW: internal values:
+	// 下面：内部数值：
 	NON_MAGIC_IMMUNE,
 	NON_ETHEREAL
 

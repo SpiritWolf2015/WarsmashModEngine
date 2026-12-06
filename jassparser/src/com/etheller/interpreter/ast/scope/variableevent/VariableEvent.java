@@ -32,8 +32,8 @@ public class VariableEvent {
 			final Object _sw171 = this.limitOp;
 				if ((((Enum<?>) _sw171).name().equals("EQUAL"))) {
 
-								return this.doubleValue == realValue; // TODO probably bad, probably needs epsilon comparison, but what's
-																		// our default epsilon for this case?
+								return this.doubleValue == realValue; // 待办：大概不妥，也许需要 epsilon 比较，但这种情况
+																		// 我们的默认 epsilon 该取多少？
 
 				}
 				else if ((((Enum<?>) _sw171).name().equals("GREATER_THAN"))) {

@@ -19,8 +19,8 @@ public class MdlTokenInputStream {
 		final int length = this.buffer.remaining();
 
 		while (this.index < length) {
-			// Note: cast from 'byte' to 'char' will cause Java incompatibility with Chinese
-			// and Russian/Cyrillic and others
+			// 注意：从 'byte' 强制转 'char' 会导致 Java 与中文、
+			// 俄文或西里尔文等字符不兼容
 			final char c = (char) this.buffer.get(this.buffer.position() + this.index++);
 
 			if (inComment) {

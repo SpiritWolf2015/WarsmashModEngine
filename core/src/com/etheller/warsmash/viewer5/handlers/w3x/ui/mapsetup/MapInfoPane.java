@@ -69,8 +69,8 @@ public class MapInfoPane {
 		final UIFrame mapTilesetLabel = rootFrame.getFrameByName("MapTilesetLabel", 0);
 		final UIFrame mapDescLabel = rootFrame.getFrameByName("MapDescLabel", 0);
 
-		// TODO there might be some kind of layout manager system that is supposed to do
-		// the below anchoring automatically but I don't have that atm
+		// 待办：也许有某种布局管理器系统本该自动完成
+		// 下面的锚定，但我目前没有
 
 		// Top
 		this.mapNameValue.clearFramePointAssignments();

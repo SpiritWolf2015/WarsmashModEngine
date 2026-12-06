@@ -87,22 +87,22 @@ public class Grid {
 		int top = (int) (Math.floor((y + (r * s.y)) / this.cellDepth));
 
 		if ((right < 0) || (left > (this.columns - 1)) || (top < 0) || (bottom > (this.rows - 1))) {
-			// The instance is outside of the grid, so remove it.
+			// 实例在网格之外，因此移除它。
 			this.remove(instance);
 		}
 		else {
-			// Clamp the values so they are in the grid.
+			// 把数值钳制到网格范围内。
 			left = Math.max(left, 0);
 			right = Math.min(right, this.columns - 1);
 			bottom = Math.max(bottom, 0);
 			top = Math.min(top, this.rows - 1);
 
-			// If the values actually changed, update the cells.
+			// 若数值确实发生变化，则更新单元格。
 			if ((left != instance.left) || (right != instance.right) || (bottom != instance.bottom)
 					|| (top != instance.top)) {
-				/// TODO: This can be optimized by checking if there are shared cells.
-				/// That can be done in precisely the same way as done a few lines above, i.e.
-				/// simple rectangle intersection.
+				// / 待办：可通过检查是否存在共享单元格来优化此处。
+				// / 做法与上面几行完全相同，即
+				// / 简单的矩形相交判断。
 				this.remove(instance);
 
 				instance.left = left;

@@ -114,13 +114,13 @@ public final WarsmashGdxMapScreen outer;
 
 		@Override
 		protected void removeLights(final Scene scene2) {
-			// TODO Auto-generated method stub
+			// 待办：自动生成的方法存根
 
 		}
 
 		@Override
 		public void setReplaceableTextureHD(final int replaceableTextureId, final String replaceableTextureFile) {
-			// TODO Auto-generated method stub
+			// 待办：自动生成的方法存根
 
 		}
 

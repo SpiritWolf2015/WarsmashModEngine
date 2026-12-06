@@ -51,7 +51,7 @@ public class CAbilityBlizzard extends CAbilityPointTargetSpellBase {
 		this.waveCount = worldEditorAbility.getFieldAsInteger(AbilityFields.DATA_A + level, 0);
 
 		this.waveDelay = getCastingTime();
-		setCastingTime(0); // dont use the casting time field normally
+		setCastingTime(0); // 通常不使用施法时间字段
 		this.areaOfEffect = worldEditorAbility.getFieldAsFloat(AbilityFields.AREA_OF_EFFECT + level, 0);
 		this.effectId = AbstractCAbilityTypeDefinition.getEffectId(worldEditorAbility, level);
 	}

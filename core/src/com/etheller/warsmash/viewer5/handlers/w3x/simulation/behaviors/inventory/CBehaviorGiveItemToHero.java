@@ -60,9 +60,7 @@ public class CBehaviorGiveItemToHero extends CAbstractRangedBehavior {
 		else {
 			final CAbilityShopPurhaseItem shopPurchaseItemAbility = this.targetHero
 					.getFirstAbilityOfType(CAbilityShopPurhaseItem.class);
-			/*
-			 * note: below: pawnable check is not enforced by ability targeting because of
-			 * the dual targets "drop item @ unit" concept, which is a bit of a hack
+			/* 技能目标选取并不强制 pawnable 检查，这有点取巧
 			 */
 			if ((shopPurchaseItemAbility != null) && this.targetItem.isPawnable()) {
 				final CPlayer player = simulation.getPlayer(this.unit.getPlayerIndex());

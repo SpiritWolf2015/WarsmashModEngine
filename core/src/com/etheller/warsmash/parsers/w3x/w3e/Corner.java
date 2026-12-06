@@ -6,9 +6,7 @@ import com.etheller.warsmash.util.ParseUtils;
 import com.google.common.io.LittleEndianDataInputStream;
 import com.google.common.io.LittleEndianDataOutputStream;
 
-/**
- * A tile corner.
- */
+/** 地形瓦片角点。 */
 public class Corner {
 	private float groundHeight;
 	private float waterHeight;
@@ -24,7 +22,7 @@ public class Corner {
 	private int layerHeight;
 
 	public Corner() {
-		// TODO Auto-generated constructor stub
+		// 待办：自动生成的构造器存根
 	}
 
 	public Corner(final Corner other) {

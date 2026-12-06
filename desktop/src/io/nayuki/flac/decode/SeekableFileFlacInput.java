@@ -34,7 +34,7 @@ public final class SeekableFileFlacInput extends AbstractFlacLowLevelInput {
 	
 	/*---- Fields ----*/
 	
-	// The underlying byte-based input stream to read from.
+	// 要读取的底层基于字节的输入流。
 	private RandomAccessFile raf;
 	
 	

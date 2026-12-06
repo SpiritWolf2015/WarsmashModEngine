@@ -23,10 +23,10 @@ public class TypeCastToHandleJassValueVisitor implements JassValueVisitor<JassVa
 
 	@Override
 	public JassValue accept(final IntegerJassValue value) {
-		// NOTE: in the future, we might wish to return
+		// 注意：将来我们也许希望返回
 		// "universalHandleMap.get(value.getValue())" here
-		// or something, to allow patch 1.22 and lower emulation
-		// to typecast integers back to handles
+		// 或别的什么，以便模拟 1.22 及更低补丁
+		// 把整数类型转换回句柄
 		return this.destinationType.getNullValue();
 	}
 

@@ -1,23 +1,25 @@
 #!/usr/bin/env python3
-"""校验受管新增源码的注释语言：注释用简体中文、运行时输出用英文。
+"""全量校验手写源码的注释语言：自然语言注释用简体中文、运行时输出用英文。
 
-受管清单以白名单前缀方式落地，避免存量转写源码的英文注释误报；
-提取注释前先把字符串与字符字面量替换为空格，避免把日志文本当作注释。
+扫描 java_source_common.java_source_files 的手写 Java 源码、tools 下 Python 脚本
+与 shared/proto 下的 .proto 文件；生成源码、前 30 行的版权与许可声明注释、
+Javadoc 标签行、纯符号行和注释掉的代码行豁免。
 """
 import re
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from java_source_common import java_source_files  # noqa: E402
+
 CHINESE = re.compile(r"[\u4e00-\u9fff]")
-PROTO_DIR = "shared/proto/"
-MANAGED_PREFIXES = (
-    "shared/src/com/etheller/warsmash/networking/codec/",
-    "shared/src/com/etheller/warsmash/networking/transport/",
-    "shared/test/",
-    "server/test/",
-    "server/src/com/etheller/warsmash/networking/uberserver/LobbyServerBootstrap.java",
-    "server/src/com/etheller/warsmash/networking/uberserver/LobbyServerPipeline.java",
-    "core/src/com/etheller/warsmash/networking/uberserver/LobbyClientBootstrap.java",
-)
+COPYRIGHT = re.compile(
+    r"copyright|license|licensed|agpl|gpl|apache|mit\b|redistribution|warranty|all rights reserved", re.I)
+WORDS = re.compile(r"[A-Za-z]{2,}")
+SYMBOLS = re.compile(r"^[^A-Za-z0-9]+$")
+CODE_LIKE = re.compile(r"[;{}()]|\b\w+\s*\(")
+JAVADOC_TAG = re.compile(r"^@[A-Za-z]+")
+HEADER_LINES = 30
 SKIP_PARTS = {"build", "__pycache__", ".git", ".gradle"}
 
 
@@ -92,32 +94,37 @@ def _comments(text):
     return out
 
 
-def _check_text(text, rel, require_chinese_comment):
+def _natural_english(text):
+    """判断注释行是否为需要改成中文的自然语言英文。"""
+    stripped = " ".join(text.split()).lstrip("* ").strip()
+    if not stripped or CHINESE.search(stripped):
+        return False
+    if JAVADOC_TAG.match(stripped):
+        return False
+    if SYMBOLS.match(stripped) or CODE_LIKE.search(stripped):
+        return False
+    if " " not in stripped or re.match(r"^[A-Z0-9_$]+$", stripped):
+        return False
+    return len(WORDS.findall(stripped)) >= 2
+
+
+def _check_text(text, rel):
     errors = []
-    has_chinese = False
     for line_no, comment in _comments(text):
-        stripped = comment.strip()
-        if not stripped or stripped.startswith("!"):
+        if line_no <= HEADER_LINES and COPYRIGHT.search(comment):
             continue
-        if CHINESE.search(stripped):
-            has_chinese = True
-        else:
+        if _natural_english(comment):
             errors.append("%s:%d: English-only comment; use Simplified Chinese" % (rel, line_no))
-    if require_chinese_comment and not has_chinese:
-        errors.append("%s: missing Simplified Chinese comment in managed source" % rel)
     return errors
 
 
 def _managed_files(root):
-    result = []
-    for path in sorted((root / PROTO_DIR).rglob("*.proto")):
-        result.append((path, False))
-    for path in sorted(root.rglob("*.java")):
-        rel = path.relative_to(root).as_posix()
-        if SKIP_PARTS.intersection(path.relative_to(root).parts):
-            continue
-        if any(rel.startswith(prefix) for prefix in MANAGED_PREFIXES):
-            result.append((path, True))
+    result = [path for _, path in java_source_files(root)]
+    for path in sorted((root / "tools").rglob("*.py")):
+        if not SKIP_PARTS.intersection(path.relative_to(root).parts):
+            result.append(path)
+    for path in sorted((root / "shared" / "proto").rglob("*.proto")):
+        result.append(path)
     return result
 
 
@@ -125,15 +132,19 @@ def _self_test():
     """用构造样本验证判定逻辑，不依赖磁盘文件。"""
     han = chr(0x4e00)
     cases = (
-        ("// plain English comment\nclass A {}", "x/A.java", True, 2),
-        ("// " + han + " comment\nclass A {}", "x/A.java", True, 0),
-        ("/* " + han + " block */\nclass A {}", "x/A.java", True, 0),
-        ("String s = \"// plain English\";\nclass A {}", "x/A.java", False, 0),
-        ("String s = \"// " + han + "\";\n// " + han + "\nclass A {}", "x/A.java", True, 0),
+        ("// plain English comment here\nclass A {}", "x/A.java", 1),
+        ("// " + han + " comment\nclass A {}", "x/A.java", 0),
+        ("/* " + han + " block */\nclass A {}", "x/A.java", 0),
+        ("// Copyright 2010 Some Author\n// Licensed under Apache 2.0\nclass A {}", "x/A.java", 0),
+        ("// @param width the viewport width\nclass A {}", "x/A.java", 0),
+        ("// ========================================\nclass A {}", "x/A.java", 0),
+        ("// Gdx.gl30.glBindVertexArray(this.VAO);\nclass A {}", "x/A.java", 0),
+        ("String s = \"// plain English comment here\";\nclass A {}", "x/A.java", 0),
+        ("// mapping\nclass A {}", "x/A.java", 0),
     )
     errors = []
-    for text, rel, require, expected in cases:
-        actual = len(_check_text(text, rel, require))
+    for text, rel, expected in cases:
+        actual = len(_check_text(text, rel))
         if actual != expected:
             errors.append("self-test failed: %s expected %d error(s), got %d" % (rel, expected, actual))
     return errors
@@ -143,11 +154,11 @@ def run(root):
     errors = _self_test()
     files = _managed_files(root)
     if not files:
-        return errors, ["SKIP: no managed source files"]
-    for path, require in files:
+        return errors, ["SKIP: no handwritten source files"]
+    for path in files:
         rel = path.relative_to(root).as_posix()
-        errors.extend(_check_text(path.read_text(encoding="utf-8", errors="replace"), rel, require))
-    notes = ["%d managed source files inspected" % len(files)]
+        errors.extend(_check_text(path.read_text(encoding="utf-8", errors="replace"), rel))
+    notes = ["%d handwritten source files inspected" % len(files)]
     return errors, notes
 
 

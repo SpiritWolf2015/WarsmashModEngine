@@ -8,11 +8,7 @@ package com.hiveworkshop.json;
  * of using the Object's <code>toString()</code> method and quoting the result.
  */
 public interface JSONString {
-    /**
-     * The <code>toJSONString</code> method allows a class to produce its own JSON
-     * serialization.
-     *
-     * @return A strictly syntactically correct JSON text.
+    /** toJSONString 方法允许类自行生成其 JSON 序列化。@return 返回语法严格正确的 JSON 文本。
      */
     public String toJSONString();
 }

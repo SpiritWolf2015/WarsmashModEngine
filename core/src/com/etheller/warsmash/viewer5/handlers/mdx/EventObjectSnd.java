@@ -23,7 +23,7 @@ public class EventObjectSnd extends EmittedObject<MdxComplexInstance, EventObjec
 		final ModelViewer viewer = instance.model.viewer;
 		final Scene scene = instance.scene;
 
-		// Is audio enabled both viewer-wide and in this scene?
+		// 查看器全局与本场景中音频是否都已启用？
 		if (viewer.audioEnabled && scene.audioEnabled) {
 			final EventObjectEmitterObject emitterObject = emitter.emitterObject;
 			final MdxNode node = instance.nodes[emitterObject.index];
@@ -36,7 +36,7 @@ public class EventObjectSnd extends EmittedObject<MdxComplexInstance, EventObjec
 			final AudioBufferSource source = audioContext.createBufferSource();
 			final Vector3 location = node.worldLocation;
 
-			// Panner settings
+			// 声像设置
 			panner.setPosition(location.x, location.y, location.z);
 			panner.setDistances(emitterObject.distanceCutoff, emitterObject.minDistance);
 			panner.connect(audioContext.destination);
@@ -45,7 +45,7 @@ public class EventObjectSnd extends EmittedObject<MdxComplexInstance, EventObjec
 			source.buffer = decodedBuffers.get((int) (Math.random() * decodedBuffers.size()));
 			source.connect(panner);
 
-			// Make a sound.
+			// 播放声音。
 			source.start(0, emitterObject.volume,
 					(emitterObject.pitch + ((float) Math.random() * emitterObject.pitchVariance * 2))
 							- emitterObject.pitchVariance,

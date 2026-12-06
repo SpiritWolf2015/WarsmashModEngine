@@ -25,14 +25,13 @@ import java.io.IOException;
 import java.util.Objects;
 
 
-/* 
- * Under the fixed prediction coding mode of some order, this provides size calculations on and bitstream encoding of audio sample data.
+/* 在某阶固定预测编码模式下，提供对音频采样数据的大小计算与比特流编码。
  */
 final class FixedPredictionEncoder extends SubframeEncoder {
 	
-	// Computes the best way to encode the given values under the fixed prediction coding mode of the given order,
-	// returning a size plus a new encoder object associated with the input arguments. The maxRiceOrder argument
-	// is used by the Rice encoder to estimate the size of coding the residual signal.
+	// 计算在给定阶的固定预测编码模式下编码给定值的最佳方式，
+	// 返回大小以及一个与输入参数关联的新编码器对象。maxRiceOrder 参数
+	// 由 Rice 编码器用来估计编码残差信号的大小。
 	public static SizeEstimate<SubframeEncoder> computeBest(long[] samples, int shift, int depth, int order, int maxRiceOrder) {
 		FixedPredictionEncoder enc = new FixedPredictionEncoder(samples, shift, depth, order);
 		samples = LinearPredictiveEncoder.shiftRight(samples, shift);

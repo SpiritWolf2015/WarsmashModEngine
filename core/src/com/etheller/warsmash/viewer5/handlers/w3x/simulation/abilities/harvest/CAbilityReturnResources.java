@@ -15,8 +15,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityActivat
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityTargetCheckReceiver;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.ResourceType;
 
-/**
- * Was probably named CAbilityReturn in 2002, idk
+/** 2002 年时大概叫 CAbilityReturn，不确定
  */
 public class CAbilityReturnResources extends AbstractGenericAliasedAbility {
 	private EnumSet<ResourceType> acceptedResourceTypes;

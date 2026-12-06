@@ -74,14 +74,14 @@ public class OpenALSound implements Sound {
 		}
 		int sourceID = this.audio.obtainSource(false);
 		if (sourceID == -1) {
-			// Attempt to recover by stopping the least recently played sound
+			// 尝试通过停止最久未播放的声音来恢复
 			this.audio.retain(this, true);
 			sourceID = this.audio.obtainSource(false);
 		}
 		else {
 			this.audio.retain(this, false);
 		}
-		// In case it still didn't work
+		// 以防仍未奏效
 		if (sourceID == -1) {
 			return -1;
 		}
@@ -242,7 +242,7 @@ public class OpenALSound implements Sound {
 		return id;
 	}
 
-	/** Returns the length of the sound in seconds. */
+	/** 返回声音的秒数长度。 */
 	public float duration() {
 		return this.duration;
 	}

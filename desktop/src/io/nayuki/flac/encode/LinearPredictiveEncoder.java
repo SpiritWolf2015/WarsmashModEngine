@@ -33,12 +33,12 @@ import java.util.Objects;
 final class LinearPredictiveEncoder extends SubframeEncoder {
 	
 	// Computes a good way to encode the given values under the linear predictive coding (LPC) mode of the given order,
-	// returning a size plus a new encoder object associated with the input arguments. This process of minimizing the size
-	// has an enormous search space, and it is impossible to guarantee the absolute optimal solution. The maxRiceOrder argument
-	// is used by the Rice encoder to estimate the size of coding the residual signal. The roundVars argument controls
-	// how many different coefficients are tested rounding both up and down, resulting in exponential time behavior.
+	// 返回大小以及一个与输入参数关联的新编码器对象。这个最小化大小的过程
+	// 搜索空间极大，无法保证得到绝对最优解。maxRiceOrder 参数
+	// 由 Rice 编码器用来估计编码残差信号的大小，roundVars 参数控制
+	// 有多少个不同系数会同时按向上与向下取整测试，导致指数级时间行为。
 	public static SizeEstimate<SubframeEncoder> computeBest(long[] samples, int shift, int depth, int order, int roundVars, FastDotProduct fdp, int maxRiceOrder) {
-		// Check arguments
+		// 检查参数
 		if (order < 1 || order > 32)
 			throw new IllegalArgumentException();
 		if (roundVars < 0 || roundVars > order || roundVars > 30)
@@ -106,7 +106,7 @@ final class LinearPredictiveEncoder extends SubframeEncoder {
 			throw new IllegalArgumentException();
 		this.order = order;
 		
-		// Set up matrix to solve linear least squares problem
+		// 建立矩阵以求解线性最小二乘问题
 		double[][] matrix = new double[order][order + 1];
 		for (int r = 0; r < matrix.length; r++) {
 			for (int c = 0; c < matrix[r].length; c++) {
@@ -119,16 +119,16 @@ final class LinearPredictiveEncoder extends SubframeEncoder {
 			}
 		}
 		
-		// Solve matrix, then examine range of coefficients
+		// 求解矩阵，然后考察系数范围
 		realCoefs = solveMatrix(matrix);
 		double maxCoef = 0;
 		for (double x : realCoefs)
 			maxCoef = Math.max(Math.abs(x), maxCoef);
 		int wholeBits = maxCoef >= 1 ? (int)(Math.log(maxCoef) / Math.log(2)) + 1 : 0;
 		
-		// Quantize and store the coefficients
+		// 量化并保存系数
 		coefficients = new int[order];
-		coefDepth = 15;  // The maximum possible
+		coefDepth = 15;  // 最大可能的
 		coefShift = coefDepth - 1 - wholeBits;
 		for (int i = 0; i < realCoefs.length; i++) {
 			double coef = realCoefs[realCoefs.length - 1 - i];
@@ -139,15 +139,15 @@ final class LinearPredictiveEncoder extends SubframeEncoder {
 	
 	
 	// Solves an n * (n+1) augmented matrix (which modifies its values as a side effect),
-	// returning a new solution vector of length n.
+	// 返回长度为 n 的新解向量。
 	private static double[] solveMatrix(double[][] mat) {
-		// Gauss-Jordan elimination algorithm
+		// 高斯-约当消元算法
 		int rows = mat.length;
 		int cols = mat[0].length;
 		if (rows + 1 != cols)
 			throw new IllegalArgumentException();
 		
-		// Forward elimination
+		// 前向消元
 		int numPivots = 0;
 		for (int j = 0; j < rows && numPivots < rows; j++) {
 			int pivotRow = rows;
@@ -180,7 +180,7 @@ final class LinearPredictiveEncoder extends SubframeEncoder {
 			}
 		}
 		
-		// Back substitution
+		// 回代
 		double[] result = new double[rows];
 		for (int i = numPivots - 1; i >= 0; i--) {
 			int pivotCol = 0;
@@ -222,44 +222,44 @@ final class LinearPredictiveEncoder extends SubframeEncoder {
 	
 	
 	
-	/*---- Static helper functions ----*/
+	/* ---- 静态辅助函数 ---- */
 	
-	// Applies linear prediction to data[coefs.length : data.length] so that newdata[i] =
+	// 对 data[coefs.length : data.length] 施加线性预测，使 newdata[i] 等于
 	// data[i] - ((data[i-1]*coefs[0] + data[i-2]*coefs[1] + ... + data[i-coefs.length]*coefs[coefs.length]) >> shift).
-	// By FLAC parameters, each data[i] must fit in a signed 33-bit integer, each coef must fit in signed int15, and coefs.length <= 32.
-	// When these preconditions are met, they guarantee the lack of arithmetic overflow in the computation and results,
-	// and each value written back to the data array fits in a signed int53.
+	// 按 FLAC 参数，每个 data[i] 必须能放入有符号 33 位整数，每个 coef 必须能放入有符号 int15，且 coefs.length 不超过 32。
+	// 满足这些前提时，可保证计算与结果不会发生算术溢出，
+	// 且写回 data 数组的每个值都能放入有符号 int53。
 	static void applyLpc(long[] data, int[] coefs, int shift) {
-		// Check arguments and arrays strictly
+		// 严格检查参数与数组
 		Objects.requireNonNull(data);
 		Objects.requireNonNull(coefs);
 		if (coefs.length > 32 || shift < 0 || shift > 63)
 			throw new IllegalArgumentException();
 		for (long x : data) {
 			x >>= 32;
-			if (x != 0 && x != -1)  // Check if it fits in signed int33
+			if (x != 0 && x != -1)  // 检查是否能放入有符号 int33
 				throw new IllegalArgumentException();
 		}
 		for (int x : coefs) {
 			x >>= 14;
-			if (x != 0 && x != -1)  // Check if it fits in signed int15
+			if (x != 0 && x != -1)  // 检查是否能放入有符号 int15
 				throw new IllegalArgumentException();
 		}
 		
-		// Perform the LPC convolution/FIR
+		// 执行 LPC 卷积或 FIR
 		for (int i = data.length - 1; i >= coefs.length; i--) {
 			long sum = 0;
 			for (int j = 0; j < coefs.length; j++)
 				sum += data[i - 1 - j] * coefs[j];
 			long val = data[i] - (sum >> shift);
-			if ((val >> 52) != 0 && (val >> 52) != -1)  // Check if it fits in signed int53
+			if ((val >> 52) != 0 && (val >> 52) != -1)  // 检查是否能放入有符号 int53
 				throw new AssertionError();
 			data[i] = val;
 		}
 	}
 	
 	
-	// Returns a new array where each result[i] = data[i] >> shift.
+	// 返回新数组，其中每个 result[i] = data[i] 右移 shift 位。
 	static long[] shiftRight(long[] data, int shift) {
 		Objects.requireNonNull(data);
 		if (shift < 0 || shift > 63)

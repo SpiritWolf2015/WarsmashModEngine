@@ -21,7 +21,7 @@ import com.etheller.warsmash.parsers.fdf.GameUI;
 import com.etheller.warsmash.parsers.fdf.datamodel.FramePoint;
 
 public class ListBoxFrame extends ControlFrame implements ScrollBarFrameScrollBarChangeListener {
-	// TODO where are these colors in the UI definition files?
+	// 待办：这些颜色在 UI 定义文件的什么位置？
 	public static final Color SELECT_COLOR = Color.BLUE;
 	public static final Color MOUSE_OVER_HIGHLIGHT_COLOR = new Color(0.3f, 0.3f, 1.0f, 0.25f);
 
@@ -61,7 +61,7 @@ public class ListBoxFrame extends ControlFrame implements ScrollBarFrameScrollBa
 
 	public void setScrollBarFrame(final ScrollBarFrame scrollBarFrame) {
 		this.scrollBarFrame = scrollBarFrame;
-		// TODO might be a better place to add these set points, but we definitely need
+		// 待办：这些设置点也许有更合适的位置，但确实需要
 		// them
 		scrollBarFrame.addSetPoint(
 				new SetPoint(FramePoint.TOPRIGHT, this, FramePoint.TOPRIGHT, -this.listBoxBorder, -this.listBoxBorder));

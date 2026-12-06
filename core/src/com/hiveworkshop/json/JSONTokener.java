@@ -31,36 +31,28 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  */
 
-/**
- * A JSONTokener takes a source string and extracts characters and tokens from
- * it. It is used by the JSONObject and JSONArray constructors to parse
- * JSON source strings.
- * @author JSON.org
- * @version 2014-05-03
+/** JSONTokener 接收源字符串并从中提取字符与 token，JSONObject 与 JSONArray 的构造器用它解析 JSON 源字符串。@author JSON.org，@version 2014-05-03
  */
 public class JSONTokener {
-    /** current read character position on the current line. */
+    /** 当前行上的当前读取字符位置。 */
     private long character;
-    /** flag to indicate if the end of the input has been found. */
+    /** 标志，表示是否已发现输入结束。 */
     private boolean eof;
-    /** current read index of the input. */
+    /** 输入的当前读取索引。 */
     private long index;
-    /** current line of the input. */
+    /** 输入的当前行。 */
     private long line;
-    /** previous character read from the input. */
+    /** 上一次从输入读取的字符。 */
     private char previous;
-    /** Reader for the input. */
+    /** 输入的 Reader。 */
     private final Reader reader;
-    /** flag to indicate that a previous character was requested. */
+    /** 标志，表示曾请求过上一个字符。 */
     private boolean usePrevious;
-    /** the number of characters read in the previous line. */
+    /** 上一行读取的字符数。 */
     private long characterPreviousLine;
 
 
-    /**
-     * Construct a JSONTokener from a Reader. The caller must close the Reader.
-     *
-     * @param reader     A reader.
+    /** 由 Reader 构造 JSONTokener，调用方须关闭该 Reader。@param reader 为 reader。
      */
     public JSONTokener(Reader reader) {
         this.reader = reader.markSupported()
@@ -76,31 +68,21 @@ public class JSONTokener {
     }
 
 
-    /**
-     * Construct a JSONTokener from an InputStream. The caller must close the input stream.
-     * @param inputStream The source.
+    /** 由 InputStream 构造 JSONTokener，调用方须关闭该输入流。@param inputStream 为来源。
      */
     public JSONTokener(InputStream inputStream) {
         this(new InputStreamReader(inputStream));
     }
 
 
-    /**
-     * Construct a JSONTokener from a string.
-     *
-     * @param s     A source string.
+    /** 由字符串构造 JSONTokener。@param s 为源字符串。
      */
     public JSONTokener(String s) {
         this(new StringReader(s));
     }
 
 
-    /**
-     * Back up one character. This provides a sort of lookahead capability,
-     * so that you can test for a digit or letter before attempting to parse
-     * the next number or identifier.
-     * @throws JSONException Thrown if trying to step back more than 1 step
-     *  or if already at the start of the string
+    /** 回退一个字符。这提供某种前瞻能力，可在尝试解析下一个数字或标识符前检测是否为数字或字母。@throws JSONException 表示试图回退超过一步或已位于字符串开头。
      */
     public void back() throws JSONException {
         if (this.usePrevious || this.index <= 0) {
@@ -143,10 +125,7 @@ public class JSONTokener {
         return -1;
     }
 
-    /**
-     * Checks if the end of the input has been reached.
-     *  
-     * @return true if at the end of the file and we didn't step back
+    /** 检查是否已到达输入末尾。@return 位于文件末尾且未回退时返回 true。
      */
     public boolean end() {
         return this.eof && !this.usePrevious;
@@ -183,11 +162,7 @@ public class JSONTokener {
     }
 
 
-    /**
-     * Get the next character in the source string.
-     *
-     * @return The next character, or 0 if past the end of the source string.
-     * @throws JSONException Thrown if there is an error reading the source string.
+    /** 取源字符串中的下一个字符。@return 返回下一个字符，超出源字符串末尾时返回 0，@throws JSONException 表示读取源字符串出错。
      */
     public char next() throws JSONException {
         int c;
@@ -201,7 +176,7 @@ public class JSONTokener {
                 throw new JSONException(exception);
             }
         }
-        if (c <= 0) { // End of stream
+        if (c <= 0) { // 流结束
             this.eof = true;
             return 0;
         }
@@ -210,10 +185,7 @@ public class JSONTokener {
         return this.previous;
     }
 
-    /**
-     * Increments the internal indexes according to the previous character
-     * read and the character passed as the current character.
-     * @param c the current character read.
+    /** 根据上一次读取的字符与作为当前字符传入的字符递增内部索引。@param c 为当前读取的字符。
      */
     private void incrementIndexes(int c) {
         if(c > 0) {
@@ -234,12 +206,7 @@ public class JSONTokener {
         }
     }
 
-    /**
-     * Consume the next character, and check that it matches a specified
-     * character.
-     * @param c The character to match.
-     * @return The character.
-     * @throws JSONException if the character does not match.
+    /** 消耗下一个字符并检查它是否与指定字符匹配。@param c 为待匹配字符，@return 返回该字符，@throws JSONException 表示字符不匹配。
      */
     public char next(char c) throws JSONException {
         char n = this.next();
@@ -254,14 +221,7 @@ public class JSONTokener {
     }
 
 
-    /**
-     * Get the next n characters.
-     *
-     * @param n     The number of characters to take.
-     * @return      A string of n characters.
-     * @throws JSONException
-     *   Substring bounds error if there are not
-     *   n characters remaining in the source string.
+    /** 取接下来 n 个字符。@param n 为要取的字符数，@return 返回含 n 个字符的字符串，@throws JSONException 表示源字符串剩余不足 n 个字符时的子串越界错误。
      */
     public String next(int n) throws JSONException {
         if (n == 0) {
@@ -282,10 +242,7 @@ public class JSONTokener {
     }
 
 
-    /**
-     * Get the next char in the string, skipping whitespace.
-     * @throws JSONException Thrown if there is an error reading the source string.
-     * @return  A character, or 0 if there are no more characters.
+    /** 取字符串中的下一个字符并跳过空白。@throws JSONException 表示读取源字符串出错，@return 返回一个字符，无更多字符时返回 0。
      */
     public char nextClean() throws JSONException {
         for (;;) {
@@ -393,13 +350,7 @@ public class JSONTokener {
     }
 
 
-    /**
-     * Get the text up but not including the specified character or the
-     * end of line, whichever comes first.
-     * @param  delimiter A delimiter character.
-     * @return   A string.
-     * @throws JSONException Thrown if there is an error while searching
-     *  for the delimiter
+    /** 取直到指定字符或行尾（以先到者为准）之前的文本，不含该字符。@param delimiter 为分隔符字符，@return 返回字符串，@throws JSONException 表示查找分隔符时出错。
      */
     public String nextTo(char delimiter) throws JSONException {
         StringBuilder sb = new StringBuilder();
@@ -416,13 +367,7 @@ public class JSONTokener {
     }
 
 
-    /**
-     * Get the text up but not including one of the specified delimiter
-     * characters or the end of line, whichever comes first.
-     * @param delimiters A set of delimiter characters.
-     * @return A string, trimmed.
-     * @throws JSONException Thrown if there is an error while searching
-     *  for the delimiter
+    /** 取直到任一指定分隔符字符或行尾（以先到者为准）之前的文本，不含分隔符。@param delimiters 为分隔符字符集合，@return 返回去掉首尾空白的字符串，@throws JSONException 表示查找分隔符时出错。
      */
     public String nextTo(String delimiters) throws JSONException {
         char c;
@@ -441,12 +386,7 @@ public class JSONTokener {
     }
 
 
-    /**
-     * Get the next value. The value can be a Boolean, Double, Integer,
-     * JSONArray, JSONObject, Long, or String, or the JSONObject.NULL object.
-     * @throws JSONException If syntax error.
-     *
-     * @return An object.
+    /** 取下一个值，可以是 Boolean、Double、Integer、JSONArray、JSONObject、Long、String 或 JSONObject.NULL。@throws JSONException 表示语法错误，@return 返回一个对象。
      */
     public Object nextValue() throws JSONException {
         char c = this.nextClean();
@@ -499,14 +439,7 @@ public class JSONTokener {
     }
 
 
-    /**
-     * Skip characters until the next character is the requested character.
-     * If the requested character is not found, no characters are skipped.
-     * @param to A character to skip to.
-     * @return The requested character, or zero if the requested character
-     * is not found.
-     * @throws JSONException Thrown if there is an error while searching
-     *  for the to character
+    /** 跳过字符直到下一个字符为所求字符；若未找到所求字符，则不跳过任何字符。@param to 为要跳到的字符，@return 返回所求字符，未找到时返回 0，@throws JSONException 表示查找该字符时出错。
      */
     public char skipTo(char to) throws JSONException {
         char c;
@@ -519,7 +452,7 @@ public class JSONTokener {
                 c = this.next();
                 if (c == 0) {
                     // in some readers, reset() may throw an exception if
-                    // the remaining portion of the input is greater than
+                    // 输入剩余部分大于
                     // the mark size (1,000,000 above).
                     this.reader.reset();
                     this.index = startIndex;
@@ -536,22 +469,13 @@ public class JSONTokener {
         return c;
     }
 
-    /**
-     * Make a JSONException to signal a syntax error.
-     *
-     * @param message The error message.
-     * @return  A JSONException object, suitable for throwing
+    /** 构造用于表示语法错误的 JSONException。@param message 为错误消息，@return 返回适合抛出的 JSONException 对象。
      */
     public JSONException syntaxError(String message) {
         return new JSONException(message + this.toString());
     }
 
-    /**
-     * Make a JSONException to signal a syntax error.
-     *
-     * @param message The error message.
-     * @param causedBy The throwable that caused the error.
-     * @return  A JSONException object, suitable for throwing
+    /** 构造用于表示语法错误的 JSONException。@param message 为错误消息，@param causedBy 为引发错误的 throwable，@return 返回适合抛出的 JSONException 对象。
      */
     public JSONException syntaxError(String message, Throwable causedBy) {
         return new JSONException(message + this.toString(), causedBy);

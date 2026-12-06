@@ -126,7 +126,7 @@ public class CAbilityData {
 //				(handleId, alias) -> new CAbilityBrilliance(handleId, alias, alias)));
 //		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHmt"),
 //				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityMassTeleport(handleId, alias)));
-		// Mountain King:
+		// 山丘之王：
 //		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHtb"),
 //				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityThunderBolt(handleId, alias)));
 //		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHtc"),
@@ -136,7 +136,7 @@ public class CAbilityData {
 //		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHav"),
 //				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityAvatar(handleId, alias)));
 
-		// Blood Mage:
+		// 血魔法师：
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Apxf"), new CAbilityTypeDefinitionPhoenixFire());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHpx"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilitySummonPhoenix()));
@@ -147,7 +147,7 @@ public class CAbilityData {
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AOcl"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityChainLightning()));
 
-		// Tauren Chieftain
+		// 牛头人酋长
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AOws"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityWarStomp()));
 
@@ -155,17 +155,17 @@ public class CAbilityData {
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Abun"), new CAbilityTypeDefinitionCargoHoldBurrow());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Astd"), new CAbilityTypeDefinitionStandDown());
 
-		// ----Night Elf----
+		// ----暗夜精灵----
 		// Keeper
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEfn"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityForceOfNature()));
 
-		// Demon Hunter:
+		// 恶魔猎手：
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEim"), new CAbilityTypeDefinitionImmolation());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEmb"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityManaBurn()));
 
-		// Moon Priestess
+		// 月之女祭司
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEst"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilitySummonOwlScout()));
 
@@ -174,7 +174,7 @@ public class CAbilityData {
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityBlink()));
 
 		// ----Undead----
-		// Death Knight
+		// 死亡骑士
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AUdc"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityDeathCoil()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AUdp"),
@@ -184,7 +184,7 @@ public class CAbilityData {
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AUdr"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityDarkRitual()));
 
-		// Entangled Mine:
+		// 被缠绕的金矿：
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Aenc"),
 				new CAbilityTypeDefinitionCargoHoldEntangledMine());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Aent"), new CAbilityTypeDefinitionSpellBase(
@@ -196,14 +196,14 @@ public class CAbilityData {
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Aeat"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityEatTree()));
 
-		// Moon Well
+		// 月亮井
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Ambt"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityMoonWell()));
 		// ----Neutral----
-		// Dark Ranger:
+		// 黑暗游侠：
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANch"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityCharm()));
-		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AIco"), // Item Command
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AIco"), // 物品命令
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityCharm()));
 		// Tinker
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANcs"),
@@ -329,10 +329,10 @@ public class CAbilityData {
 	}
 
 	public int getHeroRequiredLevel(final CSimulation game, final War3ID alias, final int currentLevelOfAbility) {
-		// TODO maybe use CAbilityType for this to avoid hashtable lookups and just do
-		// fast symbol table resolution.
+		// 待办：这里也许该用 CAbilityType，以免查哈希表而直接做
+		// 快速符号表解析。
 		// (i.e. like all other fields of CAbilityType). For now I didn't bother because
-		// I wanted to just have this working.
+		// 我当时只想先让它跑起来。
 		final GameObject mutableGameObject = this.abilityData.get(alias);
 		int levelSkip = mutableGameObject.getFieldAsInteger(AbilityFields.REQUIRED_LEVEL_SKIP, 0);
 		if (levelSkip == 0) {

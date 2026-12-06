@@ -14,9 +14,9 @@ public class TypeCastConverterGettingJassTypeVisitor implements JassTypeVisitor<
 
 	@Override
 	public JassValueVisitor<JassValue> accept(final PrimitiveJassType primitiveType) {
-		// NOTE: bad performance, the following should not be an "if" check for each
+		// 注意：性能不好，下面不该对每个
 		// type,
-		// should instead be a single switch/jump informed by type
+		// 都做 "if" 检查，而应按类型做一次 switch 或跳转
 		if (primitiveType == PrimitiveJassType.BOOLEAN) {
 			return TypeCastToBooleanJassValueVisitor.INSTANCE;
 		}

@@ -16,7 +16,7 @@ import static mpq.BlockTable.*;
 			flags = source.getFlags();
 		}
 
-		// raw constructor for data field
+		// 数据字段的裸构造器
 		public BlockTableEntry(){
 		}
 

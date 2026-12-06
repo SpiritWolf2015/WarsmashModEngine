@@ -272,7 +272,7 @@ public class JassNative704_SetHeroAgi implements JassFunction {
 						if (heroData != null) {
 							if (permanent) {
 								heroData.setAgilityBase(outer.simulation, whichUnit, agi);
-							} // Todo add else case to handle non-permanent
+							} // 待办：补充 else 分支处理非永久情形
 						}
 						return null;
 

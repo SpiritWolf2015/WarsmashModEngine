@@ -15,13 +15,13 @@ public class ADPCM {
 	}
 	
 	public void decompress(ByteBuffer in, ByteBuffer out, int channeln){
-		// prepare buffers
+		// 准备缓冲区
 		in.order(ByteOrder.LITTLE_ENDIAN);
 		out.order(ByteOrder.LITTLE_ENDIAN);
 		
 		byte stepshift = (byte) (in.getShort() >>> 8);
 		
-		// initialize channels
+		// 初始化通道
 		for( int i = 0 ; i < channeln ; i+= 1 ){
 			Channel chan = state[i];
 			chan.rate = 0x2C;
@@ -46,7 +46,7 @@ public class ADPCM {
 												out.putShort(chan.value);
 												if( multichannel ) chan = state[++current % channeln];
 
-											// increment period
+											// 递增周期
 
 						}
 						else if ((((Number) _sw161).intValue() == 1)) {
@@ -54,14 +54,14 @@ public class ADPCM {
 												chan.rate+= 8;
 												if( chan.rate > 0x58 ) chan.rate = 0x58;
 
-											// skip channel
+											// 跳过通道
 
 						}
 						else if ((((Number) _sw161).intValue() == 2)) {
 
 												if( multichannel ) chan = state[++current % channeln];
 
-											// all other values
+											// 其它所有取值
 
 						}
 						else {
@@ -72,7 +72,7 @@ public class ADPCM {
 						}
 				}
 			}else{
-				// adjust value
+				// 调整取值
 				short stepunit = STEP_TABLE[chan.rate];
 				short stepsize = (short) (stepunit >>> stepshift);
 				int value = chan.value;

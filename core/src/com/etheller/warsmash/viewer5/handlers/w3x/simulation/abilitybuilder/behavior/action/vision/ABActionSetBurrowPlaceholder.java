@@ -10,7 +10,7 @@ public class ABActionSetBurrowPlaceholder implements ABAction {
 
 	@Override
 	public void runAction(CSimulation game, CUnit caster, Map<String, Object> localStore, int castId) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 

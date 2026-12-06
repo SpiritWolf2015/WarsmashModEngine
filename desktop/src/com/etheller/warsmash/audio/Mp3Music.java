@@ -26,7 +26,7 @@ import javazoom.jl.decoder.MP3Decoder;
 import javazoom.jl.decoder.OutputBuffer;
 
 	 public class Mp3Music extends OpenALMusic {
-		// Note: This uses a slightly modified version of JLayer.
+		// 注意：这里使用了稍作修改的 JLayer 版本。
 
 		Bitstream bitstream;
 		OutputBuffer outputBuffer;
@@ -82,7 +82,7 @@ import javazoom.jl.decoder.OutputBuffer;
 						this.decoder.decodeFrame(header, this.bitstream);
 					}
 					catch (final Exception ignored) {
-						// JLayer's decoder throws ArrayIndexOutOfBoundsException sometimes!?
+						// JLayer 解码器有时会抛出数组越界异常！？
 					}
 					this.bitstream.closeFrame();
 

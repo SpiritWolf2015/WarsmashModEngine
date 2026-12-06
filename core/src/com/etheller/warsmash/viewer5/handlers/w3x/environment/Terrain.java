@@ -71,10 +71,10 @@ public class Terrain {
 	private static final float[] fourComponentHeap = new float[4];
 	private static final Matrix4 tempMatrix = new Matrix4();
 	public static boolean WIREFRAME_TERRAIN = false;
-	// In WC3 they didn't finish developing the height 3 ramps
-	// There are a couple of models for some of them but generally they are just bad
-	// voodoo. Enabling this setting should be coupled with creating
-	// new artwork for advanced ramp use cases that don't exist in WC3.
+	// WC3 中他们没有完成高度 3 斜坡的开发
+	// 其中部分斜坡有一些模型，但总体都很糟糕
+	// 巫术。启用该设置应配合
+	// 为 WC3 中不存在的高级斜坡用例创建新美术资源。
 	private static final boolean DISALLOW_HEIGHT_3_RAMPS = true;
 
 	public ShaderProgram groundShader;
@@ -225,7 +225,7 @@ public class Terrain {
 		}
 		setWaterBaseColor(1.0f, 1.0f, 1.0f, 1.0f);
 
-		// Cliff Meshes
+		// 悬崖网格
 
 		Map<String, Integer> cliffVars = Variations.CLIFF_VARS;
 		for (final Map.Entry<String, Integer> cliffVar : cliffVars.entrySet()) {
@@ -247,7 +247,7 @@ public class Terrain {
 			}
 		}
 
-		// Ground textures
+		// 地面纹理
 		for (final War3ID groundTile : w3eFile.getGroundTiles()) {
 			final Element terrainTileInfo = this.terrainTable.get(groundTile.asStringValue());
 			if (terrainTileInfo == null) {
@@ -267,7 +267,7 @@ public class Terrain {
 				.add(new GroundTexture(tilesets.getField(Character.toString(tileset)).split(",")[1] + texturesExt, null,
 						dataSource, Gdx.gl30));
 
-		// Cliff Textures
+		// 悬崖纹理
 		for (final War3ID cliffTile : w3eFile.getCliffTiles()) {
 			final Element cliffInfo = this.cliffTable.get(cliffTile.asStringValue());
 			if (cliffInfo == null) {
@@ -300,7 +300,7 @@ public class Terrain {
 				this.groundHeights[(j * this.columns) + i] = this.corners[i][j].getGroundHeight();
 
 				float rampHeight = 0f;
-				// Check if in one of the configurations the bottom_left is a ramp
+				// 检查各配置中 bottom_left 是否为斜坡
 				XLoop: for (int xOffset = -1; xOffset <= 0; xOffset++) {
 					for (int yOffset = -1; yOffset <= 0; yOffset++) {
 						if (((i + xOffset) >= 0) && ((i + xOffset) < (this.columns - 1)) && ((j + yOffset) >= 0)
@@ -400,11 +400,11 @@ public class Terrain {
 		}
 	}
 
-	/// TODO clean
-	/// Function is a bit of a mess
-	/// Updates the cliff and ramp meshes for an area
+	// / 待办：整理
+	// / 函数有点乱
+	// / 更新某区域的悬崖与斜坡网格
 	private void updateCliffMeshes(final Rectangle area) throws IOException {
-		// Remove all existing cliff meshes in area
+		// 移除区域内全部已有悬崖网格
 		for (int i = this.cliffs.size(); i-- > 0;) {
 			final IVec3 pos = this.cliffs.get(i);
 			if (area.contains(pos.x, pos.y)) {
@@ -422,7 +422,7 @@ public class Terrain {
 		final Rectangle rampArea = new Rectangle();
 		Intersector.intersectRectangles(new Rectangle(0, 0, this.columns, this.rows), adjusted, rampArea);
 
-		// Add new cliff meshes
+		// 加入新的悬崖网格
 		final int xLimit = (int) ((rampArea.getX() + rampArea.getWidth()) - 1);
 		for (int i = (int) rampArea.getX(); i < xLimit; i++) {
 			final int yLimit = (int) ((rampArea.getY() + rampArea.getHeight()) - 1);
@@ -558,13 +558,13 @@ public class Terrain {
 						continue;
 					}
 
-					// Ramps move 1 right/down in some cases and thus their area is one bigger to
-					// the top and left.
+					// 斜坡在某些情况下会向右或向下移动 1 格，因此其
+					// 区域在上方与左方各多一格。
 					if (!area.contains(i, j)) {
 						continue;
 					}
 
-					// Cliff model path
+					// 悬崖模型路径
 
 					String fileName = "" + (char) (('A' + topLeft.getLayerHeight()) - base)
 							+ (char) (('A' + topRight.getLayerHeight()) - base)
@@ -575,7 +575,7 @@ public class Terrain {
 						continue;
 					}
 
-					// Clamp to within max variations
+					// 钳制到最大变体数以内
 
 					fileName = this.cliffTextures.get(bottomLeftCliffTex).cliffModelDir + fileName
 							+ Variations.getCliffVariation(this.cliffTextures.get(bottomLeftCliffTex).cliffModelDir,
@@ -631,7 +631,7 @@ public class Terrain {
 		this.corners[i][j].hideCliff = true;
 		uploadGroundTexture();
 		try {
-			updateCliffMeshes(new Rectangle(i - 1, j - 1, 1, 1)); // TODO does this work?
+			updateCliffMeshes(new Rectangle(i - 1, j - 1, 1, 1)); // 待办：这样可行吗？
 		}
 		catch (final IOException e) {
 			throw new RuntimeException(e);
@@ -661,8 +661,8 @@ public class Terrain {
 		}
 	}
 
-	/// The 4 ground textures of the tilepoint. First 5 bits are which texture array
-	/// to use and the next 5 bits are which subtexture to use
+	// / tilepoint 的 4 个地面纹理。前 5 位表示使用哪个纹理数组
+	// / 后 5 位表示使用哪个子纹理
 	private void getTextureVariations(final int x, final int y, final short[] out, final int outStartOffset) {
 		final int bottomLeft = realTileTexture(x, y);
 		final int bottomRight = realTileTexture(x + 1, y);
@@ -715,7 +715,7 @@ public class Terrain {
 					}
 					if (this.corners[x + i][y + j].romp || this.corners[x + i][y + j].cliff) {
 						int texture = this.corners[x + i][y + j].getCliffTexture();
-						// Number 15 seems to be something
+						// 数字 15 似乎有某种含义
 						if (texture == 15) {
 							texture -= 14;
 						}
@@ -789,7 +789,7 @@ public class Terrain {
 	}
 
 	public void renderGround(final DynamicShadowManager dynamicShadowManager) {
-		// Render tiles
+		// 渲染地块
 
 		this.webGL.useShaderProgram(this.groundShader);
 
@@ -941,7 +941,7 @@ public class Terrain {
 				this.viewer.worldScene.fogSettings.start, this.viewer.worldScene.fogSettings.end,
 				this.viewer.worldScene.fogSettings.density);
 
-		// Render the cliffs
+		// 渲染悬崖
 		for (SplatModel splat : this.uberSplatModelsList) {
 			if (splat.isHighPriority() == onTopLayer) {
 				splat.render(gl, shader);
@@ -950,7 +950,7 @@ public class Terrain {
 	}
 
 	public void renderWater() {
-		// Render water
+		// 渲染水面
 		this.webGL.useShaderProgram(this.waterShader);
 
 		final GL30 gl = Gdx.gl30;
@@ -1010,7 +1010,7 @@ public class Terrain {
 
 	public void renderCliffs() {
 
-		// Render cliffs
+		// 渲染悬崖
 		for (final IVec3 i : this.cliffs) {
 			final RenderCorner bottomLeft = this.corners[i.x][i.y];
 			final RenderCorner bottomRight = this.corners[i.x + 1][i.y];
@@ -1032,7 +1032,7 @@ public class Terrain {
 		final GL30 gl = Gdx.gl30;
 		gl.glDisable(GL30.GL_BLEND);
 
-		// WC3 models are 128x too large
+		// WC3 模型大了 128 倍
 		tempMatrix.set(this.camera.viewProjectionMatrix);
 		gl.glUniformMatrix4fv(this.cliffShader.getUniformLocation("MVP"), 1, false, tempMatrix.val, 0);
 		gl.glUniform1i(this.cliffShader.getUniformLocation("show_lighting"), this.viewer.renderLighting);
@@ -1215,10 +1215,10 @@ public class Terrain {
 //		final int cellX = x;
 //		final int cellY = y;
 //
-//		// See if this coordinate is in the map
+// 检查该坐标是否在地图内
 //
 //		if ((cellX >= 0) && (cellX < (mapSize[0] - 1)) && (cellY >= 0) && (cellY < (mapSize[1] - 1))) {
-//			// See http://gamedev.stackexchange.com/a/24574
+// 参见 http://gamedev.stackexchange.com/a/24574
 //			final Corner[][] corners = this.corners;
 //			final float bottomLeft = corners[cellY][cellX].getGroundHeight();
 //			final float bottomRight = corners[cellY][cellX + 1].getGroundHeight();
@@ -1413,7 +1413,7 @@ public class Terrain {
 		}
 		if (y >= (this.mapSize[1] - this.mapBounds[3] - 1)) {
 			return false;
-		} // TODO why do we use floor if we can use int cast?
+		} // 待办：既然可以强制转整型，为何还用 floor？
 		return this.corners[(int) Math.floor(x)][(int) Math.floor(y)].getBoundary() == 0;
 	}
 

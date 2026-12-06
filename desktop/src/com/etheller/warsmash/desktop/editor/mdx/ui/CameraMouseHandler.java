@@ -38,19 +38,19 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxModel;
 
 		@Override
 		public boolean keyDown(final int keycode) {
-			// TODO Auto-generated method stub
+			// 待办：自动生成的方法存根
 			return false;
 		}
 
 		@Override
 		public boolean keyUp(final int keycode) {
-			// TODO Auto-generated method stub
+			// 待办：自动生成的方法存根
 			return false;
 		}
 
 		@Override
 		public boolean keyTyped(final char character) {
-			// TODO Auto-generated method stub
+			// 待办：自动生成的方法存根
 			return false;
 		}
 
@@ -64,7 +64,7 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxModel;
 
 		@Override
 		public boolean touchUp(final int screenX, final int screenY, final int pointer, final int button) {
-			// TODO Auto-generated method stub
+			// 待办：自动生成的方法存根
 			return false;
 		}
 
@@ -94,7 +94,7 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxModel;
 
 		@Override
 		public boolean mouseMoved(final int screenX, final int screenY) {
-			// TODO Auto-generated method stub
+			// 待办：自动生成的方法存根
 			return false;
 		}
 

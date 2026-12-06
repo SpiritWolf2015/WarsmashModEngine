@@ -80,7 +80,7 @@ public class CAbilityCoupleInstant extends AbstractGenericSingleIconNoSmartActiv
 
 	@Override
 	public CBehavior begin(final CSimulation game, final CUnit caster, final int orderId, final CWidget target) {
-		// only from engine, not ever allowed by the checks
+		// 仅来自引擎，检查逻辑绝不允许
 		if (target instanceof CUnit) {
 			return this.behaviorCoupleInstant.reset(game, (CUnit) target);
 		}

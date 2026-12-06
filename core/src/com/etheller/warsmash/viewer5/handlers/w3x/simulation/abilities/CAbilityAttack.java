@@ -43,7 +43,7 @@ public class CAbilityAttack extends AbstractCAbility {
 			final AbilityTargetCheckReceiver<CWidget> receiver) {
 		if (target == unit) {
 			receiver.targetCheckFailed(CommandStringErrorKeys.UNABLE_TO_TARGET_SELF);
-			return; // no attacking self ever
+			return; // 任何时候都不能攻击自身
 		}
 		if (orderId == OrderIds.smart) {
 			if (target instanceof CUnit) {
@@ -54,7 +54,7 @@ public class CAbilityAttack extends AbstractCAbility {
 				}
 			}
 			else if (target instanceof CDestructable) {
-				// fall thru to below
+				// 继续落到下面
 			}
 			else {
 				receiver.orderIdNotAccepted();
@@ -88,7 +88,7 @@ public class CAbilityAttack extends AbstractCAbility {
 			}
 			else {
 				if(lastUnavailableAttack != null) {
-					// a check known to fail, so it will populate our receiver
+					// 一个已知会失败的检查，用来填充我们的接收器
 					target.canBeTargetedBy(game, unit, lastUnavailableAttack.getTargetsAllowed(), receiver);
 				} else {
 					receiver.targetCheckFailed(CommandStringErrorKeys.MUST_TARGET_A_UNIT_WITH_THIS_ACTION);

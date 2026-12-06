@@ -65,7 +65,7 @@ public class TypeCastToIntegerJassValueVisitor implements JassValueVisitor<JassV
 
 	@Override
 	public JassValue accept(final StructJassValue value) {
-		// NOTE: in the future, maybe structs are convertible to int here
+		// 注意：将来此处也许支持把结构体转换为整型
 		final CHandle javaHandle = value.visit(ObjectJassValueVisitor.getInstance());
 		if (javaHandle == null) {
 			return IntegerJassValue.ZERO;
@@ -75,7 +75,7 @@ public class TypeCastToIntegerJassValueVisitor implements JassValueVisitor<JassV
 
 	@Override
 	public JassValue accept(final StaticStructTypeJassValue value) {
-		return IntegerJassValue.ZERO; // TODO get type id
+		return IntegerJassValue.ZERO; // 待办：取类型 ID
 	}
 
 }

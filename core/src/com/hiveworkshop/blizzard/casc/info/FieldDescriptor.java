@@ -8,10 +8,7 @@ public class FieldDescriptor {
 	private FieldDataType dataType;
 	private final int size;
 
-	/**
-	 * Constructs a field descriptor from a field declaration string.
-	 *
-	 * @param encoded Field declaration string.
+	/** 由字段声明字符串构造字段描述符。@param encoded 为字段声明字符串。
 	 */
 	public FieldDescriptor(final String encoded) {
 		final int nameEnd = encoded.indexOf(NAME_TERMINATOR);
@@ -34,29 +31,19 @@ public class FieldDescriptor {
 		size = Integer.parseInt(encoded.substring(dataTypeEnd + 1));
 	}
 
-	/**
-	 * Get the field name.
-	 *
-	 * @return Name of the field.
+	/** 取字段名。@return 返回字段名。
 	 */
 	public String getName() {
 		return name;
 	}
 
-	/**
-	 * Get the field data type.
-	 *
-	 * @return Field data type.
+	/** 取字段数据类型。@return 返回字段数据类型。
 	 */
 	public FieldDataType getDataType() {
 		return dataType;
 	}
 
-	/**
-	 * Get the field size. Field size is the number of bytes required to represent
-	 * the field in native form. A value of 0 means the field is variable length.
-	 *
-	 * @return Field size in bytes.
+	/** 取字段大小。字段大小是以原生形式表示该字段所需的字节数，0 表示变长。@return 返回以字节计的字段大小。
 	 */
 	public int getSize() {
 		return size;

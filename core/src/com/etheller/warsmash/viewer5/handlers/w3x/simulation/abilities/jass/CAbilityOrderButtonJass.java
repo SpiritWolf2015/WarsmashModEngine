@@ -81,7 +81,7 @@ public class CAbilityOrderButtonJass extends COrderButton implements CHandle {
 		final List<JassValue> arguments = new ArrayList<>();
 		final StructJassValue structValue = getStructValue();
 		arguments.add(structValue);
-		// TODO avoid cast
+		// 待办：避免强制类型转换
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("unit"), unit));
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("ability"),
 				jassAbilityBasicScope.getSpellAbility()));
@@ -99,7 +99,7 @@ public class CAbilityOrderButtonJass extends COrderButton implements CHandle {
 		final List<JassValue> arguments = new ArrayList<>();
 		final StructJassValue structValue = getStructValue();
 		arguments.add(structValue);
-		// TODO avoid cast
+		// 待办：避免强制类型转换
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("unit"), unit));
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("ability"),
 				jassAbilityBasicScope.getSpellAbility()));
@@ -117,7 +117,7 @@ public class CAbilityOrderButtonJass extends COrderButton implements CHandle {
 		final List<JassValue> arguments = new ArrayList<>();
 		final StructJassValue structValue = getStructValue();
 		arguments.add(structValue);
-		// TODO avoid cast
+		// 待办：避免强制类型转换
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("unit"), unit));
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("ability"),
 				jassAbilityBasicScope.getSpellAbility()));
@@ -134,7 +134,7 @@ public class CAbilityOrderButtonJass extends COrderButton implements CHandle {
 		final List<JassValue> arguments = new ArrayList<>();
 		final StructJassValue structValue = getStructValue();
 		arguments.add(structValue);
-		// TODO avoid cast
+		// 待办：避免强制类型转换
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("unit"), unit));
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("ability"),
 				jassAbilityBasicScope.getSpellAbility()));
@@ -150,7 +150,7 @@ public class CAbilityOrderButtonJass extends COrderButton implements CHandle {
 		final List<JassValue> arguments = new ArrayList<>();
 		final StructJassValue structValue = getStructValue();
 		arguments.add(structValue);
-		// TODO avoid cast
+		// 待办：避免强制类型转换
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("unit"), caster));
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("ability"),
 				jassAbilityBasicScope.getSpellAbility()));
@@ -165,7 +165,7 @@ public class CAbilityOrderButtonJass extends COrderButton implements CHandle {
 		final List<JassValue> arguments = new ArrayList<>();
 		final StructJassValue structValue = getStructValue();
 		arguments.add(structValue);
-		// TODO avoid cast
+		// 待办：避免强制类型转换
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("unit"), unit));
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("ability"),
 				jassAbilityBasicScope.getSpellAbility()));
@@ -180,7 +180,7 @@ public class CAbilityOrderButtonJass extends COrderButton implements CHandle {
 		final List<JassValue> arguments = new ArrayList<>();
 		final StructJassValue structValue = getStructValue();
 		arguments.add(structValue);
-		// TODO avoid cast
+		// 待办：避免强制类型转换
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("unit"), caster));
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("ability"),
 				jassAbilityBasicScope.getSpellAbility()));
@@ -204,7 +204,7 @@ public class CAbilityOrderButtonJass extends COrderButton implements CHandle {
 		final List<JassValue> arguments = new ArrayList<>();
 		final StructJassValue structValue = getStructValue();
 		arguments.add(structValue);
-		// TODO avoid cast
+		// 待办：避免强制类型转换
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("unit"), caster));
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("ability"),
 				jassAbilityBasicScope.getSpellAbility()));
@@ -226,7 +226,7 @@ public class CAbilityOrderButtonJass extends COrderButton implements CHandle {
 		final List<JassValue> arguments = new ArrayList<>();
 		final StructJassValue structValue = getStructValue();
 		arguments.add(structValue);
-		// TODO avoid cast
+		// 待办：避免强制类型转换
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("unit"), caster));
 		arguments.add(new HandleJassValue((HandleJassType) globalScope.parseType("ability"),
 				jassAbilityBasicScope.getSpellAbility()));

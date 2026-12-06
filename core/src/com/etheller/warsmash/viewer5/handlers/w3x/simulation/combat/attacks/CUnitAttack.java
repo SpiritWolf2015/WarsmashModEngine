@@ -21,18 +21,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.repl
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.unit.NonStackingStatBuff;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.TextTagConfigType;
 
-/**
- * The base class for unit-data-based combat attacks.
- *
- * I really wanted to split this out into sub classes based on weapon type, but
- * I came to realize the Ballista in RoC probably had the spill distance effect
- * & area of effect both after it upgrades Impaling Bolt, and this would point
- * out that the behaviors were not mutually exclusive.
- *
- * Then I reviewed it and decided that in RoC, the Impaling Bolts upgrade did
- * not interact with the damage spill combat settings from the UnitWeapons.slk,
- * because many of those settings did not exist. So I will attempt to emulate
- * these attacks as best as possible.
+/** 基于单位数据的战斗攻击基类。我很想按武器类型拆成子类，但后来发现混乱之治里的弩车在升级穿刺之箭后大概同时具备溅射距离与范围效果，说明这些行为并非互斥。之后我复查后认定，在混乱之治中穿刺之箭升级并不与 UnitWeapons.slk 的伤害溅射战斗设置交互，因为其中很多设置当时并不存在。因此我会尽量模拟这些攻击。
  */
 public abstract class CUnitAttack {
 	private float animationBackswingPointBase;
@@ -184,7 +173,7 @@ public abstract class CUnitAttack {
 				+ totalNSAtkBuff + totalNSAtkPctBuff;
 		float totalAttackSpeedBonus = this.agiAttackSpeedBonus + this.attackSpeedBonus + this.attackSpeedModifier;
 		float totalAttackSpeedPercent = 1.0f + Math.max(Math.min(totalAttackSpeedBonus, 4), -0.9f);
-		// TODO there might be a gameplay constants value for this instead of 0.0001, didn't look
+		// 待办：这里也许该用某个玩法常量而不是 0.0001，没去查
 		if (totalAttackSpeedPercent <= 0.0001f) {
 			totalAttackSpeedPercent = 0.0001f;
 		}

@@ -27,12 +27,12 @@ public class MdlxGeoset implements MdlxBlock, MdlxChunk {
 
 	public float[] vertices;
 	public float[] normals;
-	public long[] faceTypeGroups; // unsigned int[]
-	public long[] faceGroups; // unsigned int[]
-	public int[] faces; // unsigned short[]
-	public short[] vertexGroups; // unsigned byte[]
-	public long[] matrixGroups; // unsigned int[]
-	public long[] matrixIndices; // unsigned int[]
+	public long[] faceTypeGroups; // 无符号整型数组
+	public long[] faceGroups; // 无符号整型数组
+	public int[] faces; // 无符号 short 数组
+	public short[] vertexGroups; // 无符号字节数组
+	public long[] matrixGroups; // 无符号整型数组
+	public long[] matrixIndices; // 无符号整型数组
 	public long materialId = 0;
 	public long selectionGroup = 0;
 	public long selectionFlags = 0;
@@ -60,21 +60,21 @@ public class MdlxGeoset implements MdlxBlock, MdlxChunk {
 	public void readMdx(final BinaryReader reader, final int version) {
 		final long size = reader.readUInt32();
 
-		reader.readInt32(); // skip VRTX
+		reader.readInt32(); // 跳过 VRTX
 		this.vertices = reader.readFloat32Array(reader.readInt32() * 3);
-		reader.readInt32(); // skip NRMS
+		reader.readInt32(); // 跳过 NRMS
 		this.normals = reader.readFloat32Array(reader.readInt32() * 3);
-		reader.readInt32(); // skip PTYP
+		reader.readInt32(); // 跳过 PTYP
 		this.faceTypeGroups = reader.readUInt32Array(reader.readInt32());
-		reader.readInt32(); // skip PCNT
+		reader.readInt32(); // 跳过 PCNT
 		this.faceGroups = reader.readUInt32Array(reader.readInt32());
-		reader.readInt32(); // skip PVTX
+		reader.readInt32(); // 跳过 PVTX
 		this.faces = reader.readUInt16Array(reader.readInt32());
-		reader.readInt32(); // skip GNDX
+		reader.readInt32(); // 跳过 GNDX
 		this.vertexGroups = reader.readUInt8Array(reader.readInt32());
-		reader.readInt32(); // skip MTGC
+		reader.readInt32(); // 跳过 MTGC
 		this.matrixGroups = reader.readUInt32Array(reader.readInt32());
-		reader.readInt32(); // skip MATS
+		reader.readInt32(); // 跳过 MATS
 		this.matrixIndices = reader.readUInt32Array(reader.readInt32());
 		this.materialId = reader.readUInt32();
 		this.selectionGroup = reader.readUInt32();
@@ -95,13 +95,13 @@ public class MdlxGeoset implements MdlxBlock, MdlxChunk {
 			this.sequenceExtents.add(extent);
 		}
 
-		int id = reader.readTag(); // TANG or SKIN or UVAS
+		int id = reader.readTag(); // TANG 或 SKIN 或 UVAS
 
 		if ((version > 800) && (id != UVAS.getValue())) {
 			if (id == TANG.getValue()) {
 				this.tangents = reader.readFloat32Array(reader.readInt32() * 4);
 
-				id = reader.readTag(); // SKIN or UVAS
+				id = reader.readTag(); // SKIN 或 UVAS
 			}
 
 			if (id == SKIN.getValue()) {
@@ -114,7 +114,7 @@ public class MdlxGeoset implements MdlxBlock, MdlxChunk {
 		final long numUVLayers = reader.readUInt32();
 		this.uvSets = new float[(int) numUVLayers][];
 		for (int i = 0; i < numUVLayers; i++) {
-			reader.readInt32(); // skip UVBS
+			reader.readInt32(); // 跳过 UVBS
 			this.uvSets[i] = reader.readFloat32Array(reader.readInt32() * 2);
 		}
 	}
@@ -191,7 +191,7 @@ public class MdlxGeoset implements MdlxBlock, MdlxChunk {
 		this.uvSets = new float[0][];
 
 		for (final String token : stream.readBlock()) {
-			// For now hardcoded for triangles, until I see a model with something
+			// 目前按三角形硬编码，直到遇到其它情形的模型
 			// different.
 						{
 				final Object _sw184 = token;
@@ -219,7 +219,7 @@ public class MdlxGeoset implements MdlxBlock, MdlxChunk {
 					}
 					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_VERTEX_GROUP.equals(_sw184)))) {
 						 {
-										// Vertex groups are stored in a block with no count, can't allocate the buffer
+										// 顶点组存放在无计数的块中，无法分配缓冲区
 										// yet.
 										final List<Short> vertexGroups = new ArrayList<>();
 										for (final String vertexGroup : stream.readBlock()) {
@@ -256,7 +256,7 @@ public class MdlxGeoset implements MdlxBlock, MdlxChunk {
 					if (((MdlUtils.TOKEN_VERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_NORMALS.equals(_sw184))) || ((MdlUtils.TOKEN_TVERTICES.equals(_sw184))) || ((MdlUtils.TOKEN_VERTEX_GROUP.equals(_sw184))) || (("Tangents".equals(_sw184))) || (("SkinWeights".equals(_sw184))) || ((MdlUtils.TOKEN_FACES.equals(_sw184)))) {
 						 {
 										this.faceTypeGroups = new long[] { 4L };
-										stream.readInt(); // number of groups
+										stream.readInt(); // 组数
 										final int count = stream.readInt();
 										stream.read(); // {
 										stream.read(); // Triangles
@@ -274,10 +274,10 @@ public class MdlxGeoset implements MdlxBlock, MdlxChunk {
 										final List<Integer> indices = new ArrayList<>();
 										final List<Integer> groups = new ArrayList<>();
 
-										stream.readInt(); // matrices count
-										stream.readInt(); // total indices
+										stream.readInt(); // 矩阵数
+										stream.readInt(); // 索引总数
 
-										// eslint-disable-next-line no-unused-vars
+										// eslint-disable-next-line no-unused-vars 指令
 										for (final String matrix : stream.readBlock()) {
 											int size = 0;
 
@@ -442,7 +442,7 @@ public class MdlxGeoset implements MdlxBlock, MdlxChunk {
 			}
 		}
 
-		// For now hardcoded for triangles, until I see a model with something
+		// 目前按三角形硬编码，直到遇到其它情形的模型
 		// different.
 		stream.startBlock(MdlUtils.TOKEN_FACES, 1, this.faces.length);
 		stream.startBlock(MdlUtils.TOKEN_TRIANGLES);

@@ -6,7 +6,7 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Array;
 
 public class Quadtree<T> {
-	private static final int MAX_DEPTH = 9; // 2^9 = 512, and 512 is the biggest map size...
+	private static final int MAX_DEPTH = 9; // 2^9 = 512，而 512 是最大地图尺寸……
 	private static final int SPLIT_THRESHOLD = 6;
 
 	private final Rectangle bounds;
@@ -117,7 +117,7 @@ public class Quadtree<T> {
 		if (this.leaf) {
 			if ((this.nodes.size >= SPLIT_THRESHOLD) && (depth < MAX_DEPTH)) {
 				split(depth);
-				// then dont return and add as a nonleaf
+				// 则不要返回，并作为非叶节点加入
 			}
 			else {
 				this.nodes.add(node);
@@ -194,7 +194,7 @@ public class Quadtree<T> {
 	private void mergeIfNecessary() {
 		if (this.northeast.leaf && this.northwest.leaf && this.southwest.leaf && this.southeast.leaf) {
 			final int children = this.northeast.nodes.size + this.northwest.nodes.size + this.southwest.nodes.size
-					+ this.southeast.nodes.size; // might include duplicates
+					+ this.southeast.nodes.size; // 可能包含重复项
 			if (children <= SPLIT_THRESHOLD) {
 				this.leaf = true;
 				addAllUnique(this.northeast.nodes);

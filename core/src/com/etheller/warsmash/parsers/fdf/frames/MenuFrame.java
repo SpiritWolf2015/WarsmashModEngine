@@ -44,7 +44,7 @@ public class MenuFrame extends AbstractUIFrame {
 			final float menuHeight = (this.border * 2) + (this.itemHeight * this.menuItems.size());
 			setHeight(menuHeight);
 		}
-		// couldn't put this on innerPositionBounds because it needed to happen before
+		// 不能放在 innerPositionBounds 上，因为它必须在此之前发生
 		// positioning of self (Maybe later do this a better way?)
 		super.positionBounds(gameUI, viewport);
 	}

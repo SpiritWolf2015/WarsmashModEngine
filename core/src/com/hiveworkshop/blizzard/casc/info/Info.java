@@ -12,9 +12,7 @@ import java.util.Scanner;
 import com.hiveworkshop.blizzard.casc.nio.MalformedCASCStructureException;
 import com.hiveworkshop.nio.ByteBufferInputStream;
 
-/**
- * Top level CASC information file containing configuration information and
- * entry point references.
+/** 顶层 CASC 信息文件，含配置信息与入口点引用。
  */
 public class Info {
 	/**
@@ -23,22 +21,15 @@ public class Info {
 	 */
 	public static final String BUILD_INFO_FILE_NAME = ".build.info";
 
-	/**
-	 * Character encoding used by info files.
+	/** 信息文件使用的字符编码。
 	 */
 	public static final Charset FILE_ENCODING = Charset.forName("UTF8");
 
-	/**
-	 * Field separator used by CASC info files.
+	/** CASC 信息文件使用的字段分隔符。
 	 */
 	private static final String FIELD_SEPARATOR_REGEX = "\\|";
 
-	/**
-	 * Helper method to separate a single line of info file into separate field
-	 * strings.
-	 *
-	 * @param encodedLine Line of info file.
-	 * @return Array of separate fields.
+	/** 把信息文件的一行拆成独立字段字符串的辅助方法。@param encodedLine 为信息文件的一行，@return 返回拆分出的字段数组。
 	 */
 	private static String[] separateFields(final String encodedLine) {
 		return encodedLine.split(FIELD_SEPARATOR_REGEX);
@@ -48,11 +39,7 @@ public class Info {
 
 	private final ArrayList<ArrayList<String>> records = new ArrayList<>();
 
-	/**
-	 * Construct an info file from an array of encoded lines.
-	 *
-	 * @param encodedLines Encoded lines.
-	 * @throws IOException
+	/** 由编码行数组构造信息文件。@param encodedLines 为编码行，@throws IOException 表示构造失败。
 	 */
 	public Info(final ByteBuffer fileBuffer) throws IOException {
 		try (final ByteBufferInputStream fileStream = new ByteBufferInputStream(fileBuffer);
@@ -70,63 +57,38 @@ public class Info {
 		}
 	}
 
-	/**
-	 * Retrieves a specific field of a record.
-	 *
-	 * @param recordIndex Record index to lookup.
-	 * @param fieldIndex  Field index to retrieve of record.
-	 * @return Field value.
-	 * @throws IndexOutOfBoundsException When recordIndex or fieldIndex are out of
-	 *                                   bounds.
+	/** 取记录中某个字段。@param recordIndex 为待查记录索引，@param fieldIndex 为待取字段索引，@return 返回字段值，@throws IndexOutOfBoundsException 表示索引越界。
 	 */
 	public String getField(final int recordIndex, final int fieldIndex) {
 		return records.get(recordIndex).get(fieldIndex);
 	}
 
-	/**
-	 * Retrieves a specific field of a record.
-	 *
-	 * @param recordIndex Record index to lookup.
-	 * @param fieldName   Field name to retrieve of record.
-	 * @return Field value, or null if field does not exist.
-	 * @throws IndexOutOfBoundsException When recordIndex is out of bounds.
+	/** 取记录中某个字段。@param recordIndex 为待查记录索引，@param fieldName 为待取字段名，@return 返回字段值，字段不存在时返回 null，@throws IndexOutOfBoundsException 表示记录索引越界。
 	 */
 	public String getField(final int recordIndex, final String fieldName) {
-		// resolve field
+		// 解析字段
 		final int fieldIndex = getFieldIndex(fieldName);
 		if (fieldIndex == -1) {
-			// field does not exist
+			// 字段不存在
 			return null;
 		}
 
 		return getField(recordIndex, fieldIndex);
 	}
 
-	/**
-	 * Get the number of fields that make up each record.
-	 *
-	 * @return Field count.
+	/** 取构成每条记录的字段数。@return 返回字段数量。
 	 */
 	public int getFieldCount() {
 		return fieldDescriptors.size();
 	}
 
-	/**
-	 * Retrieve the field descriptor of a field index.
-	 *
-	 * @param fieldIndex Field index to retrieve descriptor from.
-	 * @return Field descriptor for field index.
+	/** 取某字段索引的字段描述符。@param fieldIndex 为待取描述符的字段索引，@return 返回该索引的字段描述符。
 	 */
 	public FieldDescriptor getFieldDescriptor(final int fieldIndex) {
 		return fieldDescriptors.get(fieldIndex);
 	}
 
-	/**
-	 * Lookup the index of a named field. Returns the field index for the field name
-	 * if found, otherwise returns -1.
-	 *
-	 * @param name Name of the field to find.
-	 * @return Field index of field.
+	/** 按名称查字段索引，找到则返回该字段名的索引，否则返回 -1。@param name 为待查字段名，@return 返回字段索引。
 	 */
 	public int getFieldIndex(final String name) {
 		for (int i = 0; i < fieldDescriptors.size(); i += 1) {
@@ -138,10 +100,7 @@ public class Info {
 		return -1;
 	}
 
-	/**
-	 * Get the number of records in this file.
-	 *
-	 * @return Record count.
+	/** 取该文件中的记录数。@return 返回记录数量。
 	 */
 	public int getRecordCount() {
 		return records.size();

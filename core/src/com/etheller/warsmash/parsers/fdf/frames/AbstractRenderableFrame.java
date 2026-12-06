@@ -33,7 +33,7 @@ public abstract class AbstractRenderableFrame implements UIFrame {
 	protected UIFrame parent;
 	protected boolean visible = true;
 	protected int level;
-	protected final Rectangle renderBounds = new Rectangle(0, 0, 0, 0); // in libgdx rendering space
+	protected final Rectangle renderBounds = new Rectangle(0, 0, 0, 0); // 在 libgdx 渲染空间内
 	private final EnumMap<FramePoint, FramePointAssignment> framePointToAssignment = new EnumMap<>(FramePoint.class);
 	protected float assignedHeight;
 	protected float assignedWidth;
@@ -183,7 +183,7 @@ public abstract class AbstractRenderableFrame implements UIFrame {
 									this.renderBounds.width = oldRightX - x;
 								}
 								else {
-									// no right anchor, keep width
+									// 没有右锚点，保持宽度
 									this.renderBounds.x = x;
 								}
 								return;
@@ -295,7 +295,7 @@ public abstract class AbstractRenderableFrame implements UIFrame {
 	@Override
 	public void positionBounds(final GameUI gameUI, final Viewport viewport) {
 		if (this.parent == null) {
-			// TODO this is a bit of a hack, remove later
+			// 待办：这里有点权宜，之后移除
 			return;
 		}
 		if (this.framePointToAssignment.isEmpty()) {

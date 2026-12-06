@@ -22,7 +22,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
 		public boolean onIntersect(final CRegion intersectingObject) {
 			if (intersectingObject.isComplexRegion()) {
 				this.includesComplex = true;
-				// handle this type of region differently
+				// 对这类区域作不同处理
 				return false;
 			}
 			return this.delegate.call(intersectingObject);

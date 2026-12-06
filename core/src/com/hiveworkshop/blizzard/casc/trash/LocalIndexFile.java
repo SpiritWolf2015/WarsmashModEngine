@@ -51,11 +51,11 @@ public class LocalIndexFile {
 		encodedFileBuffer.order(ByteOrder.LITTLE_ENDIAN);
 
 		if (encodedFileBuffer.getShort() != 7) {
-			// possibly malformed
+			// 可能格式有误
 		}
 		bucketIndex = encodedFileBuffer.get();
 		if (encodedFileBuffer.get() != 0) {
-			// possibly malformed
+			// 可能格式有误
 		}
 		entryFileSizeLength = encodedFileBuffer.get();
 		entryDataOffsetLength = encodedFileBuffer.get();
@@ -94,7 +94,7 @@ public class LocalIndexFile {
 			encodedFileBuffer.get(decodeFileSizeBuffer.array(), 0, entryFileSizeLength);
 			entry.fileSize = decodeFileSizeBuffer.getLong(0);
 
-			// this can be used to detect special cross linking entries
+			// 这可用于检测特殊的交叉引用条目
 			// if (getIndexNumber(entry.key, entry.key.length) != bucketIndex);
 			// System.out.println("Bad key index: index=" + i + ", entry=" + entry + ",
 			// bucket=" + getIndexNumber(entry.key, entry.key.length));

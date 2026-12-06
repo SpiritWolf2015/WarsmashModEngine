@@ -4,9 +4,7 @@ import java.util.Collections;
 import java.util.List;
 
 public class CascDataSourceDescriptor implements DataSourceDescriptor {
-	/**
-	 * Generated serial id
-	 */
+	/** 生成的序列化标识 */
 	private static final long serialVersionUID = 832549098549298820L;
 	private final String gameInstallPath;
 	private final List<String> prefixes;

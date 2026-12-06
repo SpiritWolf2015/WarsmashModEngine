@@ -56,7 +56,7 @@ public class CAbilityClusterRockets extends CAbilityPointTargetSpellBase {
 
 		this.damageInterval = worldEditorAbility.getFieldAsFloat(AbilityFields.DATA_B + level, 0);
 		this.effectDuration = worldEditorAbility.getFieldAsFloat(AbilityFields.DATA_F + level, 0);
-		setCastingTime(0); // dont use the casting time field normally
+		setCastingTime(0); // 通常不使用施法时间字段
 		this.areaOfEffect = worldEditorAbility.getFieldAsFloat(AbilityFields.AREA_OF_EFFECT + level, 0);
 		this.buffId = AbstractCAbilityTypeDefinition.getBuffId(worldEditorAbility, level);
 	}

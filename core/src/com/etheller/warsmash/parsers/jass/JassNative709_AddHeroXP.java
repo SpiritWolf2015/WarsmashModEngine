@@ -265,8 +265,8 @@ public class JassNative709_AddHeroXP implements JassFunction {
 	public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
 			final TriggerExecutionScope triggerScope) {
 
-						// Todo add showEyeCandy boolean and update addXp fn and upstream fns to make
-						// hero level up fx suppressable
+						// 待办：增加 showEyeCandy 布尔值，并更新 addXp 及其上游函数
+						// 英雄升级特效可抑制
 						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						final int xp = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
 						final boolean showEyeCandy = arguments.get(2).visit(BooleanJassValueVisitor.getInstance());

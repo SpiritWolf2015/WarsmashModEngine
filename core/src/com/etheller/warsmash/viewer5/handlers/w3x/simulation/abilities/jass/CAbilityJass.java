@@ -85,7 +85,7 @@ public class CAbilityJass extends AbstractGenericAliasedAbility implements CExte
 		final List<JassValue> arguments = new ArrayList<>();
 		final StructJassValue structValue = getStructValue();
 		arguments.add(structValue);
-		// TODO avoid cast
+		// 待办：避免强制类型转换
 		arguments.add(new HandleJassValue((HandleJassType) this.globalScope.parseType("unit"), unit));
 		final Integer instructionPtr = structValue.getType().getMethodTable().get(this.onAddIdxVtable);
 		this.globalScope.runThreadUntilCompletion(
@@ -97,7 +97,7 @@ public class CAbilityJass extends AbstractGenericAliasedAbility implements CExte
 		final List<JassValue> arguments = new ArrayList<>();
 		final StructJassValue structValue = getStructValue();
 		arguments.add(structValue);
-		// TODO avoid cast
+		// 待办：避免强制类型转换
 		arguments.add(new HandleJassValue((HandleJassType) this.globalScope.parseType("unit"), unit));
 		final Integer instructionPtr = structValue.getType().getMethodTable().get(this.onRemoveIdxVtable);
 		this.globalScope.runThreadUntilCompletion(
@@ -127,7 +127,7 @@ public class CAbilityJass extends AbstractGenericAliasedAbility implements CExte
 			if ((orderButton.getType() == JassOrderButtonType.UNIT_TARGET)
 					|| (orderButton.getType() == JassOrderButtonType.UNIT_OR_POINT_TARGET)) {
 				if (orderButton.getOrderId() == orderId) {
-					// TODO maybe something fancier here to make sure we have the correct order id
+					// 待办：此处或许需要更严谨的处理以确保订单编号正确
 					return orderButton.begin(game, caster, this.jassAbilityBasicScope, target);
 				}
 			}
@@ -142,7 +142,7 @@ public class CAbilityJass extends AbstractGenericAliasedAbility implements CExte
 			if ((orderButton.getType() == JassOrderButtonType.POINT_TARGET)
 					|| (orderButton.getType() == JassOrderButtonType.UNIT_OR_POINT_TARGET)) {
 				if (orderButton.getOrderId() == orderId) {
-					// TODO maybe something fancier here to make sure we have the correct order id
+					// 待办：此处或许需要更严谨的处理以确保订单编号正确
 					return orderButton.beginLoc(game, caster, this.jassAbilityBasicScope, point);
 				}
 			}
@@ -156,7 +156,7 @@ public class CAbilityJass extends AbstractGenericAliasedAbility implements CExte
 			if ((orderButton.getType() == JassOrderButtonType.INSTANT_NO_TARGET)
 					|| (orderButton.getType() == JassOrderButtonType.INSTANT_NO_TARGET_NO_INTERRUPT)) {
 				if (orderButton.getOrderId() == orderId) {
-					// TODO maybe something fancier here to make sure we have the correct order id
+					// 待办：此处或许需要更严谨的处理以确保订单编号正确
 					return orderButton.begin(game, caster, this.jassAbilityBasicScope);
 				}
 			}
@@ -350,7 +350,7 @@ public class CAbilityJass extends AbstractGenericAliasedAbility implements CExte
 		final List<JassValue> arguments = new ArrayList<>();
 		final StructJassValue structValue = getStructValue();
 		arguments.add(structValue);
-		// TODO avoid cast
+		// 待办：避免强制类型转换
 		arguments
 				.add(new HandleJassValue((HandleJassType) this.globalScope.parseType("gameobject"), abilityEditorData));
 		arguments.add(IntegerJassValue.of(level));
@@ -412,7 +412,7 @@ public class CAbilityJass extends AbstractGenericAliasedAbility implements CExte
 		final List<JassValue> arguments = new ArrayList<>();
 		final StructJassValue structValue = getStructValue();
 		arguments.add(structValue);
-		// TODO avoid cast
+		// 待办：避免强制类型转换
 		arguments.add(new HandleJassValue((HandleJassType) this.globalScope.parseType("unit"), unit));
 		final Integer instructionPtr = structValue.getType().getMethodTable().get(this.onSetUnitTypeIdxVtable);
 		this.globalScope.runThreadUntilCompletion(
@@ -425,7 +425,7 @@ public class CAbilityJass extends AbstractGenericAliasedAbility implements CExte
 		final StructJassValue structValue = getStructValue();
 		arguments.add(structValue);
 		arguments.add(BooleanJassValue.of(disabled));
-		// TODO avoid cast
+		// 待办：避免强制类型转换
 		arguments.add(new HandleJassValue((HandleJassType) this.globalScope.parseType("abilitydisabletype"), type));
 		final Integer instructionPtr = structValue.getType().getMethodTable().get(this.setDisabledIdxVtable);
 		this.globalScope.runThreadUntilCompletion(

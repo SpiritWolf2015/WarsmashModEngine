@@ -108,8 +108,8 @@ public class GameUIInflatePart15 {
 									}
 									final EditBoxFrame editBoxFrame = new EditBoxFrame(frameDefinition.getName(), parent, editBorderSize,
 											editCursorColor);
-									// TODO: we should not need to put ourselves in this.outer map 2x, but we do
-									// since there are nested inflate calls happening before the general case
+									// 待办：本不该把自身重复放入 this.outer 映射两次，但目前确实如此
+									// 因为通用分支之前已发生嵌套的 inflate 调用
 									// mapping
 									this.outer.nameToFrame.put(frameDefinition.getName(), editBoxFrame);
 									final String controlBackdropKey = frameDefinition.getString("ControlBackdrop");

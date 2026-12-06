@@ -29,7 +29,7 @@ public class WarsmashTestGameTextureBuffer extends ApplicationAdapter {
 	@Override
 	public void create() {
 //		ShaderProgram.pedantic = false;
-		Gdx.gl.glClearColor(0.5f, 0.5f, 0.5f, 1.0f); // colour to use when clearing
+		Gdx.gl.glClearColor(0.5f, 0.5f, 0.5f, 1.0f); // 清屏时使用的颜色
 
 		final ByteBuffer tempByteBuffer = ByteBuffer.allocateDirect(4);
 		tempByteBuffer.order(ByteOrder.LITTLE_ENDIAN);

@@ -27,8 +27,7 @@ public abstract class Hex {
 		}
 	}
 
-	/**
-	 * Hexadecimal prefix string.
+	/** 十六进制前缀字符串。
 	 */
 	public static final String HEX_PREFIX = "0x";
 

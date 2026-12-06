@@ -30,14 +30,14 @@ public class W3xSceneWorldLightManager implements SceneLightManager, W3xSceneLig
 
 	@Override
 	public void add(final SceneLightInstance lightInstance) {
-		// TODO redesign to avoid cast
+		// 待办：重新设计以避免强制转换
 		final LightInstance mdxLight = (LightInstance) lightInstance;
 		this.lights.add(mdxLight);
 	}
 
 	@Override
 	public void remove(final SceneLightInstance lightInstance) {
-		// TODO redesign to avoid cast
+		// 待办：重新设计以避免强制转换
 		final LightInstance mdxLight = (LightInstance) lightInstance;
 		this.lights.remove(mdxLight);
 	}

@@ -31,7 +31,7 @@ public class CAbilityTypeItemPermanentStatGain extends CAbilityType<CAbilityType
 		final CAbilityTypeLevelData levelData = getLevelData(level - 1);
 		final CLevelingAbility heroAbility = (existingAbility);
 
-		// TODO ignores fields
+		// 待办：忽略字段
 
 		heroAbility.setLevel(game, unit, level);
 

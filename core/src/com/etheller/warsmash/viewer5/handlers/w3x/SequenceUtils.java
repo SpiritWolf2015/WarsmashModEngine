@@ -125,7 +125,7 @@ public class SequenceUtils {
 //			filtered = filterSequences(type, EMPTY, sequences);
 //		}
 		if (filtered.isEmpty()) {
-			// find tags
+			// 查找标签
 			EnumSet<SecondaryTag> fallbackTags = null;
 			int fallbackTagsMatchCount = 0;
 			for (int i = 0, l = sequences.size(); i < l; i++) {

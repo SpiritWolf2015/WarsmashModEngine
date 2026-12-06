@@ -23,12 +23,7 @@ public interface JassTextGenerator {
 
 	String declareLocal(String type, String name);
 
-	/**
-	 * Creates a jass function containing the given actions
-	 *
-	 * @param actions
-	 * @return name for anonymously generated function
-	 */
+	/** 按给定动作创建 jass 函数。@param actions 为动作，@return 返回匿名生成函数的名称 */
 	public String createAnonymousFunction(List<? extends JassTextGeneratorStmt> actions, String nameSuggestion);
 
 	public String createAnonymousBooleanFunction(List<? extends JassTextGeneratorExpr> actions, String nameSuggestion);

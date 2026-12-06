@@ -21,55 +21,37 @@ import java.util.Map;
 import com.hiveworkshop.blizzard.casc.Key;
 import com.hiveworkshop.blizzard.casc.nio.MalformedCASCStructureException;
 
-/**
- * Main data storage of a CASC archive. It consists of index files which point
- * to storage containers in data files.
+/** CASC 归档的主数据存储，由指向数据文件中存储容器的索引文件组成。
  */
 public class Storage implements AutoCloseable {
-	/**
-	 * The name of the data folder containing the configuration files.
-	 */
+	/** 存放配置文件的数据目录名称。 */
 	public static final String DATA_FOLDER_NAME = "data";
 
-	/**
-	 * Number of index files used by a data store.
+	/** 数据存储所用索引文件数量。
 	 */
 	private static final int INDEX_COUNT = 16;
 
-	/**
-	 * Usual number of copies of a specific index located in the folder. This is an
-	 * estimate only used to increase search performance and will not effect
-	 * results.
+	/** 文件夹中某索引的常见副本数。这只是用于提升查找性能的估计，不影响结果。
 	 */
 	private static final int INDEX_COPIES = 2;
 
-	/**
-	 * File extension used by storage index files.
+	/** 存储索引文件使用的扩展名。
 	 */
 	public static final String INDEX_FILE_EXTENSION = "idx";
 
-	/**
-	 * File name of data files. 3 character extension is the index.
+	/** 数据文件的文件名，3 字符扩展名即索引。
 	 */
 	public static final String DATA_FILE_NAME = "data";
 
-	/**
-	 * Largest permitted data file index.
+	/** 允许的最大数据文件索引。
 	 */
 	public static final int DATA_FILE_INDEX_MAXIMUM = 999;
 
-	/**
-	 * Extension length used by data files. Defined by the length needed to store
-	 * DATA_FILE_INDEX_MAXIMUM as a decimal string.
+	/** 数据文件使用的扩展名长度，由以十进制字符串存储 DATA_FILE_INDEX_MAXIMUM 所需长度决定。
 	 */
 	public static final int DATA_FILE_EXTENSION_LENGTH = 3;
 
-	/**
-	 * Converts an encoding key into an index file number.
-	 *
-	 * @param encodingKey Input encoding key.
-	 * @param keyLength   Length of key to be processed.
-	 * @return Index number.
+	/** 把编码键转换为索引文件编号。@param encodingKey 为输入编码键，@param keyLength 为待处理键长度，@return 返回索引编号。
 	 */
 	public static int getBucketIndex(final byte[] encodingKey, final int keyLength) {
 		int accumulator = 0;
@@ -86,13 +68,11 @@ public class Storage implements AutoCloseable {
 
 	private final IndexFile[] indicies = new IndexFile[INDEX_COUNT];
 
-	/**
-	 * Index file versions loaded. Possibly useful for debugging.
+	/** 已加载的索引文件版本，可能对调试有用。
 	 */
 	private final long[] idxVersions = new long[INDEX_COUNT];
 
-	/**
-	 * Used to track closed status of the store.
+	/** 用于跟踪存储的关闭状态。
 	 */
 	private boolean closed = false;
 
@@ -175,7 +155,7 @@ public class Storage implements AutoCloseable {
 			indicies[index] = new IndexFile(loadFileFully(fileMeta.filePath));
 		}
 
-		// resolve index key length being used
+		// 解析正在使用的索引键长度
 		int index = 0;
 		encodingKeyLength = indicies[index++].getEncodingKeyLength();
 		for (; index < indicies.length; index += 1) {
@@ -266,14 +246,7 @@ public class Storage implements AutoCloseable {
 		return fileChannel;
 	}
 
-	/**
-	 * Fetch a buffer from storage.
-	 *
-	 * @param index  Data file index.
-	 * @param offset Data file offset.
-	 * @param length Requested buffer length.
-	 * @return Storage buffer.
-	 * @throws IOException If a problem occurs when preparing the storage buffer.
+	/** 从存储取缓冲区。@param index 为数据文件索引，@param offset 为数据文件偏移，@param length 为请求的缓冲区长度，@return 返回存储缓冲区，@throws IOException 表示准备缓冲区出错。
 	 */
 	private ByteBuffer getStorageBuffer(final int index, final long offset, final long length) throws IOException {
 		final FileChannel fileChannel = getDataFileChannel(index);
@@ -302,12 +275,7 @@ public class Storage implements AutoCloseable {
 		return storageBuffer;
 	}
 
-	/**
-	 * Loads a file fully into memory. Memory mapping is used if allowed.
-	 *
-	 * @param file Path of file to load into memory.
-	 * @return File buffered into memory.
-	 * @throws IOException If an IO exception occurs.
+	/** 把文件完整加载进内存，允许时使用内存映射。@param file 为待加载文件路径，@return 返回已缓冲到内存的文件，@throws IOException 表示发生 IO 异常。
 	 */
 	private ByteBuffer loadFileFully(final Path file) throws IOException {
 		final ByteBuffer fileBuffer;

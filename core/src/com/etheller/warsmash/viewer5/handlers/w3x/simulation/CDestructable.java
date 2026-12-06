@@ -49,7 +49,7 @@ public class CDestructable extends CWidget {
 
 	@Override
 	public float getImpactZ() {
-		return 0; // TODO maybe from DestructableType
+		return 0; // 待办：也许来自 DestructableType
 	}
 
 	public Rectangle getOrCreateRegisteredEnumRectangle() {
@@ -104,7 +104,7 @@ public class CDestructable extends CWidget {
 		if (this.buffs != null) {
 			for (int i = this.buffs.size() - 1; i >= 0; i--) {
 				// okay if it removes self from this during onDeath() because of reverse
-				// iteration order
+				// 迭代顺序
 				this.buffs.get(i).onDeath(simulation, this);
 			}
 		}

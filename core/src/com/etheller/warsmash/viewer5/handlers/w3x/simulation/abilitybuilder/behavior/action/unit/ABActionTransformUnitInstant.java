@@ -25,10 +25,10 @@ public class ABActionTransformUnitInstant implements ABAction {
 	private ABIDCallback baseUnitId;
 	private ABIDCallback alternateUnitId;
 
-	private ABBooleanCallback permanent; // remove ability after transform
+	private ABBooleanCallback permanent; // 变形后移除技能
 	private ABBooleanCallback requiresPayment;
 
-	private ABFloatCallback transformTime; // the time the unit is locked for the transformation
+	private ABFloatCallback transformTime; // 变形期间单位被锁定的时长
 
 	private ABFloatCallback duration; // the time before the unit is forced to change back (doesn't charge for it)
 	private ABIDCallback buffId;
@@ -74,15 +74,15 @@ public class ABActionTransformUnitInstant implements ABAction {
 		CUnitType targetType = null;
 
 		if (u1.getTypeId().equals(altId)) {
-			// Transforming back
+			// 变形还原
 			targetType = baseType;
 			if (perm || targetType.equals(u1.getUnitType())) {
-				// No need to do anything
+				// 无需做任何处理
 				return;
 			}
 
 		} else {
-			// Transforming to alt
+			// 变形为替代形态
 			addAlternateTagAfter = true;
 			targetType = game.getUnitData().getUnitType(altId);
 		}

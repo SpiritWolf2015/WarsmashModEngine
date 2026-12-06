@@ -128,7 +128,7 @@ public class MenuUIMainPart1 {
 		this.outer.battleNetConnectCancelButton = (GlueTextButtonFrame) this.outer.rootFrame.getFrameByName("ConnectButton", 0);
 		this.outer.battleNetConnectCancelButton.setOnClick(new MenuUIRunnable11(this.outer));
 
-		// Main Menu interactivity
+		// 主菜单交互
 		this.outer.singlePlayerButton = (GlueTextButtonFrame) this.outer.rootFrame.getFrameByName("SinglePlayerButton", 0);
 		this.outer.battleNetButton = (GlueTextButtonFrame) this.outer.rootFrame.getFrameByName("BattleNetButton", 0);
 		this.outer.realmButton = (GlueButtonFrame) this.outer.rootFrame.getFrameByName("RealmButton", 0);
@@ -153,7 +153,7 @@ public class MenuUIMainPart1 {
 		this.outer.battleNetButton.setOnClick(new MenuUIAnon1102(this.outer));
 		this.outer.realmButton.setOnClick(new MenuUIRunnable8(this.outer));
 
-		// Create single player
+		// 创建单人游戏
 		this.outer.singlePlayerMenu = this.outer.rootFrame.createFrame("SinglePlayerMenu", this.outer.rootFrame, 0, 0);
 		this.outer.singlePlayerMenu.setVisible(false);
 
@@ -185,7 +185,7 @@ public class MenuUIMainPart1 {
 
 		this.outer.singlePlayerMainPanel = this.outer.rootFrame.getFrameByName("MainPanel", 0);
 
-		// Single Player Interactivity
+		// 单人游戏交互
 		this.outer.profileButton = (GlueButtonFrame) this.outer.rootFrame.getFrameByName("ProfileButton", 0);
 		this.outer.campaignButton = (GlueTextButtonFrame) this.outer.rootFrame.getFrameByName("CampaignButton", 0);
 		this.outer.loadSavedButton = (GlueTextButtonFrame) this.outer.rootFrame.getFrameByName("LoadSavedButton", 0);
@@ -208,7 +208,7 @@ public class MenuUIMainPart1 {
 
 		this.outer.singlePlayerCancelButton.setOnClick(new MenuUIRunnable3(this.outer));
 
-		// Create skirmish UI
+		// 创建遭遇战界面
 		this.outer.skirmish = this.outer.rootFrame.createFrame("Skirmish", this.outer.rootFrame, 0, 0);
 		this.outer.skirmish.setVisible(false);
 
@@ -238,7 +238,7 @@ public class MenuUIMainPart1 {
 		this.outer.skirmishCancelButton = (GlueTextButtonFrame) this.outer.rootFrame.getFrameByName("CancelButton", 0);
 		this.outer.skirmishCancelButton.setOnClick(new MenuUIRunnable2(this.outer));
 
-		// Create Campaign UI
+		// 创建战役界面
 
 		this.outer.campaignMenu = this.outer.rootFrame.createFrame("CampaignMenu", this.outer.rootFrame, 0, 0);
 		this.outer.campaignMenu.setVisible(false);
@@ -333,7 +333,7 @@ public class MenuUIMainPart1 {
 
 		this.outer.dialog = new DialogWar3(this.outer.rootFrame, this.outer.uiViewport);
 
-		// position all
+		// 定位全部
 		this.outer.rootFrame.positionBounds(this.outer.rootFrame, this.outer.uiViewport);
 
 		this.outer.menuState = MenuState.GOING_TO_MAIN_MENU;

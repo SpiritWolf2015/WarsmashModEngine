@@ -60,7 +60,7 @@ public class CBehaviorCarrionSwarmDummy extends CAbstractRangedBehavior {
 		else if (this.target instanceof CUnit) {
 			simulation.getPlayer(playerIndex).fireAbilityEffectEventsTarget(this.abilityCarrionSwarmDummy, this.unit,
 					((CUnit) this.target), this.abilityCarrionSwarmDummy.getAlias());
-		} // TODO other kinds of widgets
+		} // 待办：其它类型的 widget
 		return this.unit.pollNextOrderBehavior(simulation);
 	}
 

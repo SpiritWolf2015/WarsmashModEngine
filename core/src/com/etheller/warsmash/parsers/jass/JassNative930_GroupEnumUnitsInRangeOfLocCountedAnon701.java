@@ -284,8 +284,8 @@ private final JassNative930_GroupEnumUnitsInRangeOfLocCounted outer;
 										if (unit.distance(this.x, this.y) <= this.radius) {
 											if ((this.filter == null) || this.filter.evaluate(this.globalScope,
 													CommonTriggerExecutionScope.filterScope(this.triggerScope, unit))) {
-												// TODO the trigger scope for evaluation here might need to be a
-												// clean one?
+												// 待办：此处求值用的触发器作用域可能需要一个
+												// 干净的作用域？
 												this.group.add(unit);
 												this.count++;
 												if (this.count >= countLimit) {

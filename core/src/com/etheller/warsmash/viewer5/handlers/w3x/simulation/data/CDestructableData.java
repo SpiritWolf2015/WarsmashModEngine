@@ -17,15 +17,15 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CTargetType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.SimulationRenderController;
 
 public class CDestructableData {
-	private static final String NAME = "Name"; // replaced from 'bnam'
-	private static final String HIT_POINT_MAXIMUM = "HP"; // replaced from 'bhps'
-	private static final String TARGETED_AS = "targType"; // replaced from 'btar'
-	private static final String ARMOR_TYPE = "armor"; // replaced from 'barm'
+	private static final String NAME = "Name"; // 由 'bnam' 替换而来
+	private static final String HIT_POINT_MAXIMUM = "HP"; // 由 'bhps' 替换而来
+	private static final String TARGETED_AS = "targType"; // 由 'btar' 替换而来
+	private static final String ARMOR_TYPE = "armor"; // 由 'barm' 替换而来
 
-	private static final String BUILD_TIME = "buildTime"; // replaced from 'bbut'
-	private static final String REPAIR_TIME = "repairTime"; // replaced from 'bret'
-	private static final String GOLD_REPAIR = "goldRep"; // replaced from 'breg'
-	private static final String LUMBER_REPAIR = "lumberRep"; // replaced from 'brel'
+	private static final String BUILD_TIME = "buildTime"; // 由 'bbut' 替换而来
+	private static final String REPAIR_TIME = "repairTime"; // 由 'bret' 替换而来
+	private static final String GOLD_REPAIR = "goldRep"; // 由 'breg' 替换而来
+	private static final String LUMBER_REPAIR = "lumberRep"; // 由 'brel' 替换而来
 
 	private static final String OCCLUSION_HEIGHT = "occH";
 

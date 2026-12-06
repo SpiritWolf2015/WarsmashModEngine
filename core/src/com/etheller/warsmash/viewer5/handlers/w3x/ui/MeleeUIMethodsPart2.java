@@ -238,8 +238,8 @@ public class MeleeUIMethodsPart2 {
 					final boolean shiftDown = this.outer.isShiftDown();new MeleeUIOnClickPart3(this.outer, shiftDown, orderId, abilityHandleId).run();
 					if (abilityToUse instanceof CAbilityHero) {
 						if ((((CAbilityHero) abilityToUse).getSkillPoints() <= 1) && (orderId != OrderIds.skillmenu)) {
-							// using up the last skill point, so close the menu
-							// TODO this.outer is kind of a stupid hack and should probably be improved later
+							// 用掉最后一个技能点，因此关闭菜单
+							// 待办：this.outer 是种愚蠢的权宜写法，以后大概该改进
 							this.outer.openMenu(0);
 						}
 					}

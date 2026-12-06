@@ -60,15 +60,7 @@ public class EventObjectEmitterObject extends GenericObject implements EmitterOb
 	public float volume;
 	public boolean footprint;
 	public List<Sound> decodedBuffers = new ArrayList<>();
-	/**
-	 * If this is an SPL/UBR emitter object, ok will be set to true if the tables
-	 * are loaded.
-	 * <p>
-	 * This is because, like the other geometry emitters, it is fine to use them
-	 * even if the textures don't load.
-	 * <p>
-	 * The particles will simply be black.
-	 */
+	/** 若是 SPL/UBR 发射器对象，表格加载完成后 ok 会置为 true。与其它几何发射器一样，即使纹理未加载也可使用；此时粒子只是黑色。 */
 	private boolean ok = false;
 
 	public EventObjectEmitterObject(final MdxModel model, final MdlxEventObject eventObject, final int index) {
@@ -79,7 +71,7 @@ public class EventObjectEmitterObject extends GenericObject implements EmitterOb
 		final String type = name.substring(0, 3);
 		final String id = name.substring(4);
 
-		// Same thing
+		// 同理
 		if ("FPT".equals(type)) {
 			this.geometryEmitterType = GeometryEmitterFuncs.EMITTER_SPLAT;
 		}
@@ -135,13 +127,13 @@ public class EventObjectEmitterObject extends GenericObject implements EmitterOb
 			}
 		}
 		else {
-			// Units\Critters\BlackStagMale\BlackStagMale.mdx has an event object named
+			// Units\Critters\BlackStagMale\BlackStagMale.mdx 中有一个事件对象名为
 			// "Point01".
 			return;
 		}
 
-		// TODO I am scrapping some async stuff with promises here from the JS and
-		// calling load
+		// 待办：这里我舍弃了 JS 中部分基于 promise 的异步写法，
+		// 改为直接调用 load
 		load(tables);
 	}
 
@@ -186,7 +178,7 @@ public class EventObjectEmitterObject extends GenericObject implements EmitterOb
 						pathSolver, model.solverParams);
 
 				if (this.internalModel != null) {
-					// TODO javascript async code removed here
+					// 待办：此处删除了 javascript 异步代码
 //					this.internalModel.whenLoaded((model) => this.ok = model.ok)
 					this.ok = this.internalModel.ok;
 				}
@@ -235,9 +227,9 @@ public class EventObjectEmitterObject extends GenericObject implements EmitterOb
 				this.ok = true;
 			}
 			else if ("SND".equals(this.type)) {
-				// Only load sounds if audio is enabled.
-				// This is mostly to save on bandwidth and loading time, especially when loading
-				// full maps.
+				// 仅在音频启用时加载声音。
+				// 这主要是为了节省带宽与加载时间，加载
+				// 完整地图时尤为明显。
 				if (viewer.audioEnabled) {
 
 					final MappedDataRow animSoundsRow;
@@ -283,7 +275,7 @@ public class EventObjectEmitterObject extends GenericObject implements EmitterOb
 							}
 						}
 
-						// TODO JS async removed
+						// 待办：JS 异步代码已删除
 						for (final GenericResource resource : resources) {
 							if (resource != null) {
 								this.decodedBuffers.add((Sound) resource.data);

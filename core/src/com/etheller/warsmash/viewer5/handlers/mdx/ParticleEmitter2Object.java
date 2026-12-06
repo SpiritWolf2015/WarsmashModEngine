@@ -92,7 +92,7 @@ public class ParticleEmitter2Object extends GenericObject implements EmitterObje
 		final long[][] headIntervals = emitter.getHeadIntervals();
 		final long[][] tailIntervals = emitter.getTailIntervals();
 
-		// Change to Float32Array instead of Uint32Array to be able to pass the
+		// 改用 Float32Array 而不是 Uint32Array，以便传入
 		// intervals directly using uniform3fv().
 		this.intervals = new float[][] { { headIntervals[0][0], headIntervals[0][1], headIntervals[0][2] },
 				{ headIntervals[1][0], headIntervals[1][1], headIntervals[1][2] },

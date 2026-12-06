@@ -44,8 +44,8 @@ public class ArithmeticLeftHandBooleanJassValueVisitor implements JassValueVisit
 	@Override
 	public JassValue accept(final StringJassValue value) {
 		throw new UnsupportedOperationException("Cannot perform arithmetic on string");
-		// uncomment the below if you decide you build a mod where I2S is no longer
-		// necessary, probably:
+		// 若你决定做一个不再需要 I2S 的 mod，可取消下面注释，
+		// 大概是这样：
 //		return new StringJassValue(this.leftHand.toString() + value.getValue());
 	}
 

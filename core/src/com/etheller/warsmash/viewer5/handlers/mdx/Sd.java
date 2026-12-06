@@ -95,10 +95,10 @@ public abstract class Sd<TYPE> {
 		this.globalSequence = null;
 		this.sequences = new ArrayList<>();
 
-		// Allow to force an interpolation type.
-		// The game seems to do this with visibility tracks, where the type is
-		// forced to None.
-		// It came up as a bug report by a user who used the wrong interpolation
+		// 允许强制指定插值类型。
+		// 游戏似乎对可见性轨道这样做，把类型
+		// 强制设为 None。
+		// 这来自某位用错插值的用户提交的
 		// type.
 		this.interpolationType = forcedInterp != null ? forcedInterp : timeline.getInterpolationType().ordinal();
 

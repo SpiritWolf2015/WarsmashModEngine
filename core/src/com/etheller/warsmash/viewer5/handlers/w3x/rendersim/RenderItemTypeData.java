@@ -11,11 +11,11 @@ import com.etheller.warsmash.viewer5.handlers.mdx.MdxModel;
 import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
 
 public class RenderItemTypeData extends RenderWidgetTypeData<RenderItemType> {
-	private static final String ITEM_FILE = "file"; // replaced from 'ifil'
-	private static final String ITEM_MODEL_SCALE = "scale"; // replaced from 'isca'
-	private static final String ITEM_RED = "colorR"; // replaced from 'iclr'
-	private static final String ITEM_GREEN = "colorG"; // replaced from 'iclg'
-	private static final String ITEM_BLUE = "colorB"; // replaced from 'iclb'
+	private static final String ITEM_FILE = "file"; // 由 'ifil' 替换而来
+	private static final String ITEM_MODEL_SCALE = "scale"; // 由 'isca' 替换而来
+	private static final String ITEM_RED = "colorR"; // 由 'iclr' 替换而来
+	private static final String ITEM_GREEN = "colorG"; // 由 'iclg' 替换而来
+	private static final String ITEM_BLUE = "colorB"; // 由 'iclb' 替换而来
 
 	private final DataTable miscData;
 

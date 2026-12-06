@@ -153,7 +153,7 @@ public class CUnitUpdatePart4 {
 	public void run() {
 
 					if (queuedRawcode != null) {
-						// queue step forward
+						// 队列前进一步
 						if (this.outer.queuedUnitFoodPaid) {
 							this.outer.constructionProgress += WarsmashConstants.SIMULATION_STEP_TIME;
 						}
@@ -196,14 +196,14 @@ public class CUnitUpdatePart4 {
 								this.outer.constructionProgress = 0;
 								final CUnit trainedUnit = game.createUnit(queuedRawcode, this.outer.playerIndex, this.outer.getX(),
 										this.outer.getY(), game.getGameplayConstants().getBuildingAngle());
-								// dont add food cost to player 2x
+								// 不要给玩家重复计入两次人口占用
 								trainedUnit.setFoodUsed(trainedUnitType.getFoodUsed());
 								player = game.getPlayer(this.outer.playerIndex);
 								player.setUnitFoodMade(trainedUnit, trainedUnitType.getFoodMade());
 								player.removeTechtreeInProgress(queuedRawcode);
 								player.addTechtreeUnlocked(game, queuedRawcode);
 								this.outer.fireTrainFinishEvents(game, trainedUnit);
-								// nudge the trained unit out around us
+								// 把训练出的单位从自身周围推开
 								trainedUnit.nudgeAround(game, this.outer);
 								game.unitTrainedEvent(this.outer, trainedUnit);
 								if (this.outer.rallyPoint != null) {
@@ -235,9 +235,9 @@ public class CUnitUpdatePart4 {
 						}
 						else if (this.outer.buildQueueTypes[0] == QueueItemType.RESEARCH) {
 							final CUpgradeType trainedUnitType = game.getUpgradeData().getType(queuedRawcode);
-							// TODO the "getBuildTime" math below probably would be better served to have
-							// been cached, for performance, since we are in the update method. But maybe it
-							// doens't matter.
+							// 待办：下面的 "getBuildTime" 计算大概更适合
+							// 缓存起来以提升性能，因为我们处在 update 方法里。
+							// 不过也许并无影响。
 							player = game.getPlayer(this.outer.playerIndex);
 							final int techtreeUnlocked = player.getTechtreeUnlocked(queuedRawcode);
 							if (this.outer.constructionProgress >= trainedUnitType.getBuildTime(techtreeUnlocked)) {
@@ -339,7 +339,7 @@ public class CUnitUpdatePart4 {
 						this.outer.beginBehavior(game, this.outer.currentBehavior.update(game));
 					}
 					else {
-						// check to auto acquire targets
+						// 检查是否自动获取目标
 						this.outer.autoAcquireTargets(game, this.outer.moveDisabled);
 					}
 //					for (CAbility ability : new ArrayList<>(this.outer.abilities)) {
@@ -347,7 +347,7 @@ public class CUnitUpdatePart4 {
 //					}
 					for (int i = this.outer.abilities.size() - 1; i >= 0; i--) {
 						// okay if it removes self from this.outer during onTick() because of reverse
-						// iteration order
+						// 迭代顺序
 						this.outer.abilities.get(i).onTick(game, this.outer);
 					}
 					globalScope = game.getGlobalScope();

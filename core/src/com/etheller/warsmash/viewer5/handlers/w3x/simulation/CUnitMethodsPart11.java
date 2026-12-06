@@ -151,14 +151,14 @@ public class CUnitMethodsPart11 {
 
 			if (ability != null) {
 				if (!this.outer.getAbilities().contains(ability)) {
-					// not allowed to use ability of other unit...
+					// 不允许使用其它单位的技能……
 					return;
 				}
-				// Allow the ability to response to the order without actually placing itself in
+				// 允许技能在不真正把自身放入队列的情况下响应订单
 				// the queue, nor modifying (interrupting) the queue.
 				if (!ability.checkBeforeQueue(game, this.outer, order.getOrderId(), order.getTarget(game))) {
-					// TODO is this.outer a possible bug vector that the network request doesn't
-					// checkCanUse like the UI before checkBeforeQueue is called??
+					// 待办：this.outer 会不会是个潜在 bug 来源：网络请求没有
+					// 像界面那样在 checkBeforeQueue 调用前做 checkCanUse？？
 					order.fireEvents(game, this.outer);
 					this.outer.stateNotifier.ordersChanged();
 					return;
@@ -168,8 +168,8 @@ public class CUnitMethodsPart11 {
 
 		if ((this.outer.lastStartedOrder != null) && this.outer.lastStartedOrder.equals(order)
 				&& (this.outer.lastStartedOrder.getOrderId() == OrderIds.smart)) {
-			// I skip your spammed move orders, TODO this.outer will probably break some repeat
-			// attack order or something later
+			// 我会跳过刷屏的移动订单，待办：this.outer 以后大概会破坏某些重复
+			// 攻击订单之类的逻辑
 			return;
 		}
 		if (!queue && (!this.outer.acceptingOrders

@@ -32,11 +32,7 @@ import io.nayuki.flac.decode.FlacDecoder;
 import io.nayuki.flac.encode.BitOutputStream;
 
 
-/**
- * Represents precisely all the fields of a seek table metadata block. Mutable structure,
- * not thread-safe. Also has methods for parsing and serializing this structure to/from bytes.
- * All fields and objects can be modified freely when no method call is active.
- * @see FlacDecoder
+/** 精确表示 seek table 元数据块的全部字段。可变结构，非线程安全，也提供把该结构与字节相互解析、序列化的方法。无方法调用进行时可自由修改所有字段与对象。@see FlacDecoder
  */
 public final class SeekTable {
 	
@@ -86,7 +82,7 @@ public final class SeekTable {
 				p.frameSamples = in.readUnsignedShort();
 				points.add(p);
 			}
-			// Skip closing the in-memory streams
+			// 跳过关闭内存中的流
 		} catch (IOException e) {
 			throw new AssertionError(e);
 		}
@@ -109,7 +105,7 @@ public final class SeekTable {
 	 * @throws IllegalStateException if the current list of seek points is contains invalid data
 	 */
 	public void checkValues() {
-		// Check list and each point
+		// 检查列表及每个点
 		Objects.requireNonNull(points);
 		for (SeekPoint p : points) {
 			Objects.requireNonNull(p);
@@ -117,7 +113,7 @@ public final class SeekTable {
 				throw new IllegalStateException("Frame samples outside uint16 range");
 		}
 		
-		// Check ordering of points
+		// 检查各点的顺序
 		for (int i = 1; i < points.size(); i++) {
 			SeekPoint p = points.get(i);
 			if (p.sampleOffset != -1) {
@@ -143,19 +139,19 @@ public final class SeekTable {
 	 * seek points (> 932067) or {@link#checkValues()} fails
 	 */
 	public void write(boolean last, BitOutputStream out) throws IOException {
-		// Check arguments and state
+		// 检查参数与状态
 		Objects.requireNonNull(out);
 		Objects.requireNonNull(points);
 		if (points.size() > ((1 << 24) - 1) / 18)
 			throw new IllegalStateException("Too many seek points");
 		checkValues();
 		
-		// Write metadata block header
+		// 写入元数据块头部
 		out.writeInt(1, last ? 1 : 0);
 		out.writeInt(7, 3);
 		out.writeInt(24, points.size() * 18);
 		
-		// Write each seek point
+		// 写出每个 seek point
 		for (SeekPoint p : points) {
 			out.writeInt(32, (int)(p.sampleOffset >>> 32));
 			out.writeInt(32, (int)(p.sampleOffset >>>  0));
@@ -167,7 +163,7 @@ public final class SeekTable {
 	
 	
 	
-	/*---- Helper structure ----*/
+	/* ---- 辅助结构 ---- */
 	
 	/**
 	 * Represents a seek point entry in a seek table. Mutable structure, not thread-safe.

@@ -38,29 +38,29 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.UpgradeLevel;
 public class CUpgradeData {
 	private static final Logger LOGGER = LogManager.getLogger(CUpgradeData.class);
 
-	private static final String APPLIES_TO_ALL_UNITS = "global"; // replaced from 'glob'
-	private static final String CLASS = "class"; // replaced from 'gcls'
-	private static final String GOLD_BASE = "goldbase"; // replaced from 'gglb'
-	private static final String GOLD_INCREMENT = "goldmod"; // replaced from 'gglm'
-	private static final String LEVELS = "maxlevel"; // replaced from 'glvl'
-	private static final String LUMBER_BASE = "lumberbase"; // replaced from 'glmb'
-	private static final String LUMBER_INCREMENT = "lumbermod"; // replaced from 'glmm'
-	private static final String RACE = "race"; // replaced from 'grac'
-	private static final String TIME_BASE = "timebase"; // replaced from 'gtib'
-	private static final String TIME_INCREMENT = "timemod"; // replaced from 'gtim'
-	private static final String TRANSFER_WITH_UNIT_OWNERSHIP = "inherit"; // replaced from 'ginh'
-	private static final String REQUIREMENTS = "Requires"; // replaced from 'greq'
-	private static final String REQUIREMENTS_LEVELS = "Requiresamount"; // replaced from 'grqc'
-	private static final String NAME = "Name"; // replaced from 'gnam'
+	private static final String APPLIES_TO_ALL_UNITS = "global"; // 由 'glob' 替换而来
+	private static final String CLASS = "class"; // 由 'gcls' 替换而来
+	private static final String GOLD_BASE = "goldbase"; // 由 'gglb' 替换而来
+	private static final String GOLD_INCREMENT = "goldmod"; // 由 'gglm' 替换而来
+	private static final String LEVELS = "maxlevel"; // 由 'glvl' 替换而来
+	private static final String LUMBER_BASE = "lumberbase"; // 由 'glmb' 替换而来
+	private static final String LUMBER_INCREMENT = "lumbermod"; // 由 'glmm' 替换而来
+	private static final String RACE = "race"; // 由 'grac' 替换而来
+	private static final String TIME_BASE = "timebase"; // 由 'gtib' 替换而来
+	private static final String TIME_INCREMENT = "timemod"; // 由 'gtim' 替换而来
+	private static final String TRANSFER_WITH_UNIT_OWNERSHIP = "inherit"; // 由 'ginh' 替换而来
+	private static final String REQUIREMENTS = "Requires"; // 由 'greq' 替换而来
+	private static final String REQUIREMENTS_LEVELS = "Requiresamount"; // 由 'grqc' 替换而来
+	private static final String NAME = "Name"; // 由 'gnam' 替换而来
 
-	private static final String[] EFFECT = { "effect1", "effect2", // replaced from 'gef1'
-			"effect3", "effect4", }; // replaced from 'gef3'
-	private static final String[] EFFECT_BASE = { "base1", "base2", // replaced from 'gba1'
-			"base3", "base4", }; // replaced from 'gba3'
-	private static final String[] EFFECT_MOD = { "mod1", "mod2", // replaced from 'gmo1'
-			"mod3", "mod4", }; // replaced from 'gmo3'
-	private static final String[] EFFECT_CODE = { "code1", "code2", // replaced from 'gco1'
-			"code3", "code4", }; // replaced from 'gco3'
+	private static final String[] EFFECT = { "effect1", "effect2", // 由 'gef1' 替换而来
+			"effect3", "effect4", }; // 由 'gef3' 替换而来
+	private static final String[] EFFECT_BASE = { "base1", "base2", // 由 'gba1' 替换而来
+			"base3", "base4", }; // 由 'gba3' 替换而来
+	private static final String[] EFFECT_MOD = { "mod1", "mod2", // 由 'gmo1' 替换而来
+			"mod3", "mod4", }; // 由 'gmo3' 替换而来
+	private static final String[] EFFECT_CODE = { "code1", "code2", // 由 'gco1' 替换而来
+			"code3", "code4", }; // 由 'gco3' 替换而来
 
 	private final CGameplayConstants gameplayConstants;
 	private final ObjectData upgradeData;
@@ -92,13 +92,13 @@ public class CUpgradeData {
 				final String effectModMetaKey = EFFECT_MOD[i];
 				final String effectCodeMetaKey = EFFECT_CODE[i];
 
-				/* This effectId defines what type of benefit the upgrade will provide */
+				/* 该 effectId 定义升级提供何种收益 */
 				final String effectIdString = upgradeType.getFieldAsString(effectMetaKey, 0);
 				if (effectIdString.length() == 4) {
 					final War3ID effectId = War3ID.fromString(effectIdString);
-					// NOTE: maybe a string switch is not performant, if it's a problem maybe change
-					// it later but the syntax is pretty nice and the calculation is cached and only
-					// runs once per upgrade
+					// 注意：字符串 switch 也许性能不佳，若成为问题以后
+					// 再改，但写法挺漂亮，而且计算有缓存、每次升级
+					// 只跑一次
 										{
 						final Object _sw110 = effectId.toString();
 							if (("ratd".equals(_sw110))) {

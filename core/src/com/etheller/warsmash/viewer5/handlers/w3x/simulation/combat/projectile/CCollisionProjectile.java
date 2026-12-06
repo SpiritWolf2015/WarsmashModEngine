@@ -65,7 +65,7 @@ public class CCollisionProjectile extends CProjectile {
 
 	@Override
 	protected void onHitTarget(CSimulation game) {
-		// Not used
+		// 未使用
 	}
 
 	protected boolean canHitTarget(CSimulation game, CWidget target) {

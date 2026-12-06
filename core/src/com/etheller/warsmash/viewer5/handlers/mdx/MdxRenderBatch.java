@@ -29,12 +29,12 @@ public class MdxRenderBatch extends RenderBatch {
 		final int count = this.count;
 		final List<ModelInstance> instances = this.instances;
 
-		// Ensure there is enough memory for all of the instances data.
+		// 确保有足够内存存放全部实例数据。
 		buffer.reserve(count * 48);
 
 		final FloatBuffer floatView = buffer.floatView;
 
-		// "Copy" the instances into the buffer
+		// 把实例"复制"到缓冲区
 		for (int i = 0; i < count; i++) {
 			final ModelInstance instance = instances.get(i);
 			final Matrix4 worldMatrix = instance.worldMatrix;
@@ -54,7 +54,7 @@ public class MdxRenderBatch extends RenderBatch {
 			floatView.put(offset + 11, worldMatrix.val[Matrix4.M23]);
 		}
 
-		// Update the buffer.
+		// 更新缓冲区。
 		buffer.bindAndUpdate(count * 48);
 	}
 

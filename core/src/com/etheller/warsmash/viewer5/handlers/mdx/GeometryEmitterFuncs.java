@@ -24,19 +24,19 @@ import com.etheller.warsmash.viewer5.handlers.w3x.W3xSceneLightManager;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.IVec3;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxParticleEmitter2HeadOrTail;
 
-//The total storage that emitted objects can use.
-//This is enough to support all of the MDX geometry emitters.
-//The memory layout is the same as this C struct:
+// 已发射对象可使用的总存储量。
+// 这足以支持全部 MDX 几何发射器。
+// 其内存布局与下面这个 C 结构体相同：
 //
 //struct {
 //  float p0[3]
 //  float p1[3]
 //  float p2[3]
 //  float p3[3]
-//  float health
-//  byte color[4]
-//  byte tail
-//  byte leftRightTop[3]
+// float health 字段
+// byte color[4] 字段
+// byte tail 字段
+// byte leftRightTop[3] 字段
 //}
 //
 public class GeometryEmitterFuncs {
@@ -45,7 +45,7 @@ public class GeometryEmitterFuncs {
 	public static final int BYTES_PER_OBJECT = 60;
 	public static final int FLOATS_PER_OBJECT = BYTES_PER_OBJECT >> 2;
 
-	// Offsets into the emitted object structure
+	// 已发射对象结构中的偏移量
 	public static final int BYTE_OFFSET_P0 = 0;
 	public static final int BYTE_OFFSET_P1 = 12;
 	public static final int BYTE_OFFSET_P2 = 24;
@@ -55,7 +55,7 @@ public class GeometryEmitterFuncs {
 	public static final int BYTE_OFFSET_TAIL = 56;
 	public static final int BYTE_OFFSET_LEFT_RIGHT_TOP = 57;
 
-	// Offset aliases
+	// 偏移量别名
 	public static final int FLOAT_OFFSET_P0 = BYTE_OFFSET_P0 >> 2;
 	public static final int FLOAT_OFFSET_P1 = BYTE_OFFSET_P1 >> 2;
 	public static final int FLOAT_OFFSET_P2 = BYTE_OFFSET_P2 >> 2;
@@ -63,16 +63,16 @@ public class GeometryEmitterFuncs {
 	public static final int FLOAT_OFFSET_HEALTH = BYTE_OFFSET_HEALTH >> 2;
 	public static final int BYTE_OFFSET_TEAM_COLOR = BYTE_OFFSET_LEFT_RIGHT_TOP;
 
-	// Head or tail.
+	// 头或尾。
 	public static final int HEAD = 0;
 	public static final int TAIL = 1;
 
-	// Emitter types
+	// 发射器类型
 	public static final int EMITTER_PARTICLE2 = 0;
 	public static final int EMITTER_RIBBON = 1;
 	public static final int EMITTER_SPLAT = 2;
 	public static final int EMITTER_UBERSPLAT = 3;
-	public static final int EMITTER_SPN = 4; // added by Retera because reasons
+	public static final int EMITTER_SPN = 4; // Retera 出于某些原因添加
 
 	private static final Vector3 locationHeap = new Vector3();
 	private static final Vector3 startHeap = new Vector3();
@@ -104,8 +104,8 @@ public class GeometryEmitterFuncs {
 				Vector3 location = object.location;
 				final Vector3 scale = object.scale;
 
-				// If this is a model space emitter, the location is in local space, so convert
-				// it to world space.
+				// 若是模型空间发射器，位置处于局部空间，需转换为
+				// 世界空间。
 				if (modelSpace != 0) {
 					location = locationHeap.set(location).prj(emitter.node.worldMatrix);
 				}
@@ -150,8 +150,8 @@ public class GeometryEmitterFuncs {
 				start.y = end.y - (tailLength * velocity.y);
 				start.z = end.z - (tailLength * velocity.z);
 
-				// If this is a model space emitter, the start and end are in local space, so
-				// convert them to world space.
+				// 若是模型空间发射器，起点与终点处于局部空间，需
+				// 把它们转换为世界空间。
 				if (modelSpace != 0) {
 					start.prj(emitter.node.worldMatrix);
 					end = endHeap.set(end).prj(emitter.node.worldMatrix);
@@ -206,7 +206,7 @@ public class GeometryEmitterFuncs {
 
 		viewer.webGL.bindTexture(texture, 0);
 
-		// Choose between a default rectangle and a billboarded one
+		// 在默认矩形与广告牌矩形之间选择
 		if (emitterObject.xYQuad != 0) {
 			vectors = camera.vectors;
 		}
@@ -408,7 +408,7 @@ public class GeometryEmitterFuncs {
 		shader.setUniformf("u_lightCount", lightManager.getUnitLightCount());
 		shader.setUniformf("u_lightTextureHeight", unitLightsTexture.getHeight());
 
-		// 3 because the uniform is shared with UBR, which has 3 values.
+		// 3 因为该 uniform 与 UBR 共用，而 UBR 有 3 个值。
 		vectorTemp[0] = intervalTimes[0];
 		vectorTemp[1] = intervalTimes[1];
 		vectorTemp[2] = 0;

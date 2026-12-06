@@ -23,36 +23,36 @@ import com.etheller.warsmash.viewer5.handlers.w3x.UnitSoundset;
 public class RenderUnitTypeData extends RenderWidgetTypeData<RenderUnitType> {
 	private static final Logger LOGGER = LogManager.getLogger(RenderUnitTypeData.class);
 
-	private static final String UNIT_FILE = "file"; // replaced from 'umdl'
-	private static final String UNIT_PATHING = "pathTex"; // replaced from 'upat'
-	private static final String UNIT_SPECIAL = "Specialart"; // replaced from 'uspa'
-	private static final String UNIT_SHADOW = "unitShadow"; // replaced from 'ushu'
-	private static final String UNIT_SHADOW_X = "shadowX"; // replaced from 'ushx'
-	private static final String UNIT_SHADOW_Y = "shadowY"; // replaced from 'ushy'
-	private static final String UNIT_SHADOW_W = "shadowW"; // replaced from 'ushw'
-	private static final String UNIT_SHADOW_H = "shadowH"; // replaced from 'ushh'
-	private static final String BUILDING_SHADOW = "buildingShadow"; // replaced from 'ushb'
-	public static final String UNIT_SELECT_SCALE = "scale"; // replaced from 'ussc'
-	private static final String UNIT_SOUNDSET = "unitSound"; // replaced from 'usnd'
-	private static final String UBER_SPLAT = "uberSplat"; // replaced from 'uubs'
-	private static final String ELEVATION_SAMPLE_RADIUS = "elevRad"; // replaced from 'uerd'
-	private static final String MAX_PITCH = "maxPitch"; // replaced from 'umxp'
-	private static final String ALLOW_CUSTOM_TEAM_COLOR = "customTeamColor"; // replaced from 'utcc'
-	private static final String TEAM_COLOR = "teamColor"; // replaced from 'utco'
-	private static final String MAX_ROLL = "maxRoll"; // replaced from 'umxr'
-	private static final String ANIMATION_RUN_SPEED = "run"; // replaced from 'urun'
-	private static final String ANIMATION_WALK_SPEED = "walk"; // replaced from 'uwal'
-	private static final String MODEL_SCALE = "modelScale"; // replaced from 'usca'
-	private static final String RED = "red"; // replaced from 'uclr'
-	private static final String GREEN = "green"; // replaced from 'uclg'
-	private static final String BLUE = "blue"; // replaced from 'uclb'
-	private static final String MOVE_HEIGHT = "moveHeight"; // replaced from 'umvh'
-	private static final String ORIENTATION_INTERPOLATION = "orientInterp"; // replaced from 'uori'
-	public static final String ANIM_PROPS = "animProps"; // replaced from 'uani'
-	public static final String ATTACHMENT_ANIM_PROPS = "Attachmentanimprops"; // replaced from 'uaap'
-	private static final String BLEND_TIME = "blend"; // replaced from 'uble'
-	private static final String BUILD_SOUND_LABEL = "BuildingSoundLabel"; // replaced from 'ubsl'
-	private static final String UNIT_SELECT_HEIGHT = "selZ"; // replaced from 'uslz'
+	private static final String UNIT_FILE = "file"; // 由 'umdl' 替换而来
+	private static final String UNIT_PATHING = "pathTex"; // 由 'upat' 替换而来
+	private static final String UNIT_SPECIAL = "Specialart"; // 由 'uspa' 替换而来
+	private static final String UNIT_SHADOW = "unitShadow"; // 由 'ushu' 替换而来
+	private static final String UNIT_SHADOW_X = "shadowX"; // 由 'ushx' 替换而来
+	private static final String UNIT_SHADOW_Y = "shadowY"; // 由 'ushy' 替换而来
+	private static final String UNIT_SHADOW_W = "shadowW"; // 由 'ushw' 替换而来
+	private static final String UNIT_SHADOW_H = "shadowH"; // 由 'ushh' 替换而来
+	private static final String BUILDING_SHADOW = "buildingShadow"; // 由 'ushb' 替换而来
+	public static final String UNIT_SELECT_SCALE = "scale"; // 由 'ussc' 替换而来
+	private static final String UNIT_SOUNDSET = "unitSound"; // 由 'usnd' 替换而来
+	private static final String UBER_SPLAT = "uberSplat"; // 由 'uubs' 替换而来
+	private static final String ELEVATION_SAMPLE_RADIUS = "elevRad"; // 由 'uerd' 替换而来
+	private static final String MAX_PITCH = "maxPitch"; // 由 'umxp' 替换而来
+	private static final String ALLOW_CUSTOM_TEAM_COLOR = "customTeamColor"; // 由 'utcc' 替换而来
+	private static final String TEAM_COLOR = "teamColor"; // 由 'utco' 替换而来
+	private static final String MAX_ROLL = "maxRoll"; // 由 'umxr' 替换而来
+	private static final String ANIMATION_RUN_SPEED = "run"; // 由 'urun' 替换而来
+	private static final String ANIMATION_WALK_SPEED = "walk"; // 由 'uwal' 替换而来
+	private static final String MODEL_SCALE = "modelScale"; // 由 'usca' 替换而来
+	private static final String RED = "red"; // 由 'uclr' 替换而来
+	private static final String GREEN = "green"; // 由 'uclg' 替换而来
+	private static final String BLUE = "blue"; // 由 'uclb' 替换而来
+	private static final String MOVE_HEIGHT = "moveHeight"; // 由 'umvh' 替换而来
+	private static final String ORIENTATION_INTERPOLATION = "orientInterp"; // 由 'uori' 替换而来
+	public static final String ANIM_PROPS = "animProps"; // 由 'uani' 替换而来
+	public static final String ATTACHMENT_ANIM_PROPS = "Attachmentanimprops"; // 由 'uaap' 替换而来
+	private static final String BLEND_TIME = "blend"; // 由 'uble' 替换而来
+	private static final String BUILD_SOUND_LABEL = "BuildingSoundLabel"; // 由 'ubsl' 替换而来
+	private static final String UNIT_SELECT_HEIGHT = "selZ"; // 由 'uslz' 替换而来
 
 	private final DataTable unitAckSoundsTable;
 	private final DataTable uberSplatTable;

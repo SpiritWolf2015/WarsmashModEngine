@@ -277,7 +277,7 @@ private final JassNative934_GroupEnumUnitsInRectCounted outer;
 									public boolean call(final CUnit unit) {
 										if ((this.filter == null) || this.filter.evaluate(this.globalScope,
 												CommonTriggerExecutionScope.filterScope(this.triggerScope, unit))) {
-											// TODO the trigger scope for evaluation here might need to be a clean one?
+											// 待办：此处求值用的触发器作用域是否需要一个干净的作用域？
 											this.group.add(unit);
 											this.count++;
 											if (this.count >= countLimit) {

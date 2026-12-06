@@ -20,7 +20,7 @@ public class DynamicShadowManager {
 	private final Matrix4 depthBiasMVP = new Matrix4();
 
 	public boolean setup(final WebGL webGL) {
-		// The framebuffer, which regroups 0, 1, or more textures, and 0 or 1 depth
+		// 帧缓冲，汇集 0 到多张纹理以及 0 或 1 个深度
 		// buffer.
 		final GL30 gl = Gdx.gl30;
 		this.framebufferName = 0;
@@ -38,9 +38,9 @@ public class DynamicShadowManager {
 		Extensions.dynamicShadowExtension.glFramebufferTexture(GL30.GL_FRAMEBUFFER, GL30.GL_DEPTH_ATTACHMENT,
 				this.depthTexture, 0);
 
-		Extensions.dynamicShadowExtension.glDrawBuffer(GL30.GL_NONE); // No color buffer is drawn to.
+		Extensions.dynamicShadowExtension.glDrawBuffer(GL30.GL_NONE); // 不向颜色缓冲区绘制。
 
-		// Always check that our framebuffer is ok
+		// 始终检查帧缓冲是否正常
 		if (gl.glCheckFramebufferStatus(GL30.GL_FRAMEBUFFER) != GL30.GL_FRAMEBUFFER_COMPLETE) {
 			return false;
 		}
@@ -56,7 +56,7 @@ public class DynamicShadowManager {
 		final Vector3 lightInvDir = this.shadowVector;
 		lightInvDir.set(500f, 2000, 2000);
 
-		// Compute the MVP matrix from the light's point of view
+		// 从光源视角计算 MVP 矩阵
 		this.depthProjectionMatrix.setToOrtho(-10, 10, -10, 10, -10, 20);
 		this.depthViewMatrix.set(this.depthProjectionMatrix);
 		this.depthViewMatrix.setToLookAt(lightInvDir, Vector3.Zero, RenderMathUtils.VEC3_UNIT_Y);
@@ -93,7 +93,7 @@ public class DynamicShadowManager {
 		Extensions.dynamicShadowExtension.glFramebufferTexture(GL30.GL_FRAMEBUFFER, GL30.GL_DEPTH_ATTACHMENT,
 				this.depthTexture, 0);
 
-		Extensions.dynamicShadowExtension.glDrawBuffer(GL30.GL_NONE); // No color buffer is drawn to.
+		Extensions.dynamicShadowExtension.glDrawBuffer(GL30.GL_NONE); // 不向颜色缓冲区绘制。
 		Gdx.gl30.glViewport(0, 0, 1024, 1024);
 
 	}
@@ -102,7 +102,7 @@ public class DynamicShadowManager {
 		return this.depthBiasMVP;
 	}
 
-	// Don't forget to change viewport back
+	// 别忘了把视口改回来
 	public void endShadowMap() {
 		IS_SHADOW_MAPPING = false;
 		Gdx.gl30.glBindFramebuffer(GL30.GL_FRAMEBUFFER, 0);

@@ -271,7 +271,7 @@ public class JassNative935_GroupEnumUnitsInRect implements JassFunction {
 						if (rect != null) {
 							final TriggerBooleanExpression filter = nullable(arguments, 2,
 									ObjectJassValueVisitor.<TriggerBooleanExpression>getInstance());
-							// TODO: maybe change so that calling corpse function here as well is not needed
+							// 待办：也许改成此处不再需要调用尸体函数
 							outer.simulation.getWorldCollision().enumUnitsInRect(rect, new JassGroupEnumUnitFilter(group, filter, globalScope, triggerScope));
 						}
 						return null;

@@ -83,10 +83,10 @@ public class DataTable implements ObjectData {
 			return;
 		}
 		final BufferedReader reader = new BufferedReader(new InputStreamReader(txt, "utf-8"));
-		// BOM marker will only appear on the very beginning
+		// BOM 标记只会出现在最开头
 		reader.mark(4);
 		if ('\ufeff' != reader.read()) {
-			reader.reset(); // not the BOM marker
+			reader.reset(); // 不是 BOM 标记
 		}
 
 		String input = "";
@@ -126,14 +126,14 @@ public class DataTable implements ObjectData {
 					final boolean isSlash = c == '/';
 					if (isSlash && wasSlash && !withinQuotedString) {
 						builder.setLength(builder.length() - 1);
-						break; // comment starts here
+						break; // 注释从这里开始
 					}
 					if (c == '\"') {
 						withinQuotedString = !withinQuotedString;
 					}
 					else if (!withinQuotedString && (c == ',')) {
 						values.add(builder.toString().trim());
-						builder.setLength(0); // empty buffer
+						builder.setLength(0); // 空缓冲区
 					}
 					else {
 						builder.append(c);

@@ -268,7 +268,7 @@ public class JassNative69_ConvertRace implements JassFunction {
 					final int i = arguments.get(0).visit(IntegerJassValueVisitor.getInstance());
 					CRace race = WarsmashConstants.RACE_MANAGER.getRace(i);
 					if (race == null) {
-						race = new CRace(i); // Give them a placeholder!
+						race = new CRace(i); // 给它们一个占位值！
 					}
 					return new HandleJassValue(raceType, race);
 

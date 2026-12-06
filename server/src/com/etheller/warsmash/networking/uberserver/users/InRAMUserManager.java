@@ -49,7 +49,7 @@ public class InRAMUserManager implements UserManager {
 			}
 		}
 		final String passwordHash = this.passwordAuthentication.hash(password);
-		// TODO fix if users are given a way to delete accounts, can't do size+1
+		// 待办：若给用户提供删除账号的方式，就要修，不能用 size+1
 		final int userId = this.users.size() + 1;
 		final UserImpl user = new UserImpl(username, passwordHash, userId,
 				this.passwordAuthentication.hash(Integer.toHexString(userId + 0xFFFFFF00).toCharArray()), this);

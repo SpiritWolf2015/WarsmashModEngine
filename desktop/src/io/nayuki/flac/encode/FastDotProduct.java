@@ -24,38 +24,34 @@ package io.nayuki.flac.encode;
 import java.util.Objects;
 
 
-/* 
- * Speeds up computations of a signal vector's autocorrelation by avoiding redundant
- * arithmetic operations. Acts as a helper class for LinearPredictiveEncoder.
- * Objects of this class are intended to be immutable, but can't enforce it because
- * they store a reference to a caller-controlled array without making a private copy.
+/* 通过避免冗余算术运算来加速信号向量自相关的计算，作为 LinearPredictiveEncoder 的辅助类。此类对象本意不可变，但因保存了调用方控制数组的引用而未做私有拷贝，无法强制保证。
  */
 final class FastDotProduct {
 	
 	/*---- Fields ----*/
 	
-	// Not null, and precomputed.length <= data.length.
+	// 非 null，且 precomputed.length 不超过 data.length。
 	private long[] data;
 	
 	// precomputed[i] = dotProduct(0, i, data.length - i). In other words, it is the sum
-	// the of products of all unordered pairs of elements whose indices differ by i.
+	// 下标相差 i 的所有无序元素对的乘积之和。
 	private double[] precomputed;
 	
 	
 	
 	/*---- Constructors ----*/
 	
-	// Constructs a fast dot product calculator over the given array, with the given maximum difference in indexes.
-	// This pre-calculates some dot products and caches them so that future queries can be answered faster.
-	// To avoid the cost of copying the entire vector, a reference to the array is saved into this object.
+	// 在给定数组上以给定的最大下标差构造快速点积计算器。
+	// 这会预计算一些点积并缓存，使后续查询能更快得到答案。
+	// 为避免复制整个向量的开销，本对象保存了数组的引用。
 	// The values from data array are still needed when dotProduct() is called, thus no other code is allowed to modify the values.
 	public FastDotProduct(long[] data, int maxDelta) {
-		// Check arguments
+		// 检查参数
 		this.data = Objects.requireNonNull(data);
 		if (maxDelta < 0 || maxDelta >= data.length)
 			throw new IllegalArgumentException();
 		
-		// Precompute some dot products
+		// 预计算一些点积
 		precomputed = new double[maxDelta + 1];
 		for (int i = 0; i < precomputed.length; i++) {
 			double sum = 0;
@@ -69,15 +65,15 @@ final class FastDotProduct {
 	
 	/*---- Methods ----*/
 	
-	// Returns the dot product of data[off0 : off0 + len] with data[off1 : off1 + len],
-	// i.e. data[off0]*data[off1] + data[off0+1]*data[off1+1] + ... + data[off0+len-1]*data[off1+len-1],
-	// with potential rounding error. Note that all the endpoints must lie within the bounds
+	// 返回 data[off0 : off0 + len] 与 data[off1 : off1 + len] 的点积，
+	// 即 data[off0]*data[off1] + data[off0+1]*data[off1+1] + ... + data[off0+len-1]*data[off1+len-1]，
+	// 可能有舍入误差。注意所有端点都必须落在边界内
 	// of the data array. Also, this method requires abs(off0 - off1) <= maxDelta.
 	public double dotProduct(int off0, int off1, int len) {
-		if (off0 > off1)  // Symmetric case
+		if (off0 > off1)  // 对称情形
 			return dotProduct(off1, off0, len);
 		
-		// Check arguments
+		// 检查参数
 		if (off0 < 0 || off1 < 0 || len < 0 || data.length - len < off1)
 			throw new IndexOutOfBoundsException();
 		assert off0 <= off1;
@@ -85,7 +81,7 @@ final class FastDotProduct {
 		if (delta > precomputed.length)
 			throw new IllegalArgumentException();
 		
-		// Add up a small number of products to remove from the precomputed sum
+		// 累加少量要从预计算和中减去的乘积
 		double removal = 0;
 		for (int i = 0; i < off0; i++)
 			removal += (double)data[i] * data[i + delta];

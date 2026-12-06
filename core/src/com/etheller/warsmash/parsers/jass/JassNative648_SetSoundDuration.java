@@ -265,7 +265,7 @@ public class JassNative648_SetSoundDuration implements JassFunction {
 
 						final CSoundFilename sound = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						final int duration = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						// TODO NYI
+						// 待办：尚未实现
 						return null;
 
 	}

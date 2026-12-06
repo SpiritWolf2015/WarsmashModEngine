@@ -156,7 +156,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 		catch (final IOException e) {
 			throw new RuntimeException(e);
 		}
-		// TODO eliminate duplicate read of skin TXT!!
+		// 待办：消除 skin TXT 的重复读取！！
 		if (dataSource.has("war3mapSkin.txt")) {
 			try (InputStream miscDataTxtStream = dataSource.getResourceAsStream("war3mapSkin.txt")) {
 				skinsTable.readTXT(miscDataTxtStream, true);
@@ -192,7 +192,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 		catch (final IOException e) {
 			throw new RuntimeException(e);
 		}
-		// TODO eliminate duplicate read of skin TXT!!
+		// 待办：消除 skin TXT 的重复读取！！
 		if (dataSource.has("war3mapSkin.txt")) {
 			try (InputStream miscDataTxtStream = dataSource.getResourceAsStream("war3mapSkin.txt")) {
 				skinsTable.readTXT(miscDataTxtStream, true);
@@ -386,8 +386,8 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 
 								if ("SIMPLEFRAME".equals(frameDefinition.getFrameType())) {
 									final SimpleFrame simpleFrame = new SimpleFrame(frameDefinition.getName(), parent);
-									// TODO: we should not need to put ourselves in this map 2x, but we do
-									// since there are nested inflate calls happening before the general case
+									// 待办：本不该把自身重复放入该映射两次，但目前确实如此
+									// 因为通用分支之前已发生嵌套的 inflate 调用
 									// mapping
 									this.nameToFrame.put(frameDefinition.getName(), simpleFrame);
 									for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
@@ -429,8 +429,8 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 								}
 								else if ("FRAME".equals(frameDefinition.getFrameType())) {
 									final SimpleFrame simpleFrame = new SimpleFrame(frameDefinition.getName(), parent);
-									// TODO: we should not need to put ourselves in this map 2x, but we do
-									// since there are nested inflate calls happening before the general case
+									// 待办：本不该把自身重复放入该映射两次，但目前确实如此
+									// 因为通用分支之前已发生嵌套的 inflate 调用
 									// mapping
 									this.nameToFrame.put(frameDefinition.getName(), simpleFrame);
 									for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
@@ -446,32 +446,32 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 									final Float textLength = frameDefinition.getFloat("TextLength");new GameUIInflatePart1(this, frameDefinition, parentDefinitionIfAvailable, viewport2, parent, frameFont, inflatedFrame).run();
 								}
 								else if ("GLUETEXTBUTTON".equals(frameDefinition.getFrameType())) {
-									// ButtonText & ControlBackdrop
+									// ButtonText 与 ControlBackdrop
 									final GlueTextButtonFrame glueButtonFrame = new GlueTextButtonFrame(frameDefinition.getName(), parent);new GameUIInflatePart8(this, glueButtonFrame, frameDefinition, inDecorateFileNames, inflatedFrame).run();
 								}
 								else if ("POPUPMENU".equals(frameDefinition.getFrameType())) {
-									// ButtonText & ControlBackdrop
+									// ButtonText 与 ControlBackdrop
 									final PopupMenuFrame glueButtonFrame = new PopupMenuFrame(frameDefinition.getName(), parent);new GameUIInflatePart3(this, inDecorateFileNames, frameDefinition, glueButtonFrame).run();
 								}
 								else if ("SIMPLEBUTTON".equals(frameDefinition.getFrameType())) {
-									// ButtonText & ControlBackdrop
+									// ButtonText 与 ControlBackdrop
 									final SimpleButtonFrame simpleButtonFrame = new SimpleButtonFrame(frameDefinition.getName(), parent);new GameUIInflatePart2(this, frameDefinition, inflatedFrame, viewport2, inDecorateFileNames, simpleButtonFrame).run();
 								}
 								else if ("GLUEBUTTON".equals(frameDefinition.getFrameType())) {
-									// ButtonText & ControlBackdrop
+									// ButtonText 与 ControlBackdrop
 									final GlueButtonFrame glueButtonFrame = new GlueButtonFrame(frameDefinition.getName(), parent);new GameUIInflatePart11(this, inDecorateFileNames, frameDefinition, glueButtonFrame, inflatedFrame).run();
 								}
 								else if ("BUTTON".equals(frameDefinition.getFrameType())) {
-									// ButtonText & ControlBackdrop
+									// ButtonText 与 ControlBackdrop
 									final GlueButtonFrame glueButtonFrame = new GlueButtonFrame(frameDefinition.getName(), parent);new GameUIInflatePart14(this, glueButtonFrame, frameDefinition, inDecorateFileNames).run();
 								}
 								else if ("CHECKBOX".equals(frameDefinition.getFrameType())
 										|| "GLUECHECKBOX".equals(frameDefinition.getFrameType())) {
-									// ButtonText & ControlBackdrop
+									// ButtonText 与 ControlBackdrop
 									final CheckBoxFrame glueButtonFrame = new CheckBoxFrame(frameDefinition.getName(), parent);new GameUIInflatePart10(this, glueButtonFrame, inflatedFrame, inDecorateFileNames, frameDefinition).run();
 								}
 								else if ("TEXTBUTTON".equals(frameDefinition.getFrameType())) {
-									// ButtonText & ControlBackdrop
+									// ButtonText 与 ControlBackdrop
 									final TextButtonFrame glueButtonFrame = new TextButtonFrame(frameDefinition.getName(), parent);new GameUIInflatePart9(this, glueButtonFrame, frameDefinition, inflatedFrame, inDecorateFileNames).run();
 								}
 								else if ("EDITBOX".equals(frameDefinition.getFrameType())) {
@@ -482,8 +482,8 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 								}
 								else if ("CONTROL".equals(frameDefinition.getFrameType())) {
 									final ControlFrame controlFrame = new ControlFrame(frameDefinition.getName(), parent);
-									// TODO: we should not need to put ourselves in this map 2x, but we do
-									// since there are nested inflate calls happening before the general case
+									// 待办：本不该把自身重复放入该映射两次，但目前确实如此
+									// 因为通用分支之前已发生嵌套的 inflate 调用
 									// mapping
 									this.nameToFrame.put(frameDefinition.getName(), controlFrame);
 									final String controlBackdropKey = frameDefinition.getString("ControlBackdrop");
@@ -498,16 +498,16 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 									inflatedFrame = controlFrame;
 								}
 								else if ("LISTBOX".equals(frameDefinition.getFrameType())) {
-									// TODO advanced components here
+									// 待办：此处补充高级组件
 									final ListBoxFrame controlFrame = new ListBoxFrame(frameDefinition.getName(), parent, viewport2,
 											this.dataSource);new GameUIInflatePart17(this, inDecorateFileNames, frameDefinition, viewport2, inflatedFrame, controlFrame).run();
 								}
 								else if ("TEXTAREA".equals(frameDefinition.getFrameType())) {
-									// TODO advanced components here
+									// 待办：此处补充高级组件
 									final TextAreaFrame controlFrame = new TextAreaFrame(frameDefinition.getName(), parent, viewport2);new GameUIInflatePart5(this, parentDefinitionIfAvailable, viewport2, controlFrame, frameDefinition, frameFont).run();
 								}
 								else if ("MENU".equals(frameDefinition.getFrameType())) {
-									// TODO advanced components here
+									// 待办：此处补充高级组件
 									final MenuFrame controlFrame = new MenuFrame(frameDefinition.getName(), parent);new GameUIInflatePart4(this, frameFont, parentDefinitionIfAvailable, viewport2, frameDefinition, controlFrame, inflatedFrame, inDecorateFileNames).run();
 								}
 								else if ("HIGHLIGHT".equals(frameDefinition.getFrameType())) {
@@ -581,7 +581,7 @@ if (_s45e.s45Broken) { break; }
 			Float width = frameDefinition.getFloat("Width");new GameUIInflatePart13(this, frameFont, PIN_FAIL_IS_FATAL, frameDefinition, LOGGER, viewport2, width, inflatedFrame).run();
 		}
 		else {
-			// TODO in production throw some kind of exception here
+			// 待办：生产环境此处应抛出某种异常
 		}
 		checkInternalMappingSize();
 		return inflatedFrame;
@@ -601,8 +601,8 @@ if (_s45e.s45Broken) { break; }
 
 	public UIFrame createFrameByType(final String typeName, final String name, final UIFrame owner,
 			final String inherits, final int createContext) {
-		// TODO idk what inherits is doing yet, and I didn't implement createContext yet
-		// even though it looked like just mapping/indexing on int
+		// 待办：还没搞清楚 inherits 在做什么，也没实现 createContext
+		// 尽管看起来只是基于整型的映射或索引
 		final FrameDefinition baseTemplateDef = this.templates.getFrame(name);
 		final FrameDefinition frameDefinition = new FrameDefinition(FrameClass.Frame, typeName, name);
 		if (baseTemplateDef != null) {
@@ -739,7 +739,7 @@ if (_s45e.s45Broken) { break; }
 	}
 
 	public FocusableFrame getNextFocusFrame() {
-		// TODO to support tabbing thru menus and stuff, we will have to implement this
+		// 待办：要支持在菜单等处用 Tab 切换，就得实现这个
 		return null;
 	}
 

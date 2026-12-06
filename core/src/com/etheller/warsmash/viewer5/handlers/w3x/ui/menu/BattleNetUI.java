@@ -102,7 +102,7 @@ public class BattleNetUI {
 	private final GlueButtonFrame tournamentButton;
 	private final GlueButtonFrame ladderButton;
 	private final GlueButtonFrame profileButton;
-	// welcome panel:
+	// 欢迎面板：
 	private final UIFrame welcomePanel;
 	private final StringFrame welcomeNewItemCount;
 	private final SimpleFrame welcomeNewsBoxContainer;
@@ -164,7 +164,7 @@ public class BattleNetUI {
 		this.uiScene = uiScene;
 		this.dataSource = dataSource;
 		this.actionListener = actionListener;
-		// Create BattleNet frames
+		// 创建战网帧
 		this.battleNetMainFrame = rootFrame.createFrame("BattleNetMainFrame", rootFrame, 0, 0);
 		this.battleNetMainFrame.setVisible(false);
 		this.battleNetDoors = (SpriteFrame) rootFrame.getFrameByName("BattleNetMainBackground", 0);
@@ -180,7 +180,7 @@ public class BattleNetUI {
 
 		// *******************************************
 		// *
-		// * Terms Of Service Panel
+		// 服务条款面板
 		// *
 		// ******
 
@@ -205,7 +205,7 @@ public class BattleNetUI {
 
 		// *******************************************
 		// *
-		// * Main Login Panel
+		// 主登录面板
 		// *
 		// ******
 
@@ -237,7 +237,7 @@ public class BattleNetUI {
 		this.battleNetChatPanel.setVisible(false);
 
 		// ********************************
-		// * The chat panel
+		// 聊天面板
 		// ********************************
 		this.adFrame = (BackdropFrame) rootFrame.getFrameByName("AdFrame", 0);
 		this.adFrame.setVisible(false);
@@ -277,7 +277,7 @@ public class BattleNetUI {
 				.getFrameByName("ChatQuitBattleNetButtonContainer", 0);
 
 		// ********************************
-		// * The channel panel
+		// 频道面板
 		// ********************************
 		this.channelPanel = rootFrame.getFrameByName("ChannelPanel", 0);
 		this.channelPanel.setVisible(false);
@@ -291,7 +291,7 @@ public class BattleNetUI {
 		this.channelPanelJoinChannelButton.setOnClick(onJoinChannelClick);
 
 		// ********************************
-		// * The welcome panel
+		// 欢迎面板
 		// ********************************
 		this.welcomePanel = rootFrame.getFrameByName("WelcomePanel", 0);
 		this.welcomePanel.setVisible(false);
@@ -307,7 +307,7 @@ public class BattleNetUI {
 				.getFrameByName("WelcomeQuitBattleNetButtonContainer", 0);
 
 		// ********************************
-		// * The quit button
+		// 退出按钮
 		// ********************************
 		this.quitBattleNetButton = (GlueButtonFrame) rootFrame.getFrameByName("QuitBattleNetButton", 0);
 		this.quitBattleNetButton.setOnClick(new BattleNetUIAnon909(this, actionListener));
@@ -324,7 +324,7 @@ public class BattleNetUI {
 
 		// *******************************************
 		// *
-		// * Battle Net Custom Join Panel
+		// 战网自定义加入面板
 		// *
 		// ******
 
@@ -357,7 +357,7 @@ public class BattleNetUI {
 
 		// *******************************************
 		// *
-		// * Battle Net Custom Create Panel
+		// 战网自定义创建面板
 		// *
 		// ******
 		this.battleNetCustomCreatePanel = rootFrame.createFrame("BattleNetCustomCreatePanel", rootFrame, 0, 0);
@@ -400,7 +400,7 @@ public class BattleNetUI {
 
 		// *******************************************
 		// *
-		// * Battle Net Custom Create Panel
+		// 战网自定义创建面板
 		// *
 		// ******
 		this.battleNetGameChatroom = rootFrame.createFrame("GameChatroom", rootFrame, 0, 0);
@@ -473,7 +473,7 @@ public class BattleNetUI {
 		this.welcomePanel.setVisible(true);
 		this.quitBattleNetButton.setVisible(true);
 		this.quitBattleNetButton.setParent(this.welcomeQuitBattleNetButtonContainer);
-		this.quitBattleNetButton.setWidth(0); // TODO set width/height 0 probably shouldnt be necessary
+		this.quitBattleNetButton.setWidth(0); // 待办：把宽高设为 0 大概并无必要
 		this.quitBattleNetButton.setHeight(0);
 		this.quitBattleNetButton.clearFramePointAssignments();
 		this.quitBattleNetButton.setSetAllPoints(true);
@@ -510,7 +510,7 @@ public class BattleNetUI {
 		this.chatPanel.setVisible(true);
 		this.quitBattleNetButton.setVisible(true);
 		this.quitBattleNetButton.setParent(this.chatQuitBattleNetButtonContainer);
-		this.quitBattleNetButton.setWidth(0); // TODO set width/height 0 probably shouldnt be necessary
+		this.quitBattleNetButton.setWidth(0); // 待办：把宽高设为 0 大概并无必要
 		this.quitBattleNetButton.setHeight(0);
 		this.quitBattleNetButton.clearFramePointAssignments();
 		this.quitBattleNetButton.setSetAllPoints(true);

@@ -36,7 +36,7 @@ public final class ExternStringMsgTargetCheckReceiver<TARGET_TYPE> implements Ab
 
     @Override
     public void orderIdNotAccepted() {
-        this.externStringKey = ""; // no meaningful error
+        this.externStringKey = ""; // 无有意义的错误
     }
 
     @Override

@@ -5,17 +5,7 @@ import java.util.EnumSet;
 import com.etheller.interpreter.ast.util.CExtensibleHandleAbstract;
 import com.etheller.interpreter.ast.util.CHandle;
 
-/**
- * This describes an enum set to the jass universe, so that it has a handle ID
- * and the extensible property. It's pretty stupid and bad for performance that
- * this will end up allocating a "JassStructValue" who points to a "parent" that
- * is a "HandleJassValue" that combines a type and a value, whose value is an
- * "EnumSetHandle", who then actually has a member "enumSet" which the Java
- * implementation. It shows we have created too much superfluous garbage in the
- * hopes of added language features. Maybe later someone will clean this up.
- *
- * @param <E>
- */
+/** 这描述了一个暴露给 jass 世界的枚举集合，使其具备句柄 ID 与可扩展属性。性能上很糟：它会分配一个 "JassStructValue"，指向 "parent" 即 "HandleJassValue"，后者把类型与值组合起来，其值又是 "EnumSetHandle"，再往下才真正持有 Java 实现中的成员 "enumSet"。可见为了附加语言特性我们制造了太多多余垃圾，也许以后有人会清理。@param <E> 为枚举类型 */
 public class EnumSetHandle<E extends Enum<E>> extends CExtensibleHandleAbstract implements CHandle {
 	private final int handleId;
 	private final EnumSet<E> enumSet;

@@ -365,27 +365,27 @@ this.outer = outer;
 
 		@Override
 		public Void accept(final GenericNoIconAbility ability) {
-			// this should probably never happen
+			// 这种情况应当永远不会发生
 			handleTargetCursor(ability);
 			return null;
 		}
 
 		@Override
 		public Void accept(final CBuff ability) {
-			// this should probably never happen
+			// 这种情况应当永远不会发生
 			return null;
 		}
 
 		@Override
 		public Void accept(final CAbilityReturnResources ability) {
-			// this should probably never happen
+			// 这种情况应当永远不会发生
 			handleTargetCursor(ability);
 			return null;
 		}
 
 		@Override
 		public Void accept(final CAbilityNeutralBuilding ability) {
-			// this should probably never happen
+			// 这种情况应当永远不会发生
 			handleTargetCursor(ability);
 			return null;
 		}
@@ -410,7 +410,7 @@ this.outer = outer;
 
 		@Override
 		public Void accept(final CAbilityJass ability) {
-			// TODO getting icon from type is currently inefficient
+			// 待办：目前从类型取图标效率不高
 			final COrderButton orderCommandCardIcon = ability.getOrderCommandCardIcon(
 					this.outer.war3MapViewer.simulation, this.outer.selectedUnit.getSimulationUnit(),
 					this.outer.activeCommandOrderId);
@@ -581,8 +581,8 @@ this.outer = outer;
 		private void handlePlacementCursor(final CAbility ability, final float radius) {
 			final War3MapViewer viewer = this.outer.war3MapViewer;
 			viewer.getClickLocation(this.outer.clickLocationTemp, this.baseMouseX, Gdx.graphics.getHeight() - this.baseMouseY,
-					false, true); // TODO change this to true once the placement cursor can draw over water, which
-			// it should upgrade to do probs
+					false, true); // 待办：等摆放光标能在水面上绘制后把此项改为 true，
+			// 它大概应该升级支持这一点
 			if (this.outer.placementCursor == null) {
 				this.outer.placementCursor = viewer.terrain.addUberSplat(
 						this.outer.rootFrame.getSkinField("PlacementCursor"), this.outer.clickLocationTemp.x,

@@ -68,10 +68,10 @@ public class LightInstance implements UpdatableObject, SceneLightInstance {
 
 				}
 		}
-		// I use some padding to make the memory structure of the light be a 4x4 float
-		// grid, when somebody who actually has experience with this stuff comes along
-		// to change this to something smart, maybe they'll remove the padding if it's
-		// not necessary. I'm basing how I implement this on how Ghostwolf did
+		// 用一些填充使光照的内存结构成为 4x4 浮点矩阵
+		// 等熟悉这块的人来了再处理网格
+		// 把它改成更聪明的处理，也许在填充不再必要时
+		// 会移除填充。我实现这里时参考了 Ghostwolf 的做法
 		// BoneTexture
 		floatBuffer.put(offset + 3, this.instance.worldLocation.z);
 		floatBuffer.put(offset + 4, this.light.getType().ordinal());

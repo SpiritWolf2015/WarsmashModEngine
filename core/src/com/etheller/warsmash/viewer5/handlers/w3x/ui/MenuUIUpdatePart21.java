@@ -155,7 +155,7 @@ public class MenuUIUpdatePart21 {
 					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN")))) {
 
 										this.outer.menuScreen.unAlternateModelBackToNormal();new MenuUIUpdatePart18(this.outer).run();
-										// no break
+										// 不中断
 
 					}
 					if (((((Enum<?>) _sw121).name().equals("GOING_TO_MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("MAIN_MENU"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN"))) || ((((Enum<?>) _sw121).name().equals("GOING_TO_BATTLE_NET_LOGIN_PART2"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET_FROM_LOGGED_IN"))) || ((((Enum<?>) _sw121).name().equals("LEAVING_BATTLE_NET")))) {
@@ -351,8 +351,8 @@ if (_s45e.s45Broken) { this.s45Broken = true; return; }
 										this.outer.profilePanel.setVisible(true);
 										this.outer.setSinglePlayerButtonsEnabled(true);
 										this.outer.glueSpriteLayerTopLeft.setSequence("RealmSelection Stand");
-										// TODO the below should probably be some generic focusing thing when we enter a
-										// new view?
+										// 待办：下面大概该做成进入
+										// 新视图时通用的聚焦处理？
 										if ((this.outer.newProfileEditBox != null) && this.outer.newProfileEditBox.isFocusable()) {
 											this.outer.setFocusFrame(this.outer.newProfileEditBox);
 										}

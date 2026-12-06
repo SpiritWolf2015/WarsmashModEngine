@@ -329,7 +329,7 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 			setupCreatedUnit(createdUnit);
 			if (createdUnit.getCollisionRectangle() == null) {
 				this.worldCollision.addUnit(createdUnit);
-			} // else the unit was probably injected into collision before default behaviors
+			} // 否则该单位大概在默认行为之前就被注入了碰撞系统
 			createdUnit.performDefaultBehavior(this);
 			if (createdUnit.isHero()) {
 				heroCreateEvent(createdUnit);
@@ -353,7 +353,7 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 				player.setFoodCap(player.getFoodCap() + newUnitType.getFoodMade());
 			}
 			player.addTechtreeUnlocked(this, typeId);
-			// nudge unit
+			// 推开单位
 			newUnit.setPointAndCheckUnstuck(x, y, this);
 			if (!newUnit.isBuilding()) {
 				newUnit.getUnitAnimationListener().playAnimation(false, PrimaryTag.BIRTH, SequenceUtils.EMPTY, 1.0f,
@@ -818,8 +818,8 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 	}
 
 	public void unitsLoaded() {
-		// called on startup after the system loads the map's units layer, but not any
-		// custom scripts yet
+		// 在系统加载地图单位层之后、但尚未加载任何
+		// 自定义脚本时于启动时调用
 		finishAddingNewUnits();
 		for (final CUnit unit : this.units) {
 			final CPlayer player = this.players.get(unit.getPlayerIndex());
@@ -1010,7 +1010,7 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 
 	public void removeItem(final CItem cItem) {
 		cItem.forceDropIfHeld(this);
-		cItem.setHidden(true); // TODO fix
+		cItem.setHidden(true); // 待办：修正
 		cItem.setLife(this, 0);
 	}
 

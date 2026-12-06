@@ -265,7 +265,7 @@ public class JassNative646_SetSoundVolume implements JassFunction {
 
 						final CSoundFilename sound = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						final int volume = arguments.get(1).visit(IntegerJassValueVisitor.getInstance());
-						// TODO NYI
+						// 待办：尚未实现
 						return null;
 
 	}

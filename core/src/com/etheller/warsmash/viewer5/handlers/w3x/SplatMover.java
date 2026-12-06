@@ -88,7 +88,7 @@ import com.etheller.warsmash.viewer5.ViewerTextureRenderable;
 			final GL30 gl = Gdx.gl30;
 			gl.glBindBuffer(GL30.GL_ARRAY_BUFFER, this.vertexBuffer);
 			if ((ix0 != this.ix0) || (iy0 != this.iy0) || (ix1 != this.ix1) || (iy1 != this.iy1)) {
-				// splat geometry has moved, difficult case
+				// splat 几何已移动，属于困难情形
 				final float newVerts = ((iy1 - iy0) + 1) * ((ix1 - ix0) + 1);
 				if (newVerts <= this.uvs.size()) {
 				}
@@ -151,7 +151,7 @@ import com.etheller.warsmash.viewer5.ViewerTextureRenderable;
 				this.iy1 = iy1;
 			}
 			else {
-				// splat will use same geometry, easy case, just update the UVs
+				// splat 使用相同几何，属于简单情形，只需更新 UV
 
 				int index = 0;
 				for (int iy = iy0; iy <= iy1; ++iy) {
@@ -178,8 +178,8 @@ import com.etheller.warsmash.viewer5.ViewerTextureRenderable;
 		}
 
 		public void hide() {
-			// does not remove the shadow, just makes it not show, so it would still be
-			// using GPU resources
+			// 不移除阴影，只是让它不显示，因此仍会
+			// 占用 GPU 资源
 			final GL30 gl = Gdx.gl30;
 			for (final float[] vertex : this.vertices) {
 				for (int i = 0; i < vertex.length; i++) {
@@ -208,8 +208,8 @@ import com.etheller.warsmash.viewer5.ViewerTextureRenderable;
 		}
 
 		public void show(final float[] centerOffset) {
-			// It tries to only update if it is located at a new position... but here we are
-			// forcing it visible again by putting the position outside the map
+			// 它试图仅在位于新位置时才更新……但这里我们通过
+			// 把位置放到地图外来强制它重新可见
 			this.ix0 = this.ix1 = this.iy0 = this.iy1 = Integer.MIN_VALUE;
 			move(0, 0, centerOffset);
 			this.hidden = false;

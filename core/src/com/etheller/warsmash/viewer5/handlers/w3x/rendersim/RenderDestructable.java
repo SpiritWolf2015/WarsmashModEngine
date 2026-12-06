@@ -19,9 +19,9 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CWidget;
 
 public class RenderDestructable extends RenderDoodad implements RenderWidget {
-	private static final String TEX_FILE = "texFile"; // replaced from 'btxf'
-	private static final String TEX_ID = "texID"; // replaced from 'btxi'
-	private static final String SEL_CIRCLE_SIZE = "selcircsize"; // replaced from 'bgsc'
+	private static final String TEX_FILE = "texFile"; // 由 'btxf' 替换而来
+	private static final String TEX_ID = "texID"; // 由 'btxi' 替换而来
+	private static final String SEL_CIRCLE_SIZE = "selcircsize"; // 由 'bgsc' 替换而来
 
 	private final MdxModel portraitModel;
 	private float life;
@@ -92,7 +92,7 @@ public class RenderDestructable extends RenderDoodad implements RenderWidget {
 
 	@Override
 	public void updateAnimations(final War3MapViewer war3MapViewer) {
-		// TODO maybe move getAnimation behaviors to here and make this thing not a
+		// 待办：也许把 getAnimation 相关行为移到这里，让这个东西不再是
 		// doodad
 
 		final boolean dead = this.simulationDestructable.isDead();
@@ -115,7 +115,7 @@ public class RenderDestructable extends RenderDoodad implements RenderWidget {
 			if (this.dead) {
 				this.unitAnimationListenerImpl.playAnimation(true, PrimaryTag.BIRTH, SequenceUtils.EMPTY, 1.0f, true);
 				this.unitAnimationListenerImpl.queueAnimation(PrimaryTag.STAND, SequenceUtils.EMPTY, true);
-				// TODO add back shadow here
+				// 待办：在此补回阴影
 
 			}
 			else {
@@ -245,9 +245,9 @@ public class RenderDestructable extends RenderDoodad implements RenderWidget {
 		return false;
 	}
 
-	private static final String DOODAD_COLOR_RED = "colorR"; // replaced from 'bvcr'
-	private static final String DOODAD_COLOR_GREEN = "colorG"; // replaced from 'bvcg'
-	private static final String DOODAD_COLOR_BLUE = "colorB"; // replaced from 'bvcb'
+	private static final String DOODAD_COLOR_RED = "colorR"; // 由 'bvcr' 替换而来
+	private static final String DOODAD_COLOR_GREEN = "colorG"; // 由 'bvcg' 替换而来
+	private static final String DOODAD_COLOR_BLUE = "colorB"; // 由 'bvcb' 替换而来
 
 	@Override
 	public void applyColor(final GameObject row, final int doodadVariation, final ModelInstance instance) {

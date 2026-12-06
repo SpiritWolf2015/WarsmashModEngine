@@ -152,7 +152,7 @@ public class CAbilityHarvest extends AbstractGenericSingleIconActiveAbility {
 			if (target.canBeTargetedBy(game, unit, this.treeAttack.getTargetsAllowed(), receiver)) {
 				receiver.targetOk(target);
 			}
-			// else receiver called by "canBeTargetedBy"
+			// 否则由 "canBeTargetedBy" 调用接收器
 		}
 		else {
 			receiver.targetCheckFailed(CommandStringErrorKeys.MUST_TARGET_RESOURCES);

@@ -28,11 +28,7 @@ public final VirtualFileSystem outer;
 		private final PathNode node;
 		private final byte[][] pathFragments;
 
-		/**
-		 * Internal constructor for path results.
-		 *
-		 * @param node          Resolved node.
-		 * @param pathFragments Path of resolved node.
+		/** 路径结果的内部构造器。@param node 为解析出的节点，@param pathFragments 为解析出节点的路径。
 		 */
 		 VirtualFileSystemPathResult(final VirtualFileSystem outer, final PathNode node, final byte[][] pathFragments) {
 		this.outer = outer;
@@ -40,16 +36,7 @@ public final VirtualFileSystem outer;
 			this.pathFragments = pathFragments;
 		}
 
-		/**
-		 * Returns true if this file completely exists in this.outer.storage.
-		 * <p>
-		 * The virtual file system structure lists all files, even ones that may not be
-		 * in this.outer.storage. Only files that are in this.outer.storage can have their file buffer read.
-		 * <p>
-		 * If this result is not a file then it exists in this.outer.storage as it has no this.outer.storage
-		 * footprint.
-		 *
-		 * @return True if the file exists in this.outer.storage.
+		/** 若该文件完整存在于 this.outer.storage 中则返回 true。虚拟文件系统结构会列出所有文件，即便某些可能不在 this.outer.storage 中；只有在其中的文件才能读取其文件缓冲区。若此结果不是文件，则因无存储占用而视为存在。@return 返回文件是否存在于 this.outer.storage。
 		 */
 		public boolean existsInStorage() {
 			boolean exists = true;
@@ -66,12 +53,7 @@ public final VirtualFileSystem outer;
 			return exists;
 		}
 
-		/**
-		 * Get the size of the file in bytes.
-		 * <p>
-		 * If this result is not a file a value of 0 is returned.
-		 *
-		 * @return File size in bytes.
+		/** 取文件的字节大小。若此结果不是文件则返回 0。@return 返回以字节计的文件大小。
 		 */
 		public long getFileSize() {
 			long size = 0L;
@@ -100,18 +82,7 @@ public final VirtualFileSystem outer;
 			return node instanceof FileNode;
 		}
 
-		/**
-		 * Returns if this path result represents a TVFS file node used by this file
-		 * system.
-		 * <p>
-		 * Such nodes logically act as folders in the file path but also contain file
-		 * data used by this file system. Such behaviour may be incompatible with
-		 * standard file systems which do not support both a folder and file at the same
-		 * path.
-		 * <p>
-		 * Results that are not files cannot be a TVFS file.
-		 *
-		 * @return If this node is a TVFS file used by this file system.
+		/** 返回此路径结果是否表示本文件系统所用的 TVFS 文件节点。这类节点在文件路径上逻辑上充当文件夹，同时又含有本文件系统使用的文件数据；标准文件系统不支持同一路径既是文件夹又是文件，故可能不兼容。非文件的结果不可能是 TVFS 文件。@return 返回该节点是否为本文件系统使用的 TVFS 文件。
 		 */
 		public boolean isTVFS() {
 			if (!isFile()) {
@@ -123,17 +94,7 @@ public final VirtualFileSystem outer;
 			return this.outer.tvfsStorageReferences.containsKey(fileReference.getEncodingKey());
 		}
 
-		/**
-		 * Fully read this file into the specified destination buffer. If no buffer is
-		 * specified a new one will be allocated.
-		 * <p>
-		 * The specified buffer must have at least getFileSize bytes remaining.
-		 *
-		 * @param destBuffer Buffer to be written to.
-		 * @return Buffer that was written to.
-		 * @throws IOException      If an error occurs during reading.
-		 * @throws OutOfMemoryError If no buffer is specified and the file is too big
-		 *                          for a single buffer.
+		/** 把该文件完整读入指定目标缓冲区；未指定缓冲区时会新分配一个。指定缓冲区至少须剩余 getFileSize 字节。@param destBuffer 为待写入的缓冲区，@return 返回被写入的缓冲区，@throws IOException 表示读取出错，@throws OutOfMemoryError 表示未指定缓冲区且文件大到单个缓冲区装不下。
 		 */
 		public ByteBuffer readFile(ByteBuffer destBuffer) throws IOException {
 			if (!isFile()) {
@@ -165,7 +126,7 @@ public final VirtualFileSystem outer;
 				final long logicalOffset = fileReference.getOffset();
 
 				final BankStream bankStream = this.outer.storage.getBanks(fileReference.getEncodingKey());
-				// TODO test if compressed and logical sizes match stored sizes.
+				// 待办：测试压缩大小与逻辑大小是否与存储大小一致。
 
 				fileBuffer.limit((int) (logicalOffset + logicalSize));
 				fileBuffer.position((int) logicalOffset);

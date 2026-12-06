@@ -15,7 +15,7 @@ public class BeginFunctionInstruction implements JassInstruction {
 
 	@Override
 	public void run(final JassThread thread) {
-		// This is a tomb stone instruction giving us function info for later maybe
+		// 这是一条墓碑指令，也许日后可用来提供函数信息
 		if (thread.stackFrame == null) {
 			throw new IllegalStateException();
 		}

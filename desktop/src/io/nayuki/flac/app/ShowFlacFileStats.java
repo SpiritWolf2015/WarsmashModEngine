@@ -100,10 +100,10 @@ public final class ShowFlacFileStats {
 	private static final Logger LOGGER = LogManager.getLogger(ShowFlacFileStats.class);
 
 	
-	/*---- Main application function ----*/
+	/* ---- 主应用函数 ---- */
 	
 	public static void main(String[] args) throws IOException {
-		// Handle command line arguments
+		// 处理命令行参数
 		if (args.length != 1) {
 			LOGGER.error("Usage: java ShowFlacFileStats InFile.flac");
 			System.exit(1);
@@ -111,19 +111,19 @@ public final class ShowFlacFileStats {
 		}
 		File inFile = new File(args[0]);
 		
-		// Data structures to hold statistics
+		// 保存统计数据的数据结构
 		List<Integer> blockSizes = new ArrayList<>();
 		List<Integer> frameSizes = new ArrayList<>();
 		List<Integer> channelAssignments = new ArrayList<>();
 		
-		// Read input file
+		// 读取输入文件
 		StreamInfo streamInfo = null;
 		try (FlacLowLevelInput input = new SeekableFileFlacInput(inFile)) {
-			// Magic string "fLaC"
+			// 魔数字符串 "fLaC"
 			if (input.readUint(32) != 0x664C6143)
 				throw new DataFormatException("Invalid magic string");
 			
-			// Handle metadata blocks
+			// 处理元数据块
 			for (boolean last = false; !last; ) {
 				last = input.readUint(1) != 0;
 				int type = input.readUint(7);
@@ -134,7 +134,7 @@ public final class ShowFlacFileStats {
 					streamInfo = new StreamInfo(data);
 			}
 			
-			// Decode every frame
+			// 解码每一帧
 			FrameDecoder dec = new FrameDecoder(input, streamInfo.sampleDepth);
 			int[][] blockSamples = new int[8][65536];
 			while (true) {
@@ -147,7 +147,7 @@ public final class ShowFlacFileStats {
 			}
 		}
 		
-		// Build and print graphs
+		// 构建并打印图表
 		printBlockSizeHistogram(blockSizes);
 		printFrameSizeHistogram(frameSizes);
 		printCompressionRatioGraph(streamInfo, blockSizes, frameSizes);
@@ -157,7 +157,7 @@ public final class ShowFlacFileStats {
 	
 	
 	
-	/*---- Statistics-processing functions ----*/
+	/* ---- 统计处理函数 ---- */
 	
 	private static void printBlockSizeHistogram(List<Integer> blockSizes) {
 		Map<Integer,Integer> blockSizeCounts = new TreeMap<>();
@@ -261,7 +261,7 @@ public final class ShowFlacFileStats {
 	
 	
 	
-	/*---- Utility functions ----*/
+	/* ---- 工具函数 ---- */
 	
 	private static void printNormalizedBarGraph(String heading, List<String> labels, List<Double> values) {
 		Objects.requireNonNull(heading);
@@ -279,7 +279,7 @@ public final class ShowFlacFileStats {
 			maxLabelLen = Math.max(s.length(), maxLabelLen);
 		String spaces = new String(new char[maxLabelLen]).replace((char)0, ' ');
 		
-		double maxValue = 1;  // This avoids division by zero
+		double maxValue = 1;  // 这可避免除零
 		for (double val : values)
 			maxValue = Math.max(val, maxValue);
 		

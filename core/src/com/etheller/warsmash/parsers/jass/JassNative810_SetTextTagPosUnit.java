@@ -273,10 +273,10 @@ public class JassNative810_SetTextTagPosUnit implements JassFunction {
 							final float x = whichUnit.getX();
 							final float y = whichUnit.getY();
 							final float flyHeight = whichUnit.getFlyHeight();
-							// NOTE: lep jassdoc on github says that the below sum also adds max Z extent of
-							// whichUnit model, but according to their notes that value changes from
-							// bloodlust but not SetUnitScale, some crazy bugs, we are not reproducing those
-							// at the moment
+							// 注意：github 上的 lep jassdoc 说下面求和还会加上
+							// whichUnit 模型的最大 Z 范围，但据其说明该值会随
+							// 嗜血术变化而不随 SetUnitScale 变化，有些诡异的 bug，我们目前
+							// 不复现它们
 							final RenderUnit renderPeer = war3MapViewer.getRenderPeer(whichUnit);
 							final Bounds bounds = renderPeer.instance.getBounds();
 							float estimatedBoundsMaxZ = 0;

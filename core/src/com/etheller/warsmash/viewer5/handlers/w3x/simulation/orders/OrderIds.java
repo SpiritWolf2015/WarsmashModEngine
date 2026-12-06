@@ -19,10 +19,8 @@ import com.etheller.warsmash.util.WarsmashConstants;
  *
  */
 public class OrderIds {
-	;/**
-		 * This is an order with no target that opens up the build menu of a unit that
-		 * can build structures.
-		 */
+	;/* 无目标命令，打开可建造建筑的单位之建造菜单。
+	; */
 	;
 	public static final int buildmenu = 851994;
 	/**
@@ -31,83 +29,36 @@ public class OrderIds {
 	 * then but this id doesn't seem to work any more.
 	 */
 	public static final int cancel = 851976;
-	/**
-	 * An item targeted order that move the target item to a certain inventory slot
-	 * of the ordered hero.
-	 */
+	/** 把目标物品移动到被命令英雄指定物品栏格子的物品目标型订单。 */
 	public static final int itemdrag00 = WarsmashConstants.USE_NINE_ITEM_INVENTORY ? 85200200 : 852002;
-	/**
-	 * An item targeted order that move the target item to a certain inventory slot
-	 * of the ordered hero.
-	 */
+	/** 把目标物品移动到被命令英雄指定物品栏格子的物品目标型订单。 */
 	public static final int itemdrag01 = 852003;
-	/**
-	 * An item targeted order that move the target item to a certain inventory slot
-	 * of the ordered hero.
-	 */
+	/** 把目标物品移动到被命令英雄指定物品栏格子的物品目标型订单。 */
 	public static final int itemdrag02 = 852004;
-	/**
-	 * An item targeted order that move the target item to a certain inventory slot
-	 * of the ordered hero.
-	 */
+	/** 把目标物品移动到被命令英雄指定物品栏格子的物品目标型订单。 */
 	public static final int itemdrag03 = 852005;
-	/**
-	 * An item targeted order that move the target item to a certain inventory slot
-	 * of the ordered hero.
-	 */
+	/** 把目标物品移动到被命令英雄指定物品栏格子的物品目标型订单。 */
 	public static final int itemdrag04 = 852006;
-	/**
-	 * An item targeted order that move the target item to a certain inventory slot
-	 * of the ordered hero.
-	 */
+	/** 把目标物品移动到被命令英雄指定物品栏格子的物品目标型订单。 */
 	public static final int itemdrag05 = WarsmashConstants.USE_NINE_ITEM_INVENTORY ? 85200700 : 852007;
-	/**
-	 * An order that will make the ordered hero use the item in a certain inventory
-	 * slot. If it's an order with no target or object or point targeted depends on
-	 * the type of item.
-	 */
+	/** 让被命令英雄使用指定物品栏格子中物品的订单；无目标、对象目标或点目标取决于物品类型。 */
 	public static final int itemuse00 = WarsmashConstants.USE_NINE_ITEM_INVENTORY ? 85200800 : 852008;
-	/**
-	 * An order that will make the ordered hero use the item in a certain inventory
-	 * slot. If it's an order with no target or object or point targeted depends on
-	 * the type of item.
-	 */
+	/** 让被命令英雄使用指定物品栏格子中物品的订单；无目标、对象目标或点目标取决于物品类型。 */
 	public static final int itemuse01 = 852009;
-	/**
-	 * An order that will make the ordered hero use the item in a certain inventory
-	 * slot. If it's an order with no target or object or point targeted depends on
-	 * the type of item.
-	 */
+	/** 让被命令英雄使用指定物品栏格子中物品的订单；无目标、对象目标或点目标取决于物品类型。 */
 	public static final int itemuse02 = 852010;
-	/**
-	 * An order that will make the ordered hero use the item in a certain inventory
-	 * slot. If it's an order with no target or object or point targeted depends on
-	 * the type of item.
-	 */
+	/** 让被命令英雄使用指定物品栏格子中物品的订单；无目标、对象目标或点目标取决于物品类型。 */
 	public static final int itemuse03 = 852011;
-	/**
-	 * An order that will make the ordered hero use the item in a certain inventory
-	 * slot. If it's an order with no target or object or point targeted depends on
-	 * the type of item.
-	 */
+	/** 让被命令英雄使用指定物品栏格子中物品的订单；无目标、对象目标或点目标取决于物品类型。 */
 	public static final int itemuse04 = 852012;
-	/**
-	 * An order that will make the ordered hero use the item in a certain inventory
-	 * slot. If it's an order with no target or object or point targeted depends on
-	 * the type of item.
-	 */
+	/** 让被命令英雄使用指定物品栏格子中物品的订单；无目标、对象目标或点目标取决于物品类型。 */
 	public static final int itemuse05 = WarsmashConstants.USE_NINE_ITEM_INVENTORY ? 85201300 : 852013;
-	/**
-	 * Order for AIaa ability, which blizzard made for tome of attack, but never
-	 * used it. But it can actually change caster's base attack!
+	/** AIaa 技能所用命令，暴雪本为攻击之书而做却从未使用；但它确实能改变施法者的基础攻击！
 	 */
 	public static final int tomeOfAttack = 852259;
-	/** This is a point or object targeted order that is like a right click. */
+	/** 类似右键的点目标或对象目标命令。 */
 	public static final int smart = 851971;
-	/**
-	 * This is an order with no target that opens the skill menu of heroes. If it is
-	 * issued for a normal unit with triggers it will black out the command card for
-	 * this unit, the command card will revert to normal after reselecting the unit.
+	/** 无目标命令，打开英雄的技能菜单。若通过触发器对普通单位下达，会使该单位命令卡变黑，重新选中单位后命令卡恢复正常。
 	 */
 	public static final int skillmenu = 852000;
 	/**
@@ -475,7 +426,7 @@ public class OrderIds {
 	public static final int ritualdagger = 852674; //item ritual dagger (AIdg, AIg2) -- ritualdagger
 	public static final int unholyfrenzyaoe = 852675; //incite unholy frenzy (Auuf) -- unholyfrenzyaoe
 	
-	// Item Commands
+	// 物品命令
 	public static final int itemanimatedead = 852258; //item animate dead (AIan) -- 
 	public static final int itemfigurinesummon = 852261; //figurine summon (Aifs, AIfs) -- 
 	public static final int itemcommand = 852267; //item command (AIco) -- 
@@ -528,10 +479,10 @@ public class OrderIds {
 	public static final int itemmpmod = 852265; //mp mod (AImn) -- AImn not in the current abilitydata .slk
 	public static final int itemstrengthmod = 852266; //strength mod (AIsm) -- 
 	
-	// Passives with cooldowns:
+	// 带冷却的被动技能：
 	public static final int _exhume = 852537; //exhume (Aexh) -- 
 	
-	// Passive Order IDs
+	// 被动命令 ID
 	public static final int _poisonattack = 852016; //poison attack (Apoi) -- 
 	public static final int _gyrocopterbombs = 852061; //gyrocopter bombs (Agyb) -- 
 	public static final int _detectgyrocopter = 852062; //detect (gyrocopter) (Agyv) -- 
@@ -594,7 +545,7 @@ public class OrderIds {
 	public static final int _locustreturn = 852558; //locust return (Aloc) -- 
 	
 	
-	// Odd internals
+	// 古怪的内部实现
  	public static final int smartvariant = 851970; //smart variant () -- 
 	/**"targeting a friendly or neutral unit, it's like smart, moving to the target, following, highlighting patrol, triggering effects like moon well heal
 		targeting an enemy unit, it attacks the target
@@ -626,7 +577,7 @@ public class OrderIds {
 	public static final int _attacktargetpriority = 852677; //attack target priority (Aatp) -- Aatp: used for both activating and deactivating the ability
 	public static final int _spell = 852629; //spell (AAsp) -- 
 
-	// And unknowns
+	// 以及未知项
 	public static final int _unknown851979 = 851979; // () -- used by CUnit, maybe a signal
 	public static final int _unknown851982 = 851982; // () -- used, not sure for what, seems to be a signal
 	public static final int _unknown851989 = 851989; // () -- 
@@ -836,8 +787,7 @@ public class OrderIds {
 	public static final int _unknown852650 = 852650; // () -- 
 	public static final int _unknown852673 = 852673; // () -- related to human build maybe
 
-	/**
-	 *  Made up for warsmash, could benefit from getting more accurate
+	/** 为 Warsmash 自行编造，若能更精确会更好
 	 */
 	public static final int itemstatgain = 852214001;
 

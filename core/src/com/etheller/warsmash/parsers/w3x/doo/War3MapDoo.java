@@ -10,9 +10,7 @@ import com.etheller.warsmash.util.War3ID;
 import com.google.common.io.LittleEndianDataInputStream;
 import com.google.common.io.LittleEndianDataOutputStream;
 
-/**
- * war3map.doo - the doodad and destructible file.
- */
+/** war3map.doo —— 装饰物与可破坏物文件。 */
 public class War3MapDoo {
 	private static final War3ID MAGIC_NUMBER = War3ID.fromString("W3do");
 	private int version = 0;

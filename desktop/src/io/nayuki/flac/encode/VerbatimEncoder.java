@@ -24,14 +24,12 @@ package io.nayuki.flac.encode;
 import java.io.IOException;
 
 
-/* 
- * Under the verbatim coding mode, this provides size calculations on and bitstream encoding of audio sample data.
- * Note that the size depends on the data length, shift, and bit depth, but not on the data contents.
+/* 在逐字编码模式下，提供对音频采样数据的大小计算与比特流编码。注意大小取决于数据长度、移位和位深，而与数据内容无关。
  */
 final class VerbatimEncoder extends SubframeEncoder {
 	
-	// Computes the best way to encode the given values under the verbatim coding mode,
-	// returning an exact size plus a new encoder object associated with the input arguments.
+	// 计算在逐字编码模式下编码给定值的最佳方式，
+	// 返回精确大小以及一个与输入参数关联的新编码器对象。
 	public static SizeEstimate<SubframeEncoder> computeBest(long[] samples, int shift, int depth) {
 		VerbatimEncoder enc = new VerbatimEncoder(samples, shift, depth);
 		long size = 1 + 6 + 1 + shift + samples.length * depth;
@@ -39,13 +37,13 @@ final class VerbatimEncoder extends SubframeEncoder {
 	}
 	
 	
-	// Constructs a constant encoder for the given data, right shift, and sample depth.
+	// 按给定数据、右移位数与采样深度构造常量编码器。
 	public VerbatimEncoder(long[] samples, int shift, int depth) {
 		super(shift, depth);
 	}
 	
 	
-	// Encodes the given vector of audio sample data to the given bit output stream using
+	// 把给定的音频采样数据向量按指定方式编码到给定的位输出流
 	// the this encoding method (and the superclass fields sampleShift and sampleDepth).
 	// This requires the data array to have the same values (but not necessarily
 	// the same object reference) as the array that was passed to the constructor.

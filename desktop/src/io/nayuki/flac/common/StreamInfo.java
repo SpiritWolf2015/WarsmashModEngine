@@ -32,16 +32,11 @@ import io.nayuki.flac.decode.FlacLowLevelInput;
 import io.nayuki.flac.encode.BitOutputStream;
 
 
-/**
- * Represents precisely all the fields of a stream info metadata block. Mutable structure,
- * not thread-safe. Also has methods for parsing and serializing this structure to/from bytes.
- * All fields can be modified freely when no method call is active.
- * @see FrameInfo
- * @see FlacDecoder
+/** 精确表示流信息元数据块的全部字段。可变结构，非线程安全，也提供把该结构与字节相互解析、序列化的方法。无方法调用进行时可自由修改所有字段。@see FrameInfo，@see FlacDecoder
  */
 public final class StreamInfo {
 	
-	/*---- Fields about block and frame sizes ----*/
+	/* ---- 关于块与帧大小的字段 ---- */
 	
 	/**
 	 * Minimum block size (in samples per channel) among the whole stream, a uint16 value.
@@ -68,7 +63,7 @@ public final class StreamInfo {
 	public int maxFrameSize;
 	
 	
-	/*---- Fields about stream properties ----*/
+	/* ---- 关于流属性的字段 ---- */
 	
 	/**
 	 * The sample rate of the audio stream (in hertz (Hz)), a positive uint20 value.
@@ -76,14 +71,11 @@ public final class StreamInfo {
 	 */
 	public int sampleRate;
 	
-	/**
-	 * The number of channels in the audio stream, between 1 and 8 inclusive.
-	 * 1 means mono, 2 means stereo, et cetera.
+	/** 音频流的声道数，范围 1 到 8（含）。1 表示单声道，2 表示立体声，依此类推。
 	 */
 	public int numChannels;
 	
-	/**
-	 * The bits per sample in the audio stream, in the range 4 to 32 inclusive.
+	/** 音频流每采样的位数，范围 4 到 32（含）。
 	 */
 	public int sampleDepth;
 	
@@ -104,11 +96,10 @@ public final class StreamInfo {
 	
 	/*---- Constructors ----*/
 	
-	/**
-	 * Constructs a blank stream info structure with certain default values.
+	/** 构造带若干默认值的空白流信息结构。
 	 */
 	public StreamInfo() {
-		// Set these fields to legal unknown values
+		// 把这些字段设为合法的未知值
 		minFrameSize = 0;
 		maxFrameSize = 0;
 		numSamples = 0;
@@ -155,7 +146,7 @@ public final class StreamInfo {
 			numSamples = (long)in.readUint(18) << 18 | in.readUint(18);  // uint36
 			md5Hash = new byte[16];
 			in.readFully(md5Hash);
-			// Skip closing the in-memory stream
+			// 跳过关闭内存中的流
 		} catch (IOException e) {
 			throw new AssertionError(e);
 		}
@@ -212,8 +203,8 @@ public final class StreamInfo {
 		
 		if (meta.blockSize > maxBlockSize)
 			throw new DataFormatException("Block size exceeds maximum");
-		// Note: If minBlockSize == maxBlockSize, then the final block
-		// in the stream is allowed to be smaller than minBlockSize
+		// 注意：若 minBlockSize 等于 maxBlockSize，则流中最后一个块
+		// 允许小于 minBlockSize
 		
 		if (minFrameSize != 0 && meta.frameSize < minFrameSize)
 			throw new DataFormatException("Frame size less than minimum");
@@ -233,16 +224,16 @@ public final class StreamInfo {
 	 * @throws IOException if an I/O exception occurred
 	 */
 	public void write(boolean last, BitOutputStream out) throws IOException {
-		// Check arguments and state
+		// 检查参数与状态
 		Objects.requireNonNull(out);
 		checkValues();
 		
-		// Write metadata block header
+		// 写入元数据块头部
 		out.writeInt(1, last ? 1 : 0);
 		out.writeInt(7, 0);  // Type
 		out.writeInt(24, 34);  // Length
 		
-		// Write stream info block fields
+		// 写出流信息块的各字段
 		out.writeInt(16, minBlockSize);
 		out.writeInt(16, maxBlockSize);
 		out.writeInt(24, minFrameSize);
@@ -258,7 +249,7 @@ public final class StreamInfo {
 	
 	
 	
-	/*---- Static functions ----*/
+	/* ---- 静态函数 ---- */
 	
 	/**
 	 * Computes and returns the MD5 hash of the specified raw audio sample data at the specified
@@ -273,22 +264,22 @@ public final class StreamInfo {
 	 * @throws IllegalArgumentException if the bit depth is unsupported
 	 */
 	public static byte[] getMd5Hash(int[][] samples, int depth) {
-		// Check arguments
+		// 检查参数
 		Objects.requireNonNull(samples);
 		for (int[] chanSamples : samples)
 			Objects.requireNonNull(chanSamples);
 		if (depth < 0 || depth > 32 || depth % 8 != 0)
 			throw new IllegalArgumentException("Unsupported bit depth");
 		
-		// Create hasher
+		// 创建 hasher
 		MessageDigest hasher;
-		try {  // Guaranteed available by the Java Cryptography Architecture
+		try {  // 由 Java Cryptography Architecture 保证可用
 			hasher = MessageDigest.getInstance("MD5");
 		} catch (NoSuchAlgorithmException e) {
 			throw new AssertionError(e);
 		}
 		
-		// Convert samples to a stream of bytes, compute hash
+		// 把采样转换为字节流并计算哈希
 		int numChannels = samples.length;
 		int numSamples = samples[0].length;
 		int numBytes = depth / 8;

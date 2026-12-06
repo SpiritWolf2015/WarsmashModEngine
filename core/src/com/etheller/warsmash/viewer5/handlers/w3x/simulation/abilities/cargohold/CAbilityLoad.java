@@ -170,8 +170,8 @@ public class CAbilityLoad extends AbstractGenericSingleIconActiveAbility impleme
 				final CAbilityLoad abilityLoad = (CAbilityLoad) potentialLoadAbility;
 				final BooleanAbilityActivationReceiver transportUnitReceiver = BooleanAbilityActivationReceiver.INSTANCE;
 				abilityLoad.checkCanUse(game, transport, OrderIds.smart, transportUnitReceiver);
-				// NOTE: disabled load ability should enable later in case of under construction
-				// entangled gold mine
+				// 注意：被禁用的加载技能应在建造中的情形下稍后启用
+				// 被缠绕的金矿
 				if (transportUnitReceiver.isOk() || (ignoreDisabled && abilityLoad.isDisabled())) {
 					final ExternStringMsgTargetCheckReceiver<CWidget> transportUnitTargetCheckReceiver = ExternStringMsgTargetCheckReceiver
 							.getInstance();

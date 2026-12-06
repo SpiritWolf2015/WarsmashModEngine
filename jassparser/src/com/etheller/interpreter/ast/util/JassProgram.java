@@ -49,7 +49,7 @@ public class JassProgram {
 		final List<JassDefinitionBlock> sortedBlocks = new ArrayList<>();
 
 		for (final JassDefinitionBlock definitionBlock : blocks) {
-			// TODO: change to visitor
+			// 待办：改为访问者模式
 			if (definitionBlock instanceof JassLibraryDefinitionBlock) {
 				libraries.add((JassLibraryDefinitionBlock) definitionBlock);
 			}

@@ -93,7 +93,7 @@ public final class GlobalScope {
 	private boolean debug;
 
 	public GlobalScope() {
-		this.handleType = registerHandleType("handle");// the handle type
+		this.handleType = registerHandleType("handle");// 句柄类型
 		registerPrimitiveType(JassType.BOOLEAN);
 		registerPrimitiveType(JassType.INTEGER);
 		registerPrimitiveType(JassType.CODE);
@@ -171,7 +171,7 @@ public final class GlobalScope {
 
 	public void createGlobalArray(final String name, final JassType type) {
 		final GlobalScopeAssignable assignable = new GlobalScopeAssignable(type, this);
-		assignable.setValue(new ArrayJassValue((ArrayJassType) type)); // TODO less bad code
+		assignable.setValue(new ArrayJassValue((ArrayJassType) type)); // 待办：写得更像样些
 		putGlobal(name, assignable);
 	}
 
@@ -721,7 +721,7 @@ public final class GlobalScope {
 
 
 	public HandleJassType getHandleType(final String typeName) {
-		// TODO avoid cast
+		// 待办：避免强制类型转换
 		return (HandleJassType) parseType(typeName);
 	}
 

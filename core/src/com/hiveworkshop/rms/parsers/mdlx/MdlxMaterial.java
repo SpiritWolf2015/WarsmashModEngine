@@ -22,7 +22,7 @@ public class MdlxMaterial implements MdlxBlock, MdlxChunk {
 
 	@Override
 	public void readMdx(final BinaryReader reader, final int version) {
-		reader.readUInt32(); // Don't care about the size
+		reader.readUInt32(); // 不关心大小
 
 		this.priorityPlane = reader.readInt32();
 		this.flags = reader.readInt32();
@@ -31,7 +31,7 @@ public class MdlxMaterial implements MdlxBlock, MdlxChunk {
 			this.shader = reader.read(80);
 		}
 
-		reader.readInt32(); // skip LAYS
+		reader.readInt32(); // 跳过 LAYS
 
 		final long layerCount = reader.readUInt32();
 		for (int i = 0; i < layerCount; i++) {

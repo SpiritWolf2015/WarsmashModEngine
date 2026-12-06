@@ -9,14 +9,7 @@ import java.beans.PropertyChangeListener;
 import javax.swing.Action;
 import javax.swing.JComponent;
 
-/**
- * A class that tracks the focused component. This is necessary to delegate the
- * menu cut/copy/paste commands to the right component. An instance of this
- * class is listening and when the user fires one of these commands, it calls
- * the appropriate action on the currently focused component.
- *
- * Copied from
- * https://docs.oracle.com/javase/tutorial/uiswing/dnd/listpaste.html
+/** 跟踪获得焦点组件的类。为把菜单的剪切、复制、粘贴命令委派给正确组件，此类是必需的。其实例会监听，当用户触发这些命令之一时，就在当前获得焦点的组件上调用相应动作。复制自 https://docs.oracle.com/javase/tutorial/uiswing/dnd/listpaste.html
  */
 public class TransferActionListener implements ActionListener, PropertyChangeListener {
 	private JComponent focusOwner = null;

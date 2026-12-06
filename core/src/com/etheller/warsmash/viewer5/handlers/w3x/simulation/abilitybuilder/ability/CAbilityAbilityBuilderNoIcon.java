@@ -253,7 +253,7 @@ public class CAbilityAbilityBuilderNoIcon extends AbstractGenericNoIconAbility i
 	
 	
 
-	// Unneeded Methods
+	// 不需要的方法
 	@Override
 	public void onCancelFromQueue(CSimulation game, CUnit unit, int orderId) {
 	}

@@ -11,15 +11,7 @@ import com.badlogic.gdx.graphics.glutils.ShaderProgram;
 import com.etheller.warsmash.util.RenderMathUtils;
 import com.etheller.warsmash.viewer5.ViewerTextureRenderable;
 
-/**
- * TODO this is copied from RivSoft stuff.
- * https://github.com/d07RiV/wc3data/blob/3435e9728663825d892693318d0a0bb823dfad8c/src/mdx/viewer/handlers/w3x/splatmodel.js
- *
- * Shouldn't this just be a geomtry shader that takes X/Y/Texture as input and
- * renders a splat, so that we can simply change the X/Y attribute values and
- * move around the unit selection circles without memory allocations? For now I
- * plan to simply port the RivSoft stuff, and come back later.
- */
+/** 待办：这里抄自 RivSoft 的代码。https://github.com/d07RiV/wc3data/blob/3435e9728663825d892693318d0a0bb823dfad8c/src/mdx/viewer/handlers/w3x/splatmodel.js 难道不该用一个以 X/Y/Texture 为输入、渲染 splat 的几何着色器，这样只需改 X/Y 属性值就能移动单位选择圈而无需内存分配？目前先简单移植 RivSoft 的代码，之后再回来处理。 */
 public class SplatModel implements Comparable<SplatModel> {
 	private static final int MAX_VERTICES = 65000;
 	 static final float NO_ABS_HEIGHT = -257f;
@@ -66,7 +58,7 @@ public class SplatModel implements Comparable<SplatModel> {
 	}
 
 	public void compact(final GL30 gl, final float[] centerOffset) {
-		// delete all the batches
+		// 删除全部批次
 		for (final Batch b : this.batches) {
 			// Vertices
 			gl.glDeleteBuffer(b.vertexBuffer);

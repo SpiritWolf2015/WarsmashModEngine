@@ -47,11 +47,7 @@ import io.nayuki.flac.common.StreamInfo;
 import io.nayuki.flac.decode.FlacDecoder;
 
 
-/**
- * Plays a single FLAC file to the system audio output, showing a GUI window with a seek bar.
- * The file to play is specified as a command line argument. The seek bar is responsible for both
- * displaying the current playback position, and allowing the user to click to seek to new positions.
- * <p>Usage: java SeekableFlacPlayerGui InFile.flac</p>
+/** 把单个 FLAC 文件播放到系统音频输出，显示带进度条的 GUI 窗口。待播放文件以命令行参数指定；进度条既显示当前播放位置，也允许用户点击跳转到新位置。用法：java SeekableFlacPlayerGui InFile.flac
  */
 public final class SeekableFlacPlayerGui {
 	private static final Logger LOGGER = LogManager.getLogger(SeekableFlacPlayerGui.class);
@@ -60,9 +56,9 @@ public final class SeekableFlacPlayerGui {
 	public static void main(String[] args) throws
 		LineUnavailableException, IOException, InterruptedException {
 		
-		/*-- Initialization code --*/
+		/* -- 初始化代码 -- */
 		
-		// Handle command line arguments
+		// 处理命令行参数
 		if (args.length != 1) {
 			LOGGER.error("Usage: java SeekableFlacPlayerGui InFile.flac");
 			System.exit(1);
@@ -70,14 +66,14 @@ public final class SeekableFlacPlayerGui {
 		}
 		File inFile = new File(args[0]);
 		
-		// Process header metadata blocks
+		// 处理头部元数据块
 		FlacDecoder decoder = new FlacDecoder(inFile);
 		while (decoder.readAndHandleMetadataBlock() != null);
 		StreamInfo streamInfo = decoder.streamInfo;
 		if (streamInfo.numSamples == 0)
 			throw new IllegalArgumentException("Unknown audio length");
 		
-		// Start Java sound output API
+		// 启动 Java 声音输出 API
 		AudioFormat format = new AudioFormat(streamInfo.sampleRate,
 			streamInfo.sampleDepth, streamInfo.numChannels, true, false);
 		DataLine.Info info = new DataLine.Info(SourceDataLine.class, format);
@@ -85,30 +81,30 @@ public final class SeekableFlacPlayerGui {
 		line.open(format);
 		line.start();
 		
-		// Create GUI object, event handler, communication object
+		// 创建 GUI 对象、事件处理器与通信对象
 		final double[] seekRequest = {-1};
 		AudioPlayerGui gui = new AudioPlayerGui("FLAC Player");
 		gui.listener = new SeekableFlacPlayerGuiAnon701(seekRequest);
 		
-		/*-- Audio player loop --*/
+		/* -- 音频播放循环 -- */
 		
-		// Decode and write audio data, handle seek requests, wait for seek when end of stream reached
+		// 解码并写出音频数据、处理跳转请求、到达流末尾时等待跳转
 		int bytesPerSample = streamInfo.sampleDepth / 8;
 		long startTime = line.getMicrosecondPosition();
 		
-		// Buffers for data created and discarded within each loop iteration, but allocated outside the loop
+		// 每轮循环内创建并丢弃数据的缓冲区，但在循环外分配
 		int[][] samples = new int[streamInfo.numChannels][65536];
 		byte[] sampleBytes = new byte[65536 * streamInfo.numChannels * bytesPerSample];
 		while (true) {
 			
-			// Get and clear seek request, if any
+			// 若有跳转请求则取出并清空
 			double seekReq;
 			synchronized(seekRequest) {
 				seekReq = seekRequest[0];
 				seekRequest[0] = -1;
 			}
 			
-			// Decode next audio block, or seek and decode
+			// 解码下一个音频块，或跳转后解码
 			int blockSamples;
 			if (seekReq == -1)
 				blockSamples = decoder.readAudioBlock(samples, 0);
@@ -120,11 +116,11 @@ public final class SeekableFlacPlayerGui {
 				startTime = line.getMicrosecondPosition() - Math.round(samplePos * 1e6 / streamInfo.sampleRate);
 			}
 			
-			// Set display position
+			// 设置显示位置
 			double timePos = (line.getMicrosecondPosition() - startTime) / 1e6;
 			gui.setPosition(timePos * streamInfo.sampleRate / streamInfo.numSamples);
 			
-			// Wait when end of stream reached
+			// 到达流末尾时等待
 			if (blockSamples == 0) {
 				synchronized(seekRequest) {
 					while (seekRequest[0] == -1)
@@ -133,7 +129,7 @@ public final class SeekableFlacPlayerGui {
 				continue;
 			}
 			
-			// Convert samples to channel-interleaved bytes in little endian
+			// 把采样转换为小端的按声道交错字节
 			int sampleBytesLen = 0;
 			for (int i = 0; i < blockSamples; i++) {
 				for (int ch = 0; ch < streamInfo.numChannels; ch++) {
@@ -148,7 +144,7 @@ public final class SeekableFlacPlayerGui {
 	
 	
 	
-	/*---- User interface classes ----*/
+	/* ---- 用户界面类 ---- */
 	
 
 	

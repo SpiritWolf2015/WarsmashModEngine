@@ -39,12 +39,7 @@ import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.SnapshotArray;
 import com.etheller.warsmash.audio.OpenALAudio;
 
-/**
- * An OpenGL surface fullscreen or in a lightweight window. This was modified by
- * Retera in accordance with the permission to do so from the Apache 2.0 license
- * listed at the top of the file. The ONLY reason for this modified file
- * override currently is to use a replacement for the OpenALAudio class that
- * will now support the 3D sound!
+/** 全屏或轻量窗口中的 OpenGL surface。Retera 依据文件顶部所列 Apache 2.0 许可的授权对其做了修改。当前覆盖此修改版文件的唯一理由，是使用替代 OpenALAudio 的类以支持 3D 音效！
  */
 public class LwjglApplication implements Application {
 	protected final LwjglGraphics graphics;
@@ -159,7 +154,7 @@ public class LwjglApplication implements Application {
 			}
 
 			final boolean isActive = Display.isActive();
-			if (wasActive && !isActive) { // if it's just recently minimized from active state
+			if (wasActive && !isActive) { // 若是刚从活动状态最小化
 				wasActive = false;
 				synchronized (lifecycleListeners) {
 					final LifecycleListener[] listeners = lifecycleListeners.begin();
@@ -170,7 +165,7 @@ public class LwjglApplication implements Application {
 				}
 				this.listener.pause();
 			}
-			if (!wasActive && isActive) { // if it's just recently focused from minimized state
+			if (!wasActive && isActive) { // 若是刚从最小化状态获得焦点
 				wasActive = true;
 				synchronized (lifecycleListeners) {
 					final LifecycleListener[] listeners = lifecycleListeners.begin();
@@ -240,7 +235,7 @@ public class LwjglApplication implements Application {
 				Display.update(false);
 			}
 			else {
-				// Sleeps to avoid wasting CPU in an empty loop.
+				// 休眠以避免空循环浪费 CPU。
 				if (frameRate == -1) {
 					frameRate = 10;
 				}

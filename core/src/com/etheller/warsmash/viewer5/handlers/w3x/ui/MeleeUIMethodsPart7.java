@@ -219,7 +219,7 @@ public class MeleeUIMethodsPart7 {
 	public void run(final int buttonPositionX, final int buttonPositionY, final Texture icon, final int abilityHandleId, final int orderId, final int autoCastId, final boolean active, final boolean autoCastActive, final boolean menuButton, final String tip, final String uberTip, final char hotkey, final int goldCost, final int lumberCost, final int foodCost, final int manaCost, final float cooldownRemaining, final float cooldownMax, final int numberOverlay) {
 
 		if ((buttonPositionX == -11) || (buttonPositionY == -11)) {
-			// NOTE some guys said they liked to do this.outer as a hack to hide icons or whatever
+			// 注意：有人说喜欢用 this.outer 这种取巧办法隐藏图标之类
 			return;
 		}
 		int x = Math.max(0, Math.min(COMMAND_CARD_WIDTH - 1, buttonPositionX));final MeleeUICommandButtonPart1 _s45h = new MeleeUICommandButtonPart1(this.outer, buttonPositionY, COMMAND_CARD_HEIGHT);

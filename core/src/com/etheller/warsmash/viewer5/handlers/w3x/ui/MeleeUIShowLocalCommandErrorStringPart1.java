@@ -221,7 +221,7 @@ public class MeleeUIShowLocalCommandErrorStringPart1 {
 	public void run() {
 
 		if (errorString.isEmpty() && !message.isEmpty()) {
-			errorString = message; // this.outer may show some NOTEXTERN engine garbage that we should fix later
+			errorString = message; // this.outer 可能显示一些 NOTEXTERN 引擎垃圾，以后该修
 		}
 		this.outer.innerShowLocalCommandErrorString(playerIndex, errorString);
 	}

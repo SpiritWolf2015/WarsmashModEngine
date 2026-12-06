@@ -39,9 +39,9 @@ public class CAbilityDeathPact extends CAbilityTargetSpellBase {
 		final boolean fullMana = unit.getMana() >= unit.getMaximumMana();
 		final boolean fullHealth = unit.getLife() >= unit.getMaximumLife();
 		if (leaveTargetAlive) {
-			// Observed some bizarre edge case in testing that was attempted to be repeated
-			// here, but it
-			// might be incorrect
+			// 测试中观察到过某个试图复现的奇怪边界情形
+			// 在这里，但它
+			// 可能不正确
 			if ((lifeConvertedToMana != 0) && fullMana) {
 				if (lifeConvertedToLife != 0) {
 					if (fullHealth) {
@@ -60,10 +60,10 @@ public class CAbilityDeathPact extends CAbilityTargetSpellBase {
 			}
 		}
 		else {
-			// Below is the sane case, so if you have a problem with the "leave target
-			// alive" branch above
+			// 下面是正常情形；若对 leave target 有问题
+			// 上面的 alive 分支
 			// (which to my knowledge is not used in melee emulation) then maybe copy the
-			// following as the only
+			// 以下作为唯一
 			// used case (since that would be sane anyway)
 			if (lifeConvertedToLife != 0) {
 				if (lifeConvertedToMana != 0) {
@@ -100,9 +100,9 @@ public class CAbilityDeathPact extends CAbilityTargetSpellBase {
 		final CUnit targetUnit = target.visit(AbilityTargetVisitor.UNIT);
 		if (targetUnit != null) {
 			if (targetUnit.getClassifications().contains(CUnitClassification.UNDEAD)) {
-				// funny stupid error case, this is to mimic the emulation and is nothing but
+				// 可笑的愚蠢错误情形，这只是为了模拟原版行为，纯属
 				// spaghetti
-				// code. Best guess, maybe Wand of Mana Stealing came first?
+				// 代码。最合理的猜测，也许是法力窃取魔杖先出现？
 				if (manaConversionAsValue && (lifeConvertedToMana != 0) && (targetUnit.getMana() == 0)) {
 					receiver.targetCheckFailed(CommandStringErrorKeys.MUST_TARGET_A_UNIT_WITH_MANA);
 				}

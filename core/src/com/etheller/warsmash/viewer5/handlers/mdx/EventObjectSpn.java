@@ -42,7 +42,7 @@ public class EventObjectSpn extends EmittedObject<MdxComplexInstance, EventObjec
 		final MdxComplexInstance instance = this.internalInstance;
 		final MdxModel model = (MdxModel) instance.model;
 
-		// Once the sequence finishes, this event object dies
+		// 序列结束后该事件对象即消失
 		if (model.getSequences().isEmpty()) {
 			LOGGER.error("NO SEQ FOR " + model.name);
 		}

@@ -22,7 +22,7 @@ public class Trigger implements CHandle {
 	private int evalCount;
 	private int execCount;
 	private boolean enabled = true;
-	// used for eval
+	// 用于求值
 	private transient final TriggerExecutionScope triggerExecutionScope = new TriggerExecutionScope(this);
 	private boolean waitOnSleeps = true;
 

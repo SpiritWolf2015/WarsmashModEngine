@@ -37,7 +37,7 @@ import io.nayuki.flac.decode.FlacDecoder;
 		/*-- Constructor --*/
 
 		public AudioPlayerGui(String windowTitle) {
-			// Create and configure slider
+			// 创建并配置滑块
 			slider = new JSlider(SwingConstants.HORIZONTAL, 0, 10000, 0);
 			sliderUi = new MetalSliderUI();
 			slider.setUI(sliderUi);
@@ -70,7 +70,7 @@ import io.nayuki.flac.decode.FlacDecoder;
 		}
 
 
-		/*-- Helper interface --*/
+		/* -- 辅助接口 -- */
 
 
 

@@ -15,10 +15,10 @@ public class ArrayJassValue implements JassValue {
 		this.type = type;
 		final JassType primitiveType = this.type.getPrimitiveType();
 
-		// Some default values for primitives... in general seems like the user script
-		// should already do this, so maybe we could take it out for performance later,
+		// 一些基本类型的默认值……按理说用户脚本
+		// 本就该做这件事，所以以后为性能也许可以去掉，
 		// but at the moment it's only a cost when we create a new array (local array)
-		// which is rare. Anyway, preallocating arrays to size 8192 is very stupid.
+		// 这种情况很少见。总之，预分配大小为 8192 的数组非常愚蠢。
 		if (primitiveType == JassType.INTEGER) {
 			Arrays.fill(this.data, IntegerJassValue.ZERO);
 		}

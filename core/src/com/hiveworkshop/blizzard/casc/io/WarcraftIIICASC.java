@@ -15,48 +15,38 @@ import com.hiveworkshop.blizzard.casc.storage.Storage;
 import com.hiveworkshop.blizzard.casc.vfs.VirtualFileSystem;
 import com.hiveworkshop.blizzard.casc.vfs.VirtualFileSystemPathResult;
 
-/**
- * A convenient access to locally stored Warcraft III data files. Intended for
- * use with CASC versions of Warcraft III including classic and Reforged.
+/** 对本地存储的 Warcraft III 数据文件的便捷访问，面向含经典版与重制版在内的 CASC 版本。
  */
 public class WarcraftIIICASC implements AutoCloseable {
-	/**
-	 * File system view for accessing files from file paths.
+	/** 用于按文件路径访问文件的文件系统视图。
 	 */
 
 
-	/**
-	 * Name of the CASC data folder used by Warcraft III.
+	/** Warcraft III 所用 CASC 数据文件夹名称。
 	 */
 	private static final String WC3_DATA_FOLDER_NAME = "Data";
 
-	/**
-	 * Warcraft III build information.
+	/** Warcraft III 构建信息。
 	 */
 	private final Info buildInfo;
 
-	/**
-	 * Detected active build information record.
+	/** 检测到的活动构建信息记录。
 	 */
 	private final int activeInfoRecord;
 
-	/**
-	 * Warcraft III build configuration.
+	/** Warcraft III 构建配置。
 	 */
 	private final ConfigurationFile buildConfiguration;
 
-	/**
-	 * Warcraft III CASC data folder path.
+	/** Warcraft III CASC 数据文件夹路径。
 	 */
 	private final Path dataPath;
 
-	/**
-	 * Warcraft III local storage.
+	/** Warcraft III 本地存储。
 	 */
 	private final Storage localStorage;
 
-	/**
-	 * TVFS file system to resolve file paths.
+	/** 用于解析文件路径的 TVFS 文件系统。
 	 */
 	 final VirtualFileSystem vfs;
 
@@ -89,7 +79,7 @@ public class WarcraftIIICASC implements AutoCloseable {
 			throw new MalformedCASCStructureException("build info contains no records");
 		}
 
-		// resolve the active record
+		// 解析活动记录
 		final int activeFiledIndex = buildInfo.getFieldIndex("Active");
 		if (activeFiledIndex == -1) {
 			throw new MalformedCASCStructureException("build info contains no active field");
@@ -105,32 +95,32 @@ public class WarcraftIIICASC implements AutoCloseable {
 		}
 		activeInfoRecord = recordIndex;
 
-		// resolve build configuration file
+		// 解析构建配置文件
 		final int buildKeyFieldIndex = buildInfo.getFieldIndex("Build Key");
 		if (buildKeyFieldIndex == -1) {
 			throw new MalformedCASCStructureException("build info contains no build key field");
 		}
 		final String buildKey = buildInfo.getField(activeInfoRecord, buildKeyFieldIndex);
 
-		// resolve data folder
+		// 解析数据文件夹
 		dataPath = installFolder.resolve(WC3_DATA_FOLDER_NAME);
 		if (!Files.isDirectory(dataPath)) {
 			throw new MalformedCASCStructureException("data folder is missing");
 		}
 
-		// resolve build configuration file
+		// 解析构建配置文件
 		buildConfiguration = ConfigurationFile.lookupConfigurationFile(dataPath, buildKey);
 
-		// mounting local storage
+		// 挂载本地存储
 		localStorage = new Storage(dataPath, false, useMemoryMapping);
 
-		// mounting virtual file system
+		// 挂载虚拟文件系统
 		VirtualFileSystem vfs = null;
 		try {
 			vfs = new VirtualFileSystem(localStorage, buildConfiguration.getConfiguration());
 		} finally {
 			if (vfs == null) {
-				// storage must be closed to prevent resource leaks
+				// 必须关闭存储以免资源泄漏
 				localStorage.close();
 			}
 		}
@@ -142,26 +132,16 @@ public class WarcraftIIICASC implements AutoCloseable {
 		localStorage.close();
 	}
 
-	/**
-	 * Returns the active record index of the build information. This is the index
-	 * of the record that is mounted.
-	 *
-	 * @return Active record index of build information.
+	/** 返回构建信息的活动记录索引，即已挂载记录的索引。@return 返回活动记录索引。
 	 */
 	public int getActiveRecordIndex() {
 		return activeInfoRecord;
 	}
 
-	/**
-	 * Returns the active branch name which is currently mounted.
-	 * <p>
-	 * This might reflect the locale that has been cached to local storage.
-	 *
-	 * @return Branch name.
-	 * @throws IOException If no branch information is available.
+	/** 返回当前挂载的活动分支名。它可能反映缓存到本地存储的区域设置。@return 返回分支名，@throws IOException 表示无可用分支信息。
 	 */
 	public String getBranch() throws IOException {
-		// resolve branch
+		// 解析分支
 		final int branchFieldIndex = buildInfo.getFieldIndex("Branch");
 		if (branchFieldIndex == -1) {
 			throw new MalformedCASCStructureException("build info contains no branch field");
@@ -169,20 +149,13 @@ public class WarcraftIIICASC implements AutoCloseable {
 		return buildInfo.getField(activeInfoRecord, branchFieldIndex);
 	}
 
-	/**
-	 * Returns the build information of the archive.
-	 *
-	 * @return Build information.
+	/** 返回归档的构建信息。@return 返回构建信息。
 	 */
 	public Info getBuildInfo() {
 		return buildInfo;
 	}
 
-	/**
-	 * Get the root file system of Warcraft III. From this all locally stored data
-	 * files can be accessed.
-	 *
-	 * @return Root file system containing all files.
+	/** 取 Warcraft III 的根文件系统，由此可访问全部本地存储的数据文件。@return 返回含全部文件的根文件系统。
 	 */
 	public WarcraftIIICASCFileSystem getRootFileSystem() {
 		return new WarcraftIIICASCFileSystem(this);

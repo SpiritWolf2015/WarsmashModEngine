@@ -47,7 +47,7 @@ public class ABActionIterateDestructablesInRangeOfLocation implements ABAction {
 
 		final StringBuilder sb = new StringBuilder();
 		JassTextGeneratorUtil.indent(indent, sb);
-		// TODO this BJ function uses <= range instead of < range
+		// 待办：这个 BJ 函数用的是 <= 距离而不是 < 距离
 		sb.append("call EnumDestructablesInCircleBJ(" + this.range.generateJassEquivalent(jassTextGenerator) + ", "
 				+ this.location.generateJassEquivalent(jassTextGenerator) + ", "
 				+ jassTextGenerator.functionPointerByName(iterationActionsName) + ")");

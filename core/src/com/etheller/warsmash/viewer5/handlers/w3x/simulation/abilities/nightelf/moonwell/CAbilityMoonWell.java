@@ -177,7 +177,7 @@ public class CAbilityMoonWell extends CAbilitySpellBase implements CAutocastAbil
 		this.waterHeight = worldEditorAbility.getFieldAsFloat(AbilityFields.DATA_D + level, 0);
 		this.regenerateOnlyAtNight = worldEditorAbility.getFieldAsBoolean(AbilityFields.DATA_E + level, 0);
 		this.areaOfEffect = worldEditorAbility.getFieldAsFloat(AbilityFields.AREA_OF_EFFECT + level, 0);
-		setCastRange(this.areaOfEffect); // TODO use cast range as a smart right click interact radius
+		setCastRange(this.areaOfEffect); // 待办：用施法距离作为智能右键交互半径
 	}
 
 	@Override

@@ -267,7 +267,7 @@ public class JassNative143_ExecuteFunc implements JassFunction {
 					final Integer functionByName = globalScope.getUserFunctionInstructionPtr(funcName);
 					Jass2.LOGGER.info("ExecuteFunc (\"" + funcName + "\")");
 					if (functionByName != null) {
-						// TODO below TriggerExecutionScope.EMPTY is probably not correct
+						// 待办：下面 TriggerExecutionScope.EMPTY 大概不对
 						globalScope.queueThread(globalScope.createThread(functionByName, TriggerExecutionScope.EMPTY));
 					}
 					return null;

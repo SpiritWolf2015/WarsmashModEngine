@@ -1,9 +1,6 @@
 package com.etheller.warsmash.common;
 
-/**
- * These will probably change the further I get from the source material I am
- * copying from.
- */
+/** 随着我离所参照的原始资料越来越远，这些大概会变化。 */
 public enum FetchDataTypeName {
 	IMAGE,
 	TEXT,

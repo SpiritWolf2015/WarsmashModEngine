@@ -20,9 +20,9 @@ public class SlkFile {
 		int x = 0;
 		int y = 0;
 		for (final String line : buffer.split("\n")) {
-			// The B command is supposed to define the total number of columns and rows,
-			// however in UbetSplatData.slk it gives wrong information
-			// Therefore, just ignore it, since JavaScript arrays grow as they want either
+			// B 命令本应定义总列数与总行数，
+			// 但在 UbetSplatData.slk 中给出的信息是错的
+			// 因此直接忽略它，反正 JavaScript 数组会自行增长
 			// way
 			if (line.charAt(0) != 'B') {
 				for (final String token : line.split(";")) {

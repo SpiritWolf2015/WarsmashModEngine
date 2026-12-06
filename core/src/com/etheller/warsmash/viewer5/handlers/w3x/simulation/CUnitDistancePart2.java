@@ -156,7 +156,7 @@ public class CUnitDistancePart2 {
 			targetCollisionSize = targetUnitType.getCollisionSize();
 		}
 		else {
-			targetCollisionSize = 0; // TODO destructable collision size here
+			targetCollisionSize = 0; // 待办：这里可破坏物的碰撞尺寸
 		}
 		if (dx < 0) {
 			dx = 0;

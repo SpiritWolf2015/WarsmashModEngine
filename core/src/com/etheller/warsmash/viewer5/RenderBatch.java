@@ -3,9 +3,7 @@ package com.etheller.warsmash.viewer5;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * A render batch.
- */
+/** 一个渲染批次。 */
 public abstract class RenderBatch {
 	public Scene scene;
 	public Model<?> model;

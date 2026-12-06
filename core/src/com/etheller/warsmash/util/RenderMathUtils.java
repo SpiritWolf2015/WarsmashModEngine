@@ -29,7 +29,7 @@ public enum RenderMathUtils {
 	public static final float[] FLOAT_VEC3_ONE = new float[] { 1, 1, 1 };
 	public static final float HALF_PI = (float) (Math.PI / 2.0);
 
-	// copied from ghostwolf and
+	// 复制自 ghostwolf 以及
 	// https://www.blend4web.com/api_doc/libs_gl-matrix2.js.html
 	public static void fromRotationTranslationScaleOrigin(final Quaternion q, final Vector3 v, final Vector3 s,
 			final Matrix4 out, final Vector3 pivot) {
@@ -73,7 +73,7 @@ public enum RenderMathUtils {
 		out.val[Matrix4.M33] = 1;
 	}
 
-	// copied from
+	// 复制自
 	// https://www.blend4web.com/api_doc/libs_gl-matrix2.js.html
 	public static void fromRotationTranslationScale(final Quaternion q, final Vector3 v, final Vector3 s,
 			final Matrix4 out) {
@@ -115,13 +115,13 @@ public enum RenderMathUtils {
 	}
 
 	public static void mul(final Matrix4 dest, final Matrix4 left, final Matrix4 right) {
-		dest.set(left); // TODO better performance here, remove the extra
+		dest.set(left); // 待办：此处可提升性能，去掉多余部分
 						// copying
 		dest.mul(right);
 	}
 
 	public static void mul(final Quaternion dest, final Quaternion left, final Quaternion right) {
-		dest.set(left); // TODO better performance here, remove the extra
+		dest.set(left); // 待办：此处可提升性能，去掉多余部分
 						// copying
 		dest.mul(right);
 	}
@@ -228,42 +228,42 @@ public enum RenderMathUtils {
 				a23 = m.val[Matrix4.M23], a30 = m.val[Matrix4.M30], a31 = m.val[Matrix4.M31], a32 = m.val[Matrix4.M32],
 				a33 = m.val[Matrix4.M33];
 
-		// Left clipping plane
+		// 左裁剪面
 		Vector4 plane = planes[0];
 		plane.x = a30 + a00;
 		plane.y = a31 + a01;
 		plane.z = a32 + a02;
 		plane.w = a33 + a03;
 
-		// Right clipping plane
+		// 右裁剪面
 		plane = planes[1];
 		plane.x = a30 - a00;
 		plane.y = a31 - a01;
 		plane.z = a32 - a02;
 		plane.w = a33 - a03;
 
-		// Top clipping plane
+		// 上裁剪面
 		plane = planes[2];
 		plane.x = a30 - a10;
 		plane.y = a31 - a11;
 		plane.z = a32 - a12;
 		plane.w = a33 - a13;
 
-		// Bottom clipping plane
+		// 下裁剪面
 		plane = planes[3];
 		plane.x = a30 + a10;
 		plane.y = a31 + a11;
 		plane.z = a32 + a12;
 		plane.w = a33 + a13;
 
-		// Near clipping plane
+		// 近裁剪面
 		plane = planes[4];
 		plane.x = a30 + a20;
 		plane.y = a31 + a21;
 		plane.z = a32 + a22;
 		plane.w = a33 + a23;
 
-		// Far clipping plane
+		// 远裁剪面
 		plane = planes[5];
 		plane.x = a30 - a20;
 		plane.y = a31 - a21;
@@ -410,7 +410,7 @@ public enum RenderMathUtils {
 
 		float omega, cosom, sinom, scale0, scale1;
 
-		// calc cosine
+		// 计算余弦
 		cosom = (ax * bx) + (ay * by) + (az * bz) + (aw * bw);
 		// adjust signs (if necessary)
 		if (cosom < 0.0) {
@@ -420,7 +420,7 @@ public enum RenderMathUtils {
 			bz = -bz;
 			bw = -bw;
 		}
-		// calculate coefficients
+		// 计算系数
 		if ((1.0 - cosom) > EPSILON) {
 			// standard case (slerp)
 			omega = (float) Math.acos(cosom);
@@ -429,12 +429,12 @@ public enum RenderMathUtils {
 			scale1 = (float) (Math.sin(t * omega) / sinom);
 		}
 		else {
-			// "from" and "to" quaternions are very close
-			// ... so we can do a linear interpolation
+			// "from" 与 "to" 四元数非常接近
+			// ……因此可以做线性插值
 			scale0 = 1.0f - t;
 			scale1 = t;
 		}
-		// calculate final values
+		// 计算最终值
 		out[0] = (scale0 * ax) + (scale1 * bx);
 		out[1] = (scale0 * ay) + (scale1 * by);
 		out[2] = (scale0 * az) + (scale1 * bz);
@@ -576,10 +576,10 @@ public enum RenderMathUtils {
 		}
 	}
 
-	// ==== All of the following "wrap" calls are horribly inefficient. Eventually
-	// they should be removed entirely with better design.
-	// Until that happens, be sure to only call them during setup and not while the
-	// simulation is live. Otherwise you'll probably get some
+	// ==== 下面所有 "wrap" 调用效率都极差，最终
+	// 应通过更好的设计彻底移除。
+	// 在那之前，务必只在初始化阶段调用，不要在
+	// 模拟运行时调用，否则大概会遇到一些
 	// bad lag (and memory leaks?).
 	public static ShortBuffer wrapFaces(final int[] faces) {
 		final ShortBuffer wrapper = ByteBuffer.allocateDirect(faces.length * 2).order(ByteOrder.nativeOrder())

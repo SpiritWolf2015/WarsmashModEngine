@@ -40,7 +40,7 @@ public final class FrameInfo {
 	
 	/*---- Fields ----*/
 	
-	// Exactly one of these following two fields equals -1.
+	// 下面两个字段中恰好有一个等于 -1。
 	
 	/**
 	 * The index of this frame, where the foremost frame has index 0 and each subsequent frame
@@ -58,20 +58,15 @@ public final class FrameInfo {
 	public long sampleOffset;
 	
 	
-	/**
-	 * The number of audio channels in this frame, in the range 1 to 8 inclusive.
-	 * This value is fully determined by the channelAssignment field.
+	/** 该帧的音频声道数，范围 1 到 8（含）。该值完全由 channelAssignment 字段决定。
 	 */
 	public int numChannels;
 	
-	/**
-	 * The raw channel assignment value of this frame, which is a uint4 value.
-	 * This indicates the number of channels, but also tells the stereo coding mode.
+	/** 该帧的原始声道分配值，是 uint4 值。它既表示声道数，也说明立体声编码模式。
 	 */
 	public int channelAssignment;
 	
-	/**
-	 * The number of samples per channel in this frame, in the range 1 to 65536 inclusive.
+	/** 该帧每声道的采样数，范围 1 到 65536（含）。
 	 */
 	public int blockSize;
 	
@@ -98,8 +93,7 @@ public final class FrameInfo {
 	
 	/*---- Constructors ----*/
 	
-	/**
-	 * Constructs a blank frame metadata structure, setting all fields to unknown or invalid values.
+	/** 构造空白的帧元数据结构，把所有字段设为未知或非法值。
 	 */
 	public FrameInfo() {
 		frameIndex        = -1;
@@ -114,7 +108,7 @@ public final class FrameInfo {
 	
 	
 	
-	/*---- Functions to read FrameInfo from stream ----*/
+	/* ---- 从流读取 FrameInfo 的函数 ---- */
 	
 	/**
 	 * Reads the next FLAC frame header from the specified input stream, either returning
@@ -142,12 +136,12 @@ public final class FrameInfo {
 		FrameInfo result = new FrameInfo();
 		result.frameSize = -1;
 		
-		// Read sync bits
+		// 读取同步位
 		int sync = temp << 6 | in.readUint(6);  // Uint14
 		if (sync != 0x3FFE)
 			throw new DataFormatException("Sync code expected");
 		
-		// Read various simple fields
+		// 读取各个简单字段
 		if (in.readUint(1) != 0)
 			throw new DataFormatException("Reserved bit");
 		int blockStrategy  = in.readUint(1);
@@ -165,8 +159,8 @@ public final class FrameInfo {
 		if (in.readUint(1) != 0)
 			throw new DataFormatException("Reserved bit");
 		
-		// Read and check the frame/sample position field
-		long position = readUtf8Integer(in);  // Reads 1 to 7 bytes
+		// 读取并校验帧或采样位置字段
+		long position = readUtf8Integer(in);  // 读取 1 到 7 字节
 		if (blockStrategy == 0) {
 			if ((position >>> 31) != 0)
 				throw new DataFormatException("Frame index too large");
@@ -178,9 +172,9 @@ public final class FrameInfo {
 		} else
 			throw new AssertionError();
 		
-		// Read variable-length data for some fields
-		result.blockSize = decodeBlockSize(blockSizeCode, in);  // Reads 0 to 2 bytes
-		result.sampleRate = decodeSampleRate(sampleRateCode, in);  // Reads 0 to 2 bytes
+		// 读取某些字段的变长数据
+		result.blockSize = decodeBlockSize(blockSizeCode, in);  // 读取 0 到 2 字节
+		result.sampleRate = decodeSampleRate(sampleRateCode, in);  // 读取 0 到 2 字节
 		int computedCrc8 = in.getCrc8();
 		if (in.readUint(8) != computedCrc8)
 			throw new DataFormatException("CRC-8 mismatch");
@@ -188,11 +182,11 @@ public final class FrameInfo {
 	}
 	
 	
-	// Reads 1 to 7 whole bytes from the input stream. Return value is a uint36.
-	// See: https://hydrogenaud.io/index.php/topic,112831.msg929128.html#msg929128
+	// 从输入流读取 1 到 7 个完整字节，返回值为 uint36。
+	// 参见：https://hydrogenaud.io/index.php/topic,112831.msg929128.html#msg929128
 	private static long readUtf8Integer(FlacLowLevelInput in) throws IOException {
 		int head = in.readUint(8);
-		int n = Integer.numberOfLeadingZeros(~(head << 24));  // Number of leading 1s in the byte
+		int n = Integer.numberOfLeadingZeros(~(head << 24));  // 字节中前导 1 的个数
 		assert 0 <= n && n <= 8;
 		if (n == 0)
 			return head;
@@ -213,8 +207,8 @@ public final class FrameInfo {
 	}
 	
 	
-	// Argument is a uint4 value. Reads 0 to 2 bytes from the input stream.
-	// Return value is in the range [1, 65536].
+	// 参数为 uint4 值，从输入流读取 0 到 2 字节。
+	// 返回值范围 [1, 65536]。
 	private static int decodeBlockSize(int code, FlacLowLevelInput in) throws IOException {
 		if ((code >>> 4) != 0)
 			throw new IllegalArgumentException();
@@ -244,15 +238,15 @@ public final class FrameInfo {
 	}
 	
 	
-	// Argument is a uint4 value. Reads 0 to 2 bytes from the input stream.
-	// Return value is in the range [-1, 655350].
+	// 参数为 uint4 值，从输入流读取 0 到 2 字节。
+	// 返回值范围 [-1, 655350]。
 	private static int decodeSampleRate(int code, FlacLowLevelInput in) throws IOException {
 		if ((code >>> 4) != 0)
 			throw new IllegalArgumentException();
 				{
 			final Object _sw169 = code;
 				if ((((Number) _sw169).intValue() == 0)) {
-					  return -1;  // Caller should obtain value from stream info metadata block
+					  return -1;  // 调用方应从流信息元数据块获取该值
 
 				}
 				else if ((((Number) _sw169).intValue() == 12)) {
@@ -283,12 +277,12 @@ public final class FrameInfo {
 	}
 	
 	
-	// Argument is a uint3 value. Pure function and performs no I/O. Return value is in the range [-1, 24].
+	// 参数是 uint3 值。纯函数且不执行IO，返回值范围 [-1, 24]。
 	private static int decodeSampleDepth(int code) {
 		if ((code >>> 3) != 0)
 			throw new IllegalArgumentException();
 		else if (code == 0)
-			return -1;  // Caller should obtain value from stream info metadata block
+			return -1;  // 调用方应从流信息元数据块获取该值
 		else {
 			int result = searchSecond(SAMPLE_DEPTH_CODES, code);
 			if (result == -1)
@@ -301,7 +295,7 @@ public final class FrameInfo {
 	
 	
 	
-	/*---- Functions to write FrameInfo to stream ----*/
+	/* ---- 把 FrameInfo 写入流的函数 ---- */
 	
 	/**
 	 * Writes the current state of this object as a frame header to the specified
@@ -320,7 +314,7 @@ public final class FrameInfo {
 		out.resetCrcs();
 		out.writeInt(14, 0x3FFE);  // Sync
 		out.writeInt(1, 0);  // Reserved
-		out.writeInt(1, 1);  // Blocking strategy
+		out.writeInt(1, 1);  // 分块策略
 		
 		int blockSizeCode = getBlockSizeCode(blockSize);
 		out.writeInt(4, blockSizeCode);
@@ -331,7 +325,7 @@ public final class FrameInfo {
 		out.writeInt(3, getSampleDepthCode(sampleDepth));
 		out.writeInt(1, 0);  // Reserved
 		
-		// Variable-length: 1 to 7 bytes
+		// 变长：1 到 7 字节
 		if (frameIndex != -1 && sampleOffset == -1)
 			writeUtf8Integer(sampleOffset, out);
 		else if (sampleOffset != -1 && frameIndex == -1)
@@ -339,13 +333,13 @@ public final class FrameInfo {
 		else
 			throw new IllegalStateException();
 		
-		// Variable-length: 0 to 2 bytes
+		// 变长：0 到 2 字节
 		if (blockSizeCode == 6)
 			out.writeInt(8, blockSize - 1);
 		else if (blockSizeCode == 7)
 			out.writeInt(16, blockSize - 1);
 		
-		// Variable-length: 0 to 2 bytes
+		// 变长：0 到 2 字节
 		if (sampleRateCode == 12)
 			out.writeInt(8, sampleRate);
 		else if (sampleRateCode == 13)
@@ -357,7 +351,7 @@ public final class FrameInfo {
 	}
 	
 	
-	// Given a uint36 value, this writes 1 to 7 whole bytes to the given output stream.
+	// 给定 uint36 值，向给定输出流写出 1 到 7 个完整字节。
 	private static void writeUtf8Integer(long val, BitOutputStream out) throws IOException {
 		if ((val >>> 36) != 0)
 			throw new IllegalArgumentException();
@@ -373,15 +367,15 @@ public final class FrameInfo {
 	}
 	
 	
-	// Returns a uint4 value representing the given block size. Pure function.
+	// 返回表示给定块大小的 uint4 值，纯函数。
 	private static int getBlockSizeCode(int blockSize) {
 		int result = searchFirst(BLOCK_SIZE_CODES, blockSize);
-		if (result != -1);  // Already done
+		if (result != -1);  // 已完成
 		else if (1 <= blockSize && blockSize <= 256)
 			result = 6;
 		else if (1 <= blockSize && blockSize <= 65536)
 			result = 7;
-		else  // blockSize < 1 || blockSize > 65536
+		else  // blockSize < 1 或 blockSize > 65536 的情形
 			throw new IllegalArgumentException();
 		
 		if ((result >>> 4) != 0)
@@ -390,12 +384,12 @@ public final class FrameInfo {
 	}
 	
 	
-	// Returns a uint4 value representing the given sample rate. Pure function.
+	// 返回表示给定采样率的 uint4 值，纯函数。
 	private static int getSampleRateCode(int sampleRate) {
 		if (sampleRate == 0 || sampleRate < -1)
 			throw new IllegalArgumentException();
 		int result = searchFirst(SAMPLE_RATE_CODES, sampleRate);
-		if (result != -1);  // Already done
+		if (result != -1);  // 已完成
 		else if (0 <= sampleRate && sampleRate < 256)
 			result = 12;
 		else if (0 <= sampleRate && sampleRate < 65536)
@@ -411,7 +405,7 @@ public final class FrameInfo {
 	}
 	
 	
-	// Returns a uint3 value representing the given sample depth. Pure function.
+	// 返回表示给定采样深度的 uint3 值，纯函数。
 	private static int getSampleDepthCode(int sampleDepth) {
 		if (sampleDepth != -1 && (sampleDepth < 1 || sampleDepth > 32))
 			throw new IllegalArgumentException();
@@ -425,7 +419,7 @@ public final class FrameInfo {
 	
 	
 	
-	/*---- Tables of constants and search functions ----*/
+	/* ---- 常量表与查找函数 ---- */
 	
 	private static final int searchFirst(int[][] table, int key) {
 		for (int[] pair : table) {

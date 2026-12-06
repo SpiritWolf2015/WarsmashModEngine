@@ -8,17 +8,14 @@ import java.nio.ByteOrder;
 import com.hiveworkshop.blizzard.casc.nio.MalformedCASCStructureException;
 import com.hiveworkshop.lang.Hex;
 
-/**
- * BLTE content entry, used to decode BLTE file data that follows it.
+/** BLTE 内容项，用于解码紧随其后的 BLTE 文件数据。
  */
 public class BLTEContent {
-	/**
-	 * BLTE content identifier.
+	/** BLTE 内容标识。
 	 */
 	private static final ByteBuffer IDENTIFIER = ByteBuffer.wrap(new byte[] { 'B', 'L', 'T', 'E' });
 
-	/**
-	 * Hash length in bytes. Should be fetched from appropriate digest length.
+	/** 哈希字节长度，应从相应摘要长度获取。
 	 */
 	private static final int HASH_LENGTH = 16;
 
@@ -35,14 +32,14 @@ public class BLTEContent {
 	public static BLTEContent[] decodeContent(final ByteBuffer storageBuffer) throws IOException {
 		final ByteBuffer contentBuffer = storageBuffer.slice();
 
-		// check identifier
+		// 检查标识符
 
 		if ((contentBuffer.remaining() < IDENTIFIER.remaining())
 				|| !contentBuffer.limit(IDENTIFIER.remaining()).equals(IDENTIFIER)) {
 			throw new MalformedCASCStructureException("missing BLTE identifier");
 		}
 
-		// decode header
+		// 解码头部
 
 		contentBuffer.limit(contentBuffer.capacity());
 		contentBuffer.position(contentBuffer.position() + IDENTIFIER.remaining());
@@ -75,7 +72,7 @@ public class BLTEContent {
 			if (flags != 0xF) {
 				throw new MalformedCASCStructureException("unknown flags");
 			}
-			// BE24 read
+			// 读取 24 位大端数据
 			final int be24Bytes = 3;
 			final ByteBuffer be24Buffer = ByteBuffer.allocate(Integer.BYTES);
 			be24Buffer.order(ByteOrder.BIG_ENDIAN);

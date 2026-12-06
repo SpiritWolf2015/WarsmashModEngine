@@ -31,10 +31,10 @@ public class CBehaviorAttackMove implements CRangedBehavior {
 	@Override
 	public boolean isWithinRange(final CSimulation simulation) {
 		if (this.justAutoAttacked = this.unit.autoAcquireAttackTargets(simulation, false)) {
-			// kind of a hack
+			// 算是一种权宜写法
 			return true;
 		}
-		return innerIsWithinRange(); // TODO this is not how it was meant to be used
+		return innerIsWithinRange(); // 待办：这不是原本预期的使用方式
 	}
 
 	private boolean innerIsWithinRange() {

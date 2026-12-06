@@ -274,7 +274,7 @@ public class JassNative945_GroupEnumUnitsOfType implements JassFunction {
 							if (unitname.equals(unit.getUnitType().getLegacyName())) {
 								if ((filter == null) || filter.evaluate(globalScope,
 										CommonTriggerExecutionScope.filterScope(triggerScope, unit))) {
-									// TODO the trigger scope for evaluation here might need to be a clean one?
+									// 待办：此处求值用的触发器作用域是否需要一个干净的作用域？
 									group.add(unit);
 								}
 							}

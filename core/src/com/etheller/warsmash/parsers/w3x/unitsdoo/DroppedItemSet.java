@@ -8,9 +8,7 @@ import com.etheller.warsmash.util.ParseUtils;
 import com.google.common.io.LittleEndianDataInputStream;
 import com.google.common.io.LittleEndianDataOutputStream;
 
-/**
- * A dropped item set.
- */
+/** 掉落物品集合。 */
 public class DroppedItemSet {
 	private final List<DroppedItem> items = new ArrayList<>();
 

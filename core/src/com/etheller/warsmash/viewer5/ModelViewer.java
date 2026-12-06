@@ -88,13 +88,13 @@ public abstract class ModelViewer {
 	public boolean addHandler(ResourceHandler handler) {
 		if (handler != null) {
 
-			// Allow to pass also the handler's module for convenience.
+			// 为方便起见，也允许传入处理器的模块。
 			if (handler.handler != null) {
 				handler = handler.handler;
 			}
 
 			if (!this.handlers.contains(handler)) {
-				// Check if the handler has a loader, and if so load it.
+				// 检查处理器是否有加载器，若有则加载。
 				if (handler.load && !handler.load(this)) {
 					onResourceLoadError();
 					return false;
@@ -148,7 +148,7 @@ public abstract class ModelViewer {
 		String extension = "";
 		boolean isFetch = false;
 
-		// If a given path solver, resolve.
+		// 若给定了路径解析器，则进行解析。
 		if (pathSolver != null) {
 			final SolvedPath solved = pathSolver.solve(src, solverParams);
 
@@ -172,12 +172,12 @@ public abstract class ModelViewer {
 			if (extension.charAt(0) != '.') {
 				extension = '.' + extension;
 			}
-			// Built-in texture sources
-			// ---- TODO not using JS code here
+			// 内置纹理来源
+			// ---- 待办：此处不使用 JS 代码
 
 			final Object[] handlerAndDataType = this.findHandler(extension.toLowerCase());
 
-			// Is there a handler for this file type?
+			// 该文件类型是否有对应处理器？
 			if (handlerAndDataType != null) {
 				if (isFetch) {
 					final Resource resource = this.fetchCache.get(finalSrc);
@@ -197,7 +197,7 @@ public abstract class ModelViewer {
 				this.fetchCache.put(finalSrc, resource);
 //				}
 
-				// TODO this is a synchronous hack, skipped some Ghostwolf code
+				// 待办：这是同步的权宜写法，跳过了部分 Ghostwolf 代码
 				try {
 					resource.loadData(this.dataSource.getResourceAsStream(finalSrc), null);
 				}
@@ -252,10 +252,10 @@ public abstract class ModelViewer {
 		final Resource cachedResource = this.fetchCache.get(path);
 
 		if (cachedResource != null) {
-			// Technically also non-generic resources can be returned here, since the fetch
-			// cache is shared.
-			// That being said, this should be used for generic resources, and it makes the
-			// typing a lot easier.
+			// 严格来说，非泛型资源也可能在此返回，因为 fetch
+			// 缓存是共享的。
+			// 话虽如此，此处应只用于泛型资源，这样
+			// 类型处理会简单得多。
 			return (GenericResource) cachedResource;
 		}
 
@@ -264,7 +264,7 @@ public abstract class ModelViewer {
 		this.resources.add(resource);
 		this.fetchCache.put(path, resource);
 
-		// TODO this is a synchronous hack, skipped some Ghostwolf code
+		// 待办：这是同步的权宜写法，跳过了部分 Ghostwolf 代码
 		try {
 			resource.loadData(dataSource.getResourceAsStream(path), null);
 		}
@@ -285,7 +285,7 @@ public abstract class ModelViewer {
 //	public Resource loadGeneric(String path, String dataType, )
 
 	public boolean unload(final Resource resource) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		final String fetchUrl = resource.fetchUrl;
 		if (!"".equals(fetchUrl)) {
 			this.fetchCache.remove(fetchUrl);
@@ -342,7 +342,7 @@ public abstract class ModelViewer {
 	public TextureMapper changeTextureMapper(final ModelInstance instance, final Object key, final Texture texture) {
 		final Map<Object, Texture> map = new HashMap<>(instance.textureMapper.textures);
 
-		if (texture instanceof Texture) { // not null?
+		if (texture instanceof Texture) { // 不为 null？
 			map.put(key, texture);
 		}
 		else {

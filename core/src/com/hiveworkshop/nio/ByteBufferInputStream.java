@@ -4,12 +4,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 
-/**
- * Simple InputStream wrapper for ByteBuffer.
- * <p>
- * This class is not thread safe.
- * <p>
- * https://stackoverflow.com/questions/4332264/wrapping-a-bytebuffer-with-an-inputstream
+/** ByteBuffer 的简单 InputStream 包装。此类非线程安全。参见 https://stackoverflow.com/questions/4332264/wrapping-a-bytebuffer-with-an-inputstream
  */
 public class ByteBufferInputStream extends InputStream {
 

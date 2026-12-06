@@ -270,7 +270,7 @@ public class JassNative670_CreateFogModifierRect implements JassFunction {
 						final CPlayer player = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						final CFogState whichState = arguments.get(1).visit(ObjectJassValueVisitor.getInstance());
 						final Rectangle whichRect = arguments.get(2).visit(ObjectJassValueVisitor.getInstance());
-						// TODO share vision thing will be busted after change of player alliance
+						// 待办：玩家联盟变更后共享视野会失效
 						final boolean sharedVision = arguments.get(3).visit(BooleanJassValueVisitor.getInstance());
 						final boolean afterUnits = arguments.get(4).visit(BooleanJassValueVisitor.getInstance());
 

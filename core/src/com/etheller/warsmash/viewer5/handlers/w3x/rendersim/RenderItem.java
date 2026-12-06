@@ -105,8 +105,8 @@ public class RenderItem implements RenderWidget {
 		this.location[0] = simulationX;
 		this.location[1] = simulationY;
 		final float groundHeight;
-		// land units will have their feet pass under the surface of the water, so items
-		// here are in the same place
+		// 地面单位的脚会没入水面之下，因此这里的物品
+		// 位于同一位置
 		final float groundHeightTerrainAndWater = map.terrain.getGroundHeight(this.location[0], this.location[1]);
 		MdxComplexInstance currentWalkableUnder;
 		currentWalkableUnder = map.getHighestWalkableUnder(this.location[0], this.location[1]);

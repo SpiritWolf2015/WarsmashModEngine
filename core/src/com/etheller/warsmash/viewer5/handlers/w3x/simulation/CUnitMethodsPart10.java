@@ -145,7 +145,7 @@ public class CUnitMethodsPart10 {
 		if ((cancelIndex >= 0) && (cancelIndex < this.outer.buildQueueTypes.length)) {
 			final QueueItemType cancelledType = this.outer.buildQueueTypes[cancelIndex];
 			if (cancelledType != null) {
-				// TODO refund here!
+				// 待办：这里要退还！
 				if (cancelIndex == 0) {
 					this.outer.constructionProgress = 0.0f;
 										{

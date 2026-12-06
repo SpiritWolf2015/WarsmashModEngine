@@ -118,7 +118,7 @@ public abstract class SkeletalNode extends GenericNode {
 
 			computedRotation.set(this.parent.inverseWorldRotation);
 			if (scene != null) {
-				// TODO null scene is stupid, and happens rarely
+				// 待办：空场景很不合理，且很少发生
 				computedRotation.mul(scene.camera.inverseRotation);
 			}
 
@@ -135,15 +135,15 @@ public abstract class SkeletalNode extends GenericNode {
 				if (computedScaling == this.localScale) {
 					computedScaling = scalingHeap.set(computedScaling);
 				}
-				// It took me many hours to deduce from playing around that this negative one
-				// multiplier should be here. I suggest a lot of testing before you remove it.
+				// 我花了好几个小时反复试验才推断出这里应该有这个负一
+				// 乘数。移除前建议做大量测试。
 				computedScaling.z *= -1;
 
 				final Camera camera = scene.camera;
 				cameraRayHeap.set(camera.billboardedVectors[6]);
 
 				rotationHeap2.set(computedRotation);
-				// Inverse that local rotation
+				// 求该局部旋转的逆
 				rotationHeap2.x = -rotationHeap2.x;
 				rotationHeap2.y = -rotationHeap2.y;
 				rotationHeap2.z = -rotationHeap2.z;
@@ -163,7 +163,7 @@ public abstract class SkeletalNode extends GenericNode {
 				cameraRayHeap.set(camera.billboardedVectors[6]);
 
 				rotationHeap2.set(computedRotation);
-				// Inverse that local rotation
+				// 求该局部旋转的逆
 				rotationHeap2.x = -rotationHeap2.x;
 				rotationHeap2.y = -rotationHeap2.y;
 				rotationHeap2.z = -rotationHeap2.z;
@@ -183,7 +183,7 @@ public abstract class SkeletalNode extends GenericNode {
 				cameraRayHeap.set(camera.billboardedVectors[6]);
 
 				rotationHeap2.set(computedRotation);
-				// Inverse that local rotation
+				// 求该局部旋转的逆
 				rotationHeap2.x = -rotationHeap2.x;
 				rotationHeap2.y = -rotationHeap2.y;
 				rotationHeap2.z = -rotationHeap2.z;
@@ -217,18 +217,18 @@ public abstract class SkeletalNode extends GenericNode {
 
 		RenderMathUtils.mul(this.worldRotation, this.parent.worldRotation, computedRotation);
 
-		// Inverse world rotation
+		// 世界旋转的逆
 		this.inverseWorldRotation.x = -this.worldRotation.x;
 		this.inverseWorldRotation.y = -this.worldRotation.y;
 		this.inverseWorldRotation.z = -this.worldRotation.z;
 		this.inverseWorldRotation.w = this.worldRotation.w;
 
-		// Inverse world scale
+		// 世界缩放的逆
 		this.inverseWorldScale.x = 1 / this.worldScale.x;
 		this.inverseWorldScale.y = 1 / this.worldScale.y;
 		this.inverseWorldScale.z = 1 / this.worldScale.z;
 
-		// World location
+		// 世界坐标位置
 		final float x = this.pivot.x;
 		final float y = this.pivot.y;
 		final float z = this.pivot.z;
@@ -239,7 +239,7 @@ public abstract class SkeletalNode extends GenericNode {
 		this.worldLocation.z = (this.worldMatrix.val[Matrix4.M20] * x) + (this.worldMatrix.val[Matrix4.M21] * y)
 				+ (this.worldMatrix.val[Matrix4.M22] * z) + this.worldMatrix.val[Matrix4.M23];
 
-		// Inverse world location
+		// 世界坐标位置的逆
 		this.inverseWorldLocation.x = -this.worldLocation.x;
 		this.inverseWorldLocation.y = -this.worldLocation.y;
 		this.inverseWorldLocation.z = -this.worldLocation.z;

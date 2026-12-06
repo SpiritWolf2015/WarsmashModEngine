@@ -272,14 +272,14 @@ public class JassNative511_GetPlayerTypedUnitCount implements JassFunction {
 						final boolean includeUpgrades = arguments.get(3).visit(BooleanJassValueVisitor.getInstance());
 						final List<CUnit> units = outer.simulation.getUnits();
 						int count = 0;
-						// TODO includeUpgrades is NYI!!
+						// 待办：includeUpgrades 尚未实现！！
 						for (final CUnit unit : units) {
 							if (unit.getPlayerIndex() == whichPlayer.getId()) {
 								if (legacySystemUnitTypeName.equals(unit.getUnitType().getLegacyName())) {
 									if ((includeIncomplete || !unit.isConstructing())
 											&& (includeUpgrades || !unit.isUpgrading())) {
-										// TODO this might not actually be what includeUpgrades means, it probably means
-										// to include higher tier of hall when asked for lower tier type ID
+										// 待办：这可能并不是 includeUpgrades 的真实含义，它大概表示
+										// 请求低等级大厅类型 ID 时包含更高等级的大厅
 										count++;
 									}
 								}

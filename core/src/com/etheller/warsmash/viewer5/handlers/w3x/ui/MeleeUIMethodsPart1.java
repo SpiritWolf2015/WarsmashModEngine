@@ -244,7 +244,7 @@ public class MeleeUIMethodsPart1 {
 		}
 		final UIFrame clickedUIFrame = this.outer.rootFrame.touchDown(screenCoordsVector.x, screenCoordsVector.y, button);
 		if (clickedUIFrame == null) {
-			// try to interact with world
+			// 尝试与世界交互
 			if (this.outer.activeCommand != null) {
 				if (button == Input.Buttons.RIGHT) {
 					this.outer.activeCommandUnit = null;new MeleeUITouchDownPart4(this.outer).run();

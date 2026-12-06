@@ -86,9 +86,9 @@ public class PKExploder {
 			if( (bit_buff & 0x01) != 0 ){
 				WasteBits((byte) 1);
 				
-				// --- repeat bytes
+				// --- 重复字节
 				
-				// get length
+				// 取长度
 				short length_code = (short) LENGTH_CODES[bit_buff & 0xFF];
 				WasteBits((byte) LEN_BITS[length_code]);
 				
@@ -109,7 +109,7 @@ public class PKExploder {
 		        
 		        length_code+= 2;
 		        
-		        // get distance
+		        // 取距离
 		        byte dist_pos_code = DIST_POS_CODES[bit_buff & 0xFF];
 		        byte dist_pos_bits = DIST_BITS[dist_pos_code];
 		        WasteBits(dist_pos_bits);
@@ -117,19 +117,19 @@ public class PKExploder {
 		        short distance;
 		        
 		        if(length_code == 2){
-		            // If the repetition is only 2 bytes length,
-		            // then take 2 bits from the stream in order to get the distance
+		            // 若重复长度仅为 2 字节，
+		            // 则从流中取 2 位以得到距离
 		            distance = (short) ((dist_pos_code << 2) | (bit_buff & 0x03));
 		            WasteBits((byte) 2);
 		        }else{
-		            // If the repetition is more than 2 bytes length,
-		            // then take "dsize_bits" bits in order to get the distance
+		            // 若重复长度超过 2 字节，
+		            // 则取 "dsize_bits" 位以得到距离
 		            distance = (short) ((dist_pos_code << dsize_bits) | (bit_buff & dsize_mask));
 		            WasteBits(dsize_bits);
 		        }
 		        distance+= 1;
 		        
-		        // do the copying
+		        // 执行复制
 		        int target = out.position();
 		        int source = target - distance;
 		        
@@ -147,24 +147,24 @@ public class PKExploder {
 			}else{
 				WasteBits((byte) 1);
 				
-				// --- raw byte
+				// --- 原始字节
 				
 								{
 					final Object _sw163 = ctype;
 						if ((((Enum<?>) _sw163).name().equals("CMP_BINARY"))) {
 
-												// read raw byte
+												// 读取原始字节
 												byte uncompressed_byte = (byte) (bit_buff & 0xFF);
 												WasteBits((byte) 8);
 
-												// write raw byte
+												// 写出原始字节
 												out.put(uncompressed_byte);
 
 
 						}
 						else if ((((Enum<?>) _sw163).name().equals("CMP_ASCII"))) {
 
-												// TODO add ASCII decompression stuff here
+												// 待办：此处补充 ASCII 解压逻辑
 												LOGGER.error("pkware ascii compression not supported");
 												return;
 
@@ -179,22 +179,22 @@ public class PKExploder {
 	}
 	
 	public void explode(ByteBuffer in, ByteBuffer out) throws PKException{
-		// set in and out buffers
+		// 设置输入与输出缓冲区
 		this.in = in;
 		this.out = out;
 		if( in.remaining() <= 4 ) throw new PKException("received bad data");
 		
-		// initialize state with compression header
+		// 用压缩头初始化状态
 		ctype = in.get();
 		dsize_bits = in.get();
 		bit_buff = (short) (in.get() & 0xFF);
 		extra_bits = 0;
 		
-		// dictionary size mask
+		// 字典大小掩码
 		if( dsize_bits < 4 || 6 < dsize_bits  ) throw new PKException("invalid dictionary size");
 		dsize_mask = (byte) (0xFFFF >> (0x10 - dsize_bits));
 		
-		// setup compression type dependent data
+		// 准备与压缩类型相关的数据
 				{
 			final Object _sw162 = ctype;
 				if ((((Enum<?>) _sw162).name().equals("CMP_BINARY"))) {
@@ -203,7 +203,7 @@ public class PKExploder {
 				}
 				else if ((((Enum<?>) _sw162).name().equals("CMP_ASCII"))) {
 
-								// TODO add ASCII decompression stuff here
+								// 待办：此处补充 ASCII 解压逻辑
 								LOGGER.error("pkware ascii compression not supported");
 								return;
 
@@ -214,7 +214,7 @@ public class PKExploder {
 				}
 		}
 		
-		// perform explode
+		// 执行 explode
         try{
         	expand();
         }catch( BufferUnderflowException e ){

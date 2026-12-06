@@ -15,7 +15,7 @@ public interface ClickableFrame extends UIFrame {
 
 	void onClick(int button);
 
-	// played on click
+	// 点击时播放
 	String getSoundKey();
 
 	void mouseDragged(GameUI rootFrame, Viewport uiViewport, float x, float y);

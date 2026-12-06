@@ -43,8 +43,8 @@ public class TypeCastToArrayJassValueVisitor implements JassValueVisitor<JassVal
 
 	@Override
 	public JassValue accept(final ArrayJassValue value) {
-		// NOTE: maybe later allow us to type cast everything in the array together,
-		// although that would be very slow
+		// 注意：也许以后允许我们把数组里的所有对象一起类型转换，
+		// 尽管那会非常慢
 		return value;
 	}
 

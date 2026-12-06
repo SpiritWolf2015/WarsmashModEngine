@@ -1,42 +1,24 @@
 package com.hiveworkshop.json;
 
-/**
- * The JSONException is thrown by the JSON.org classes when things are amiss.
- *
- * @author JSON.org
- * @version 2015-12-09
+/** JSON.org 的类在出问题时抛出 JSONException。@author JSON.org，@version 2015-12-09
  */
 public class JSONException extends RuntimeException {
-    /** Serialization ID */
+    /** 序列化标识 */
     private static final long serialVersionUID = 0;
 
-    /**
-     * Constructs a JSONException with an explanatory message.
-     *
-     * @param message
-     *            Detail about the reason for the exception.
+    /** 构造带说明消息的 JSONException。@param message 为异常原因的详情。
      */
     public JSONException(final String message) {
         super(message);
     }
 
-    /**
-     * Constructs a JSONException with an explanatory message and cause.
-     * 
-     * @param message
-     *            Detail about the reason for the exception.
-     * @param cause
-     *            The cause.
+    /** 构造带说明消息与原因的 JSONException。@param message 为异常原因的详情，@param cause 为原因。
      */
     public JSONException(final String message, final Throwable cause) {
         super(message, cause);
     }
 
-    /**
-     * Constructs a new JSONException with the specified cause.
-     * 
-     * @param cause
-     *            The cause.
+    /** 由指定原因构造新的 JSONException。@param cause 为原因。
      */
     public JSONException(final Throwable cause) {
         super(cause.getMessage(), cause);

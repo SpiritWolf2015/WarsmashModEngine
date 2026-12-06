@@ -270,7 +270,7 @@ public class JassNative627_GetUnitAbilityLevel implements JassFunction {
 						}
 						final CAbility ability = whichWidget
 								.getAbility(GetAbilityByRawcodeVisitor.getInstance().reset(new War3ID(rawcode)));
-						// TODO below code is very stupid!!
+						// 待办：以下代码写法很差！！
 						return IntegerJassValue.of(ability == null ? 0 : 1);
 
 	}

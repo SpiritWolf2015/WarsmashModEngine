@@ -54,7 +54,7 @@ public abstract class CBasePlayer implements CPlayerJass {
 		this.racePrefs = new CRacePreferences();
 		for (int i = 0; i < this.alliances.length; i++) {
 			if (i == id) {
-				// player is fully allied with self
+				// 玩家与自身完全结盟
 				this.alliances[i] = EnumSet.allOf(CAllianceType.class);
 			}
 			else {
@@ -130,7 +130,7 @@ public abstract class CBasePlayer implements CPlayerJass {
 
 	@Override
 	public void setRacePref(final CRacePreference racePref) {
-		// TODO should this clear? there's a case to be made for keeping old value
+		// 待办：这里该清空吗？保留旧值也有一定道理
 		// perhaps
 		this.racePrefs.clear();
 		this.racePrefs.add(racePref);

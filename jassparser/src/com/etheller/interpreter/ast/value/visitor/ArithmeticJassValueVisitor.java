@@ -84,7 +84,7 @@ public class ArithmeticJassValueVisitor implements JassValueVisitor<JassValue> {
 		if (!leftHandType.isNullable()) {
 			throw new UnsupportedOperationException("Cannot operate on null for type: " + leftHandType.getName());
 		}
-		// TODO would be nice not to have to call getNullValue here...
+		// 待办：最好此处不必调用 getNullValue
 		if (this.rightHand == null) {
 			return this.sign.apply(value, leftHandType.getNullValue());
 		}
@@ -97,7 +97,7 @@ public class ArithmeticJassValueVisitor implements JassValueVisitor<JassValue> {
 		if (!leftHandType.isNullable()) {
 			throw new UnsupportedOperationException("Cannot operate on null for type: " + leftHandType.getName());
 		}
-		// TODO would be nice not to have to call getNullValue here...
+		// 待办：最好此处不必调用 getNullValue
 		if (this.rightHand == null) {
 			return this.sign.apply(value, leftHandType.getNullValue());
 		}

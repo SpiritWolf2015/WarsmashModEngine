@@ -53,7 +53,7 @@ public class GamingNetworkServerBusinessLogicImpl {
 	}
 
 	public void disconnected(GamingNetworkServerToClientWriter writer) {
-		// TODO this is not efficient, and may make DDOS hit us badly
+		// 待办：这效率不高，可能让 DDOS 严重冲击我们
 		SessionImpl sessionToKill = null;
 		for (final SessionImpl session : this.tokenToSession.values()) {
 			if (session.mostRecentConnectionContext == writer) {
@@ -267,7 +267,7 @@ public class GamingNetworkServerBusinessLogicImpl {
 			else {
 				final HostedGame hostedGame = this.nameLowerCaseToGame.get(session.currentGameName);
 				if (hostedGame.isMapFullyLoaded()) {
-					// easy case: send map
+					// 简单情形：发送地图
 					LOGGER.error(session.getUser().getUsername() + " - sending map");
 					hostedGame.sendMap(connectionContext);
 					hostedGame.resendLobby(connectionContext);
@@ -297,8 +297,8 @@ public class GamingNetworkServerBusinessLogicImpl {
 			joinChannel(sessionToken, session.lastActiveChatChannel, connectionContext);
 		}
 		else {
-			// TODO maybe some other message here to let client know to return to
-			// the welcome screen?? Should we just let them handle both of these cases?
+			// 待办：也许这里该用别的消息让客户端知道要返回
+			// 欢迎界面？？还是让它们自行处理这两种情形？
 			joinChannel(sessionToken, "Default Channel", connectionContext);
 		}
 	}
@@ -456,7 +456,7 @@ public class GamingNetworkServerBusinessLogicImpl {
 				this.nameLowerCaseToGame.remove(previousGameKey);
 			}
 			else if (session.getUser() == previousGame.getHostUser()) {
-				// host leaves the game, but it is not empty.
+				// 主机离开游戏，但游戏并不为空。
 				closeGame(previousGameKey, previousGame);
 
 			}
@@ -544,13 +544,13 @@ public class GamingNetworkServerBusinessLogicImpl {
 	public void queryGamesList(final long sessionToken, final GamingNetworkClientConnectionContext connectionContext) {
 		final SessionImpl session = getSession(sessionToken, connectionContext);
 		if (session != null) {
-			// TODO this code paradigm is stupid and gives the client an incentive to modify
-			// their client to request this as frequently as possible. That is stupid, and
-			// the client should instead send us some form of subscribe message after which
-			// we would send them a throttled feed. However, the setup for the throttled
-			// feed felt like it would be a waste of time so in the interest of development
-			// time, for now I am doing a basic request/reply that allows the client to ask
-			// us for the games list whenever they want.
+			// 待办：这种代码范式很愚蠢，会诱使客户端
+			// 改自己的客户端以尽可能频繁地请求。这很愚蠢，
+			// 客户端本应发某种订阅消息，之后我们
+			// 再向它们推送限流的更新。不过搭建限流
+			// 推送感觉浪费时间，为赶开发进度，
+			// 目前先用基本的请求与应答，允许客户端随时
+			// 向我们索取游戏列表。
 			connectionContext.beginGamesList();
 			for (final Map.Entry<String, HostedGame> nameAndGame : this.nameLowerCaseToGame.entrySet()) {
 				final HostedGame game = nameAndGame.getValue();

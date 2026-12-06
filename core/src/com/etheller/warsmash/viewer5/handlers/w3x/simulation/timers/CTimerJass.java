@@ -43,14 +43,14 @@ public class CTimerJass extends CTimerJassBase implements CExtensibleHandle, CHa
 	@Override
 	public void onFire(final CSimulation simulation) {
 		final CommonTriggerExecutionScope handlerScope = CommonTriggerExecutionScope.expiringTimer(null, this);
-		// Snapshotting these values at the top... This is leaky and later I should make
-		// a better solution, but I was having a problem with bj_stockUpdateTimer where
-		// it would
-		// modify its own state while firing, and I put this in as an ideological
-		// safeguard so that
-		// the handler func cannot append more triggers to ourself or change our
-		// behavior when we
-		// are only halfway done firing.
+		// 在开头快照这些值……这种写法有泄漏之嫌，之后应改进
+		// 更好的方案，但我在 bj_stockUpdateTimer 上遇到了问题
+		// 它会
+		// 在触发期间修改自身状态，我加这条是作为一种理念上的
+		// 保护措施，使得
+		// 处理函数不能再给自身追加触发器或改变我们的
+		// 当我们……时的行为
+		// 只执行到一半。
 		final CodeJassValue handlerFunc = this.handlerFunc;
 		final List<Trigger> eventTriggers = this.eventTriggers.isEmpty() ? Collections.emptyList()
 				: new ArrayList<>(this.eventTriggers);

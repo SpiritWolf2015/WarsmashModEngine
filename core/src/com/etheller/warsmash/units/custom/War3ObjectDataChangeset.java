@@ -24,14 +24,7 @@ import com.etheller.warsmash.util.War3ID;
 import com.google.common.io.LittleEndianDataInputStream;
 import com.google.common.io.LittleEndianDataOutputStream;
 
-/**
- * Inspired by PitzerMike's obj.h, without a lot of immediate focus on Java
- * conventions. I will probably get it converted over to Java conventions once I
- * have a working replica of his obj.h code.
- *
- * @author Eric
- *
- */
+/** 受 PitzerMike 的 obj.h 启发，暂不太顾及 Java 规范。等把他的 obj.h 代码复刻可用后，大概会改成 Java 规范。@author Eric */
 public final class War3ObjectDataChangeset {
 	private static final Logger LOGGER = LogManager.getLogger(War3ObjectDataChangeset.class);
 
@@ -290,7 +283,7 @@ public final class War3ObjectDataChangeset {
 					if (rest.length() == 4) {
 						final War3ID newId = War3ID.fromString(rest);
 						final ObjectDataChangeEntry existingObjectWithMatchingId = map.get(newId);
-						if (isOriginal) {// obj.cpp: update id and name
+						if (isOriginal) {// obj.cpp：更新 ID 与名称
 							current.setOldId(newId);
 						}
 						else {
@@ -298,7 +291,7 @@ public final class War3ObjectDataChangeset {
 						}
 						firstNameChange.setStrval(firstNameChange.getStrval().substring(0, pos));
 						if (existingObjectWithMatchingId != null) {
-							// obj.cpp: carry over all changes
+							// obj.cpp：承接全部变更
 							final Iterator<Map.Entry<War3ID, List<Change>>> changeIterator = current.getChanges()
 									.iterator();
 							while (changeIterator.hasNext()) {
@@ -315,32 +308,32 @@ public final class War3ObjectDataChangeset {
 									while (replaceIterator.hasNext()) {
 										final Change changeToOverwrite = replaceIterator.next();
 										if (changeToOverwrite.getLevel() != changeToCopy.getLevel()) {
-											// obj.cpp: we can only replace
-											// changes with the same
+											// obj.cpp：只能替换
+											// 具有相同内容的变更
 											// level/variation
 											continue;
 										}
 										if (copiedChangeId.equals(nameId)) {
-											// obj.cpp: carry over further
+											// obj.cpp：继续承接
 											// references
 											pos = changeToOverwrite.getStrval().lastIndexOf("::");
 											if ((pos != -1) && (changeToOverwrite.getStrval().length() > (pos + 2))) {
 												rest = changeToOverwrite.getStrval().substring(pos + 2);
 												if ((rest.length() == 4) || "REMOVE".equals(rest)) {
 													changeToCopy.setStrval(changeToCopy.getStrval() + "::" + rest);
-													// so if this is a peasant, whose name was "Peasant::hfoo"
-													// and when we copied his data onto the footman, we found
-													// that the footman was named "Footman::hkni", then at that
-													// point we set the peasant's name to be "Peasant::hkni"
-													// because we are about to copy it onto the footman.
-													// And, we already set it to just "Peasant", so
-													// appending the "::" and the 'rest' variable is enough.
-													// Then, on a further loop iteration, in theory
-													// we will copoy the footman who is named Peasant
-													// onto the knight.
+													// 所以若这是农民，其名称为 "Peasant::hfoo"
+													// 而当我们把他的数据复制到步兵上时发现
+													// 该步兵名为 "Footman::hkni"，那么此时
+													// 我们把农民的名称设为 "Peasant::hkni"
+													// 因为接下来要把它复制到步兵上。
+													// 而且我们已经把它设成只有 "Peasant"，所以
+													// 追加 "::" 和 'rest' 变量就够了。
+													// 然后，理论上在后续循环迭代中
+													// 我们会把名为 Peasant 的步兵
+													// 复制到骑士上。
 													//
-													// TODO but what if we already copied the footman onto the knight?
-													// did PitzerMike consider this in obj.cpp?
+													// 待办：但如果我们已经把步兵复制到骑士上了呢？
+													// PitzerMike 在 obj.cpp 里考虑过这点吗？
 												}
 											}
 										}
@@ -358,14 +351,14 @@ public final class War3ObjectDataChangeset {
 								}
 							}
 						}
-						else { // obj.cpp: an object with that id didn't exist
+						else { // obj.cpp：具有该 ID 的对象不存在
 							idsToRemoveFromMap.add(entry.getKey());
 							idsToObjectsForAddingToMap.put(newId, current.clone());
 						}
 					}
-					else if ("REMOVE".equals(rest)) { // obj.cpp: want to remove the object
+					else if ("REMOVE".equals(rest)) { // obj.cpp：希望移除该对象
 						idsToRemoveFromMap.add(entry.getKey());
-					} // obj.cpp: in all other cases keep it untouched
+					} // obj.cpp：其它情形保持不动
 				}
 			}
 
@@ -391,17 +384,17 @@ public final class War3ObjectDataChangeset {
 				{
 			final Object _sw26 = cur;
 				if ((((Character) _sw26) == '&')) {
-					 // skip ' because often jass parsers don't handle escaped rawcodes like '\''
+					 // 跳过 '，因为 jass 解析器常不能处理 '\'' 这类转义原始码
 								return '(';
 
 				}
 				else if ((((Character) _sw26) == '/')) {
-					 // skip digits
+					 // 跳过数字
 								return ':';
 
 				}
 				else if ((((Character) _sw26) == '@')) {
-					 // skip capital letters
+					 // 跳过大写字母
 								return '['; // skip \ for the sam reason like ' ('\\')
 
 				}
@@ -416,7 +409,7 @@ public final class War3ObjectDataChangeset {
 
 				}
 				else if ((((Character) _sw26) == '~')) {
-					 // close circle and restart at !
+					 // 闭合圆圈并从 ! 重新开始
 								return '!';
 
 				}
@@ -428,9 +421,9 @@ public final class War3ObjectDataChangeset {
 		}
 	}
 
-	// we use only special characters to avoid collisions with existing objects
-	// the first character must remain unchanged though because it can have a
-	// special meaning
+	// 我们只用特殊字符，避免与已有对象冲突
+	// 但首字符必须保持不变，因为它可能有
+	// 特殊含义
 	public War3ID getunusedid(final War3ID substitutefor) {
 		this.lastused = this.lastused.set(0, substitutefor.charAt(0));
 		this.lastused = this.lastused.set(3, nextchar(substitutefor.charAt(3)));
@@ -449,7 +442,7 @@ public final class War3ObjectDataChangeset {
 		while (sourceObjectIterator.hasNext()) {
 			final Map.Entry<War3ID, ObjectDataChangeEntry> sourceObject = sourceObjectIterator.next();
 			if (target.containsKey(sourceObject.getKey())) {
-				// obj.cpp: we have a collision
+				// obj.cpp：出现冲突
 				War3ID oldId;
 				War3ID replacementId;
 
@@ -460,8 +453,8 @@ public final class War3ObjectDataChangeset {
 						if (((((Enum<?>) _sw25).name().equals("CREATE_NEW_ID")))) {
 
 												oldId = sourceObject.getKey();
-												// obj.cpp: get new id until we finally have one that isn't used yet, or we're
-												// out of ids
+												// obj.cpp：不断取新 ID，直到拿到未使用的，或
+												// ID 用尽
 												replacementId = getunusedid(oldId);
 												while (!((oldId.charAt(1) == '~') && (oldId.charAt(2) == '~') && (oldId.charAt(3) == '~'))
 														&& targetCustom.containsKey(replacementId)) {
@@ -579,7 +572,7 @@ public final class War3ObjectDataChangeset {
 					final int reforgedJunk = stream.readInt();
 				}
 			}
-			final int ccount = stream.readInt();// Retera: I assume this is change count?
+			final int ccount = stream.readInt();// Retera：我猜这是变更计数？
 			if ((ccount == 0) && isOriginal) {
 				// throw new IOException("we seem to have reached the end of the stream and get
 				// zeroes");

@@ -61,10 +61,10 @@ public class CBehaviorPatrol implements CRangedBehavior {
 	@Override
 	public boolean isWithinRange(final CSimulation simulation) {
 		if (this.justAutoAttacked = this.unit.autoAcquireTargets(simulation, false)) {
-			// kind of a hack
+			// 算是一种权宜写法
 			return true;
 		}
-		return this.unit.distance(this.target.x, this.target.y) <= 16f; // TODO this is not how it was meant to be used
+		return this.unit.distance(this.target.x, this.target.y) <= 16f; // 待办：这不是原本预期的使用方式
 	}
 
 	@Override

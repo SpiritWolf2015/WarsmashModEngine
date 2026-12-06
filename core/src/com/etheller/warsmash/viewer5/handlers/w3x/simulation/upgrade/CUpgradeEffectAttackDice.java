@@ -18,7 +18,7 @@ public class CUpgradeEffectAttackDice implements CUpgradeEffect {
 		for (final CUnitAttack attack : unit.getUnitSpecificAttacks()) {
 			attack.setDamageDice(attack.getDamageDice() + CUpgradeEffectUtil.levelValue(base, mod, level - 1));
 		}
-		unit.notifyAttacksChanged(); // rebuild <min> - <max> ui for selected unit maybe
+		unit.notifyAttacksChanged(); // 可能需要为选中单位重建 <min>-<max> 的界面
 	}
 
 	@Override
@@ -26,6 +26,6 @@ public class CUpgradeEffectAttackDice implements CUpgradeEffect {
 		for (final CUnitAttack attack : unit.getUnitSpecificAttacks()) {
 			attack.setDamageDice(attack.getDamageDice() - CUpgradeEffectUtil.levelValue(base, mod, level - 1));
 		}
-		unit.notifyAttacksChanged(); // rebuild <min> - <max> ui for selected unit maybe
+		unit.notifyAttacksChanged(); // 可能需要为选中单位重建 <min>-<max> 的界面
 	}
 }

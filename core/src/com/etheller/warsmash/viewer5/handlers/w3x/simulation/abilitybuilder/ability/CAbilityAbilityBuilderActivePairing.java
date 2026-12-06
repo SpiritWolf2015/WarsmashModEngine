@@ -207,7 +207,7 @@ public class CAbilityAbilityBuilderActivePairing extends CAbilityAbilityBuilderG
 					}
 				}
 				if (!ordered) {
-					// Failed to order any partners despite wanting to
+					// 尽管想给伙伴下令，却一个都没成功
 //					System.err.println(
 //							caster.getUnitType().getName() + " Attempted to order parter(s) but failed to order any: "
 //									+ (isOffId ? this.orderPairedUnitOffOrderId(game, caster)
@@ -334,7 +334,7 @@ public class CAbilityAbilityBuilderActivePairing extends CAbilityAbilityBuilderG
 		}
 	}
 
-	// Method to search out partner unit
+	// 查找配对单位的方法
 	boolean canPairWith(CSimulation game, CUnit caster, CUnit target) {
 		if (caster.isPaused() || target.isPaused() || caster.getPlayerIndex() != target.getPlayerIndex()) {
 //			System.err.println(
@@ -403,7 +403,7 @@ public class CAbilityAbilityBuilderActivePairing extends CAbilityAbilityBuilderG
 		return this.pairSearchRadius;
 	}
 
-	// Methods to determine how targeting works
+	// 判定目标选取方式的方法
 	@Override
 	public boolean autoTargetParter(CSimulation game, CUnit caster) {
 		return this.autoTargetPartner;
@@ -412,7 +412,7 @@ public class CAbilityAbilityBuilderActivePairing extends CAbilityAbilityBuilderG
 	@Override
 	public int maxPartners(CSimulation game, CUnit caster) {
 		return this.maxPartners;
-	} // should only be one if autoTargetParter is false
+	} // 仅当 autoTargetParter 为 false 时才应只有一个
 
 	// Internal order to give to casting unit (generally used if auto targeting a
 	// partner. Not always needed)
@@ -426,7 +426,7 @@ public class CAbilityAbilityBuilderActivePairing extends CAbilityAbilityBuilderG
 		return this.internalOffOrderId;
 	}
 
-	// Optional order to send to paired unit
+	// 可选地发送给配对单位的订单
 	@Override
 	public boolean orderPairedUnit(CSimulation game, CUnit caster) {
 		return this.orderPairedUnit;
@@ -442,7 +442,7 @@ public class CAbilityAbilityBuilderActivePairing extends CAbilityAbilityBuilderG
 		return this.orderPairedUnitOffOrderId;
 	}
 
-	// Not Used
+	// 未使用
 	@Override
 	public CBehavior begin(CSimulation game, CUnit caster, int orderId, AbilityPointTarget point) {
 		return null;

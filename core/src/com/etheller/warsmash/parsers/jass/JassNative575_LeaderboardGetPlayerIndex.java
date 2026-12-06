@@ -263,7 +263,7 @@ public class JassNative575_LeaderboardGetPlayerIndex implements JassFunction {
 	public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
 			final TriggerExecutionScope triggerScope) {
 
-						// TODO NYI
+						// 待办：尚未实现
 						return IntegerJassValue.of(0);
 
 	}

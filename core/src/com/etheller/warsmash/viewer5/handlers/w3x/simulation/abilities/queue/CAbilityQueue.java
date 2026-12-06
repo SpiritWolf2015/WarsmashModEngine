@@ -257,7 +257,7 @@ public final class CAbilityQueue extends AbstractCAbility {
 
 	@Override
 	public void onSetUnitType(final CSimulation game, final CUnit cUnit) {
-		// NOTE: this method not actually used, because CAbilityQueue is not Aliased
+		// 注意：该方法实际未被使用，因为 CAbilityQueue 不是 Aliased
 		final CUnitType unitType = cUnit.getUnitType();
 		this.unitsTrained.clear();
 		this.researchesAvailable.clear();
@@ -267,7 +267,7 @@ public final class CAbilityQueue extends AbstractCAbility {
 
 	@Override
 	public void onDeath(final CSimulation game, final CUnit cUnit) {
-		// refund stuff when building dies
+		// 建筑死亡时退还相关资源
 		while (cUnit.getBuildQueueTypes()[0] != null) {
 			cUnit.cancelBuildQueueItem(game, 0);
 		}

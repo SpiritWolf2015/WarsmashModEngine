@@ -147,11 +147,11 @@ this.mapChecksum = mapChecksum;
 									this.outer.battleNetUI.getLastHostedGamePath());
 						}
 						else {
-							// joining game as non-host
+							// 以非主机身份加入游戏
 							final String mapNameLower = mapName.toLowerCase(Locale.US);
 							if (!(mapNameLower.endsWith(".w3m") || mapNameLower.endsWith(".w3x")
 									|| mapNameLower.endsWith(".wsm"))) {
-								// error, not a map file
+								// 错误，不是地图文件
 								MenuUI.LOGGER.error("ERROR!!! NOT A MAP FILE: " + this.mapName);
 								this.gamingNetworkConnection
 										.leaveGame(this.outer.battleNetUI.getGamingNetworkSessionToken());

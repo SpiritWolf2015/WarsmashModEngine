@@ -111,7 +111,7 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 		this.name = parser.getName();
 		this.blendTime = parser.getBlendTime();
 
-		// Initialize the bounds.
+		// 初始化边界。
 		final MdlxExtent extent = parser.getExtent();
 		final float[] min = extent.getMin();
 		final float[] max = extent.getMax();
@@ -127,10 +127,10 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 			this.sequences.add(new Sequence(sequence));
 		}
 
-		// Global sequences
+		// 全局序列
 		this.globalSequences.addAll(parser.getGlobalSequences());
 
-		// Texture animations
+		// 纹理动画
 		for (final MdlxTextureAnimation textureAnimation : parser.getTextureAnimations()) {
 			this.textureAnimations.add(new TextureAnimation(this, textureAnimation));
 		}
@@ -183,9 +183,9 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 			final MdlxTextureWrapMode wrapMode = texture.getWrapMode();
 
 			if (replaceableId != 0) {
-				// TODO This uses dumb, stupid, terrible, no-good hardcoded replaceable IDs
-				// instead of the real system, because currently MdxSimpleInstance is not
-				// supporting it correctly.
+				// 待办：这里用了糟糕透顶的硬编码可替换 ID，
+				// 而不是真正的系统，因为目前 MdxSimpleInstance
+				// 没有正确支持它。
 				final String idString = ((replaceableId == 1) || (replaceableId == 2)) ? ReplaceableIds.getIdString(0)
 						: "";
 				path = "ReplaceableTextures\\" + ReplaceableIds.getPathString(replaceableId) + idString + ".blp";
@@ -206,7 +206,7 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 
 			final Texture viewerTexture = (Texture) viewer.load(path, pathSolver, solverParams);
 
-			// When the texture will load, it will apply its wrap modes.
+			// 纹理加载完成后会应用其环绕模式。
 			if (wrapMode.isWrapWidth()) {
 				viewerTexture.setWrapS(true);
 			}
@@ -219,7 +219,7 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 			this.textures.add(viewerTexture);
 		}
 
-		// Geoset animations
+		// Geoset 动画
 		for (final MdlxGeosetAnimation geosetAnimation : parser.getGeosetAnimations()) {
 			this.geosetAnimations.add(new GeosetAnimation(this, geosetAnimation));
 		}
@@ -229,7 +229,7 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 
 		this.pivotPoints = parser.getPivotPoints();
 
-		// Tracks the IDs of all generic objects
+		// 跟踪全部泛型对象的 ID
 		int objectId = 0;
 
 		// Bones
@@ -252,17 +252,17 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 			this.attachments.add(new Attachment(this, attachment, objectId++));
 		}
 
-		// Particle Emitters
+		// 粒子发射器
 		for (final MdlxParticleEmitter particleEmitter : parser.getParticleEmitters()) {
 			this.particleEmitters.add(new ParticleEmitterObject(this, particleEmitter, objectId++));
 		}
 
-		// Particle Emitters 2
+		// 粒子发射器 2
 		for (final MdlxParticleEmitter2 particleEmitter2 : parser.getParticleEmitters2()) {
 			this.particleEmitters2.add(new ParticleEmitter2Object(this, particleEmitter2, objectId++));
 		}
 
-		// Ribbon emitters
+		// 飘带发射器
 		for (final MdlxRibbonEmitter ribbonEmitter : parser.getRibbonEmitters()) {
 			this.ribbonEmitters.add(new RibbonEmitterObject(this, ribbonEmitter, objectId++));
 		}
@@ -272,17 +272,17 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 			this.cameras.add(new Camera(this, camera));
 		}
 
-		// Event objects
+		// 事件对象
 		for (final MdlxEventObject eventObject : parser.getEventObjects()) {
 			this.eventObjects.add(new EventObjectEmitterObject(this, eventObject, objectId++));
 		}
 
-		// Collision shapes
+		// 碰撞形状
 		for (final MdlxCollisionShape collisionShape : parser.getCollisionShapes()) {
 			this.collisionShapes.add(new CollisionShape(this, collisionShape, objectId++));
 		}
 
-		// One array for all generic objects.
+		// 一个数组存放全部泛型对象。
 		this.genericObjects.addAll(this.bones);
 		this.genericObjects.addAll(this.lights);
 		this.genericObjects.addAll(this.helpers);
@@ -293,13 +293,13 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 		this.genericObjects.addAll(this.eventObjects);
 		this.genericObjects.addAll(this.collisionShapes);
 
-		// Render groups.
+		// 渲染组。
 		SetupGroups.setupGroups(this);
 
-		// SimpleInstance render group.
+		// SimpleInstance 渲染组。
 		SetupSimpleGroups.setupSimpleGroups(this);
 
-		// Creates the sorted indices array of the generic objects
+		// 创建泛型对象的有序索引数组
 		try {
 			setupHierarchy(-1);
 		}
@@ -307,7 +307,7 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 			LOGGER.info("bah");
 		}
 
-		// Keep a sorted array.
+		// 保留一个有序数组。
 		for (int i = 0, l = this.genericObjects.size(); i < l; i++) {
 			this.sortedGenericObjects.add(this.genericObjects.get(this.hierarchy.get(i)));
 		}
@@ -345,7 +345,7 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 		LOGGER.catching(e);
 	}
 
-	// TODO typing
+	// 待办：类型标注
 	public List<Long> getGlobalSequences() {
 		return this.globalSequences;
 	}

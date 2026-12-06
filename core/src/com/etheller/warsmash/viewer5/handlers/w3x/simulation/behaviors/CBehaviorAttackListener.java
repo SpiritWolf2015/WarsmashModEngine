@@ -7,8 +7,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUni
 
 public interface CBehaviorAttackListener extends CUnitAttackListener {
 
-	// For this function, return the current attack behavior to keep attacking, or
-	// else return something else to interrupt it
+	// 对这个函数，返回当前攻击行为以继续攻击，
+	// 否则返回其它行为以中断它
 	CBehavior onFirstUpdateAfterBackswing(CBehaviorAttack currentAttackBehavior);
 
 	CBehavior onFinish(CSimulation game, final CUnit finishingUnit);

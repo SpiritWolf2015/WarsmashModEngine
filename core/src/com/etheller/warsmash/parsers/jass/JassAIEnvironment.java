@@ -126,7 +126,7 @@ public class JassAIEnvironment {
 		final HandleJassType hashtableType = globals.registerHandleType("hashtable");
 		final HandleJassType frameHandleType = globals.registerHandleType("framehandle");
 
-		// Warsmash Ability API
+		// Warsmash 技能 API
 		final HandleJassType abilitytypeType = globals.registerHandleType("abilitytype");
 		final HandleJassType ordercommandcardType = globals.registerHandleType("ordercommandcard");
 		final HandleJassType ordercommandcardtypeType = globals.registerHandleType("ordercommandcardtype");

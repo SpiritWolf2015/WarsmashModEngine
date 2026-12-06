@@ -14,21 +14,19 @@ import com.hiveworkshop.rms.parsers.mdlx.mdl.MdlUtils;
 import com.hiveworkshop.rms.util.BinaryReader;
 import com.hiveworkshop.rms.util.BinaryWriter;
 
-/**
- * A Warcraft 3 model. Supports loading from and saving to both the binary MDX
- * and text MDL file formats.
+/** Warcraft 3 模型，支持从二进制 MDX 与文本 MDL 两种格式加载并保存。
  */
 public class MdlxModel {
 	private static final Logger LOGGER = LogManager.getLogger(MdlxModel.class);
 
-	// Below, these can't call a function on a string to make their value
+	// 下面这些不能对字符串调用函数来确定其取值
 	// because
-	// switch/case statements require the value to be compile-time defined in
+	// switch/case 语句要求取值在编译期确定
 	// order
-	// to be legal, and it appears to only allow basic binary operators for
+	// 才合法，而且看起来只允许基本的二元运算符，
 	// that.
-	// I would love a clearer way to just type 'MDLX' in a character constant in
-	// Java for this
+	// 我很想有个更清晰的方式，能在 Java 里把这个
+	// 写成字符常量 'MDLX'
 	private static final int MDLX = ('M' << 24) | ('D' << 16) | ('L' << 8) | ('X');// War3ID.fromString("MDLX").getValue();
 	private static final int VERS = ('V' << 24) | ('E' << 16) | ('R' << 8) | ('S');// War3ID.fromString("VERS").getValue();
 	private static final int MODL = ('M' << 24) | ('O' << 16) | ('D' << 8) | ('L');// War3ID.fromString("MODL").getValue();
@@ -105,7 +103,7 @@ public class MdlxModel {
 	}
 
 	public void load(final ByteBuffer buffer) {
-		// MDX files start with "MDLX".
+		// MDX 文件以 "MDLX" 开头。
 		if ((buffer.get(0) == 77) && (buffer.get(1) == 68) && (buffer.get(2) == 76) && (buffer.get(3) == 88)) {
 			loadMdx(buffer);
 		}
@@ -616,19 +614,7 @@ public class MdlxModel {
 		this.name = stream.read();
 		for (final String token : stream.readBlock()) {
 			if (token.startsWith("Num")) {
-				/*-
-				 * Don't care about the number of things, the arrays will grow as they wish.
-				 * This includes:
-				 *      NumGeosets
-				 *      NumGeosetAnims
-				 *      NumHelpers
-				 *      NumLights
-				 *      NumBones
-				 *      NumAttachments
-				 *      NumParticleEmitters
-				 *      NumParticleEmitters2
-				 *      NumRibbonEmitters
-				 *      NumEvents
+				/* 不关心对象数量，数组会自行增长。包括：NumGeosets、NumGeosetAnims、NumHelpers、NumLights、NumBones、NumAttachments、NumParticleEmitters、NumParticleEmitters2、NumRibbonEmitters、NumEvents
 				 */
 				stream.read();
 			}
@@ -671,7 +657,7 @@ public class MdlxModel {
 
 	private <E extends MdlxBlock> void loadNumberedObjectBlock(final List<E> out,
 			final MdlxBlockDescriptor<E> constructor, final String name, final MdlTokenInputStream stream) {
-		stream.read(); // Don't care about the number, the array will grow
+		stream.read(); // 不关心数量，数组会自行增长
 
 		for (final String token : stream.readBlock()) {
 			if (token.equals(name)) {
@@ -688,7 +674,7 @@ public class MdlxModel {
 	}
 
 	private void loadGlobalSequenceBlock(final MdlTokenInputStream stream) {
-		stream.read(); // Don't care about the number, the array will grow
+		stream.read(); // 不关心数量，数组会自行增长
 
 		for (final String token : stream.readBlock()) {
 			if (token.equals(MdlUtils.TOKEN_DURATION)) {

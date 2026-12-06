@@ -50,7 +50,7 @@ public class CSoundFilename implements CSound {
 		final AudioPanner panner = this.audioContext.createPanner(this.stopWhenOutOfRange);
 		final AudioBufferSource source = this.audioContext.createBufferSource();
 
-		// Panner settings
+		// 声像设置
 		panner.setPosition(this.x, this.y, this.z);
 		panner.setDistances(this.distanceCutoff, this.minDistance);
 		panner.connect(this.audioContext.destination);
@@ -59,7 +59,7 @@ public class CSoundFilename implements CSound {
 		source.buffer = this.sound;
 		source.connect(panner);
 
-		// Make a sound.
+		// 播放声音。
 		source.start(0, this.volume, this.pitch, this.looping);
 
 		this.lastStartTimestamp = TimeUtils.millis();

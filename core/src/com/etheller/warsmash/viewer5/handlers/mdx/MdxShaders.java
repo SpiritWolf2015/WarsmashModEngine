@@ -17,10 +17,10 @@ public class MdxShaders {
 			"    attribute vec3 a_normal;\r\n" + //
 			"    attribute vec2 a_uv;\r\n" + //
 			"    attribute vec4 a_tangent;\r\n" + //
-			// TODO ONLY_TANGENTS
+			// 待办：仅切线数据
 			"    \r\n" + //
 			"    \r\n" + //
-			"#define SKIN\r\n" + // TODO make this conditional
+			"#define SKIN\r\n" + // 待办：让这里变成条件式
 			Shaders.transforms + //
 			"    \r\n" + //
 			"    \r\n" + //
@@ -48,8 +48,8 @@ public class MdxShaders {
 			"      vec3 normal = a_normal;\r\n" + //
 			"      vec3 tangent = a_tangent.xyz;\r\n" + //
 			"      \r\n" + //
-			// Re-orthogonalize the tangent in case it wasnt normalized.
-			// See "One last thing" at
+			// 若切线未归一化，则重新正交化。
+			// 参见 "One last thing"，位于
 			// https://learnopengl.com/Advanced-Lighting/Normal-Mapping
 			"      \r\n" + //
 			"      tangent = normalize(tangent - dot(tangent, normal) * normal);\r\n" + //
@@ -73,7 +73,7 @@ public class MdxShaders {
 			"      \r\n" + //
 			"      v_eyeVec = normalize(TBN(normalize(mv * u_eyePos - position_mv), t, b, n));\r\n" + //
 			"      \r\n" + //
-			// TODO fix giant hack on lighting
+			// 待办：修正光照上的巨大权宜写法
 			"      float rowPos = (0.5) / u_lightTextureHeight;\r\n" + //
 			"      vec4 lightPosition = texture2D(u_lightTexture, vec2(0.125, rowPos));\r\n" + //
 			"      vec4 lightExtra = texture2D(u_lightTexture, vec2(0.375, rowPos));\r\n" + //
@@ -251,7 +251,7 @@ public class MdxShaders {
 			"      v_normal = normal;\r\n" + //
 			"      // v_lightDirWorld = normalize(lightDir);\r\n" + //
 			"      \r\n" + //
-			// TODO ONLY_TANGENTS
+			// 待办：仅切线数据
 			"      gl_Position = u_VP * vec4(position, 1.0);\r\n" + //
 			"    }";
 

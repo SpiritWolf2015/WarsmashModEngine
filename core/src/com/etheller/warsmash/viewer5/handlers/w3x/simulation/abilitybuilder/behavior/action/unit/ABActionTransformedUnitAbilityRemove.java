@@ -44,10 +44,10 @@ public class ABActionTransformedUnitAbilityRemove implements ABAction {
 				return;
 			}
 
-			// Only care if already transformed
+			// 只在已变形时才关心
 			CUnitType targetType = game.getUnitData().getUnitType(altId);
 			if (!targetType.equals(u1.getUnitType())) {
-				// No need to do anything
+				// 无需做任何处理
 				return;
 			}
 

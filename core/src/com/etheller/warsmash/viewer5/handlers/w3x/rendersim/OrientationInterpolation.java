@@ -1,8 +1,6 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.rendersim;
 
-/**
- * We observe this table during gameplay but I haven't found it anywhere in the
- * data yet. So, I'm making my own.
+/** 游戏中能观察到这张表，但我还没在数据里找到它，所以自己造了一张。
  */
 public enum OrientationInterpolation {
 	OI0(0.07f, 0.2f, 999f),

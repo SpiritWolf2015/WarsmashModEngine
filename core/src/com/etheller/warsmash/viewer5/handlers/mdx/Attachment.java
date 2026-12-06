@@ -21,7 +21,7 @@ public class Attachment extends GenericObject {
 		this.attachmentId = attachment.getAttachmentId();
 		this.internalModel = null;
 
-		// Second condition is against custom resources using arbitrary paths
+		// 第二个条件用于防范使用任意路径的自定义资源
 		if (!path.equals("") && (path.indexOf(".mdx") != -1)) {
 			this.internalModel = (MdxModel) model.viewer.load(path, model.pathSolver, model.solverParams);
 		}

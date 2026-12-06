@@ -5,8 +5,8 @@ public class StringJassValue implements JassValue {
 	private final String value;
 
 	public static StringJassValue of(final String value) {
-		// later this could do that dumb thing jass does with making sure we dont create
-		// duplicate instances, maybe
+		// 以后这里可以做 jass 那种确保不创建
+		// 重复实例的傻处理，也许吧
 		return new StringJassValue(value);
 	}
 

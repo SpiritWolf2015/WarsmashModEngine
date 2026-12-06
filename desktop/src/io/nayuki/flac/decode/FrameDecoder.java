@@ -44,15 +44,15 @@ public final class FrameDecoder {
 	public FlacLowLevelInput in;
 	
 	// Can be changed when there is no active call of readFrame().
-	// Must be in the range [4, 32].
+	// 但建议总是关闭 FlacLowLevelInput 流，以便逻辑对各类实现都正确。
 	public int expectedSampleDepth;
 	
 	// Temporary arrays to hold two decoded audio channels (a.k.a. subframes). They have int64 range
-	// because the worst case of 32-bit audio encoded in stereo side mode uses signed 33 bits.
-	// The maximum possible block size is either 65536 samples per channel from the
-	// frame header logic, or 65535 from a strict reading of the FLAC specification.
-	// Two buffers are needed for stereo coding modes, but not more than two because
-	// all other multi-channel audio is processed independently per channel.
+	// 必须在范围 [4, 32] 内。
+	// 因为 32 位音频以立体声 side 模式编码的最坏情况会使用有符号 33 位。
+	// 最大可能块大小要么来自帧头逻辑的
+	// 每声道 65536 采样，要么来自严格解读 FLAC 规范的 65535。
+	// 立体声编码模式需要两个缓冲区，但不需要更多，因为
 	private long[] temp0;
 	private long[] temp1;
 	
@@ -65,8 +65,8 @@ public final class FrameDecoder {
 	
 	/*---- Constructors ----*/
 	
-	// Constructs a frame decoder that initially uses the given stream.
-	// The caller is responsible for cleaning up the input stream.
+	// 其它所有多声道音频都按声道独立处理。
+	// 构造初始使用给定流的帧解码器。
 	public FrameDecoder(FlacLowLevelInput in, int expectDepth) {
 		this.in = in;
 		expectedSampleDepth = expectDepth;
@@ -79,27 +79,27 @@ public final class FrameDecoder {
 	
 	/*---- Methods ----*/
 	
-	// Reads the next frame of FLAC data from the current bit input stream, decodes it,
-	// and stores output samples into the given array, and returns a new metadata object.
-	// The bit input stream must be initially aligned at a byte boundary. If EOF is encountered before
-	// any actual bytes were read, then this returns null. Otherwise this function either successfully
-	// decodes a frame and returns a new metadata object, or throws an appropriate exception. A frame
-	// may have up to 8 channels and 65536 samples, so the output arrays need to be sized appropriately.
+	// 调用方负责清理该输入流。
+	// 从当前位输入流读取下一帧 FLAC 数据、解码，
+	// 并把输出采样存入给定数组，返回新的元数据对象。
+	// 位输入流最初必须对齐到字节边界。若在读到任何实际字节前遇到 EOF，
+	// 则返回 null；否则本函数要么成功解码一帧并返回新元数据对象，
+	// 要么抛出相应异常。一帧最多可有 8 个声道与 65536 个采样，因此输出数组须有合适大小。
 	public FrameInfo readFrame(int[][] outSamples, int outOffset) throws IOException {
-		// Check field states
+		// 检查各字段状态
 		Objects.requireNonNull(in);
 		if (currentBlockSize != -1)
 			throw new IllegalStateException("Concurrent call");
 		
-		// Parse the frame header to see if one is available
+		// 解析帧头看是否有一帧可用
 		long startByte = in.getPosition();
 		FrameInfo meta = FrameInfo.readFrame(in);
-		if (meta == null)  // EOF occurred cleanly
+		if (meta == null)  // 干净地遇到 EOF
 			return null;
 		if (meta.sampleDepth != -1 && meta.sampleDepth != expectedSampleDepth)
 			throw new DataFormatException("Sample depth mismatch");
 		
-		// Check arguments and read frame header
+		// 检查参数并读取帧头
 		currentBlockSize = meta.blockSize;
 		Objects.requireNonNull(outSamples);
 		if (outOffset < 0 || outOffset > outSamples[0].length)
@@ -109,17 +109,17 @@ public final class FrameDecoder {
 		if (outOffset > outSamples[0].length - currentBlockSize)
 			throw new IndexOutOfBoundsException();
 		
-		// Do the hard work
+		// 执行主要工作
 		decodeSubframes(expectedSampleDepth, meta.channelAssignment, outSamples, outOffset);
 		
-		// Read padding and footer
+		// 读取填充与帧尾
 		if (in.readUint((8 - in.getBitPosition()) % 8) != 0)
 			throw new DataFormatException("Invalid padding bits");
 		int computedCrc16 = in.getCrc16();
 		if (in.readUint(16) != computedCrc16)
 			throw new DataFormatException("CRC-16 mismatch");
 		
-		// Handle frame size and miscellaneous
+		// 处理帧大小与杂项
 		long frameSize = in.getPosition() - startByte;
 		if (frameSize < 10)
 			throw new AssertionError();
@@ -131,19 +131,19 @@ public final class FrameDecoder {
 	}
 	
 	
-	// Based on the current bit input stream and the two given arguments, this method reads and decodes
-	// each subframe, performs stereo decoding if applicable, and writes the final uncompressed audio data
-	// to the array range outSamples[0 : numChannels][outOffset : outOffset + currentBlockSize].
-	// Note that this method uses the private temporary arrays and passes them into sub-method calls.
+	// 基于当前位输入流与两个给定参数，此方法读取并解码
+	// 每个子帧、在适用时执行立体声解码，并把最终未压缩音频数据
+	// 写入数组区间 outSamples[0 : numChannels][outOffset : outOffset + currentBlockSize]。
+	// 注意此方法使用私有临时数组并把它们传入子方法调用。
 	private void decodeSubframes(int sampleDepth, int chanAsgn, int[][] outSamples, int outOffset) throws IOException {
-		// Check arguments
+		// 检查参数
 		if (sampleDepth < 1 || sampleDepth > 32)
 			throw new IllegalArgumentException();
 		if ((chanAsgn >>> 4) != 0)
 			throw new IllegalArgumentException();
 		
 		if (0 <= chanAsgn && chanAsgn <= 7) {
-			// Handle 1 to 8 independently coded channels
+			// 处理 1 到 8 个独立编码的声道
 			int numChannels = chanAsgn + 1;
 			for (int ch = 0; ch < numChannels; ch++) {
 				decodeSubframe(sampleDepth, temp0);
@@ -153,17 +153,17 @@ public final class FrameDecoder {
 			}
 			
 		} else if (8 <= chanAsgn && chanAsgn <= 10) {
-			// Handle one of the side-coded stereo methods
+			// 处理 side 编码的立体声方式之一
 			decodeSubframe(sampleDepth + (chanAsgn == 9 ? 1 : 0), temp0);
 			decodeSubframe(sampleDepth + (chanAsgn == 9 ? 0 : 1), temp1);
 			
-			if (chanAsgn == 8) {  // Left-side stereo
+			if (chanAsgn == 8) {  // 左-侧立体声
 				for (int i = 0; i < currentBlockSize; i++)
 					temp1[i] = temp0[i] - temp1[i];
-			} else if (chanAsgn == 9) {  // Side-right stereo
+			} else if (chanAsgn == 9) {  // 侧-右立体声
 				for (int i = 0; i < currentBlockSize; i++)
 					temp0[i] += temp1[i];
-			} else if (chanAsgn == 10) {  // Mid-side stereo
+			} else if (chanAsgn == 10) {  // 中-侧立体声
 				for (int i = 0; i < currentBlockSize; i++) {
 					long side = temp1[i];
 					long right = temp0[i] - (side >> 1);
@@ -173,7 +173,7 @@ public final class FrameDecoder {
 			} else
 				throw new AssertionError();
 			
-			// Copy data from temporary to output arrays, and convert from long to int
+			// 把数据从临时数组复制到输出数组，并从 long 转为 int
 			int[] outLeft  = outSamples[0];
 			int[] outRight = outSamples[1];
 			for (int i = 0; i < currentBlockSize; i++) {
@@ -185,10 +185,10 @@ public final class FrameDecoder {
 	}
 	
 	
-	// Checks that 'val' is a signed 'depth'-bit integer, and either returns the
-	// value downcasted to an int or throws an exception if it's out of range.
-	// Note that depth must be in the range [1, 32] because the return value is an int.
-	// For example when depth = 16, the range of valid values is [-32768, 32767].
+	// 检查 'val' 是否为有符号 'depth' 位整数，若在范围内则返回
+	// 向下转型为 int 的值，越界则抛异常。
+	// 注意 depth 必须在范围 [1, 32] 内，因为返回值是 int。
+	// 例如 depth = 16 时，合法值范围是 [-32768, 32767]。
 	private static int checkBitDepth(long val, int depth) {
 		assert 1 <= depth && depth <= 32;
 		// Equivalent check: (val >> (depth - 1)) == 0 || (val >> (depth - 1)) == -1
@@ -199,22 +199,22 @@ public final class FrameDecoder {
 	}
 	
 	
-	// Reads one subframe from the bit input stream, decodes it, and writes to result[0 : currentBlockSize].
+	// 从位输入流读取一个子帧、解码，并写入 result[0 : currentBlockSize]。
 	private void decodeSubframe(int sampleDepth, long[] result) throws IOException {
-		// Check arguments
+		// 检查参数
 		Objects.requireNonNull(result);
 		if (sampleDepth < 1 || sampleDepth > 33)
 			throw new IllegalArgumentException();
 		if (result.length < currentBlockSize)
 			throw new IllegalArgumentException();
 		
-		// Read header fields
+		// 读取头部字段
 		if (in.readUint(1) != 0)
 			throw new DataFormatException("Invalid padding bit");
 		int type = in.readUint(6);
-		int shift = in.readUint(1);  // Also known as "wasted bits-per-sample"
+		int shift = in.readUint(1);  // 也称为"每采样浪费位数"
 		if (shift == 1) {
-			while (in.readUint(1) == 0) {  // Unary coding
+			while (in.readUint(1) == 0) {  // 一元编码
 				if (shift >= sampleDepth)
 					throw new DataFormatException("Waste-bits-per-sample exceeds sample depth");
 				shift++;
@@ -224,10 +224,10 @@ public final class FrameDecoder {
 			throw new AssertionError();
 		sampleDepth -= shift;
 		
-		// Read sample data based on type
-		if (type == 0)  // Constant coding
+		// 按类型读取采样数据
+		if (type == 0)  // 常量编码
 			Arrays.fill(result, 0, currentBlockSize, in.readSignedInt(sampleDepth));
-		else if (type == 1) {  // Verbatim coding
+		else if (type == 1) {  // 逐字编码
 			for (int i = 0; i < currentBlockSize; i++)
 				result[i] = in.readSignedInt(sampleDepth);
 		} else if (8 <= type && type <= 12)
@@ -237,7 +237,7 @@ public final class FrameDecoder {
 		else
 			throw new DataFormatException("Reserved subframe type");
 		
-		// Add trailing zeros to each sample
+		// 给每个采样补 trailing zeros
 		if (shift > 0) {
 			for (int i = 0; i < currentBlockSize; i++)
 				result[i] <<= shift;
@@ -245,9 +245,9 @@ public final class FrameDecoder {
 	}
 	
 	
-	// Reads from the input stream, performs computation, and writes to result[0 : currentBlockSize].
+	// 从输入流读取并计算，写入 result[0 : currentBlockSize]。
 	private void decodeFixedPredictionSubframe(int predOrder, int sampleDepth, long[] result) throws IOException {
-		// Check arguments
+		// 检查参数
 		Objects.requireNonNull(result);
 		if (sampleDepth < 1 || sampleDepth > 33)
 			throw new IllegalArgumentException();
@@ -258,8 +258,8 @@ public final class FrameDecoder {
 		if (result.length < currentBlockSize)
 			throw new IllegalArgumentException();
 		
-		// Read and compute various values
-		for (int i = 0; i < predOrder; i++)  // Non-Rice-coded warm-up samples
+		// 读取并计算各种数值
+		for (int i = 0; i < predOrder; i++)  // 非 Rice 编码的预热采样
 			result[i] = in.readSignedInt(sampleDepth);
 		readResiduals(predOrder, result);
 		restoreLpc(result, FIXED_PREDICTION_COEFFICIENTS[predOrder], sampleDepth, 0);
@@ -274,9 +274,9 @@ public final class FrameDecoder {
 	};
 	
 	
-	// Reads from the input stream, performs computation, and writes to result[0 : currentBlockSize].
+	// 从输入流读取并计算，写入 result[0 : currentBlockSize]。
 	private void decodeLinearPredictiveCodingSubframe(int lpcOrder, int sampleDepth, long[] result) throws IOException {
-		// Check arguments
+		// 检查参数
 		Objects.requireNonNull(result);
 		if (sampleDepth < 1 || sampleDepth > 33)
 			throw new IllegalArgumentException();
@@ -287,11 +287,11 @@ public final class FrameDecoder {
 		if (result.length < currentBlockSize)
 			throw new IllegalArgumentException();
 		
-		// Read non-Rice-coded warm-up samples
+		// 读取非 Rice 编码的预热采样
 		for (int i = 0; i < lpcOrder; i++)
 			result[i] = in.readSignedInt(sampleDepth);
 		
-		// Read parameters for the LPC coefficients
+		// 读取 LPC 系数的参数
 		int precision = in.readUint(4) + 1;
 		if (precision == 16)
 			throw new DataFormatException("Invalid LPC precision");
@@ -299,29 +299,29 @@ public final class FrameDecoder {
 		if (shift < 0)
 			throw new DataFormatException("Invalid LPC shift");
 		
-		// Read the coefficients themselves
+		// 读取系数本身
 		int[] coefs = new int[lpcOrder];
 		for (int i = 0; i < coefs.length; i++)
 			coefs[i] = in.readSignedInt(precision);
 		
-		// Perform the main LPC decoding
+		// 执行主要的 LPC 解码
 		readResiduals(lpcOrder, result);
 		restoreLpc(result, coefs, sampleDepth, shift);
 	}
 	
 	
-	// Updates the values of result[coefs.length : currentBlockSize] according to linear predictive coding.
-	// This method reads all the arguments and the field currentBlockSize, only writes to result, and has no other side effects.
-	// After this method returns, every value in result must fit in a signed sampleDepth-bit integer.
-	// The largest allowed sample depth is 33, hence the largest absolute value allowed in the result is 2^32.
-	// During the LPC restoration process, the prefix of result before index i consists of entirely int33 values.
+	// 按线性预测编码更新 result[coefs.length : currentBlockSize] 的值。
+	// 此方法读取全部参数与 currentBlockSize 字段，只写入 result，无其它副作用。
+	// 此方法返回后，result 中每个值都必须能放入有符号 sampleDepth 位整数。
+	// 最大允许的采样深度是 33，因此结果中允许的最大绝对值是 2^32。
+	// 在 LPC 还原过程中，result 中索引 i 之前的前缀全部由 int33 值组成。
 	// Because coefs.length <= 32 and each coefficient fits in a signed int15 (both according to the FLAC specification),
 	// the maximum (worst-case) absolute value of 'sum' is 2^32 * 2^14 * 32 = 2^51, which fits in a signed int53.
-	// And because of this, the maximum possible absolute value of a residual before LPC restoration is applied,
-	// such that the post-LPC result fits in a signed int33, is 2^51 + 2^32 which also fits in a signed int53.
-	// Therefore a residue that is larger than a signed int53 will necessarily not fit in the int33 result and is wrong.
+	// 正因如此，在施加 LPC 还原前，
+	// 使 LPC 后结果能放入有符号 int33 的残差最大绝对值为 2^51 + 2^32，也能放入有符号 int53。
+	// 因此大于有符号 int53 的残差必然放不进 int33 结果，属于错误。
 	private void restoreLpc(long[] result, int[] coefs, int sampleDepth, int shift) {
-		// Check and handle arguments
+		// 检查并处理参数
 		Objects.requireNonNull(result);
 		Objects.requireNonNull(coefs);
 		if (result.length < currentBlockSize)
@@ -337,9 +337,9 @@ public final class FrameDecoder {
 			long sum = 0;
 			for (int j = 0; j < coefs.length; j++)
 				sum += result[i - 1 - j] * coefs[j];
-			assert (sum >> 53) == 0 || (sum >> 53) == -1;  // Fits in signed int54
+			assert (sum >> 53) == 0 || (sum >> 53) == -1;  // 能放入有符号 int54
 			sum = result[i] + (sum >> shift);
-			// Check that sum fits in a sampleDepth-bit signed integer,
+			// 检查和是否能放入 sampleDepth 位有符号整数，
 			// i.e. -(2^(sampleDepth-1)) <= sum < 2^(sampleDepth-1)
 			if (sum < lowerBound || sum > upperBound)
 				throw new DataFormatException("Post-LPC result exceeds bit depth");
@@ -348,10 +348,10 @@ public final class FrameDecoder {
 	}
 	
 	
-	// Reads metadata and Rice-coded numbers from the input stream, storing them in result[warmup : currentBlockSize].
+	// 从输入流读取元数据与 Rice 编码数值，存入 result[warmup : currentBlockSize]。
 	// The stored numbers are guaranteed to fit in a signed int53 - see the explanation in restoreLpc().
 	private void readResiduals(int warmup, long[] result) throws IOException {
-		// Check and handle arguments
+		// 检查并处理参数
 		Objects.requireNonNull(result);
 		if (warmup < 0 || warmup > currentBlockSize)
 			throw new IllegalArgumentException();

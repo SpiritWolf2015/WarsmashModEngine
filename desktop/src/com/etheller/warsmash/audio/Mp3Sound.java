@@ -26,7 +26,7 @@ import javazoom.jl.decoder.MP3Decoder;
 import javazoom.jl.decoder.OutputBuffer;
 
 	 public class Mp3Sound extends OpenALSound {
-		// Note: This uses a slightly modified version of JLayer.
+		// 注意：这里使用了稍作修改的 JLayer 版本。
 
 		public Mp3Sound(final OpenALAudio audio, final FileHandle file) {
 			super(audio);
@@ -56,7 +56,7 @@ import javazoom.jl.decoder.OutputBuffer;
 						decoder.decodeFrame(header, bitstream);
 					}
 					catch (final Exception ignored) {
-						// JLayer's decoder throws ArrayIndexOutOfBoundsException sometimes!?
+						// JLayer 解码器有时会抛出数组越界异常！？
 					}
 					bitstream.closeFrame();
 					output.write(outputBuffer.getBuffer(), 0, outputBuffer.reset());

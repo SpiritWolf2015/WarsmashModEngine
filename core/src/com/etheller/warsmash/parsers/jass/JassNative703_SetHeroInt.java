@@ -273,7 +273,7 @@ public class JassNative703_SetHeroInt implements JassFunction {
 							if (permanent) {
 								heroData.setIntelligenceBase(outer.simulation, whichUnit,
 										intelligence);
-							} // Todo add else case to handle non-permanent
+							} // 待办：补充 else 分支处理非永久情形
 						}
 						return null;
 

@@ -55,39 +55,39 @@ public class Particle2 extends EmittedObject<MdxComplexInstance, ParticleEmitter
 
 		this.scale.set(scale);
 
-		// Local location
+		// 局部位置
 		location.x = pivot.x + RenderMathUtils.randomInRange(-width, width);
 		location.y = pivot.y + RenderMathUtils.randomInRange(-length, length);
 		location.z = pivot.z;
 
-		// World location
+		// 世界坐标位置
 		if (emitterObject.modelSpace == 0) {
 			location.prj(node.worldMatrix);
 		}
 
-		// Local rotation
+		// 局部旋转
 		rotationHeap.idt();
 		rotationHeap.mul(HALF_PI_Z);
 		rotationHeap.mul(rotationHeap2.setFromAxisRad(0, 1, 0, RenderMathUtils.randomInRange(-latitude, latitude)));
 
-		// If this is not a line emitter, emit in a sphere rather than a circle
+		// 若不是线发射器，则在球面而非圆面上发射
 		if (emitterObject.lineEmitter == 0) {
 			rotationHeap.mul(rotationHeap2.setFromAxisRad(1, 0, 0, RenderMathUtils.randomInRange(-latitude, latitude)));
 		}
 
-		// World rotation
+		// 世界旋转
 		if (emitterObject.modelSpace == 0) {
 			rotationHeap.mulLeft(node.worldRotation);
 		}
 
-		// Apply the rotation
+		// 应用旋转
 		velocity.set(RenderMathUtils.VEC3_UNIT_Z);
 		rotationHeap.transform(velocity);
 
-		// Apply speed
+		// 应用速度
 		velocity.scl(speed + RenderMathUtils.randomInRange(-variation, variation));
 
-		// Apply the parent's scale
+		// 应用父节点缩放
 		if (emitterObject.modelSpace == 0) {
 			velocity.scl(scale);
 		}

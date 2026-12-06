@@ -2,12 +2,10 @@ package com.hiveworkshop.blizzard.casc;
 
 import java.util.Map;
 
-/**
- * A reference to a file extracted from a configuration file.
+/** 对从配置文件中提取出的文件的引用。
  */
 public class StorageReference {
-	/**
-	 * Suffix for sizes mapping entry in configuration files.
+	/** 配置文件中 sizes 映射项的后缀。
 	 */
 	private static final String SIZES_SUFFIX = "-size";
 
@@ -16,11 +14,7 @@ public class StorageReference {
 	private final Key encodingKey;
 	private final Key contentKey;
 
-	/**
-	 * Decodes a storage reference from a configuration file.
-	 *
-	 * @param name          Name of reference.
-	 * @param configuration Map of configuration file content.
+	/** 从配置文件解码存储引用。@param name 为引用名称，@param configuration 为配置文件内容的映射。
 	 */
 	public StorageReference(final String name, final Map<String, String> configuration) {
 		final String keys = configuration.get(name);
@@ -41,37 +35,25 @@ public class StorageReference {
 		storedSize = Long.parseLong(sizeStrings[1]);
 	}
 
-	/**
-	 * Content key?
-	 *
-	 * @return Content key.
+	/** 内容键？@return 返回内容键。
 	 */
 	public Key getContentKey() {
 		return contentKey;
 	}
 
-	/**
-	 * Encoding key used to lookup the file from CASC storage.
-	 *
-	 * @return Encoding key.
+	/** 用于从 CASC 存储查找文件的编码键。@return 返回编码键。
 	 */
 	public Key getEncodingKey() {
 		return encodingKey;
 	}
 
-	/**
-	 * File size.
-	 *
-	 * @return File size in bytes of the file.
+	/** 文件大小。@return 返回文件的字节大小。
 	 */
 	public long getSize() {
 		return size;
 	}
 
-	/**
-	 * Size of file content in CASC storage.
-	 *
-	 * @return Approximate byte usage of file in CASC storage.
+	/** 文件内容在 CASC 存储中的大小。@return 返回文件在 CASC 存储中的大致字节占用。
 	 */
 	public long getStoredSize() {
 		return storedSize;

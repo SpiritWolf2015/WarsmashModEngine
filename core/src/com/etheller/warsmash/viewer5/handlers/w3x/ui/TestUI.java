@@ -87,13 +87,10 @@ public class TestUI {
 		return this.heightRatioCorrection;
 	}
 
-	/**
-	 * Called "main" because this was originally written in JASS so that maps could
-	 * override it, and I may convert it back to the JASS at some point.
-	 */
+	/** 之所以叫 main，是因为最初用 JASS 编写以便地图覆盖，之后可能再转回 JASS。 */
 	public void main() {
 		// =================================
-		// Load skins and templates
+		// 加载皮肤与模板
 		// =================================
 		this.rootFrame = new GameUI(this.dataSource, GameUI.loadSkin(this.dataSource, WarsmashConstants.GAME_VERSION),
 				this.uiViewport, this.uiScene, this.viewer, 0, WTS.DO_NOTHING);
@@ -106,7 +103,7 @@ public class TestUI {
 			throw new IllegalStateException(this.customTOC);
 		}
 
-		// Create main menu
+		// 创建主菜单
 		this.main = this.rootFrame.createFrame("Main", this.rootFrame, 0, 0);
 
 		this.cursorFrame = (SpriteFrame) this.rootFrame.createFrameByType("SPRITE", "SmashCursorFrame", this.rootFrame,
@@ -118,7 +115,7 @@ public class TestUI {
 			Gdx.input.setCursorCatched(true);
 		}
 
-		// position all
+		// 定位全部
 		this.rootFrame.positionBounds(this.rootFrame, this.uiViewport);
 
 		this.loadSounds();

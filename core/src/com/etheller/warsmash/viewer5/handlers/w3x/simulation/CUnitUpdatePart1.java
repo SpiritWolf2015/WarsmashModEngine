@@ -192,7 +192,7 @@ public class CUnitUpdatePart1 {
 							game.unitUpgradeFinishEvent(this.outer);
 						}
 						if (upgrading || true) {
-							// TODO shouldnt need to play stand here, probably
+							// 待办：这里大概不必播放站立动画
 							this.outer.getUnitAnimationListener().playAnimation(false, PrimaryTag.STAND, SequenceUtils.EMPTY, 1.0f,
 									true);
 						}

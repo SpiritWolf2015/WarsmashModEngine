@@ -21,8 +21,8 @@ public class EditBoxFrame extends AbstractRenderableFrame implements FocusableFr
 	private boolean focused = false;
 	private int cursorIndex;
 
-	// TODO design in such a way that references to these are not held !! very bad
-	// code design here
+	// 待办：设计上不要持有这些对象的引用！！非常糟糕
+	// 这里的代码设计
 	private GameUI gameUI;
 	private Viewport viewport;
 	private GlyphLayout glyphLayout;

@@ -8,21 +8,16 @@ import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.math.Vector;
 import com.badlogic.gdx.utils.NumberUtils;
 
-/**
- * Encapsulates a 4D vector. Allows chaining operations by returning a reference
- * to itself in all modification methods.
- *
- * @author intrigus
- */
+/** 封装一个 4D 向量，所有修改方法都返回自身引用以支持链式调用。@author intrigus */
 public class Vector4 implements Serializable, Vector<Vector4> {
 
-	/** the x-component of this vector **/
+	/** 该向量的 x 分量 */
 	public float x;
-	/** the y-component of this vector **/
+	/** 该向量的 y 分量 */
 	public float y;
-	/** the z-component of this vector **/
+	/** 该向量的 z 分量 */
 	public float z;
-	/** the w-component of this vector **/
+	/** 该向量的 w 分量 */
 	public float w;
 
 	public final static Vector4 X = new Vector4(1, 0, 0, 0);
@@ -37,46 +32,22 @@ public class Vector4 implements Serializable, Vector<Vector4> {
 	public Vector4() {
 	}
 
-	/**
-	 * Creates a vector with the given components
-	 *
-	 * @param x The x-component
-	 * @param y The y-component
-	 * @param z The z-component
-	 * @param w The w-component
-	 */
+	/** 按给定分量创建向量。@param x 为 x 分量，@param y 为 y 分量，@param z 为 z 分量，@param w 为 w 分量 */
 	public Vector4(final float x, final float y, final float z, final float w) {
 		this.set(x, y, z, w);
 	}
 
-	/**
-	 * Creates a vector from the given vector
-	 *
-	 * @param vector The vector
-	 */
+	/** 从给定向量创建向量。@param vector 为源向量 */
 	public Vector4(final Vector4 vector) {
 		this.set(vector);
 	}
 
-	/**
-	 * Creates a vector from the given array. The array must have at least 4
-	 * elements.
-	 *
-	 * @param values The array
-	 */
+	/** 从给定数组创建向量，数组至少要有 4 个元素。@param values 为数组 */
 	public Vector4(final float[] values) {
 		this.set(values[0], values[1], values[2], values[3]);
 	}
 
-	/**
-	 * Sets the vector to the given components
-	 *
-	 * @param x The x-component
-	 * @param y The y-component
-	 * @param z The z-component
-	 * @param w The w-component
-	 * @return this vector for chaining
-	 */
+	/** 把向量设为给定分量。@param x 为 x 分量，@param y 为 y 分量，@param z 为 z 分量，@param w 为 w 分量，@return 返回该向量用于链式调用 */
 	public Vector4 set(final float x, final float y, final float z, final float w) {
 		this.x = x;
 		this.y = y;
@@ -90,12 +61,7 @@ public class Vector4 implements Serializable, Vector<Vector4> {
 		return this.set(vector.x, vector.y, vector.z, vector.w);
 	}
 
-	/**
-	 * Sets the components from the array. The array must have at least 4 elements
-	 *
-	 * @param values The array
-	 * @return this vector for chaining
-	 */
+	/** 从数组设置各分量，数组至少要有 4 个元素。@param values 为数组，@return 返回该向量用于链式调用 */
 	public Vector4 set(final float[] values) {
 		return this.set(values[0], values[1], values[2], values[3]);
 	}
@@ -110,25 +76,12 @@ public class Vector4 implements Serializable, Vector<Vector4> {
 		return this.add(vector.x, vector.y, vector.z, vector.w);
 	}
 
-	/**
-	 * Adds the given vector to this component
-	 *
-	 * @param x The x-component of the other vector
-	 * @param y The y-component of the other vector
-	 * @param z The z-component of the other vector
-	 * @param w The w-component of the other vector
-	 * @return This vector for chaining.
-	 */
+	/** 把给定向量按分量加到本向量。@param x 为另一向量的 x 分量，@param y 为 y 分量，@param z 为 z 分量，@param w 为 w 分量，@return 返回该向量用于链式调用。 */
 	public Vector4 add(final float x, final float y, final float z, final float w) {
 		return this.set(this.x + x, this.y + y, this.z + z, this.w + w);
 	}
 
-	/**
-	 * Adds the given value to all four components of the vector.
-	 *
-	 * @param values The value
-	 * @return This vector for chaining
-	 */
+	/** 把给定值加到向量的四个分量上。@param values 为数值，@return 返回该向量用于链式调用 */
 	public Vector4 add(final float values) {
 		return this.set(this.x + values, this.y + values, this.z + values, this.w + values);
 	}
@@ -138,25 +91,12 @@ public class Vector4 implements Serializable, Vector<Vector4> {
 		return this.sub(a_vec.x, a_vec.y, a_vec.z, a_vec.w);
 	}
 
-	/**
-	 * Subtracts the other vector from this vector.
-	 *
-	 * @param x The x-component of the other vector
-	 * @param y The y-component of the other vector
-	 * @param z The z-component of the other vector
-	 * @param w The w-component of the other vector
-	 * @return This vector for chaining
-	 */
+	/** 从本向量减去另一向量。@param x 为另一向量的 x 分量，@param y 为 y 分量，@param z 为 z 分量，@param w 为 w 分量，@return 返回该向量用于链式调用 */
 	public Vector4 sub(final float x, final float y, final float z, final float w) {
 		return this.set(this.x - x, this.y - y, this.z - z, this.w - w);
 	}
 
-	/**
-	 * Subtracts the given value from all components of this vector
-	 *
-	 * @param value The value
-	 * @return This vector for chaining
-	 */
+	/** 从本向量全部分量减去给定值。@param value 为数值，@return 返回该向量用于链式调用 */
 	public Vector4 sub(final float value) {
 		return this.set(this.x - value, this.y - value, this.z - value, this.w - value);
 	}
@@ -171,15 +111,7 @@ public class Vector4 implements Serializable, Vector<Vector4> {
 		return this.set(this.x * other.x, this.y * other.y, this.z * other.z, this.w * other.w);
 	}
 
-	/**
-	 * Scales this vector by the given values
-	 *
-	 * @param vx X value
-	 * @param vy Y value
-	 * @param vz Z value
-	 * @param vw W value
-	 * @return This vector for chaining
-	 */
+	/** 按给定值缩放本向量。@param vx 为 X 值，@param vy 为 Y 值，@param vz 为 Z 值，@param vw 为 W 值，@return 返回该向量用于链式调用 */
 	public Vector4 scl(final float vx, final float vy, final float vz, final float vw) {
 		return this.set(this.x * vx, this.y * vy, this.z * vz, this.z * vw);
 	}
@@ -277,15 +209,7 @@ public class Vector4 implements Serializable, Vector<Vector4> {
 		return (a * a) + (b * b) + (c * c) + (d * d);
 	}
 
-	/**
-	 * Returns the squared distance between this point and the given point
-	 *
-	 * @param x The x-component of the other point
-	 * @param y The y-component of the other point
-	 * @param z The z-component of the other point
-	 * @param w The w-component of the other point
-	 * @return The squared distance
-	 */
+	/** 返回本点与给定点之间距离的平方。@param x 为另一点的 x 分量，@param y 为 y 分量，@param z 为 z 分量，@param w 为 w 分量，@return 返回距离平方 */
 	public float dst2(final float x, final float y, final float z, final float w) {
 		final float a = x - this.x;
 		final float b = y - this.y;
@@ -314,15 +238,7 @@ public class Vector4 implements Serializable, Vector<Vector4> {
 		return (this.x * vector.x) + (this.y * vector.y) + (this.z * vector.z) + (this.w * vector.w);
 	}
 
-	/**
-	 * Returns the dot product between this and the given vector.
-	 *
-	 * @param x The x-component of the other vector
-	 * @param y The y-component of the other vector
-	 * @param z The z-component of the other vector
-	 * @param w The w-component of the other vector
-	 * @return The dot product
-	 */
+	/** 返回本向量与给定向量的点积。@param x 为另一向量的 x 分量，@param y 为 y 分量，@param z 为 z 分量，@param w 为 w 分量，@return 返回点积 */
 	public float dot(final float x, final float y, final float z, final float w) {
 		return (this.x * x) + (this.y * y) + (this.z * z) + (this.w * w);
 	}
@@ -525,12 +441,7 @@ public class Vector4 implements Serializable, Vector<Vector4> {
 		return true;
 	}
 
-	/**
-	 * Compares this vector with the other vector, using the supplied epsilon for
-	 * fuzzy equality testing.
-	 *
-	 * @return whether the vectors are the same.
-	 */
+	/** 用给定的 epsilon 做模糊相等比较，比较本向量与另一向量。@return 返回两向量是否相同 */
 	public boolean epsilonEquals(final float x, final float y, final float z, final float w, final float epsilon) {
 		if (Math.abs(x - this.x) > epsilon) {
 			return false;

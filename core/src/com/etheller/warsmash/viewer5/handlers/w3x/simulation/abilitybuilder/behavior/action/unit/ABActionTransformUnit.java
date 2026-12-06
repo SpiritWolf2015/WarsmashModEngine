@@ -24,19 +24,19 @@ public class ABActionTransformUnit implements ABAction {
 	private ABIDCallback baseUnitId;
 	private ABIDCallback alternateUnitId;
 
-	private ABBooleanCallback immediateLanding; // true: play morph immediately, false: play morph after
-	private ABBooleanCallback immediateTakeOff; // true: play morph immediately, false: play morph after
-	private ABBooleanCallback permanent; // remove ability after transform
+	private ABBooleanCallback immediateLanding; // true 表示立即播放变形动画，false 表示稍后播放
+	private ABBooleanCallback immediateTakeOff; // true 表示立即播放变形动画，false 表示稍后播放
+	private ABBooleanCallback permanent; // 变形后移除技能
 	private ABBooleanCallback requiresPayment;
 //	private ABBooleanCallback uninterruptable;
 
-	private ABFloatCallback altitudeAdjustmentDelay; // time before the unit starts changing height, only applies if
-														// going not flying->flying
-	private ABFloatCallback altitudeAdjustmentTime; // the time spent changing height, only applies if one type is
+	private ABFloatCallback altitudeAdjustmentDelay; // 单位开始改变高度之前的等待时间，仅适用于
+														// 从非飞行变为飞行
+	private ABFloatCallback altitudeAdjustmentTime; // 改变高度所耗的时间，仅在其中一种类型
 													// flying
-	private ABFloatCallback landingDelayTime; // Added to the transform time, only applies when going flying->not flying
+	private ABFloatCallback landingDelayTime; // 加到变形时间上，仅适用于从飞行变为非飞行
 
-	private ABFloatCallback transformTime; // the time the unit is locked for the transformation
+	private ABFloatCallback transformTime; // 变形期间单位被锁定的时长
 
 	private ABFloatCallback duration; // the time before the unit is forced to change back (doesn't charge for it)
 	private ABIDCallback buffId;
@@ -69,14 +69,14 @@ public class ABActionTransformUnit implements ABAction {
 		CUnitType targetType = null;
 
 		if (u1.getTypeId().equals(altId)) {
-			// Transforming back
+			// 变形还原
 			targetType = game.getUnitData().getUnitType(baseId);
 			if (targetType.equals(u1.getUnitType())) {
-				// No need to do anything
+				// 无需做任何处理
 				return;
 			}
 		} else {
-			// Transforming to alt
+			// 变形为替代形态
 			addAlternateTagAfter = true;
 			targetType = game.getUnitData().getUnitType(altId);
 		}

@@ -13,11 +13,7 @@ import com.etheller.interpreter.ast.type.JassTypeToken;
 import com.etheller.interpreter.ast.value.JassValue;
 import com.etheller.interpreter.ast.value.visitor.JassTypeGettingValueVisitor;
 
-/**
- * Not a native
- *
- * @author Eric
- *
+/** 并非原生函数。@author Eric
  */
 public abstract class AbstractJassFunction implements JassFunction {
 	private static final Logger LOGGER = LogManager.getLogger(AbstractJassFunction.class);

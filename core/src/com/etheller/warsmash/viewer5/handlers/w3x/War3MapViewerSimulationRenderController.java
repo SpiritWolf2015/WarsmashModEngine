@@ -695,7 +695,7 @@ public class War3MapViewerSimulationRenderController implements SimulationRender
 								final AbilityUI heroUI = this.outer.abilityDataUI.getUI(War3MapViewer.ABILITY_HERO_RAWCODE);
 								final RenderUnit renderUnit = this.outer.unitToRenderPeer.get(source);
 								final String heroLevelUpArt = heroUI.getCasterArt(0).getModelPath();
-								// TODO use addSpellEffectTarget
+								// 待办：改用 addSpellEffectTarget
 								this.outer.spawnFxOnOrigin(renderUnit, heroLevelUpArt);
 							}
 
@@ -709,10 +709,10 @@ public class War3MapViewerSimulationRenderController implements SimulationRender
 								final CPlayer player = this.outer.simulation.getPlayer(source.getPlayerIndex());
 								final String heroReviveArt = reviveUI.getTargetArt(player.getRace().ordinal())
 										.getModelPath();
-								// TODO use addSpellEffectTarget, maybe?
+								// 待办：也许该用 addSpellEffectTarget？
 								this.outer.spawnFxOnOrigin(renderUnit, heroReviveArt);
 
-								// Recreate unit shadow.... is needed here
+								// 这里需要重新创建单位阴影……
 								renderUnit.shadow = this.outer.createUnitShadow(renderUnit.getTypeData().getRenderShadowType(),
 										source.getX(), source.getY());
 							}
@@ -768,7 +768,7 @@ public class War3MapViewerSimulationRenderController implements SimulationRender
 									final CDestructable target, final War3ID alias, final float artAttachmentHeight) {
 								final AbilityUI abilityUI = this.outer.abilityDataUI.getUI(alias);
 								final String effectPath = abilityUI.getTargetArt(0).getModelPath();
-								// TODO use addSpellEffectTarget maybe?
+								// 待办：也许改用 addSpellEffectTarget？
 								final RenderDestructable renderDestructable = this.outer.destructableToRenderPeer
 										.get(target);
 								final MdxModel spawnedEffectModel = this.outer.loadModelMdx(effectPath);
@@ -941,7 +941,7 @@ public class War3MapViewerSimulationRenderController implements SimulationRender
 									unitPosition = new Vector3(renderPeer.location);
 								}
 								else if (unit != null) {
-									// try to fudge it and spawn in place of stale unit
+									// 尝试凑合处理，在过期单位的位置生成
 									unitPosition = new Vector3(unit.getX(), unit.getY(),
 											this.outer.terrain.getGroundHeight(unit.getX(), unit.getY()));
 								}
@@ -960,14 +960,14 @@ public class War3MapViewerSimulationRenderController implements SimulationRender
 
 							@Override
 							public TextTag createTextTag() {
-								// Read online in the jassdoc that the API expects us
-								// to be limited to 100 text tags, and that they return
-								// from 0 to 99 as their handle ID. At the moment,
-								// we're using the same class for builtins and user tags,
-								// so they are async and would be desync prone in jass.
-								// Please don't rely on TextTag handle ID in Warsmash,
-								// but if you attempt to do so, builtins report -1 and
-								// custom tags report an ever-increasing unique number
+								// 在 jassdoc 上看到该 API 期望我们
+								// 最多只能有 100 个文字标签，且它们返回
+								// 0 到 99 作为句柄 ID。目前
+								// 内置标签与用户标签共用同一个类，
+								// 因此它们是异步的，在 jass 中容易导致不同步。
+								// 请不要在 Warsmash 中依赖 TextTag 的句柄 ID，
+								// 但若确实这么做，内置标签报告 -1，
+								// 自定义标签报告不断递增的唯一数值
 								// for now (see below)
 								final TextTag genericTextTag = new TextTag(new Vector3(Vector3.Zero), new Vector2(0, 0),
 										"", Color.WHITE, 100, 0, War3MapViewer.DEFAULT_TEXT_TAG_HEIGHT, this.nextUserTextTagId++);
@@ -1041,8 +1041,8 @@ public class War3MapViewerSimulationRenderController implements SimulationRender
 								final RenderUnit renderPeer = this.outer.unitToRenderPeer.get(caster);
 								final AbilityUI abilityUi = this.outer.abilityDataUI.getUI(alias);
 								if (abilityUi.getEffectSoundLooped() != null) {
-									// TODO below this probably stops all instances of the sound, which is silly
-									// and busted. Would be better to keep a notion of sound instance
+									// 待办：下面大概会停止该声音的所有实例，这既愚蠢
+									// 又糟糕。更好的做法是保留声音实例的概念
 									this.outer.uiSounds.getSound(abilityUi.getEffectSoundLooped()).stop();
 								}
 							}

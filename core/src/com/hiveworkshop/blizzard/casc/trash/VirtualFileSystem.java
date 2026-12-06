@@ -18,14 +18,14 @@ public class VirtualFileSystem {
 	public VirtualFileSystem(final ByteBuffer fileBuffer) throws IOException {
 		final ByteBuffer localBuffer = fileBuffer.slice();
 
-		// check identifier
+		// 检查标识符
 
 		if (localBuffer.remaining() < IDENTIFIER.remaining()
 				|| !localBuffer.limit(IDENTIFIER.remaining()).equals(IDENTIFIER)) {
 			throw new MalformedCASCStructureException("missing TVFS identifier");
 		}
 
-		// decode header
+		// 解码头部
 
 		localBuffer.limit(localBuffer.capacity());
 		localBuffer.position(IDENTIFIER.remaining());

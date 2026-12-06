@@ -14,12 +14,7 @@ public class ParticleEmitterObject extends GenericObject implements EmitterObjec
 	public float gravity;
 	public float emissionRate;
 
-	/**
-	 * No need to create instances of the internal model if it didn't load.
-	 *
-	 * Such instances won't actually render, and who knows if the model will ever
-	 * load?
-	 */
+	/** 若内部模型未加载，则无需创建其实例。这类实例并不会真正渲染，而且谁知道模型是否会加载？ */
 	public boolean ok = false;
 
 	public ParticleEmitterObject(final MdxModel model, final MdlxParticleEmitter emitter, final int index) {
@@ -34,9 +29,9 @@ public class ParticleEmitterObject extends GenericObject implements EmitterObjec
 		this.gravity = emitter.getGravity();
 		this.emissionRate = emitter.getEmissionRate();
 
-		// Activate emitters based on this emitter object only when and if the internal
-		// model loads successfully.
-		// TODO async removed here
+		// 仅当内部模型
+		// 成功加载后，才基于该发射器对象激活发射器。
+		// 待办：此处删除了异步代码
 		this.ok = this.internalModel.ok;
 	}
 

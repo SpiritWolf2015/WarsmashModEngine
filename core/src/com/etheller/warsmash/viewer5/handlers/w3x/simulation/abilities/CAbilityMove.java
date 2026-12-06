@@ -140,7 +140,7 @@ public class CAbilityMove extends AbstractCAbility {
 			}
 			return behavior;
 		}
-		// NOTE: shouldn't happen, target is always unit for this ability
+		// 注意：不该发生，该技能的目标始终是单位
 		return caster.pollNextOrderBehavior(game);
 	}
 

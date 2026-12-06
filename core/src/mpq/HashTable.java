@@ -6,7 +6,7 @@ public class HashTable {
 	public static final int BLOCK_EMPTY_NOW = 0xFFFFFFFE;
 	private HashTableEntry[] bucketArray;
 	
-	// raw constructor, assumes every entry is not null and the array is a power of 2
+	// 裸构造器，假定每个条目非 null 且数组大小为 2 的幂
 	public HashTable(HashTableEntry[] entries){
 		bucketArray = entries;
 	}
@@ -42,6 +42,6 @@ public class HashTable {
 		return  lookupBlock(hashtable, Cryption.stringToHashable(file));
 	}*/
 		
-	// entry is an internal data type and as such performs no safety checks
+	// 条目是内部数据类型，因此不做安全检查
 
 }

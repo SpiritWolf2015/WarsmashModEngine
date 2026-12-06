@@ -273,7 +273,7 @@ public class JassNative871_TriggerRegisterGameStateEvent implements JassFunction
 						final CLimitOp opcode = arguments.get(2).visit(ObjectJassValueVisitor.<CLimitOp>getInstance());
 						final Double limitval = arguments.get(2).visit(RealJassValueVisitor.getInstance());
 						if (whichState != CGameState.TIME_OF_DAY) {
-							// TODO not yet impl
+							// 待办：尚未实现
 							throw new UnsupportedOperationException(
 									"Not yet implemented: TriggerRegisterGameStateEvent");
 						}

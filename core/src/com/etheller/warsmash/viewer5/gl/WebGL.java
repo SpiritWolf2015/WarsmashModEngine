@@ -12,10 +12,7 @@ import com.badlogic.gdx.graphics.glutils.ShaderProgram;
 import com.etheller.warsmash.viewer5.Texture;
 import com.etheller.warsmash.viewer5.deprecated.ShaderUnitDeprecated;
 
-/**
- * This needs a rename. Just a ripoff of ghostwolf's wrapper utility class, it's
- * a utility, not a webgl
- */
+/** 这需要改名。只是照搬 ghostwolf 的包装工具类，它是工具类，并不是 webgl */
 public class WebGL {
 	private static final Logger LOGGER = LogManager.getLogger(WebGL.class);
 
@@ -31,7 +28,7 @@ public class WebGL {
 		gl.glDepthFunc(GL20.GL_LEQUAL);
 		gl.glEnable(GL20.GL_DEPTH_TEST);
 
-		// TODO here ghostwolf throws exceptions for unsupported versions of opengl
+		// 待办：ghostwolf 在此对不支持的 opengl 版本抛异常
 
 		this.gl = gl;
 
@@ -53,7 +50,7 @@ public class WebGL {
 	}
 
 	public ShaderUnitDeprecated createShaderUnit(final String src, final int type) {
-		final int hash = stringHash(src); // TODO: why on earth are we doing this, what about hash collisions?
+		final int hash = stringHash(src); // 待办：究竟为什么要这么做，哈希冲突怎么办？
 		if (!this.shaderUnits.containsKey(hash)) {
 			this.shaderUnits.put(hash, new ShaderUnitDeprecated(this.gl, src, type));
 		}
@@ -148,7 +145,7 @@ public class WebGL {
 
 		gl.glActiveTexture(GL20.GL_TEXTURE0 + unit);
 
-		if (texture != null /* && texture.ok */) {
+		if (texture != null /* && texture.ok 条件 */) {
 			texture.internalBind();
 		}
 		else {
@@ -159,8 +156,8 @@ public class WebGL {
 	public void setTextureMode(final int wrapS, final int wrapT, final int magFilter, final int minFilter) {
 		final GL20 gl = this.gl;
 
-		// TODO make sure we dont assign this parameter doubly if we're already using
-		// libgdx texture, which does do some wrapS and wrapT stuff already
+		// 待办：确保在我们已经使用
+		// libgdx 纹理时不会重复赋值该参数，libgdx 纹理本身已处理部分 wrapS 与 wrapT
 		gl.glTexParameteri(GL20.GL_TEXTURE_2D, GL20.GL_TEXTURE_WRAP_S, wrapS);
 		gl.glTexParameteri(GL20.GL_TEXTURE_2D, GL20.GL_TEXTURE_WRAP_T, wrapT);
 		gl.glTexParameteri(GL20.GL_TEXTURE_2D, GL20.GL_TEXTURE_MAG_FILTER, magFilter);

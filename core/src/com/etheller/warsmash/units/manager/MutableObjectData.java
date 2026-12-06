@@ -57,7 +57,7 @@ public final class MutableObjectData {
 		this.changeNotifier = new MutableObjectDataChangeNotifier();
 	}
 
-	// TODO remove this hack
+	// 待办：移除这个权宜写法
 	public War3ObjectDataChangeset getEditorData() {
 		return this.editorData;
 	}
@@ -107,7 +107,7 @@ public final class MutableObjectData {
 					War3ID.fromString(entry.getKey().charAt(0) + "000"));
 			;
 			LOGGER.info("Merging " + nextDefaultEditorId + " for  " + entry.getKey());
-			// createNew API will notifier the changeNotifier
+			// createNew API 会通知 changeNotifier
 			final MutableObjectDataMutableGameObject newObject = createNew(nextDefaultEditorId, entry.getValue().getOldId(), false);
 			for (final Map.Entry<War3ID, List<Change>> changeList : entry.getValue().getChanges()) {
 				newObject.customUnitData.getChanges().add(changeList.getKey(), changeList.getValue());
@@ -243,12 +243,7 @@ public final class MutableObjectData {
 		this.changeNotifier.unsubscribe(listener);
 	}
 
-	/**
-	 * Returns the set of all Unit IDs in the map, at the cost of a lot of time to
-	 * go find them all.
-	 *
-	 * @return
-	 */
+	/** 返回地图中所有单位 ID 的集合，代价是要花大量时间把它们全部找出来。@return 返回 ID 集合 */
 
 	public Set<War3ID> keySet() {
 		if (this.cachedKeySet == null) {
@@ -348,7 +343,7 @@ public final class MutableObjectData {
 		if (fireListeners) {
 			this.changeNotifier.objectRemoved(id);
 		}
-		return removedMutableObj /* might be null based on cache, don't use */;
+		return removedMutableObj /* 受缓存影响可能为 null，不要使用 */;
 	}
 
 	private static boolean goodForId(final char c) {
@@ -360,7 +355,7 @@ public final class MutableObjectData {
 		while (this.editorData.getCustom().containsKeyCaseInsensitive(newId)
 				|| (this.sourceSLKData.get(newId.toString()) != null) || !goodForId(newId.charAt(1))
 				|| !goodForId(newId.charAt(2)) || !goodForId(newId.charAt(3))) {
-			// TODO good code general solution
+			// 待办：好的通用代码方案
 			if (newId.charAt(3) == 'Z') {
 				if (newId.charAt(2) == 'Z') {
 					if (newId.charAt(1) == 'Z') {
@@ -409,34 +404,34 @@ public final class MutableObjectData {
 	 static final Set<War3ID> FIELD_SETTINGS_FIELDS = new HashSet<>();
 
 	static {
-		// categorizing - I thought these would be changeFlags value "c", but no luck
-		CATEGORY_FIELDS.add(War3ID.fromString("ubdg")); // is a building
-		CATEGORY_FIELDS.add(War3ID.fromString("uspe")); // categorize special
-		CATEGORY_FIELDS.add(War3ID.fromString("ucam")); // categorize campaign
+		// 分类——我原以为这些是 changeFlags 值 "c"，但没对上
+		CATEGORY_FIELDS.add(War3ID.fromString("ubdg")); // 是建筑
+		CATEGORY_FIELDS.add(War3ID.fromString("uspe")); // 归类为特殊
+		CATEGORY_FIELDS.add(War3ID.fromString("ucam")); // 归类为战役
 		CATEGORY_FIELDS.add(War3ID.fromString("urac")); // race
-		CATEGORY_FIELDS.add(War3ID.fromString("uine")); // in editor
+		CATEGORY_FIELDS.add(War3ID.fromString("uine")); // 在编辑器中
 		CATEGORY_FIELDS.add(War3ID.fromString("ucls")); // sort string (not a real field, fanmade)
 
-		CATEGORY_FIELDS.add(War3ID.fromString("icla")); // item class
+		CATEGORY_FIELDS.add(War3ID.fromString("icla")); // 物品类别
 
-		CATEGORY_FIELDS.add(War3ID.fromString("bcat")); // destructible category
+		CATEGORY_FIELDS.add(War3ID.fromString("bcat")); // 可破坏物类别
 
-		CATEGORY_FIELDS.add(War3ID.fromString("dcat")); // doodad category
+		CATEGORY_FIELDS.add(War3ID.fromString("dcat")); // 装饰物类别
 
-		CATEGORY_FIELDS.add(War3ID.fromString("aher")); // hero ability
-		CATEGORY_FIELDS.add(War3ID.fromString("aite")); // item ability
-		CATEGORY_FIELDS.add(War3ID.fromString("arac")); // ability race
+		CATEGORY_FIELDS.add(War3ID.fromString("aher")); // 英雄技能
+		CATEGORY_FIELDS.add(War3ID.fromString("aite")); // 物品技能
+		CATEGORY_FIELDS.add(War3ID.fromString("arac")); // 技能种族
 
-		CATEGORY_FIELDS.add(War3ID.fromString("frac")); // buff race
-		CATEGORY_FIELDS.add(War3ID.fromString("feff")); // is effect
+		CATEGORY_FIELDS.add(War3ID.fromString("frac")); // buff 种族
+		CATEGORY_FIELDS.add(War3ID.fromString("feff")); // 是特效
 
-		CATEGORY_FIELDS.add(War3ID.fromString("grac")); // upgrade race
-		// field structure fields - doesn't seem to be changeFlags 's' like you might
+		CATEGORY_FIELDS.add(War3ID.fromString("grac")); // 升级种族
+		// 字段结构字段——看起来并不像预想那样是 changeFlags 's'
 		// hope
-		FIELD_SETTINGS_FIELDS.add(War3ID.fromString("ubdg")); // unit is a builder
-		FIELD_SETTINGS_FIELDS.add(War3ID.fromString("dvar")); // doodad variations
-		FIELD_SETTINGS_FIELDS.add(War3ID.fromString("alev")); // ability level
-		FIELD_SETTINGS_FIELDS.add(War3ID.fromString("glvl")); // upgrade max level
+		FIELD_SETTINGS_FIELDS.add(War3ID.fromString("ubdg")); // 单位是建造者
+		FIELD_SETTINGS_FIELDS.add(War3ID.fromString("dvar")); // 装饰物变体
+		FIELD_SETTINGS_FIELDS.add(War3ID.fromString("alev")); // 技能等级
+		FIELD_SETTINGS_FIELDS.add(War3ID.fromString("glvl")); // 升级最大等级
 	}
 
 

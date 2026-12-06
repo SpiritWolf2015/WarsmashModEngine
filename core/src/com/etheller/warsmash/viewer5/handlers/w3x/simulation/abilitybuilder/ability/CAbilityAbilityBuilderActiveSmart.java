@@ -23,7 +23,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CBehavior
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityActivationReceiver;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityTargetCheckReceiver;
 
-//TODO: Figure out if we need smart? Not implemented
+// 待办：弄清是否需要 smart？尚未实现
 @Deprecated
 public class CAbilityAbilityBuilderActiveSmart extends AbstractGenericSingleIconActiveAbility implements AbilityBuilderActiveAbility {
 
@@ -81,7 +81,7 @@ public class CAbilityAbilityBuilderActiveSmart extends AbstractGenericSingleIcon
 
 	@Override
 	public void onCancelFromQueue(CSimulation game, CUnit unit, int orderId) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
@@ -93,66 +93,66 @@ public class CAbilityAbilityBuilderActiveSmart extends AbstractGenericSingleIcon
 
 	@Override
 	public CBehavior begin(CSimulation game, CUnit caster, int orderId, AbilityPointTarget point) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return null;
 	}
 
 	@Override
 	public CBehavior beginNoTarget(CSimulation game, CUnit caster, int orderId) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return null;
 	}
 
 	@Override
 	protected void innerCheckCanTarget(CSimulation game, CUnit unit, int orderId, CWidget target,
 			AbilityTargetCheckReceiver<CWidget> receiver) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	protected void innerCheckCanSmartTarget(CSimulation game, CUnit unit, int orderId, CWidget target,
 			AbilityTargetCheckReceiver<CWidget> receiver) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	protected void innerCheckCanTarget(CSimulation game, CUnit unit, int orderId, AbilityPointTarget target,
 			AbilityTargetCheckReceiver<AbilityPointTarget> receiver) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	protected void innerCheckCanSmartTarget(CSimulation game, CUnit unit, int orderId, AbilityPointTarget target,
 			AbilityTargetCheckReceiver<AbilityPointTarget> receiver) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	protected void innerCheckCanTargetNoTarget(CSimulation game, CUnit unit, int orderId,
 			AbilityTargetCheckReceiver<Void> receiver) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	protected void innerCheckCanUse(CSimulation game, CUnit unit, int orderId, AbilityActivationReceiver receiver) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	public boolean isToggleOn() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return false;
 	}
 
 	@Override
 	public int getBaseOrderId() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return 0;
 	}
 
@@ -180,177 +180,177 @@ public class CAbilityAbilityBuilderActiveSmart extends AbstractGenericSingleIcon
 	}
 
 	public void startCooldown(CSimulation game, CUnit unit) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 	}
 
 	@Override
 	public int getChargedManaCost() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return 0;
 	}
 
 	@Override
 	public void activate(CSimulation game, CUnit caster) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	public void deactivate(CSimulation game, CUnit caster) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	public int getOffOrderId() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return 0;
 	}
 
 	@Override
 	public boolean isSeparateOnAndOff() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return false;
 	}
 
 	@Override
 	public void runBeginCastingActions(CSimulation game, CUnit caster, int orderId) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	public void runEndCastingActions(CSimulation game, CUnit caster, int orderId) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	public void runChannelTickActions(CSimulation game, CUnit caster, int orderId) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	public void runEndChannelActions(CSimulation game, CUnit caster, int orderId) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	public void runCancelPreCastActions(CSimulation game, CUnit caster, int orderId) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	public float getArea() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return 0;
 	}
 
 	@Override
 	public float getCastRange() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return 0;
 	}
 
 	@Override
 	public War3ID getOnTooltipOverride() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return null;
 	}
 
 	@Override
 	public War3ID getOffTooltipOverride() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return null;
 	}
 
 	@Override
 	public void resetCooldown(CSimulation game, CUnit unit) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	public void setCastRange(float castRange) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	public void runOnOrderIssuedActions(CSimulation game, CUnit caster, int orderId) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	public AutocastType getAutocastType() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return null;
 	}
 
 	@Override
 	public void checkCanAutoTarget(CSimulation game, CUnit unit, int orderId, CWidget target,
 			AbilityTargetCheckReceiver<CWidget> receiver) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	public void checkCanAutoTarget(CSimulation game, CUnit unit, int orderId, AbilityPointTarget target,
 			AbilityTargetCheckReceiver<AbilityPointTarget> receiver) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	public void checkCanAutoTargetNoTarget(CSimulation game, CUnit unit, int orderId,
 			AbilityTargetCheckReceiver<Void> receiver) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	public float getCooldown() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return 0;
 	}
 
 	@Override
 	public void setAutoCastOff() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		
 	}
 
 	@Override
 	public boolean isPhysical() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return false;
 	}
 
 	@Override
 	public boolean isUniversal() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return false;
 	}
 
 	@Override
 	public CAbilityCategory getAbilityCategory() {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return null;
 	}
 
 	@Override
 	public float getCooldownRemainingTicks(CSimulation game, CUnit unit) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return 0;
 	}
 
 	@Override
 	public int getAbilityIntField(String field) {
-		// TODO Auto-generated method stub
+		// 待办：自动生成的方法存根
 		return 0;
 	}
 

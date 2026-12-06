@@ -4,7 +4,7 @@ import com.etheller.interpreter.ast.util.CHandle;
 
 public enum CPlayerState implements CHandle {
 	GAME_RESULT,
-	// current resource levels
+	// 当前资源数量
 	//
 	RESOURCE_GOLD,
 	RESOURCE_LUMBER,
@@ -20,12 +20,12 @@ public enum CPlayerState implements CHandle {
 	OBSERVER,
 	UNFOLLOWABLE,
 
-	// taxation rate for each resource
+	// 各资源的税率
 	//
 	GOLD_UPKEEP_RATE,
 	LUMBER_UPKEEP_RATE,
 
-	// cumulative resources collected by the player during the mission
+	// 玩家在本任务中累计采集的资源
 	//
 	GOLD_GATHERED,
 	LUMBER_GATHERED,

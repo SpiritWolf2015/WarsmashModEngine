@@ -212,8 +212,8 @@ public class RenderUnit implements RenderWidget {
 		final int speed = this.simulationUnit.getSpeed();
 		final float speedDelta = speed * deltaTime;
 		if ((distanceToSimulation > speedDelta) && (deltaTime < 1.0)) {
-			// The 1.0 here says that after 1 second of lag, units just teleport to show
-			// where they actually are
+			// 这里的 1.0 表示延迟 1 秒后单位直接瞬移以显示
+			// 它们实际所在的位置
 			this.location[0] += (speedDelta * simDx) / distanceToSimulation;
 			this.location[1] += (speedDelta * simDy) / distanceToSimulation;
 		}
@@ -241,11 +241,11 @@ public class RenderUnit implements RenderWidget {
 					map.terrain.getWaterHeight(this.location[0], this.location[1]));
 		}
 		else {
-			// land units will have their feet pass under the surface of the water
+			// 地面单位的脚会没入水面之下
 			groundHeightTerrainAndWater = groundHeightTerrain;
 		}
 		if (movementType == MovementType.FLOAT) {
-			// boats cant go on bridges
+			// 船只不能上桥
 			groundHeight = groundHeightTerrainAndWater;
 			currentWalkableUnder = null;
 		}
@@ -257,7 +257,7 @@ public class RenderUnit implements RenderWidget {
 							War3MapViewer.intersectionHeap, true, true)
 					&& (War3MapViewer.intersectionHeap.z > groundHeightTerrainAndWater)) {
 				groundHeight = War3MapViewer.intersectionHeap.z;
-				swimming = false; // Naga Royal Guard should slither across a bridge, not swim in rock
+				swimming = false; // 娜迦皇家卫兵应当滑行过桥，而不是在岩石里游泳
 			}
 			else {
 				groundHeight = groundHeightTerrainAndWater;
@@ -440,7 +440,7 @@ public class RenderUnit implements RenderWidget {
 
 	@Override
 	public boolean isSelectable(final CSimulation simulation, final int byPlayer) {
-		return this.simulationUnit.isVisible(simulation, byPlayer); // later needs locust
+		return this.simulationUnit.isVisible(simulation, byPlayer); // 以后需要蝗虫群
 	}
 
 	@Override
@@ -553,9 +553,9 @@ public class RenderUnit implements RenderWidget {
 		final EnumSet<SecondaryTag> secondaryTag = EnumSet.noneOf(SecondaryTag.class);
 		Sequence.populateTags(primaryTags, secondaryTag, whichAnimation);
 		final PrimaryTag primaryTag = Sequence.any(primaryTags);
-		// TODO: below is not doing probably what it should.... We can assume "control
-		// == RARE" means to INTENTIONALLY PLAY THE RARE ONES but at the moment, this
-		// flag we are passing means to ALLOW SOMETIMES playing the rare ones
+		// 待办：下面大概没有做到它该做的事……我们可以假定 "control
+		// == RARE" 表示有意播放稀有动画，但目前
+		// 传入的这个标志表示允许偶尔播放稀有动画
 		this.unitAnimationListenerImpl.playAnimation(true, primaryTag, secondaryTag, 1.0f,
 				control == CRarityControl.RARE);
 	}

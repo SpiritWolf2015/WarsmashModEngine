@@ -12,8 +12,7 @@ import com.hiveworkshop.rms.parsers.mdlx.timeline.MdlxTimeline;
 import com.hiveworkshop.rms.util.BinaryReader;
 import com.hiveworkshop.rms.util.BinaryWriter;
 
-/**
- * Based on the works of Chananya Freiman.
+/** 基于 Chananya Freiman 的成果。
  */
 public abstract class MdlxAnimatedObject implements MdlxChunk, MdlxBlock {
 	public final List<MdlxTimeline<?>> timelines = new ArrayList<>();
@@ -76,11 +75,7 @@ public abstract class MdlxAnimatedObject implements MdlxChunk, MdlxBlock {
 		return this.timelines;
 	}
 
-	/**
-	 * TODO: This code uses StringBuilder implicitly during string concat. This
-	 * should be upgraded for performance.
-	 *
-	 * @author micro
+	/** 待办：这段代码在字符串拼接时隐式使用 StringBuilder，应升级以提升性能。@author micro
 	 */
 
 }

@@ -152,7 +152,7 @@ public final class UnitSound {
 		final AudioPanner panner = audioContext.createPanner();
 		final AudioBufferSource source = audioContext.createBufferSource();
 
-		// Panner settings
+		// 声像设置
 		panner.setPosition(x, y, z);
 		panner.setDistances(this.distanceCutoff, this.minDistance);
 		panner.connect(audioContext.destination);
@@ -161,7 +161,7 @@ public final class UnitSound {
 		source.buffer = this.sounds.get(index);
 		source.connect(panner);
 
-		// Make a sound.
+		// 播放声音。
 		long soundId = -1;
 		if (loopOverride == null) {
 			soundId = source.start(0, this.volume,
@@ -190,9 +190,9 @@ public final class UnitSound {
 	}
 
 	public void stop(long soundId) {
-		// This may misbehave if called for a list longer than 1, due to the random
-		// index used when starting?
-		// Not sure if IDs are unique per source
+		// 若对长度大于 1 的列表调用，可能行为异常，因为起始时
+		// 使用了随机索引？
+		// 不确定各数据源内 ID 是否唯一
 		for (final Sound sound : this.sounds) {
 			sound.stop(soundId);
 		}

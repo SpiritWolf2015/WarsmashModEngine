@@ -60,7 +60,7 @@ public class ArithmeticLeftHandNullJassValueVisitor implements JassValueVisitor<
 		if (!rightHandType.isNullable()) {
 			throw new UnsupportedOperationException("Cannot operate on null for type: " + rightHandType.getName());
 		}
-		// TODO would be nice not to have to call getNullValue here...
+		// 待办：最好此处不必调用 getNullValue
 		return this.sign.apply(rightHandType.getNullValue(), value);
 	}
 

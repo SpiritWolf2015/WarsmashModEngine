@@ -98,7 +98,7 @@ public class CRaceManager {
 	}
 
 	public CRacePreference getRacePreference(int bitMaskValue) {
-		// TODO: we could do better performance than this in the future, maybe
+		// 待办：以后性能可以做得比这更好，也许
 		for (CRacePreference racePreference : racePreferences) {
 			if (racePreference != null) {
 				if (racePreference.getBitMaskValue() == bitMaskValue) {

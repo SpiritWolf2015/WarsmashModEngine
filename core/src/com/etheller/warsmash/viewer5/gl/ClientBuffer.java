@@ -29,7 +29,7 @@ public class ClientBuffer {
 	public void reserve(final int size) {
 		if (this.size < size) {
 
-			// Ensure the size is on a 4 byte boundary.
+			// 确保大小位于 4 字节边界上。
 			this.size = (int) Math.ceil(size / 4.) * 4;
 
 			this.gl.glBindBuffer(GL20.GL_ARRAY_BUFFER, this.buffer);

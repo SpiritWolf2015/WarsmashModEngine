@@ -151,8 +151,8 @@ public abstract class CWidget extends CExtensibleHandleAbstract implements Abili
 		final List<CWidgetEvent> eventList = getEventList(eventType);
 		if (eventList != null) {
 			for (int i = eventList.size() - 1; i >= 0; i--) {
-				// okay if it removes self from this during this because of reverse
-				// iteration order
+				// 若它在此过程中把自身从 this 中移除也没问题，因为是逆序
+				// 迭代顺序
 				final CWidgetEvent event = eventList.get(i);
 				event.fire(this, eventScopeBuilder.create(eventType, event.getTrigger(), this));
 			}

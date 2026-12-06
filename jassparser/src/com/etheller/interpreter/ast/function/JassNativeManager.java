@@ -45,6 +45,6 @@ public class JassNativeManager {
 	}
 
 	public void checkUnregisteredNatives() {
-		// TODO maybe do this later
+		// 待办：也许以后再做
 	}
 }

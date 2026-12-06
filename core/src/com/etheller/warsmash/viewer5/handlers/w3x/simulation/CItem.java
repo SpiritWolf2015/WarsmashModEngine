@@ -48,7 +48,7 @@ public class CItem extends CWidget {
 
 	@Override
 	public float getImpactZ() {
-		return 0; // TODO probably from ItemType
+		return 0; // 待办：大概来自 ItemType
 	}
 
 	@Override

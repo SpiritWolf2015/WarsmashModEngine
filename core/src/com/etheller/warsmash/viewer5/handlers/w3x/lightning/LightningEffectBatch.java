@@ -38,7 +38,7 @@ public class LightningEffectBatch extends RenderBatch {
 		final int count = this.count;
 		final List<ModelInstance> instances = this.instances;
 
-		// Ensure there is enough memory for all of the instances data.
+		// 确保有足够内存存放全部实例数据。
 		buffer.reserve(count * LIGHTNING_EFFECT_INSTANCE_BYTES);
 		if(indexBuffer.capacity() < count * LIGHTNING_EFFECT_INDEX_INSTANCE_BYTES) {
 			indexBuffer = ByteBuffer.allocateDirect(count * LIGHTNING_EFFECT_INDEX_INSTANCE_BYTES).order(ByteOrder.nativeOrder()).asShortBuffer();
@@ -49,7 +49,7 @@ public class LightningEffectBatch extends RenderBatch {
 
 		final LightningEffectModel model = (LightningEffectModel) this.model;
 
-		// "Copy" the instances into the buffer
+		// 把实例"复制"到缓冲区
 		for (int i = 0; i < count; i++) {
 			final LightningEffectNode instance = (LightningEffectNode)instances.get(i);
 			LightningEffectNode source = instance.getSource();
@@ -169,7 +169,7 @@ public class LightningEffectBatch extends RenderBatch {
 		indexBuffer.flip();
 		gl.glBindBuffer(GL20.GL_ELEMENT_ARRAY_BUFFER, model.elementBuffer);
 		gl.glBufferData(GL20.GL_ELEMENT_ARRAY_BUFFER, indexBuffer.remaining(), indexBuffer, GL20.GL_DYNAMIC_DRAW);
-		// Update the buffer.
+		// 更新缓冲区。
 		buffer.bindAndUpdate(count * LIGHTNING_EFFECT_INSTANCE_BYTES);
 	}
 

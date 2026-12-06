@@ -2,12 +2,10 @@ package com.hiveworkshop.blizzard.casc.vfs;
 
 import java.util.List;
 
-/**
- * Prefix nodes generate a path prefix for other nodes.
+/** 前缀节点为其它节点生成路径前缀。
  */
 public class PrefixNode extends PathNode {
-	/**
-	 * Array of child node that this node forms a prefix of.
+	/** 本节点作为其前缀的子节点数组。
 	 */
 	private final PathNode[] nodes;
 

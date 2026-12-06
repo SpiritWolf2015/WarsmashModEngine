@@ -24,26 +24,26 @@ public class MPQArchive {
 	private short version;
 	private long archiveSize;
 	
-	// locates the archive header from within a SeekableByteChannel
+	// 在 SeekableByteChannel 中定位归档头
 	private ArchiveHeader locateArchive(SeekableByteChannel in) throws IOException, MPQException{
-		// *** find MPQ archive header
-		// allocate a buffer and header interpreter
+		// 查找 MPQ 归档头
+		// 分配缓冲区与头部解析器
 		ByteBuffer buffer = ByteBuffer.allocate(FileHeader.STRUCT_SIZE);
 		FileHeader header = new FileHeader(buffer);
 		
-		// look for the header positioned at 512 bytes
+		// 查找位于 512 字节处的头部
 		archiveOffset = in.position() & ~(512 - 1);
 		for(;;){
-			// read in possible header data
+			// 读入可能的头部数据
 			in.position(archiveOffset);
 			while( buffer.hasRemaining() )
 				if( in.read(buffer) == -1 )
 					throw new MPQException("channel does not contain a MPQ archive");
 			buffer.clear();
 			
-			// check header validity
+			// 检查头部合法性
 			if( header.getIdentifierInt() == FileHeader.ARCHIVE_IDENTIFIER_INT ) break;
-			// if user data header is found, extract archive header offset and continue
+			// 若找到用户数据头，则取出归档头偏移并继续
 			else if( header.getIdentifierInt() == FileHeader.USERDATA_IDENTIFIER_INT ){
 				ByteBuffer temp = ByteBuffer.allocate(header.getHeaderSize());
 				UserDataHeader udheader = new UserDataHeader(temp);
@@ -56,19 +56,19 @@ public class MPQArchive {
 				continue;
 			}
 			
-			// prepare buffer for next operation and skip to next 512 bytes
+			// 为下一次操作准备缓冲区并跳到下一个 512 字节
 			archiveOffset+= 512;
 		}
 		
-		// *** load MPQ archive header
-		// allocate a buffer and archive header interpreter
+		// 加载 MPQ 归档头
+		// 分配缓冲区与归档头解析器
 		int size = header.getHeaderSize() - FileHeader.STRUCT_SIZE;
-		// place a reasonable 8KB limit to archive header size
+		// 给归档头大小设一个合理的 8KB 上限
 		if( size > 1 << 13 || size < 0  ) size = 1 << 13;
 		buffer = ByteBuffer.allocate(size);
 		ArchiveHeader archiveheader = new ArchiveHeader(buffer);
 		
-		// read in archive header bytes
+		// 读入归档头字节
 		while( buffer.hasRemaining() )
 			if( in.read(buffer) == -1 )
 				break;
@@ -78,7 +78,7 @@ public class MPQArchive {
 	
 	// 
 	private void deserializeHashTable(SeekableByteChannel in, ArchiveHeader archiveheader) throws IOException, MPQException{
-		// *** deserialize header
+		// 反序列化头部
 		// version 1
 		long htoffset = (long) archiveheader.getHashTablePosition() & 0xFFFFFFFFL;
 		int htsize = archiveheader.getHashTableSize();
@@ -95,16 +95,16 @@ public class MPQArchive {
 			csize = rsize;
 		}
 		
-		// *** validate hashtable
-		// no hashtable to load
+		// 校验哈希表
+		// 没有要加载的哈希表
 		if( htoffset == 0 ){
 			hashTable = null;
 			return;
-		// hashtable size not power of 2
+		// 哈希表大小不是 2 的幂
 		}else if( (htsize & htsize - 1) != 0 )
 			throw new MPQException("hashtable was not power of two ( was " + htsize + " )");
 		
-		// *** read MPQ archive hashtable
+		// 读取 MPQ 归档哈希表
 		ByteBuffer buffer = ByteBuffer.allocate(rsize);
 		buffer.limit(csize);
 		in.position(htoffset + archiveOffset);
@@ -113,16 +113,16 @@ public class MPQArchive {
 				break;
 		buffer.rewind();
 		
-		// *** decrypt hashtable
+		// 解密哈希表
 		Cryption.decryptData(buffer, buffer, Cryption.KEY_HASH_TABLE);
 		
-		// *** decompress hashtable
+		// 解压哈希表
 		if( csize < rsize ){
 			buffer = new Compression().blockDecompressAny(buffer, ByteBuffer.allocate(rsize));
 			if( buffer.limit() != buffer.capacity() ) LOGGER.error("hashtable decompressed size did not match expected size");
 		}
 		
-		// *** deserialize hashtable
+		// 反序列化哈希表
 		HashTableEntry[] entries = new HashTableEntry[htsize];
 		mpq.data.HashTableEntry htentry = new mpq.data.HashTableEntry();
 		for( int i = 0 ; i < htsize ; i+= 1 ){
@@ -139,7 +139,7 @@ public class MPQArchive {
 	}
 	
 	private void deserializeBlockTable(SeekableByteChannel in, ArchiveHeader archiveheader) throws IOException, MPQException{
-		// *** deserialize header
+		// 反序列化头部
 		// version 1
 		long btoffset = (long) archiveheader.getBlockTablePosition() & 0xFFFFFFFFL;
 		int btsize = archiveheader.getBlockTableSize();
@@ -166,18 +166,18 @@ public class MPQArchive {
 			chsize = rhsize;
 		}
 		
-		// *** validate blocktable
-		// no blocktable to load
+		// 校验块表
+		// 没有要加载的块表
 		if( btoffset == 0 ){
 			blockTable = null;
 			return;
-		// blocktable size clamp
+		// 块表大小钳制
 		}else if( btsize > 1 << 20 || btsize < 0 ){
 			LOGGER.error("blocktable is stupidly large ( " + btsize + " ) so was clamped to " + (1 << 20));
 			btsize = 1 << 20;
 		}
 		
-		// *** read MPQ archive blocktable
+		// 读取 MPQ 归档块表
 		ByteBuffer buffer = ByteBuffer.allocate(rsize);
 		buffer.limit(csize);
 		in.position(btoffset + archiveOffset);
@@ -186,16 +186,16 @@ public class MPQArchive {
 				break;
 		buffer.rewind();
 		
-		// *** decrypt blocktable
+		// 解密块表
 		Cryption.decryptData(buffer, buffer, Cryption.KEY_BLOCK_TABLE);
 		
-		// *** decompress blocktable
+		// 解压块表
 		if( csize < rsize ){
 			buffer = new Compression().blockDecompressAny(buffer, ByteBuffer.allocate(rsize));
 			if( buffer.limit() != buffer.capacity() ) LOGGER.error("blocktable decompressed size did not match expected size");
 		}
 		
-		// *** deserialize blocktable
+		// 反序列化块表
 		BlockTableEntry[] entries = new BlockTableEntry[btsize];
 		mpq.data.BlockTableEntry btentry = new mpq.data.BlockTableEntry();
 		for( int i = 0 ; i < btsize ; i+= 1 ){
@@ -209,9 +209,9 @@ public class MPQArchive {
 			buffer.position(buffer.position() + mpq.data.BlockTableEntry.STRUCT_SIZE);
 		}
 		
-		// *** add high blocktable
+		// 加入高位块表
 		if( hbtoffset > 0 ){
-			// read MPQ archive high blocktable
+			// 读取 MPQ 归档高位块表
 			buffer = ByteBuffer.allocate(rhsize);
 			buffer.limit(chsize);
 			in.position(hbtoffset + archiveOffset);
@@ -220,13 +220,13 @@ public class MPQArchive {
 					break;
 			buffer.rewind();
 			
-			// decompress high blocktable
+			// 解压高位块表
 			if( chsize < rhsize ){
 				buffer = new Compression().blockDecompressAny(buffer, ByteBuffer.allocate(rhsize));
 				if( buffer.limit() != buffer.capacity() ) LOGGER.error("high blocktable decompressed size did not match expected size");
 			}
 			
-			// deserialize high blocktable
+			// 反序列化高位块表
 			short[] highposarray = RawArrays.getShortArray(buffer);
 			for( int i = 0 ; i < btsize ; i+= 1 ){
 				entries[i].filePosition|= ((long) highposarray[i] & 0xFFFFL) << 32;
@@ -236,10 +236,10 @@ public class MPQArchive {
 	}
 	
 	public void loadArchive(SeekableByteChannel in, boolean fold) throws IOException, MPQException{
-		// *** find archive header
+		// 查找归档头
 		ArchiveHeader archiveheader = locateArchive(in);
 		
-		// *** deserialize archive globals
+		// 反序列化归档全局量
 		archiveSize = (long) archiveheader.getArchiveSize() & 0xFFFFFFFFL;
 		// force old allows support for Warcraft III archives with corrupted version field (not 0)
 		if( fold ) version = 0;
@@ -247,7 +247,7 @@ public class MPQArchive {
 		blockShift = archiveheader.getBlockSize();
 		if( version >= 2 ) archiveSize = archiveheader.getArchiveSizeLong();
 		
-		// *** deserialize archive components
+		// 反序列化归档各组件
 		deserializeHashTable(in, archiveheader);
 		deserializeBlockTable(in, archiveheader);
 		if( version >= 2 ) LOGGER.error("het and bet tables not supported");

@@ -51,14 +51,7 @@ public abstract class Scene {
 	public final Map<TextureMapper, RenderBatch> batches;
 	public final Comparator<ModelInstance> instanceDepthComparator;
 	public DynamicShadowManager shadowManager;
-	/**
-	 * Similar to WebGL's own `alpha` parameter.
-	 *
-	 * If false, the scene will be cleared before rendering, meaning that scenes
-	 * behind it won't be visible through it.
-	 *
-	 * If true, alpha works as usual.
-	 */
+	/** 类似 WebGL 自带的 `alpha` 参数。若为 false，场景渲染前会被清空，其后的场景无法透过它显示；若为 true，alpha 按常规方式工作。 */
 	public boolean alpha = false;
 	public Color backgroundColor = Color.BLACK;
 	private final SceneLightManager lightManager;
@@ -75,7 +68,7 @@ public abstract class Scene {
 		this.audioEnabled = false;
 		this.audioContext = null;
 
-		// Use the whole canvas, and standard perspective projection values.
+		// 使用整个画布以及标准透视投影参数。
 		this.camera.viewport(new Rectangle(0, 0, canvas.getWidth(), canvas.getHeight()));
 		this.camera.perspective((float) (Math.PI / 4), canvas.getWidth() / canvas.getHeight(), 8, 10000);
 
@@ -121,12 +114,12 @@ public abstract class Scene {
 
 			instance.scene = this;
 
-			// Only allow instances that are actually ok to be added the scene.
+			// 只允许确实可加入场景的实例。
 			if (instance.model.ok) {
-				// predict x and y of model
+				// 预测模型的 x 与 y
 				float x, y;
 				if (instance.dirty) {
-					// TODO this is an incorrect, predicted location for dirty case
+					// 待办：脏数据情形下此处预测位置不正确
 					if ((instance.parent != null) && !instance.dontInheritTranslation) {
 						x = instance.parent.localLocation.x + instance.localLocation.x;
 						y = instance.parent.localLocation.y + instance.localLocation.y;
@@ -236,13 +229,13 @@ public abstract class Scene {
 		final GL20 gl = this.viewer.gl;
 		final Rectangle viewport = this.camera.rect;
 
-		// Set the viewport
+		// 设置视口
 		gl.glViewport((int) viewport.x, (int) viewport.y, (int) viewport.width, (int) viewport.height);
 
-		// Allow to render only in the viewport
+		// 允许只在视口内渲染
 		gl.glScissor((int) viewport.x, (int) viewport.y, (int) viewport.width, (int) viewport.height);
 
-		// If this scene doesn't want alpha, clear it.
+		// 若该场景不需要 alpha，则清空它。
 		gl.glDepthMask(true);
 		if (!this.alpha) {
 			gl.glClearColor(this.backgroundColor.r, this.backgroundColor.g, this.backgroundColor.b,
@@ -262,22 +255,22 @@ public abstract class Scene {
 		final Rectangle viewport = this.camera.rect;
 		this.viewer.gl.glViewport((int) viewport.x, (int) viewport.y, (int) viewport.width, (int) viewport.height);
 
-		// Clear all of the batches.
+		// 清空全部批次。
 		for (final RenderBatch batch : this.batches.values()) {
 			batch.clear();
 		}
 
-		// Add all of the batched instances to batches.
+		// 把所有批处理实例加入各批次。
 		for (final ModelInstance instance : this.batchedInstances) {
 			addToBatch(instance);
 		}
 
-		// Render all of the batches.
+		// 渲染全部批次。
 		for (final RenderBatch batch : this.batches.values()) {
 			batch.renderOpaque();
 		}
 
-		// Render all of the opaque things of non-batched instances.
+		// 渲染非批处理实例中的全部不透明对象。
 		for (final ModelInstance instance : this.instances) {
 			instance.renderOpaque(this.camera.viewProjectionMatrix);
 		}
@@ -293,7 +286,7 @@ public abstract class Scene {
 		Gdx.gl30.glClear(GL20.GL_DEPTH_BUFFER_BIT | GL20.GL_COLOR_BUFFER_BIT);
 		Gdx.gl30.glDisable(GL30.GL_SCISSOR_TEST);
 
-		// Render all of the opaque things of non-batched instances.
+		// 渲染非批处理实例中的全部不透明对象。
 //		for (final ModelInstance instance : this.instances) {
 //			instance.renderOpaque(depthMatrix);
 //		}
@@ -304,10 +297,7 @@ public abstract class Scene {
 		Gdx.gl30.glEnable(GL30.GL_SCISSOR_TEST);
 	}
 
-	/**
-	 * Renders all translucent things in this scene. Automatically applies the
-	 * camera's viewport.
-	 */
+	/** 渲染本场景中全部半透明对象，自动应用相机的视口。 */
 	public void renderTranslucent() {
 		if (!this.show) {
 			return;
@@ -316,7 +306,7 @@ public abstract class Scene {
 
 		this.viewer.gl.glViewport((int) viewport.x, (int) viewport.y, (int) viewport.width, (int) viewport.height);
 
-		// Render all of the batches.
+		// 渲染全部批次。
 		for (final RenderBatch batch : this.batches.values()) {
 			batch.renderTranslucent();
 		}

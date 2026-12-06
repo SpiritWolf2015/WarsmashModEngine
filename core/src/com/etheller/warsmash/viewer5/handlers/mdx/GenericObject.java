@@ -113,10 +113,7 @@ public class GenericObject extends AnimatedObject implements GenericIndexed {
 		this.hasGenericAnim = hasTranslationAnim || hasRotationAnim || hasScaleAnim;
 	}
 
-	/**
-	 * Many of the generic objects have animated visibilities. This is a generic
-	 * getter to allow the code to be consistent.
-	 */
+	/** 许多泛型对象带有动画可见性。这是让代码保持一致的泛型 getter。 */
 	public int getVisibility(final float[] out, final int sequence, final int frame, final int counter) {
 		out[0] = 1;
 		return -1;

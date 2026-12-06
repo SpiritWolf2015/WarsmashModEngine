@@ -9,7 +9,7 @@ import static mpq.HashTable.*;
 		public short platform;
 		public int blockIndex;
 
-		// raw constructor
+		// 裸构造器
 		public HashTableEntry(){
 		}
 

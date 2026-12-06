@@ -266,7 +266,7 @@ public class JassNative1_GetLocalizedHotkey implements JassFunction {
 			final TriggerExecutionScope triggerScope) {
 
 					final String key = arguments.get(0).visit(StringJassValueVisitor.getInstance());
-					// TODO this might be wrong, or a subset of the needed return values
+					// 待办：这可能不对，或只是所需返回值的一个子集
 					final String decoratedString = gameUI.getTemplates().getDecoratedString(key);
 					if (key.equals(decoratedString)) {
 						Jass2.LOGGER.error("GetLocalizedHotkey: NOT FOUND: " + key);

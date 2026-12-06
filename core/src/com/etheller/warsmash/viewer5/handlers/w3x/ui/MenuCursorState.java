@@ -11,7 +11,7 @@ public enum MenuCursorState {
 	SCROLL_UP_LEFT("Scroll Up Left"),
 	SCROLL_UP_RIGHT("Scroll Up Right"),
 	SELECT("Select"),
-	TARGET_CURSOR(null), // handled specially
+	TARGET_CURSOR(null), // 特殊处理
 	HOLD_ITEM("HoldItem");
 	private String animationName;
 

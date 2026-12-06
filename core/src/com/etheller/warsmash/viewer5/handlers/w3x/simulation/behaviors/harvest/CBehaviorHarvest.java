@@ -39,8 +39,8 @@ public class CBehaviorHarvest extends CAbstractRangedBehavior
 	public CBehavior reset(final CSimulation game, final CWidget target) {
 		this.abilityHarvest.setLastHarvestTarget(target);
 		if (this.popoutFromMineTurnTick != 0) {
-			// TODO this check is probably only for debug and should be removed after
-			// extensive testing
+			// 待办：这个检查大概只用于调试，充分测试后应移除
+			// 我们正卡在等待采集，先确保播放站立动画
 			throw new IllegalStateException("A unit took action while within a gold mine.");
 		}
 		return innerReset(game, target, target instanceof CUnit);
@@ -85,14 +85,14 @@ public class CBehaviorHarvest extends CAbstractRangedBehavior
 								+ (int) (abilityGoldMine.getMiningDuration() / WarsmashConstants.SIMULATION_STEP_TIME);
 					}
 					else {
-						// we are stuck waiting to mine, let's make sure we play stand animation
+						// 目标诡异地无效且没有资源，视作采集完成
 						this.unit.getUnitAnimationListener().playAnimation(false, PrimaryTag.STAND, SequenceUtils.EMPTY,
 								1.0f, true);
 					}
 					return this;
 				}
 			}
-			// weird invalid target and we have no resources, consider harvesting done
+			// 已有一些木材且无法再携带，该回去交资源了
 			if (this.abilityHarvest.getCarriedResourceAmount() == 0) {
 				return this.unit.pollNextOrderBehavior(this.simulation);
 			}
@@ -129,7 +129,7 @@ public class CBehaviorHarvest extends CAbstractRangedBehavior
 					this.abilityHarvest.getTreeAttack(), target, false, this);
 		}
 		else {
-			// we have some LUMBER and we can't carry any more, time to return resources
+			// 待办：这里不返回 self 不合惯例
 			return this.abilityHarvest.getBehaviorReturnResources().reset(this.simulation);
 		}
 	}

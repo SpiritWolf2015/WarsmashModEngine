@@ -11,27 +11,27 @@ public interface AbilityFields {
 	public static final String DATA_G = "DataG";
 	public static final String DATA_H = "DataH";
 	public static final String UNIT_ID = "UnitID";
-	public static final String TARGETS_ALLOWED = "targs"; // replaced from 'atar'
-	public static final String LEVELS = "levels"; // replaced from 'alev'
-	public static final String CAST_RANGE = "Rng"; // replaced from 'aran'
-	public static final String DURATION = "Dur"; // replaced from 'adur'
-	public static final String HERO_DURATION = "HeroDur"; // replaced from 'ahdu'
-	public static final String AREA = "Area"; // replaced from 'aare'
-	public static final String MANA_COST = "Cost"; // replaced from 'amcs'
-	public static final String COOLDOWN = "Cool"; // replaced from 'acdn'
-	public static final String CASTING_TIME = "Cast"; // replaced from 'acas'
+	public static final String TARGETS_ALLOWED = "targs"; // 由 'atar' 替换而来
+	public static final String LEVELS = "levels"; // 由 'alev' 替换而来
+	public static final String CAST_RANGE = "Rng"; // 由 'aran' 替换而来
+	public static final String DURATION = "Dur"; // 由 'adur' 替换而来
+	public static final String HERO_DURATION = "HeroDur"; // 由 'ahdu' 替换而来
+	public static final String AREA = "Area"; // 由 'aare' 替换而来
+	public static final String MANA_COST = "Cost"; // 由 'amcs' 替换而来
+	public static final String COOLDOWN = "Cool"; // 由 'acdn' 替换而来
+	public static final String CASTING_TIME = "Cast"; // 由 'acas' 替换而来
 	public static final String AREA_OF_EFFECT = AREA;
-	public static final String BUFF = "BuffID"; // replaced from 'abuf'
-	public static final String EFFECT = "EfctID"; // replaced from 'aeff'
+	public static final String BUFF = "BuffID"; // 由 'abuf' 替换而来
+	public static final String EFFECT = "EfctID"; // 由 'aeff' 替换而来
 
-	public static final String ANIM_NAMES = "Animnames"; // replaced from 'aani'
+	public static final String ANIM_NAMES = "Animnames"; // 由 'aani' 替换而来
 
-	public static final String PROJECTILE_SPEED = "Missilespeed"; // replaced from 'amsp'
-	public static final String PROJECTILE_HOMING_ENABLED = "MissileHoming"; // replaced from 'amho'
+	public static final String PROJECTILE_SPEED = "Missilespeed"; // 由 'amsp' 替换而来
+	public static final String PROJECTILE_HOMING_ENABLED = "MissileHoming"; // 由 'amho' 替换而来
 
-	public static final String LIGHTNING = "LightningEffect"; // replaced from 'alig'
-	public static final String REQUIRED_LEVEL = "reqLevel"; // replaced from 'arlv'
-	public static final String REQUIRED_LEVEL_SKIP = "levelSkip"; // replaced from 'alsk'
+	public static final String LIGHTNING = "LightningEffect"; // 由 'alig' 替换而来
+	public static final String REQUIRED_LEVEL = "reqLevel"; // 由 'arlv' 替换而来
+	public static final String REQUIRED_LEVEL_SKIP = "levelSkip"; // 由 'alsk' 替换而来
 
 	public static final String CHECK_DEPENDENCIES = "checkDep";
 	public static final String REQUIREMENTS = "Requires";

@@ -9,7 +9,7 @@ public class MathSpeedBenchmark {
 	private static final int NUMBER_OF_ITERATIONS = 100000000;
 
 	public static void main(final String[] args) {
-		// Let us solve for Ground Distance two ways.
+		// 让我们用两种方式求解地面距离。
 
 		long sumCosineTime = 0;
 		long sumSquareRootTime = 0;

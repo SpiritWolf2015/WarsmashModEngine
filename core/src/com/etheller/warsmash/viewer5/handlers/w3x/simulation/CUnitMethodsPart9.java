@@ -142,7 +142,7 @@ public class CUnitMethodsPart9 {
 
 	public ResourceType run(final CSimulation game, final ResourceType defaultResourceType) {
 
-		// if possible, check if this.outer is a worker and send it to work
+		// 如有可能，检查 this.outer 是否为工人并派去工作
 		for (final CAbility ability : this.outer.abilities) {
 			if (ability instanceof CAbilityHarvest) {
 				final CAbilityHarvest abilityHarvest = (CAbilityHarvest) ability;final CUnitBackToWorkPart5 _s45h = new CUnitBackToWorkPart5(this.outer, abilityHarvest);

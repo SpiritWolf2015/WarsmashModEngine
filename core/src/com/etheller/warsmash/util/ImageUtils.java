@@ -22,10 +22,7 @@ import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.etheller.warsmash.datasources.DataSource;
 import com.etheller.warsmash.viewer5.handlers.tga.TgaFile;
 
-/**
- * Uses AWT stuff
- *
- */
+/** 使用 AWT 相关代码 */
 public final class ImageUtils {
 	private static final int BYTES_PER_PIXEL = 4;
 	public static final String DEFAULT_ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNTemp.blp";
@@ -153,11 +150,11 @@ public final class ImageUtils {
 		for (int y = 0; y < imageHeight; y++) {
 			for (int x = 0; x < imageWidth; x++) {
 				final int pixel = pixels[(y * imageWidth) + x];
-				buffer.put((byte) ((pixel >> 16) & 0xFF)); // Red component
-				buffer.put((byte) ((pixel >> 8) & 0xFF)); // Green component
-				buffer.put((byte) (pixel & 0xFF)); // Blue component
-				buffer.put((byte) ((pixel >> 24) & 0xFF)); // Alpha component.
-				// Only for RGBA
+				buffer.put((byte) ((pixel >> 16) & 0xFF)); // 红色分量
+				buffer.put((byte) ((pixel >> 8) & 0xFF)); // 绿色分量
+				buffer.put((byte) (pixel & 0xFF)); // 蓝色分量
+				buffer.put((byte) ((pixel >> 24) & 0xFF)); // 透明度分量。
+				// 仅适用于 RGBA
 			}
 		}
 
@@ -165,26 +162,20 @@ public final class ImageUtils {
 		return buffer;
 	}
 
-	/**
-	 * Convert an input buffered image into sRGB color space using component values
-	 * directly instead of performing a color space conversion.
-	 *
-	 * @param in Input image to be converted.
-	 * @return Resulting sRGB image.
-	 */
+	/** 用分量值直接把输入缓冲图像转换到 sRGB 色彩空间，而不做色彩空间转换。@param in 为待转换的输入图像，@return 返回转换后的 sRGB 图像。 */
 	public static BufferedImage forceBufferedImagesRGB(final BufferedImage in) {
-		// Resolve input ColorSpace.
+		// 解析输入 ColorSpace。
 		final ColorSpace inCS = in.getColorModel().getColorSpace();
 		final ColorSpace sRGBCS = ColorSpace.getInstance(ColorSpace.CS_sRGB);
 		if (inCS == sRGBCS) {
-			// Already is sRGB.
+			// 已经是 sRGB。
 			return in;
 		}
 		if (inCS.getNumComponents() != sRGBCS.getNumComponents()) {
 			throw new IllegalArgumentException("Input color space has different number of components from sRGB.");
 		}
 
-		// Draw input.
+		// 绘制输入。
 		final ColorModel lRGBModel = new ComponentColorModel(inCS, true, false, Transparency.TRANSLUCENT,
 				DataBuffer.TYPE_BYTE);
 		final ColorModel sRGBModel = new ComponentColorModel(sRGBCS, true, false, Transparency.TRANSLUCENT,
@@ -197,7 +188,7 @@ public final class ImageUtils {
 			}
 		}
 
-		// Convert to sRGB.
+		// 转换为 sRGB。
 		final BufferedImage sRGB = new BufferedImage(sRGBModel, lRGB.getRaster(), false, null);
 
 		return sRGB;

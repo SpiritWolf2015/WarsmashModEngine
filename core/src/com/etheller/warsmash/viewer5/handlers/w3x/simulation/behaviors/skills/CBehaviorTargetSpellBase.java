@@ -42,7 +42,7 @@ public class CBehaviorTargetSpellBase extends CAbstractRangedBehavior {
 	@Override
 	public boolean isWithinRange(final CSimulation simulation) {
 		if (this.channeling) {
-			return true; // dont run away after channeling begins
+			return true; // 引导开始后不要跑开
 		}
 		final float castRange = this.ability.getCastRange();
 		return this.unit.canReach(this.target, castRange);
@@ -97,9 +97,7 @@ public class CBehaviorTargetSpellBase extends CAbstractRangedBehavior {
 
 	@Override
 	protected boolean checkTargetStillValid(final CSimulation simulation) {
-		/*
-		 * BELOW: "doneEffect" allows us to channel "at" something that died, if you hit
-		 * a bug with that, then fix it here
+		/* 下面："doneEffect" 让我们能对已死亡的东西"就地"引导，若遇到相关 bug 就在这里修
 		 */
 		return this.doneEffect || this.target.visit(this.stillAliveVisitor.reset(simulation, this.unit,
 				this.ability.getTargetsAllowed()));

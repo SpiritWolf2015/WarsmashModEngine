@@ -45,12 +45,12 @@ public class PopupMenuFrame extends GlueTextButtonFrame {
 		}
 	}
 
-	// TODO We dont do rendering or other handling of the popup menu frame because
-	// it is spawned as a child of GameUI. Calling position bounds on it
-	// is a hack because I do not yet have a system of anchor dependencies,
-	// i.e. otherwise it will get "positionBounds" called on it by its parent
+	// 待办：我们不处理弹出菜单帧的渲染等逻辑，因为
+	// 它是作为 GameUI 的子帧生成的。对它调用位置边界计算
+	// 是一种权宜写法，因为我还没有锚点依赖系统，
+	// 也就是说，否则父帧会对它调用 "positionBounds"
 	// (the GameUI) without first calling on the stuff it depends on (i.e.
-	// "this" PopupMenuFrame instance, not its sub frame that is named
+	// 是"这个" PopupMenuFrame 实例，而不是其中被命名的子帧
 	// this.popupMenuFrame of type MenuFrame)
 
 	@Override

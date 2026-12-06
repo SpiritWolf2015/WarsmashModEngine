@@ -161,7 +161,7 @@ public class MenuUIUpdatePart1 {
 									mapViewer.setGameTurnManager(new MenuUIGameTurnManager(this.outer, delayingListener));
 								}
 
-								// TODO not cast menu screen
+								// 待办：不要对菜单屏幕做强制转换
 								this.outer.screenManager.setScreen(new WarsmashGdxMapScreen(this.outer.loadingMap.viewer,
 										this.outer.screenManager, (WarsmashGdxMenuScreen) this.outer.menuScreen, uiOrderListener));
 								this.outer.loadingMap = null;

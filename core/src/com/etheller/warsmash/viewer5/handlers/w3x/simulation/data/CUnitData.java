@@ -68,164 +68,164 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.SimulationRend
 public class CUnitData {
 	private static final Logger LOGGER = LogManager.getLogger(CUnitData.class);
 
-	private static final String MANA_INITIAL_AMOUNT = "mana0"; // replaced from 'umpi'
-	private static final String MANA_MAXIMUM = "manaN"; // replaced from 'umpm'
-	private static final String MANA_REGEN = "regenMana"; // replaced from 'umpr'
-	private static final String HIT_POINT_MAXIMUM = "HP"; // replaced from 'uhpm'
-	private static final String HIT_POINT_REGEN = "regenHP"; // replaced from 'uhpr'
-	private static final String HIT_POINT_REGEN_TYPE = "regenType"; // replaced from 'uhrt'
-	private static final String MOVEMENT_SPEED_BASE = "spd"; // replaced from 'umvs'
-	private static final String PROPULSION_WINDOW = "propWin"; // replaced from 'uprw'
-	private static final String TURN_RATE = "turnRate"; // replaced from 'umvr'
-	private static final String IS_BLDG = "isbldg"; // replaced from 'ubdg'
-	private static final String NAME = "Name"; // replaced from 'unam'
-	private static final String PROPER_NAMES = "Propernames"; // replaced from 'upro'
-	private static final String PROPER_NAMES_COUNT = "nameCount"; // replaced from 'upru'
-	private static final String PROJECTILE_LAUNCH_X = "launchX"; // replaced from 'ulpx'
-	private static final String PROJECTILE_LAUNCH_Y = "launchY"; // replaced from 'ulpy'
-	private static final String PROJECTILE_LAUNCH_Z = "launchZ"; // replaced from 'ulpz'
-	private static final String ATTACKS_ENABLED = "weapsOn"; // replaced from 'uaen'
-	private static final String ATTACK1_BACKSWING_POINT = "backSw1"; // replaced from 'ubs1'
-	private static final String ATTACK1_DAMAGE_POINT = "dmgpt1"; // replaced from 'udp1'
-	private static final String ATTACK1_AREA_OF_EFFECT_FULL_DMG = "Farea1"; // replaced from 'ua1f'
-	private static final String ATTACK1_AREA_OF_EFFECT_HALF_DMG = "Harea1"; // replaced from 'ua1h'
-	private static final String ATTACK1_AREA_OF_EFFECT_QUARTER_DMG = "Qarea1"; // replaced from 'ua1q'
-	private static final String ATTACK1_AREA_OF_EFFECT_TARGETS = "splashTargs1"; // replaced from 'ua1p'
-	private static final String ATTACK1_ATTACK_TYPE = "atkType1"; // replaced from 'ua1t'
-	private static final String ATTACK1_COOLDOWN = "cool1"; // replaced from 'ua1c'
-	private static final String ATTACK1_DMG_BASE = "dmgplus1"; // replaced from 'ua1b'
-	private static final String ATTACK1_DAMAGE_FACTOR_HALF = "Hfact1"; // replaced from 'uhd1'
-	private static final String ATTACK1_DAMAGE_FACTOR_QUARTER = "Qfact1"; // replaced from 'uqd1'
-	private static final String ATTACK1_DAMAGE_LOSS_FACTOR = "damageLoss1"; // replaced from 'udl1'
-	private static final String ATTACK1_DMG_DICE = "dice1"; // replaced from 'ua1d'
-	private static final String ATTACK1_DMG_SIDES_PER_DIE = "sides1"; // replaced from 'ua1s'
-	private static final String ATTACK1_DMG_SPILL_DIST = "spillDist1"; // replaced from 'usd1'
-	private static final String ATTACK1_DMG_SPILL_RADIUS = "spillRadius1"; // replaced from 'usr1'
-	private static final String ATTACK1_DMG_UPGRADE_AMT = "dmgUp1"; // replaced from 'udu1'
-	private static final String ATTACK1_TARGET_COUNT = "targCount1"; // replaced from 'utc1'
-	private static final String ATTACK1_PROJECTILE_ARC = "Missilearc"; // replaced from 'uma1'
-	private static final String ATTACK1_MISSILE_ART = "Missileart"; // replaced from 'ua1m'
-	private static final String ATTACK1_PROJECTILE_HOMING_ENABLED = "MissileHoming"; // replaced from 'umh1'
-	private static final String ATTACK1_PROJECTILE_SPEED = "Missilespeed"; // replaced from 'ua1z'
-	private static final String ATTACK1_RANGE = "rangeN1"; // replaced from 'ua1r'
-	private static final String ATTACK1_RANGE_MOTION_BUFFER = "RngBuff1"; // replaced from 'urb1'
-	private static final String ATTACK1_SHOW_UI = "showUI1"; // replaced from 'uwu1'
-	private static final String ATTACK1_TARGETS_ALLOWED = "targs1"; // replaced from 'ua1g'
-	private static final String ATTACK1_WEAPON_SOUND = "weapType1"; // replaced from 'ucs1'
-	private static final String ATTACK1_WEAPON_TYPE = "weapTp1"; // replaced from 'ua1w'
+	private static final String MANA_INITIAL_AMOUNT = "mana0"; // 由 'umpi' 替换而来
+	private static final String MANA_MAXIMUM = "manaN"; // 由 'umpm' 替换而来
+	private static final String MANA_REGEN = "regenMana"; // 由 'umpr' 替换而来
+	private static final String HIT_POINT_MAXIMUM = "HP"; // 由 'uhpm' 替换而来
+	private static final String HIT_POINT_REGEN = "regenHP"; // 由 'uhpr' 替换而来
+	private static final String HIT_POINT_REGEN_TYPE = "regenType"; // 由 'uhrt' 替换而来
+	private static final String MOVEMENT_SPEED_BASE = "spd"; // 由 'umvs' 替换而来
+	private static final String PROPULSION_WINDOW = "propWin"; // 由 'uprw' 替换而来
+	private static final String TURN_RATE = "turnRate"; // 由 'umvr' 替换而来
+	private static final String IS_BLDG = "isbldg"; // 由 'ubdg' 替换而来
+	private static final String NAME = "Name"; // 由 'unam' 替换而来
+	private static final String PROPER_NAMES = "Propernames"; // 由 'upro' 替换而来
+	private static final String PROPER_NAMES_COUNT = "nameCount"; // 由 'upru' 替换而来
+	private static final String PROJECTILE_LAUNCH_X = "launchX"; // 由 'ulpx' 替换而来
+	private static final String PROJECTILE_LAUNCH_Y = "launchY"; // 由 'ulpy' 替换而来
+	private static final String PROJECTILE_LAUNCH_Z = "launchZ"; // 由 'ulpz' 替换而来
+	private static final String ATTACKS_ENABLED = "weapsOn"; // 由 'uaen' 替换而来
+	private static final String ATTACK1_BACKSWING_POINT = "backSw1"; // 由 'ubs1' 替换而来
+	private static final String ATTACK1_DAMAGE_POINT = "dmgpt1"; // 由 'udp1' 替换而来
+	private static final String ATTACK1_AREA_OF_EFFECT_FULL_DMG = "Farea1"; // 由 'ua1f' 替换而来
+	private static final String ATTACK1_AREA_OF_EFFECT_HALF_DMG = "Harea1"; // 由 'ua1h' 替换而来
+	private static final String ATTACK1_AREA_OF_EFFECT_QUARTER_DMG = "Qarea1"; // 由 'ua1q' 替换而来
+	private static final String ATTACK1_AREA_OF_EFFECT_TARGETS = "splashTargs1"; // 由 'ua1p' 替换而来
+	private static final String ATTACK1_ATTACK_TYPE = "atkType1"; // 由 'ua1t' 替换而来
+	private static final String ATTACK1_COOLDOWN = "cool1"; // 由 'ua1c' 替换而来
+	private static final String ATTACK1_DMG_BASE = "dmgplus1"; // 由 'ua1b' 替换而来
+	private static final String ATTACK1_DAMAGE_FACTOR_HALF = "Hfact1"; // 由 'uhd1' 替换而来
+	private static final String ATTACK1_DAMAGE_FACTOR_QUARTER = "Qfact1"; // 由 'uqd1' 替换而来
+	private static final String ATTACK1_DAMAGE_LOSS_FACTOR = "damageLoss1"; // 由 'udl1' 替换而来
+	private static final String ATTACK1_DMG_DICE = "dice1"; // 由 'ua1d' 替换而来
+	private static final String ATTACK1_DMG_SIDES_PER_DIE = "sides1"; // 由 'ua1s' 替换而来
+	private static final String ATTACK1_DMG_SPILL_DIST = "spillDist1"; // 由 'usd1' 替换而来
+	private static final String ATTACK1_DMG_SPILL_RADIUS = "spillRadius1"; // 由 'usr1' 替换而来
+	private static final String ATTACK1_DMG_UPGRADE_AMT = "dmgUp1"; // 由 'udu1' 替换而来
+	private static final String ATTACK1_TARGET_COUNT = "targCount1"; // 由 'utc1' 替换而来
+	private static final String ATTACK1_PROJECTILE_ARC = "Missilearc"; // 由 'uma1' 替换而来
+	private static final String ATTACK1_MISSILE_ART = "Missileart"; // 由 'ua1m' 替换而来
+	private static final String ATTACK1_PROJECTILE_HOMING_ENABLED = "MissileHoming"; // 由 'umh1' 替换而来
+	private static final String ATTACK1_PROJECTILE_SPEED = "Missilespeed"; // 由 'ua1z' 替换而来
+	private static final String ATTACK1_RANGE = "rangeN1"; // 由 'ua1r' 替换而来
+	private static final String ATTACK1_RANGE_MOTION_BUFFER = "RngBuff1"; // 由 'urb1' 替换而来
+	private static final String ATTACK1_SHOW_UI = "showUI1"; // 由 'uwu1' 替换而来
+	private static final String ATTACK1_TARGETS_ALLOWED = "targs1"; // 由 'ua1g' 替换而来
+	private static final String ATTACK1_WEAPON_SOUND = "weapType1"; // 由 'ucs1' 替换而来
+	private static final String ATTACK1_WEAPON_TYPE = "weapTp1"; // 由 'ua1w' 替换而来
 
-	private static final String ATTACK2_BACKSWING_POINT = "backSw2"; // replaced from 'ubs2'
-	private static final String ATTACK2_DAMAGE_POINT = "dmgpt2"; // replaced from 'udp2'
-	private static final String ATTACK2_AREA_OF_EFFECT_FULL_DMG = "Farea2"; // replaced from 'ua2f'
-	private static final String ATTACK2_AREA_OF_EFFECT_HALF_DMG = "Harea2"; // replaced from 'ua2h'
-	private static final String ATTACK2_AREA_OF_EFFECT_QUARTER_DMG = "Qarea2"; // replaced from 'ua2q'
-	private static final String ATTACK2_AREA_OF_EFFECT_TARGETS = "splashTargs2"; // replaced from 'ua2p'
-	private static final String ATTACK2_ATTACK_TYPE = "atkType2"; // replaced from 'ua2t'
-	private static final String ATTACK2_COOLDOWN = "cool2"; // replaced from 'ua2c'
-	private static final String ATTACK2_DMG_BASE = "dmgplus2"; // replaced from 'ua2b'
-	private static final String ATTACK2_DAMAGE_FACTOR_HALF = "Hfact2"; // replaced from 'uhd2'
-	private static final String ATTACK2_DAMAGE_FACTOR_QUARTER = "Qfact2"; // replaced from 'uqd2'
-	private static final String ATTACK2_DAMAGE_LOSS_FACTOR = "damageLoss2"; // replaced from 'udl2'
-	private static final String ATTACK2_DMG_DICE = "dice2"; // replaced from 'ua2d'
-	private static final String ATTACK2_DMG_SIDES_PER_DIE = "sides2"; // replaced from 'ua2s'
-	private static final String ATTACK2_DMG_SPILL_DIST = "spillDist2"; // replaced from 'usd2'
-	private static final String ATTACK2_DMG_SPILL_RADIUS = "spillRadius2"; // replaced from 'usr2'
-	private static final String ATTACK2_DMG_UPGRADE_AMT = "dmgUp2"; // replaced from 'udu2'
-	private static final String ATTACK2_TARGET_COUNT = "targCount2"; // replaced from 'utc2'
-	private static final String ATTACK2_PROJECTILE_ARC = "Missilearc"; // replaced from 'uma2'
-	private static final String ATTACK2_MISSILE_ART = "Missileart"; // replaced from 'ua2m'
-	private static final String ATTACK2_PROJECTILE_HOMING_ENABLED = "MissileHoming"; // replaced from 'umh2'
-	private static final String ATTACK2_PROJECTILE_SPEED = "Missilespeed"; // replaced from 'ua2z'
-	private static final String ATTACK2_RANGE = "rangeN2"; // replaced from 'ua2r'
-	private static final String ATTACK2_RANGE_MOTION_BUFFER = "RngBuff2"; // replaced from 'urb2'
-	private static final String ATTACK2_SHOW_UI = "showUI2"; // replaced from 'uwu2'
-	private static final String ATTACK2_TARGETS_ALLOWED = "targs2"; // replaced from 'ua2g'
-	private static final String ATTACK2_WEAPON_SOUND = "weapType2"; // replaced from 'ucs2'
-	private static final String ATTACK2_WEAPON_TYPE = "weapTp2"; // replaced from 'ua2w'
+	private static final String ATTACK2_BACKSWING_POINT = "backSw2"; // 由 'ubs2' 替换而来
+	private static final String ATTACK2_DAMAGE_POINT = "dmgpt2"; // 由 'udp2' 替换而来
+	private static final String ATTACK2_AREA_OF_EFFECT_FULL_DMG = "Farea2"; // 由 'ua2f' 替换而来
+	private static final String ATTACK2_AREA_OF_EFFECT_HALF_DMG = "Harea2"; // 由 'ua2h' 替换而来
+	private static final String ATTACK2_AREA_OF_EFFECT_QUARTER_DMG = "Qarea2"; // 由 'ua2q' 替换而来
+	private static final String ATTACK2_AREA_OF_EFFECT_TARGETS = "splashTargs2"; // 由 'ua2p' 替换而来
+	private static final String ATTACK2_ATTACK_TYPE = "atkType2"; // 由 'ua2t' 替换而来
+	private static final String ATTACK2_COOLDOWN = "cool2"; // 由 'ua2c' 替换而来
+	private static final String ATTACK2_DMG_BASE = "dmgplus2"; // 由 'ua2b' 替换而来
+	private static final String ATTACK2_DAMAGE_FACTOR_HALF = "Hfact2"; // 由 'uhd2' 替换而来
+	private static final String ATTACK2_DAMAGE_FACTOR_QUARTER = "Qfact2"; // 由 'uqd2' 替换而来
+	private static final String ATTACK2_DAMAGE_LOSS_FACTOR = "damageLoss2"; // 由 'udl2' 替换而来
+	private static final String ATTACK2_DMG_DICE = "dice2"; // 由 'ua2d' 替换而来
+	private static final String ATTACK2_DMG_SIDES_PER_DIE = "sides2"; // 由 'ua2s' 替换而来
+	private static final String ATTACK2_DMG_SPILL_DIST = "spillDist2"; // 由 'usd2' 替换而来
+	private static final String ATTACK2_DMG_SPILL_RADIUS = "spillRadius2"; // 由 'usr2' 替换而来
+	private static final String ATTACK2_DMG_UPGRADE_AMT = "dmgUp2"; // 由 'udu2' 替换而来
+	private static final String ATTACK2_TARGET_COUNT = "targCount2"; // 由 'utc2' 替换而来
+	private static final String ATTACK2_PROJECTILE_ARC = "Missilearc"; // 由 'uma2' 替换而来
+	private static final String ATTACK2_MISSILE_ART = "Missileart"; // 由 'ua2m' 替换而来
+	private static final String ATTACK2_PROJECTILE_HOMING_ENABLED = "MissileHoming"; // 由 'umh2' 替换而来
+	private static final String ATTACK2_PROJECTILE_SPEED = "Missilespeed"; // 由 'ua2z' 替换而来
+	private static final String ATTACK2_RANGE = "rangeN2"; // 由 'ua2r' 替换而来
+	private static final String ATTACK2_RANGE_MOTION_BUFFER = "RngBuff2"; // 由 'urb2' 替换而来
+	private static final String ATTACK2_SHOW_UI = "showUI2"; // 由 'uwu2' 替换而来
+	private static final String ATTACK2_TARGETS_ALLOWED = "targs2"; // 由 'ua2g' 替换而来
+	private static final String ATTACK2_WEAPON_SOUND = "weapType2"; // 由 'ucs2' 替换而来
+	private static final String ATTACK2_WEAPON_TYPE = "weapTp2"; // 由 'ua2w' 替换而来
 
-	private static final String CAST_BACKSWING_POINT = "castbsw"; // replaced from 'ucbs'
-	private static final String CAST_POINT = "castpt"; // replaced from 'ucpt'
+	private static final String CAST_BACKSWING_POINT = "castbsw"; // 由 'ucbs' 替换而来
+	private static final String CAST_POINT = "castpt"; // 由 'ucpt' 替换而来
 
-	private static final String ACQUISITION_RANGE = "acquire"; // replaced from 'uacq'
-	private static final String MINIMUM_ATTACK_RANGE = "minRange"; // replaced from 'uamn'
+	private static final String ACQUISITION_RANGE = "acquire"; // 由 'uacq' 替换而来
+	private static final String MINIMUM_ATTACK_RANGE = "minRange"; // 由 'uamn' 替换而来
 
-	private static final String PROJECTILE_IMPACT_Z = "impactZ"; // replaced from 'uimz'
+	private static final String PROJECTILE_IMPACT_Z = "impactZ"; // 由 'uimz' 替换而来
 
-	private static final String DEATH_TYPE = "deathType"; // replaced from 'udea'
-	private static final String ARMOR_TYPE = "armor"; // replaced from 'uarm'
+	private static final String DEATH_TYPE = "deathType"; // 由 'udea' 替换而来
+	private static final String ARMOR_TYPE = "armor"; // 由 'uarm' 替换而来
 
-	private static final String DEFENSE = "def"; // replaced from 'udef'
-	private static final String DEFENSE_TYPE = "defType"; // replaced from 'udty'
-	private static final String DEFENSE_UPGRADE_BONUS = "defUp"; // replaced from 'udup'
-	private static final String MOVE_HEIGHT = "moveHeight"; // replaced from 'umvh'
-	private static final String MOVE_TYPE = "movetp"; // replaced from 'umvt'
-	private static final String COLLISION_SIZE = "collision"; // replaced from 'ucol'
-	private static final String CLASSIFICATION = "type"; // replaced from 'utyp'
-	private static final String DEATH_TIME = "death"; // replaced from 'udtm'
-	private static final String TARGETED_AS = "targType"; // replaced from 'utar'
+	private static final String DEFENSE = "def"; // 由 'udef' 替换而来
+	private static final String DEFENSE_TYPE = "defType"; // 由 'udty' 替换而来
+	private static final String DEFENSE_UPGRADE_BONUS = "defUp"; // 由 'udup' 替换而来
+	private static final String MOVE_HEIGHT = "moveHeight"; // 由 'umvh' 替换而来
+	private static final String MOVE_TYPE = "movetp"; // 由 'umvt' 替换而来
+	private static final String COLLISION_SIZE = "collision"; // 由 'ucol' 替换而来
+	private static final String CLASSIFICATION = "type"; // 由 'utyp' 替换而来
+	private static final String DEATH_TIME = "death"; // 由 'udtm' 替换而来
+	private static final String TARGETED_AS = "targType"; // 由 'utar' 替换而来
 
-	private static final String ABILITIES_DEFAULT_AUTO = "auto"; // replaced from 'uabi'
-	private static final String ABILITIES_NORMAL = "abilList"; // replaced from 'uabi'
-	private static final String ABILITIES_HERO = "heroAbilList"; // replaced from 'uhab'
+	private static final String ABILITIES_DEFAULT_AUTO = "auto"; // 由 'uabi' 替换而来
+	private static final String ABILITIES_NORMAL = "abilList"; // 由 'uabi' 替换而来
+	private static final String ABILITIES_HERO = "heroAbilList"; // 由 'uhab' 替换而来
 
-	private static final String STRUCTURES_BUILT = "Builds"; // replaced from 'ubui'
-	private static final String UNITS_TRAINED = "Trains"; // replaced from 'utra'
-	private static final String RESEARCHES_AVAILABLE = "Researches"; // replaced from 'ures'
-	private static final String UPGRADES_USED = "upgrades"; // replaced from 'upgr'
-	private static final String UPGRADES_TO = "Upgrade"; // replaced from 'uupt'
-	private static final String ITEMS_SOLD = "Sellitems"; // replaced from 'usei'
-	private static final String ITEMS_MADE = "Makeitems"; // replaced from 'umki'
-	private static final String REVIVES_HEROES = "Revive"; // replaced from 'urev'
-	private static final String UNIT_RACE = "race"; // replaced from 'urac'
+	private static final String STRUCTURES_BUILT = "Builds"; // 由 'ubui' 替换而来
+	private static final String UNITS_TRAINED = "Trains"; // 由 'utra' 替换而来
+	private static final String RESEARCHES_AVAILABLE = "Researches"; // 由 'ures' 替换而来
+	private static final String UPGRADES_USED = "upgrades"; // 由 'upgr' 替换而来
+	private static final String UPGRADES_TO = "Upgrade"; // 由 'uupt' 替换而来
+	private static final String ITEMS_SOLD = "Sellitems"; // 由 'usei' 替换而来
+	private static final String ITEMS_MADE = "Makeitems"; // 由 'umki' 替换而来
+	private static final String REVIVES_HEROES = "Revive"; // 由 'urev' 替换而来
+	private static final String UNIT_RACE = "race"; // 由 'urac' 替换而来
 
-	private static final String REQUIRES = "Requires"; // replaced from 'ureq'
-	private static final String REQUIRES_AMOUNT = "Requiresamount"; // replaced from 'urqa'
-	private static final String REQUIRES_TIER_COUNT = "Requirescount"; // replaced from 'urqc'
-	private static final String[] REQUIRES_TIER_X = { "Requires1", "Requires2", // replaced from 'urq1'
-			"Requires3", "Requires4", "Requires5", "Requires6", // replaced from 'urq3'
-			"Requires7", "Requires8", "Requires9" }; // replaced from 'urq7'
+	private static final String REQUIRES = "Requires"; // 由 'ureq' 替换而来
+	private static final String REQUIRES_AMOUNT = "Requiresamount"; // 由 'urqa' 替换而来
+	private static final String REQUIRES_TIER_COUNT = "Requirescount"; // 由 'urqc' 替换而来
+	private static final String[] REQUIRES_TIER_X = { "Requires1", "Requires2", // 由 'urq1' 替换而来
+			"Requires3", "Requires4", "Requires5", "Requires6", // 由 'urq3' 替换而来
+			"Requires7", "Requires8", "Requires9" }; // 由 'urq7' 替换而来
 
-	private static final String GOLD_COST = "goldcost"; // replaced from 'ugol'
-	private static final String LUMBER_COST = "lumbercost"; // replaced from 'ulum'
-	private static final String BUILD_TIME = "bldtm"; // replaced from 'ubld'
-	private static final String FOOD_USED = "fused"; // replaced from 'ufoo'
-	private static final String FOOD_MADE = "fmade"; // replaced from 'ufma'
+	private static final String GOLD_COST = "goldcost"; // 由 'ugol' 替换而来
+	private static final String LUMBER_COST = "lumbercost"; // 由 'ulum' 替换而来
+	private static final String BUILD_TIME = "bldtm"; // 由 'ubld' 替换而来
+	private static final String FOOD_USED = "fused"; // 由 'ufoo' 替换而来
+	private static final String FOOD_MADE = "fmade"; // 由 'ufma' 替换而来
 	private static final String GOLD_REPAIR_COST = "goldRep";
 	private static final String LUMBER_REPAIR_COST = "lumberRep";
 	private static final String REPAIR_TIME = "reptm";
 
-	private static final String REQUIRE_PLACE = "requirePlace"; // replaced from 'upar'
-	private static final String PREVENT_PLACE = "preventPlace"; // replaced from 'upap'
+	private static final String REQUIRE_PLACE = "requirePlace"; // 由 'upar' 替换而来
+	private static final String PREVENT_PLACE = "preventPlace"; // 由 'upap' 替换而来
 
-	private static final String UNIT_LEVEL = "level"; // replaced from 'ulev'
+	private static final String UNIT_LEVEL = "level"; // 由 'ulev' 替换而来
 
-	private static final String STR = "STR"; // replaced from 'ustr'
-	private static final String STR_PLUS = "STRplus"; // replaced from 'ustp'
-	private static final String AGI = "AGI"; // replaced from 'uagi'
-	private static final String AGI_PLUS = "AGIplus"; // replaced from 'uagp'
-	private static final String INT = "INT"; // replaced from 'uint'
-	private static final String INT_PLUS = "INTplus"; // replaced from 'uinp'
-	private static final String PRIMARY_ATTRIBUTE = "Primary"; // replaced from 'upra'
+	private static final String STR = "STR"; // 由 'ustr' 替换而来
+	private static final String STR_PLUS = "STRplus"; // 由 'ustp' 替换而来
+	private static final String AGI = "AGI"; // 由 'uagi' 替换而来
+	private static final String AGI_PLUS = "AGIplus"; // 由 'uagp' 替换而来
+	private static final String INT = "INT"; // 由 'uint' 替换而来
+	private static final String INT_PLUS = "INTplus"; // 由 'uinp' 替换而来
+	private static final String PRIMARY_ATTRIBUTE = "Primary"; // 由 'upra' 替换而来
 
-	private static final String CAN_FLEE = "canFlee"; // replaced from 'ufle'
-	private static final String PRIORITY = "prio"; // replaced from 'upri'
+	private static final String CAN_FLEE = "canFlee"; // 由 'ufle' 替换而来
+	private static final String PRIORITY = "prio"; // 由 'upri' 替换而来
 
-	private static final String POINT_VALUE = "points"; // replaced from 'upoi'
+	private static final String POINT_VALUE = "points"; // 由 'upoi' 替换而来
 
-	private static final String CAN_BE_BUILT_ON_THEM = "isBuildOn"; // replaced from 'uibo'
-	private static final String CAN_BUILD_ON_ME = "canBuildOn"; // replaced from 'ucbo'
+	private static final String CAN_BE_BUILT_ON_THEM = "isBuildOn"; // 由 'uibo' 替换而来
+	private static final String CAN_BUILD_ON_ME = "canBuildOn"; // 由 'ucbo' 替换而来
 
-	private static final String SIGHT_RADIUS_DAY = "sight"; // replaced from 'usid'
-	private static final String SIGHT_RADIUS_NIGHT = "nsight"; // replaced from 'usin'
-	private static final String EXTENDED_LOS = "fatLOS"; // replaced from 'ulos'
+	private static final String SIGHT_RADIUS_DAY = "sight"; // 由 'usid' 替换而来
+	private static final String SIGHT_RADIUS_NIGHT = "nsight"; // 由 'usin' 替换而来
+	private static final String EXTENDED_LOS = "fatLOS"; // 由 'ulos' 替换而来
 
-	private static final String GOLD_BOUNTY_AWARDED_BASE = "bountyplus"; // replaced from 'ubba'
-	private static final String GOLD_BOUNTY_AWARDED_DICE = "bountydice"; // replaced from 'ubdi'
-	private static final String GOLD_BOUNTY_AWARDED_SIDES = "bountysides"; // replaced from 'ubsi'
+	private static final String GOLD_BOUNTY_AWARDED_BASE = "bountyplus"; // 由 'ubba' 替换而来
+	private static final String GOLD_BOUNTY_AWARDED_DICE = "bountydice"; // 由 'ubdi' 替换而来
+	private static final String GOLD_BOUNTY_AWARDED_SIDES = "bountysides"; // 由 'ubsi' 替换而来
 
-	private static final String LUMBER_BOUNTY_AWARDED_BASE = "lumberbountyplus"; // replaced from 'ulba'
-	private static final String LUMBER_BOUNTY_AWARDED_DICE = "lumberbountydice"; // replaced from 'ulbd'
-	private static final String LUMBER_BOUNTY_AWARDED_SIDES = "lumberbountysides"; // replaced from 'ulbs'
+	private static final String LUMBER_BOUNTY_AWARDED_BASE = "lumberbountyplus"; // 由 'ulba' 替换而来
+	private static final String LUMBER_BOUNTY_AWARDED_DICE = "lumberbountydice"; // 由 'ulbd' 替换而来
+	private static final String LUMBER_BOUNTY_AWARDED_SIDES = "lumberbountysides"; // 由 'ulbs' 替换而来
 
 	private static final String NEUTRAL_BUILDING_SHOW_ICON = "nbmmIcon";
 
@@ -377,7 +377,7 @@ public class CUnitData {
 		if (unitTypeInstance.isHero()) {
 			final List<War3ID> heroAbilityList = unitTypeInstance.getHeroAbilityList();
 			unit.add(simulation, new CAbilityHero(handleIdAllocator.createId(), heroAbilityList));
-			// reset initial mana after the value is adjusted for hero data
+			// 按英雄数据调整数值后重置初始魔法值
 			unit.setMana(manaInitial);
 		}
 		for (final War3ID ability : unitTypeInstance.getAbilityList()) {
@@ -503,7 +503,7 @@ public class CUnitData {
 			}
 			else {
 				unit.add(simulation, new CAbilityHero(handleIdAllocator.createId(), heroAbilityList));
-				// reset initial mana after the value is adjusted for hero data
+				// 按英雄数据调整数值后重置初始魔法值
 				unit.setMana(manaInitial);
 			}
 		}
@@ -587,8 +587,8 @@ public class CUnitData {
 			}
 			final String unitName = unitType.getFieldAsString(NAME, 0);
 			final float acquisitionRange = unitType.getFieldAsFloat(ACQUISITION_RANGE, 0);
-			// note: uamn expected type int below, not exactly sure why that decision was
-			// made but I'll support it
+			// 注意：下面 uamn 预期类型为 int，不太确定当初为何
+			// 这样定，但我会支持它
 			final float minimumAttackRange = unitType.getFieldAsInteger(MINIMUM_ATTACK_RANGE, 0);
 			final EnumSet<CTargetType> targetedAs = CTargetType
 					.parseTargetTypeSet(unitType.getFieldAsList(TARGETED_AS));
@@ -606,7 +606,7 @@ public class CUnitData {
 			final List<CUnitAttack> attacks = new ArrayList<>();
 			final int attacksEnabled = unitType.getFieldAsInteger(ATTACKS_ENABLED, 0);
 			try {
-				// attack one
+				// 攻击一
 				final float animationBackswingPoint = unitType.getFieldAsFloat(ATTACK1_BACKSWING_POINT, 0);
 				final float animationDamagePoint = unitType.getFieldAsFloat(ATTACK1_DAMAGE_POINT, 0);
 				final int areaOfEffectFullDamage = unitType.getFieldAsInteger(ATTACK1_AREA_OF_EFFECT_FULL_DMG, 0);
@@ -654,7 +654,7 @@ public class CUnitData {
 				LOGGER.error("Attack 1 failed to parse with: " + exc.getClass() + ":" + exc.getMessage());
 			}
 			try {
-				// attack two
+				// 攻击二
 				final float animationBackswingPoint = unitType.getFieldAsFloat(ATTACK2_BACKSWING_POINT, 0);
 				final float animationDamagePoint = unitType.getFieldAsFloat(ATTACK2_DAMAGE_POINT, 0);
 				final int areaOfEffectFullDamage = unitType.getFieldAsInteger(ATTACK2_AREA_OF_EFFECT_FULL_DMG, 0);
@@ -1002,7 +1002,7 @@ public class CUnitData {
 	public CUnitType getUnitTypeByJassLegacyName(final String jassLegacyName) {
 		final War3ID typeId = this.jassLegacyNameToUnitId.get(jassLegacyName);
 		if (typeId == null) {
-			// VERY inefficient, but this is a crazy system anyway, they should not be using
+			// 效率极低，不过这套系统本就疯狂，本不该有人用它
 			// this!
 			LOGGER.error(
 					"We are doing a highly inefficient lookup for a non-cached unit type based on its legacy string ID that I am pretty sure is not used by modding community: "

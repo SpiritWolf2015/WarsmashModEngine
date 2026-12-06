@@ -46,7 +46,7 @@ public class StringFrameCreateInternalFramesPart4 {
 				final Object _sw179 = c;
 					if ((((Character) _sw179) == '|')) {
 						 {
-										// special control character
+										// 特殊控制字符
 										if ((i + 1) < displayTextToUse.length()) {
 											final char escapedCharacter = displayTextToUse.charAt(i + 1);
 																{

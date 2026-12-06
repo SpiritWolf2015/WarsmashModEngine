@@ -428,12 +428,10 @@ public class OpenALAudio implements Audio {
 		return new JavaSoundAudioRecorder(samplingRate, isMono);
 	}
 
-	/**
-	 * Retains a list of the most recently played sounds and stops the sound played
-	 * least recently if necessary for a new sound to play
+	/** 保存最近播放声音的列表，必要时停止最久未播放的声音以便播放新声音
 	 */
 	protected void retain(final OpenALSound sound, final boolean stop) {
-		// Move the pointer ahead and wrap
+		// 指针前移并回绕
 		this.mostRecetSound++;
 		this.mostRecetSound %= this.recentSounds.length;
 
@@ -447,7 +445,7 @@ public class OpenALAudio implements Audio {
 		this.recentSounds[this.mostRecetSound] = sound;
 	}
 
-	/** Removes the disposed sound from the least recently played list */
+	/** 从最近播放列表中移除已释放的声音 */
 	public void forget(final OpenALSound sound) {
 		for (int i = 0; i < this.recentSounds.length; i++) {
 			if (this.recentSounds[i] == sound) {

@@ -198,8 +198,8 @@ public class CUnitDamagePart1 {
 			final boolean wasAboveMax = this.outer.life > this.outer.maximumLife;
 			this.outer.life -= trueDamage;
 			if ((result.computeFinalDamage() < 0) && !wasAboveMax && (this.outer.life > this.outer.maximumLife)) {
-				// NOTE wasAboveMax is for that weird life drain power to drain above max... to
-				// be honest that's a crazy mechanic anyway so I didn't test whether it works
+				// 注意：wasAboveMax 用于那个诡异的生命汲取技能可超过上限汲取……
+				// 说实话那机制本身就很疯狂，所以没测它是否生效
 				// yet
 				this.outer.life = this.outer.maximumLife;
 			}

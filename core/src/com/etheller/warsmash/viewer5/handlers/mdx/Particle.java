@@ -6,9 +6,7 @@ import com.etheller.warsmash.util.RenderMathUtils;
 import com.etheller.warsmash.viewer5.EmittedObject;
 import com.etheller.warsmash.viewer5.Scene;
 
-/**
- * A spawned model particle.
- */
+/** 生成出的模型粒子。 */
 public class Particle extends EmittedObject<MdxComplexInstance, ParticleEmitter> {
 	private static final Quaternion rotationHeap = new Quaternion();
 	private static final Quaternion rotationHeap2 = new Quaternion();
@@ -47,7 +45,7 @@ public class Particle extends EmittedObject<MdxComplexInstance, ParticleEmitter>
 		final Vector3 velocity = this.velocity;
 
 		emitterObject.getLatitude(latitudeHeap, sequence, frame, counter);
-		// longitude?? commented in ghostwolf JS
+		// 经度？？在 ghostwolf 的 JS 里被注释掉
 		emitterObject.getLifeSpan(lifeSpanHeap, sequence, frame, counter);
 		emitterObject.getGravity(gravityHeap, sequence, frame, counter);
 		emitterObject.getSpeed(speedHeap, sequence, frame, counter);
@@ -55,7 +53,7 @@ public class Particle extends EmittedObject<MdxComplexInstance, ParticleEmitter>
 		this.health = lifeSpanHeap[0];
 		this.gravity = gravityHeap[0] * scale.z;
 
-		// Local rotation
+		// 局部旋转
 		rotationHeap.idt();
 		rotationHeap.mul(rotationHeap2.setFromAxisRad(0, 0, 1,
 				RenderMathUtils.randomInRange((float) -Math.PI, (float) Math.PI)));
@@ -64,13 +62,13 @@ public class Particle extends EmittedObject<MdxComplexInstance, ParticleEmitter>
 		velocity.set(RenderMathUtils.VEC3_UNIT_Z);
 		rotationHeap.transform(velocity);
 
-		// World rotation
+		// 世界旋转
 		node.worldRotation.transform(velocity);
 
-		// Apply speed
+		// 应用速度
 		velocity.scl(speedHeap[0]);
 
-		// Apply the parent's scale
+		// 应用父节点缩放
 		velocity.scl(scale);
 
 		scene.addInstance(internalInstance);
@@ -85,7 +83,7 @@ public class Particle extends EmittedObject<MdxComplexInstance, ParticleEmitter>
 	public void update(final float dt) {
 		final MdxComplexInstance internalInstance = this.internalInstance;
 
-		internalInstance.paused = false; /// Why is this here?
+		internalInstance.paused = false; // / 为什么这里会有这个？
 
 		this.health -= dt;
 

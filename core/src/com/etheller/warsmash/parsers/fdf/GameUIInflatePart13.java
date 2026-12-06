@@ -121,7 +121,7 @@ public class GameUIInflatePart13 {
 			}
 			for (final SetPointDefinition setPointDefinition : frameDefinition.getSetPoints()) {
 				final UIFrame otherFrameByName = this.outer.getFrameByName(setPointDefinition.getOther(),
-						0 /* TODO: createContext */);
+						0 /* 待办：createContext */);
 				if (otherFrameByName == null) {
 					LOGGER.error("Failing to pin " + frameDefinition.getName() + " to "
 							+ setPointDefinition.getOther() + " because it was null!");

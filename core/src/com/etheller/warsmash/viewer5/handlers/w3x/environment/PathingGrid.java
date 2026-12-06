@@ -32,7 +32,7 @@ public class PathingGrid {
 	}
 
 	private final short[] pathingGrid;
-	 final short[] dynamicPathingOverlay; // for buildings and trees
+	 final short[] dynamicPathingOverlay; // 用于建筑与树木
 	private final int[] pathingGridSizes;
 	private final float[] centerOffset;
 	 final List<PathingGridRemovablePathingMapInstance> dynamicPathingInstances;
@@ -45,8 +45,8 @@ public class PathingGrid {
 		this.dynamicPathingInstances = new ArrayList<>();
 	}
 
-	// this blit function is basically copied from HiveWE, maybe remember to mention
-	// that in credits as well:
+	// 这个 blit 函数基本照抄自 HiveWE，也许记得
+	// 在致谢里也提一下：
 	// https://github.com/stijnherfst/HiveWE/blob/master/Base/PathingMap.cpp
 	 void blitPathingOverlayTexture(final float positionX, final float positionY, final int rotationInput,
 			final BufferedImage pathingTextureTga, boolean blocksVision) {
@@ -82,7 +82,7 @@ public class PathingGrid {
 
 						}
 				}
-				// Width and height for centering change if rotation is not divisible by 180
+				// 旋转角度不能被 180 整除时，居中用的宽高会变化
 				final int xx = (getCellX(positionX) + x) - (divW / 2);
 				final int yy = (getCellY(positionY) + y) - (divH / 2);
 
@@ -149,7 +149,7 @@ public class PathingGrid {
 
 						}
 				}
-				// Width and height for centering change if rotation is not divisible by 180
+				// 旋转角度不能被 180 整除时，居中用的宽高会变化
 				final int xx = (getCellX(positionX) + x) - (divW / 2);
 				final int yy = (getCellY(positionY) + y) - (divH / 2);
 
@@ -380,7 +380,7 @@ public class PathingGrid {
 		return !PathingFlags.isPathingFlag(pathingValue, pathingType.preventionFlag);
 	}
 
-	// movetp referring to the unit data field of the same name
+	// movetp 指同名的单位数据字段
 	public static MovementType getMovementType(final String movetp) {
 		return movetpToMovementType.get(movetp);
 	}

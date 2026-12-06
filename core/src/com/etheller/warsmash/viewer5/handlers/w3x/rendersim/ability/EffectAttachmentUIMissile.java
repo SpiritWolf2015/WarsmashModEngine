@@ -2,9 +2,7 @@ package com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability;
 
 import java.util.List;
 
-/**
- * Stores render world missile data. This should probably be renamed later not to have
- * "UI" in the name.
+/** 保存渲染世界投射物数据。之后大概应改名，去掉名称里的 "UI"。
  */
 public class EffectAttachmentUIMissile extends EffectAttachmentUI {
 

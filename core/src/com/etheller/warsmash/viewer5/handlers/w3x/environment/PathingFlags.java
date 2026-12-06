@@ -23,7 +23,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.vision.CPla
 		public static short UNBUILDABLE = 0x8;
 		public static short BLOCKVISION = 0x10;
 		public static short BLIGHTED = 0x20;
-		public static short UNSWIMABLE = 0x40; // PROBABLY, didn't confirm this flag value is accurate
+		public static short UNSWIMABLE = 0x40; // 大概如此，未确认该标志值是否准确
 		public static short BOUDNARY = 0xF0;
 
 		public static boolean isPathingFlag(final short pathingValue, final int flag) {

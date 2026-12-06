@@ -26,7 +26,7 @@ public class CPathfindingProcessor {
 	 final PathingGrid pathingGrid;
 	private final CWorldCollision worldCollision;
 	private final LinkedList<PathfindingJob> moveQueue = new LinkedList<>();
-	// things with modified state per current job:
+	// 按当前任务修改状态的对象：
 	 final Node[][] nodes;
 	 final Node[][] cornerNodes;
 	 final Node[] goalSet = new Node[4];
@@ -55,21 +55,7 @@ public class CPathfindingProcessor {
 		this.pathingGridCellCount = pathingGrid.getWidth() * pathingGrid.getHeight();
 	}
 
-	/**
-	 * Finds the path to a point using a naive, slow, and unoptimized algorithm.
-	 * Does not have optimizations yet, do this for a bunch of units and it will
-	 * probably lag like a walrus. The implementation here was created by reading
-	 * the wikipedia article on A* to jog my memory from data structures class back
-	 * in college, and is meant only as a first draft to get things working.
-	 *
-	 * @param collisionSize
-	 *
-	 *
-	 * @param start
-	 * @param goal
-	 * @param playerIndex
-	 * @param queueItem
-	 * @return
+	/** 用朴素、缓慢且未优化的算法寻找到某点的路径。尚无优化，对一批单位这样做大概会卡得像海象。此实现是照着维基百科上 A* 的条目回忆大学数据结构课写的，只是让功能先跑起来的初稿。@param collisionSize 为碰撞尺寸，@param start 为起点，@param goal 为终点，@param playerIndex 为玩家索引，@param queueItem 为队列项，@return 返回结果
 	 */
 	public void findNaiveSlowPath(final CUnit ignoreIntersectionsWithThisUnit,
 			final CUnit ignoreIntersectionsWithThisSecondUnit, final float startX, final float startY,
@@ -138,7 +124,7 @@ public class CPathfindingProcessor {
 		for (int i = 0; i < this.goals; i++) {
 			final float possibleDistance = (float) n.point.distance(this.goalSet[i].point);
 			if (possibleDistance > bestDistance) {
-				bestDistance = possibleDistance; // always overestimate
+				bestDistance = possibleDistance; // 始终高估
 			}
 		}
 		return bestDistance;
@@ -161,7 +147,7 @@ public class CPathfindingProcessor {
 				this.totalJobLoops = 0;
 				job.jobStarted = true;
 				LOGGER.info("starting job with smoothing=" + job.allowSmoothing);
-				workIterations += 5; // setup of job predicted cost
+				workIterations += 5; // 设置任务预测代价
 				job.goalX = job.goal.x;
 				job.goalY = job.goal.y;
 				job.weightForHittingWalls = 1E9f;
@@ -253,8 +239,8 @@ int startGridY = _s45h.startGridY;int startGridX = _s45h.startGridX;
 									job.ignoreIntersectionsWithThisSecondUnit, current.cameFrom.point.x,
 									current.cameFrom.point.y, job.movementType, job.collisionSize, job.goalX, job.goalY)
 							&& job.allowSmoothing) {
-						// do some basic smoothing to walk straight to the goal if it is not obstructed,
-						// skipping the last grid location
+						// 做一些基本平滑，若目标无遮挡就直线走过去，
+						// 跳过最后一个网格位置
 						totalPath.addFirst(job.goal);
 						current = current.cameFrom;
 					}
@@ -281,8 +267,8 @@ int startGridY = _s45h.startGridY;int startGridX = _s45h.startGridX;
 											job.ignoreIntersectionsWithThisSecondUnit, job.startX, job.startY,
 											job.movementType, job.collisionSize, lastNode.point.x, lastNode.point.y)
 									|| !job.allowSmoothing) {
-								// Add the point if it's not the first one, or if we can only complete
-								// the journey by specifically walking to the first one
+								// 若不是第一个点，或只有专门走到第一个点
+								// 才能完成整段路程，则加入该点
 								totalPath.addFirst(current.point);
 								lastCameFromDirection = current.cameFromDirection;
 							}

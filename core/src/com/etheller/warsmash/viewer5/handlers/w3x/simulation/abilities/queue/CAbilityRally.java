@@ -126,7 +126,7 @@ public class CAbilityRally extends AbstractCAbility implements CLevelingAbility 
 
 	@Override
 	public int getLevel() {
-		return 1; // TODO maybe less hacky solution
+		return 1; // 待办：也许有更不取巧的方案
 	}
 
 	@Override

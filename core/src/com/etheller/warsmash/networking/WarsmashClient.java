@@ -150,11 +150,11 @@ public class WarsmashClient implements ServerToClientListener, GameTurnManager {
 
 	@Override
 	public void heartbeat() {
-		// Not doing anything here at the moment. The act of the server sending us that
+		// 目前这里不做任何处理。服务器发来该消息这一行为
 		// packet
-		// will let the middle layer UDP system know to re-request any lost packets
+		// 会让中间层 UDP 系统知道要按
 		// based
-		// on the heartbeat seq no. But at app layer, here, we can ignore it.
+		// 心跳序号重新请求丢失的数据包。但在应用层这里可以忽略它。
 		LOGGER.info("got heartbeat() from server");
 	}
 

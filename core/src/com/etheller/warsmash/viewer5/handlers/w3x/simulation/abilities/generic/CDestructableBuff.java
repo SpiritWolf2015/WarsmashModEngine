@@ -6,10 +6,10 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CDestructable;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
 
 public interface CDestructableBuff extends CHandle, Aliased {
-	/* should fire when ability added to unit */
+	/* 技能添加到单位时应触发 */
 	void onAdd(CSimulation game, CDestructable dest);
 
-	/* should fire when ability removed from unit */
+	/* 技能从单位移除时应触发 */
 	void onRemove(CSimulation game, CDestructable dest);
 
 	void onDeath(CSimulation game, CDestructable dest);

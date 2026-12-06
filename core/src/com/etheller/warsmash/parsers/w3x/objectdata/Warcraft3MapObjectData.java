@@ -160,7 +160,7 @@ public final class Warcraft3MapObjectData {
 		if (dataSource.has("war3map.w3u")) {
 			unitChangeset.load(new LittleEndianDataInputStream(dataSource.getResourceAsStream("war3map.w3u")), wts,
 					inlineWTS);
-			// push unit changes to items.... as a Reign of Chaos support...
+			// 把单位变更推给物品……作为混乱之治的支持……
 			Iterator<Entry<War3ID, ObjectDataChangeEntry>> entryIterator = unitChangeset.getOriginal().iterator();
 			while (entryIterator.hasNext()) {
 				final Entry<War3ID, ObjectDataChangeEntry> entry = entryIterator.next();
@@ -190,7 +190,7 @@ public final class Warcraft3MapObjectData {
 			unitChangeset.load(new LittleEndianDataInputStream(dataSource.getResourceAsStream("war3campaign.w3u")),
 					campaignWTS, inlineWTS);
 		}
-		// ================== REMOVE LATER =====================
+		// ================== 后续删除 =====================
 		if (dataSource.has("war3mod.w3u")) {
 			unitChangeset.load(new LittleEndianDataInputStream(dataSource.getResourceAsStream("war3mod.w3u")), wts,
 					inlineWTS);

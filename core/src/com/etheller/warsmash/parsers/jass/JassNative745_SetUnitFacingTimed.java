@@ -263,7 +263,7 @@ public class JassNative745_SetUnitFacingTimed implements JassFunction {
 	public JassValue call(final List<JassValue> arguments, final GlobalScope globalScope,
 			final TriggerExecutionScope triggerScope) {
 
-						// TODO this needs to apply the time delay
+						// 待办：这里需要应用时间延迟
 						final CUnit whichUnit = arguments.get(0).visit(ObjectJassValueVisitor.getInstance());
 						final double facing = arguments.get(1).visit(RealJassValueVisitor.getInstance());
 						whichUnit.setFacing((float) facing);

@@ -7,14 +7,7 @@ import com.etheller.warsmash.util.War3ID;
 import com.google.common.io.LittleEndianDataInputStream;
 import com.google.common.io.LittleEndianDataOutputStream;
 
-/**
- * A terrain doodad.
- *
- * This type of doodad works much like cliffs. It uses the height of the
- * terrain, and gets affected by the ground heightmap. It cannot be manipulated
- * in any way in the World Editor once placed. Indeed, the only way to change it
- * is to remove it by changing cliffs around it.
- */
+/** 地形装饰物。这类装饰物与悬崖很像，使用地形高度并受地面高度图影响。在地图编辑器中放置后无法再以任何方式操作，实际上唯一改法是通过改动周围悬崖来移除它。 */
 public class TerrainDoodad {
 	private War3ID id;
 	private long u1;
