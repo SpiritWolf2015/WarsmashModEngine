@@ -256,6 +256,169 @@ import net.warsmash.parsers.jass.SmashJassParser;
 
 	public  final class CommonEnvironment {
 
+public GlobalScope globals;
+public HandleJassType filterfuncType;
+public HandleJassType alliancetypeType;
+public HandleJassType racepreferenceType;
+public HandleJassType gamestateType;
+public HandleJassType igamestateType;
+public HandleJassType fgamestateType;
+public HandleJassType playerstateType;
+public HandleJassType playerscoreType;
+public HandleJassType playergameresultType;
+public HandleJassType unitstateType;
+public HandleJassType aidifficultyType;
+public HandleJassType eventidType;
+public HandleJassType gameeventType;
+public HandleJassType playereventType;
+public HandleJassType playeruniteventType;
+public HandleJassType uniteventType;
+public HandleJassType limitopType;
+public HandleJassType widgeteventType;
+public HandleJassType dialogeventType;
+public HandleJassType unittypeType;
+public HandleJassType gamespeedType;
+public HandleJassType gamedifficultyType;
+public HandleJassType gametypeType;
+public HandleJassType mapflagType;
+public HandleJassType mapvisibilityType;
+public HandleJassType mapsettingType;
+public HandleJassType mapdensityType;
+public HandleJassType mapcontrolType;
+public HandleJassType playerslotstateType;
+public HandleJassType volumegroupType;
+public HandleJassType camerafieldType;
+public HandleJassType playercolorType;
+public HandleJassType placementType;
+public HandleJassType startlocprioType;
+public HandleJassType raritycontrolType;
+public HandleJassType blendmodeType;
+public HandleJassType texmapflagsType;
+public HandleJassType effecttypeType;
+public HandleJassType weathereffectType;
+public HandleJassType terraindeformationType;
+public HandleJassType gamecacheType;
+public HandleJassType attacktypeType;
+public HandleJassType weapontypeType;
+public HandleJassType soundtypeType;
+public HandleJassType pathingtypeType;
+public HandleJassType frameHandleType;
+public HandleJassType minimapiconType;
+public HandleJassType abilitytypeType;
+public HandleJassType activeabilityType;
+public HandleJassType abilityprojectileType;
+public War3MapConfig mapConfig;
+public JassFunction createTimerFxn;
+public JassFunction groupAddGroupFast;
+public JassFunction groupRemoveGroupFast;
+public JassFunction groupGetSize;
+public JassFunction groupGetUnitAt;
+public JassFunction issuePointOrderById;
+public JassFunction createUnitFxn;
+public JassFunction flushParentLocalStore;
+public JassFunction createAbilityFxn;
+public JassFunction createJassAbilityFxn;
+public JassFunction createJassBuffFxn;
+public JassFunction getUnitAbilityByIndex;
+public JassFunction getUnitAbilityById;
+public JassFunction getAbilityAliasId;
+public JassFunction endUnitAbilityCooldown;
+public JassFunction startUnitAbilityCooldown;
+public JassFunction getUnitAbilityCooldownRemaining;
+public JassFunction getUnitArmor;
+public JassFunction string2Rawcode;
+public JassThread abilitiesThread;
+public JassThread mainThread;
+
+public HandleJassType abilityType;
+public HandleJassType secondarytagsType;
+public HandleJassType ubersplatType;
+public HandleJassType destructableType;
+public HandleJassType itemType;
+public HandleJassType abilitybehaviorType;
+public HandleJassType questType;
+public HandleJassType camerasetupType;
+public HandleJassType agentType;
+public HandleJassType trackableType;
+public HandleJassType effectType;
+public HandleJassType datafieldletterType;
+public HandleJassType autocasttypeType;
+public HandleJassType unitType;
+public HandleJassType texttagconfigtypeType;
+public HandleJassType leaderboardType;
+public HandleJassType abilitycategoryType;
+public HandleJassType handleType;
+public HandleJassType buffType;
+public HandleJassType worldeditordatatypeType;
+public HandleJassType gameobjectType;
+public HandleJassType targettypeType;
+public HandleJassType playerType;
+public HandleJassType statemodtypeType;
+public HandleJassType orderbuttontypeType;
+public HandleJassType fogmodifierType;
+public HandleJassType targettypesType;
+public Rectangle tempRect;
+public HandleJassType abilitybuilderconfigurationType;
+public HandleJassType buttonType;
+public HandleJassType primarytagsType;
+public HandleJassType soundType;
+public HandleJassType lightningType;
+public HandleJassType locationType;
+public HandleJassType nonstackingstatbufftypeType;
+public HandleJassType defeatconditionType;
+public HandleJassType resourcetypeType;
+public HandleJassType triggeractionType;
+public HandleJassType itempoolType;
+public HandleJassType imageType;
+public HandleJassType raceType;
+public HandleJassType boolexprType;
+public HandleJassType multiboarditemType;
+public HandleJassType forceType;
+public HandleJassType abtimerType;
+public HandleJassType multiboardType;
+public HandleJassType triggerconditionType;
+public HandleJassType itemtypeType;
+public HandleJassType rectType;
+public HandleJassType abconftypeType;
+public HandleJassType hashtableType;
+public HandleJassType handlelistType;
+public HandleJassType abtimeofdayeventType;
+public HandleJassType secondarytagType;
+public HandleJassType abilitytypeleveldataType;
+public HandleJassType damagetypeType;
+public HandleJassType behaviorcategoryType;
+public HandleJassType timerType;
+public HandleJassType behaviorexprType;
+public HandleJassType abilitytargetvisitorType;
+public HandleJassType stringlistType;
+public HandleJassType iconuiType;
+public HandleJassType localstoreType;
+public HandleJassType rangedbehaviorType;
+public HandleJassType projectileType;
+public HandleJassType orderbuttonType;
+public HandleJassType dialogType;
+public HandleJassType eventType;
+public HandleJassType primarytagType;
+public HandleJassType intexprType;
+public HandleJassType versionType;
+public HandleJassType widgetType;
+public HandleJassType regionType;
+public HandleJassType unitpoolType;
+public HandleJassType texttagType;
+public HandleJassType abstractrangedbehaviorType;
+public HandleJassType fogstateType;
+public HandleJassType abilitydisabletypeType;
+public HandleJassType abilitytargetType;
+public HandleJassType statemodType;
+public HandleJassType questitemType;
+public HandleJassType groupType;
+public HandleJassType timerdialogType;
+public HandleJassType nonstackingstatbuffType;
+public HandleJassType triggerType;
+public HandleJassType destructablebuffType;
+public HandleJassType conditionfuncType;
+
+
 		GameUI gameUI;
 		Element skin;
 		final JassProgram jassProgramVisitor;
@@ -264,400 +427,7 @@ import net.warsmash.parsers.jass.SmashJassParser;
 		CommonEnvironment(final JassProgram jassProgramVisitor, final DataSource dataSource,
 				final Viewport uiViewport, final Scene uiScene, final War3MapViewer war3MapViewer,
 				final WarsmashUI meleeUI, final String[] originalFiles) {
-			this.jassProgramVisitor = jassProgramVisitor;
-			this.gameUI = war3MapViewer.getGameUI();
-			final Rectangle tempRect = new Rectangle();
-			this.simulation = war3MapViewer.simulation;
-			final GlobalScope globals = jassProgramVisitor.getGlobalScope();
-			final HandleJassType handleType = globals.registerHandleType("handle");
-			final HandleJassType agentType = globals.registerHandleType("agent");
-			final HandleJassType eventType = globals.registerHandleType("event");
-			final HandleJassType playerType = globals.registerHandleType("player");
-			final HandleJassType widgetType = globals.registerHandleType("widget");
-			final HandleJassType unitType = globals.registerHandleType("unit");
-			final HandleJassType destructableType = globals.registerHandleType("destructable");
-			final HandleJassType itemType = globals.registerHandleType("item");
-			final HandleJassType abilityType = globals.registerHandleType("ability");
-			final HandleJassType buffType = globals.registerHandleType("buff");
-			final HandleJassType forceType = globals.registerHandleType("force");
-			final HandleJassType groupType = globals.registerHandleType("group");
-			final HandleJassType triggerType = globals.registerHandleType("trigger");
-			final HandleJassType triggerconditionType = globals.registerHandleType("triggercondition");
-			final HandleJassType triggeractionType = globals.registerHandleType("triggeraction");
-			final HandleJassType timerType = globals.registerHandleType("timer");
-			final HandleJassType locationType = globals.registerHandleType("location");
-			final HandleJassType regionType = globals.registerHandleType("region");
-			final HandleJassType rectType = globals.registerHandleType("rect");
-			final HandleJassType boolexprType = globals.registerHandleType("boolexpr");
-			final HandleJassType soundType = globals.registerHandleType("sound");
-			final HandleJassType conditionfuncType = globals.registerHandleType("conditionfunc");
-			final HandleJassType filterfuncType = globals.registerHandleType("filterfunc");
-			final HandleJassType unitpoolType = globals.registerHandleType("unitpool");
-			final HandleJassType itempoolType = globals.registerHandleType("itempool");
-			final HandleJassType raceType = globals.registerHandleType("race");
-			final HandleJassType alliancetypeType = globals.registerHandleType("alliancetype");
-			final HandleJassType racepreferenceType = globals.registerHandleType("racepreference");
-			final HandleJassType gamestateType = globals.registerHandleType("gamestate");
-			final HandleJassType igamestateType = globals.registerHandleType("igamestate");
-			final HandleJassType fgamestateType = globals.registerHandleType("fgamestate");
-			final HandleJassType playerstateType = globals.registerHandleType("playerstate");
-			final HandleJassType playerscoreType = globals.registerHandleType("playerscore");
-			final HandleJassType playergameresultType = globals.registerHandleType("playergameresult");
-			final HandleJassType unitstateType = globals.registerHandleType("unitstate");
-			final HandleJassType aidifficultyType = globals.registerHandleType("aidifficulty");
-			final HandleJassType eventidType = globals.registerHandleType("eventid");
-			final HandleJassType gameeventType = globals.registerHandleType("gameevent");
-			final HandleJassType playereventType = globals.registerHandleType("playerevent");
-			final HandleJassType playeruniteventType = globals.registerHandleType("playerunitevent");
-			final HandleJassType uniteventType = globals.registerHandleType("unitevent");
-			final HandleJassType limitopType = globals.registerHandleType("limitop");
-			final HandleJassType widgeteventType = globals.registerHandleType("widgetevent");
-			final HandleJassType dialogeventType = globals.registerHandleType("dialogevent");
-			final HandleJassType unittypeType = globals.registerHandleType("unittype");
-			final HandleJassType gamespeedType = globals.registerHandleType("gamespeed");
-			final HandleJassType gamedifficultyType = globals.registerHandleType("gamedifficulty");
-			final HandleJassType gametypeType = globals.registerHandleType("gametype");
-			final HandleJassType mapflagType = globals.registerHandleType("mapflag");
-			final HandleJassType mapvisibilityType = globals.registerHandleType("mapvisibility");
-			final HandleJassType mapsettingType = globals.registerHandleType("mapsetting");
-			final HandleJassType mapdensityType = globals.registerHandleType("mapdensity");
-			final HandleJassType mapcontrolType = globals.registerHandleType("mapcontrol");
-			final HandleJassType playerslotstateType = globals.registerHandleType("playerslotstate");
-			final HandleJassType volumegroupType = globals.registerHandleType("volumegroup");
-			final HandleJassType camerafieldType = globals.registerHandleType("camerafield");
-			final HandleJassType camerasetupType = globals.registerHandleType("camerasetup");
-			final HandleJassType playercolorType = globals.registerHandleType("playercolor");
-			final HandleJassType placementType = globals.registerHandleType("placement");
-			final HandleJassType startlocprioType = globals.registerHandleType("startlocprio");
-			final HandleJassType raritycontrolType = globals.registerHandleType("raritycontrol");
-			final HandleJassType blendmodeType = globals.registerHandleType("blendmode");
-			final HandleJassType texmapflagsType = globals.registerHandleType("texmapflags");
-			final HandleJassType effectType = globals.registerHandleType("effect");
-			final HandleJassType effecttypeType = globals.registerHandleType("effecttype");
-			final HandleJassType weathereffectType = globals.registerHandleType("weathereffect");
-			final HandleJassType terraindeformationType = globals.registerHandleType("terraindeformation");
-			final HandleJassType fogstateType = globals.registerHandleType("fogstate");
-			final HandleJassType fogmodifierType = globals.registerHandleType("fogmodifier");
-			final HandleJassType dialogType = globals.registerHandleType("dialog");
-			final HandleJassType buttonType = globals.registerHandleType("button");
-			final HandleJassType questType = globals.registerHandleType("quest");
-			final HandleJassType questitemType = globals.registerHandleType("questitem");
-			final HandleJassType defeatconditionType = globals.registerHandleType("defeatcondition");
-			final HandleJassType timerdialogType = globals.registerHandleType("timerdialog");
-			final HandleJassType leaderboardType = globals.registerHandleType("leaderboard");
-			final HandleJassType multiboardType = globals.registerHandleType("multiboard");
-			final HandleJassType multiboarditemType = globals.registerHandleType("multiboarditem");
-			final HandleJassType trackableType = globals.registerHandleType("trackable");
-			final HandleJassType gamecacheType = globals.registerHandleType("gamecache");
-			final HandleJassType versionType = globals.registerHandleType("version");
-			final HandleJassType itemtypeType = globals.registerHandleType("itemtype");
-			final HandleJassType texttagType = globals.registerHandleType("texttag");
-			final HandleJassType attacktypeType = globals.registerHandleType("attacktype");
-			final HandleJassType damagetypeType = globals.registerHandleType("damagetype");
-			final HandleJassType weapontypeType = globals.registerHandleType("weapontype");
-			final HandleJassType soundtypeType = globals.registerHandleType("soundtype");
-			final HandleJassType lightningType = globals.registerHandleType("lightning");
-			final HandleJassType pathingtypeType = globals.registerHandleType("pathingtype");
-			final HandleJassType imageType = globals.registerHandleType("image");
-			final HandleJassType ubersplatType = globals.registerHandleType("ubersplat");
-			final HandleJassType hashtableType = globals.registerHandleType("hashtable");
-			final HandleJassType frameHandleType = globals.registerHandleType("framehandle");
-			final HandleJassType minimapiconType = globals.registerHandleType("minimapicon");
-
-			// Warsmash Ability API
-			final HandleJassType abilitytypeType = globals.registerHandleType("abilitytype");
-			final HandleJassType orderbuttonType = globals.registerHandleType("orderbutton");
-			final HandleJassType orderbuttontypeType = globals.registerHandleType("orderbuttontype");
-			final HandleJassType abilitybehaviorType = globals.registerHandleType("behavior");
-			final HandleJassType behaviorexprType = globals.registerHandleType("behaviorexpr");
-			final HandleJassType iconuiType = globals.registerHandleType("iconui");
-
-			// Warsmash Ability API 2 "Ability Builder ported to Jass"
-			final HandleJassType abilitytypeleveldataType = globals.registerHandleType("abilitytypeleveldata");
-			final HandleJassType targettypeType = globals.registerHandleType("targettype");
-			final HandleJassType targettypesType = globals.registerHandleType("targettypes");
-			final HandleJassType texttagconfigtypeType = globals.registerHandleType("texttagconfigtype");
-			final HandleJassType activeabilityType = globals.registerHandleType("activeability");
-			final HandleJassType localstoreType = globals.registerHandleType("localstore");
-			final HandleJassType destructablebuffType = globals.registerHandleType("destructablebuff");
-			final HandleJassType abtimeofdayeventType = globals.registerHandleType("abtimeofdayevent");
-			final HandleJassType worldeditordatatypeType = globals.registerHandleType("worldeditordatatype");
-			final HandleJassType gameobjectType = globals.registerHandleType("gameobject");
-			final HandleJassType projectileType = globals.registerHandleType("projectile");
-			final HandleJassType abilityprojectileType = globals.registerHandleType("abilityprojectile");
-			final HandleJassType nonstackingstatbuffType = globals.registerHandleType("nonstackingstatbonus");
-			final HandleJassType nonstackingstatbufftypeType = globals.registerHandleType("nonstackingstatbonustype");
-			final HandleJassType statemodType = globals.registerHandleType("statemod");
-			final HandleJassType statemodtypeType = globals.registerHandleType("statemodtype");
-			final HandleJassType datafieldletterType = globals.registerHandleType("datafieldletter");
-			final HandleJassType autocasttypeType = globals.registerHandleType("autocasttype");
-			final HandleJassType abconftypeType = globals.registerHandleType("abconftype");
-			final HandleJassType abilitybuilderconfigurationType = globals
-					.registerHandleType("abilitybuilderconfiguration");
-			final HandleJassType abtimerType = globals.registerHandleType("abtimer");
-			final HandleJassType abilitydisabletypeType = globals.registerHandleType("abilitydisabletype");
-			final HandleJassType resourcetypeType = globals.registerHandleType("resourcetype");
-			final HandleJassType intexprType = globals.registerHandleType("intexpr");
-
-			// Warsmash Ability API 3
-			final HandleJassType handlelistType = globals.registerHandleType("handlelist");
-			final HandleJassType behaviorcategoryType = globals.registerHandleType("behaviorcategory");
-			final HandleJassType abilitycategoryType = globals.registerHandleType("abilitycategory");
-			final HandleJassType stringlistType = globals.registerHandleType("stringlist");
-			final HandleJassType abilitytargetType = globals.registerHandleType("abilitytarget");
-			final HandleJassType abilitytargetvisitorType = globals.registerHandleType("abilitytargetvisitor");
-
-			final HandleJassType primarytagType = globals.registerHandleType("primarytag");
-			final HandleJassType primarytagsType = globals.registerHandleType("primarytags");
-			final HandleJassType secondarytagType = globals.registerHandleType("secondarytag");
-			final HandleJassType secondarytagsType = globals.registerHandleType("secondarytags");
-
-			final HandleJassType rangedbehaviorType = globals.registerHandleType("rangedbehavior");
-			final HandleJassType abstractrangedbehaviorType = globals.registerHandleType("abstractrangedbehavior");
-
-			registerTypingNatives(jassProgramVisitor, raceType, alliancetypeType, racepreferenceType, igamestateType,
-					fgamestateType, playerstateType, playerscoreType, playergameresultType, unitstateType,
-					aidifficultyType, gameeventType, playereventType, playeruniteventType, uniteventType, limitopType,
-					widgeteventType, dialogeventType, unittypeType, gamespeedType, gamedifficultyType, gametypeType,
-					mapflagType, mapvisibilityType, mapsettingType, mapdensityType, mapcontrolType, playerslotstateType,
-					volumegroupType, camerafieldType, playercolorType, placementType, startlocprioType,
-					raritycontrolType, blendmodeType, texmapflagsType, effecttypeType, fogstateType, versionType,
-					itemtypeType, attacktypeType, damagetypeType, weapontypeType, soundtypeType, pathingtypeType);
-
-			jassProgramVisitor.getJassNativeManager().createNative("ConvertOrderButtonType",
-					new JassNative968_ConvertOrderButtonType(orderbuttontypeType));
-
-			jassProgramVisitor.getJassNativeManager().createNative("UnitId", new JassNative967_UnitId(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("UnitId2String",
-					new JassNative966_UnitId2String(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("AbilityId",
-					new JassNative965_AbilityId());
-			jassProgramVisitor.getJassNativeManager().createNative("AbilityId2String",
-					new JassNative964_AbilityId2String());
-			jassProgramVisitor.getJassNativeManager().createNative("GetObjectName",
-					new JassNative963_GetObjectName(war3MapViewer, CommonEnvironment.this));
-
-			jassProgramVisitor.getJassNativeManager().createNative("GetUnitName",
-					new JassNative962_GetUnitName());
-			registerConversionAndStringNatives(jassProgramVisitor, war3MapViewer.getGameUI());
-			final War3MapConfig mapConfig = war3MapViewer.getMapConfig();
-			registerConfigNatives(jassProgramVisitor, mapConfig, startlocprioType, gametypeType, placementType,
-					gamespeedType, gamedifficultyType, mapdensityType, locationType, playerType, playercolorType,
-					mapcontrolType, playerslotstateType, this.simulation, this.simulation.getHandleIdAllocator());
-
-			// ============================================================================
-			// Timer API
-			//
-			final JassFunction createTimerFxn = new JassNative961_GetUnitName(timerType, CommonEnvironment.this);
-			jassProgramVisitor.getJassNativeManager().createNative("CreateTimer", createTimerFxn);
-			timerType.setConstructorNative(new HandleJassTypeConstructor("CreateTimer"));
-			jassProgramVisitor.getJassNativeManager().createNative("DestroyTimer",
-					new JassNative960_DestroyTimer(CommonEnvironment.this));
-			timerType.setDestructorNative(new HandleJassTypeConstructor("DestroyTimer"));
-			jassProgramVisitor.getJassNativeManager().createNative("TimerStart",
-					new JassNative959_TimerStart(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("TimerGetElapsed",
-					new JassNative958_TimerGetElapsed(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("TimerGetRemaining",
-					new JassNative957_TimerGetRemaining(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("TimerGetTimeout",
-					new JassNative956_TimerGetTimeout());
-			jassProgramVisitor.getJassNativeManager().createNative("PauseTimer",
-					new JassNative955_PauseTimer(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("ResumeTimer",
-					new JassNative954_ResumeTimer(CommonEnvironment.this));
-
-			// ============================================================================
-			// Group API
-			//
-			jassProgramVisitor.getJassNativeManager().createNative("CreateGroup", new Jass2Anon703(groupType));
-			jassProgramVisitor.getJassNativeManager().createNative("DestroyGroup",
-					new JassNative953_DestroyGroup());
-			jassProgramVisitor.getJassNativeManager().createNative("GroupAddUnit",
-					new JassNative952_GroupAddUnit());
-			jassProgramVisitor.getJassNativeManager().createNative("GroupRemoveUnit",
-					new JassNative951_GroupRemoveUnit());
-			final JassFunction groupAddGroupFast = new JassNative950_GroupRemoveUnit();
-			jassProgramVisitor.getJassNativeManager().createNative("BlzGroupAddGroupFast", groupAddGroupFast);
-			jassProgramVisitor.getJassNativeManager().createNative("GroupAddGroupFast", groupAddGroupFast);
-			final JassFunction groupRemoveGroupFast = new JassNative949_GroupAddGroupFast();
-			jassProgramVisitor.getJassNativeManager().createNative("BlzGroupRemoveGroupFast", groupRemoveGroupFast);
-			jassProgramVisitor.getJassNativeManager().createNative("GroupRemoveGroupFast", groupRemoveGroupFast);
-			jassProgramVisitor.getJassNativeManager().createNative("GroupClear",
-					new JassNative948_GroupClear());
-			final JassFunction groupGetSize = new JassNative947_GroupClear();
-			jassProgramVisitor.getJassNativeManager().createNative("BlzGroupGetSize", groupGetSize);
-			jassProgramVisitor.getJassNativeManager().createNative("GroupGetSize", groupGetSize);
-			final JassFunction groupGetUnitAt = new JassNative946_GroupGetSize(unitType);
-			jassProgramVisitor.getJassNativeManager().createNative("BlzGroupUnitAt", groupGetUnitAt);
-			jassProgramVisitor.getJassNativeManager().createNative("GroupUnitAt", groupGetUnitAt);
-			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsOfType",
-					new JassNative945_GroupEnumUnitsOfType(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsOfPlayer",
-					new JassNative944_GroupEnumUnitsOfPlayer(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("IssuePointOrderLoc",
-					new JassNative943_IssuePointOrderLoc(CommonEnvironment.this));
-			final JassFunction issuePointOrderById = new JassNative942_IssuePointOrderLoc(CommonEnvironment.this);
-			jassProgramVisitor.getJassNativeManager().createNative("IssuePointOrderById", issuePointOrderById);
-			// TODO if BuildOrderById is actually different from PointOrderById then this
-			// needs to be fixed:
-			jassProgramVisitor.getJassNativeManager().createNative("IssueBuildOrderById", issuePointOrderById);
-			jassProgramVisitor.getJassNativeManager().createNative("IssueTargetOrder",
-					new JassNative941_IssueTargetOrder(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("IssueTargetOrderById",
-					new JassNative940_IssueTargetOrderById(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("IssueImmediateOrder",
-					new JassNative939_IssueImmediateOrder(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("IssueImmediateOrderById",
-					new JassNative938_IssueImmediateOrderById(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("UnitDamageTarget",
-					new JassNative937_UnitDamageTarget(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsOfTypeCounted",
-					new JassNative936_GroupEnumUnitsOfTypeCounted(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsInRect",
-					new JassNative935_GroupEnumUnitsInRect(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsInRectCounted",
-					new JassNative934_GroupEnumUnitsInRectCounted(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsInRange",
-					new JassNative933_GroupEnumUnitsInRange(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsInRangeOfLoc",
-					new JassNative932_GroupEnumUnitsInRangeOfLoc(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsInRangeCounted",
-					new JassNative931_GroupEnumUnitsInRangeCounted(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GroupEnumUnitsInRangeOfLocCounted",
-					new JassNative930_GroupEnumUnitsInRangeOfLocCounted(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GroupImmediateOrder",
-					new JassNative929_GroupImmediateOrder(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GroupImmediateOrderById",
-					new JassNative928_GroupImmediateOrderById(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GroupPointOrder",
-					new JassNative927_GroupPointOrder(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GroupPointOrderLoc",
-					new JassNative926_GroupPointOrderLoc(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GroupPointOrderById",
-					new JassNative925_GroupPointOrderById(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GroupPointOrderByIdLoc",
-					new JassNative924_GroupPointOrderByIdLoc(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GroupTargetOrder",
-					new JassNative923_GroupTargetOrder(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GroupTargetOrderById",
-					new JassNative922_GroupTargetOrderById(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("ForGroup",
-					new JassNative921_ForGroup());
-			jassProgramVisitor.getJassNativeManager().createNative("FirstOfGroup",
-					new JassNative920_FirstOfGroup(unitType));
-			// ============================================================================
-			// Force API
-			//
-			jassProgramVisitor.getJassNativeManager().createNative("CreateForce",
-					new JassNative919_CreateForce(forceType));
-			jassProgramVisitor.getJassNativeManager().createNative("DestroyForce",
-					new JassNative918_DestroyForce());
-			jassProgramVisitor.getJassNativeManager().createNative("ForceAddPlayer",
-					new JassNative917_ForceAddPlayer());
-			jassProgramVisitor.getJassNativeManager().createNative("ForceRemovePlayer",
-					new JassNative916_ForceRemovePlayer());
-			jassProgramVisitor.getJassNativeManager().createNative("ForceClear",
-					new JassNative915_ForceClear());
-			jassProgramVisitor.getJassNativeManager().createNative("ForceEnumPlayers",
-					new JassNative914_ForceEnumPlayers(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("ForceEnumPlayersCounted",
-					new JassNative913_ForceEnumPlayersCounted(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("ForceEnumAllies",
-					new JassNative912_ForceEnumAllies(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("ForceEnumEnemies",
-					new JassNative911_ForceEnumEnemies(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("ForForce",
-					new JassNative910_ForForce());
-			// ============================================================================
-			// Region and Location API
-			//
-			jassProgramVisitor.getJassNativeManager().createNative("Rect", new JassNative909_Rect(rectType));
-			jassProgramVisitor.getJassNativeManager().createNative("RectFromLoc",
-					new JassNative908_RectFromLoc(rectType));
-			jassProgramVisitor.getJassNativeManager().createNative("RemoveRect",
-					new JassNative907_RemoveRect());
-			jassProgramVisitor.getJassNativeManager().createNative("SetRect",
-					new JassNative906_SetRect());
-			jassProgramVisitor.getJassNativeManager().createNative("SetRectFromLoc",
-					new JassNative905_SetRectFromLoc());
-			jassProgramVisitor.getJassNativeManager().createNative("MoveRectTo",
-					new JassNative904_MoveRectTo());
-			jassProgramVisitor.getJassNativeManager().createNative("MoveRectToLoc",
-					new JassNative903_MoveRectToLoc());
-			jassProgramVisitor.getJassNativeManager().createNative("GetRectCenterX", new Jass2Anon702());
-			jassProgramVisitor.getJassNativeManager().createNative("GetRectCenterY", new Jass2Anon701());
-			jassProgramVisitor.getJassNativeManager().createNative("GetRectMinX",
-					new JassNative902_GetRectMinX());
-			jassProgramVisitor.getJassNativeManager().createNative("GetRectMinY",
-					new JassNative901_GetRectMinY());
-			jassProgramVisitor.getJassNativeManager().createNative("GetRectMaxX",
-					new JassNative900_GetRectMaxX());
-			jassProgramVisitor.getJassNativeManager().createNative("GetRectMaxY",
-					new JassNative899_GetRectMaxY());
-			jassProgramVisitor.getJassNativeManager().createNative("CreateRegion",
-					new JassNative898_CreateRegion(regionType));
-			jassProgramVisitor.getJassNativeManager().createNative("RemoveRegion",
-					new JassNative897_RemoveRegion(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("RegionAddRect",
-					new JassNative896_RegionAddRect(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("RegionClearRect",
-					new JassNative895_RegionClearRect(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("RegionAddCell",
-					new JassNative894_RegionAddCell(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("RegionAddCellAtLoc",
-					new JassNative893_RegionAddCellAtLoc(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("RegionClearCell",
-					new JassNative892_RegionClearCell(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("RegionClearCellAtLoc",
-					new JassNative891_RegionClearCellAtLoc(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("Location",
-					new JassNative890_Location(locationType, CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("RemoveLocation",
-					new JassNative889_RemoveLocation());
-			jassProgramVisitor.getJassNativeManager().createNative("MoveLocation",
-					new JassNative888_MoveLocation());
-			jassProgramVisitor.getJassNativeManager().createNative("GetLocationX",
-					new JassNative887_GetLocationX());
-			jassProgramVisitor.getJassNativeManager().createNative("GetLocationY",
-					new JassNative886_GetLocationY());
-			jassProgramVisitor.getJassNativeManager().createNative("GetLocationZ",
-					new JassNative885_GetLocationZ(war3MapViewer));
-			jassProgramVisitor.getJassNativeManager().createNative("IsUnitInRegion",
-					new JassNative884_IsUnitInRegion());
-			jassProgramVisitor.getJassNativeManager().createNative("IsPointInRegion",
-					new JassNative883_IsPointInRegion(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("IsLocationInRegion",
-					new JassNative882_IsLocationInRegion(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GetWorldBounds",
-					new JassNative881_GetWorldBounds(rectType, CommonEnvironment.this));
-			// ============================================================================
-			// Native trigger interface
-			//
-			setupTriggerAPI(jassProgramVisitor, triggerType, triggeractionType, triggerconditionType, boolexprType,
-					conditionfuncType, filterfuncType, eventidType);
-			jassProgramVisitor.getJassNativeManager().createNative("GetFilterUnit",
-					new JassNative880_GetFilterUnit(unitType));
-			jassProgramVisitor.getJassNativeManager().createNative("GetEnumUnit",
-					new JassNative879_GetEnumUnit(unitType));
-			jassProgramVisitor.getJassNativeManager().createNative("GetFilterDestructable",
-					new JassNative878_GetFilterDestructable(destructableType));
-			jassProgramVisitor.getJassNativeManager().createNative("GetEnumDestructable",
-					new JassNative877_GetEnumDestructable(destructableType));
-			jassProgramVisitor.getJassNativeManager().createNative("GetFilterItem",
-					new JassNative876_GetFilterItem(itemType));
-			jassProgramVisitor.getJassNativeManager().createNative("GetEnumItem",
-					new JassNative875_GetEnumItem(itemType));
-
-			// ============================================================================
-			// Trigger Game Event API
-			// ============================================================================
-			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterVariableEvent",
-					new JassNative874_TriggerRegisterVariableEvent(eventType));
-			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterTimerEvent",
-					new JassNative873_TriggerRegisterTimerEvent(eventType, CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterTimerExpireEvent",
-					new JassNative872_TriggerRegisterTimerExpireEvent(eventType));
+			this.jassProgramVisitor = jassProgramVisitor;new CommonEnvironmentInitPart2(this, jassProgramVisitor, war3MapViewer).run();
 			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterGameStateEvent",
 					new JassNative871_TriggerRegisterGameStateEvent(eventType, CommonEnvironment.this));
 			if (JassSettings.CONTINUE_EXECUTING_ON_ERROR) {
@@ -703,192 +473,7 @@ import net.warsmash.parsers.jass.SmashJassParser;
 			jassProgramVisitor.getJassNativeManager().createNative("GetTriggeringTrackable",
 					new JassNative851_GetTriggeringTrackable());
 			jassProgramVisitor.getJassNativeManager().createNative("GetClickedButton",
-					new JassNative850_GetClickedButton(buttonType));
-			jassProgramVisitor.getJassNativeManager().createNative("GetClickedDialog",
-					new JassNative849_GetClickedDialog(dialogType));
-			jassProgramVisitor.getJassNativeManager().createNative("GetTournamentFinishSoonTimeRemaining",
-					new JassNative848_GetTournamentFinishSoonTimeRemaining());
-			jassProgramVisitor.getJassNativeManager().createNative("GetTournamentFinishNowRule",
-					new JassNative847_GetTournamentFinishNowRule());
-			jassProgramVisitor.getJassNativeManager().createNative("GetTournamentFinishNowPlayer",
-					new JassNative846_GetTournamentFinishNowPlayer());
-			jassProgramVisitor.getJassNativeManager().createNative("GetTournamentScore",
-					new JassNative845_GetTournamentScore());
-			jassProgramVisitor.getJassNativeManager().createNative("GetSaveBasicFilename",
-					new JassNative844_GetSaveBasicFilename());
-			jassProgramVisitor.getJassNativeManager().createNative("TriggerRegisterPlayerEvent",
-					new JassNative843_TriggerRegisterPlayerEvent(eventType));
-			// TODO past this point things are inconsistent about ordering
-			jassProgramVisitor.getJassNativeManager().createNative("EnumDestructablesInRect",
-					new JassNative842_EnumDestructablesInRect(CommonEnvironment.this));
-
-			jassProgramVisitor.getJassNativeManager().createNative("GetCameraMargin",
-					new JassNative841_GetCameraMargin(war3MapViewer));
-			jassProgramVisitor.getJassNativeManager().createNative("GetCameraBoundMinX",
-					new JassNative840_GetCameraBoundMinX(meleeUI));
-			jassProgramVisitor.getJassNativeManager().createNative("GetCameraBoundMinY",
-					new JassNative839_GetCameraBoundMinY(meleeUI));
-			jassProgramVisitor.getJassNativeManager().createNative("GetCameraBoundMaxX",
-					new JassNative838_GetCameraBoundMaxX(meleeUI));
-			jassProgramVisitor.getJassNativeManager().createNative("GetCameraBoundMaxY",
-					new JassNative837_GetCameraBoundMaxY(meleeUI));
-			jassProgramVisitor.getJassNativeManager().createNative("SetCameraBounds",
-					new JassNative836_SetCameraBounds(meleeUI));
-			jassProgramVisitor.getJassNativeManager().createNative("SetDayNightModels",
-					new JassNative835_SetDayNightModels(war3MapViewer));
-			jassProgramVisitor.getJassNativeManager().createNative("SetTerrainFogEx",
-					new JassNative834_SetTerrainFogEx(war3MapViewer));
-			jassProgramVisitor.getJassNativeManager().createNative("ResetTerrainFog",
-					new JassNative833_ResetTerrainFog(war3MapViewer));
-			jassProgramVisitor.getJassNativeManager().createNative("NewSoundEnvironment",
-					new JassNative832_NewSoundEnvironment());
-			jassProgramVisitor.getJassNativeManager().createNative("CreateMIDISound",
-					new JassNative831_CreateMIDISound(soundType));
-			jassProgramVisitor.getJassNativeManager().createNative("GetFloatGameState",
-					new JassNative830_GetFloatGameState(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GetIntegerGameState",
-					new JassNative829_GetIntegerGameState());
-			jassProgramVisitor.getJassNativeManager().createNative("SetFloatGameState",
-					new JassNative828_SetFloatGameState(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("StartSound",
-					new JassNative827_StartSound());
-			jassProgramVisitor.getJassNativeManager().createNative("SetMapMusic",
-					new JassNative826_SetMapMusic(meleeUI, CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("PlayMusic",
-					new JassNative825_PlayMusic(meleeUI, CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("PlayMusicEx",
-					new JassNative824_PlayMusicEx(meleeUI, CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("StopMusic",
-					new JassNative823_StopMusic(meleeUI));
-			jassProgramVisitor.getJassNativeManager().createNative("ResumeMusic",
-					new JassNative822_ResumeMusic(meleeUI));
-			jassProgramVisitor.getJassNativeManager().createNative("PlayThematicMusic",
-					new JassNative821_PlayThematicMusic(meleeUI, CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("PlayThematicMusicEx",
-					new JassNative820_PlayThematicMusicEx(meleeUI, CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("EndThematicMusic",
-					new JassNative819_EndThematicMusic(meleeUI));
-			jassProgramVisitor.getJassNativeManager().createNative("SetMusicVolume",
-					new JassNative818_SetMusicVolume(meleeUI));
-			jassProgramVisitor.getJassNativeManager().createNative("SetMusicPlayPosition",
-					new JassNative817_SetMusicPlayPosition(meleeUI));
-			jassProgramVisitor.getJassNativeManager().createNative("SetThematicMusicPlayPosition",
-					new JassNative816_SetThematicMusicPlayPosition(meleeUI));
-			jassProgramVisitor.getJassNativeManager().createNative("GetSoundDuration",
-					new JassNative815_GetSoundDuration());
-
-			// text tags
-			jassProgramVisitor.getJassNativeManager().createNative("CreateTextTag",
-					new JassNative814_CreateTextTag(texttagType, CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("DestroyTextTag",
-					new JassNative813_DestroyTextTag(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagText",
-					new JassNative812_SetTextTagText(war3MapViewer));
-			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagPos",
-					new JassNative811_SetTextTagPos(war3MapViewer));
-			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagPosUnit",
-					new JassNative810_SetTextTagPosUnit(war3MapViewer));
-			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagColor",
-					new JassNative809_SetTextTagColor());
-			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagVelocity",
-					new JassNative808_SetTextTagVelocity());
-			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagVisibility",
-					new JassNative807_SetTextTagVisibility());
-			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagSuspended",
-					new JassNative806_SetTextTagSuspended());
-			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagPermanent",
-					new JassNative805_SetTextTagPermanent());
-			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagAge",
-					new JassNative804_SetTextTagAge());
-			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagLifespan",
-					new JassNative803_SetTextTagLifespan());
-			jassProgramVisitor.getJassNativeManager().createNative("SetTextTagFadepoint",
-					new JassNative802_SetTextTagFadepoint());
-
-			jassProgramVisitor.getJassNativeManager().createNative("CreateItem",
-					new JassNative801_CreateItem(itemType, CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("BlzCreateItemWithSkin",
-					new JassNative800_BlzCreateItemWithSkin(itemType, CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("RemoveItem",
-					new JassNative799_RemoveItem(meleeUI, CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GetItemPlayer",
-					new JassNative798_GetItemPlayer(playerType, CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GetItemTypeId",
-					new JassNative797_GetItemTypeId());
-			jassProgramVisitor.getJassNativeManager().createNative("GetItemX",
-					new JassNative796_GetItemX());
-			jassProgramVisitor.getJassNativeManager().createNative("GetItemY",
-					new JassNative795_GetItemY());
-			jassProgramVisitor.getJassNativeManager().createNative("SetItemPosition",
-					new JassNative794_SetItemPosition(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("SetItemDropOnDeath",
-					new JassNative793_SetItemDropOnDeath());
-			jassProgramVisitor.getJassNativeManager().createNative("SetItemDroppable",
-					new JassNative792_SetItemDroppable());
-			jassProgramVisitor.getJassNativeManager().createNative("SetItemPawnable",
-					new JassNative791_SetItemPawnable());
-			jassProgramVisitor.getJassNativeManager().createNative("SetItemInvulnerable",
-					new JassNative790_SetItemInvulnerable());
-			jassProgramVisitor.getJassNativeManager().createNative("IsItemInvulnerable",
-					new JassNative789_IsItemInvulnerable());
-			jassProgramVisitor.getJassNativeManager().createNative("SetItemVisible",
-					new JassNative788_SetItemVisible());
-			jassProgramVisitor.getJassNativeManager().createNative("IsItemVisible",
-					new JassNative787_IsItemVisible());
-			jassProgramVisitor.getJassNativeManager().createNative("IsItemPowerup",
-					new JassNative786_IsItemPowerup());
-			jassProgramVisitor.getJassNativeManager().createNative("IsItemSellable",
-					new JassNative785_IsItemSellable());
-			jassProgramVisitor.getJassNativeManager().createNative("IsItemPawnable",
-					new JassNative784_IsItemPawnable());
-			jassProgramVisitor.getJassNativeManager().createNative("IsItemIdPowerup",
-					new JassNative783_IsItemIdPowerup(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("IsItemIdSellable",
-					new JassNative782_IsItemIdSellable(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("IsItemIdPawnable",
-					new JassNative781_IsItemIdPawnable(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("IsItemIdPerishable",
-					new JassNative780_IsItemIdPerishable(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("EnumItemsInRect",
-					new JassNative779_EnumItemsInRect(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("GetItemLevel",
-					new JassNative778_GetItemLevel());
-			jassProgramVisitor.getJassNativeManager().createNative("GetItemType",
-					new JassNative777_GetItemType(itemtypeType));
-			jassProgramVisitor.getJassNativeManager().createNative("SetItemDropID",
-					new JassNative776_SetItemDropID());
-			jassProgramVisitor.getJassNativeManager().createNative("GetItemDropID",
-					new JassNative775_GetItemDropID());
-			jassProgramVisitor.getJassNativeManager().createNative("GetItemName",
-					new JassNative774_GetItemName(war3MapViewer));
-			jassProgramVisitor.getJassNativeManager().createNative("GetItemCharges",
-					new JassNative773_GetItemCharges());
-			jassProgramVisitor.getJassNativeManager().createNative("SetItemCharges",
-					new JassNative772_SetItemCharges());
-			jassProgramVisitor.getJassNativeManager().createNative("GetItemUserData",
-					new JassNative771_GetItemUserData());
-			jassProgramVisitor.getJassNativeManager().createNative("SetItemUserData",
-					new JassNative770_SetItemUserData());
-			jassProgramVisitor.getJassNativeManager().createNative("UnitAddItemById",
-					new JassNative769_UnitAddItemById(itemType, CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("UnitAddItemToSlotById",
-					new JassNative768_UnitAddItemToSlotById(itemType, CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("ChooseRandomItem",
-					new JassNative767_ChooseRandomItem(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("ChooseRandomItemEx",
-					new JassNative766_ChooseRandomItemEx(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("CreateDestructable",
-					new JassNative765_CreateDestructable(destructableType, CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("BlzCreateDestructableWithSkin",
-					new JassNative764_BlzCreateDestructableWithSkin(destructableType, CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("CreateDestructableZ",
-					new JassNative763_CreateDestructableZ(destructableType, CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("KillDestructable",
-					new JassNative762_KillDestructable(CommonEnvironment.this));
-			jassProgramVisitor.getJassNativeManager().createNative("RemoveDestructable",
-					new JassNative761_RemoveDestructable(CommonEnvironment.this));
-
-			final JassFunction createUnitFxn = new JassNative760_RemoveDestructable(unitType, CommonEnvironment.this);
+					new JassNative850_GetClickedButton(buttonType));new CommonEnvironmentInitPart3(this, meleeUI, eventType, dialogType, destructableType, unitType, playerType, itemType, war3MapViewer, jassProgramVisitor, soundType, texttagType, itemtypeType, createUnitFxn).run();
 			jassProgramVisitor.getJassNativeManager().createNative("CreateUnit", createUnitFxn);
 			unitType.setConstructorNative(new HandleJassTypeConstructor("CreateUnit"));
 			jassProgramVisitor.getJassNativeManager().createNative("CreateUnitByName",
@@ -1880,7 +1465,7 @@ import net.warsmash.parsers.jass.SmashJassParser;
 			jassProgramVisitor.getJassNativeManager().createNative("LocalStoreContainsKey",
 					new JassNative373_LocalStoreContainsKey());
 
-			final JassFunction flushParentLocalStore = new JassNative372_LocalStoreContainsKey();
+			flushParentLocalStore = new JassNative372_LocalStoreContainsKey();
 			jassProgramVisitor.getJassNativeManager().createNative("FlushParentLocalStore", flushParentLocalStore);
 			jassProgramVisitor.getJassNativeManager().createNative("DestroyLocalStore", flushParentLocalStore);
 			jassProgramVisitor.getJassNativeManager().createNative("FlushChildLocalStore",
@@ -1963,21 +1548,21 @@ import net.warsmash.parsers.jass.SmashJassParser;
 			jassProgramVisitor.getJassNativeManager().createNative("RegisterABConf",
 					new JassNative344_RegisterABConf(CommonEnvironment.this));
 
-			final JassFunction createAbilityFxn = new JassNative343_RegisterABConf(abilityType, CommonEnvironment.this);
+			createAbilityFxn = new JassNative343_RegisterABConf(abilityType, CommonEnvironment.this);
 			jassProgramVisitor.getJassNativeManager().createNative("CreateAbility", createAbilityFxn);
 
-			final JassFunction createJassAbilityFxn = new JassNative342_CreateAbility(abilityType, CommonEnvironment.this);
+			createJassAbilityFxn = new JassNative342_CreateAbility(abilityType, CommonEnvironment.this);
 			jassProgramVisitor.getJassNativeManager().createNative("CreateJassAbility", createJassAbilityFxn);
 			abilityType.setConstructorNative(new HandleJassTypeConstructor("CreateJassAbility"));
 
-			final JassFunction createJassBuffFxn = new JassNative341_CreateJassAbility(buffType, CommonEnvironment.this);
+			createJassBuffFxn = new JassNative341_CreateJassAbility(buffType, CommonEnvironment.this);
 			jassProgramVisitor.getJassNativeManager().createNative("CreateJassBuff", createJassBuffFxn);
 			buffType.setConstructorNative(new HandleJassTypeConstructor("CreateJassBuff"));
 
-			final JassFunction getUnitAbilityByIndex = new JassNative340_CreateJassBuff(abilityType);
+			getUnitAbilityByIndex = new JassNative340_CreateJassBuff(abilityType);
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitAbilityByIndex", getUnitAbilityByIndex);
 			jassProgramVisitor.getJassNativeManager().createNative("BlzGetUnitAbilityByIndex", getUnitAbilityByIndex);
-			final JassFunction getUnitAbilityById = new JassNative339_BlzGetUnitAbilityByIndex(abilityType);
+			getUnitAbilityById = new JassNative339_BlzGetUnitAbilityByIndex(abilityType);
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitAbility", getUnitAbilityById);
 			jassProgramVisitor.getJassNativeManager().createNative("BlzGetUnitAbility", getUnitAbilityById);
 
@@ -1987,7 +1572,7 @@ import net.warsmash.parsers.jass.SmashJassParser;
 			jassProgramVisitor.getJassNativeManager().createNative("RemoveUnitAbility",
 					new JassNative337_RemoveUnitAbility(CommonEnvironment.this));
 
-			final JassFunction getAbilityAliasId = new JassNative336_RemoveUnitAbility();
+			getAbilityAliasId = new JassNative336_RemoveUnitAbility();
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityAliasId", getAbilityAliasId);
 			jassProgramVisitor.getJassNativeManager().createNative("BlzGetAbilityId", getAbilityAliasId);
 			jassProgramVisitor.getJassNativeManager().createNative("GetAbilityCodeId",
@@ -2030,14 +1615,14 @@ import net.warsmash.parsers.jass.SmashJassParser;
 			jassProgramVisitor.getJassNativeManager().createNative("SetAbilityDisabled",
 					new JassNative319_SetAbilityDisabled(CommonEnvironment.this));
 
-			final JassFunction endUnitAbilityCooldown = new JassNative318_SetAbilityDisabled(CommonEnvironment.this);
+			endUnitAbilityCooldown = new JassNative318_SetAbilityDisabled(CommonEnvironment.this);
 			jassProgramVisitor.getJassNativeManager().createNative("EndUnitAbilityCooldown", endUnitAbilityCooldown);
 			jassProgramVisitor.getJassNativeManager().createNative("BlzEndUnitAbilityCooldown", endUnitAbilityCooldown);
 
 			jassProgramVisitor.getJassNativeManager().createNative("EndAbilityCooldown",
 					new JassNative317_EndAbilityCooldown(CommonEnvironment.this));
 
-			final JassFunction startUnitAbilityCooldown = new JassNative316_EndAbilityCooldown(CommonEnvironment.this);
+			startUnitAbilityCooldown = new JassNative316_EndAbilityCooldown(CommonEnvironment.this);
 			jassProgramVisitor.getJassNativeManager().createNative("StartUnitAbilityCooldown",
 					startUnitAbilityCooldown);
 			jassProgramVisitor.getJassNativeManager().createNative("BlzStartUnitAbilityCooldown",
@@ -2049,7 +1634,7 @@ import net.warsmash.parsers.jass.SmashJassParser;
 			jassProgramVisitor.getJassNativeManager().createNative("StartAbilityDefaultCooldown",
 					new JassNative314_StartAbilityDefaultCooldown(CommonEnvironment.this));
 
-			final JassFunction getUnitAbilityCooldownRemaining = new JassNative313_StartAbilityDefaultCooldown(CommonEnvironment.this);
+			getUnitAbilityCooldownRemaining = new JassNative313_StartAbilityDefaultCooldown(CommonEnvironment.this);
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitAbilityCooldownRemaining",
 					getUnitAbilityCooldownRemaining);
 			jassProgramVisitor.getJassNativeManager().createNative("BlzGetUnitAbilityCooldownRemaining",
@@ -2219,7 +1804,7 @@ import net.warsmash.parsers.jass.SmashJassParser;
 					new JassNative246_UnitSetTemporaryDefenseBonus());
 			jassProgramVisitor.getJassNativeManager().createNative("UnitGetTemporaryDefenseBonus",
 					new JassNative245_UnitGetTemporaryDefenseBonus());
-			final JassFunction getUnitArmor = new JassNative244_UnitGetTemporaryDefenseBonus();
+			getUnitArmor = new JassNative244_UnitGetTemporaryDefenseBonus();
 			jassProgramVisitor.getJassNativeManager().createNative("GetUnitDefense", getUnitArmor);
 			jassProgramVisitor.getJassNativeManager().createNative("BlzGetUnitArmor", getUnitArmor);
 
@@ -2417,7 +2002,7 @@ import net.warsmash.parsers.jass.SmashJassParser;
 					new JassNative162_WarsmashGetRawcode2String());
 			jassProgramVisitor.getJassNativeManager().createNative("Rawcode2String",
 					new JassNative161_Rawcode2String());
-			final JassFunction string2Rawcode = new JassNative160_Rawcode2String();
+			string2Rawcode = new JassNative160_Rawcode2String();
 			jassProgramVisitor.getJassNativeManager().createNative("String2Rawcode", string2Rawcode);
 			jassProgramVisitor.getJassNativeManager().createNative("FourCC", string2Rawcode);
 
@@ -2440,7 +2025,7 @@ import net.warsmash.parsers.jass.SmashJassParser;
 		public void main() {
 			this.simulation.setGlobalScope(this.jassProgramVisitor.getGlobals());
 			try {
-				final JassThread abilitiesThread = this.jassProgramVisitor.getGlobals().createThread("abilities_main",
+				abilitiesThread = this.jassProgramVisitor.getGlobals().createThread("abilities_main",
 						Collections.emptyList(), TriggerExecutionScope.EMPTY);
 				this.jassProgramVisitor.getGlobals().queueThread(abilitiesThread);
 			}
@@ -2450,7 +2035,7 @@ import net.warsmash.parsers.jass.SmashJassParser;
 						);
 			}
 			try {
-				final JassThread mainThread = this.jassProgramVisitor.getGlobals().createThread("main",
+				mainThread = this.jassProgramVisitor.getGlobals().createThread("main",
 						Collections.emptyList(), TriggerExecutionScope.EMPTY);
 				this.jassProgramVisitor.getGlobals().queueThread(mainThread);
 			}

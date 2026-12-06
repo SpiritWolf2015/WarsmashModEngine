@@ -30,7 +30,7 @@ public class CBehaviorMove implements CBehavior {
 	private static boolean ALWAYS_INTERRUPT_MOVE = false;
 
 	private static final Rectangle tempRect = new Rectangle();
-	private final CUnit unit;
+	 final CUnit unit;
 	private int highlightOrderId;
 	private final CBehaviorMoveTargetVisitingResetter targetVisitingResetter;
 
@@ -40,18 +40,18 @@ public class CBehaviorMove implements CBehavior {
 	}
 
 	private boolean wasWithinPropWindow = false;
-	private List<Point2D.Float> path = null;
+	 List<Point2D.Float> path = null;
 	private GridMapping gridMapping;
-	private Point2D.Float target;
-	private int searchCycles = 0;
-	private CUnit followUnit;
+	 Point2D.Float target;
+	 int searchCycles = 0;
+	 CUnit followUnit;
 	private CRangedBehavior rangedBehavior;
 	private boolean firstUpdate = true;
-	private boolean disableCollision = false;
-	private boolean pathfindingActive = false;
-	private boolean firstPathfindJob = false;
+	 boolean disableCollision = false;
+	 boolean pathfindingActive = false;
+	 boolean firstPathfindJob = false;
 	private boolean pathfindingFailedGiveUp;
-	private int giveUpUntilTurnTick;
+	 int giveUpUntilTurnTick;
 
 	public CBehaviorMove reset(final int highlightOrderId, final AbilityTarget target) {
 		target.visit(this.targetVisitingResetter.reset(highlightOrderId));
@@ -119,101 +119,10 @@ public class CBehaviorMove implements CBehavior {
 			onMoveGiveUp(simulation);
 			return this.unit.pollNextOrderBehavior(simulation);
 		}
-		final float prevX = this.unit.getX();
-		final float prevY = this.unit.getY();
-
-		MovementType movementType = this.unit.getMovementType();
-		if (movementType == null) {
-			movementType = MovementType.DISABLED;
-		}
-		else if ((movementType == MovementType.FOOT) && this.disableCollision) {
-			movementType = MovementType.FOOT_NO_COLLISION;
-		}
-		final PathingGrid pathingGrid = simulation.getPathingGrid();
-		final CWorldCollision worldCollision = simulation.getWorldCollision();
-		final float collisionSize = this.unit.getUnitType().getCollisionSize();
-		final float startFloatingX = prevX;
-		final float startFloatingY = prevY;
-		if (this.path == null) {
-			if (!this.pathfindingActive) {
-				if (this.followUnit != null) {
-					this.target.x = this.followUnit.getX();
-					this.target.y = this.followUnit.getY();
-				}
-				simulation.findNaiveSlowPath(this.unit, this.followUnit, startFloatingX, startFloatingY, this.target,
-						movementType, collisionSize, true, this);
-				this.pathfindingActive = true;
-				this.firstPathfindJob = true;
-			}
-		}
-		else if ((this.followUnit != null) && (this.path.size() > 1) && (this.target.distance(this.followUnit.getX(),
-				this.followUnit.getY()) > (0.1 * this.target.distance(this.unit.getX(), this.unit.getY())))) {
-			this.target.x = this.followUnit.getX();
-			this.target.y = this.followUnit.getY();
-			if (this.pathfindingActive) {
-				simulation.removeFromPathfindingQueue(this);
-			}
-			simulation.findNaiveSlowPath(this.unit, this.followUnit, startFloatingX, startFloatingY, this.target,
-					movementType, collisionSize, this.searchCycles < 4, this);
-			this.pathfindingActive = true;
-		}
-		float currentTargetX;
-		float currentTargetY;
-		if ((this.path == null) || this.path.isEmpty()) {
-			if (this.followUnit != null) {
-				currentTargetX = this.followUnit.getX();
-				currentTargetY = this.followUnit.getY();
-			}
-			else {
-				currentTargetX = this.target.x;
-				currentTargetY = this.target.y;
-			}
-		}
-		else {
-			if ((this.followUnit != null) && (this.path.size() == 1)) {
-				currentTargetX = this.followUnit.getX();
-				currentTargetY = this.followUnit.getY();
-			}
-			else {
-				final Point2D.Float nextPathElement = this.path.get(0);
-				currentTargetX = nextPathElement.x;
-				currentTargetY = nextPathElement.y;
-			}
-		}
-
-		float deltaX = currentTargetX - prevX;
-		float deltaY = currentTargetY - prevY;
-		double goalAngleRad = Math.atan2(deltaY, deltaX);
-		float goalAngle = (float) Math.toDegrees(goalAngleRad);
-		if (goalAngle < 0) {
-			goalAngle += 360;
-		}
-		float facing = this.unit.getFacing();
-		float delta = goalAngle - facing;
-		final float propulsionWindow = this.unit.getPropWindow();
-		final float turnRate = this.unit.getTurnRate();
-		final int speed = this.unit.getSpeed();
-
-		if (delta < -180) {
-			delta = 360 + delta;
-		}
-		if (delta > 180) {
-			delta = -360 + delta;
-		}
-		float absDelta = Math.abs(delta);
-
-		if ((absDelta <= 1.0) && (absDelta != 0)) {
-			this.unit.setFacing(goalAngle);
-		}
-		else {
-			float angleToAdd = Math.signum(delta) * (float) Math.toDegrees(turnRate);
-			if (absDelta < Math.abs(angleToAdd)) {
-				angleToAdd = delta;
-			}
-			facing += angleToAdd;
-			this.unit.setFacing(facing);
-		}
-		final boolean blockedByGiveUpUntilTickDelay = simulation.getGameTurnTick() < this.giveUpUntilTurnTick;
+		final float prevX = this.unit.getX();final CBehaviorMoveUpdatePart1 _s45h = new CBehaviorMoveUpdatePart1(this, simulation, prevX);
+_s45h.run();
+float currentTargetX = _s45h.currentTargetX;float currentTargetY = _s45h.currentTargetY;
+double goalAngleRad = _s45h.goalAngleRad;MovementType movementType = _s45h.movementType;CWorldCollision worldCollision = _s45h.worldCollision;PathingGrid pathingGrid = _s45h.pathingGrid;float propulsionWindow = _s45h.propulsionWindow;float startFloatingX = _s45h.startFloatingX;float absDelta = _s45h.absDelta;float deltaY = _s45h.deltaY;float delta = _s45h.delta;float prevY = _s45h.prevY;float startFloatingY = _s45h.startFloatingY;float goalAngle = _s45h.goalAngle;float facing = _s45h.facing;boolean blockedByGiveUpUntilTickDelay = _s45h.blockedByGiveUpUntilTickDelay;float collisionSize = _s45h.collisionSize;int speed = _s45h.speed;float deltaX = _s45h.deltaX;
 		if (!blockedByGiveUpUntilTickDelay && (this.path != null) && !this.pathfindingActive
 				&& (absDelta < propulsionWindow)) {
 			final float speedTick = speed * WarsmashConstants.SIMULATION_STEP_TIME;

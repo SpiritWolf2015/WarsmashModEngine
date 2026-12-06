@@ -104,7 +104,7 @@ public class AbilityDataUI {
 	private static final String UPGRADE_UBER_TIP = "Ubertip"; // replaced from 'gub1'
 	private static final String UPGRADE_HOTKEY = "Hotkey"; // replaced from 'ghk1'
 
-	private final Map<War3ID, AbilityUI> rawcodeToUI = new HashMap<>();
+	 final Map<War3ID, AbilityUI> rawcodeToUI = new HashMap<>();
 	private final Map<War3ID, BuffUI> rawcodeToBuffUI = new HashMap<>();
 	private final Map<War3ID, UnitIconUI> rawcodeToUnitUI = new HashMap<>();
 	private final Map<War3ID, ItemUI> rawcodeToItemUI = new HashMap<>();
@@ -127,7 +127,7 @@ public class AbilityDataUI {
 	private final IconUI rallyUI;
 	private final IconUI selectSkillUI;
 	private final IconUI neutralInteractUI;
-	private final String disabledPrefix;
+	 final String disabledPrefix;
 	private final Map<COrderButton, OrderButtonUI> buttonToRenderPeer = new HashMap<>();
 
 	public AbilityDataUI(final Warcraft3MapRuntimeObjectData allObjectData, final GameUI gameUI,
@@ -139,125 +139,7 @@ public class AbilityDataUI {
 		final ObjectData upgradeData = allObjectData.getUpgrades();
 		this.disabledPrefix = gameUI.getSkinField("CommandButtonDisabledArtPath");
 		for (final String alias : abilityData.keySet()) {
-			final GameObject abilityTypeData = abilityData.get(alias);
-			final String iconResearchPath = gameUI.trySkinField(abilityTypeData.getFieldAsString(ICON_RESEARCH, 0));
-			final String iconNormalPath = gameUI.trySkinField(abilityTypeData.getFieldAsString(ICON_NORMAL, 0));
-			final String iconTurnOffPath = gameUI.trySkinField(abilityTypeData.getFieldAsString(ICON_TURN_OFF, 0));
-			final char iconHotkey = getHotkey(abilityTypeData, ABILITY_HOTKEY_NORMAL);
-			final char iconTurnOffHotkey = getHotkey(abilityTypeData, ABILITY_HOTKEY_TURNOFF);
-			final String iconResearchTip = abilityTypeData.getFieldAsString(ABILITY_RESEARCH_TIP, 0);
-			final String iconResearchUberTip = parseUbertip(allObjectData,
-					abilityTypeData.getFieldAsString(ABILITY_RESEARCH_UBER_TIP, 0));
-			final char iconResearchHotkey = getHotkey(abilityTypeData, ABILITY_HOTKEY_LEARN);
-			final int iconResearchX = abilityTypeData.getFieldAsInteger(ICON_RESEARCH_XY, 0);
-			final int iconResearchY = abilityTypeData.getFieldAsInteger(ICON_RESEARCH_XY, 1);
-			final int iconNormalX = abilityTypeData.getFieldAsInteger(ICON_NORMAL_XY, 0);
-			final int iconNormalY = abilityTypeData.getFieldAsInteger(ICON_NORMAL_XY, 1);
-			final int iconTurnOffX = abilityTypeData.getFieldAsInteger(ICON_TURN_OFF_XY, 0);
-			final int iconTurnOffY = abilityTypeData.getFieldAsInteger(ICON_TURN_OFF_XY, 1);
-			final Texture iconResearch = gameUI.loadTexture(iconResearchPath);
-			final Texture iconResearchDisabled = gameUI.loadTexture(disable(iconResearchPath, this.disabledPrefix));
-			final Texture iconNormal = gameUI.loadTexture(iconNormalPath);
-			final Texture iconNormalDisabled = gameUI.loadTexture(disable(iconNormalPath, this.disabledPrefix));
-			final Texture iconTurnOff = gameUI.loadTexture(iconTurnOffPath);
-			final Texture iconTurnOffDisabled = gameUI.loadTexture(disable(iconTurnOffPath, this.disabledPrefix));
-
-			final List<IconUI> turnOffIconUIs = new ArrayList<>();
-			final List<IconUI> normalIconUIs = new ArrayList<>();
-			final int levels = Math.max(1, abilityTypeData.getFieldAsInteger(AbilityFields.LEVELS, 0));
-			for (int i = 0; i < levels; i++) {
-				final String iconTip = abilityTypeData.getFieldAsString(ABILITY_TIP, i);
-				final String iconUberTip = parseUbertip(allObjectData,
-						abilityTypeData.getFieldAsString(ABILITY_UBER_TIP, i));
-				final String iconTurnOffTip = abilityTypeData.getFieldAsString(ABILITY_UN_TIP, i);
-				final String iconTurnOffUberTip = parseUbertip(allObjectData,
-						abilityTypeData.getFieldAsString(ABILITY_UN_UBER_TIP, i));
-
-				normalIconUIs.add(new IconUI(iconNormal, iconNormalDisabled, iconNormalX, iconNormalY, iconTip,
-						iconUberTip, iconHotkey));
-				turnOffIconUIs.add(new IconUI(iconTurnOff, iconTurnOffDisabled, iconTurnOffX, iconTurnOffY,
-						iconTurnOffTip, iconTurnOffUberTip, iconTurnOffHotkey));
-			}
-
-			final List<EffectAttachmentUI> casterArt = new ArrayList<>();
-			final List<String> casterArtPaths = abilityTypeData.getFieldAsList(CASTER_ART);
-			final int casterAttachmentCount = abilityTypeData.getFieldAsInteger(CASTER_ART_ATTACHMENT_COUNT, 0);
-			final int casterAttachmentIndexMax = Math.min(casterAttachmentCount - 1, casterArtPaths.size() - 1);
-			final int casterIteratorCount = Math.max(casterAttachmentCount, casterArtPaths.size());
-			for (int i = 0; i < casterIteratorCount; i++) {
-				final String modelPath = casterArtPaths.isEmpty() ? ""
-						: casterArtPaths.get(Math.max(0, Math.min(i, casterAttachmentIndexMax)));
-				final String attachmentPointKey = tryGet(CASTER_ART_ATTACHMENT_POINT, i);
-				final List<String> attachmentPoints = abilityTypeData.getFieldAsList(attachmentPointKey);
-				casterArt.add(new EffectAttachmentUI(modelPath, attachmentPoints));
-			}
-			final List<EffectAttachmentUI> targetArt = new ArrayList<>();
-			final List<String> targetArtPaths = abilityTypeData.getFieldAsList(TARGET_ART);
-			final int targetAttachmentCount = abilityTypeData.getFieldAsInteger(TARGET_ART_ATTACHMENT_COUNT, 0);
-			final int targetAttachmentIndexMax = Math.min(targetAttachmentCount - 1, targetArtPaths.size() - 1);
-			final int targetIteratorCount = Math.max(targetAttachmentCount, targetArtPaths.size());
-			for (int i = 0; i < targetIteratorCount; i++) {
-				final String modelPath = targetArtPaths.get(Math.max(0, Math.min(i, targetAttachmentIndexMax)));
-				final String attachmentPointKey = tryGet(TARGET_ART_ATTACHMENT_POINT, i);
-				final List<String> attachmentPoints = abilityTypeData.getFieldAsList(attachmentPointKey);
-				targetArt.add(new EffectAttachmentUI(modelPath, attachmentPoints));
-			}
-			final List<EffectAttachmentUI> specialArt = new ArrayList<>();
-			final List<String> specialArtPaths = Arrays
-					.asList(abilityTypeData.getFieldAsString(SPECIAL_ART, 0).split(","));
-			for (int i = 0; i < specialArtPaths.size(); i++) {
-				final String modelPath = specialArtPaths.get(i);
-				final List<String> attachmentPoints = Arrays
-						.asList(abilityTypeData.getFieldAsString(SPECIAL_ART_ATTACHMENT_POINT, 0).split(","));
-				specialArt.add(new EffectAttachmentUI(modelPath, attachmentPoints));
-			}
-			final List<EffectAttachmentUI> effectArt = new ArrayList<>();
-			final List<String> effectArtPaths = Arrays
-					.asList(abilityTypeData.getFieldAsString(EFFECT_ART, 0).split(","));
-			for (int i = 0; i < effectArtPaths.size(); i++) {
-				final String modelPath = effectArtPaths.get(i);
-				// TODO so if this is used with buffs or whatever, it would break because of
-				// using ability meta on buff meta, just bad in a lot of ways
-				final String effectAttach = abilityTypeData.readSLKTag("Effectattach");
-				final List<String> attachmentPoints = ((effectAttach == null) || effectAttach.isEmpty())
-						? Collections.emptyList()
-						: Arrays.asList(effectAttach);
-				effectArt.add(new EffectAttachmentUI(modelPath, attachmentPoints));
-			}
-			final List<EffectAttachmentUI> areaEffectArt = new ArrayList<>();
-			final List<String> areaEffectArtPaths = Arrays
-					.asList(abilityTypeData.getFieldAsString(AREA_EFFECT_ART, 0).split(","));
-			for (final String areaEffectArtPath : areaEffectArtPaths) {
-				areaEffectArt.add(new EffectAttachmentUI(areaEffectArtPath, Collections.emptyList()));
-			}
-			final List<EffectAttachmentUIMissile> missileArt = new ArrayList<>();
-			final List<String> missileArtPaths = Arrays
-					.asList(abilityTypeData.getFieldAsString(MISSILE_ART, 0).split(","));
-
-			final float missileArc = abilityTypeData.getFieldAsFloat(MISSILE_ARC, 0);
-			for (final String missileArtPath : missileArtPaths) {
-				missileArt.add(new EffectAttachmentUIMissile(missileArtPath, Collections.emptyList(), missileArc));
-			}
-
-			final List<String> LightningEffectList = Arrays
-					.asList(abilityTypeData.getFieldAsString(LIGHTNING_EFFECTS, 0).split(","));
-			final List<War3ID> LightningEffects = new ArrayList<>();
-
-			for (final String lightning : LightningEffectList) {
-				if ((lightning != null) && !lightning.isBlank()) {
-					LightningEffects.add(War3ID.fromString(lightning));
-				}
-			}
-
-			final String effectSound = abilityTypeData.getFieldAsString(ABILITY_EFFECT_SOUND, 0);
-			final String effectSoundLooped = abilityTypeData.getFieldAsString(ABILITY_EFFECT_SOUND_LOOPED, 0);
-
-			this.rawcodeToUI.put(War3ID.fromString(alias),
-					new AbilityUI(
-							new IconUI(iconResearch, iconResearchDisabled, iconResearchX, iconResearchY,
-									iconResearchTip, iconResearchUberTip, iconResearchHotkey),
-							normalIconUIs, turnOffIconUIs, casterArt, targetArt, specialArt, effectArt, areaEffectArt,
-							missileArt, LightningEffects, effectSound, effectSoundLooped));
+			final GameObject abilityTypeData = abilityData.get(alias);new AbilityDataUIAbilityDataUIPart1(this, ICON_TURN_OFF, ICON_RESEARCH, gameUI, abilityTypeData, ICON_NORMAL).run();
 		}
 		for (final String alias : buffData.keySet()) {
 			// TODO pretty sure that in WC3 the buffs and abilities are stored in the same
@@ -393,7 +275,7 @@ public class AbilityDataUI {
 		this.neutralInteractUI = getUI(War3ID.fromString("Anei")).getOnIconUI(0);
 	}
 
-	private static String parseUbertip(final Warcraft3MapRuntimeObjectData allObjectData, final String originalText) {
+	 static String parseUbertip(final Warcraft3MapRuntimeObjectData allObjectData, final String originalText) {
 		String tooltipText = originalText;
 		int openBracketIndex = tooltipText.indexOf('<');
 		int closeBracketIndex = tooltipText.indexOf('>');
@@ -437,17 +319,17 @@ public class AbilityDataUI {
 		return tooltipText;
 	}
 
-	private char getHotkey(final GameObject abilityTypeData, final String abilityHotkeyNormal) {
+	 char getHotkey(final GameObject abilityTypeData, final String abilityHotkeyNormal) {
 		return getHotkey(abilityTypeData, abilityHotkeyNormal, 0);
 	}
 
-	private char getHotkey(final GameObject abilityTypeData, final String abilityHotkeyNormal, final int index) {
+	 char getHotkey(final GameObject abilityTypeData, final String abilityHotkeyNormal, final int index) {
 		final String iconHotkeyString = abilityTypeData.getFieldAsString(abilityHotkeyNormal, index);
 		final char itemHotkey = getHotkeyChar(iconHotkeyString);
 		return itemHotkey;
 	}
 
-	private IconUI createBuiltInIconUI(final GameUI gameUI, final String key, final String disabledPrefix) {
+	 IconUI createBuiltInIconUI(final GameUI gameUI, final String key, final String disabledPrefix) {
 		final Element builtInAbility = gameUI.getSkinData().get(key);
 		final String iconPath = gameUI.trySkinField(builtInAbility.getField("Art"));
 		final Texture icon = gameUI.loadTexture(iconPath);
@@ -627,7 +509,7 @@ public class AbilityDataUI {
 		return this.disabledPrefix;
 	}
 
-	private String tryGet(final String[] ids, final int index) {
+	 String tryGet(final String[] ids, final int index) {
 		if ((index >= 0) && (index < ids.length)) {
 			return ids[index];
 		}

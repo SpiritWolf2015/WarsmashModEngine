@@ -23,15 +23,15 @@ public class CPathfindingProcessor {
 	private static final Logger LOGGER = LogManager.getLogger(CPathfindingProcessor.class);
 
 	private static final Rectangle tempRect = new Rectangle();
-	private final PathingGrid pathingGrid;
+	 final PathingGrid pathingGrid;
 	private final CWorldCollision worldCollision;
 	private final LinkedList<PathfindingJob> moveQueue = new LinkedList<>();
 	// things with modified state per current job:
-	private final Node[][] nodes;
-	private final Node[][] cornerNodes;
-	private final Node[] goalSet = new Node[4];
-	private int goals = 0;
-	private int pathfindJobId = 0;
+	 final Node[][] nodes;
+	 final Node[][] cornerNodes;
+	 final Node[] goalSet = new Node[4];
+	 int goals = 0;
+	 int pathfindJobId = 0;
 	private int totalIterations = 0;
 	private int totalJobLoops = 0;
 	private final int pathingGridCellCount;
@@ -177,43 +177,9 @@ public class CPathfindingProcessor {
 					this.moveQueue.poll();
 					continue JobsLoop;
 				}
-				tempRect.set(0, 0, job.collisionSize * 2, job.collisionSize * 2);
-				if (isCollisionSizeBetterSuitedForCorners(job.collisionSize)) {
-					job.searchGraph = this.cornerNodes;
-					job.gridMapping = GridMapping.CORNERS;
-					LOGGER.info("using corners");
-				}
-				else {
-					job.searchGraph = this.nodes;
-					job.gridMapping = GridMapping.CELLS;
-					LOGGER.info("using cells");
-				}
-				final int goalCellY = job.gridMapping.getY(this.pathingGrid, job.goalY);
-				final int goalCellX = job.gridMapping.getX(this.pathingGrid, job.goalX);
-				final Node mostLikelyGoal = job.searchGraph[goalCellY][goalCellX];
-				mostLikelyGoal.touch(this.pathfindJobId);
-				final double bestGoalDistance = mostLikelyGoal.point.distance(job.goalX, job.goalY);
-				Arrays.fill(this.goalSet, null);
-				this.goals = 0;
-				for (int i = goalCellX - 1; i <= (goalCellX + 1); i++) {
-					for (int j = goalCellY - 1; j <= (goalCellY + 1); j++) {
-						if ((j >= 0) && (j <= job.searchGraph.length)) {
-							if ((i >= 0) && (i < job.searchGraph[j].length)) {
-								final Node possibleGoal = job.searchGraph[j][i];
-								possibleGoal.touch(this.pathfindJobId);
-								if (possibleGoal.point.distance(job.goalX, job.goalY) <= bestGoalDistance) {
-									this.goalSet[this.goals++] = possibleGoal;
-								}
-							}
-						}
-					}
-				}
-				final int startGridY = job.gridMapping.getY(this.pathingGrid, job.startY);
-				final int startGridX = job.gridMapping.getX(this.pathingGrid, job.startX);
-				job.openSet = new PriorityQueue<>(new CPathfindingProcessorAnon901(CPathfindingProcessor.this));
-
-				job.start = job.searchGraph[startGridY][startGridX];
-				job.start.touch(this.pathfindJobId);
+				tempRect.set(0, 0, job.collisionSize * 2, job.collisionSize * 2);final CPathfindingProcessorUpdatePart1 _s45h = new CPathfindingProcessorUpdatePart1(this, LOGGER, job);
+_s45h.run();
+int startGridY = _s45h.startGridY;int startGridX = _s45h.startGridX;
 				if (job.startX > job.start.point.x) {
 					job.startGridMinX = startGridX;
 					job.startGridMaxX = startGridX + 1;

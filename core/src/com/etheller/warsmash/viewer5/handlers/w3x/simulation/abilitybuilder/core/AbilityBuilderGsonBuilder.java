@@ -69,14 +69,14 @@ import com.google.gson.typeadapters.RuntimeTypeAdapterFactory;
 @SuppressWarnings({ "unchecked", "rawtypes" })
 public abstract class AbilityBuilderGsonBuilder {
 
-	private static void registerAbilityCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerAbilityCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory.registerSubtype(ABCallbackGetStoredAbilityByKey.class, "getStoredAbilityByKey")
 				.registerSubtype(ABCallbackGetPartnerAbility.class, "getPartnerAbility")
 				.registerSubtype(ABCallbackGetReactionAbility.class, "getReactionAbility")
 				.registerSubtype(ABCallbackGetLastCreatedAbility.class, "getLastCreatedAbility");
 	}
 
-	private static void registerAbilityEffectReactionListenerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerAbilityEffectReactionListenerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory
 				.registerSubtype(ABCallbackGetLastCreatedAbilityEffectReactionListener.class,
 						"getLastCreatedAbilityEffectReactionListener")
@@ -84,7 +84,7 @@ public abstract class AbilityBuilderGsonBuilder {
 						"getStoredAbilityEffectReactionListenerByKey");
 	}
 	
-	private static void registerAbilityProjReactionListenerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerAbilityProjReactionListenerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory
 				.registerSubtype(ABCallbackGetLastCreatedAbilityProjReactionListener.class,
 						"getLastCreatedAbilityProjReactionListener")
@@ -92,7 +92,7 @@ public abstract class AbilityBuilderGsonBuilder {
 						"getStoredAbilityProjReactionListenerByKey");
 	}
 
-	private static void registerAttackProjReactionListenerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerAttackProjReactionListenerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory
 				.registerSubtype(ABCallbackGetLastCreatedAttackProjReactionListener.class,
 						"getLastCreatedAttackProjReactionListener")
@@ -100,7 +100,7 @@ public abstract class AbilityBuilderGsonBuilder {
 						"getStoredAttackProjReactionListenerByKey");
 	}
 
-	private static void registerAttackPostDamageListenerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerAttackPostDamageListenerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory
 				.registerSubtype(ABCallbackGetLastCreatedAttackPostDamageListener.class,
 						"getLastCreatedAttackPostDamageListener")
@@ -108,7 +108,7 @@ public abstract class AbilityBuilderGsonBuilder {
 						"getStoredAttackPostDamageListenerByKey");
 	}
 
-	private static void registerAttackPreDamageListenerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerAttackPreDamageListenerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory
 				.registerSubtype(ABCallbackGetLastCreatedAttackPreDamageListener.class,
 						"getLastCreatedAttackPreDamageListener")
@@ -116,7 +116,7 @@ public abstract class AbilityBuilderGsonBuilder {
 						"getStoredAttackPreDamageListenerByKey");
 	}
 
-	private static void registerBehaviorChangeListenerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerBehaviorChangeListenerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory
 				.registerSubtype(ABCallbackGetLastCreatedBehaviorChangeListener.class,
 						"getLastCreatedBehaviorChangeListener")
@@ -124,7 +124,7 @@ public abstract class AbilityBuilderGsonBuilder {
 						"getStoredBehaviorChangeListenerByKey");
 	}
 
-	private static void registerBooleanCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerBooleanCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory.registerSubtype(ABCallbackRawBoolean.class, "rawBoolean")
 				.registerSubtype(ABCallbackGetStoredBooleanByKey.class, "getStoredBooleanByKey")
 				.registerSubtype(ABCallbackGetAbilityDataAsBoolean.class, "getAbilityDataAsBoolean")
@@ -139,19 +139,19 @@ public abstract class AbilityBuilderGsonBuilder {
 				;
 	}
 
-	private static void registerBuffCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerBuffCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory.registerSubtype(ABCallbackGetStoredBuffByKey.class, "getStoredBuffByKey")
 				.registerSubtype(ABCallbackGetLastCreatedBuff.class, "getLastCreatedBuff");
 	}
 
-	private static void registerDamageTakenListenerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerDamageTakenListenerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory
 				.registerSubtype(ABCallbackGetLastCreatedDamageTakenListener.class, "getLastCreatedDamageTakenListener")
 				.registerSubtype(ABCallbackGetStoredDamageTakenListenerByKey.class,
 						"getStoredDamageTakenListenerByKey");
 	}
 
-	private static void registerDamageTakenModificationListenerCallbacks(
+	 static void registerDamageTakenModificationListenerCallbacks(
 			RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory
 				.registerSubtype(ABCallbackGetLastCreatedDamageTakenModificationListener.class,
@@ -160,31 +160,31 @@ public abstract class AbilityBuilderGsonBuilder {
 						"getStoredDamageTakenModificationListenerByKey");
 	}
 
-	private static void registerDeathReplacementEffectCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerDeathReplacementEffectCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory
 				.registerSubtype(ABCallbackGetLastCreatedDeathReplacement.class, "getLastCreatedDeathReplacement")
 				.registerSubtype(ABCallbackGetStoredDeathReplacementByKey.class, "getStoredDeathReplacementByKey");
 	}
 
-	private static void registerDestructableCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerDestructableCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory
 				.registerSubtype(ABCallbackGetEnumDestructable.class, "getEnumDestructable")
 				.registerSubtype(ABCallbackGetProjectileHitDestructable.class, "getProjectileHitDestructable");
 	}
 
-	private static void registerDestructableBuffCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerDestructableBuffCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory
 				.registerSubtype(ABCallbackGetLastCreatedDestructableBuff.class, "getLastCreatedDestructableBuff")
 				.registerSubtype(ABCallbackGetStoredDestructableBuffByKey.class, "getStoredDestructableBuffByKey");
 	}
 
-	private static void registerEvasionListenerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerEvasionListenerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory
 				.registerSubtype(ABCallbackGetLastCreatedEvasionListener.class, "getLastCreatedEvasionListener")
 				.registerSubtype(ABCallbackGetStoredEvasionListenerByKey.class, "getStoredEvasionListenerByKey");
 	}
 
-	private static void registerFinalDamageTakenModificationListenerCallbacks(
+	 static void registerFinalDamageTakenModificationListenerCallbacks(
 			RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory
 				.registerSubtype(ABCallbackGetLastCreatedFinalDamageTakenModificationListener.class,
@@ -193,7 +193,7 @@ public abstract class AbilityBuilderGsonBuilder {
 						"getStoredFinalDamageTakenModificationListenerByKey");
 	}
 
-	private static void registerFloatCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerFloatCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory.registerSubtype(ABCallbackGetAbilityArea.class, "getAbilityArea")
 				.registerSubtype(ABCallbackGetAbilityDuration.class, "getAbilityDuration")
 				.registerSubtype(ABCallbackGetAbilityCastTime.class, "getAbilityCastTime")
@@ -235,7 +235,7 @@ public abstract class AbilityBuilderGsonBuilder {
 				;
 	}
 
-	private static void registerGenericFloatCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerGenericFloatCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory.registerSubtype(ABCallbackAddFloat.class, "f+")
 				.registerSubtype(ABCallbackSubtractFloat.class, "f-")
 				.registerSubtype(ABCallbackMultiplyFloat.class, "f*")
@@ -246,7 +246,7 @@ public abstract class AbilityBuilderGsonBuilder {
 				.registerSubtype(ABCallbackFloorFloat.class, "floor");
 	}
 
-	private static void registerSpecialFloatCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerSpecialFloatCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory.registerSubtype(ABCallbackAddFloat.class, "f+")
 				.registerSubtype(ABCallbackSubtractFloat.class, "f-").registerSubtype(ABCallbackMultiplyFloat.class, "f*")
 				.registerSubtype(ABCallbackDivideFloat.class, "f/")
@@ -255,12 +255,12 @@ public abstract class AbilityBuilderGsonBuilder {
 				.registerSubtype(ABCallbackFloorFloat.class, "floor");
 	}
 
-	private static void registerFxCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerFxCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory.registerSubtype(ABCallbackGetLastCreatedSpellEffect.class, "getLastCreatedSpellEffect")
 				.registerSubtype(ABCallbackGetStoredFXByKey.class, "getStoredFXByKey");
 	}
 
-	private static void registerIdCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerIdCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory.registerSubtype(ABCallbackGetStoredIDByKey.class, "getStoredIDByKey")
 				.registerSubtype(ABCallbackGetAbilityDataAsID.class, "getAbilityDataAsID")
 				.registerSubtype(ABCallbackGetAbilityUnitId.class, "getAbilityUnitId")
@@ -277,7 +277,7 @@ public abstract class AbilityBuilderGsonBuilder {
 				.registerSubtype(ABCallbackNullIfFalse.class, "nullIfFalse");
 	}
 
-	private static void registerIntegerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerIntegerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory.registerSubtype(ABCallbackRawInteger.class, "rawInteger")
 				.registerSubtype(ABCallbackGetStoredIntegerByKey.class, "getStoredIntegerByKey")
 				.registerSubtype(ABCallbackIterator.class, "iterator")
@@ -318,12 +318,12 @@ public abstract class AbilityBuilderGsonBuilder {
 				.registerSubtype(ABCallbackDetectionDropdownConversion.class, "detectionDropdownConversion");
 	}
 
-	private static void registerLightningCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerLightningCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory.registerSubtype(ABCallbackGetLastCreatedLightningEffect.class, "getLastCreatedLightningEffect")
 				.registerSubtype(ABCallbackGetStoredLightningByKey.class, "getStoredLightningByKey");
 	}
 
-	private static void registerLocationCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerLocationCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory.registerSubtype(ABCallbackCreateLocationFromXY.class, "createLocationFromXY")
 		.registerSubtype(ABCallbackCreateLocationFromOffset.class, "createLocationFromOffset")
 				.registerSubtype(ABCallbackGetStoredLocationByKey.class, "getStoredLocationByKey")
@@ -333,7 +333,7 @@ public abstract class AbilityBuilderGsonBuilder {
 				.registerSubtype(ABCallbackGetUnitLocation.class, "getUnitLocation");
 	}
 
-	private static void registerLongCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerLongCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory.registerSubtype(ABCallbackRawLong.class, "rawLong")
 				.registerSubtype(ABCallbackGetStoredLongByKey.class, "getStoredLongByKey")
 				
@@ -350,18 +350,18 @@ public abstract class AbilityBuilderGsonBuilder {
 				.registerSubtype(ABCallbackCreateDetectedData.class, "createDetectedData");
 	}
 
-	private static void registerOrderIdCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerOrderIdCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory.registerSubtype(ABCallbackRawID.class, "rawId")
 				.registerSubtype(ABCallbackIdString.class, "idString");
 	}
 
-	private static void registerPlayerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerPlayerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory.registerSubtype(ABCallbackGetPlayerById.class, "getPlayerById")
 				.registerSubtype(ABCallbackGetStoredPlayerByKey.class, "getStoredPlayerByKey")
 				.registerSubtype(ABCallbackGetOwnerOfUnit.class, "getOwnerOfUnit");
 	}
 
-	private static void registerProjectileCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerProjectileCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory.registerSubtype(ABCallbackGetLastCreatedProjectile.class, "getLastCreatedProjectile")
 				.registerSubtype(ABCallbackGetStoredProjectileByKey.class, "getStoredProjectileByKey")
 				.registerSubtype(ABCallbackGetThisProjectile.class, "getThisProjectile")
@@ -373,21 +373,21 @@ public abstract class AbilityBuilderGsonBuilder {
 				;
 	}
 
-	private static void registerStatBuffCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerStatBuffCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory
 				.registerSubtype(ABCallbackGetLastCreatedNonStackingStatBuff.class, "getLastCreatedNonStackingStatBuff")
 				.registerSubtype(ABCallbackGetStoredNonStackingStatBuffByKey.class,
 						"getStoredNonStackingStatBuffByKey");
 	}
 
-	private static void registerStateModBuffCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerStateModBuffCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory
 				.registerSubtype(ABCallbackGetLastCreatedStateModBuff.class, "getLastCreatedStateModBuff")
 				.registerSubtype(ABCallbackGetStoredStateModBuffByKey.class,
 						"getStoredStateModBuffByKey");
 	}
 
-	private static void registerStringCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerStringCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory.registerSubtype(ABCallbackRawString.class, "rawString")
 				.registerSubtype(ABCallbackGetAbilityDataAsString.class, "getAbilityDataAsString")
 				.registerSubtype(ABCallbackCatStrings.class, "catStrings")
@@ -405,26 +405,26 @@ public abstract class AbilityBuilderGsonBuilder {
 				;
 	}
 
-	private static void registerTargetCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerTargetCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory
 				.registerSubtype(ABCallbackGetAbilityTarget.class, "getAbilityTarget")
 				.registerSubtype(ABCallbackGetNewBehaviorTarget.class, "getNewBehaviorTarget")
 				.registerSubtype(ABCallbackGetStoredTargetByKey.class, "getStoredTargetByKey");
 	}
 
-	private static void registerTimeOfDayEventCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerTimeOfDayEventCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory.registerSubtype(ABCallbackGetLastCreatedTimeOfDayEvent.class, "getLastCreatedTimeOfDayEvent")
 				.registerSubtype(ABCallbackGetStoredTimeOfDayEventByKey.class, "getStoredTimeOfDayEventByKey");
 	}
 
-	private static void registerTimerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerTimerCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory.registerSubtype(ABCallbackGetLastCreatedTimer.class, "getLastCreatedTimer")
 				.registerSubtype(ABCallbackGetLastStartedTimer.class, "getLastStartedTimer")
 				.registerSubtype(ABCallbackGetFiringTimer.class, "getFiringTimer")
 				.registerSubtype(ABCallbackGetStoredTimerByKey.class, "getStoredTimerByKey");
 	}
 
-	private static void registerUnitCallbacks(RuntimeTypeAdapterFactory unitCallbackTypeFactory) {
+	 static void registerUnitCallbacks(RuntimeTypeAdapterFactory unitCallbackTypeFactory) {
 		unitCallbackTypeFactory.registerSubtype(ABCallbackGetCastingUnit.class, "getCastingUnit")
 				.registerSubtype(ABCallbackGetBuffCastingUnit.class, "getBuffCastingUnit")
 				.registerSubtype(ABCallbackGetBuffedUnit.class, "getBuffedUnit")
@@ -451,24 +451,24 @@ public abstract class AbilityBuilderGsonBuilder {
 				.registerSubtype(ABCallbackGetNearestCorpseInRangeOfUnit.class, "getNearestCorpseInRangeOfUnit");
 	}
 
-	private static void registerUnitGroupCallbacks(RuntimeTypeAdapterFactory unitGroupCallbackTypeFactory) {
+	 static void registerUnitGroupCallbacks(RuntimeTypeAdapterFactory unitGroupCallbackTypeFactory) {
 		unitGroupCallbackTypeFactory.registerSubtype(ABCallbackGetUnitGroupByName.class, "getUnitGroupByName")
 				.registerSubtype(ABCallbackGetLastCreatedUnitGroup.class, "getLastCreatedUnitGroup");
 	}
 
-	private static void registerUnitQueueCallbacks(RuntimeTypeAdapterFactory unitGroupCallbackTypeFactory) {
+	 static void registerUnitQueueCallbacks(RuntimeTypeAdapterFactory unitGroupCallbackTypeFactory) {
 		unitGroupCallbackTypeFactory.registerSubtype(ABCallbackGetUnitQueueByName.class, "getUnitQueueByName")
 				.registerSubtype(ABCallbackGetLastCreatedUnitQueue.class, "getLastCreatedUnitQueue");
 	}
 
-	private static void registerVisionModifierCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerVisionModifierCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory
 				.registerSubtype(ABCallbackGetStoredVisionModifierByKey.class, "getStoredVisionModifierByKey")
 				.registerSubtype(ABCallbackGetLastCreatedVisionModifier.class, "getLastCreatedVisionModifier")
 						;
 	}
 
-	private static void registerWidgetCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
+	 static void registerWidgetCallbacks(RuntimeTypeAdapterFactory callbackTypeFactory) {
 		callbackTypeFactory
 				.registerSubtype(ABCallbackGetProjectileHitWidget.class, "getProjectileHitWidget")
 				.registerSubtype(ABCallbackUnitToWidget.class, "unitToWidget")
@@ -549,7 +549,7 @@ public abstract class AbilityBuilderGsonBuilder {
 				;
 	}
 
-	private static void registerActions(RuntimeTypeAdapterFactory<ABAction> factory) {
+	 static void registerActions(RuntimeTypeAdapterFactory<ABAction> factory) {
 		factory.registerSubtype(ABActionIf.class, "if")
 				.registerSubtype(ABActionWhile.class, "while")
 				.registerSubtype(ABActionFor.class, "for")
@@ -792,222 +792,9 @@ public abstract class AbilityBuilderGsonBuilder {
 		GsonBuilder gsonBuilder = new GsonBuilder();
 
 		final RuntimeTypeAdapterFactory<ABAction> actionTypeFactory = RuntimeTypeAdapterFactory.of(ABAction.class,
-				"type");
-		registerActions(actionTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(actionTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABCallback> callbackTypeFactory = RuntimeTypeAdapterFactory.of(ABCallback.class,
-				"type");
-		registerAbilityCallbacks(callbackTypeFactory);
-		registerAbilityEffectReactionListenerCallbacks(callbackTypeFactory);
-		registerAbilityProjReactionListenerCallbacks(callbackTypeFactory);
-		registerAttackProjReactionListenerCallbacks(callbackTypeFactory);
-		registerAttackPostDamageListenerCallbacks(callbackTypeFactory);
-		registerAttackPreDamageListenerCallbacks(callbackTypeFactory);
-		registerBehaviorChangeListenerCallbacks(callbackTypeFactory);
-		registerBooleanCallbacks(callbackTypeFactory);
-		registerBuffCallbacks(callbackTypeFactory);
-		registerDamageTakenListenerCallbacks(callbackTypeFactory);
-		registerDamageTakenModificationListenerCallbacks(callbackTypeFactory);
-		registerDeathReplacementEffectCallbacks(callbackTypeFactory);
-		registerDestructableCallbacks(callbackTypeFactory);
-		registerDestructableBuffCallbacks(callbackTypeFactory);
-		registerEvasionListenerCallbacks(callbackTypeFactory);
-		registerFinalDamageTakenModificationListenerCallbacks(callbackTypeFactory);
-		registerFloatCallbacks(callbackTypeFactory);
-		registerGenericFloatCallbacks(callbackTypeFactory);
-		registerFxCallbacks(callbackTypeFactory);
-		registerIdCallbacks(callbackTypeFactory);
-		registerIntegerCallbacks(callbackTypeFactory);
-		registerLightningCallbacks(callbackTypeFactory);
-		registerLocationCallbacks(callbackTypeFactory);
-		registerLongCallbacks(callbackTypeFactory);
-		registerOrderIdCallbacks(callbackTypeFactory);
-		registerPlayerCallbacks(callbackTypeFactory);
-		registerProjectileCallbacks(callbackTypeFactory);
-		registerStatBuffCallbacks(callbackTypeFactory);
-		registerStateModBuffCallbacks(callbackTypeFactory);
-		registerStringCallbacks(callbackTypeFactory);
-		registerTargetCallbacks(callbackTypeFactory);
-		registerTimeOfDayEventCallbacks(callbackTypeFactory);
-		registerTimerCallbacks(callbackTypeFactory);
-		registerUnitCallbacks(callbackTypeFactory);
-		registerUnitGroupCallbacks(callbackTypeFactory);
-		registerUnitQueueCallbacks(callbackTypeFactory);
-		registerVisionModifierCallbacks(callbackTypeFactory);
-		registerWidgetCallbacks(callbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(callbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABAbilityCallback> abilityCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABAbilityCallback.class, "type");
-		registerAbilityCallbacks(abilityCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(abilityCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABAbilityEffectReactionListenerCallback> abilityEffectReactionListenerCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABAbilityEffectReactionListenerCallback.class, "type");
-		registerAbilityEffectReactionListenerCallbacks(abilityEffectReactionListenerCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(abilityEffectReactionListenerCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABAbilityProjReactionListenerCallback> abilityProjReactionListenerCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABAbilityProjReactionListenerCallback.class, "type");
-		registerAbilityProjReactionListenerCallbacks(abilityProjReactionListenerCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(abilityProjReactionListenerCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABAttackProjReactionListenerCallback> attackProjReactionListenerCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABAttackProjReactionListenerCallback.class, "type");
-		registerAttackProjReactionListenerCallbacks(attackProjReactionListenerCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(attackProjReactionListenerCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABAttackPostDamageListenerCallback> attackPostDamageListenerCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABAttackPostDamageListenerCallback.class, "type");
-		registerAttackPostDamageListenerCallbacks(attackPostDamageListenerCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(attackPostDamageListenerCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABAttackPreDamageListenerCallback> attackPreDamageListenerCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABAttackPreDamageListenerCallback.class, "type");
-		registerAttackPreDamageListenerCallbacks(attackPreDamageListenerCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(attackPreDamageListenerCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABBehaviorChangeListenerCallback> behaviorChangeListenerCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABBehaviorChangeListenerCallback.class, "type");
-		registerBehaviorChangeListenerCallbacks(behaviorChangeListenerCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(behaviorChangeListenerCallbackTypeFactory);
-		
-		final RuntimeTypeAdapterFactory<ABBooleanCallback> booleanCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABBooleanCallback.class, "type");
-		registerBooleanCallbacks(booleanCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(booleanCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABBuffCallback> buffCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABBuffCallback.class, "type");
-		registerBuffCallbacks(buffCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(buffCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABDamageTakenListenerCallback> damageTakenListenerCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABDamageTakenListenerCallback.class, "type");
-		registerDamageTakenListenerCallbacks(damageTakenListenerCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(damageTakenListenerCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABDamageTakenModificationListenerCallback> damageTakenModificationListenerCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABDamageTakenModificationListenerCallback.class, "type");
-		registerDamageTakenModificationListenerCallbacks(damageTakenModificationListenerCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(damageTakenModificationListenerCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABDeathReplacementCallback> deathReplacementEffectCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABDeathReplacementCallback.class, "type");
-		registerDeathReplacementEffectCallbacks(deathReplacementEffectCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(deathReplacementEffectCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABDestructableCallback> destructableCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABDestructableCallback.class, "type");
-		registerDestructableCallbacks(destructableCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(destructableCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABDestructableBuffCallback> destructableBuffCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABDestructableBuffCallback.class, "type");
-		registerDestructableBuffCallbacks(destructableBuffCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(destructableBuffCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABEvasionListenerCallback> evasionListenerCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABEvasionListenerCallback.class, "type");
-		registerEvasionListenerCallbacks(evasionListenerCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(evasionListenerCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABFinalDamageTakenModificationListenerCallback> finalDamageTakenModificationListenerCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABFinalDamageTakenModificationListenerCallback.class, "type");
-		registerFinalDamageTakenModificationListenerCallbacks(finalDamageTakenModificationListenerCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(finalDamageTakenModificationListenerCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABFloatCallback> floatCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABFloatCallback.class, "type");
-		registerFloatCallbacks(floatCallbackTypeFactory);
-		registerSpecialFloatCallbacks(floatCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(floatCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABFXCallback> fxCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABFXCallback.class, "type");
-		registerFxCallbacks(fxCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(fxCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABIDCallback> idCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABIDCallback.class, "type");
-		registerIdCallbacks(idCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(idCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABIntegerCallback> integerCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABIntegerCallback.class, "type");
-		registerIntegerCallbacks(integerCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(integerCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABLightningCallback> lightningCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABLightningCallback.class, "type");
-		registerLightningCallbacks(lightningCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(lightningCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABLocationCallback> locationCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABLocationCallback.class, "type");
-		registerLocationCallbacks(locationCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(locationCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABLongCallback> longCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABLongCallback.class, "type");
-		registerLongCallbacks(longCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(longCallbackTypeFactory);
-		
-		final RuntimeTypeAdapterFactory<ABOrderIdCallback> orderIdCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABOrderIdCallback.class, "type");
-		registerOrderIdCallbacks(orderIdCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(orderIdCallbackTypeFactory);
-
-
-		final RuntimeTypeAdapterFactory<ABPlayerCallback> playerCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABPlayerCallback.class, "type");
-		registerPlayerCallbacks(playerCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(playerCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABProjectileCallback> projectileCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABProjectileCallback.class, "type");
-		registerProjectileCallbacks(projectileCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(projectileCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABNonStackingStatBuffCallback> statBuffCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABNonStackingStatBuffCallback.class, "type");
-		registerStatBuffCallbacks(statBuffCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(statBuffCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABStateModBuffCallback> stateModBuffCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABStateModBuffCallback.class, "type");
-		registerStateModBuffCallbacks(stateModBuffCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(stateModBuffCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABStringCallback> stringCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABStringCallback.class, "type");
-		registerStringCallbacks(stringCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(stringCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABTargetCallback> targetCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABTargetCallback.class, "type");
-		registerTargetCallbacks(targetCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(targetCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABTimeOfDayEventCallback> timeOfDayEventCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABTimeOfDayEventCallback.class, "type");
-		registerTimeOfDayEventCallbacks(timeOfDayEventCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(timeOfDayEventCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABTimerCallback> timerCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABTimerCallback.class, "type");
-		registerTimerCallbacks(timerCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(timerCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABUnitCallback> unitCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABUnitCallback.class, "type");
-		registerUnitCallbacks(unitCallbackTypeFactory);
-		gsonBuilder.registerTypeAdapterFactory(unitCallbackTypeFactory);
-
-		final RuntimeTypeAdapterFactory<ABUnitGroupCallback> unitGroupCallbackTypeFactory = RuntimeTypeAdapterFactory
-				.of(ABUnitGroupCallback.class, "type");
-		registerUnitGroupCallbacks(unitGroupCallbackTypeFactory);
+				"type");final AbilityBuilderGsonBuilderCreatePart1 _s45h = new AbilityBuilderGsonBuilderCreatePart1(actionTypeFactory, gsonBuilder);
+_s45h.run();
+RuntimeTypeAdapterFactory<ABUnitGroupCallback> unitGroupCallbackTypeFactory = _s45h.unitGroupCallbackTypeFactory;
 		gsonBuilder.registerTypeAdapterFactory(unitGroupCallbackTypeFactory);
 
 		final RuntimeTypeAdapterFactory<ABUnitQueueCallback> unitQueueCallbackTypeFactory = RuntimeTypeAdapterFactory

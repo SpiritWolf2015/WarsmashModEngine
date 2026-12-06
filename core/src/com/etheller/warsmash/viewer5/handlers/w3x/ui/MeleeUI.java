@@ -210,7 +210,7 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxLayerFilterMode2;
 
 public class MeleeUI implements CUnitStateListener, CommandButtonListener, CommandCardCommandListener,
 		QueueIconListener, CommandErrorListener, CPlayerStateListener, WarsmashUI, WarsmashToggleableUI {
-	private static final Logger LOGGER = LogManager.getLogger(MeleeUI.class);
+	 static final Logger LOGGER = LogManager.getLogger(MeleeUI.class);
 
 	private static final long WORLD_FRAME_MESSAGE_FADEOUT_MILLIS = TimeUnit.SECONDS.toMillis(9);
 	private static final long WORLD_FRAME_MESSAGE_EXPIRE_MILLIS = TimeUnit.SECONDS.toMillis(10);
@@ -219,113 +219,113 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 	 static final String BUILDING_PATHING_PREVIEW_KEY = "buildingPathingPreview";
 	public static final float DEFAULT_COMMAND_CARD_ICON_WIDTH = 0.039f;
 	public static final float DEFAULT_INVENTORY_ICON_WIDTH = 0.03125f;
-	private static final int COMMAND_CARD_WIDTH = 4;
-	private static final int COMMAND_CARD_HEIGHT = 3;
-	private static final int INVENTORY_WIDTH = WarsmashConstants.USE_NINE_ITEM_INVENTORY ? 3 : 2;
-	private static final int INVENTORY_HEIGHT = 3;
+	 static final int COMMAND_CARD_WIDTH = 4;
+	 static final int COMMAND_CARD_HEIGHT = 3;
+	 static final int INVENTORY_WIDTH = WarsmashConstants.USE_NINE_ITEM_INVENTORY ? 3 : 2;
+	 static final int INVENTORY_HEIGHT = 3;
 
 	private static final Vector2 screenCoordsVector = new Vector2();
 	 static final Vector3 clickLocationTemp = new Vector3();
 	private static final AbilityPointTarget clickLocationTemp2 = new AbilityPointTarget();
 	private static final int BUFF_DISPLAY_MAX = 10;
-	private final DataSource dataSource;
-	private final ExtendViewport uiViewport;
-	private final Scene uiScene;
-	private final Scene portraitScene;
-	private final GameCameraManager cameraManager;
-	final War3MapViewer war3MapViewer;
-	private final RootFrameListener rootFrameListener;
+	 final DataSource dataSource;
+	  ExtendViewport uiViewport;
+	  Scene uiScene;
+	  Scene portraitScene;
+	  GameCameraManager cameraManager;
+	 War3MapViewer war3MapViewer;
+	  RootFrameListener rootFrameListener;
 	 GameUI rootFrame;
-	private UIFrame consoleUI;
-	private UIFrame resourceBar;
-	private StringFrame resourceBarGoldText;
-	private StringFrame resourceBarLumberText;
-	private StringFrame resourceBarSupplyText;
-	private StringFrame resourceBarUpkeepText;
-	private SpriteFrame timeIndicator;
-	private SimpleFrame unitPortrait;
-	private StringFrame unitLifeText;
-	private StringFrame unitManaText;
-	private Portrait portrait;
-	private final Rectangle tempRect = new Rectangle();
-	private final Vector2 projectionTemp1 = new Vector2();
-	private final Vector2 projectionTemp2 = new Vector2();
+	 UIFrame consoleUI;
+	 UIFrame resourceBar;
+	 StringFrame resourceBarGoldText;
+	 StringFrame resourceBarLumberText;
+	 StringFrame resourceBarSupplyText;
+	 StringFrame resourceBarUpkeepText;
+	 SpriteFrame timeIndicator;
+	 SimpleFrame unitPortrait;
+	 StringFrame unitLifeText;
+	 StringFrame unitManaText;
+	 Portrait portrait;
+	 final Rectangle tempRect = new Rectangle();
+	 final Vector2 projectionTemp1 = new Vector2();
+	 final Vector2 projectionTemp2 = new Vector2();
 
 	// tooltip
-	private UIFrame tooltipFrame;
-	private StringFrame tooltipText;
-	private StringFrame tooltipUberTipText;
-	private UIFrame[] tooltipResourceFrames;
-	private TextureFrame[] tooltipResourceIconFrames;
-	private StringFrame[] tooltipResourceTextFrames;
+	 UIFrame tooltipFrame;
+	 StringFrame tooltipText;
+	 StringFrame tooltipUberTipText;
+	 UIFrame[] tooltipResourceFrames;
+	 TextureFrame[] tooltipResourceIconFrames;
+	 StringFrame[] tooltipResourceTextFrames;
 
 	// hovertip
-	private UIFrame hovertipFrame;
-	private StringFrame hovertipText;
+	 UIFrame hovertipFrame;
+	 StringFrame hovertipText;
 
-	private SimpleFrame simpleInfoPanelUnitDetail;
-	private StringFrame simpleNameValue;
-	private StringFrame simpleClassValue;
-	private StringFrame simpleBuildingActionLabel;
-	private SimpleStatusBarFrame simpleBuildTimeIndicator;
-	private SimpleStatusBarFrame simpleHeroLevelBar;
-	private SimpleStatusBarFrame simpleProgressIndicator;
+	 SimpleFrame simpleInfoPanelUnitDetail;
+	 StringFrame simpleNameValue;
+	 StringFrame simpleClassValue;
+	 StringFrame simpleBuildingActionLabel;
+	 SimpleStatusBarFrame simpleBuildTimeIndicator;
+	 SimpleStatusBarFrame simpleHeroLevelBar;
+	 SimpleStatusBarFrame simpleProgressIndicator;
 
-	private final BuffBarIcon[] buffBarIcons = new BuffBarIcon[BUFF_DISPLAY_MAX];
+	 final BuffBarIcon[] buffBarIcons = new BuffBarIcon[BUFF_DISPLAY_MAX];
 	private int currentBuffBarIconIndex = 0;
 
-	private UIFrame simpleInfoPanelBuildingDetail;
-	private StringFrame simpleBuildingNameValue;
-	private StringFrame simpleBuildingDescriptionValue;
-	private StringFrame simpleBuildingBuildingActionLabel;
-	private SimpleStatusBarFrame simpleBuildingBuildTimeIndicator;
-	private TextureFrame simpleBuildQueueBackdrop;
-	private final QueueIcon[] queueIconFrames = new QueueIcon[WarsmashConstants.BUILD_QUEUE_SIZE];
-	private QueueIcon selectWorkerInsideFrame;
-	private final UIFrame[] selectedUnitHighlightBackdrop = new UIFrame[WarsmashConstants.MAX_SELECTION_SIZE];
+	 UIFrame simpleInfoPanelBuildingDetail;
+	 StringFrame simpleBuildingNameValue;
+	 StringFrame simpleBuildingDescriptionValue;
+	 StringFrame simpleBuildingBuildingActionLabel;
+	 SimpleStatusBarFrame simpleBuildingBuildTimeIndicator;
+	 TextureFrame simpleBuildQueueBackdrop;
+	 final QueueIcon[] queueIconFrames = new QueueIcon[WarsmashConstants.BUILD_QUEUE_SIZE];
+	 QueueIcon selectWorkerInsideFrame;
+	 final UIFrame[] selectedUnitHighlightBackdrop = new UIFrame[WarsmashConstants.MAX_SELECTION_SIZE];
 	 final MultiSelectionIcon[] selectedUnitFrames = new MultiSelectionIcon[WarsmashConstants.MAX_SELECTION_SIZE];
-	private final UIFrame[] cargoBackdrop = new UIFrame[WarsmashConstants.MAX_SELECTION_SIZE];
-	private final MultiSelectionIcon[] cargoUnitFrames = new MultiSelectionIcon[WarsmashConstants.MAX_SELECTION_SIZE];
+	 final UIFrame[] cargoBackdrop = new UIFrame[WarsmashConstants.MAX_SELECTION_SIZE];
+	 final MultiSelectionIcon[] cargoUnitFrames = new MultiSelectionIcon[WarsmashConstants.MAX_SELECTION_SIZE];
 
-	private UIFrame attack1Icon;
-	private TextureFrame attack1IconBackdrop;
-	private StringFrame attack1InfoPanelIconValue;
-	private StringFrame attack1InfoPanelIconLevel;
-	private UIFrame attack2Icon;
-	private TextureFrame attack2IconBackdrop;
-	private StringFrame attack2InfoPanelIconValue;
-	private StringFrame attack2InfoPanelIconLevel;
-	private UIFrame armorIcon;
-	private TextureFrame armorIconBackdrop;
-	private StringFrame armorInfoPanelIconValue;
-	private StringFrame armorInfoPanelIconLevel;
-	private InfoPanelIconBackdrops damageBackdrops;
-	private InfoPanelIconBackdrops defenseBackdrops;
-	private InfoPanelIconBackdrops damageBackdropsNeutral;
-	private InfoPanelIconBackdrops defenseBackdropsNeutral;
+	 UIFrame attack1Icon;
+	 TextureFrame attack1IconBackdrop;
+	 StringFrame attack1InfoPanelIconValue;
+	 StringFrame attack1InfoPanelIconLevel;
+	 UIFrame attack2Icon;
+	 TextureFrame attack2IconBackdrop;
+	 StringFrame attack2InfoPanelIconValue;
+	 StringFrame attack2InfoPanelIconLevel;
+	 UIFrame armorIcon;
+	 TextureFrame armorIconBackdrop;
+	 StringFrame armorInfoPanelIconValue;
+	 StringFrame armorInfoPanelIconLevel;
+	 InfoPanelIconBackdrops damageBackdrops;
+	 InfoPanelIconBackdrops defenseBackdrops;
+	 InfoPanelIconBackdrops damageBackdropsNeutral;
+	 InfoPanelIconBackdrops defenseBackdropsNeutral;
 
-	private UIFrame heroInfoPanel;
+	 UIFrame heroInfoPanel;
 
-	private SimpleFrame inventoryBarFrame;
-	private StringFrame inventoryTitleFrame;
-	private final CommandCardIcon[][] inventoryIcons = new CommandCardIcon[INVENTORY_HEIGHT][INVENTORY_WIDTH];
-	private Texture consoleInventoryNoCapacityTexture;
+	 SimpleFrame inventoryBarFrame;
+	 StringFrame inventoryTitleFrame;
+	 final CommandCardIcon[][] inventoryIcons = new CommandCardIcon[INVENTORY_HEIGHT][INVENTORY_WIDTH];
+	 Texture consoleInventoryNoCapacityTexture;
 
-	private final CommandCardIcon[][] commandCard = new CommandCardIcon[COMMAND_CARD_HEIGHT][COMMAND_CARD_WIDTH];
+	 final CommandCardIcon[][] commandCard = new CommandCardIcon[COMMAND_CARD_HEIGHT][COMMAND_CARD_WIDTH];
 
 	RenderUnit selectedUnit;
-	private final List<Integer> subMenuOrderIdStack = new ArrayList<>();
+	 final List<Integer> subMenuOrderIdStack = new ArrayList<>();
 
 	// TODO remove this & replace with FDF
-	private final Texture activeButtonTexture;
-	private UIFrame inventoryCover;
+	  Texture activeButtonTexture;
+	 UIFrame inventoryCover;
 	 SpriteFrame cursorFrame;
-	private MeleeUIMinimap meleeUIMinimap;
-	final CPlayerUnitOrderListener unitOrderListener;
-	private StringFrame errorMessageFrame;
-	private final ArrayDeque<GameMessage> gameMessages = new ArrayDeque<>();
-	private long lastErrorMessageExpireTime;
-	private long lastErrorMessageFadeTime;
+	 MeleeUIMinimap meleeUIMinimap;
+	 CPlayerUnitOrderListener unitOrderListener;
+	 StringFrame errorMessageFrame;
+	 final ArrayDeque<GameMessage> gameMessages = new ArrayDeque<>();
+	 long lastErrorMessageExpireTime;
+	 long lastErrorMessageFadeTime;
 
 	private MenuCursorState cursorState;
 	private Color cursorColor;
@@ -333,7 +333,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 	 int activeCommandOrderId;
 	 RenderUnit activeCommandUnit;
 	 MdxComplexInstance cursorModelInstance = null;
-	private MdxComplexInstance rallyPointInstance = null;
+	 MdxComplexInstance rallyPointInstance = null;
 	 BufferedImage cursorModelPathing;
 	 Pixmap cursorModelUnderneathPathingRedGreenPixmap;
 	 Texture cursorModelUnderneathPathingRedGreenPixmapTexture;
@@ -341,138 +341,108 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 	 SplatModel cursorModelUnderneathPathingRedGreenSplatModel;
 	 CUnitType cursorBuildingUnitType;
 	 SplatMover placementCursor = null;
-	private final MeleeUICursorTargetSetupVisitor cursorTargetSetupVisitor;
+	  MeleeUICursorTargetSetupVisitor cursorTargetSetupVisitor;
 
-	private int selectedSoundCount = 0;
-	private final MeleeUIActiveCommandUnitTargetFilter activeCommandUnitTargetFilter;
+	 int selectedSoundCount = 0;
+	  MeleeUIActiveCommandUnitTargetFilter activeCommandUnitTargetFilter;
 
 	// TODO these corrections are used for old hardcoded UI stuff, we should
 	// probably remove them later
-	private final float widthRatioCorrection;
-	private final float heightRatioCorrection;
-	private ClickableFrame mouseDownUIFrame;
-	private ClickableFrame mouseOverUIFrame;
-	private SimpleFrame smashSimpleInfoPanel;
-	private SimpleFrame smashAttack1IconWrapper;
-	private SimpleFrame smashAttack2IconWrapper;
-	private SimpleFrame smashArmorIconWrapper;
-	private final MeleeUIRallyPositioningVisitor rallyPositioningVisitor;
-	private final CPlayer localPlayer;
-	private MeleeUIAbilityActivationReceiver meleeUIAbilityActivationReceiver;
-	private MdxModel waypointModel;
-	private final List<MdxComplexInstance> waypointModelInstances = new ArrayList<>();
+	  float widthRatioCorrection;
+	  float heightRatioCorrection;
+	 ClickableFrame mouseDownUIFrame;
+	 ClickableFrame mouseOverUIFrame;
+	 SimpleFrame smashSimpleInfoPanel;
+	 SimpleFrame smashAttack1IconWrapper;
+	 SimpleFrame smashAttack2IconWrapper;
+	 SimpleFrame smashArmorIconWrapper;
+	  MeleeUIRallyPositioningVisitor rallyPositioningVisitor;
+	  CPlayer localPlayer;
+	 MeleeUIAbilityActivationReceiver meleeUIAbilityActivationReceiver;
+	 MdxModel waypointModel;
+	 final List<MdxComplexInstance> waypointModelInstances = new ArrayList<>();
 	List<RenderUnit> selectedUnits = Collections.emptyList();
 	Set<RenderUnit> dragSelectPreviewUnits = new HashSet<>();
 	Set<RenderUnit> dragSelectPreviewUnitsUpcoming = new HashSet<>();
-	private final FreeTypeFontParameter textTagFontParam = new FreeTypeFontParameter();
-	private SetPoint uberTipNoResourcesSetPoint;
-	private SetPoint uberTipWithResourcesSetPoint;
-	private TextureFrame primaryAttributeIcon;
-	private StringFrame strengthValue;
-	private StringFrame agilityValue;
-	private StringFrame intelligenceValue;
-	private SimpleFrame smashHeroInfoPanelWrapper;
+	 final FreeTypeFontParameter textTagFontParam = new FreeTypeFontParameter();
+	 SetPoint uberTipNoResourcesSetPoint;
+	 SetPoint uberTipWithResourcesSetPoint;
+	 TextureFrame primaryAttributeIcon;
+	 StringFrame strengthValue;
+	 StringFrame agilityValue;
+	 StringFrame intelligenceValue;
+	 SimpleFrame smashHeroInfoPanelWrapper;
 
 	private final StringBuilder recycleStringBuilder = new StringBuilder();
 	 CItem draggingItem;
-	private final MeleeUIItemCommandCardCommandListener itemCommandCardCommandListener;
-	private SimpleButtonFrame questsButton;
-	private SimpleButtonFrame menuButton;
-	private SimpleButtonFrame alliesButton;
-	private SimpleButtonFrame chatButton;
-	final Runnable exitGameRunnable;
+	  MeleeUIItemCommandCardCommandListener itemCommandCardCommandListener;
+	 SimpleButtonFrame questsButton;
+	 SimpleButtonFrame menuButton;
+	 SimpleButtonFrame alliesButton;
+	 SimpleButtonFrame chatButton;
+	 Runnable exitGameRunnable;
 	SimpleFrame smashEscMenu;
-	private RenderWidget mouseOverUnit;
+	 RenderWidget mouseOverUnit;
 	private RenderWidget currentHoverTipUnit;
-	private final Vector3 lastMouseDragStart = new Vector3();
-	private final Vector3 lastMouseDragCameraTargetStart = new Vector3();
-	private final Vector3 lastMouseClickLocation = new Vector3();
+	 final Vector3 lastMouseDragStart = new Vector3();
+	 final Vector3 lastMouseDragCameraTargetStart = new Vector3();
+	 final Vector3 lastMouseClickLocation = new Vector3();
 
-	private final List<SimpleStatusBarFrame> hpBarFrames = new ArrayList<>();
-	private int hpBarFrameIndex = 0;
-	private boolean allowDrag;
-	private int currentlyDraggingPointer = -1;
-	private String[] includeFrames;
-	private String[] ignoreFrames;
-	private final ShapeRenderer shapeRenderer = new ShapeRenderer();
+	 final List<SimpleStatusBarFrame> hpBarFrames = new ArrayList<>();
+	 int hpBarFrameIndex = 0;
+	 boolean allowDrag;
+	 int currentlyDraggingPointer = -1;
+	 String[] includeFrames;
+	 String[] ignoreFrames;
+	 final ShapeRenderer shapeRenderer = new ShapeRenderer();
 	 final List<MeleeUIMultiSelectUnitStateListener> multiSelectUnitStateListeners = new ArrayList<>();
-	private long lastUnitClickTime = 0;
-	private RenderWidget lastClickUnit;
-	private MultiSelectionIconListener multiSelectClickListener;
-	private MultiSelectionIconListener cargoClickListener;
-	private float frontQueueIconWidth;
-	private int draggingMouseButton;
-	private MusicPlayer musicPlayer;
+	 long lastUnitClickTime = 0;
+	 RenderWidget lastClickUnit;
+	 MultiSelectionIconListener multiSelectClickListener;
+	 MultiSelectionIconListener cargoClickListener;
+	 float frontQueueIconWidth;
+	 int draggingMouseButton;
+	 MusicPlayer musicPlayer;
 	private final List<CTimerDialog> timerDialogs = new ArrayList<>();
-	private final MeleeUIAnyClickableUnitFilter anyClickableUnitFilter;
-	private final MeleeUIAnyTargetableUnitFilter anyTargetableUnitFilter;
-	private final DataTable musicSLK;
+	  MeleeUIAnyClickableUnitFilter anyClickableUnitFilter;
+	  MeleeUIAnyTargetableUnitFilter anyTargetableUnitFilter;
+	  DataTable musicSLK;
 
 	 final BuildOnBuildingIntersector buildOnBuildingIntersector = new BuildOnBuildingIntersector();
 
 	public int[][] commandCardGridHotkeys = { { Input.Keys.Q, Input.Keys.W, Input.Keys.E, Input.Keys.R },
 			{ Input.Keys.A, Input.Keys.S, Input.Keys.D, Input.Keys.F },
 			{ Input.Keys.Z, Input.Keys.X, Input.Keys.C, Input.Keys.V } };
-	private MeleeUIClickablePortrait clickablePortrait;
-	private float simpleProgressIndicatorDurationRemaining;
-	private float simpleProgressIndicatorDurationMax;
-	private StringFrame smashBuffStatusBar;
+	 MeleeUIClickablePortrait clickablePortrait;
+	 float simpleProgressIndicatorDurationRemaining;
+	 float simpleProgressIndicatorDurationMax;
+	 StringFrame smashBuffStatusBar;
 
-	private boolean showing;
+	 boolean showing;
 	private final CommandCardActivationReceiverPreviewCallback activationReceiverPreviewCallback = new CommandCardActivationReceiverPreviewCallback();
-	private float worldFrameUnitMessageFontHeight;
-	private UIFrame upperButtonBar;
-	private UIFrame cinematicPanel;
-	private StringFrame cinematicSpeakerText;
-	private StringFrame cinematicDialogueText;
-	private UIFrame simpleInfoPanelItemDetail;
-	private StringFrame simpleItemNameValue;
-	private StringFrame simpleItemDescriptionValue;
-	private UIFrame simpleInfoPanelDestructableDetail;
-	private StringFrame simpleDestructableNameValue;
-	private SimpleFrame smashCommandButtons;
-	private boolean userControlEnabled = true;
+	 float worldFrameUnitMessageFontHeight;
+	 UIFrame upperButtonBar;
+	 UIFrame cinematicPanel;
+	 StringFrame cinematicSpeakerText;
+	 StringFrame cinematicDialogueText;
+	 UIFrame simpleInfoPanelItemDetail;
+	 StringFrame simpleItemNameValue;
+	 StringFrame simpleItemDescriptionValue;
+	 UIFrame simpleInfoPanelDestructableDetail;
+	 StringFrame simpleDestructableNameValue;
+	 SimpleFrame smashCommandButtons;
+	 boolean userControlEnabled = true;
 	private boolean subtitleDisplayOverride;
-	private UIFrame cinematicScenePanel;
-	private CinematicPortrait cinematicPortrait;
+	 UIFrame cinematicScenePanel;
+	 CinematicPortrait cinematicPortrait;
 
-	public MeleeUI(final DataSource dataSource, final ExtendViewport uiViewport, final Scene uiScene,
-			final Scene portraitScene, final CameraPreset[] cameraPresets, final CameraRates cameraRates,
-			final War3MapViewer war3MapViewer, final RootFrameListener rootFrameListener,
-			final CPlayerUnitOrderListener unitOrderListener, final Runnable exitGameRunnable) {
-		this.dataSource = dataSource;
-		this.uiViewport = uiViewport;
-		this.uiScene = uiScene;
-		this.portraitScene = portraitScene;
-		this.war3MapViewer = war3MapViewer;
-		this.rootFrameListener = rootFrameListener;
-		this.unitOrderListener = unitOrderListener;
-		this.exitGameRunnable = exitGameRunnable;
-
-		this.cameraManager = new GameCameraManager(cameraPresets, cameraRates);
-
-		this.cameraManager.setupCamera(war3MapViewer.worldScene);
-		this.localPlayer = this.war3MapViewer.simulation.getPlayer(war3MapViewer.getLocalPlayerIndex());
-		final float[] startLocation = this.localPlayer.getStartLocation();
-		this.cameraManager.target.x = startLocation[0];
-		this.cameraManager.target.y = startLocation[1];
-
-		this.activeButtonTexture = ImageUtils.getAnyExtensionTexture(war3MapViewer.mapMpq,
-				"UI\\Widgets\\Console\\Human\\CommandButton\\human-activebutton.blp");
-		this.activeCommandUnitTargetFilter = new MeleeUIActiveCommandUnitTargetFilter(this);
-		this.widthRatioCorrection = this.uiViewport.getMinWorldWidth() / 1600f;
-		this.heightRatioCorrection = this.uiViewport.getMinWorldHeight() / 1200f;
-		this.rallyPositioningVisitor = new MeleeUIRallyPositioningVisitor(this);
-		this.cursorTargetSetupVisitor = new MeleeUICursorTargetSetupVisitor(this);
-
-		this.localPlayer.addStateListener(this);
-
-		this.itemCommandCardCommandListener = new MeleeUIItemCommandCardCommandListener(this);
-		this.anyClickableUnitFilter = new MeleeUIAnyClickableUnitFilter(this);
-		this.anyTargetableUnitFilter = new MeleeUIAnyTargetableUnitFilter(this);
-
-		this.musicSLK = new DataTable(StringBundle.EMPTY);
-		final String musicSLKPath = "UI\\SoundInfo\\Music.SLK";
+	public MeleeUI( DataSource dataSource, final ExtendViewport uiViewport, final Scene uiScene,
+			 Scene portraitScene, final CameraPreset[] cameraPresets, final CameraRates cameraRates,
+			 War3MapViewer war3MapViewer, final RootFrameListener rootFrameListener,
+			 CPlayerUnitOrderListener unitOrderListener, final Runnable exitGameRunnable) {
+		this.dataSource = dataSource; MeleeUIMeleeUIPart1 _s45h = new MeleeUIMeleeUIPart1(this, uiViewport, rootFrameListener, war3MapViewer, portraitScene, uiScene, exitGameRunnable, cameraPresets, unitOrderListener, cameraRates);
+_s45h.run();
+String musicSLKPath = _s45h.musicSLKPath;
 		if (war3MapViewer.dataSource.has(musicSLKPath)) {
 			try (InputStream miscDataTxtStream = war3MapViewer.dataSource.getResourceAsStream(musicSLKPath)) {
 				this.musicSLK.readSLK(miscDataTxtStream);
@@ -490,8 +460,8 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		}
 	}
 
-	private MeleeUIMinimap createMinimap(final War3MapViewer war3MapViewer) {
-		final Rectangle minimapDisplayArea = new Rectangle(18.75f * this.widthRatioCorrection,
+	 MeleeUIMinimap createMinimap( War3MapViewer war3MapViewer) {
+		 Rectangle minimapDisplayArea = new Rectangle(18.75f * this.widthRatioCorrection,
 				13.75f * this.heightRatioCorrection, 278.75f * this.widthRatioCorrection,
 				276.25f * this.heightRatioCorrection);
 		Texture minimapTexture = null;
@@ -522,7 +492,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 				"UI\\MiniMap\\minimap-gold-entangled.blp");
 		specialIcons[4] = ImageUtils.getAnyExtensionTexture(war3MapViewer.mapMpq,
 				"UI\\MiniMap\\minimap-gold-haunted.blp");
-		final Rectangle playableMapArea = war3MapViewer.terrain.getPlayableMapArea();
+		 Rectangle playableMapArea = war3MapViewer.terrain.getPlayableMapArea();
 		return new MeleeUIMinimap(minimapDisplayArea, playableMapArea, minimapTexture, teamColors, specialIcons);
 	}
 
@@ -535,827 +505,27 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		// =================================
 		// Load skins and templates
 		// =================================
-		final CRace race = this.localPlayer.getRace();
-		final CRaceManagerEntry raceEntry = WarsmashConstants.RACE_MANAGER.get(race);
-		final String racialSkinKey = raceEntry.getKey();
-		final int racialCommandIndex = raceEntry.getRaceId() - 1;
-
-		this.rootFrame = new GameUI(this.dataSource, GameUI.loadSkin(this.dataSource, racialSkinKey), this.uiViewport,
-				this.uiScene, this.war3MapViewer, racialCommandIndex, this.war3MapViewer.getAllObjectData().getWts());
-		this.rootFrameListener.onCreate(this.rootFrame);
-		try {
-			this.rootFrame.loadTOCFile("UI\\FrameDef\\FrameDef.toc");
-		}
-		catch (final IOException exc) {
-			throw new IllegalStateException("Unable to load FrameDef.toc", exc);
-		}
-		try {
-			this.rootFrame.loadTOCFile("UI\\FrameDef\\SmashFrameDef.toc");
-		}
-		catch (final IOException exc) {
-			throw new IllegalStateException("Unable to load SmashFrameDef.toc", exc);
-		}
-		this.damageBackdrops = new InfoPanelIconBackdrops(CAttackType.values(), this.rootFrame, "Damage", "");
-		this.defenseBackdrops = new InfoPanelIconBackdrops(CDefenseType.values(), this.rootFrame, "Armor", "");
-		this.damageBackdropsNeutral = new InfoPanelIconBackdrops(CAttackType.values(), this.rootFrame, "Damage",
-				"Neutral");
-		this.defenseBackdropsNeutral = new InfoPanelIconBackdrops(CDefenseType.values(), this.rootFrame, "Armor",
-				"Neutral");
-
-		// =================================
-		// Load major UI components
-		// =================================
-		// Console UI is the background with the racial theme
-		this.consoleUI = this.rootFrame.createSimpleFrame("ConsoleUI", this.rootFrame, 0);
-		this.consoleUI.setSetAllPoints(true);
-
-		// Resource bar is a 3 part bar with Gold, Lumber, and Food.
-		// Its template does not specify where to put it, so we must
-		// put it in the "TOPRIGHT" corner.
-		this.resourceBar = this.rootFrame.createSimpleFrame("ResourceBarFrame", this.consoleUI, 0);
-		this.resourceBar.addSetPoint(new SetPoint(FramePoint.TOPRIGHT, this.consoleUI, FramePoint.TOPRIGHT, 0, 0));
-		this.resourceBarGoldText = (StringFrame) this.rootFrame.getFrameByName("ResourceBarGoldText", 0);
-		goldChanged();
-		this.resourceBarLumberText = (StringFrame) this.rootFrame.getFrameByName("ResourceBarLumberText", 0);
-		lumberChanged();
-		this.resourceBarSupplyText = (StringFrame) this.rootFrame.getFrameByName("ResourceBarSupplyText", 0);
-		foodChanged();
-		this.resourceBarUpkeepText = (StringFrame) this.rootFrame.getFrameByName("ResourceBarUpkeepText", 0);
-		upkeepChanged();
-		this.resourceBarSupplyText.setWidth(this.resourceBarUpkeepText.getAssignedWidth());
-		this.resourceBarLumberText.setWidth(this.resourceBarUpkeepText.getAssignedWidth());
-		this.resourceBarGoldText.setWidth(this.resourceBarUpkeepText.getAssignedWidth());
-
-		this.upperButtonBar = this.rootFrame.createSimpleFrame("UpperButtonBarFrame", this.consoleUI, 0);
-		this.upperButtonBar.addSetPoint(new SetPoint(FramePoint.TOPLEFT, this.consoleUI, FramePoint.TOPLEFT, 0, 0));
-
-		this.questsButton = (SimpleButtonFrame) this.rootFrame.getFrameByName("UpperButtonBarQuestsButton", 0);
-		this.questsButton.setEnabled(false);
-		this.menuButton = (SimpleButtonFrame) this.rootFrame.getFrameByName("UpperButtonBarMenuButton", 0);
-		this.alliesButton = (SimpleButtonFrame) this.rootFrame.getFrameByName("UpperButtonBarAlliesButton", 0);
-		this.alliesButton.setEnabled(false);
-		this.chatButton = (SimpleButtonFrame) this.rootFrame.getFrameByName("UpperButtonBarChatButton", 0);
-		this.chatButton.setEnabled(false);
-
-		this.smashEscMenu = (SimpleFrame) this.rootFrame.createSimpleFrame("SmashEscMenu", this.rootFrame, 0);
-		this.smashEscMenu.addAnchor(new AnchorDefinition(FramePoint.TOP, 0, GameUI.convertY(this.uiViewport, -0.05f)));
-		final UIFrame escMenuBackdrop = this.rootFrame.createFrame("EscMenuBackdrop", this.smashEscMenu, 0, 0);
-		escMenuBackdrop.setVisible(false);
-		final UIFrame escMenuMainPanel = this.rootFrame.createFrame("EscMenuMainPanel", this.smashEscMenu, 0, 0);
-		escMenuMainPanel.setVisible(false);
-		this.smashEscMenu.add(escMenuBackdrop);
-		this.smashEscMenu.add(escMenuMainPanel);
-
-		final UIFrame escMenuInnerMainPanel = this.rootFrame.getFrameByName("MainPanel", 0);
-		final GlueTextButtonFrame pauseButton = (GlueTextButtonFrame) this.rootFrame.getFrameByName("PauseButton", 0);
-		pauseButton.setEnabled(false);
-		final GlueTextButtonFrame saveGameButton = (GlueTextButtonFrame) this.rootFrame.getFrameByName("SaveGameButton",
-				0);
-		saveGameButton.setEnabled(false);
-		final GlueTextButtonFrame loadGameButton = (GlueTextButtonFrame) this.rootFrame.getFrameByName("LoadGameButton",
-				0);
-		loadGameButton.setEnabled(false);
-		final GlueTextButtonFrame optionsButton = (GlueTextButtonFrame) this.rootFrame.getFrameByName("OptionsButton",
-				0);
-		optionsButton.setEnabled(false);
-		final GlueTextButtonFrame helpButton = (GlueTextButtonFrame) this.rootFrame.getFrameByName("HelpButton", 0);
-		helpButton.setEnabled(false);
-		final GlueTextButtonFrame tipsButton = (GlueTextButtonFrame) this.rootFrame.getFrameByName("TipsButton", 0);
-		tipsButton.setEnabled(false);
-		final GlueTextButtonFrame endGameButton = (GlueTextButtonFrame) this.rootFrame.getFrameByName("EndGameButton",
-				0);
-		final GlueTextButtonFrame returnButton = (GlueTextButtonFrame) this.rootFrame.getFrameByName("ReturnButton", 0);
-
-		final UIFrame escMenuInnerEndGamePanel = this.rootFrame.getFrameByName("EndGamePanel", 0);
-		final GlueTextButtonFrame endGamePreviousButton = (GlueTextButtonFrame) this.rootFrame
-				.getFrameByName("PreviousButton", 0);
-		final GlueTextButtonFrame endGameQuitButton = (GlueTextButtonFrame) this.rootFrame.getFrameByName("QuitButton",
-				0);
-		final GlueTextButtonFrame endGameRestartButton = (GlueTextButtonFrame) this.rootFrame
-				.getFrameByName("RestartButton", 0);
-		endGameRestartButton.setEnabled(false);
-		final GlueTextButtonFrame endGameExitButton = (GlueTextButtonFrame) this.rootFrame.getFrameByName("ExitButton",
-				0);
-
-		final UIFrame escMenuInnerConfirmQuitPanel = this.rootFrame.getFrameByName("ConfirmQuitPanel", 0);
-		final GlueTextButtonFrame confirmQuitCancelButton = (GlueTextButtonFrame) this.rootFrame
-				.getFrameByName("ConfirmQuitCancelButton", 0);
-		final GlueTextButtonFrame confirmQuitQuitButton = (GlueTextButtonFrame) this.rootFrame
-				.getFrameByName("ConfirmQuitQuitButton", 0);
-		final UIFrame escMenuInnerHelpPanel = this.rootFrame.getFrameByName("HelpPanel", 0);
-		final UIFrame escMenuInnerTipsPanel = this.rootFrame.getFrameByName("TipsPanel", 0);
-		escMenuInnerMainPanel.setVisible(false);
-		escMenuInnerEndGamePanel.setVisible(false);
-		escMenuInnerConfirmQuitPanel.setVisible(false);
-		escMenuInnerHelpPanel.setVisible(false);
-		escMenuInnerTipsPanel.setVisible(false);
-
-		this.menuButton.setOnClick(new MeleeUIRunnable107(this, escMenuBackdrop, escMenuInnerMainPanel, escMenuMainPanel));
-		returnButton.setOnClick(new MeleeUIRunnable106(this, escMenuBackdrop, escMenuInnerMainPanel, escMenuMainPanel));
-		endGameButton.setOnClick(new MeleeUIRunnable105(this, escMenuBackdrop, escMenuInnerEndGamePanel, escMenuInnerMainPanel, escMenuMainPanel));
-		endGamePreviousButton.setOnClick(new MeleeUIRunnable104(this, escMenuBackdrop, escMenuInnerEndGamePanel, escMenuInnerMainPanel, escMenuMainPanel));
-		endGameQuitButton.setOnClick(new MeleeUIRunnable103(this, escMenuInnerEndGamePanel));
-		endGameExitButton.setOnClick(new MeleeUIRunnable102(this, escMenuBackdrop, escMenuInnerConfirmQuitPanel, escMenuInnerEndGamePanel, escMenuMainPanel));
-		confirmQuitCancelButton.setOnClick(new MeleeUIRunnable101(this, escMenuBackdrop, escMenuInnerConfirmQuitPanel, escMenuInnerEndGamePanel, escMenuMainPanel));
-		confirmQuitQuitButton.setOnClick(new MeleeUIRunnable1(this));
-
-		// Create the Time Indicator (clock)
-		this.timeIndicator = (SpriteFrame) this.rootFrame.createFrame("TimeOfDayIndicator", this.rootFrame, 0, 0);
-		this.timeIndicator.setSequence(0); // play the stand
-		this.timeIndicator.setAnimationSpeed(0.0f); // do not advance automatically
-
-		// Create the unit portrait stuff
-		this.portrait = new Portrait(this.war3MapViewer, this.portraitScene);
-		this.unitPortrait = (SimpleFrame) this.rootFrame.createSimpleFrame("UnitPortrait", this.consoleUI, 0);
-		final SimpleFrame unitPortraitModel = (SimpleFrame) this.rootFrame.getFrameByName("UnitPortraitModel", 0);
-		this.clickablePortrait = new MeleeUIClickablePortrait(this, "SmashClickablePortrait", unitPortraitModel);
-		this.clickablePortrait.setSetAllPoints(true);
-		unitPortraitModel.add(this.clickablePortrait);
-
-		this.unitLifeText = (StringFrame) this.rootFrame.getFrameByName("UnitPortraitHitPointText", 0);
-		this.unitManaText = (StringFrame) this.rootFrame.getFrameByName("UnitPortraitManaPointText", 0);
-
-		final float infoPanelUnitDetailWidth = GameUI.convertY(this.uiViewport, 0.180f);
-		final float infoPanelUnitDetailHeight = GameUI.convertY(this.uiViewport, 0.120f);
-		this.smashSimpleInfoPanel = (SimpleFrame) this.rootFrame.createSimpleFrame("SmashSimpleInfoPanel",
-				this.rootFrame, 0);
-		this.smashSimpleInfoPanel
-				.addAnchor(new AnchorDefinition(FramePoint.BOTTOM, 0, GameUI.convertY(this.uiViewport, 0.0f)));
-		this.smashSimpleInfoPanel.setWidth(infoPanelUnitDetailWidth);
-		this.smashSimpleInfoPanel.setHeight(infoPanelUnitDetailHeight);
-
-		// Create Simple Info Unit Detail
-		this.simpleInfoPanelUnitDetail = (SimpleFrame) this.rootFrame.createSimpleFrame("SimpleInfoPanelUnitDetail",
-				this.smashSimpleInfoPanel, 0);
-		this.simpleNameValue = (StringFrame) this.rootFrame.getFrameByName("SimpleNameValue", 0);
-		this.simpleClassValue = (StringFrame) this.rootFrame.getFrameByName("SimpleClassValue", 0);
-		this.simpleBuildingActionLabel = (StringFrame) this.rootFrame.getFrameByName("SimpleBuildingActionLabel", 0);
-		this.simpleBuildTimeIndicator = (SimpleStatusBarFrame) this.rootFrame.getFrameByName("SimpleBuildTimeIndicator",
-				0);
-		final TextureFrame simpleBuildTimeIndicatorBar = this.simpleBuildTimeIndicator.getBarFrame();
-		simpleBuildTimeIndicatorBar.setTexture("SimpleBuildTimeIndicator", this.rootFrame);
-		final TextureFrame simpleBuildTimeIndicatorBorder = this.simpleBuildTimeIndicator.getBorderFrame();
-		simpleBuildTimeIndicatorBorder.setTexture("SimpleBuildTimeIndicatorBorder", this.rootFrame);
-		final float buildTimeIndicatorWidth = GameUI.convertX(this.uiViewport, 0.10538f);
-		final float buildTimeIndicatorHeight = GameUI.convertY(this.uiViewport, 0.0103f);
-		this.simpleBuildTimeIndicator.setWidth(buildTimeIndicatorWidth);
-		this.simpleBuildTimeIndicator.setHeight(buildTimeIndicatorHeight);
-
-		this.simpleHeroLevelBar = (SimpleStatusBarFrame) this.rootFrame.getFrameByName("SimpleHeroLevelBar", 0);
-		final TextureFrame simpleHeroLevelBarBar = this.simpleHeroLevelBar.getBarFrame();
-		simpleHeroLevelBarBar.setTexture("SimpleXpBarConsole", this.rootFrame);
-		simpleHeroLevelBarBar.setColor(new Color(138f / 255f, 0, 131f / 255f, 1f));
-		final TextureFrame simpleHeroLevelBarBorder = this.simpleHeroLevelBar.getBorderFrame();
-		simpleHeroLevelBarBorder.setTexture("SimpleXpBarBorder", this.rootFrame);
-		this.simpleHeroLevelBar.setWidth(infoPanelUnitDetailWidth);
-
-		this.simpleProgressIndicator = (SimpleStatusBarFrame) this.rootFrame.getFrameByName("SimpleProgressIndicator",
-				0);
-		final TextureFrame simpleProgressIndicatorBar = this.simpleProgressIndicator.getBarFrame();
-		simpleProgressIndicatorBar.setTexture("SimpleProgressBarConsole", this.rootFrame);
-		simpleProgressIndicatorBar.setColor(new Color(0.254902f, 0.509804f, 0.823529f, 1f));
-		// 0.823529, 0.509804, 0.254902
-		final TextureFrame simpleProgressIndicatorBorder = this.simpleProgressIndicator.getBorderFrame();
-		simpleProgressIndicatorBorder.setTexture("SimpleProgressBarBorder", this.rootFrame);
-		this.simpleProgressIndicator.setWidth(infoPanelUnitDetailWidth);
-		this.simpleProgressIndicator.setVisible(false);
-
-		this.smashBuffStatusBar = this.rootFrame.createStringFrame("SmashBuffStatusBar", this.simpleInfoPanelUnitDetail,
-				Color.WHITE, TextJustify.LEFT, TextJustify.MIDDLE, 0.01f);
-		this.rootFrame.remove(this.smashBuffStatusBar);
-		this.simpleInfoPanelUnitDetail.add(this.smashBuffStatusBar);
-		this.smashBuffStatusBar.setHeight(GameUI.convertY(this.uiViewport, 0.01f));
-		this.smashBuffStatusBar.addAnchor(new AnchorDefinition(FramePoint.BOTTOMLEFT,
-				GameUI.convertX(this.uiViewport, 0.03f), GameUI.convertY(this.uiViewport, 0.003f)));
-		this.smashBuffStatusBar.setWidth(GameUI.convertX(this.uiViewport, 0.035f));
-		this.rootFrame.setDecoratedText(this.smashBuffStatusBar, "COLON_STATUS");
-		UIFrame buffBarPreviousFrame = this.smashBuffStatusBar;
-		for (int i = 0; i < BUFF_DISPLAY_MAX; i++) {
-			final BuffBarIcon buffBarIcon = new BuffBarIcon("SmashBuffStatusBarIcon" + i,
-					this.simpleInfoPanelUnitDetail);
-			buffBarIcon.setWidth(GameUI.convertX(this.uiViewport, 0.015f));
-			buffBarIcon.setHeight(GameUI.convertY(this.uiViewport, 0.015f));
-			final TextureFrame barIconTex = new TextureFrame("SmashBuffStatusBarIcon" + i + "Texture", buffBarIcon,
-					false, TextureFrame.DEFAULT_TEX_COORDS);
-			barIconTex.setSetAllPoints(true);
-			buffBarIcon.setIconFrame(barIconTex);
-			this.simpleInfoPanelUnitDetail.add(buffBarIcon);
-//			this.rootFrame.add(buffBarIcon);
-			buffBarIcon.addSetPoint(new SetPoint(FramePoint.LEFT, buffBarPreviousFrame, FramePoint.RIGHT,
-					GameUI.convertX(this.uiViewport, 0.001f), 0));
-			buffBarPreviousFrame = buffBarIcon;
-			this.buffBarIcons[i] = buffBarIcon;
-		}
-
-		// Create Simple Info Panel Building Detail
-		this.simpleInfoPanelBuildingDetail = this.rootFrame.createSimpleFrame("SimpleInfoPanelBuildingDetail",
-				this.smashSimpleInfoPanel, 0);
-		this.simpleBuildingNameValue = (StringFrame) this.rootFrame.getFrameByName("SimpleBuildingNameValue", 0);
-		this.simpleBuildingDescriptionValue = (StringFrame) this.rootFrame
-				.getFrameByName("SimpleBuildingDescriptionValue", 0);
-		this.simpleBuildingBuildingActionLabel = (StringFrame) this.rootFrame
-				.getFrameByName("SimpleBuildingActionLabel", 0);
-		this.simpleBuildingBuildTimeIndicator = (SimpleStatusBarFrame) this.rootFrame
-				.getFrameByName("SimpleBuildTimeIndicator", 0);
-		final TextureFrame simpleBuildingBuildTimeIndicatorBar = this.simpleBuildingBuildTimeIndicator.getBarFrame();
-		simpleBuildingBuildTimeIndicatorBar.setTexture("SimpleBuildTimeIndicator", this.rootFrame);
-		final TextureFrame simpleBuildingBuildTimeIndicatorBorder = this.simpleBuildingBuildTimeIndicator
-				.getBorderFrame();
-		simpleBuildingBuildTimeIndicatorBorder.setTexture("SimpleBuildTimeIndicatorBorder", this.rootFrame);
-		this.simpleBuildingBuildTimeIndicator.setWidth(buildTimeIndicatorWidth);
-		this.simpleBuildingBuildTimeIndicator.setHeight(buildTimeIndicatorHeight);
-		this.simpleInfoPanelBuildingDetail.setVisible(false);
-		this.simpleBuildQueueBackdrop = (TextureFrame) this.rootFrame.getFrameByName("SimpleBuildQueueBackdrop", 0);
-		this.simpleBuildQueueBackdrop.setWidth(infoPanelUnitDetailWidth);
-		this.simpleBuildQueueBackdrop.setHeight(infoPanelUnitDetailWidth * 0.5f);
-		this.simpleBuildQueueBackdrop.setVisible(false);
-
-		// Create Simple Info Panel Item Detail
-		this.simpleInfoPanelItemDetail = this.rootFrame.createSimpleFrame("SimpleInfoPanelItemDetail",
-				this.smashSimpleInfoPanel, 0);
-		this.simpleItemNameValue = (StringFrame) this.rootFrame.getFrameByName("SimpleItemNameValue", 0);
-		this.simpleItemDescriptionValue = (StringFrame) this.rootFrame.getFrameByName("SimpleItemDescriptionValue", 0);
-		this.simpleInfoPanelItemDetail.setVisible(false);
-
-		// Create Simple Info Panel Destructable Detail
-		this.simpleInfoPanelDestructableDetail = this.rootFrame.createSimpleFrame("SimpleInfoPanelDestructableDetail",
-				this.smashSimpleInfoPanel, 0);
-		this.simpleDestructableNameValue = (StringFrame) this.rootFrame.getFrameByName("SimpleDestructableNameValue",
-				0);
-		this.simpleInfoPanelDestructableDetail.setVisible(false);
-
-		this.queueIconFrames[0] = new QueueIcon("SmashBuildQueueIcon0", this.smashSimpleInfoPanel, this, 0);
-		final TextureFrame queueIconFrameBackdrop0 = new TextureFrame("SmashBuildQueueIcon0Backdrop",
-				this.queueIconFrames[0], false, new Vector4Definition(0, 1, 0, 1));
-		queueIconFrameBackdrop0
-				.addSetPoint(new SetPoint(FramePoint.CENTER, this.queueIconFrames[0], FramePoint.CENTER, 0, 0));
-		this.queueIconFrames[0].set(queueIconFrameBackdrop0);
-		this.queueIconFrames[0]
-				.addSetPoint(new SetPoint(FramePoint.CENTER, this.smashSimpleInfoPanel, FramePoint.BOTTOMLEFT,
-						(infoPanelUnitDetailWidth * (15 + 19f)) / 256, (infoPanelUnitDetailWidth * (66 + 19f)) / 256));
-		this.frontQueueIconWidth = (infoPanelUnitDetailWidth * 38) / 256;
-		this.queueIconFrames[0].setWidth(this.frontQueueIconWidth);
-		this.queueIconFrames[0].setHeight(this.frontQueueIconWidth);
-		queueIconFrameBackdrop0.setWidth(this.frontQueueIconWidth);
-		queueIconFrameBackdrop0.setHeight(this.frontQueueIconWidth);
-		this.smashSimpleInfoPanel.add(this.queueIconFrames[0]);
-
-		for (int i = 1; i < this.queueIconFrames.length; i++) {
-			this.queueIconFrames[i] = new QueueIcon("SmashBuildQueueIcon" + i, this.smashSimpleInfoPanel, this, i);
-			final TextureFrame queueIconFrameBackdrop = new TextureFrame("SmashBuildQueueIcon" + i + "Backdrop",
-					this.queueIconFrames[i], false, new Vector4Definition(0, 1, 0, 1));
-			this.queueIconFrames[i].set(queueIconFrameBackdrop);
-			queueIconFrameBackdrop
-					.addSetPoint(new SetPoint(FramePoint.CENTER, this.queueIconFrames[i], FramePoint.CENTER, 0, 0));
-			this.queueIconFrames[i].addSetPoint(new SetPoint(FramePoint.CENTER, this.smashSimpleInfoPanel,
-					FramePoint.BOTTOMLEFT, (infoPanelUnitDetailWidth * (13 + 14.5f + (40 * (i - 1)))) / 256,
-					(infoPanelUnitDetailWidth * (24 + 14.5f)) / 256));
-			final float queueIconWidth = (infoPanelUnitDetailWidth * 29) / 256;
-			this.queueIconFrames[i].setWidth(queueIconWidth);
-			this.queueIconFrames[i].setHeight(queueIconWidth);
-			queueIconFrameBackdrop.setWidth(queueIconWidth);
-			queueIconFrameBackdrop.setHeight(queueIconWidth);
-			this.smashSimpleInfoPanel.add(this.queueIconFrames[i]);
-		}
-		this.selectWorkerInsideFrame = new QueueIcon("SmashBuildQueueWorkerIcon", this.smashSimpleInfoPanel, this, 1);
-		final TextureFrame selectWorkerInsideIconFrameBackdrop = new TextureFrame("SmashBuildQueueWorkerIconBackdrop",
-				this.selectWorkerInsideFrame, false, new Vector4Definition(0, 1, 0, 1));
-		this.selectWorkerInsideFrame.set(selectWorkerInsideIconFrameBackdrop);
-		selectWorkerInsideIconFrameBackdrop
-				.addSetPoint(new SetPoint(FramePoint.CENTER, this.selectWorkerInsideFrame, FramePoint.CENTER, 0, 0));
-		this.selectWorkerInsideFrame
-				.addSetPoint(new SetPoint(FramePoint.TOPLEFT, this.queueIconFrames[1], FramePoint.TOPLEFT, 0, 0));
-		this.selectWorkerInsideFrame.setWidth(this.frontQueueIconWidth);
-		this.selectWorkerInsideFrame.setHeight(this.frontQueueIconWidth);
-		selectWorkerInsideIconFrameBackdrop.setWidth(this.frontQueueIconWidth);
-		selectWorkerInsideIconFrameBackdrop.setHeight(this.frontQueueIconWidth);
-		this.smashSimpleInfoPanel.add(this.selectWorkerInsideFrame);
-
-		final int halfSelectionMaxSize = this.selectedUnitFrames.length / 3;
-		for (int i = 0; i < this.selectedUnitFrames.length; i++) {
-			{
-				final FilterModeTextureFrame selectedSubgroupHighlightBackdrop = new FilterModeTextureFrame(
-						"SmashMultiSelectUnitIconHighlightBackdrop", this.smashSimpleInfoPanel, true,
-						new Vector4Definition(0, 1, 0, 1));
-				selectedSubgroupHighlightBackdrop.setFilterMode(MdlxLayerFilterMode2.ADDITIVE);
-				this.selectedUnitHighlightBackdrop[i] = selectedSubgroupHighlightBackdrop;
-				selectedSubgroupHighlightBackdrop.setTexture("SelectedSubgroupHighlight", this.rootFrame);
-				selectedSubgroupHighlightBackdrop.setWidth(this.frontQueueIconWidth * 1.37f);
-				selectedSubgroupHighlightBackdrop.setHeight(this.frontQueueIconWidth * 1.75f);
-				selectedSubgroupHighlightBackdrop.setColor(1.0f, 1.0f, 0.0f, 1.0f);
-				this.smashSimpleInfoPanel.add(selectedSubgroupHighlightBackdrop);
-				selectedSubgroupHighlightBackdrop
-						.addSetPoint(new SetPoint(FramePoint.TOPLEFT, this.smashSimpleInfoPanel, FramePoint.TOPLEFT,
-								((-this.frontQueueIconWidth * .37f) / 2) + (this.frontQueueIconWidth * .10f)
-										+ (this.frontQueueIconWidth * 1.10f * (i % halfSelectionMaxSize)),
-								(((this.frontQueueIconWidth * .37f) / 2) + (this.frontQueueIconWidth * -.75f))
-										- (this.frontQueueIconWidth * 1.5f * (i / halfSelectionMaxSize))));
-			}
-			{
-				final TextureFrame cargoBackdrop = new TextureFrame("SmashCargoBackdrop", this.smashSimpleInfoPanel,
-						true, new Vector4Definition(0, 1, 0, 1));
-				cargoBackdrop.setVisible(false);
-				this.cargoBackdrop[i] = cargoBackdrop;
-				cargoBackdrop.setTexture("CargoBackdrop", this.rootFrame);
-				cargoBackdrop.setWidth(this.frontQueueIconWidth * 1.37f);
-				cargoBackdrop.setHeight(this.frontQueueIconWidth * 1.75f);
-				cargoBackdrop.setColor(1.0f, 1.0f, 0.0f, 1.0f);
-				this.smashSimpleInfoPanel.add(cargoBackdrop);
-				cargoBackdrop
-						.addSetPoint(new SetPoint(FramePoint.TOPLEFT, this.smashSimpleInfoPanel, FramePoint.TOPLEFT,
-								((-this.frontQueueIconWidth * .37f) / 2) + (this.frontQueueIconWidth * .0f)
-										+ (this.frontQueueIconWidth * 1.20f * (i % halfSelectionMaxSize)),
-								(((this.frontQueueIconWidth * .37f) / 2) + (this.frontQueueIconWidth * -.75f))
-										- (this.frontQueueIconWidth * 1.5f * (i / halfSelectionMaxSize))));
-			}
-		}
-		this.cargoClickListener = new MeleeUIAnon702(this);
-		this.multiSelectClickListener = new MeleeUIAnon701(this);
-		for (int i = 0; i < this.selectedUnitFrames.length; i++) {
-			this.selectedUnitFrames[i] = new MultiSelectionIcon("SmashMultiSelectUnitIcon", this.smashSimpleInfoPanel,
-					this.multiSelectClickListener, i);
-			final TextureFrame multiSelectUnitIconFrameBackdrop = new TextureFrame("SmashMultiSelectUnitIconBackdrop",
-					this.selectedUnitFrames[i], false, new Vector4Definition(0, 1, 0, 1));
-
-			final SimpleStatusBarFrame hpBarFrame = new SimpleStatusBarFrame(
-					"SmashMultiSelectHpBar" + this.hpBarFrameIndex, this.smashSimpleInfoPanel, true, true, 3.0f);
-			hpBarFrame.getBarFrame().setTexture("SimpleHpBarConsole", this.rootFrame);
-			hpBarFrame.getBorderFrame().setTexture("Textures\\Black32.blp", this.rootFrame);
-			hpBarFrame.setWidth(this.frontQueueIconWidth);
-			hpBarFrame.setHeight(this.frontQueueIconWidth * MultiSelectionIcon.HP_BAR_HEIGHT_RATIO);
-			hpBarFrame.addSetPoint(new SetPoint(FramePoint.TOP, multiSelectUnitIconFrameBackdrop, FramePoint.BOTTOM, 0,
-					-this.frontQueueIconWidth * MultiSelectionIcon.HP_BAR_SPACING_RATIO));
-
-			final SimpleStatusBarFrame manaBarFrame = new SimpleStatusBarFrame(
-					"SmashMultiSelectManaBar" + this.hpBarFrameIndex, this.smashSimpleInfoPanel, true, true, 3.0f);
-			manaBarFrame.getBarFrame().setTexture("SimpleManaBarConsole", this.rootFrame);
-			manaBarFrame.getBorderFrame().setTexture("Textures\\Black32.blp", this.rootFrame);
-			manaBarFrame.setWidth(this.frontQueueIconWidth);
-			manaBarFrame.setHeight(this.frontQueueIconWidth * MultiSelectionIcon.HP_BAR_HEIGHT_RATIO);
-			manaBarFrame.addSetPoint(new SetPoint(FramePoint.TOP, hpBarFrame, FramePoint.BOTTOM, 0,
-					-this.frontQueueIconWidth * MultiSelectionIcon.HP_BAR_SPACING_RATIO));
-			manaBarFrame.getBarFrame().setColor(0f, 0f, 1f, 1f);
-
-			this.selectedUnitFrames[i].set(multiSelectUnitIconFrameBackdrop, hpBarFrame, manaBarFrame);
-			multiSelectUnitIconFrameBackdrop
-					.addSetPoint(new SetPoint(FramePoint.CENTER, this.selectedUnitFrames[i], FramePoint.CENTER, 0, 0));
-			this.selectedUnitFrames[i]
-					.addSetPoint(new SetPoint(FramePoint.TOPLEFT, this.smashSimpleInfoPanel, FramePoint.TOPLEFT,
-							(this.frontQueueIconWidth * .10f)
-									+ (this.frontQueueIconWidth * 1.10f * (i % halfSelectionMaxSize)),
-							(this.frontQueueIconWidth * -.75f)
-									- (this.frontQueueIconWidth * 1.5f * (i / halfSelectionMaxSize))));
-			this.selectedUnitFrames[i].setWidth(this.frontQueueIconWidth);
-			this.selectedUnitFrames[i].setHeight(this.frontQueueIconWidth);
-			multiSelectUnitIconFrameBackdrop.setWidth(this.frontQueueIconWidth);
-			multiSelectUnitIconFrameBackdrop.setHeight(this.frontQueueIconWidth);
-			this.smashSimpleInfoPanel.add(this.selectedUnitFrames[i]);
-
-			this.selectedUnitFrames[i].setVisible(false);
-		}
-		for (int i = 0; i < this.cargoUnitFrames.length; i++) {
-			this.cargoUnitFrames[i] = new MultiSelectionIcon("SmashMultiSelectUnitIcon", this.smashSimpleInfoPanel,
-					this.cargoClickListener, i);
-			this.cargoUnitFrames[i].setVisible(false);
-			final TextureFrame cargoUnitIconFrameBackdrop = new TextureFrame("SmashCargoUnitIconBackdrop",
-					this.cargoUnitFrames[i], false, new Vector4Definition(0, 1, 0, 1));
-
-			final SimpleStatusBarFrame hpBarFrame = new SimpleStatusBarFrame(
-					"SmashMultiSelectHpBar" + this.hpBarFrameIndex, this.smashSimpleInfoPanel, true, true, 3.0f);
-			hpBarFrame.getBarFrame().setTexture("SimpleHpBarConsole", this.rootFrame);
-			hpBarFrame.getBorderFrame().setTexture("Textures\\Black32.blp", this.rootFrame);
-			hpBarFrame.setWidth(this.frontQueueIconWidth);
-			hpBarFrame.setHeight(this.frontQueueIconWidth * MultiSelectionIcon.HP_BAR_HEIGHT_RATIO);
-			hpBarFrame.addSetPoint(new SetPoint(FramePoint.TOP, cargoUnitIconFrameBackdrop, FramePoint.BOTTOM, 0,
-					-this.frontQueueIconWidth * MultiSelectionIcon.HP_BAR_SPACING_RATIO));
-
-			final SimpleStatusBarFrame manaBarFrame = new SimpleStatusBarFrame(
-					"SmashMultiSelectManaBar" + this.hpBarFrameIndex, this.smashSimpleInfoPanel, true, true, 3.0f);
-			manaBarFrame.getBarFrame().setTexture("SimpleManaBarConsole", this.rootFrame);
-			manaBarFrame.getBorderFrame().setTexture("Textures\\Black32.blp", this.rootFrame);
-			manaBarFrame.setWidth(this.frontQueueIconWidth);
-			manaBarFrame.setHeight(this.frontQueueIconWidth * MultiSelectionIcon.HP_BAR_HEIGHT_RATIO);
-			manaBarFrame.addSetPoint(new SetPoint(FramePoint.TOP, hpBarFrame, FramePoint.BOTTOM, 0,
-					-this.frontQueueIconWidth * MultiSelectionIcon.HP_BAR_SPACING_RATIO));
-			manaBarFrame.getBarFrame().setColor(0f, 0f, 1f, 1f);
-
-			this.cargoUnitFrames[i].set(cargoUnitIconFrameBackdrop, hpBarFrame, manaBarFrame);
-			cargoUnitIconFrameBackdrop
-					.addSetPoint(new SetPoint(FramePoint.CENTER, this.cargoUnitFrames[i], FramePoint.CENTER, 0, 0));
-			this.cargoUnitFrames[i]
-					.addSetPoint(new SetPoint(FramePoint.TOPLEFT, this.smashSimpleInfoPanel, FramePoint.TOPLEFT,
-							(this.frontQueueIconWidth * .0f)
-									+ (this.frontQueueIconWidth * 1.20f * (i % halfSelectionMaxSize)),
-							(this.frontQueueIconWidth * -.75f)
-									- (this.frontQueueIconWidth * 1.5f * (i / halfSelectionMaxSize))));
-			this.cargoUnitFrames[i].setWidth(this.frontQueueIconWidth);
-			this.cargoUnitFrames[i].setHeight(this.frontQueueIconWidth);
-			cargoUnitIconFrameBackdrop.setWidth(this.frontQueueIconWidth);
-			cargoUnitIconFrameBackdrop.setHeight(this.frontQueueIconWidth);
-			this.smashSimpleInfoPanel.add(this.cargoUnitFrames[i]);
-
-			this.cargoUnitFrames[i].setVisible(false);
-		}
-
-		this.smashAttack1IconWrapper = (SimpleFrame) this.rootFrame.createSimpleFrame("SmashSimpleInfoPanelIconDamage",
-				this.simpleInfoPanelUnitDetail, 0);
-		this.smashAttack1IconWrapper.addSetPoint(new SetPoint(FramePoint.TOPLEFT, this.simpleInfoPanelUnitDetail,
-				FramePoint.TOPLEFT, 0, GameUI.convertY(this.uiViewport, -0.040f)));
-		this.smashAttack1IconWrapper.setWidth(GameUI.convertX(this.uiViewport, 0.1f));
-		this.smashAttack1IconWrapper.setHeight(GameUI.convertY(this.uiViewport, 0.030125f));
-		this.attack1Icon = this.rootFrame.createSimpleFrame("SimpleInfoPanelIconDamage", this.smashAttack1IconWrapper,
-				0);
-		this.attack1IconBackdrop = (TextureFrame) this.rootFrame.getFrameByName("InfoPanelIconBackdrop", 0);
-		this.attack1InfoPanelIconValue = (StringFrame) this.rootFrame.getFrameByName("InfoPanelIconValue", 0);
-		this.attack1InfoPanelIconLevel = (StringFrame) this.rootFrame.getFrameByName("InfoPanelIconLevel", 0);
-
-		this.smashAttack2IconWrapper = (SimpleFrame) this.rootFrame.createSimpleFrame("SmashSimpleInfoPanelIconDamage",
-				this.simpleInfoPanelUnitDetail, 0);
-		this.smashAttack2IconWrapper
-				.addSetPoint(new SetPoint(FramePoint.TOPLEFT, this.simpleInfoPanelUnitDetail, FramePoint.TOPLEFT,
-						GameUI.convertX(this.uiViewport, 0.1f), GameUI.convertY(this.uiViewport, -0.03925f)));
-		this.smashAttack2IconWrapper.setWidth(GameUI.convertX(this.uiViewport, 0.1f));
-		this.smashAttack2IconWrapper.setHeight(GameUI.convertY(this.uiViewport, 0.030125f));
-		this.attack2Icon = this.rootFrame.createSimpleFrame("SimpleInfoPanelIconDamage", this.smashAttack2IconWrapper,
-				1);
-		this.attack2IconBackdrop = (TextureFrame) this.rootFrame.getFrameByName("InfoPanelIconBackdrop", 1);
-		this.attack2InfoPanelIconValue = (StringFrame) this.rootFrame.getFrameByName("InfoPanelIconValue", 1);
-		this.attack2InfoPanelIconLevel = (StringFrame) this.rootFrame.getFrameByName("InfoPanelIconLevel", 1);
-
-		this.smashArmorIconWrapper = (SimpleFrame) this.rootFrame.createSimpleFrame("SmashSimpleInfoPanelIconArmor",
-				this.simpleInfoPanelUnitDetail, 0);
-		this.smashArmorIconWrapper.addSetPoint(new SetPoint(FramePoint.TOPLEFT, this.simpleInfoPanelUnitDetail,
-				FramePoint.TOPLEFT, GameUI.convertX(this.uiViewport, 0f), GameUI.convertY(this.uiViewport, -0.0705f)));
-		this.smashArmorIconWrapper.setWidth(GameUI.convertX(this.uiViewport, 0.1f));
-		this.smashArmorIconWrapper.setHeight(GameUI.convertY(this.uiViewport, 0.030125f));
-		this.armorIcon = this.rootFrame.createSimpleFrame("SimpleInfoPanelIconArmor", this.smashArmorIconWrapper, 0);
-		this.armorIconBackdrop = (TextureFrame) this.rootFrame.getFrameByName("InfoPanelIconBackdrop", 0);
-		this.armorInfoPanelIconValue = (StringFrame) this.rootFrame.getFrameByName("InfoPanelIconValue", 0);
-		this.armorInfoPanelIconLevel = (StringFrame) this.rootFrame.getFrameByName("InfoPanelIconLevel", 0);
-
-		this.smashHeroInfoPanelWrapper = (SimpleFrame) this.rootFrame.createSimpleFrame("SmashSimpleInfoPanelIconHero",
-				this.simpleInfoPanelUnitDetail, 0);
-		this.smashHeroInfoPanelWrapper.addSetPoint(new SetPoint(FramePoint.TOPLEFT, this.simpleInfoPanelUnitDetail,
-				FramePoint.TOPLEFT, GameUI.convertX(this.uiViewport, 0.1f), GameUI.convertY(this.uiViewport, -0.037f)));
-		this.smashHeroInfoPanelWrapper.setWidth(GameUI.convertX(this.uiViewport, 0.1f));
-		this.smashHeroInfoPanelWrapper.setHeight(GameUI.convertY(this.uiViewport, 0.0625f));
-		this.heroInfoPanel = this.rootFrame.createSimpleFrame("SimpleInfoPanelIconHero", this.smashHeroInfoPanelWrapper,
-				0);
-		this.primaryAttributeIcon = (TextureFrame) this.rootFrame.getFrameByName("InfoPanelIconHeroIcon", 0);
-		this.strengthValue = (StringFrame) this.rootFrame.getFrameByName("InfoPanelIconHeroStrengthValue", 0);
-		this.agilityValue = (StringFrame) this.rootFrame.getFrameByName("InfoPanelIconHeroAgilityValue", 0);
-		this.intelligenceValue = (StringFrame) this.rootFrame.getFrameByName("InfoPanelIconHeroIntellectValue", 0);
-
-		this.inventoryBarFrame = (SimpleFrame) this.rootFrame.createSimpleFrame("SmashSimpleInventoryBar",
-				this.smashSimpleInfoPanel, 0);
-		this.inventoryBarFrame.setWidth(GameUI.convertX(this.uiViewport, 0.079f));
-		this.inventoryBarFrame.setHeight(GameUI.convertY(this.uiViewport, 0.115f));
-		this.inventoryBarFrame.addSetPoint(new SetPoint(FramePoint.BOTTOMRIGHT, this.consoleUI, FramePoint.BOTTOMLEFT,
-				GameUI.convertX(this.uiViewport, 0.591f), GameUI.convertY(this.uiViewport, 0.0f)));
-
-		if (GameUI.DEBUG) {
-			final FilterModeTextureFrame placeholderPreview = new FilterModeTextureFrame(null, this.inventoryBarFrame,
-					false, null);
-			placeholderPreview.setFilterMode(MdlxLayerFilterMode2.ADDALPHA);
-			placeholderPreview.setTexture("ReplaceableTextures\\TeamColor\\TeamColor06.blp", this.rootFrame);
-			placeholderPreview.setSetAllPoints(true);
-			this.inventoryBarFrame.add(placeholderPreview);
-		}
-
-		int commandButtonIndex = 0;
-		final BitmapFont inventoryNumberOverlayFont = this.rootFrame.generateFont(DEFAULT_INVENTORY_ICON_WIDTH * 0.25f);
-		for (int j = 0; j < INVENTORY_HEIGHT; j++) {
-			for (int i = 0; i < INVENTORY_WIDTH; i++) {
-				final CommandCardIcon commandCardIcon = new CommandCardIcon(
-						"SmashInventoryButton_" + commandButtonIndex, this.inventoryBarFrame,
-						this.itemCommandCardCommandListener);
-				this.inventoryBarFrame.add(commandCardIcon);
-				final TextureFrame iconFrame = new TextureFrame("SmashInventoryButton_" + commandButtonIndex + "_Icon",
-						this.rootFrame, false, null);
-				final TextureFrame numberOverlayFrame = new TextureFrame(
-						"SmashCommandButton_" + commandButtonIndex + "_NumberOverlay", this.rootFrame, true, null);
-				final SpriteFrame cooldownFrame = (SpriteFrame) this.rootFrame.createFrameByType("SPRITE",
-						"SmashInventoryButton_" + commandButtonIndex + "_Cooldown", this.rootFrame, "", 0);
-				commandCardIcon.addSetPoint(new SetPoint(FramePoint.TOPLEFT, this.inventoryBarFrame, FramePoint.TOPLEFT,
-						GameUI.convertX(this.uiViewport, 0.0037f + (0.04f * i)),
-						GameUI.convertY(this.uiViewport, -0.0021f - (0.03815f * j))));
-				commandCardIcon.setWidth(GameUI.convertX(this.uiViewport, DEFAULT_INVENTORY_ICON_WIDTH));
-				commandCardIcon.setHeight(GameUI.convertY(this.uiViewport, DEFAULT_INVENTORY_ICON_WIDTH));
-				iconFrame.addSetPoint(new SetPoint(FramePoint.CENTER, commandCardIcon, FramePoint.CENTER, 0, 0));
-				iconFrame.setWidth(GameUI.convertX(this.uiViewport, DEFAULT_INVENTORY_ICON_WIDTH));
-				iconFrame.setHeight(GameUI.convertY(this.uiViewport, DEFAULT_INVENTORY_ICON_WIDTH));
-				iconFrame.setTexture(ImageUtils.DEFAULT_ICON_PATH, this.rootFrame);
-				cooldownFrame.addSetPoint(new SetPoint(FramePoint.CENTER, commandCardIcon, FramePoint.CENTER, 0, 0));
-				this.rootFrame.setSpriteFrameModel(cooldownFrame, this.rootFrame.getSkinField("CommandButtonCooldown"));
-				cooldownFrame.setWidth(GameUI.convertX(this.uiViewport, DEFAULT_INVENTORY_ICON_WIDTH));
-				cooldownFrame.setHeight(GameUI.convertY(this.uiViewport, DEFAULT_INVENTORY_ICON_WIDTH));
-				cooldownFrame.setModelScale(DEFAULT_INVENTORY_ICON_WIDTH / DEFAULT_COMMAND_CARD_ICON_WIDTH);
-
-				numberOverlayFrame.addSetPoint(
-						new SetPoint(FramePoint.BOTTOMRIGHT, commandCardIcon, FramePoint.BOTTOMRIGHT, 0, 0));
-				numberOverlayFrame.setWidth(GameUI.convertX(this.uiViewport, DEFAULT_INVENTORY_ICON_WIDTH) * 0.4f);
-				numberOverlayFrame.setHeight(GameUI.convertY(this.uiViewport, DEFAULT_INVENTORY_ICON_WIDTH) * 0.4f);
-				numberOverlayFrame.setTexture("CommandButtonNumberOverlay", this.rootFrame);
-				final SingleStringFrame numberOverlayStringFrame = new SingleStringFrame(
-						"SmashCommandButton_NumberOverlayText", numberOverlayFrame, Color.WHITE, TextJustify.CENTER,
-						TextJustify.BOTTOM, inventoryNumberOverlayFont);
-				numberOverlayStringFrame.setSetAllPoints(true);
-
-				commandCardIcon.set(iconFrame, null, cooldownFrame, null, numberOverlayFrame, numberOverlayStringFrame);
-				this.inventoryIcons[j][i] = commandCardIcon;
-				commandCardIcon.clear();
-				commandButtonIndex++;
-			}
-		}
-		this.inventoryTitleFrame = this.rootFrame.createStringFrame("SmashInventoryText", this.inventoryBarFrame,
-				new Color(0xFCDE12FF), TextJustify.CENTER, TextJustify.MIDDLE, 0.0109f);
-		this.rootFrame.setText(this.inventoryTitleFrame, this.rootFrame.getTemplates().getDecoratedString("INVENTORY"));
-		this.inventoryTitleFrame
-				.addSetPoint(new SetPoint(FramePoint.TOPLEFT, this.inventoryBarFrame, FramePoint.TOPLEFT,
-						GameUI.convertX(this.uiViewport, 0.004f), GameUI.convertY(this.uiViewport, 0.0165625f)));
-		this.inventoryTitleFrame.setWidth(
-				GameUI.convertX(this.uiViewport, WarsmashConstants.USE_NINE_ITEM_INVENTORY ? 0.101f : 0.071f));
-		this.inventoryTitleFrame.setHeight(GameUI.convertX(this.uiViewport, 0.01125f));
-		this.inventoryTitleFrame.setFontShadowColor(new Color(0f, 0f, 0f, 0.9f));
-		this.inventoryTitleFrame.setFontShadowOffsetX(GameUI.convertX(this.uiViewport, 0.001f));
-		this.inventoryTitleFrame.setFontShadowOffsetY(GameUI.convertY(this.uiViewport, -0.001f));
-		try {
-			this.consoleInventoryNoCapacityTexture = ImageUtils.getAnyExtensionTexture(this.dataSource,
-					this.rootFrame.getSkinField("ConsoleInventoryNoCapacity"));
-		}
-		catch (final Exception exc) {
-			LOGGER.catching(exc);
-		}
-
-		this.inventoryCover = this.rootFrame.createSimpleFrame("SmashConsoleInventoryCover", this.rootFrame, 0);
-
-		final Element fontHeights = this.war3MapViewer.miscData.get("FontHeights");
-		final float worldFrameMessageFontHeight = fontHeights.getFieldFloatValue("WorldFrameMessage");
-		this.errorMessageFrame = this.rootFrame.createStringFrame("SmashErrorMessageFrame", this.rootFrame,
-				new Color(0xFFCC00FF), TextJustify.LEFT, TextJustify.MIDDLE, worldFrameMessageFontHeight);
-		this.errorMessageFrame.addAnchor(new AnchorDefinition(FramePoint.BOTTOMLEFT,
-				GameUI.convertX(this.uiViewport, 0.212f), GameUI.convertY(this.uiViewport, 0.182f)));
-		this.errorMessageFrame.setWidth(GameUI.convertX(this.uiViewport, 0.35f));
-		this.errorMessageFrame.setHeight(GameUI.convertY(this.uiViewport, worldFrameMessageFontHeight));
-
-		this.errorMessageFrame.setFontShadowColor(new Color(0f, 0f, 0f, 0.9f));
-		this.errorMessageFrame.setFontShadowOffsetX(GameUI.convertX(this.uiViewport, 0.001f));
-		this.errorMessageFrame.setFontShadowOffsetY(GameUI.convertY(this.uiViewport, -0.001f));
-		this.errorMessageFrame.setVisible(false);
-
-		this.worldFrameUnitMessageFontHeight = fontHeights.getFieldFloatValue("WorldFrameUnitMessage");
-
-		commandButtonIndex = 0;
-		final BitmapFont commandCardNumberOverlayFont = this.rootFrame
-				.generateFont(DEFAULT_COMMAND_CARD_ICON_WIDTH * 0.25f);
-		this.smashCommandButtons = (SimpleFrame) this.rootFrame.createFrameByType("SIMPLEFRAME", "SmashCommandButtons",
-				this.rootFrame, "", 0);
-		for (int j = 0; j < COMMAND_CARD_HEIGHT; j++) {
-			for (int i = 0; i < COMMAND_CARD_WIDTH; i++) {
-				final CommandCardIcon commandCardIcon = new CommandCardIcon("SmashCommandButton_" + commandButtonIndex,
-						this.rootFrame, this);
-				this.smashCommandButtons.add(commandCardIcon);
-				final TextureFrame iconFrame = new TextureFrame("SmashCommandButton_" + commandButtonIndex + "_Icon",
-						this.rootFrame, false, null);
-				final FilterModeTextureFrame activeHighlightFrame = new FilterModeTextureFrame(
-						"SmashCommandButton_" + commandButtonIndex + "_ActiveHighlight", this.rootFrame, true, null);
-				activeHighlightFrame.setFilterMode(MdlxLayerFilterMode2.ADDALPHA);
-				final TextureFrame numberOverlayFrame = new TextureFrame(
-						"SmashCommandButton_" + commandButtonIndex + "_NumberOverlay", this.rootFrame, true, null);
-				final SpriteFrame cooldownFrame = (SpriteFrame) this.rootFrame.createFrameByType("SPRITE",
-						"SmashCommandButton_" + commandButtonIndex + "_Cooldown", this.rootFrame, "", 0);
-				final SpriteFrame autocastFrame = (SpriteFrame) this.rootFrame.createFrameByType("SPRITE",
-						"SmashCommandButton_" + commandButtonIndex + "_Autocast", this.rootFrame, "", 0);
-				commandCardIcon.addAnchor(new AnchorDefinition(FramePoint.BOTTOMLEFT,
-						GameUI.convertX(this.uiViewport,
-								0.6175f + (WarsmashConstants.USE_NINE_ITEM_INVENTORY ? 0.0405f : 0.0f) + (0.0434f * i)),
-						GameUI.convertY(this.uiViewport, 0.095f - (0.044f * j))));
-				commandCardIcon.setWidth(GameUI.convertX(this.uiViewport, DEFAULT_COMMAND_CARD_ICON_WIDTH));
-				commandCardIcon.setHeight(GameUI.convertY(this.uiViewport, DEFAULT_COMMAND_CARD_ICON_WIDTH));
-				iconFrame.addSetPoint(new SetPoint(FramePoint.CENTER, commandCardIcon, FramePoint.CENTER, 0, 0));
-				iconFrame.setWidth(GameUI.convertX(this.uiViewport, DEFAULT_COMMAND_CARD_ICON_WIDTH));
-				iconFrame.setHeight(GameUI.convertY(this.uiViewport, DEFAULT_COMMAND_CARD_ICON_WIDTH));
-				iconFrame.setTexture(ImageUtils.DEFAULT_ICON_PATH, this.rootFrame);
-				activeHighlightFrame
-						.addSetPoint(new SetPoint(FramePoint.CENTER, commandCardIcon, FramePoint.CENTER, 0, 0));
-				activeHighlightFrame.setWidth(GameUI.convertX(this.uiViewport, DEFAULT_COMMAND_CARD_ICON_WIDTH));
-				activeHighlightFrame.setHeight(GameUI.convertY(this.uiViewport, DEFAULT_COMMAND_CARD_ICON_WIDTH));
-				activeHighlightFrame.setTexture("CommandButtonActiveHighlight", this.rootFrame);
-
-				numberOverlayFrame.addSetPoint(
-						new SetPoint(FramePoint.BOTTOMRIGHT, commandCardIcon, FramePoint.BOTTOMRIGHT, 0, 0));
-				numberOverlayFrame.setWidth(GameUI.convertX(this.uiViewport, DEFAULT_COMMAND_CARD_ICON_WIDTH) * 0.4f);
-				numberOverlayFrame.setHeight(GameUI.convertY(this.uiViewport, DEFAULT_COMMAND_CARD_ICON_WIDTH) * 0.4f);
-				numberOverlayFrame.setTexture("CommandButtonNumberOverlay", this.rootFrame);
-				final SingleStringFrame numberOverlayStringFrame = new SingleStringFrame(
-						"SmashCommandButton_NumberOverlayText", numberOverlayFrame, Color.WHITE, TextJustify.CENTER,
-						TextJustify.BOTTOM, commandCardNumberOverlayFont);
-//				numberOverlayStringFrame.addAnchor(new AnchorDefinition(FramePoint.CENTER, 0, 0));
-				numberOverlayStringFrame.setSetAllPoints(true);
-				cooldownFrame.addSetPoint(new SetPoint(FramePoint.CENTER, commandCardIcon, FramePoint.CENTER, 0, 0));
-				this.rootFrame.setSpriteFrameModel(cooldownFrame, this.rootFrame.getSkinField("CommandButtonCooldown"));
-				cooldownFrame.setWidth(GameUI.convertX(this.uiViewport, DEFAULT_COMMAND_CARD_ICON_WIDTH));
-				cooldownFrame.setHeight(GameUI.convertY(this.uiViewport, DEFAULT_COMMAND_CARD_ICON_WIDTH));
-				autocastFrame.addSetPoint(new SetPoint(FramePoint.CENTER, commandCardIcon, FramePoint.CENTER, 0, 0));
-				this.rootFrame.setSpriteFrameModel(autocastFrame, this.rootFrame.getSkinField("CommandButtonAutocast"));
-				autocastFrame.setWidth(GameUI.convertX(this.uiViewport, DEFAULT_COMMAND_CARD_ICON_WIDTH));
-				autocastFrame.setHeight(GameUI.convertY(this.uiViewport, DEFAULT_COMMAND_CARD_ICON_WIDTH));
-				commandCardIcon.set(iconFrame, activeHighlightFrame, cooldownFrame, autocastFrame, numberOverlayFrame,
-						numberOverlayStringFrame);
-				this.commandCard[j][i] = commandCardIcon;
-				commandCardIcon.clear();
-				commandButtonIndex++;
-			}
-		}
-
-		this.tooltipFrame = this.rootFrame.createFrame("SmashToolTip", this.rootFrame, 0, 0);
-		this.tooltipFrame.addAnchor(new AnchorDefinition(FramePoint.BOTTOMRIGHT, GameUI.convertX(this.uiViewport, 0.f),
-				GameUI.convertY(this.uiViewport, 0.176f)));
-		this.tooltipFrame.setWidth(GameUI.convertX(this.uiViewport, 0.280f));
-		this.tooltipText = (StringFrame) this.rootFrame.getFrameByName("SmashToolTipText", 0);
-		this.tooltipText.setWidth(GameUI.convertX(this.uiViewport, 0.274f));
-		this.tooltipText.addAnchor(new AnchorDefinition(FramePoint.TOPLEFT, GameUI.convertX(this.uiViewport, 0.003f),
-				GameUI.convertY(this.uiViewport, -0.003f)));
-		this.tooltipFrame.setVisible(false);
-
-		this.hovertipFrame = this.rootFrame.createFrame("SmashHoverTip", this.rootFrame, 0, 0);
-		this.hovertipText = (StringFrame) this.rootFrame.getFrameByName("SmashHoverTipText", 0);
-		this.hovertipText.setWidth(GameUI.convertX(this.uiViewport, 0.274f));
-		this.hovertipText.addAnchor(new AnchorDefinition(FramePoint.TOPLEFT, GameUI.convertX(this.uiViewport, 0.006f),
-				GameUI.convertY(this.uiViewport, -0.006f)));
-		this.hovertipFrame.setVisible(false);
-
-		this.tooltipUberTipText = (StringFrame) this.rootFrame.getFrameByName("SmashUberTipText", 0);
-		this.tooltipUberTipText.setWidth(GameUI.convertX(this.uiViewport, 0.274f));
-		this.uberTipNoResourcesSetPoint = new SetPoint(FramePoint.TOPLEFT, this.tooltipText, FramePoint.BOTTOMLEFT, 0,
-				GameUI.convertY(this.uiViewport, -0.004f));
-		this.uberTipWithResourcesSetPoint = new SetPoint(FramePoint.TOPLEFT, this.tooltipText, FramePoint.BOTTOMLEFT, 0,
-				GameUI.convertY(this.uiViewport, -0.014f));
-		this.tooltipUberTipText.addSetPoint(this.uberTipNoResourcesSetPoint);
-		this.tooltipResourceFrames = new UIFrame[ResourceType.VALUES.length];
-		this.tooltipResourceIconFrames = new TextureFrame[ResourceType.VALUES.length];
-		this.tooltipResourceTextFrames = new StringFrame[ResourceType.VALUES.length];
-		for (int i = 0; i < this.tooltipResourceFrames.length; i++) {
-			this.tooltipResourceFrames[i] = this.rootFrame.createFrame("SmashToolTipIconResource", this.tooltipFrame, 0,
-					i);
-			this.tooltipResourceIconFrames[i] = (TextureFrame) this.rootFrame
-					.getFrameByName("SmashToolTipIconResourceBackdrop", i);
-			this.tooltipResourceTextFrames[i] = (StringFrame) this.rootFrame
-					.getFrameByName("SmashToolTipIconResourceLabel", i);
-			this.tooltipResourceFrames[i].addSetPoint(new SetPoint(FramePoint.TOPLEFT, this.tooltipText,
-					FramePoint.BOTTOMLEFT, GameUI.convertX(this.uiViewport, 0.004f + (0.032f * i)),
-					GameUI.convertY(this.uiViewport, -0.001f)));
-			// have we really no better API than the below???
-			((AbstractUIFrame) this.tooltipFrame).add(this.tooltipResourceFrames[i]);
-			this.rootFrame.remove(this.tooltipResourceFrames[i]);
-		}
-
-		this.cinematicPanel = this.rootFrame.createFrame("CinematicPanel", this.rootFrame, 0, 0);
-		this.cinematicPanel.setVisible(false);
-		this.cinematicSpeakerText = (StringFrame) this.rootFrame.getFrameByName("CinematicSpeakerText", 0);
-		this.rootFrame.setText(this.cinematicSpeakerText, "");
-		this.cinematicDialogueText = (StringFrame) this.rootFrame.getFrameByName("CinematicDialogueText", 0);
-		this.rootFrame.setText(this.cinematicDialogueText, "");
-		this.cinematicScenePanel = this.rootFrame.getFrameByName("CinematicScenePanel", 0);
-		final SpriteFrame2 cinematicPortraitSprite = (SpriteFrame2) this.rootFrame.getFrameByName("CinematicPortrait",
-				0);
-		this.cinematicPortrait = new CinematicPortrait(cinematicPortraitSprite, this.cinematicScenePanel);
-		positionPortrait();
-
-		// this.tooltipFrame = this.rootFrame.createFrameByType("BACKDROP",
-		// "SmashToolTipBackdrop", this.rootFrame, "", 0);
-
-		this.cursorFrame = (SpriteFrame) this.rootFrame.createFrameByType("SPRITE", "SmashCursorFrame", this.rootFrame,
-				"", 0);
-		this.rootFrame.setSpriteFrameModel(this.cursorFrame, this.rootFrame.getSkinField("Cursor"));
-		this.cursorFrame.setSequence("Normal");
-		this.cursorFrame.setZDepth(1.0f);
-		if (WarsmashConstants.CATCH_CURSOR) {
-			Gdx.input.setCursorCatched(true);
-		}
-		this.includeFrames = new String[] { "EscMenuBackdrop", "ScriptDialog", "SmashHoverTip", "SmashHpBar" };
-		this.ignoreFrames = new String[] { "SmashHoverTip", "SmashHpBar", "SmashGameMessageFrame" };
-
-		this.meleeUIMinimap = createMinimap(this.war3MapViewer);
-
-		this.meleeUIAbilityActivationReceiver = new MeleeUIAbilityActivationReceiver(
-				this.war3MapViewer.getLocalPlayerIndex(), new MeleeUIUiSoundLookup(this));
-
-		final MdxModel rallyModel = this.war3MapViewer.loadModelMdx(this.rootFrame.getSkinField("RallyIndicatorDst"));
-		this.rallyPointInstance = (MdxComplexInstance) rallyModel.addInstance();
-		this.rallyPointInstance.rotate(RenderUnit.tempQuat.setFromAxis(RenderMathUtils.VEC3_UNIT_Z,
-				this.war3MapViewer.simulation.getGameplayConstants().getBuildingAngle()));
-		this.rallyPointInstance.setSequenceLoopMode(SequenceLoopMode.ALWAYS_LOOP);
-		SequenceUtils.randomStandSequence(this.rallyPointInstance);
-		this.rallyPointInstance.hide();
-		this.waypointModel = this.war3MapViewer.loadModelMdx(this.rootFrame.getSkinField("WaypointIndicator"));
-
-		this.rootFrame.positionBounds(this.rootFrame, this.uiViewport);
-
-		selectUnit(null);
+		 CRace race = this.localPlayer.getRace();final MeleeUIMainPart4 _s45h = new MeleeUIMainPart4(this, race);
+_s45h.run();
+float infoPanelUnitDetailWidth = _s45h.infoPanelUnitDetailWidth;float buildTimeIndicatorWidth = _s45h.buildTimeIndicatorWidth;float buildTimeIndicatorHeight = _s45h.buildTimeIndicatorHeight;new MeleeUIMainPart3(this, BUFF_DISPLAY_MAX, buildTimeIndicatorWidth, infoPanelUnitDetailWidth, buildTimeIndicatorHeight).run();
 
 	}
 
 	void updateEscMenuCurrentPanel(final UIFrame escMenuBackdrop, final UIFrame escMenuMainPanel,
 			final UIFrame escMenuInnerMainPanel) {
-		this.smashEscMenu.setWidth(escMenuInnerMainPanel.getAssignedWidth());
-		this.smashEscMenu.setHeight(escMenuInnerMainPanel.getAssignedHeight());
-		escMenuBackdrop.setWidth(escMenuInnerMainPanel.getAssignedWidth());
-		escMenuBackdrop.setHeight(escMenuInnerMainPanel.getAssignedHeight());
-		this.smashEscMenu.positionBounds(this.rootFrame, this.uiViewport);
+		this.smashEscMenu.setWidth(escMenuInnerMainPanel.getAssignedWidth());new MeleeUIUpdateEscMenuCurrentPanelPart1(this, escMenuInnerMainPanel, escMenuBackdrop).run();
 
 	}
 
 	@Override
 	public void onClick(final int abilityHandleId, final int orderId, final boolean rightClick) {
-		if (this.selectedUnit == null) {
-			return;
-		}
-		if (orderId == 0) {
-			return;
-		}
-		// TODO not O(N)
-		CAbilityView abilityToUse = null;
-		for (final CAbility ability : this.selectedUnit.getSimulationUnit().getAbilities()) {
-			if (ability.getHandleId() == abilityHandleId) {
-				abilityToUse = ability;
-				break;
-			}
-		}
-		if (abilityToUse != null) {
-			abilityToUse.checkCanUse(this.war3MapViewer.simulation, this.selectedUnit.getSimulationUnit(), orderId,
-					this.meleeUIAbilityActivationReceiver.reset(this, this.war3MapViewer.worldScene.audioContext,
-							this.selectedUnit));
-			if (this.meleeUIAbilityActivationReceiver.isUseOk()) {
-				final BooleanAbilityTargetCheckReceiver<Void> noTargetReceiver = BooleanAbilityTargetCheckReceiver
-						.<Void>getInstance().reset();
-				abilityToUse.checkCanTargetNoTarget(this.war3MapViewer.simulation,
-						this.selectedUnit.getSimulationUnit(), orderId, noTargetReceiver);
-				if (noTargetReceiver.isTargetable()) {
-					final boolean shiftDown = isShiftDown();
-					this.unitOrderListener.issueImmediateOrder(this.selectedUnit.getSimulationUnit().getHandleId(),
-							abilityHandleId, orderId, shiftDown);
-					if (abilityToUse instanceof CAbilityHero) {
-						if ((((CAbilityHero) abilityToUse).getSkillPoints() <= 1) && (orderId != OrderIds.skillmenu)) {
-							// using up the last skill point, so close the menu
-							// TODO this is kind of a stupid hack and should probably be improved later
-							openMenu(0);
-						}
-					}
-					if (this.selectedUnits.size() > 1) {
-						for (final RenderUnit otherSelectedUnit : this.selectedUnits) {
-							if (otherSelectedUnit != this.activeCommandUnit) {
-								abilityToUse = null;
-								for (final CAbility ability : otherSelectedUnit.getSimulationUnit().getAbilities()) {
-									final BooleanAbilityTargetCheckReceiver<Void> receiver = BooleanAbilityTargetCheckReceiver
-											.<Void>getInstance().reset();
-									ability.checkCanTargetNoTarget(this.war3MapViewer.simulation,
-											otherSelectedUnit.getSimulationUnit(), this.activeCommandOrderId, receiver);
-									if (receiver.isTargetable()) {
-										abilityToUse = ability;
-									}
-								}
-								if (abilityToUse != null) {
-									this.unitOrderListener.issueImmediateOrder(
-											otherSelectedUnit.getSimulationUnit().getHandleId(),
-											abilityToUse.getHandleId(), this.activeCommandOrderId, shiftDown);
-								}
-							}
-						}
-					}
-				}
-				else {
-					this.activeCommand = abilityToUse;
-					this.activeCommandOrderId = orderId;
-					this.activeCommandUnit = this.selectedUnit;
-					clearAndRepopulateCommandCard();
-				}
-			}
-		}
-		else {
-			this.unitOrderListener.issueImmediateOrder(this.selectedUnit.getSimulationUnit().getHandleId(),
-					abilityHandleId, orderId, isShiftDown());
-			if (this.selectedUnits.size() > 1) {
-				for (final RenderUnit otherSelectedUnit : this.selectedUnits) {
-					if (otherSelectedUnit != this.activeCommandUnit) {
-						this.unitOrderListener.issueImmediateOrder(otherSelectedUnit.getSimulationUnit().getHandleId(),
-								abilityHandleId, orderId, isShiftDown());
-					}
-				}
-			}
-		}
-		if (rightClick) {
-			this.war3MapViewer.getUiSounds().getSound("AutoCastButtonClick").play(this.uiScene.audioContext, 0, 0, 0);
-		}
-	}
+new MeleeUIMethodsPart2(this).run(abilityHandleId, orderId, rightClick);
+}
 
 	@Override
 	public void openMenu(final int orderId) {
 		if (orderId == 0) {
-			this.subMenuOrderIdStack.clear();
-			this.activeCommandUnit = null;
-			this.activeCommand = null;
-			this.activeCommandOrderId = -1;
+			this.subMenuOrderIdStack.clear();new MeleeUIOpenMenuPart1(this).run();
 		}
 		else {
 			this.subMenuOrderIdStack.add(orderId);
@@ -1366,14 +536,14 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 	@Override
 	public void showInterfaceError(final int playerIndex, final String externStringKey) {
 		if (playerIndex == this.war3MapViewer.getLocalPlayerIndex()) {
-			showLocalCommandErrorString(playerIndex, externStringKey);
-			getUiSoundForError(externStringKey).play(this.uiScene.audioContext, 0, 0, 0);
+			showLocalCommandErrorString(playerIndex, externStringKey);new MeleeUIShowInterfaceErrorPart1(this, externStringKey).run();
 		}
 	}
 
 	UnitSound getUiSoundForError(final String externStringKey) {
-		String sound = "InterfaceError";
-		final String soundKey = externStringKey + "Sound";
+		String sound = "InterfaceError";final MeleeUIGetUiSoundForErrorPart1 _s45h = new MeleeUIGetUiSoundForErrorPart1(this, externStringKey);
+_s45h.run();
+String soundKey = _s45h.soundKey;
 		if (this.rootFrame.hasSkinField(soundKey)) {
 			sound = this.rootFrame.getSkinField(soundKey);
 		}
@@ -1388,308 +558,38 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 	}
 
 	private void showLocalCommandErrorString(final int playerIndex, final String message) {
-		String errorString = this.rootFrame.getErrorString(message);
-		if (errorString.isEmpty() && !message.isEmpty()) {
-			errorString = message; // this may show some NOTEXTERN engine garbage that we should fix later
-		}
-		innerShowLocalCommandErrorString(playerIndex, errorString);
+		String errorString = this.rootFrame.getErrorString(message);new MeleeUIShowLocalCommandErrorStringPart1(this, errorString, message, playerIndex).run();
 	}
 
-	private void innerShowLocalCommandErrorString(final int playerIndex, final String message) {
-		this.rootFrame.setText(this.errorMessageFrame, message);
-		this.errorMessageFrame.setVisible(true);
-		final long millis = TimeUtils.millis();
-		this.lastErrorMessageExpireTime = millis + WORLD_FRAME_MESSAGE_EXPIRE_MILLIS;
-		this.lastErrorMessageFadeTime = millis + WORLD_FRAME_MESSAGE_FADEOUT_MILLIS;
-		this.errorMessageFrame.setAlpha(1.0f);
+	 void innerShowLocalCommandErrorString(final int playerIndex, final String message) {
+		this.rootFrame.setText(this.errorMessageFrame, message);new MeleeUIInnerShowLocalCommandErrorStringPart1(this, WORLD_FRAME_MESSAGE_FADEOUT_MILLIS, WORLD_FRAME_MESSAGE_EXPIRE_MILLIS).run();
 	}
 
 
 
 	public void showGameMessage(final String message, final float expireTime) {
 		final StringFrame gameMessagesFrame = this.rootFrame.createStringFrame("SmashGameMessageFrame", this.rootFrame,
-				Color.WHITE, TextJustify.LEFT, TextJustify.MIDDLE, this.worldFrameUnitMessageFontHeight);
-		gameMessagesFrame.setWidth(GameUI.convertX(this.uiViewport, 0.35f));
-//		gameMessagesFrame.setHeight(GameUI.convertY(this.uiViewport, this.worldFrameUnitMessageFontHeight));
-
-		gameMessagesFrame.setFontShadowColor(new Color(0f, 0f, 0f, 0.9f));
-		gameMessagesFrame.setFontShadowOffsetX(GameUI.convertX(this.uiViewport, 0.001f));
-		gameMessagesFrame.setFontShadowOffsetY(GameUI.convertY(this.uiViewport, -0.001f));
-
-		this.rootFrame.setText(gameMessagesFrame, message);
-		gameMessagesFrame.setVisible(true);
-
-		final long millis = TimeUtils.millis();
-
-		final long lastGameMessageExpireTime = millis + (long) (expireTime * 1000);
-		final long lastGameMessageFadeTime = millis + (long) (expireTime * 900);
-		gameMessagesFrame.addAnchor(new AnchorDefinition(FramePoint.LEFT, 0, 0));
-		if (!this.gameMessages.isEmpty()) {
-			final GameMessage lastFrame = this.gameMessages.getLast();
-			lastFrame.stringFrame
-					.addSetPoint(new SetPoint(FramePoint.BOTTOMLEFT, gameMessagesFrame, FramePoint.TOPLEFT, 0, 0));
-		}
-		this.gameMessages
-				.addLast(new GameMessage(gameMessagesFrame, lastGameMessageExpireTime, lastGameMessageFadeTime));
-		final Iterator<GameMessage> descendingIterator = this.gameMessages.descendingIterator();
-		while (descendingIterator.hasNext()) {
-			final GameMessage gameMessage = descendingIterator.next();
-			gameMessage.stringFrame.positionBounds(this.rootFrame, this.uiViewport);
-			gameMessage.stringFrame.setHeight(gameMessage.stringFrame.getPredictedViewportHeight());
-		}
-		gameMessagesFrame.setAlpha(1.0f);
+				Color.WHITE, TextJustify.LEFT, TextJustify.MIDDLE, this.worldFrameUnitMessageFontHeight);new MeleeUIShowGameMessagePart1(this, gameMessagesFrame, message, expireTime).run();
 	}
 
 	@Override
 	public void showUpgradeCompleteAlert(final int playerIndex, final War3ID queuedRawcode, final int level) {
 		if (playerIndex == this.war3MapViewer.getLocalPlayerIndex()) {
-			String upgradeName;
-			final CUpgradeType upgradeType = this.war3MapViewer.simulation.getUpgradeData().getType(queuedRawcode);
-			if (upgradeType != null) {
-				final UpgradeLevel upgradeLevel = upgradeType.getLevel(level - 1);
-				if (upgradeLevel != null) {
-					upgradeName = upgradeLevel.getName();
-				}
-				else {
-					upgradeName = "NOTEXTERN Unknown Level " + level + " for '" + queuedRawcode + "'";
-				}
-			}
-			else {
-				upgradeName = "NOTEXTERN Unknown ('" + queuedRawcode + "')";
-			}
-			innerShowLocalCommandErrorString(playerIndex,
-					this.rootFrame.getTemplates().getDecoratedString("COLON_COMPLETED") + upgradeName);
-			this.war3MapViewer.getUiSounds().getSound(this.rootFrame.getSkinField("ResearchComplete"))
-					.play(this.uiScene.audioContext, 0, 0, 0);
+			String upgradeName;new MeleeUIShowUpgradeCompleteAlertPart1(this, level, queuedRawcode, playerIndex).run();
 		}
 	}
 
 	@Override
 	public void update(final float deltaTime) {
-		this.portrait.update(deltaTime);
-		if (this.portrait.isResetNeeded()) {
-			this.portrait.resetCinematicSequence();
-			this.portrait.setSelectedUnit(this.selectedUnit);
-		}
-		if (this.cinematicPanel.isVisible()) {
-			this.cinematicPortrait.update(deltaTime);
-		}
-
-		final int baseMouseX = Gdx.input.getX();
-		int mouseX = baseMouseX;
-		final int baseMouseY = Gdx.input.getY();
-		int mouseY = baseMouseY;
-		final int minX = this.uiViewport.getScreenX();
-		final int maxX = minX + this.uiViewport.getScreenWidth();
-		final int minY = this.uiViewport.getScreenY();
-		final int maxY = minY + this.uiViewport.getScreenHeight();
-		final boolean left = (mouseX <= (minX + 3)) && WarsmashConstants.CATCH_CURSOR && this.userControlEnabled;
-		final boolean right = (mouseX >= (maxX - 3)) && WarsmashConstants.CATCH_CURSOR && this.userControlEnabled;
-		final boolean up = (mouseY <= (minY + 3)) && WarsmashConstants.CATCH_CURSOR && this.userControlEnabled;
-		final boolean down = (mouseY >= (maxY - 3)) && WarsmashConstants.CATCH_CURSOR && this.userControlEnabled;
-		this.cameraManager.applyVelocity(deltaTime, up, down, left, right);
-
-		mouseX = Math.max(minX, Math.min(maxX, mouseX));
-		mouseY = Math.max(minY, Math.min(maxY, mouseY));
-		if (Gdx.input.isCursorCatched()) {
-			if (WarsmashConstants.CATCH_CURSOR && this.showing) {
-				Gdx.input.setCursorPosition(mouseX, mouseY);
-			}
-		}
-		this.hpBarFrameIndex = 0;
-		if (!this.allowDrag) {
-			if ((this.mouseOverUnit != null) && isUnitSelectable(this.mouseOverUnit)) {
-				final SimpleStatusBarFrame simpleStatusBarFrame = getHpBar();
-				positionHealthBar(simpleStatusBarFrame, this.mouseOverUnit, 1.0f);
-				if (this.mouseOverUnit instanceof RenderUnit) {
-					final RenderUnit renderUnit = (RenderUnit) this.mouseOverUnit;
-					if (renderUnit.getSimulationUnit().getMaximumMana() > 0) {
-						final SimpleStatusBarFrame simpleStatusManaBarFrame = getHpBar();
-						positionManaBar(simpleStatusManaBarFrame, renderUnit, 1.0f);
-					}
-				}
-				final String hoverTipTextValue = getWorldFrameHoverTipText(this.war3MapViewer.simulation,
-						this.mouseOverUnit);
-				this.hovertipFrame.setVisible(hoverTipTextValue != null);
-				if (hoverTipTextValue != null) {
-					this.rootFrame.setText(this.hovertipText, hoverTipTextValue);
-					final float predictedViewportHeight = this.hovertipText.getPredictedViewportHeight()
-							+ GameUI.convertY(this.uiViewport, 0.009f);
-					this.hovertipFrame.setHeight(predictedViewportHeight);
-					this.hovertipFrame.setWidth(
-							this.hovertipText.getPredictedViewportWidth() + GameUI.convertX(this.uiViewport, 0.012f));
-					this.hovertipFrame.positionBounds(this.rootFrame, this.uiViewport);
-					this.hovertipFrame.addSetPoint(new SetPoint(FramePoint.BOTTOM, simpleStatusBarFrame, FramePoint.TOP,
-							0, GameUI.convertY(this.uiViewport, 0.003f)));
-				}
-				if (this.mouseOverUnit.getSimulationWidget().isInvulnerable()
-						|| (this.mouseOverUnit instanceof RenderItem)) {
-					// this is a bit silly, for now I'm using it to position the "Gold" text on gold
-					// mines even though they are invulnerable
-					simpleStatusBarFrame.setVisible(false);
-				}
-			}
-			else {
-				this.hovertipFrame.setVisible(false);
-			}
-		}
-		else if (this.draggingMouseButton == Input.Buttons.LEFT) {
-			final float minDragX = Math.min(this.lastMouseClickLocation.x, this.lastMouseDragStart.x);
-			final float minDragY = Math.min(this.lastMouseClickLocation.y, this.lastMouseDragStart.y);
-			final float maxDragX = Math.max(this.lastMouseClickLocation.x, this.lastMouseDragStart.x);
-			final float maxDragY = Math.max(this.lastMouseClickLocation.y, this.lastMouseDragStart.y);
-			this.tempRect.set(minDragX, minDragY, maxDragX - minDragX, maxDragY - minDragY);
-			this.dragSelectPreviewUnitsUpcoming.clear();
-			this.war3MapViewer.simulation.getWorldCollision().enumUnitsInRect(this.tempRect, new MeleeUIAnon202(MeleeUI.this));
-			for (final RenderUnit unit : this.dragSelectPreviewUnits) {
-				if (!this.dragSelectPreviewUnitsUpcoming.contains(unit)) {
-					this.war3MapViewer.clearUnitMouseOverHighlight(unit);
-				}
-			}
-			final Set<RenderUnit> temp = this.dragSelectPreviewUnits;
-			this.dragSelectPreviewUnits = this.dragSelectPreviewUnitsUpcoming;
-			this.dragSelectPreviewUnitsUpcoming = temp;
-		}
-		if ((this.selectedUnits != null) && false) {
-			for (final RenderUnit unit : this.selectedUnits) {
-				final SimpleStatusBarFrame simpleStatusBarFrame = getHpBar();
-				positionHealthBar(simpleStatusBarFrame, unit, 1.0f);
-			}
-		}
-		for (int i = this.hpBarFrameIndex; i < this.hpBarFrames.size(); i++) {
-			this.hpBarFrames.get(i).setVisible(false);
-		}
-		if (this.simpleProgressIndicator.isVisible() && (this.simpleProgressIndicatorDurationRemaining > 0)) {
-			// NOTE: this is some approximation, not an accurate bar visual
-			this.simpleProgressIndicatorDurationRemaining -= deltaTime;
-			this.simpleProgressIndicator
-					.setValue(this.simpleProgressIndicatorDurationRemaining / this.simpleProgressIndicatorDurationMax);
-			;
-		}
-
-		screenCoordsVector.set(mouseX, mouseY);
-		this.uiViewport.unproject(screenCoordsVector);
-		this.cursorFrame.setFramePointX(FramePoint.LEFT, screenCoordsVector.x);
-		this.cursorFrame.setFramePointY(FramePoint.BOTTOM, screenCoordsVector.y);
-
-		if (this.activeCommand != null) {
-			if (this.draggingItem != null) {
-				setCursorState(MenuCursorState.HOLD_ITEM);
-			}
-			else {
-				setCursorState(MenuCursorState.TARGET_CURSOR);
-				this.activeCommand.visit(this.cursorTargetSetupVisitor.reset(baseMouseX, baseMouseY));
-			}
-		}
-		else {
-			if (this.cursorModelInstance != null) {
-				this.cursorModelInstance.detach();
-				this.cursorModelInstance = null;
-				this.cursorFrame.setVisible(true);
-			}
-			if (this.placementCursor != null) {
-				this.placementCursor.destroy(Gdx.gl30, this.war3MapViewer.terrain.centerOffset);
-				this.placementCursor = null;
-				this.cursorFrame.setVisible(true);
-			}
-			if (this.cursorModelUnderneathPathingRedGreenSplatModel != null) {
-				this.war3MapViewer.terrain.removeSplatBatchModel(BUILDING_PATHING_PREVIEW_KEY);
-				this.cursorModelUnderneathPathingRedGreenSplatModel = null;
-			}
-			if (down) {
-				if (left) {
-					setCursorState(MenuCursorState.SCROLL_DOWN_LEFT);
-				}
-				else if (right) {
-					setCursorState(MenuCursorState.SCROLL_DOWN_RIGHT);
-				}
-				else {
-					setCursorState(MenuCursorState.SCROLL_DOWN);
-				}
-			}
-			else if (up) {
-				if (left) {
-					setCursorState(MenuCursorState.SCROLL_UP_LEFT);
-				}
-				else if (right) {
-					setCursorState(MenuCursorState.SCROLL_UP_RIGHT);
-				}
-				else {
-					setCursorState(MenuCursorState.SCROLL_UP);
-				}
-			}
-			else if (left) {
-				setCursorState(MenuCursorState.SCROLL_LEFT);
-			}
-			else if (right) {
-				setCursorState(MenuCursorState.SCROLL_RIGHT);
-			}
-			else if (this.mouseOverUnit != null) {
-				if (this.mouseOverUnit instanceof RenderUnit) {
-					final RenderUnit mouseOverUnitUnit = (RenderUnit) this.mouseOverUnit;
-					final int playerIndex = mouseOverUnitUnit.getSimulationUnit().getPlayerIndex();
-					if (!this.localPlayer.hasAlliance(playerIndex, CAllianceType.PASSIVE)) {
-						setCursorState(MenuCursorState.SELECT, Color.RED);
-					}
-					else if (this.localPlayer.hasAlliance(playerIndex, CAllianceType.SHARED_CONTROL)) {
-						setCursorState(MenuCursorState.SELECT, Color.GREEN);
-					}
-					else {
-						setCursorState(MenuCursorState.SELECT, Color.YELLOW);
-					}
-				}
-				else {
-					setCursorState(MenuCursorState.SELECT, Color.YELLOW);
-				}
-			}
-			else {
-				setCursorState(MenuCursorState.NORMAL);
-			}
-		}
-		if (this.selectedUnit != null) {
-			updateBuildTimeIndicators();
-		}
-
-		final float groundHeight = Math.max(
-				this.war3MapViewer.terrain.getGroundHeight(this.cameraManager.target.x, this.cameraManager.target.y),
-				this.war3MapViewer.terrain.getWaterHeight(this.cameraManager.target.x, this.cameraManager.target.y));
-		this.cameraManager.updateTargetZ(groundHeight);
-		this.cameraManager.updateCamera();
-		if (this.allowDrag && (this.draggingMouseButton == Input.Buttons.MIDDLE)) {
-			// in case camera updates while dragging mouse, update where we think mouse is
-			// in 3d
-			this.lastMouseDragCameraTargetStart.set(this.cameraManager.target);
-		}
-
-		final long currentMillis = TimeUtils.millis();
-		if (currentMillis > this.lastErrorMessageExpireTime) {
-			this.errorMessageFrame.setVisible(false);
-		}
-		else if (currentMillis > this.lastErrorMessageFadeTime) {
-			final float fadeAlpha = (this.lastErrorMessageExpireTime - currentMillis)
-					/ (float) WORLD_FRAME_MESSAGE_FADE_DURATION;
-			this.errorMessageFrame.setAlpha(fadeAlpha);
-		}
-		final Iterator<GameMessage> iterator = this.gameMessages.iterator();
-		while (iterator.hasNext()) {
-			final GameMessage gameMessage = iterator.next();
-			if (currentMillis > gameMessage.lastGameMessageExpireTime) {
-				this.rootFrame.remove(gameMessage.stringFrame);
-				iterator.remove();
-			}
-			else if (currentMillis > gameMessage.lastGameMessageFadeTime) {
-				final float fadeAlpha = (gameMessage.lastGameMessageExpireTime - currentMillis)
-						/ (float) (gameMessage.lastGameMessageExpireTime - gameMessage.lastGameMessageFadeTime);
-				gameMessage.stringFrame.setAlpha(fadeAlpha);
-			}
-		}
-		this.musicPlayer.update();
+		this.portrait.update(deltaTime);final MeleeUIUpdatePart2 _s45h = new MeleeUIUpdatePart2(this, deltaTime);
+_s45h.run();
+int mouseY = _s45h.mouseY;int mouseX = _s45h.mouseX;new MeleeUIUpdatePart1(this, screenCoordsVector, mouseX, deltaTime, mouseY).run();
 		for (final CTimerDialog timerDialog : this.timerDialogs) {
 			timerDialog.update(this.rootFrame, this.war3MapViewer.simulation);
 		}
 	}
 
-	private void updateBuildTimeIndicators() {
+	 void updateBuildTimeIndicators() {
 		if (this.simpleBuildTimeIndicator.isVisible()) {
 			this.simpleBuildTimeIndicator
 					.setValue(Math.min(this.selectedUnit.getSimulationUnit().getConstructionProgress()
@@ -1704,12 +604,12 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		}
 	}
 
-	private boolean isUnitSelectable(final RenderWidget mouseOverUnit) {
+	 boolean isUnitSelectable(final RenderWidget mouseOverUnit) {
 		return mouseOverUnit.isSelectable(this.war3MapViewer.simulation, this.war3MapViewer.getLocalPlayerIndex())
 				&& !mouseOverUnit.getSimulationWidget().isDead();
 	}
 
-	private String getWorldFrameHoverTipText(final CSimulation game, final RenderWidget whichUnit) {
+	 String getWorldFrameHoverTipText(final CSimulation game, final RenderWidget whichUnit) {
 		if (whichUnit instanceof RenderUnit) {
 			final RenderUnit renderUnit = (RenderUnit) whichUnit;
 			final CUnit simulationUnit = renderUnit.getSimulationUnit();
@@ -1725,7 +625,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 				String returnValue = "";
 				if ((simulationUnitPlayerIndex != this.localPlayer.getId())
 						&& (simulationUnitPlayerIndex < (WarsmashConstants.MAX_PLAYERS - 4))) {
-					final boolean ally = simulationUnit.isUnitAlly(this.localPlayer);
+					 boolean ally = simulationUnit.isUnitAlly(this.localPlayer);
 					final CPlayer unitPlayer = game.getPlayer(simulationUnitPlayerIndex);
 					final String name = unitPlayer.getName();
 					if (name != null) {
@@ -1774,7 +674,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		}
 		else if (whichUnit instanceof RenderItem) {
 			final RenderItem renderItem = (RenderItem) whichUnit;
-			final ItemUI itemUI = this.war3MapViewer.getAbilityDataUI()
+			 ItemUI itemUI = this.war3MapViewer.getAbilityDataUI()
 					.getItemUI(renderItem.getSimulationItem().getTypeId());
 			return itemUI.getName();
 		}
@@ -1788,34 +688,10 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 
 	void positionHealthBar(final SimpleStatusBarFrame simpleStatusBarFrame, final RenderWidget unit,
 			final float alpha) {
-		simpleStatusBarFrame.setVisible(true);
-		clickLocationTemp.x = unit.getX();
-		clickLocationTemp.y = unit.getY();
-		clickLocationTemp.z = unit.getZ();
-		final Bounds unitBounds = unit.getInstance().getBounds();
-		if (unitBounds != null) {
-			final BoundingBox unitBoundsBox = unitBounds.getBoundingBox();
-			if (unitBoundsBox != null) {
-				clickLocationTemp.z += unitBoundsBox.max.z;
-			}
-		}
-		this.war3MapViewer.worldScene.camera.worldToScreen(screenCoordsVector, clickLocationTemp);
-		simpleStatusBarFrame.getBarFrame().setTexture("SimpleHpBarConsole", this.rootFrame);
-		simpleStatusBarFrame.getBorderFrame().setTexture("Textures\\Black32.blp", this.rootFrame);
-		simpleStatusBarFrame.getBorderFrame().setColor(0f, 0f, 0f, alpha);
-		final float lifeRatioRemaining = unit.getSimulationWidget().getLife() / unit.getSimulationWidget().getMaxLife();
-		simpleStatusBarFrame.getBarFrame().setColor(Math.min(1.0f, 2.0f - (lifeRatioRemaining * 2)),
-				Math.min(1.0f, lifeRatioRemaining * 2), 0, alpha);
-		final Vector2 unprojected = this.uiViewport.unproject(screenCoordsVector);
-		simpleStatusBarFrame.setWidth((unit.getSelectionScale() * 1.5f * Gdx.graphics.getWidth()) / 2560);
-		simpleStatusBarFrame.setHeight(16);
-		simpleStatusBarFrame.addSetPoint(
-				new SetPoint(FramePoint.CENTER, this.rootFrame, FramePoint.BOTTOMLEFT, unprojected.x, unprojected.y));
-		simpleStatusBarFrame.setValue(lifeRatioRemaining);
-		simpleStatusBarFrame.positionBounds(this.rootFrame, this.uiViewport);
+		simpleStatusBarFrame.setVisible(true);new MeleeUIPositionHealthBarPart1(this, alpha, simpleStatusBarFrame, clickLocationTemp, screenCoordsVector, unit).run();
 	}
 
-	private void positionManaBar(final SimpleStatusBarFrame simpleStatusBarFrame, final RenderUnit unit,
+	 void positionManaBar(final SimpleStatusBarFrame simpleStatusBarFrame, final RenderUnit unit,
 			final float alpha) {
 		simpleStatusBarFrame.setVisible(true);
 		clickLocationTemp.x = unit.getX();
@@ -1834,7 +710,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		simpleStatusBarFrame.getBorderFrame().setColor(0f, 0f, 0f, alpha);
 		final float lifeRatioRemaining = unit.getSimulationUnit().getMana() / unit.getSimulationUnit().getMaximumMana();
 		simpleStatusBarFrame.getBarFrame().setColor(0, 0, 1, alpha);
-		final Vector2 unprojected = this.uiViewport.unproject(screenCoordsVector);
+		 Vector2 unprojected = this.uiViewport.unproject(screenCoordsVector);
 		simpleStatusBarFrame.setWidth((unit.getSelectionScale() * 1.5f * Gdx.graphics.getWidth()) / 2560);
 		simpleStatusBarFrame.setHeight(16);
 		simpleStatusBarFrame.addSetPoint(new SetPoint(FramePoint.CENTER, this.rootFrame, FramePoint.BOTTOMLEFT,
@@ -1844,21 +720,13 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 	}
 
 	SimpleStatusBarFrame getHpBar() {
-		final SimpleStatusBarFrame simpleStatusBarFrame;
-		if (this.hpBarFrameIndex >= this.hpBarFrames.size()) {
-			simpleStatusBarFrame = new SimpleStatusBarFrame("SmashHpBar" + this.hpBarFrameIndex, this.rootFrame, true,
-					true, 3.0f);
-			this.rootFrame.add(simpleStatusBarFrame);
-			this.hpBarFrames.add(simpleStatusBarFrame);
-		}
-		else {
-			simpleStatusBarFrame = this.hpBarFrames.get(this.hpBarFrameIndex);
-		}
-		this.hpBarFrameIndex++;
+		SimpleStatusBarFrame simpleStatusBarFrame;final MeleeUIGetHpBarPart1 _s45hp = new MeleeUIGetHpBarPart1(this);
+_s45hp.run();
+simpleStatusBarFrame = _s45hp.simpleStatusBarFrame;
 		return simpleStatusBarFrame;
 	}
 
-	private UIFrame getHoveredFrame(final AbstractUIFrame startFrame, final float screenX, final float screenY,
+	 UIFrame getHoveredFrame(final AbstractUIFrame startFrame, final float screenX, final float screenY,
 			final String[] includeParent, final String[] ignoreFrame) {
 		UIFrame outFrame = null;
 		if (startFrame.isVisible()) {
@@ -1915,7 +783,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		}
 	}
 
-	private void setCursorState(final MenuCursorState state, final Color color) {
+	 void setCursorState(final MenuCursorState state, final Color color) {
 		if (state != this.cursorState) {
 			if (state.getAnimationName() != null) {
 				this.cursorFrame.setSequence(state.getAnimationName());
@@ -1927,81 +795,24 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		this.cursorState = state;
 	}
 
-	private void setCursorState(final MenuCursorState state) {
+	 void setCursorState(final MenuCursorState state) {
 		setCursorState(state, Color.WHITE);
 	}
 
 	@Override
 	public void render(final SpriteBatch batch, final GlyphLayout glyphLayout) {
-		final BitmapFont font = this.rootFrame.getFont();
-		font.setColor(Color.YELLOW);
-		if (WarsmashConstants.SHOW_FPS) {
-			final String fpsString = "FPS: " + Gdx.graphics.getFramesPerSecond();
-			glyphLayout.setText(font, fpsString);
-			font.draw(batch, fpsString, (this.uiViewport.getMinWorldWidth() - glyphLayout.width) / 2,
-					1100 * this.heightRatioCorrection);
-		}
-		this.rootFrame.render(batch, this.rootFrame.getFont20(), glyphLayout);
-		if (this.selectedUnit != null) {
-			this.rootFrame.getFont20().setColor(Color.WHITE);
-
-		}
-
-		this.meleeUIMinimap.render(this.war3MapViewer.simulation, batch, this.war3MapViewer.units,
-				this.war3MapViewer.simulation.getPathingGrid(), this.war3MapViewer.getFogOfWar(),
-				this.war3MapViewer.simulation.getPlayer(this.war3MapViewer.getLocalPlayerIndex()));
-		this.timeIndicator.setSequence(this.war3MapViewer.simulation.isFalseTimeOfDay() ? 1 : 0);
-		this.timeIndicator.setFrameByRatio(this.war3MapViewer.simulation.getGameTimeOfDay()
-				/ this.war3MapViewer.simulation.getGameplayConstants().getGameDayHours());
-		for (final TextTag textTag : this.war3MapViewer.textTags) {
+		final BitmapFont font = this.rootFrame.getFont();new MeleeUIRenderPart2(this, glyphLayout, batch, font).run();
+		for ( TextTag textTag : this.war3MapViewer.textTags) {
 			if (textTag.isVisible()) {
 				this.war3MapViewer.worldScene.camera.worldToScreen(screenCoordsVector, textTag.getPosition());
 				if (this.war3MapViewer.worldScene.camera.rect.contains(screenCoordsVector.x,
 						(Gdx.graphics.getHeight() - screenCoordsVector.y))) {
-					final Vector2 unprojected = this.uiViewport.unproject(screenCoordsVector);
-					unprojected.add(textTag.getScreenCoordTravelOffset());
-					this.textTagFontParam.size = (int) GameUI.convertY(this.uiViewport, textTag.getFontHeight() * 0.5f);
-					// below: generateFont is a caching call, so hopefully this is not allocating
-					// font object on every loop, which would be wasteful
-					final BitmapFont myTextTagFont = this.rootFrame.getFontGenerator()
-							.generateFont(this.textTagFontParam);
-					myTextTagFont.setColor(0, 0, 0, textTag.getColor().a);
-					float x = unprojected.x;
-					float y = unprojected.y;
-					if (textTag.isCentered()) {
-						glyphLayout.setText(myTextTagFont, textTag.getText());
-						x -= (glyphLayout.width / 2);
-						y += (glyphLayout.height / 2);
-					}
-					else {
-						y += glyphLayout.height;
-					}
-					myTextTagFont.draw(batch, textTag.getText(), x + 3, (y - 1));
-					myTextTagFont.setColor(textTag.getColor().r, textTag.getColor().g, textTag.getColor().b,
-							textTag.getColor().a);
-					myTextTagFont.draw(batch, textTag.getText(), x, y);
+					 Vector2 unprojected = this.uiViewport.unproject(screenCoordsVector);new MeleeUIRenderPart1(this, glyphLayout, unprojected, batch, textTag).run();
 				}
 			}
 		}
 		if (this.draggingMouseButton == Input.Buttons.LEFT) {
-			batch.end();
-			this.shapeRenderer.setProjectionMatrix(batch.getProjectionMatrix());
-			this.shapeRenderer.setColor(Color.GREEN);
-			Gdx.gl.glLineWidth(2);
-			this.shapeRenderer.begin(ShapeType.Line);
-			this.cameraManager.camera.worldToScreen(screenCoordsVector, this.lastMouseDragStart);
-			final Vector2 unprojected = this.uiViewport.unproject(screenCoordsVector);
-			final float x = unprojected.x;
-			final float y = unprojected.y;
-			this.cameraManager.camera.worldToScreen(screenCoordsVector, this.lastMouseClickLocation);
-			final Vector2 unprojectedEnd = this.uiViewport.unproject(screenCoordsVector);
-			final float minX = Math.min(x, unprojectedEnd.x);
-			final float minY = Math.min(y, unprojectedEnd.y);
-			this.shapeRenderer.rect(minX, minY, Math.max(x, unprojectedEnd.x) - minX,
-					Math.max(y, unprojectedEnd.y) - minY);
-			this.shapeRenderer.end();
-			Gdx.gl.glLineWidth(1);
-			batch.begin();
+			batch.end();new MeleeUIRenderPart3(this, batch, screenCoordsVector).run();
 		}
 	}
 
@@ -2026,23 +837,13 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 	public void setDraggingItem(final CItem itemInSlot) {
 		this.draggingItem = itemInSlot;
 		if (itemInSlot != null) {
-			final String iconPath = this.war3MapViewer.getAbilityDataUI().getItemUI(itemInSlot.getTypeId())
-					.getItemIconPathForDragging();
-			this.cursorFrame.setReplaceableId(21, this.war3MapViewer.blp(iconPath));
-
-			int index = 0;
-			final CAbilityInventory inventory = this.selectedUnit.getSimulationUnit().getInventoryData();
+			 String iconPath = this.war3MapViewer.getAbilityDataUI().getItemUI(itemInSlot.getTypeId())
+					.getItemIconPathForDragging();final MeleeUISetDraggingItemPart3 _s45h = new MeleeUISetDraggingItemPart3(this, iconPath);
+_s45h.run();
+CAbilityInventory inventory = _s45h.inventory;int index = _s45h.index;
 			for (int i = 0; i < INVENTORY_HEIGHT; i++) {
 				for (int j = 0; j < INVENTORY_WIDTH; j++) {
-					final CommandCardIcon inventoryIcon = this.inventoryIcons[i][j];
-					final CItem item = inventory.getItemInSlot(index);
-					if (item == null) {
-						if (index < inventory.getItemCapacity()) {
-							inventoryIcon.setCommandButtonData(null, 0, 0, index + 1, true, false, false, null, null,
-									'\0', 0, 0, 0, 0, false, 0, 0, -1);
-						}
-					}
-					index++;
+					final CommandCardIcon inventoryIcon = this.inventoryIcons[i][j];new MeleeUISetDraggingItemPart1(this, inventoryIcon, inventory, index).run();
 				}
 			}
 		}
@@ -2053,14 +854,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 					int index = 0;
 					for (int i = 0; i < INVENTORY_HEIGHT; i++) {
 						for (int j = 0; j < INVENTORY_WIDTH; j++) {
-							final CommandCardIcon inventoryIcon = this.inventoryIcons[i][j];
-							final CItem item = inventory.getItemInSlot(index);
-							if (item == null) {
-								if (index < inventory.getItemCapacity()) {
-									inventoryIcon.clear();
-								}
-							}
-							index++;
+							final CommandCardIcon inventoryIcon = this.inventoryIcons[i][j];new MeleeUISetDraggingItemPart2(this, inventoryIcon, inventory, index).run();
 						}
 					}
 				}
@@ -2070,117 +864,55 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 	}
 
 	public void selectUnit(RenderUnit unit) {
-		this.subMenuOrderIdStack.clear();
-		if ((unit != null) && unit.getSimulationUnit().isDead()) {
-			unit = null;
-		}
-		if (this.selectedUnit != null) {
-			this.selectedUnit.getSimulationUnit().removeStateListener(this);
-		}
-		this.portrait.setSelectedUnit(unit);
-		this.selectedUnit = unit;
-		setDraggingItem(null);
+		this.subMenuOrderIdStack.clear();new MeleeUISelectUnitPart2(this, unit).run();
 		if (unit == null) {
-			clearCommandCard();
-			this.rootFrame.setText(this.simpleNameValue, "");
-			this.rootFrame.setText(this.unitLifeText, "");
-			this.rootFrame.setText(this.unitManaText, "");
-			this.rootFrame.setText(this.simpleClassValue, "");
-			this.rootFrame.setText(this.simpleBuildingActionLabel, "");
-			this.attack1Icon.setVisible(false);
-			this.attack2Icon.setVisible(false);
-			this.rootFrame.setText(this.attack1InfoPanelIconLevel, "");
-			this.rootFrame.setText(this.attack2InfoPanelIconLevel, "");
-			this.rootFrame.setText(this.simpleBuildingBuildingActionLabel, "");
-			this.rootFrame.setText(this.simpleBuildingNameValue, "");
-			this.armorIcon.setVisible(false);
-			this.rootFrame.setText(this.armorInfoPanelIconLevel, "");
-			this.simpleBuildTimeIndicator.setVisible(false);
-			this.simpleHeroLevelBar.setVisible(false);
-			this.simpleBuildingBuildTimeIndicator.setVisible(false);
-			this.simpleInfoPanelBuildingDetail.setVisible(false);
-			this.simpleInfoPanelItemDetail.setVisible(false);
-			this.simpleInfoPanelDestructableDetail.setVisible(false);
-			this.simpleInfoPanelUnitDetail.setVisible(false);
-			for (final QueueIcon queueIconFrame : this.queueIconFrames) {
-				queueIconFrame.setVisible(false);
-			}
-			this.selectWorkerInsideFrame.setVisible(false);
-			this.heroInfoPanel.setVisible(false);
-			this.rallyPointInstance.hide();
-			this.rallyPointInstance.detach();
-			this.inventoryCover.setVisible(true);
-			this.inventoryBarFrame.setVisible(false);
-			for (final MultiSelectionIcon iconFrame : this.selectedUnitFrames) {
-				iconFrame.setVisible(false);
-			}
-			for (final UIFrame frame : this.selectedUnitHighlightBackdrop) {
-				frame.setVisible(false);
-			}
-			repositionWaypointFlags(null);
+			clearCommandCard();new MeleeUISelectUnitPart1(this).run();
 		}
 		else {
-			unit.getSimulationUnit().addStateListener(this);
-			reloadSelectedUnitUI(unit);
+			unit.getSimulationUnit().addStateListener(this);new MeleeUISelectUnitPart3(this, unit).run();
 		}
 	}
 
 	@Override
 	public void rallyPointChanged() {
 		if (this.selectedUnit != null) {
-			final CUnit simulationUnit = this.selectedUnit.getSimulationUnit();
-			repositionRallyPoint(simulationUnit);
+			final CUnit simulationUnit = this.selectedUnit.getSimulationUnit();new MeleeUIRallyPointChangedPart1(this, simulationUnit).run();
 		}
 	}
 
-	private void repositionRallyPoint(final CUnit simulationUnit) {
+	 void repositionRallyPoint(final CUnit simulationUnit) {
 		final AbilityTarget rallyPoint = simulationUnit.getRallyPoint();
 		if ((rallyPoint != null) && (simulationUnit.getFirstAbilityOfType(CAbilityRally.class) != null)) {
 			this.rallyPointInstance
-					.setTeamColor(this.war3MapViewer.simulation.getPlayer(simulationUnit.getPlayerIndex()).getColor());
-			this.rallyPointInstance.show();
-			this.rallyPointInstance.detach();
-			rallyPoint.visit(this.rallyPositioningVisitor.reset(this.rallyPointInstance));
-			this.rallyPointInstance.setScene(this.war3MapViewer.worldScene);
+					.setTeamColor(this.war3MapViewer.simulation.getPlayer(simulationUnit.getPlayerIndex()).getColor());new MeleeUIRepositionRallyPointPart1(this, rallyPoint).run();
 		}
 		else {
-			this.rallyPointInstance.hide();
-			this.rallyPointInstance.detach();
+			this.rallyPointInstance.hide();new MeleeUIRepositionRallyPointPart2(this).run();
 		}
 	}
 
 	@Override
 	public void waypointsChanged() {
 		if (this.selectedUnit != null) {
-			final CUnit simulationUnit = this.selectedUnit.getSimulationUnit();
-			repositionWaypointFlags(simulationUnit);
+			final CUnit simulationUnit = this.selectedUnit.getSimulationUnit();new MeleeUIWaypointsChangedPart1(this, simulationUnit).run();
 		}
 		else {
 			repositionWaypointFlags(null);
 		}
 	}
 
-	private void repositionWaypointFlags(final CUnit simulationUnit) {
-		final Iterator<COrder> iterator;
-		int orderIndex = 0;
+	 void repositionWaypointFlags(final CUnit simulationUnit) {
+		Iterator<COrder> iterator;final MeleeUIRepositionWaypointFlagsPart4 _s45h = new MeleeUIRepositionWaypointFlagsPart4(this);
+_s45h.run();
+int orderIndex = _s45h.orderIndex;
 		if (simulationUnit != null) {
-			final Queue<COrder> orderQueue = simulationUnit.getOrderQueue();
-			iterator = orderQueue.iterator();
-			final COrder order = simulationUnit.getCurrentOrder();
+			final Queue<COrder> orderQueue = simulationUnit.getOrderQueue();final MeleeUIRepositionWaypointFlagsPart3 _s45hA = new MeleeUIRepositionWaypointFlagsPart3(this, orderQueue, simulationUnit);
+_s45hA.run();
+iterator = _s45hA.iterator;COrder order = _s45hA.order;
 			if ((order != null) && order.isQueued()) {
-				final MdxComplexInstance waypointModelInstance = getOrCreateWaypointIndicator(orderIndex);
-				final AbilityTarget target = order.getTarget(this.war3MapViewer.simulation);
-				if (target != null) {
-					waypointModelInstance.show();
-					waypointModelInstance.detach();
-					target.visit(this.rallyPositioningVisitor.reset(waypointModelInstance));
-					waypointModelInstance.setScene(this.war3MapViewer.worldScene);
-				}
-				else {
-					waypointModelInstance.hide();
-					waypointModelInstance.detach();
-				}
-				orderIndex++;
+				final MdxComplexInstance waypointModelInstance = getOrCreateWaypointIndicator(orderIndex);final MeleeUIRepositionWaypointFlagsPart1 _s45hB = new MeleeUIRepositionWaypointFlagsPart1(this, order, waypointModelInstance, orderIndex);
+_s45hB.run();
+AbilityTarget target = _s45hB.target;
 			}
 		}
 		else {
@@ -2191,39 +923,27 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 			if (iterator.hasNext()) {
 				final COrder order = iterator.next();
 				if (order != null) {
-					final AbilityTarget target = order.getTarget(this.war3MapViewer.simulation);
+					 AbilityTarget target = order.getTarget(this.war3MapViewer.simulation);
 					if (target != null) {
-						waypointModelInstance.show();
-						waypointModelInstance.detach();
-						target.visit(this.rallyPositioningVisitor.reset(waypointModelInstance));
-						waypointModelInstance.setScene(this.war3MapViewer.worldScene);
+						waypointModelInstance.show();new MeleeUIRepositionWaypointFlagsPart2(this, waypointModelInstance, target).run();
 					}
 					else {
-						waypointModelInstance.hide();
-						waypointModelInstance.detach();
+						waypointModelInstance.hide();new MeleeUIRepositionWaypointFlagsPart5(this, waypointModelInstance).run();
 					}
 				}
 				else {
-					waypointModelInstance.hide();
-					waypointModelInstance.detach();
+					waypointModelInstance.hide();new MeleeUIRepositionWaypointFlagsPart6(this, waypointModelInstance).run();
 				}
 			}
 			else {
-				waypointModelInstance.hide();
-				waypointModelInstance.detach();
+				waypointModelInstance.hide();new MeleeUIRepositionWaypointFlagsPart7(this, waypointModelInstance).run();
 			}
 		}
 	}
 
 	private MdxComplexInstance getOrCreateWaypointIndicator(final int index) {
 		while (index >= this.waypointModelInstances.size()) {
-			final MdxComplexInstance waypointModelInstance = (MdxComplexInstance) this.waypointModel.addInstance();
-			waypointModelInstance.rotate(RenderUnit.tempQuat.setFromAxis(RenderMathUtils.VEC3_UNIT_Z,
-					this.war3MapViewer.simulation.getGameplayConstants().getBuildingAngle()));
-			waypointModelInstance.setSequenceLoopMode(SequenceLoopMode.ALWAYS_LOOP);
-			SequenceUtils.randomStandSequence(waypointModelInstance);
-			waypointModelInstance.hide();
-			this.waypointModelInstances.add(waypointModelInstance);
+			final MdxComplexInstance waypointModelInstance = (MdxComplexInstance) this.waypointModel.addInstance();new MeleeUIGetOrCreateWaypointIndicatorPart1(this, waypointModelInstance).run();
 		}
 		return this.waypointModelInstances.get(index);
 	}
@@ -2275,7 +995,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 							if ((((Enum<?>) _sw116).name().equals("RESEARCH"))) {
 
 														final War3ID rawcode = simulationUnit.getBuildQueue()[i];
-														final IconUI upgradeUI = this.war3MapViewer.getAbilityDataUI().getUpgradeUI(rawcode,
+														 IconUI upgradeUI = this.war3MapViewer.getAbilityDataUI().getUpgradeUI(rawcode,
 																this.war3MapViewer.simulation.getPlayer(simulationUnit.getPlayerIndex())
 																		.getTechtreeUnlocked(rawcode));
 														this.queueIconFrames[i].setTexture(upgradeUI.getIcon());
@@ -2287,8 +1007,8 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 							else if ((((Enum<?>) _sw116).name().equals("HERO_REVIVE"))) {
 								 {
 														final War3ID handleIdEncoded = simulationUnit.getBuildQueue()[i];
-														final CUnit hero = this.war3MapViewer.simulation.getUnit(handleIdEncoded.getValue());
-														final UnitIconUI unitUI = this.war3MapViewer.getAbilityDataUI().getUnitUI(hero.getTypeId());
+														 CUnit hero = this.war3MapViewer.simulation.getUnit(handleIdEncoded.getValue());
+														 UnitIconUI unitUI = this.war3MapViewer.getAbilityDataUI().getUnitUI(hero.getTypeId());
 														this.queueIconFrames[i].setTexture(unitUI.getIcon());
 														this.queueIconFrames[i]
 																.setToolTip(unitUI.getReviveTip() + " - " + hero.getHeroData().getProperName());
@@ -2299,7 +1019,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 							}
 							else if ((((Enum<?>) _sw116).name().equals("UNIT"))) {
 								 {
-														final IconUI unitUI = this.war3MapViewer.getAbilityDataUI()
+														 IconUI unitUI = this.war3MapViewer.getAbilityDataUI()
 																.getUnitUI(simulationUnit.getBuildQueue()[i]);
 														this.queueIconFrames[i].setTexture(unitUI.getIcon());
 														this.queueIconFrames[i].setToolTip(unitUI.getToolTip());
@@ -2310,7 +1030,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 							}
 							else {
 								 {
-														final IconUI unitUI = this.war3MapViewer.getAbilityDataUI()
+														 IconUI unitUI = this.war3MapViewer.getAbilityDataUI()
 																.getUnitUI(simulationUnit.getBuildQueue()[i]);
 														this.queueIconFrames[i].setTexture(unitUI.getIcon());
 														this.queueIconFrames[i].setToolTip(unitUI.getToolTip());
@@ -2369,7 +1089,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 				if (useIcon) {
 					final CUnit multiSelectedUnit = this.selectedUnits.get(i).getSimulationUnit();
 					final CUnitType unitType = multiSelectedUnit.getUnitType();
-					final IconUI unitUI = this.war3MapViewer.getAbilityDataUI().getUnitUI(unitType.getTypeId());
+					 IconUI unitUI = this.war3MapViewer.getAbilityDataUI().getUnitUI(unitType.getTypeId());
 					this.selectedUnitFrames[i].setTexture(unitUI.getIcon());
 					this.selectedUnitFrames[i].setToolTip(unitUI.getToolTip());
 					this.selectedUnitFrames[i].setUberTip(unitUI.getUberTip());
@@ -2443,7 +1163,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 					this.cargoBackdrop[i].setVisible(cargoCapacityPresent);
 					if (cargoUnitPresent) {
 						final CUnit cargoContainedUnit = cargoData.getUnit(i);
-						final UnitIconUI unitUI = this.war3MapViewer.getAbilityDataUI()
+						 UnitIconUI unitUI = this.war3MapViewer.getAbilityDataUI()
 								.getUnitUI(cargoContainedUnit.getTypeId());
 						this.cargoUnitFrames[i].setTexture(unitUI.getIcon());
 						if (cargoContainedUnit.isHero()) {
@@ -2597,7 +1317,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 							String.format(infopanelLevelClass, heroLevel, unitTypeName));
 					this.rootFrame.setText(this.simpleNameValue, heroData.getProperName());
 					this.simpleHeroLevelBar.setVisible(true);
-					final CGameplayConstants gameplayConstants = this.war3MapViewer.simulation.getGameplayConstants();
+					 CGameplayConstants gameplayConstants = this.war3MapViewer.simulation.getGameplayConstants();
 					this.simpleHeroLevelBar
 							.setValue((heroData.getXp() - gameplayConstants.getNeedHeroXPSum(heroLevel - 1))
 									/ (float) gameplayConstants.getNeedHeroXP(heroLevel));
@@ -2632,7 +1352,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 					this.rootFrame.setText(this.simpleBuildingActionLabel,
 							this.rootFrame.getTemplates().getDecoratedString("CONSTRUCTING"));
 					this.queueIconFrames[0].setVisible(true);
-					final UnitIconUI constructingUnitUI = this.war3MapViewer.getAbilityDataUI()
+					 UnitIconUI constructingUnitUI = this.war3MapViewer.getAbilityDataUI()
 							.getUnitUI(constructingTypeId);
 					this.queueIconFrames[0].setTexture(constructingUnitUI.getIcon());
 					this.queueIconFrames[0].setToolTip(constructingUnitUI.getToolTip());
@@ -2708,7 +1428,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 					final CommandCardIcon inventoryIcon = this.inventoryIcons[i][j];
 					final CItem item = inventory.getItemInSlot(index);
 					if (item != null) {
-						final ItemUI itemUI = this.war3MapViewer.getAbilityDataUI().getItemUI(item.getTypeId());
+						 ItemUI itemUI = this.war3MapViewer.getAbilityDataUI().getItemUI(item.getTypeId());
 						final IconUI iconUI = itemUI.getIconUI();
 						final CItemType itemType = item.getItemType();
 						// TODO: below we set menu=false, this is bad, item should be based on item abil
@@ -2781,41 +1501,8 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 			final boolean autoCastActive, final boolean menuButton, final String tip, final String uberTip,
 			final char hotkey, final int goldCost, final int lumberCost, final int foodCost, final int manaCost,
 			final float cooldownRemaining, final float cooldownMax, final int numberOverlay) {
-		if ((buttonPositionX == -11) || (buttonPositionY == -11)) {
-			// NOTE some guys said they liked to do this as a hack to hide icons or whatever
-			return;
-		}
-		int x = Math.max(0, Math.min(COMMAND_CARD_WIDTH - 1, buttonPositionX));
-		int y = Math.max(0, Math.min(COMMAND_CARD_HEIGHT - 1, buttonPositionY));
-		while ((x >= 0) && (y >= 0) && this.commandCard[y][x].isVisible()) {
-			x--;
-			if ((x < 0) && (y != 0)) {
-				x = COMMAND_CARD_WIDTH - 1;
-				y--;
-			}
-		}
-		if ((y < 0) || (x < 0)) {
-			if (y < 0) {
-				y = 0;
-			}
-			if (x < 0) {
-				x = 0;
-			}
-			while ((x < COMMAND_CARD_WIDTH) && (y < COMMAND_CARD_HEIGHT) && this.commandCard[y][x].isVisible()) {
-				x++;
-				if (x >= COMMAND_CARD_WIDTH) {
-					x = 0;
-					y++;
-				}
-			}
-		}
-		if ((x < COMMAND_CARD_WIDTH) && (x >= 0) && (y < COMMAND_CARD_HEIGHT) && (y >= 0)) {
-			this.commandCard[y][x].setCommandButtonData(icon, abilityHandleId, orderId, autoCastId, active,
-					autoCastActive, menuButton, tip, uberTip, hotkey, goldCost, lumberCost, foodCost, manaCost,
-					this.selectedUnit.getSimulationUnit().getMana() < manaCost, cooldownRemaining, cooldownMax,
-					numberOverlay);
-		}
-	}
+new MeleeUIMethodsPart7(this, COMMAND_CARD_HEIGHT, COMMAND_CARD_WIDTH).run(buttonPositionX, buttonPositionY, icon, abilityHandleId, orderId, autoCastId, active, autoCastActive, menuButton, tip, uberTip, hotkey, goldCost, lumberCost, foodCost, manaCost, cooldownRemaining, cooldownMax, numberOverlay);
+}
 
 	@Override
 	public void buff(final Texture icon, final int level, final String tip, final String uberTip) {
@@ -2829,30 +1516,19 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 	@Override
 	public void timedLifeBar(final int level, final String toolTip, final float durationRemaining,
 			final float durationMax) {
-		this.simpleProgressIndicatorDurationRemaining = durationRemaining;
-		this.simpleProgressIndicatorDurationMax = durationMax;
-		this.simpleProgressIndicator.setVisible(true);
-		this.simpleProgressIndicator.setValue(durationRemaining / durationMax);
-		this.simpleClassValue.setVisible(true);
-		this.rootFrame.setText(this.simpleClassValue, toolTip);
+		this.simpleProgressIndicatorDurationRemaining = durationRemaining;new MeleeUITimedLifeBarPart1(this, toolTip, durationMax, durationRemaining).run();
 	}
 
 	@Override
 	public void resize(final int width, final int height) {
-		this.cameraManager.resize(setupWorldFrameViewport(width, height));
-		positionPortrait();
+		this.cameraManager.resize(setupWorldFrameViewport(width, height));new MeleeUIResizePart1(this).run();
 		if (this.rootFrame.isAutoPosition()) {
 			this.rootFrame.positionBounds(this.rootFrame, this.uiViewport);
 		}
 	}
 
 	private Rectangle setupWorldFrameViewport(final int width, final int height) {
-		this.tempRect.x = 0;
-		this.tempRect.width = width;
-		final float topHeight = 0.02666f * height;
-		final float bottomHeight = 0.21333f * height;
-		this.tempRect.y = (int) bottomHeight;
-		this.tempRect.height = height - (int) (topHeight + bottomHeight);
+		this.tempRect.x = 0;new MeleeUISetupWorldFrameViewportPart1(this, width, height).run();
 		return this.tempRect;
 	}
 
@@ -2861,42 +1537,18 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 			this.portrait.portraitScene.show = false;
 		}
 		else {
-			this.portrait.portraitScene.show = true;
-			this.projectionTemp1.x = 422 * this.widthRatioCorrection;
-			this.projectionTemp1.y = 57 * this.heightRatioCorrection;
-			this.projectionTemp2.x = (422 + 167) * this.widthRatioCorrection;
-			this.projectionTemp2.y = (57 + 170) * this.heightRatioCorrection;
-			this.uiViewport.project(this.projectionTemp1);
-			this.uiViewport.project(this.projectionTemp2);
+			this.portrait.portraitScene.show = true;new MeleeUIPositionPortraitPart1(this).run();
 		}
 
-		this.tempRect.x = this.projectionTemp1.x + this.uiViewport.getScreenX();
-		this.tempRect.y = this.projectionTemp1.y + this.uiViewport.getScreenY();
-		this.tempRect.width = this.projectionTemp2.x - this.projectionTemp1.x;
-		this.tempRect.height = this.projectionTemp2.y - this.projectionTemp1.y;
-		this.portrait.portraitScene.camera.viewport(this.tempRect);
+		this.tempRect.x = this.projectionTemp1.x + this.uiViewport.getScreenX();new MeleeUIPositionPortraitPart2(this).run();
 	}
 
 
 
 	@Override
 	public void lifeChanged() {
-		if (this.selectedUnit == null) {
-			return;
-		}
-		if (this.selectedUnit.getSimulationUnit().isDead()) {
-			removeSubGroupHighlightSelectedUnitFromSelection();
-		}
-		else {
-			final float lifeRatioRemaining = this.selectedUnit.getSimulationUnit().getLife()
-					/ this.selectedUnit.getSimulationUnit().getMaxLife();
-			this.rootFrame.setText(this.unitLifeText,
-					FastNumberFormat.formatWholeNumber(this.selectedUnit.getSimulationUnit().getLife()) + " / "
-							+ FastNumberFormat.formatWholeNumber(this.selectedUnit.getSimulationUnit().getMaxLife()));
-			this.unitLifeText.setColor(new Color(Math.min(1.0f, 2.0f - (lifeRatioRemaining * 2)),
-					Math.min(1.0f, lifeRatioRemaining * 2), 0, 1.0f));
-		}
-	}
+new MeleeUIMethodsPart4(this).run();
+}
 
 	@Override
 	public void hideStateChanged() {
@@ -2909,21 +1561,8 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		}
 	}
 
-	private void removeSubGroupHighlightSelectedUnitFromSelection() {
-		final RenderUnit preferredSelectionReplacement = this.selectedUnit.getPreferredSelectionReplacement();
-		final List<RenderWidget> newSelection;
-		newSelection = new ArrayList<>(this.selectedUnits);
-		newSelection.remove(this.selectedUnit);
-		if (preferredSelectionReplacement != null) {
-			newSelection.add(preferredSelectionReplacement);
-		}
-		selectWidgets(newSelection);
-		this.war3MapViewer.doSelectUnit(newSelection);
-
-		// clear active commands
-		this.activeCommandUnit = null;
-		this.activeCommand = null;
-		this.activeCommandOrderId = -1;
+	 void removeSubGroupHighlightSelectedUnitFromSelection() {
+		final RenderUnit preferredSelectionReplacement = this.selectedUnit.getPreferredSelectionReplacement();new MeleeUIRemoveSubGroupHighlightSelectedUnitFromSelectionPart1(this, preferredSelectionReplacement).run();
 		if (this.draggingItem != null) {
 			setDraggingItem(null);
 		}
@@ -2954,21 +1593,18 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 
 	@Override
 	public void foodChanged() {
-		final int foodCap = this.localPlayer.getFoodCap();
+		 int foodCap = this.localPlayer.getFoodCap();
 		if (foodCap == 0) {
-			this.rootFrame.setText(this.resourceBarSupplyText, Integer.toString(this.localPlayer.getFoodUsed()));
-			this.resourceBarSupplyText.setColor(Color.WHITE);
+			this.rootFrame.setText(this.resourceBarSupplyText, Integer.toString(this.localPlayer.getFoodUsed()));new MeleeUIFoodChangedPart1(this).run();
 		}
 		else {
-			this.rootFrame.setText(this.resourceBarSupplyText, this.localPlayer.getFoodUsed() + "/" + foodCap);
-			this.resourceBarSupplyText.setColor(this.localPlayer.getFoodUsed() > foodCap ? Color.RED : Color.WHITE);
+			this.rootFrame.setText(this.resourceBarSupplyText, this.localPlayer.getFoodUsed() + "/" + foodCap);new MeleeUIFoodChangedPart2(this, foodCap).run();
 		}
 	}
 
 	@Override
 	public void upkeepChanged() {
-		this.rootFrame.setText(this.resourceBarUpkeepText, "Upkeep NYI");
-		this.resourceBarUpkeepText.setColor(Color.CYAN);
+		this.rootFrame.setText(this.resourceBarUpkeepText, "Upkeep NYI");new MeleeUIUpkeepChangedPart1(this).run();
 	}
 
 	@Override
@@ -3020,7 +1656,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 
 	 void clearAndRepopulateCommandCard() {
 		clearCommandCard();
-		final AbilityDataUI abilityDataUI = this.war3MapViewer.getAbilityDataUI();
+		 AbilityDataUI abilityDataUI = this.war3MapViewer.getAbilityDataUI();
 		final int menuOrderId = getSubMenuOrderId();
 		if ((this.activeCommand != null) && (this.draggingItem == null)) {
 			final IconUI cancelUI = abilityDataUI.getCancelUI();
@@ -3054,67 +1690,8 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 
 	@Override
 	public boolean keyDown(final int keycode) {
-		if (WarsmashConstants.ENABLE_DEBUG) {
-			if (keycode == Input.Keys.Z) {
-				War3MapViewer.DEBUG_DEPTH++;
-			}
-			if (keycode == Input.Keys.X) {
-				War3MapViewer.DEBUG_DEPTH = 0;
-			}
-			if (keycode == Input.Keys.W) {
-				Terrain.WIREFRAME_TERRAIN = !Terrain.WIREFRAME_TERRAIN;
-			}
-		}
-		if (keycode == Input.Keys.ESCAPE) {
-			this.unitOrderListener.issueGuiPlayerEvent(JassGameEventsWar3.EVENT_PLAYER_END_CINEMATIC.getEventId());
-			return true;
-		}
-		if (!this.userControlEnabled) {
-			return false;
-		}
-		if (keycode == Input.Keys.TAB) {
-			if (this.selectedUnits.size() > 1) {
-				advanceSelectedSubGroup();
-				this.war3MapViewer.getUiSounds().getSound("SubGroupSelectionChange").play(this.uiScene.audioContext, 0,
-						0, 0);
-				return true;
-			}
-		}
-		final String keyString = Input.Keys.toString(keycode);
-		final char c = keyString.length() == 1 ? keyString.charAt(0) : ' ';
-		for (int j = 0; j < COMMAND_CARD_HEIGHT; j++) {
-			for (int i = 0; i < COMMAND_CARD_WIDTH; i++) {
-				boolean match = false;
-								{
-					final Object _sw114 = WarsmashConstants.INPUT_HOTKEY_MODE;
-						if ((((Number) _sw114).intValue() == 0)) {
-
-												if (this.commandCard[j][i].checkHotkey(c, keycode)) {
-													match = true;
-												}
-
-
-						}
-						else if ((((Number) _sw114).intValue() == 1)) {
-
-
-												if (keycode == this.commandCardGridHotkeys[j][i]) {
-													match = true;
-												}
-
-
-						}
-				}
-				if (match) {
-					this.commandCard[j][i].onClick(Input.Buttons.LEFT);
-					this.war3MapViewer.getUiSounds().getSound("InterfaceClick").play(this.uiScene.audioContext, 0, 0,
-							0);
-					return true;
-				}
-			}
-		}
-		return this.cameraManager.keyDown(keycode);
-	}
+return new MeleeUIMethodsPart5(this, COMMAND_CARD_WIDTH, COMMAND_CARD_HEIGHT).run(keycode);
+}
 
 	@Override
 	public boolean keyUp(final int keycode) {
@@ -3126,262 +1703,15 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 
 	@Override
 	public boolean scrolled(final float amountX, final float amountY) {
-		if (!this.userControlEnabled) {
-			return false;
-		}
-		this.cameraManager.scrolled((int) amountY);
-		return false;
-	}
+return new MeleeUIMethodsPart3(this).run(amountX, amountY);
+}
 
 	@Override
-	public boolean touchDown(final int screenX, final int screenY, final float worldScreenY, final int button) {
-		if (!this.userControlEnabled) {
-			return false;
-		}
-		this.allowDrag = false;
-		if (button == Input.Buttons.FORWARD) {
-			if (this.selectedUnits.size() > 1) {
-				advanceSelectedSubGroup();
-				this.war3MapViewer.getUiSounds().getSound("SubGroupSelectionChange").play(this.uiScene.audioContext, 0,
-						0, 0);
-			}
-			return false;
-		}
-		else if (button == Input.Buttons.BACK) {
-			if (this.selectedUnits.size() > 1) {
-				advanceSelectedSubGroupReverse();
-				this.war3MapViewer.getUiSounds().getSound("SubGroupSelectionChange").play(this.uiScene.audioContext, 0,
-						0, 0);
-			}
-			return false;
-		}
-		screenCoordsVector.set(screenX, screenY);
-		this.uiViewport.unproject(screenCoordsVector);
-		if (this.meleeUIMinimap.containsMouse(screenCoordsVector.x, screenCoordsVector.y)) {
-			final Vector2 worldPoint = this.meleeUIMinimap.getWorldPointFromScreen(screenCoordsVector.x,
-					screenCoordsVector.y);
-			this.cameraManager.target.x = worldPoint.x;
-			this.cameraManager.target.y = worldPoint.y;
-			return true;
-		}
-		final UIFrame clickedUIFrame = this.rootFrame.touchDown(screenCoordsVector.x, screenCoordsVector.y, button);
-		if (clickedUIFrame == null) {
-			// try to interact with world
-			if (this.activeCommand != null) {
-				if (button == Input.Buttons.RIGHT) {
-					this.activeCommandUnit = null;
-					this.activeCommand = null;
-					this.activeCommandOrderId = -1;
-					if (this.draggingItem != null) {
-						setDraggingItem(null);
-					}
-					clearAndRepopulateCommandCard();
-				}
-				else if (button == Input.Buttons.LEFT) {
-					final boolean shiftDown = isShiftDown();
-					this.activeCommandUnitTargetFilter.reset();
-					final RenderWidget rayPickUnit = this.war3MapViewer.rayPickUnit(screenX, worldScreenY,
-							this.activeCommandUnitTargetFilter);
-					if (rayPickUnit != null) {
-						useActiveCommandOnUnit(shiftDown, rayPickUnit);
-					}
-					else {
-						this.war3MapViewer.getClickLocation(clickLocationTemp, screenX, (int) worldScreenY,
-								this.activeCommandUnit.getSimulationUnit().isMovementOnWaterAllowed(), true);
-						clickLocationTemp2.set(clickLocationTemp.x, clickLocationTemp.y);
+public boolean touchDown(final int screenX, final int screenY, final float worldScreenY, final int button) {
+return new MeleeUIMethodsPart1(this, screenCoordsVector, clickLocationTemp2, clickLocationTemp).run(screenX, screenY, worldScreenY, button);
+}
 
-						if (this.draggingItem != null) {
-							this.war3MapViewer.showConfirmation(clickLocationTemp, 0, 1, 0);
-
-							this.unitOrderListener.issueDropItemAtPointOrder(
-									this.activeCommandUnit.getSimulationUnit().getHandleId(),
-									this.activeCommand.getHandleId(), this.activeCommandOrderId,
-									this.draggingItem.getHandleId(), clickLocationTemp2.x, clickLocationTemp2.y,
-									shiftDown);
-							if (getSelectedUnit().soundset.yes
-									.playUnitResponse(this.war3MapViewer.worldScene.audioContext, getSelectedUnit())) {
-								portraitTalk(getSelectedUnit().soundset.yes);
-							}
-							this.activeCommandUnit = null;
-							this.activeCommand = null;
-							this.activeCommandOrderId = -1;
-							setDraggingItem(null);
-							clearAndRepopulateCommandCard();
-						}
-						else {
-							final ExternStringMsgTargetCheckReceiver<AbilityPointTarget> pointTargetReceiver = ExternStringMsgTargetCheckReceiver
-									.getInstance();
-							pointTargetReceiver.reset();
-							this.activeCommand.checkCanTarget(this.war3MapViewer.simulation,
-									this.activeCommandUnit.getSimulationUnit(), this.activeCommandOrderId,
-									clickLocationTemp2, pointTargetReceiver);
-							final Vector2 target = pointTargetReceiver.getTarget();
-							if (target != null) {
-								if ((this.activeCommand instanceof CAbilityAttack)
-										&& (this.activeCommandOrderId == OrderIds.attack)) {
-									this.war3MapViewer.showConfirmation(clickLocationTemp, 1, 0, 0);
-								}
-								else {
-									this.war3MapViewer.showConfirmation(clickLocationTemp, 0, 1, 0);
-								}
-								this.unitOrderListener.issuePointOrder(
-										this.activeCommandUnit.getSimulationUnit().getHandleId(),
-										this.activeCommand.getHandleId(), this.activeCommandOrderId,
-										clickLocationTemp2.x, clickLocationTemp2.y, shiftDown);
-								if (this.selectedUnits.size() > 1) {
-									for (final RenderUnit otherSelectedUnit : this.selectedUnits) {
-										if (otherSelectedUnit != this.activeCommandUnit) {
-											CAbility abilityToUse = null;
-											AbilityPointTarget targetToUse = null;
-											for (final CAbility ability : otherSelectedUnit.getSimulationUnit()
-													.getAbilities()) {
-												final PointAbilityTargetCheckReceiver receiver = PointAbilityTargetCheckReceiver.INSTANCE
-														.reset();
-												ability.checkCanTarget(this.war3MapViewer.simulation,
-														otherSelectedUnit.getSimulationUnit(),
-														this.activeCommandOrderId, clickLocationTemp2, receiver);
-												if (receiver.getTarget() != null) {
-													abilityToUse = ability;
-													targetToUse = receiver.getTarget();
-												}
-											}
-											if (abilityToUse != null) {
-												this.unitOrderListener.issuePointOrder(
-														otherSelectedUnit.getSimulationUnit().getHandleId(),
-														abilityToUse.getHandleId(), this.activeCommandOrderId,
-														targetToUse.getX(), targetToUse.getY(), shiftDown);
-											}
-										}
-									}
-								}
-								if (getSelectedUnit().soundset.yes.playUnitResponse(
-										this.war3MapViewer.worldScene.audioContext, getSelectedUnit())) {
-									portraitTalk(getSelectedUnit().soundset.yes);
-								}
-								this.selectedSoundCount = 0;
-								if (this.activeCommand instanceof AbstractCAbilityBuild) {
-									this.war3MapViewer.getUiSounds().getSound("PlaceBuildingDefault")
-											.play(this.uiScene.audioContext, 0, 0, 0);
-								}
-								else if (this.activeCommand instanceof CAbilityRally) {
-									this.war3MapViewer.getUiSounds().getSound("RallyPointPlace")
-											.play(this.uiScene.audioContext, 0, 0, 0);
-								}
-								if (!shiftDown) {
-									this.subMenuOrderIdStack.clear();
-									this.activeCommandUnit = null;
-									this.activeCommand = null;
-									this.activeCommandOrderId = -1;
-									clearAndRepopulateCommandCard();
-								}
-
-							}
-							else {
-								if ((this.activeCommandUnitTargetFilter.lastFailureMessage != null)
-										&& !this.activeCommandUnitTargetFilter.lastFailureMessage.isEmpty()) {
-									showInterfaceError(this.activeCommandUnit.getSimulationUnit().getPlayerIndex(),
-											this.activeCommandUnitTargetFilter.lastFailureMessage);
-								}
-								else {
-									final String externStringKey = pointTargetReceiver.getExternStringKey();
-									if ((externStringKey != null) && !externStringKey.isEmpty()) {
-										showInterfaceError(this.activeCommandUnit.getSimulationUnit().getPlayerIndex(),
-												externStringKey);
-									}
-									else {
-										showInterfaceError(this.activeCommandUnit.getSimulationUnit().getPlayerIndex(),
-												CommandStringErrorKeys.MUST_TARGET_A_UNIT_WITH_THIS_ACTION);
-									}
-								}
-							}
-						}
-
-					}
-				}
-			}
-			else {
-				if (button == Input.Buttons.RIGHT) {
-					if ((getSelectedUnit() != null) && (getSelectedUnit().getSimulationUnit()
-							.getPlayerIndex() == this.war3MapViewer.getLocalPlayerIndex())) {
-						RenderWidget rayPickUnit = this.war3MapViewer.rayPickUnit(screenX, worldScreenY,
-								this.anyClickableUnitFilter);
-						if (rayPickUnit == null) {
-							rayPickUnit = this.war3MapViewer.rayPickUnit(screenX, worldScreenY,
-									this.anyTargetableUnitFilter);
-						}
-						if (rayPickUnit != null) {
-							boolean ordered = false;
-							boolean rallied = false;
-							boolean attacked = false;
-							for (final RenderUnit unit : this.selectedUnits) {
-								CAbility abilityToUse = null;
-								CWidget targetToUse = null;
-								for (final CAbility ability : unit.getSimulationUnit().getAbilities()) {
-									ability.checkCanTarget(this.war3MapViewer.simulation, unit.getSimulationUnit(),
-											OrderIds.smart, rayPickUnit.getSimulationWidget(),
-											CWidgetAbilityTargetCheckReceiver.INSTANCE);
-									final CWidget targetWidget = CWidgetAbilityTargetCheckReceiver.INSTANCE.getTarget();
-									if (targetWidget != null) {
-										abilityToUse = ability;
-										targetToUse = targetWidget;
-									}
-								}
-								if (abilityToUse != null) {
-									this.unitOrderListener.issueTargetOrder(unit.getSimulationUnit().getHandleId(),
-											abilityToUse.getHandleId(), OrderIds.smart, targetToUse.getHandleId(),
-											isShiftDown());
-									rallied |= abilityToUse instanceof CAbilityRally;
-									attacked |= abilityToUse instanceof CAbilityAttack;
-									ordered = true;
-								}
-							}
-							if (ordered) {
-								final UnitSound yesSound = attacked ? getSelectedUnit().soundset.yesAttack
-										: getSelectedUnit().soundset.yes;
-								if (yesSound.playUnitResponse(this.war3MapViewer.worldScene.audioContext,
-										getSelectedUnit())) {
-									portraitTalk(yesSound);
-								}
-								if (rallied) {
-									this.war3MapViewer.getUiSounds().getSound("RallyPointPlace")
-											.play(this.uiScene.audioContext, 0, 0, 0);
-								}
-								this.selectedSoundCount = 0;
-							}
-							else {
-								rightClickMove(screenX, worldScreenY);
-							}
-						}
-						else {
-							rightClickMove(screenX, worldScreenY);
-						}
-					}
-				}
-				else {
-					if (getHoveredFrame(this.rootFrame, screenCoordsVector.x, screenCoordsVector.y, this.includeFrames,
-							this.ignoreFrames) != null) {
-						return false;
-					}
-
-					this.war3MapViewer.getClickLocation(this.lastMouseClickLocation, screenX, (int) worldScreenY, true,
-							true);
-					this.lastMouseDragStart.set(this.lastMouseClickLocation);
-					this.lastMouseDragCameraTargetStart.set(this.cameraManager.target);
-					this.allowDrag = true;
-					this.draggingMouseButton = button;
-				}
-			}
-		}
-		else {
-			if (clickedUIFrame instanceof ClickableFrame) {
-				this.mouseDownUIFrame = (ClickableFrame) clickedUIFrame;
-				this.mouseDownUIFrame.mouseDown(this.rootFrame, this.uiViewport);
-			}
-		}
-		return false;
-	}
-
-	private void advanceSelectedSubGroup() {
+	 void advanceSelectedSubGroup() {
 		boolean foundSubSelection = false;
 		for (final RenderUnit unit : this.selectedUnits) {
 			if (foundSubSelection) {
@@ -3399,7 +1729,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		}
 	}
 
-	private void advanceSelectedSubGroupReverse() {
+	 void advanceSelectedSubGroupReverse() {
 		boolean foundSubSelection = false;
 		for (int i = this.selectedUnits.size() - 1; i >= 0; i--) {
 			final RenderUnit unit = this.selectedUnits.get(i);
@@ -3419,66 +1749,14 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 	}
 
 	void useActiveCommandOnUnit(final boolean shiftDown, final RenderWidget rayPickUnit) {
-		if (this.draggingItem != null) {
-			this.unitOrderListener.issueDropItemAtTargetOrder(this.activeCommandUnit.getSimulationUnit().getHandleId(),
-					this.activeCommand.getHandleId(), this.activeCommandOrderId, this.draggingItem.getHandleId(),
-					rayPickUnit.getSimulationWidget().getHandleId(), shiftDown);
-			setDraggingItem(null);
-		}
-		else {
-			this.unitOrderListener.issueTargetOrder(this.activeCommandUnit.getSimulationUnit().getHandleId(),
-					this.activeCommand.getHandleId(), this.activeCommandOrderId,
-					rayPickUnit.getSimulationWidget().getHandleId(), shiftDown);
-			if (this.selectedUnits.size() > 1) {
-				for (final RenderUnit otherSelectedUnit : this.selectedUnits) {
-					if (otherSelectedUnit != this.activeCommandUnit) {
-						CAbility abilityToUse = null;
-						CWidget targetToUse = null;
-						for (final CAbility ability : otherSelectedUnit.getSimulationUnit().getAbilities()) {
-							final CWidgetAbilityTargetCheckReceiver receiver = CWidgetAbilityTargetCheckReceiver.INSTANCE
-									.reset();
-							ability.checkCanTarget(this.war3MapViewer.simulation, otherSelectedUnit.getSimulationUnit(),
-									this.activeCommandOrderId, rayPickUnit.getSimulationWidget(), receiver);
-							if (receiver.getTarget() != null) {
-								abilityToUse = ability;
-								targetToUse = receiver.getTarget();
-							}
-						}
-						if (abilityToUse != null) {
-							this.unitOrderListener.issueTargetOrder(otherSelectedUnit.getSimulationUnit().getHandleId(),
-									abilityToUse.getHandleId(), this.activeCommandOrderId, targetToUse.getHandleId(),
-									shiftDown);
-						}
-					}
-				}
-			}
-		}
-		final UnitSound yesSound = this.activeCommand instanceof CAbilityAttack ? getSelectedUnit().soundset.yesAttack
-				: getSelectedUnit().soundset.yes;
-		if (yesSound.playUnitResponse(this.war3MapViewer.worldScene.audioContext, getSelectedUnit())) {
-			portraitTalk(yesSound);
-		}
-		this.selectedSoundCount = 0;
-		if (this.activeCommand instanceof CAbilityRally) {
-			this.war3MapViewer.getUiSounds().getSound("RallyPointPlace").play(this.uiScene.audioContext, 0, 0, 0);
-		}
-		if (!shiftDown) {
-			this.subMenuOrderIdStack.clear();
-			this.activeCommandUnit = null;
-			this.activeCommand = null;
-			this.activeCommandOrderId = -1;
-			clearAndRepopulateCommandCard();
-		}
-	}
+new MeleeUIMethodsPart6(this).run(shiftDown, rayPickUnit);
+}
 
-	private void rightClickMove(final int screenX, final float worldScreenY) {
+	 void rightClickMove(final int screenX, final float worldScreenY) {
 		this.war3MapViewer.getClickLocation(clickLocationTemp, screenX, (int) worldScreenY,
-				(getSelectedUnit() != null) && getSelectedUnit().getSimulationUnit().isMovementOnWaterAllowed(), true);
-		this.war3MapViewer.showConfirmation(clickLocationTemp, 0, 1, 0);
-		clickLocationTemp2.set(clickLocationTemp.x, clickLocationTemp.y);
-
-		boolean ordered = false;
-		boolean rallied = false;
+				(getSelectedUnit() != null) && getSelectedUnit().getSimulationUnit().isMovementOnWaterAllowed(), true);final MeleeUIRightClickMovePart1 _s45h = new MeleeUIRightClickMovePart1(this, clickLocationTemp2, clickLocationTemp);
+_s45h.run();
+boolean rallied = _s45h.rallied;boolean ordered = _s45h.ordered;
 		for (final RenderUnit unit : this.selectedUnits) {
 			if (unit.getSimulationUnit().getPlayerIndex() == this.war3MapViewer.getLocalPlayerIndex()) {
 				for (final CAbility ability : unit.getSimulationUnit().getAbilities()) {
@@ -3486,14 +1764,15 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 							BooleanAbilityActivationReceiver.INSTANCE);
 					if (BooleanAbilityActivationReceiver.INSTANCE.isOk()) {
 						ability.checkCanTarget(this.war3MapViewer.simulation, unit.getSimulationUnit(), OrderIds.smart,
-								clickLocationTemp2, PointAbilityTargetCheckReceiver.INSTANCE);
-						final Vector2 target = PointAbilityTargetCheckReceiver.INSTANCE.getTarget();
+								clickLocationTemp2, PointAbilityTargetCheckReceiver.INSTANCE);final MeleeUIRightClickMovePart3 _s45hA = new MeleeUIRightClickMovePart3(this);
+_s45hA.run();
+Vector2 target = _s45hA.target;
 						if (target != null) {
 							this.unitOrderListener.issuePointOrder(unit.getSimulationUnit().getHandleId(),
 									ability.getHandleId(), OrderIds.smart, clickLocationTemp2.x, clickLocationTemp2.y,
-									isShiftDown());
-							rallied |= ability instanceof CAbilityRally;
-							ordered = true;
+									isShiftDown());final MeleeUIRightClickMovePart2 _s45r2 = new MeleeUIRightClickMovePart2(this, ability, ordered, rallied);
+_s45r2.run();
+rallied = _s45r2.rallied;
 						}
 					}
 				}
@@ -3515,44 +1794,25 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 
 	void selectWidgets(final List<RenderWidget> selectedUnits) {
 		if ((selectedUnits.size() == 1) && (selectedUnits.get(0) instanceof RenderItem)) {
-			final RenderItem selectedItem = (RenderItem) selectedUnits.get(0);
-			selectItem(selectedItem);
+			final RenderItem selectedItem = (RenderItem) selectedUnits.get(0);new MeleeUISelectWidgetsPart2(this, selectedItem).run();
 			return;
 		}
 		if ((selectedUnits.size() == 1) && (selectedUnits.get(0) instanceof RenderDestructable)) {
-			final RenderDestructable selectedItem = (RenderDestructable) selectedUnits.get(0);
-			selectDestructable(selectedItem);
+			final RenderDestructable selectedItem = (RenderDestructable) selectedUnits.get(0);new MeleeUISelectWidgetsPart3(this, selectedItem).run();
 			return;
 		}
-		final List<RenderUnit> units = new ArrayList<>();
-		Collections.sort(selectedUnits, new MeleeUIAnon901(this));
-		for (final RenderWidget widget : selectedUnits) {
-			if (widget instanceof RenderUnit) {
-				units.add((RenderUnit) widget);
-			}
-		}
-		selectUnits(units);
+		final List<RenderUnit> units = new ArrayList<>();new MeleeUISelectWidgetsPart1(this, units, selectedUnits).run();
 	}
 
-	private void selectItem(RenderItem selectedItem) {
-		selectUnit(null);
-		this.portrait.setSelectedItem(selectedItem);
-		this.simpleInfoPanelItemDetail.setVisible(true);
-		final War3ID typeId = selectedItem.getSimulationItem().getTypeId();
-		final ItemUI itemUI = this.war3MapViewer.getAbilityDataUI().getItemUI(typeId);
-		this.rootFrame.setText(this.simpleItemNameValue, itemUI.getName());
-		this.rootFrame.setText(this.simpleItemDescriptionValue, itemUI.getDescription());
+	 void selectItem(RenderItem selectedItem) {
+		selectUnit(null);new MeleeUISelectItemPart1(this, selectedItem).run();
 	}
 
-	private void selectDestructable(RenderDestructable selectedItem) {
-		selectUnit(null);
-		this.portrait.setSelectedDestructable(selectedItem);
-		this.simpleInfoPanelDestructableDetail.setVisible(true);
-		final String name = selectedItem.getSimulationDestructable().getDestType().getName();
-		this.rootFrame.setText(this.simpleDestructableNameValue, name);
+	 void selectDestructable(RenderDestructable selectedItem) {
+		selectUnit(null);new MeleeUISelectDestructablePart1(this, selectedItem).run();
 	}
 
-	private void selectUnits(final List<RenderUnit> selectedUnits) {
+	 void selectUnits(final List<RenderUnit> selectedUnits) {
 		final List<RenderUnit> prevSelectedUnits = this.selectedUnits;
 		this.selectedUnits = selectedUnits;
 		if (!selectedUnits.isEmpty()) {
@@ -3643,89 +1903,13 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		if (!this.userControlEnabled) {
 			return false;
 		}
-		this.currentlyDraggingPointer = -1;
-		screenCoordsVector.set(screenX, screenY);
-		this.uiViewport.unproject(screenCoordsVector);
-		final UIFrame clickedUIFrame = this.rootFrame.touchUp(screenCoordsVector.x, screenCoordsVector.y, button);
-		if (this.mouseDownUIFrame != null) {
-			if (clickedUIFrame == this.mouseDownUIFrame) {
-				this.mouseDownUIFrame.onClick(button);
-				final String soundKey = this.mouseDownUIFrame.getSoundKey();
-				if (soundKey != null) {
-					this.war3MapViewer.getUiSounds().getSound(soundKey).play(this.uiScene.audioContext, 0, 0, 0);
-				}
-			}
-			this.mouseDownUIFrame.mouseUp(this.rootFrame, this.uiViewport);
-		}
-		else {
-			if (this.draggingMouseButton == Input.Buttons.LEFT) {
-				if (!this.dragSelectPreviewUnits.isEmpty()) {
-					if (this.allowDrag) {
-						final List<RenderWidget> selectedWidgets = new ArrayList<>();
-						boolean foundGoal = false;
-						for (final RenderUnit unit : this.dragSelectPreviewUnits) {
-							if ((unit.getSimulationUnit().getPlayerIndex() == this.war3MapViewer.getLocalPlayerIndex())
-									&& !unit.getSimulationUnit().isBuilding()) {
-								foundGoal = true;
-								selectedWidgets.add(unit);
-							}
-						}
-						if (!foundGoal) {
-							selectedWidgets.addAll(this.dragSelectPreviewUnits);
-						}
-						final boolean shiftDown = isShiftDown();
-						if (shiftDown) {
-							for (final RenderUnit unit : this.selectedUnits) {
-								if (!selectedWidgets.contains(unit)) {
-									selectedWidgets.add(unit);
-								}
-							}
-						}
-
-						this.war3MapViewer.clearUnitMouseOverHighlight();
-
-						this.war3MapViewer.doSelectUnit(selectedWidgets);
-						selectWidgets(selectedWidgets);
-					}
-					this.dragSelectPreviewUnits.clear();
-				}
-				else {
-					if (this.allowDrag) {
-						if (button == Input.Buttons.LEFT) {
-							updateMouseOverUnit(screenX, worldScreenY);
-							if ((this.mouseOverUnit != null) && isUnitSelectable(this.mouseOverUnit)) {
-								final long currentMillis = TimeUtils.millis();
-								final List<RenderWidget> unitList = new ArrayList<>();
-								final boolean shiftDown = isShiftDown();
-								final boolean controlDown = isControlDown()
-										|| (((currentMillis - this.lastUnitClickTime) < 500)
-												&& (this.mouseOverUnit == this.lastClickUnit));
-								if (shiftDown) {
-									unitList.addAll(this.selectedUnits);
-								}
-								if ((this.mouseOverUnit instanceof RenderUnit) && controlDown) {
-									processSelectNearbyUnits(unitList, shiftDown, (RenderUnit) this.mouseOverUnit);
-								}
-								else {
-									processClickSelect(unitList, shiftDown, this.mouseOverUnit);
-								}
-								this.war3MapViewer.doSelectUnit(unitList);
-								selectWidgets(unitList);
-								this.lastUnitClickTime = currentMillis;
-								this.lastClickUnit = this.mouseOverUnit;
-							}
-						}
-					}
-				}
-			}
-		}
-		this.mouseDownUIFrame = null;
-		this.draggingMouseButton = -1;
-		this.allowDrag = false;
+		this.currentlyDraggingPointer = -1;final MeleeUITouchUpPart1 _s45h = new MeleeUITouchUpPart1(this, screenCoordsVector, worldScreenY, screenX, screenY, button);
+_s45h.run();
+String soundKey = _s45h.soundKey;
 		return false;
 	}
 
-	private void processSelectNearbyUnits(final List<RenderWidget> unitList, final boolean shiftDown,
+	 void processSelectNearbyUnits(final List<RenderWidget> unitList, final boolean shiftDown,
 			final RenderUnit mouseOverUnit) {
 		this.war3MapViewer.simulation.getWorldCollision().enumUnitsInRect(
 				new Rectangle(this.mouseOverUnit.getX() - 1024, this.mouseOverUnit.getY() - 1024, 2048, 2048),
@@ -3751,7 +1935,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		return Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT) || Gdx.input.isKeyPressed(Input.Keys.SHIFT_RIGHT);
 	}
 
-	private static boolean isControlDown() {
+	 static boolean isControlDown() {
 		return Gdx.input.isKeyPressed(Input.Keys.CONTROL_LEFT) || Gdx.input.isKeyPressed(Input.Keys.CONTROL_RIGHT);
 	}
 
@@ -3760,34 +1944,20 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 		if (!this.userControlEnabled) {
 			return false;
 		}
-		screenCoordsVector.set(screenX, screenY);
-		this.uiViewport.unproject(screenCoordsVector);
+		screenCoordsVector.set(screenX, screenY);new MeleeUITouchDraggedPart4(this, screenCoordsVector).run();
 
 		if (this.meleeUIMinimap.containsMouse(screenCoordsVector.x, screenCoordsVector.y)) {
 			final Vector2 worldPoint = this.meleeUIMinimap.getWorldPointFromScreen(screenCoordsVector.x,
-					screenCoordsVector.y);
-			this.cameraManager.target.x = worldPoint.x;
-			this.cameraManager.target.y = worldPoint.y;
+					screenCoordsVector.y);new MeleeUITouchDraggedPart2(this, worldPoint).run();
 		}
 		else {
 			if (this.allowDrag) {
 				if (null != this.mouseOverUnit) {
-					this.war3MapViewer.clearUnitMouseOverHighlight();
-					this.dragSelectPreviewUnits.clear();
-					this.mouseOverUnit = null;
+					this.war3MapViewer.clearUnitMouseOverHighlight();new MeleeUITouchDraggedPart3(this).run();
 				}
 
 				this.war3MapViewer.getClickLocationOnZPlane(clickLocationTemp, screenX, (int) worldScreenY,
-						this.lastMouseDragStart.z);
-				this.currentlyDraggingPointer = pointer;
-				if (this.draggingMouseButton == Input.Buttons.MIDDLE) {
-					this.cameraManager.target.set(clickLocationTemp.sub(this.lastMouseDragStart).scl(-1)
-							.add(this.lastMouseDragCameraTargetStart));
-				}
-				else if (this.draggingMouseButton == Input.Buttons.LEFT) {
-					// update mouseover
-				}
-				this.lastMouseClickLocation.set(clickLocationTemp);
+						this.lastMouseDragStart.z);new MeleeUITouchDraggedPart1(this, clickLocationTemp, pointer).run();
 			}
 			else {
 				if (this.mouseDownUIFrame != null) {
@@ -3801,41 +1971,19 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 
 	@Override
 	public boolean mouseMoved(final int screenX, final int screenY, final float worldScreenY) {
-		screenCoordsVector.set(screenX, screenY);
-		this.uiViewport.unproject(screenCoordsVector);
-		final UIFrame mousedUIFrame = this.rootFrame.getFrameChildUnderMouse(screenCoordsVector.x,
-				screenCoordsVector.y);
-		if (mousedUIFrame != this.mouseOverUIFrame) {
-			if (this.mouseOverUIFrame != null) {
-				this.mouseOverUIFrame.mouseExit(this.rootFrame, this.uiViewport);
-			}
-			if (mousedUIFrame instanceof ClickableFrame) {
-				this.mouseOverUIFrame = (ClickableFrame) mousedUIFrame;
-				if (this.mouseOverUIFrame != null) {
-					this.mouseOverUIFrame.mouseEnter(this.rootFrame, this.uiViewport);
-				}
-				if (mousedUIFrame instanceof ClickableActionFrame) {
-					loadTooltip((ClickableActionFrame) mousedUIFrame);
-				}
-			}
-			else {
-				this.mouseOverUIFrame = null;
-				this.tooltipFrame.setVisible(false);
-			}
-		}
-		final UIFrame hover = getHoveredFrame(this.rootFrame, screenCoordsVector.x, screenCoordsVector.y,
-				this.includeFrames, this.ignoreFrames);
+		screenCoordsVector.set(screenX, screenY);final MeleeUIMouseMovedPart2 _s45h = new MeleeUIMouseMovedPart2(this, screenCoordsVector);
+_s45h.run();
+UIFrame hover = _s45h.hover;
 		if (hover == null) {
 			updateMouseOverUnit(screenX, worldScreenY);
 		}
 		else {
-			this.war3MapViewer.clearUnitMouseOverHighlight();
-			this.mouseOverUnit = null;
+			this.war3MapViewer.clearUnitMouseOverHighlight();new MeleeUIMouseMovedPart3(this).run();
 		}
 		return false;
 	}
 
-	private void updateMouseOverUnit(final int screenX, final float worldScreenY) {
+	 void updateMouseOverUnit(final int screenX, final float worldScreenY) {
 		final RenderWidget newMouseOverUnit;
 		if (this.userControlEnabled) {
 			newMouseOverUnit = this.war3MapViewer.rayPickUnit(screenX, worldScreenY, this.anyClickableUnitFilter);
@@ -3844,16 +1992,11 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 			newMouseOverUnit = null;
 		}
 		if (newMouseOverUnit != this.mouseOverUnit) {
-			this.war3MapViewer.clearUnitMouseOverHighlight();
-			this.dragSelectPreviewUnits.clear();
-			if (newMouseOverUnit != null) {
-				this.war3MapViewer.showUnitMouseOverHighlight(newMouseOverUnit);
-			}
-			this.mouseOverUnit = newMouseOverUnit;
+			this.war3MapViewer.clearUnitMouseOverHighlight();new MeleeUIUpdateMouseOverUnitPart1(this, newMouseOverUnit).run();
 		}
 	}
 
-	private void loadTooltip(final ClickableActionFrame mousedUIFrame) {
+	 void loadTooltip(final ClickableActionFrame mousedUIFrame) {
 		final int goldCost = mousedUIFrame.getToolTipGoldCost();
 		final int lumberCost = mousedUIFrame.getToolTipLumberCost();
 		final int foodCost = mousedUIFrame.getToolTipFoodCost();
@@ -3864,51 +2007,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 			this.tooltipFrame.setVisible(false);
 		}
 		else {
-			this.rootFrame.setText(this.tooltipUberTipText, uberTip);
-			int resourceIndex = 0;
-			if (goldCost != 0) {
-				this.tooltipResourceFrames[resourceIndex].setVisible(true);
-				this.tooltipResourceIconFrames[resourceIndex].setTexture("ToolTipGoldIcon", this.rootFrame);
-				this.rootFrame.setText(this.tooltipResourceTextFrames[resourceIndex], Integer.toString(goldCost));
-				resourceIndex++;
-			}
-			if (lumberCost != 0) {
-				this.tooltipResourceFrames[resourceIndex].setVisible(true);
-				this.tooltipResourceIconFrames[resourceIndex].setTexture("ToolTipLumberIcon", this.rootFrame);
-				this.rootFrame.setText(this.tooltipResourceTextFrames[resourceIndex], Integer.toString(lumberCost));
-				resourceIndex++;
-			}
-			if (foodCost != 0) {
-				this.tooltipResourceFrames[resourceIndex].setVisible(true);
-				this.tooltipResourceIconFrames[resourceIndex].setTexture("ToolTipSupplyIcon", this.rootFrame);
-				this.rootFrame.setText(this.tooltipResourceTextFrames[resourceIndex], Integer.toString(foodCost));
-				resourceIndex++;
-			}
-			if (manaCost != 0) {
-				this.tooltipResourceFrames[resourceIndex].setVisible(true);
-				this.tooltipResourceIconFrames[resourceIndex].setTexture("ToolTipManaIcon", this.rootFrame);
-				this.rootFrame.setText(this.tooltipResourceTextFrames[resourceIndex], Integer.toString(manaCost));
-				resourceIndex++;
-			}
-			for (int i = resourceIndex; i < this.tooltipResourceFrames.length; i++) {
-				this.tooltipResourceFrames[i].setVisible(false);
-			}
-			float resourcesHeight;
-			if (resourceIndex != 0) {
-				this.tooltipUberTipText.addSetPoint(this.uberTipWithResourcesSetPoint);
-				resourcesHeight = 0.014f;
-			}
-			else {
-				this.tooltipUberTipText.addSetPoint(this.uberTipNoResourcesSetPoint);
-				resourcesHeight = 0.004f;
-			}
-			this.rootFrame.setText(this.tooltipText, toolTip);
-			final float predictedViewportHeight = this.tooltipText.getPredictedViewportHeight()
-					+ GameUI.convertY(this.uiViewport, resourcesHeight)
-					+ this.tooltipUberTipText.getPredictedViewportHeight() + GameUI.convertY(this.uiViewport, 0.003f);
-			this.tooltipFrame.setHeight(predictedViewportHeight);
-			this.tooltipFrame.positionBounds(this.rootFrame, this.uiViewport);
-			this.tooltipFrame.setVisible(true);
+			this.rootFrame.setText(this.tooltipUberTipText, uberTip);new MeleeUILoadTooltipPart1(this, toolTip, lumberCost, manaCost, foodCost, goldCost).run();
 		}
 	}
 
@@ -3918,48 +2017,8 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 
 	@Override
 	public void queueIconClicked(final int index) {
-		final CUnit simulationUnit = this.selectedUnit.getSimulationUnit();
-		if (simulationUnit.isConstructingOrUpgrading()) {
-						{
-				final Object _sw113 = index;
-				final boolean _swMatched113 = ((((Number) _sw113).intValue() == 0)) || ((((Number) _sw113).intValue() == 1));
-				do {
-					if (((((Number) _sw113).intValue() == 0))) {
-
-										for (final CAbility ability : simulationUnit.getAbilities()) {
-											ability.checkCanUse(this.war3MapViewer.simulation, simulationUnit, OrderIds.cancel,
-													BooleanAbilityActivationReceiver.INSTANCE);
-											if (BooleanAbilityActivationReceiver.INSTANCE.isOk()) {
-
-												final BooleanAbilityTargetCheckReceiver<Void> targetCheckReceiver = BooleanAbilityTargetCheckReceiver
-														.<Void>getInstance().reset();
-												ability.checkCanTargetNoTarget(this.war3MapViewer.simulation, simulationUnit, OrderIds.cancel,
-														targetCheckReceiver);
-												if (targetCheckReceiver.isTargetable()) {
-													this.unitOrderListener.issueImmediateOrder(simulationUnit.getHandleId(),
-															ability.getHandleId(), OrderIds.cancel, false);
-												}
-											}
-										}
-										break;
-
-					}
-					if (((((Number) _sw113).intValue() == 0)) || ((((Number) _sw113).intValue() == 1))) {
-
-										final List<RenderWidget> unitList = Arrays
-												.asList(this.war3MapViewer.getRenderPeer(this.selectedUnit.getSimulationUnit().getWorker()));
-										this.war3MapViewer.doSelectUnit(unitList);
-										selectWidgets(unitList);
-										break;
-
-					}
-				} while (false);
-			}
-		}
-		else {
-			this.unitOrderListener.unitCancelTrainingItem(simulationUnit.getHandleId(), index);
-		}
-	}
+new MeleeUIMethodsPart8(this).run(index);
+}
 
 	@Override
 	public void dispose() {
@@ -4029,9 +2088,9 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 
 	@Override
 	public CTimerDialog createTimerDialog(final CTimer timer) {
-		final UIFrame timerDialog = this.rootFrame.createFrame("TimerDialog", this.rootFrame, 0, 0);
-		final StringFrame valueFrame = (StringFrame) this.rootFrame.getFrameByName("TimeDialogValue", 0);
-		final StringFrame titleFrame = (StringFrame) this.rootFrame.getFrameByName("TimerDialogTitle", 0);
+		final UIFrame timerDialog = this.rootFrame.createFrame("TimerDialog", this.rootFrame, 0, 0);final MeleeUICreateTimerDialogPart1 _s45h = new MeleeUICreateTimerDialogPart1(this);
+_s45h.run();
+StringFrame valueFrame = _s45h.valueFrame;StringFrame titleFrame = _s45h.titleFrame;
 		return new CTimerDialog(timer, timerDialog, valueFrame, titleFrame);
 	}
 
@@ -4050,11 +2109,9 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 
 	@Override
 	public CScriptDialog createScriptDialog(final GlobalScope globalScope) {
-		final SimpleFrame scriptDialog = (SimpleFrame) this.rootFrame.createFrame("ScriptDialog", this.rootFrame, 0, 0);
-		scriptDialog.addAnchor(new AnchorDefinition(FramePoint.TOP, 0, GameUI.convertY(this.uiViewport, -0.05f)));
-		scriptDialog.setVisible(false);
-		final StringFrame scriptDialogTextFrame = (StringFrame) this.rootFrame.getFrameByName("ScriptDialogText", 0);
-		scriptDialog.positionBounds(this.rootFrame, this.uiViewport);
+		final SimpleFrame scriptDialog = (SimpleFrame) this.rootFrame.createFrame("ScriptDialog", this.rootFrame, 0, 0);final MeleeUICreateScriptDialogPart2 _s45p2 = new MeleeUICreateScriptDialogPart2(this, scriptDialog);
+_s45p2.run();
+StringFrame scriptDialogTextFrame = _s45p2.scriptDialogTextFrame;
 		return new CScriptDialog(globalScope, scriptDialog, scriptDialogTextFrame);
 	}
 
@@ -4063,15 +2120,9 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 			final char hotkey) {
 		// TODO use hotkey
 		final GlueTextButtonFrame scriptDialogButton = (GlueTextButtonFrame) this.rootFrame
-				.createFrame("ScriptDialogButton", scriptDialog.getScriptDialogFrame(), 0, 0);
-		scriptDialogButton.setHeight(GameUI.convertY(this.uiViewport, 0.03f));
-		final StringFrame scriptDialogTextFrame = (StringFrame) this.rootFrame.getFrameByName("ScriptDialogButtonText",
-				0);
-		this.rootFrame.setText(scriptDialogTextFrame, text);
-		scriptDialogButton.addSetPoint(new SetPoint(FramePoint.TOP, scriptDialog.getLastAddedComponent(),
-				FramePoint.BOTTOM, 0, GameUI.convertY(this.uiViewport, -0.005f)));
-		final CScriptDialogButton newButton = new CScriptDialogButton(scriptDialogButton, scriptDialogTextFrame);
-		scriptDialog.addButton(this.rootFrame, this.uiViewport, newButton);
+				.createFrame("ScriptDialogButton", scriptDialog.getScriptDialogFrame(), 0, 0);final MeleeUICreateScriptDialogButtonPart2 _s45h = new MeleeUICreateScriptDialogButtonPart2(this, scriptDialogButton, text, scriptDialog);
+_s45h.run();
+CScriptDialogButton newButton = _s45h.newButton;
 		return newButton;
 	}
 
@@ -4082,22 +2133,16 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 
 	@Override
 	public void clearDialog(final CScriptDialog dialog) {
-		destroyDialog(dialog);
-		final SimpleFrame scriptDialog = (SimpleFrame) this.rootFrame.createFrame("ScriptDialog", this.rootFrame, 0, 0);
-		scriptDialog.addAnchor(new AnchorDefinition(FramePoint.TOP, 0, GameUI.convertY(this.uiViewport, -0.05f)));
-		scriptDialog.setVisible(false);
-		final StringFrame scriptDialogTextFrame = (StringFrame) this.rootFrame.getFrameByName("ScriptDialogText", 0);
-		scriptDialog.positionBounds(this.rootFrame, this.uiViewport);
-		dialog.reset(scriptDialog, scriptDialogTextFrame);
+		destroyDialog(dialog);final MeleeUIClearDialogPart2 _s45h = new MeleeUIClearDialogPart2(this, dialog);
+_s45h.run();
+StringFrame scriptDialogTextFrame = _s45h.scriptDialogTextFrame;
 	}
 
 	@Override
 	public void removedUnit(final CUnit whichUnit) {
-		final RenderUnit renderUnit = this.war3MapViewer.getRenderPeer(whichUnit);
+		 RenderUnit renderUnit = this.war3MapViewer.getRenderPeer(whichUnit);
 		if ((this.selectedUnits != null) && this.selectedUnits.contains(renderUnit)) {
-			final List<RenderUnit> newSelectedUnits = new ArrayList<>(this.selectedUnits);
-			newSelectedUnits.remove(renderUnit);
-			selectUnits(newSelectedUnits);
+			final List<RenderUnit> newSelectedUnits = new ArrayList<>(this.selectedUnits);new MeleeUIRemovedUnitPart1(this, newSelectedUnits, renderUnit).run();
 		}
 		else if (this.selectedUnit == renderUnit) {
 			selectUnit(null);
@@ -4113,16 +2158,12 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 
 	@Override
 	public void onHide() {
-		this.timeIndicator.setVisible(false);
-		this.cursorFrame.setVisible(false);
-		this.showing = false;
+		this.timeIndicator.setVisible(false);new MeleeUIOnHidePart1(this).run();
 	}
 
 	@Override
 	public void onShow() {
-		this.timeIndicator.setVisible(true);
-		this.cursorFrame.setVisible(true);
-		this.showing = true;
+		this.timeIndicator.setVisible(true);new MeleeUIOnShowPart1(this).run();
 	}
 
 	@Override
@@ -4131,32 +2172,15 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 	}
 
 	private void updateInterfaceVisibility(boolean show) {
-		this.consoleUI.setVisible(show);
-		this.resourceBar.setVisible(show);
-		this.timeIndicator.setVisible(show);
-		this.meleeUIMinimap.setVisible(show);
-		this.smashSimpleInfoPanel.setVisible(show);
-		this.smashCommandButtons.setVisible(show);
-		this.upperButtonBar.setVisible(show);
-		this.inventoryCover.setVisible(show);
-		this.inventoryBarFrame.setVisible(show);
-		this.inventoryTitleFrame.setVisible(show);
-		this.cinematicPanel.setVisible(!show);
-
-		positionPortrait();
+		this.consoleUI.setVisible(show);new MeleeUIUpdateInterfaceVisibilityPart1(this, show).run();
 	}
 
 	@Override
 	public void setCinematicScene(int portraitUnitId, CPlayerColor color, String speakerTitle, String text,
 			float sceneDuration, float voiceoverDuration) {
-		final RenderUnitType unitTypeData = this.war3MapViewer.getUnitTypeData(new War3ID(portraitUnitId));
+		 RenderUnitType unitTypeData = this.war3MapViewer.getUnitTypeData(new War3ID(portraitUnitId));
 		if (this.cinematicPanel.isVisible()) {
-			this.rootFrame.setText(this.cinematicSpeakerText, speakerTitle);
-			this.rootFrame.setText(this.cinematicDialogueText, text);
-			this.cinematicPortrait.setCinematicTalkingHead(
-					unitTypeData == null ? null : unitTypeData.getPortraitModel(), color.getHandleId(),
-					unitTypeData.getRequiredAnimationNames(), sceneDuration);
-			this.cinematicPortrait.talk(null, voiceoverDuration);
+			this.rootFrame.setText(this.cinematicSpeakerText, speakerTitle);new MeleeUISetCinematicScenePart1(this, unitTypeData, text, voiceoverDuration, sceneDuration, color).run();
 		}
 		else {
 			if (unitTypeData != null) {
@@ -4171,8 +2195,7 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 
 	@Override
 	public void endCinematicScene() {
-		this.portrait.faceLockTime = 0;
-		selectUnit(this.selectedUnit);
+		this.portrait.faceLockTime = 0;new MeleeUIEndCinematicScenePart1(this).run();
 	}
 
 	@Override
@@ -4182,18 +2205,9 @@ public class MeleeUI implements CUnitStateListener, CommandButtonListener, Comma
 
 	@Override
 	public void enableUserControl(boolean value) {
-		this.userControlEnabled = value;
-		this.cursorFrame.setVisible(value);
+		this.userControlEnabled = value;new MeleeUIEnableUserControlPart2(this, value).run();
 		if (!value) {
-			this.allowDrag = false;
-			this.subMenuOrderIdStack.clear();
-			this.activeCommandUnit = null;
-			this.activeCommand = null;
-			this.activeCommandOrderId = -1;
-			this.mouseDownUIFrame = null;
-			this.war3MapViewer.clearUnitMouseOverHighlight();
-			this.dragSelectPreviewUnits.clear();
-			this.mouseOverUnit = null;
+			this.allowDrag = false;new MeleeUIEnableUserControlPart1(this).run();
 		}
 	}
 }

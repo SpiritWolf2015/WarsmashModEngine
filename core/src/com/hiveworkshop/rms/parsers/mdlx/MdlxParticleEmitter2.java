@@ -333,12 +333,7 @@ public class MdlxParticleEmitter2 extends MdlxGenericObject {
 					}
 					if (((MdlUtils.TOKEN_SORT_PRIMS_FAR_Z.equals(_sw153))) || ((MdlUtils.TOKEN_UNSHADED.equals(_sw153))) || ((MdlUtils.TOKEN_LINE_EMITTER.equals(_sw153))) || ((MdlUtils.TOKEN_UNFOGGED.equals(_sw153))) || ((MdlUtils.TOKEN_MODEL_SPACE.equals(_sw153))) || ((MdlUtils.TOKEN_XY_QUAD.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_SPEED.equals(_sw153))) || ((MdlUtils.TOKEN_SPEED.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_VARIATION.equals(_sw153))) || ((MdlUtils.TOKEN_VARIATION.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_LATITUDE.equals(_sw153))) || ((MdlUtils.TOKEN_LATITUDE.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_GRAVITY.equals(_sw153))) || ((MdlUtils.TOKEN_GRAVITY.equals(_sw153))) || ((MdlUtils.TOKEN_VISIBILITY.equals(_sw153))) || ((MdlUtils.TOKEN_SQUIRT.equals(_sw153))) || ((MdlUtils.TOKEN_LIFE_SPAN.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_EMISSION_RATE.equals(_sw153))) || ((MdlUtils.TOKEN_EMISSION_RATE.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_WIDTH.equals(_sw153))) || ((MdlUtils.TOKEN_WIDTH.equals(_sw153))) || ((MdlUtils.TOKEN_STATIC_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_BLEND.equals(_sw153))) || ((MdlUtils.TOKEN_ADDITIVE.equals(_sw153))) || ((MdlUtils.TOKEN_MODULATE.equals(_sw153))) || ((MdlUtils.TOKEN_MODULATE2X.equals(_sw153))) || ((MdlUtils.TOKEN_ALPHAKEY.equals(_sw153))) || ((MdlUtils.TOKEN_ROWS.equals(_sw153))) || ((MdlUtils.TOKEN_COLUMNS.equals(_sw153))) || ((MdlUtils.TOKEN_HEAD.equals(_sw153))) || ((MdlUtils.TOKEN_TAIL.equals(_sw153))) || ((MdlUtils.TOKEN_BOTH.equals(_sw153))) || ((MdlUtils.TOKEN_TAIL_LENGTH.equals(_sw153))) || ((MdlUtils.TOKEN_TIME.equals(_sw153))) || ((MdlUtils.TOKEN_SEGMENT_COLOR.equals(_sw153)))) {
 						 {
-										stream.read(); // {
-										for (int i = 0; i < 3; i++) {
-											stream.read(); // Color
-											stream.readColor(this.segmentColors[i]);
-										}
-										stream.read(); // }
+										stream.read();new MdlxParticleEmitter2ReadMdlPart1(this, stream).run(); // }
 									}
 										break;
 

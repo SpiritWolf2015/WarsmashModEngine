@@ -45,31 +45,31 @@ public class RenderUnit implements RenderWidget {
 	public UnitSoundset soundset;
 	public MdxModel portraitModel;
 	public int playerIndex;
-	private final CUnit simulationUnit;
+	 final CUnit simulationUnit;
 	public SplatMover shadow;
 	public BuildingShadow buildingShadowInstance;
 	public SplatMover selectionCircle;
 	public SplatMover selectionPreviewHighlight;
 
-	private float facing;
+	 float facing;
 
-	private boolean swimming;
-	private boolean working;
-	private boolean invisible;
+	 boolean swimming;
+	 boolean working;
+	 boolean invisible;
 
-	private boolean dead = false;
+	 boolean dead = false;
 
-	private UnitAnimationListenerImpl unitAnimationListenerImpl;
-	private OrientationInterpolation orientationInterpolation;
-	private float currentTurnVelocity = 0;
+	 UnitAnimationListenerImpl unitAnimationListenerImpl;
+	 OrientationInterpolation orientationInterpolation;
+	 float currentTurnVelocity = 0;
 	public long lastUnitResponseEndTimeMillis;
-	private boolean corpse;
-	private boolean boneCorpse;
-	private boolean building;
-	private RenderUnitType typeData;
+	 boolean corpse;
+	 boolean boneCorpse;
+	 boolean building;
+	 RenderUnitType typeData;
 	public MdxModel specialArtModel;
 	public SplatMover uberSplat;
-	private float selectionHeight;
+	 float selectionHeight;
 	private RenderUnit preferredSelectionReplacement;
 	private float[] currentColor = { 1, 1, 1, 1 };
 
@@ -288,197 +288,14 @@ public class RenderUnit implements RenderWidget {
 		if (changedAnimationProperties) {
 			this.unitAnimationListenerImpl.forceResetCurrentAnimation();
 		}
-		boolean colorNeedsUpdate = false;
-		if (invisible && !this.invisible) {
-			// turn invisible instantly
-			colorNeedsUpdate = true;
-		}
-		else if (!invisible && this.invisible) {
-			// show instantly
-			colorNeedsUpdate = true;
-		}
-		else if ((this.simulationUnit.getFadeTimer() != null) && this.simulationUnit.getFadeTimer().isRunning()) {
-			colorNeedsUpdate = true;
-		}
-		this.invisible = invisible;
-		this.swimming = swimming;
-		this.working = working;
-		if (colorNeedsUpdate) {
-			updateColor(map);
-		}
-		final boolean dead = this.simulationUnit.isDead();
-		final boolean corpse = this.simulationUnit.isCorpse();
-		final boolean boneCorpse = this.simulationUnit.isBoneCorpse();
-		final boolean building = this.simulationUnit.isBuilding();
-		if (dead) {
-			if (!this.dead) {
-				this.unitAnimationListenerImpl.playAnimation(true, PrimaryTag.DEATH, SequenceUtils.EMPTY, 1.0f, true);
-				removeSplats(map);
-			}
-		}
-		else if (building != this.building) {
-			if (building) {
-				if (this.shadow != null) {
-					this.shadow.hide();
-				}
-				createBuildingDecalSplats(map);
-			}
-			else {
-				if (this.shadow != null) {
-					this.shadow.show(map.terrain.centerOffset);
-				}
-				removeBuildingDecalSplats(map);
-			}
-			this.building = building;
-		}
-		if (boneCorpse && !this.boneCorpse) {
-			if (this.simulationUnit.getUnitType().isHero()) {
-				this.unitAnimationListenerImpl.playAnimationWithDuration(true, PrimaryTag.DISSIPATE,
-						SequenceUtils.EMPTY, this.simulationUnit.getEndingDecayTime(map.simulation), true);
-			}
-			else {
-				this.unitAnimationListenerImpl.playAnimationWithDuration(true, PrimaryTag.DECAY, SequenceUtils.BONE,
-						this.simulationUnit.getEndingDecayTime(map.simulation), true);
-			}
-		}
-		else if (corpse && !this.corpse) {
-			this.unitAnimationListenerImpl.playAnimationWithDuration(true, PrimaryTag.DECAY, SequenceUtils.FLESH,
-					map.simulation.getGameplayConstants().getDecayTime(), true);
-		}
-		this.dead = dead;
-		this.corpse = corpse;
-		this.boneCorpse = boneCorpse;
-		this.location[2] = this.simulationUnit.getFlyHeight() + groundHeight;
-		final float selectionCircleHeight = this.selectionHeight + groundHeight;
-		this.instance.moveTo(this.location);
-		float simulationFacing = this.simulationUnit.getFacing();
-		if (simulationFacing < 0) {
-			simulationFacing += 360;
-		}
-		float renderFacing = this.facing;
-		if (renderFacing < 0) {
-			renderFacing += 360;
-		}
-		float facingDelta = simulationFacing - renderFacing;
-		if (facingDelta < -180) {
-			facingDelta = 360 + facingDelta;
-		}
-		if (facingDelta > 180) {
-			facingDelta = -360 + facingDelta;
-		}
-		final float absoluteFacingDelta = Math.abs(facingDelta);
-		final float turningSign = Math.signum(facingDelta);
-
-		final float absoluteFacingDeltaRadians = (float) Math.toRadians(absoluteFacingDelta);
-		float acceleration;
-		final boolean endPhase = (absoluteFacingDeltaRadians <= this.orientationInterpolation.getEndingAccelCutoff())
-				&& ((this.currentTurnVelocity * turningSign) > 0);
-		if (endPhase) {
-			this.currentTurnVelocity = (1
-					- ((this.orientationInterpolation.getEndingAccelCutoff() - absoluteFacingDeltaRadians)
-							/ this.orientationInterpolation.getEndingAccelCutoff()))
-					* (this.orientationInterpolation.getMaxVelocity()) * turningSign;
-		}
-		else {
-			acceleration = this.orientationInterpolation.getStartingAcceleration() * turningSign;
-			this.currentTurnVelocity = this.currentTurnVelocity + acceleration;
-		}
-		if ((this.currentTurnVelocity * turningSign) > this.orientationInterpolation.getMaxVelocity()) {
-			this.currentTurnVelocity = this.orientationInterpolation.getMaxVelocity() * turningSign;
-		}
-		float angleToAdd = (float) ((Math.toDegrees(this.currentTurnVelocity) * deltaTime) / 0.03f);
-
-		if (absoluteFacingDelta < Math.abs(angleToAdd)) {
-			angleToAdd = facingDelta;
-			this.currentTurnVelocity = 0.0f;
-		}
-		this.facing = (((this.facing + angleToAdd) % 360) + 360) % 360;
-		this.instance.setLocalRotation(tempQuat.setFromAxis(RenderMathUtils.VEC3_UNIT_Z, this.facing));
-
-		final float facingRadians = (float) Math.toRadians(this.facing);
-		final float maxPitch = (float) Math.toRadians(this.typeData.getMaxPitch());
-		final float maxRoll = (float) Math.toRadians(this.typeData.getMaxRoll());
-		final float sampleRadius = this.typeData.getElevationSampleRadius();
-		float pitch, roll;
-		final float pitchSampleForwardX = this.location[0] + (sampleRadius * (float) Math.cos(facingRadians));
-		final float pitchSampleForwardY = this.location[1] + (sampleRadius * (float) Math.sin(facingRadians));
-		final float pitchSampleBackwardX = this.location[0] - (sampleRadius * (float) Math.cos(facingRadians));
-		final float pitchSampleBackwardY = this.location[1] - (sampleRadius * (float) Math.sin(facingRadians));
-		final double leftOfFacingAngle = facingRadians + (Math.PI / 2);
-		final float rollSampleForwardX = this.location[0] + (sampleRadius * (float) Math.cos(leftOfFacingAngle));
-		final float rollSampleForwardY = this.location[1] + (sampleRadius * (float) Math.sin(leftOfFacingAngle));
-		final float rollSampleBackwardX = this.location[0] - (sampleRadius * (float) Math.cos(leftOfFacingAngle));
-		final float rollSampleBackwardY = this.location[1] - (sampleRadius * (float) Math.sin(leftOfFacingAngle));
-		final float pitchSampleGroundHeight1;
-		final float pitchSampleGroundHeight2;
-		final float rollSampleGroundHeight1;
-		final float rollSampleGroundHeight2;
-		if (currentWalkableUnder != null) {
-			pitchSampleGroundHeight1 = getGroundHeightSample(groundHeight, currentWalkableUnder, pitchSampleBackwardX,
-					pitchSampleBackwardY);
-			pitchSampleGroundHeight2 = getGroundHeightSample(groundHeight, currentWalkableUnder, pitchSampleForwardX,
-					pitchSampleForwardY);
-			rollSampleGroundHeight1 = getGroundHeightSample(groundHeight, currentWalkableUnder, rollSampleBackwardX,
-					rollSampleBackwardY);
-			rollSampleGroundHeight2 = getGroundHeightSample(groundHeight, currentWalkableUnder, rollSampleForwardX,
-					rollSampleForwardY);
-		}
-		else {
-			final float pitchGroundHeight1 = map.terrain.getGroundHeight(pitchSampleBackwardX, pitchSampleBackwardY);
-			final float pitchGroundHeight2 = map.terrain.getGroundHeight(pitchSampleForwardX, pitchSampleForwardY);
-			final float rollGroundHeight1 = map.terrain.getGroundHeight(rollSampleBackwardX, rollSampleBackwardY);
-			final float rollGroundHeight2 = map.terrain.getGroundHeight(rollSampleForwardX, rollSampleForwardY);
-			if (standingOnWater) {
-				pitchSampleGroundHeight1 = Math.max(pitchGroundHeight1,
-						map.terrain.getWaterHeight(pitchSampleBackwardX, pitchSampleBackwardY));
-				pitchSampleGroundHeight2 = Math.max(pitchGroundHeight2,
-						map.terrain.getWaterHeight(pitchSampleForwardX, pitchSampleForwardY));
-				rollSampleGroundHeight1 = Math.max(rollGroundHeight1,
-						map.terrain.getWaterHeight(rollSampleBackwardX, rollSampleBackwardY));
-				rollSampleGroundHeight2 = Math.max(rollGroundHeight2,
-						map.terrain.getWaterHeight(rollSampleForwardX, rollSampleForwardY));
-			}
-			else {
-				pitchSampleGroundHeight1 = pitchGroundHeight1;
-				pitchSampleGroundHeight2 = pitchGroundHeight2;
-				rollSampleGroundHeight1 = rollGroundHeight1;
-				rollSampleGroundHeight2 = rollGroundHeight2;
-			}
-		}
-		pitch = Math.max(-maxPitch, Math.min(maxPitch,
-				(float) Math.atan2(pitchSampleGroundHeight2 - pitchSampleGroundHeight1, sampleRadius * 2)));
-		roll = Math.max(-maxRoll, Math.min(maxRoll,
-				(float) Math.atan2(rollSampleGroundHeight2 - rollSampleGroundHeight1, sampleRadius * 2)));
-		this.instance.rotate(tempQuat.setFromAxisRad(RenderMathUtils.VEC3_UNIT_Y, -pitch));
-		this.instance.rotate(tempQuat.setFromAxisRad(RenderMathUtils.VEC3_UNIT_X, roll));
-
-		map.worldScene.instanceMoved(this.instance, this.location[0], this.location[1]);
-		if (this.shadow != null) {
-			this.shadow.move(dx, dy, map.terrain.centerOffset);
-			this.shadow.setHeightAbsolute(currentWalkableUnder != null, groundHeight + map.imageWalkableZOffset);
-		}
-		if (this.selectionCircle != null) {
-			this.selectionCircle.move(dx, dy, map.terrain.centerOffset);
-			this.selectionCircle.setHeightAbsolute(
-					(currentWalkableUnder != null)
-							|| ((movementType == MovementType.FLY) || (movementType == MovementType.HOVER)),
-					selectionCircleHeight + map.imageWalkableZOffset);
-		}
-		if (this.selectionPreviewHighlight != null) {
-			this.selectionPreviewHighlight.move(dx, dy, map.terrain.centerOffset);
-			this.selectionPreviewHighlight.setHeightAbsolute(
-					(currentWalkableUnder != null)
-							|| ((movementType == MovementType.FLY) || (movementType == MovementType.HOVER)),
-					selectionCircleHeight + map.imageWalkableZOffset);
-		}
-		this.unitAnimationListenerImpl.update();
+		boolean colorNeedsUpdate = false;new RenderUnitUpdateAnimationsPart1(this, swimming, colorNeedsUpdate, working, invisible, map, groundHeight).run();
 		if (!dead && this.simulationUnit.isConstructingOrUpgrading()) {
 			this.instance.setFrameByRatio(
 					this.simulationUnit.getConstructionProgress() / this.simulationUnit.getUnitType().getBuildTime());
 		}
 	}
 
-	private void removeSplats(final War3MapViewer map) {
+	 void removeSplats(final War3MapViewer map) {
 		if (this.shadow != null) {
 			this.shadow.destroy(Gdx.gl30, map.terrain.centerOffset);
 			this.shadow = null;
@@ -523,7 +340,7 @@ public class RenderUnit implements RenderWidget {
 		}
 	}
 
-	private float getGroundHeightSample(final float groundHeight, final MdxComplexInstance currentWalkableUnder,
+	 float getGroundHeightSample(final float groundHeight, final MdxComplexInstance currentWalkableUnder,
 			final float sampleX, final float sampleY) {
 		final float sampleGroundHeight;
 		War3MapViewer.gdxRayHeap.origin.x = sampleX;
@@ -692,7 +509,7 @@ public class RenderUnit implements RenderWidget {
 		updateColor(map);
 	}
 
-	private void updateColor(final War3MapViewer map) {
+	 void updateColor(final War3MapViewer map) {
 		float finalAlpha = this.currentColor[3];
 		if (this.invisible) {
 			finalAlpha *= 0.5f;

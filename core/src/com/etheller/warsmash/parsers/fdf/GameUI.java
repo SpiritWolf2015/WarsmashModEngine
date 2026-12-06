@@ -88,25 +88,25 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 	public static final boolean DEBUG_LOG = false;
 	private static final boolean PIN_FAIL_IS_FATAL = false;
 	private final DataSource dataSource;
-	private final Element skin;
-	private final Viewport viewport;
+	 final Element skin;
+	 final Viewport viewport;
 	private final Scene uiScene;
 	private final AbstractMdxModelViewer modelViewer;
 	private final int racialCommandIndex;
-	private final FrameTemplateEnvironment templates;
+	 final FrameTemplateEnvironment templates;
 	private final Map<String, Texture> pathToTexture = new HashMap<>();
 	private boolean autoPosition = true;
 	private final FontGeneratorHolder fontGenerator;
-	private final FreeTypeFontParameter fontParam;
-	private final Map<String, UIFrame> nameToFrame = new HashMap<>();
+	 final FreeTypeFontParameter fontParam;
+	 final Map<String, UIFrame> nameToFrame = new HashMap<>();
 	private final Viewport fdfCoordinateResolutionDummyViewport;
 	private final DataTable skinData;
 	private final Element errorStrings;
 	private final GlyphLayout glyphLayout;
 	private WTS mapStrings;
-	private final BitmapFont font;
+	 final BitmapFont font;
 	private final BitmapFont font20;
-	private final DynamicFontGeneratorHolder dynamicFontGeneratorHolder;
+	 final DynamicFontGeneratorHolder dynamicFontGeneratorHolder;
 	private final List<FocusableFrame> focusableFrames = new ArrayList<>();
 
 	public GameUI(final DataSource dataSource, final GameSkin skin, final Viewport viewport, final Scene uiScene,
@@ -415,112 +415,16 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 								}
 								else if ("SCROLLBAR".equals(frameDefinition.getFrameType())
 										|| "SLIDER".equals(frameDefinition.getFrameType())) {
-									final boolean vertical = frameDefinition.has("SliderLayoutVertical");
-									final boolean horizontal = frameDefinition.has("SliderLayoutHorizontal");
-
-									final boolean decorateFileNames = frameDefinition.has("DecorateFileNames")
-											|| ((parentDefinitionIfAvailable != null)
-													&& parentDefinitionIfAvailable.has("DecorateFileNames"));
-									final ScrollBarFrame scrollBarFrame = new ScrollBarFrame(frameDefinition.getName(), parent, vertical);
-
-									final Float sliderMinValue = frameDefinition.getFloat("SliderMinValue");
-									if (sliderMinValue != null) {
-										scrollBarFrame.setMinValue(sliderMinValue.intValue());
-									}
-									final Float sliderMaxValue = frameDefinition.getFloat("SliderMaxValue");
-									if (sliderMaxValue != null) {
-										scrollBarFrame.setMaxValue(sliderMaxValue.intValue());
-									}
-									final Float sliderStepSize = frameDefinition.getFloat("SliderStepSize");
-									if (sliderStepSize != null) {
-										scrollBarFrame.setStepSize(sliderStepSize.intValue());
-									}
-
-									final String controlBackdropKey = frameDefinition.getString("ControlBackdrop");
-									final String incButtonFrameKey = frameDefinition.getString("ScrollBarIncButtonFrame");
-									final String decButtonFrameKey = frameDefinition.getString("ScrollBarDecButtonFrame");
-									final String thumbButtonFrameKey = frameDefinition.getString("SliderThumbButtonFrame");
-									for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
-										if (childDefinition.getName().equals(controlBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, scrollBarFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											scrollBarFrame.setControlBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(incButtonFrameKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, scrollBarFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.addSetPoint(new SetPoint(FramePoint.TOP, scrollBarFrame, FramePoint.TOP, 0, 0));
-											scrollBarFrame.setIncButtonFrame(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(decButtonFrameKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, scrollBarFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild
-													.addSetPoint(new SetPoint(FramePoint.BOTTOM, scrollBarFrame, FramePoint.BOTTOM, 0, 0));
-											scrollBarFrame.setDecButtonFrame(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(thumbButtonFrameKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, scrollBarFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											scrollBarFrame.setThumbButtonFrame(inflatedChild);
-											scrollBarFrame.setValue(this, viewport2, 50);
-										}
-									}
-									final Float sliderInitialValue = frameDefinition.getFloat("SliderInitialValue");
-									if (sliderInitialValue != null) {
-										scrollBarFrame.setValue(this, viewport2, sliderInitialValue.intValue());
-									}
-									inflatedFrame = scrollBarFrame;
+									final boolean vertical = frameDefinition.has("SliderLayoutVertical");new GameUIInflatePart6(this, parentDefinitionIfAvailable, vertical, parent, inDecorateFileNames, frameDefinition).run();
 								}
 								else if ("SPRITE".equals(frameDefinition.getFrameType())) {
 									if (frameDefinition.getName().endsWith("Portrait")) {
 										final SpriteFrame2 spriteFrame = new SpriteFrame2(frameDefinition.getName(), parent, viewport2,
-												this.modelViewer);
-										String backgroundArt = frameDefinition.getString("BackgroundArt");
-										if (frameDefinition.has("DecorateFileNames") || inDecorateFileNames) {
-											if (backgroundArt != null) {
-												if (this.skin.hasField(backgroundArt)) {
-													backgroundArt = this.skin.getField(backgroundArt);
-												}
-											}
-										}
-										if (backgroundArt != null) {
-											setSpriteFrameModel(spriteFrame, backgroundArt);
-										}
-										viewport2 = this.viewport; // TODO was fdfCoordinateResolutionDummyViewport here previously, but is
-																	// that
-										// a good idea?
-										this.nameToFrame.put(frameDefinition.getName(), spriteFrame);
-										for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
-											spriteFrame.add(inflate(childDefinition, spriteFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames")));
-										}
-										inflatedFrame = spriteFrame;
+												this.modelViewer);new GameUIInflatePart19(this, inDecorateFileNames, spriteFrame, frameDefinition, inflatedFrame, viewport2).run();
 									}
 									else {
 										final SpriteFrame spriteFrame = new SpriteFrame(frameDefinition.getName(), parent, this.uiScene,
-												viewport2);
-										String backgroundArt = frameDefinition.getString("BackgroundArt");
-										if (frameDefinition.has("DecorateFileNames") || inDecorateFileNames) {
-											if (backgroundArt != null) {
-												if (this.skin.hasField(backgroundArt)) {
-													backgroundArt = this.skin.getField(backgroundArt);
-												}
-											}
-										}
-										if (backgroundArt != null) {
-											setSpriteFrameModel(spriteFrame, backgroundArt);
-										}
-										viewport2 = this.viewport; // TODO was fdfCoordinateResolutionDummyViewport here previously, but is
-																	// that
-										// a good idea?
-										this.nameToFrame.put(frameDefinition.getName(), spriteFrame);
-										for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
-											spriteFrame.add(inflate(childDefinition, spriteFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames")));
-										}
-										inflatedFrame = spriteFrame;
+												viewport2);new GameUIInflatePart20(this, inDecorateFileNames, spriteFrame, frameDefinition, inflatedFrame, viewport2).run();
 									}
 								}
 								else if ("FRAME".equals(frameDefinition.getFrameType())) {
@@ -536,614 +440,45 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 									inflatedFrame = simpleFrame;
 								}
 								else if ("DIALOG".equals(frameDefinition.getFrameType())) {
-									final SimpleFrame simpleFrame = new SimpleFrame(frameDefinition.getName(), parent);
-									// TODO: we should not need to put ourselves in this map 2x, but we do
-									// since there are nested inflate calls happening before the general case
-									// mapping
-									final String dialogBackdropKey = frameDefinition.getString("DialogBackdrop");
-									this.nameToFrame.put(frameDefinition.getName(), simpleFrame);
-
-									if (SHOW_BLACKNESS_BEHIND_DIALOGS) {
-										final TextureFrame modalDialogBlacknessScreenCover = new ClickConsumingTextureFrame(null, parent,
-												false, null);
-										modalDialogBlacknessScreenCover.setTexture("Textures\\Black32.blp", this);
-										modalDialogBlacknessScreenCover.setColor(1.0f, 1.0f, 1.0f, 0.5f);
-										modalDialogBlacknessScreenCover.setSetAllPoints(true);
-										simpleFrame.add(modalDialogBlacknessScreenCover);
-									}
-									for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
-										if (childDefinition.getName().equals(dialogBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, simpleFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											simpleFrame.add(inflatedChild);
-										}
-										else {
-											simpleFrame.add(inflate(childDefinition, simpleFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames")));
-										}
-									}
-									inflatedFrame = simpleFrame;
+									final SimpleFrame simpleFrame = new SimpleFrame(frameDefinition.getName(), parent);new GameUIInflatePart18(this, simpleFrame, inDecorateFileNames, SHOW_BLACKNESS_BEHIND_DIALOGS, frameDefinition, inflatedFrame, parent).run();
 								}
 								else if ("TEXT".equals(frameDefinition.getFrameType())) {
-									final Float textLength = frameDefinition.getFloat("TextLength");
-									TextJustify justifyH = frameDefinition.getTextJustify("FontJustificationH");
-									if (justifyH == null) {
-										justifyH = TextJustify.LEFT;
-									}
-									TextJustify justifyV = frameDefinition.getTextJustify("FontJustificationV");
-									if (justifyV == null) {
-										justifyV = TextJustify.MIDDLE;
-									}
-									for (final SetPointDefinition setPoint : frameDefinition.getSetPoints()) {
-										if (((setPoint.getMyPoint() == FramePoint.TOP) && (setPoint.getOtherPoint() == FramePoint.TOP))
-												|| ((setPoint.getMyPoint() == FramePoint.BOTTOM)
-														&& (setPoint.getOtherPoint() == FramePoint.BOTTOM))) {
-											justifyH = TextJustify.CENTER;
-										}
-									}
-
-									String fontFlagsString = frameDefinition.getString("FontFlags");
-									if (fontFlagsString == null) {
-										fontFlagsString = "";
-									}
-									final EnumSet<FontFlags> fontFlags = FontFlags.parseFontFlags(fontFlagsString);
-
-									Color fontColor;
-									final Vector4Definition fontColorDefinition = frameDefinition.getVector4("FontColor");
-									if (fontColorDefinition == null) {
-										fontColor = Color.WHITE;
-									}
-									else {
-										fontColor = new Color(fontColorDefinition.getX(), fontColorDefinition.getY(),
-												fontColorDefinition.getZ(), fontColorDefinition.getW());
-									}
-
-									Color fontHighlightColor;
-									final Vector4Definition fontHighlightColorDefinition = frameDefinition.getVector4("FontHighlightColor");
-									if (fontHighlightColorDefinition == null) {
-										fontHighlightColor = null;
-									}
-									else {
-										fontHighlightColor = new Color(fontHighlightColorDefinition.getX(),
-												fontHighlightColorDefinition.getY(), fontHighlightColorDefinition.getZ(),
-												fontHighlightColorDefinition.getW());
-									}
-
-									Color fontDisabledColor;
-									final Vector4Definition fontDisabledColorDefinition = frameDefinition.getVector4("FontDisabledColor");
-									if (fontDisabledColorDefinition == null) {
-										fontDisabledColor = null;
-									}
-									else {
-										fontDisabledColor = new Color(fontDisabledColorDefinition.getX(),
-												fontDisabledColorDefinition.getY(), fontDisabledColorDefinition.getZ(),
-												fontDisabledColorDefinition.getW());
-									}
-
-									Color fontShadowColor;
-									final Vector4Definition fontShadowColorDefinition = frameDefinition.getVector4("FontShadowColor");
-									if (fontShadowColorDefinition == null) {
-										fontShadowColor = null;
-									}
-									else {
-										fontShadowColor = new Color(fontShadowColorDefinition.getX(), fontShadowColorDefinition.getY(),
-												fontShadowColorDefinition.getZ(), fontShadowColorDefinition.getW());
-									}
-									FontDefinition font = frameDefinition.getFont("FrameFont");
-									if ((font == null) && (parentDefinitionIfAvailable != null)) {
-										font = parentDefinitionIfAvailable.getFont("FrameFont");
-									}
-									final Float height = frameDefinition.getFloat("Height");
-									this.fontParam.size = (int) convertY(viewport2,
-											(font == null ? (height == null ? 0.06f : height) : font.getFontSize()));
-									if (this.fontParam.size == 0) {
-										this.fontParam.size = 24;
-									}
-									if (font == null) {
-										frameFont = this.font;
-									}
-									else {
-										frameFont = this.dynamicFontGeneratorHolder.getFontGenerator(font.getFontName())
-												.generateFont(this.fontParam);
-									}
-									String textString = frameDefinition.getName();
-									String text = frameDefinition.getString("Text");
-									if (text != null) {
-										final String decoratedString = this.templates.getDecoratedString(text);
-										if (decoratedString != text) {
-											text = decoratedString;
-										}
-										textString = text;
-									}
-									final StringFrame stringFrame = new StringFrame(frameDefinition.getName(), parent, fontColor, justifyH,
-											justifyV, frameFont, textString, fontHighlightColor, fontDisabledColor);
-									if (fontFlags.contains(FontFlags.PASSWORDFIELD)) {
-										stringFrame.setPasswordField(true);
-									}
-									if (fontShadowColor != null) {
-										final Vector2Definition shadowOffset = frameDefinition.getVector2("FontShadowOffset");
-										stringFrame.setFontShadowColor(fontShadowColor);
-										stringFrame.setFontShadowOffsetX(convertX(viewport2, shadowOffset.getX()));
-										stringFrame.setFontShadowOffsetY(convertY(viewport2, shadowOffset.getY()));
-									}
-									inflatedFrame = stringFrame;
+									final Float textLength = frameDefinition.getFloat("TextLength");new GameUIInflatePart1(this, frameDefinition, parentDefinitionIfAvailable, viewport2, parent, frameFont, inflatedFrame).run();
 								}
 								else if ("GLUETEXTBUTTON".equals(frameDefinition.getFrameType())) {
 									// ButtonText & ControlBackdrop
-									final GlueTextButtonFrame glueButtonFrame = new GlueTextButtonFrame(frameDefinition.getName(), parent);
-									// TODO: we should not need to put ourselves in this map 2x, but we do
-									// since there are nested inflate calls happening before the general case
-									// mapping
-									this.nameToFrame.put(frameDefinition.getName(), glueButtonFrame);
-									final String controlBackdropKey = frameDefinition.getString("ControlBackdrop");
-									final String controlPushedBackdropKey = frameDefinition.getString("ControlPushedBackdrop");
-									final String controlDisabledBackdropKey = frameDefinition.getString("ControlDisabledBackdrop");
-									final String controlMouseOverHighlightKey = frameDefinition.getString("ControlMouseOverHighlight");
-									final String buttonTextKey = frameDefinition.getString("ButtonText");
-									for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
-										if (childDefinition.getName().equals(controlBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(controlPushedBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlPushedBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(controlDisabledBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlDisabledBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(controlMouseOverHighlightKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlMouseOverHighlight(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(buttonTextKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setButtonText(inflatedChild);
-										}
-									}
-									final String controlStyleString = frameDefinition.getString("ControlStyle");
-									if (controlStyleString != null) {
-										final EnumSet<ControlStyle> controlStyle = ControlStyle.parseControlStyle(controlStyleString);
-										if (controlStyle.contains(ControlStyle.AUTOTRACK)
-												&& controlStyle.contains(ControlStyle.HIGHLIGHTONMOUSEOVER)) {
-											glueButtonFrame.setHighlightOnMouseOver(true);
-										}
-									}
-									inflatedFrame = glueButtonFrame;
+									final GlueTextButtonFrame glueButtonFrame = new GlueTextButtonFrame(frameDefinition.getName(), parent);new GameUIInflatePart8(this, glueButtonFrame, frameDefinition, inDecorateFileNames, inflatedFrame).run();
 								}
 								else if ("POPUPMENU".equals(frameDefinition.getFrameType())) {
 									// ButtonText & ControlBackdrop
-									final PopupMenuFrame glueButtonFrame = new PopupMenuFrame(frameDefinition.getName(), parent);
-									// TODO: we should not need to put ourselves in this map 2x, but we do
-									// since there are nested inflate calls happening before the general case
-									// mapping
-									this.nameToFrame.put(frameDefinition.getName(), glueButtonFrame);
-
-									final Float popupButtonInset = frameDefinition.getFloat("PopupButtonInset");
-									final String controlBackdropKey = frameDefinition.getString("ControlBackdrop");
-									final String controlPushedBackdropKey = frameDefinition.getString("ControlPushedBackdrop");
-									final String controlDisabledBackdropKey = frameDefinition.getString("ControlDisabledBackdrop");
-									final String controlMouseOverHighlightKey = frameDefinition.getString("ControlMouseOverHighlight");
-									final String buttonTextKey = frameDefinition.getString("PopupTitleFrame");
-									final String popupArrowFrameKey = frameDefinition.getString("PopupArrowFrame");
-									final String popupMenuFrameKey = frameDefinition.getString("PopupMenuFrame");
-									for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
-										if (childDefinition.getName().equals(controlBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(controlPushedBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlPushedBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(controlDisabledBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlDisabledBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(controlMouseOverHighlightKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlMouseOverHighlight(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(buttonTextKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.addSetPoint(new SetPoint(FramePoint.LEFT, glueButtonFrame, FramePoint.LEFT,
-													convertX(viewport2, popupButtonInset), 0));
-											glueButtonFrame.setButtonText(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(popupArrowFrameKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.addSetPoint(new SetPoint(FramePoint.RIGHT, glueButtonFrame, FramePoint.RIGHT,
-													convertX(viewport2, -popupButtonInset), 0));
-											glueButtonFrame.setPopupArrowFrame(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(popupMenuFrameKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											add(inflatedChild);
-											inflatedChild.addSetPoint(
-													new SetPoint(FramePoint.TOPLEFT, glueButtonFrame, FramePoint.BOTTOMLEFT, 0, 0));
-											inflatedChild.addSetPoint(
-													new SetPoint(FramePoint.TOPRIGHT, glueButtonFrame, FramePoint.BOTTOMRIGHT, 0, 0));
-											if (inflatedChild instanceof MenuFrame) {
-												((MenuFrame) inflatedChild).setOnClick(new GameUIAnon201(GameUI.this, glueButtonFrame));
-											}
-											glueButtonFrame.setPopupMenuFrame(inflatedChild);
-										}
-									}
-									final String controlStyleString = frameDefinition.getString("ControlStyle");
-									if (controlStyleString != null) {
-										final EnumSet<ControlStyle> controlStyle = ControlStyle.parseControlStyle(controlStyleString);
-										if (controlStyle.contains(ControlStyle.AUTOTRACK)
-												&& controlStyle.contains(ControlStyle.HIGHLIGHTONMOUSEOVER)) {
-											glueButtonFrame.setHighlightOnMouseOver(true);
-										}
-									}
-									inflatedFrame = glueButtonFrame;
+									final PopupMenuFrame glueButtonFrame = new PopupMenuFrame(frameDefinition.getName(), parent);new GameUIInflatePart3(this, inDecorateFileNames, frameDefinition, glueButtonFrame).run();
 								}
 								else if ("SIMPLEBUTTON".equals(frameDefinition.getFrameType())) {
 									// ButtonText & ControlBackdrop
-									final SimpleButtonFrame simpleButtonFrame = new SimpleButtonFrame(frameDefinition.getName(), parent);
-									// TODO: we should not need to put ourselves in this map 2x, but we do
-									// since there are nested inflate calls happening before the general case
-									// mapping
-									this.nameToFrame.put(frameDefinition.getName(), simpleButtonFrame);
-									final StringPairFrameDefinitionField normalTextDefinition = frameDefinition.getStringPair("NormalText");
-									final StringPairFrameDefinitionField disabledTextDefinition = frameDefinition
-											.getStringPair("DisabledText");
-									final StringPairFrameDefinitionField highlightTextDefinition = frameDefinition
-											.getStringPair("HighlightText");
-									final String normalTextureDefinition = frameDefinition.getString("NormalTexture");
-									final String pushedTextureDefinition = frameDefinition.getString("PushedTexture");
-									final String disabledTextureDefinition = frameDefinition.getString("DisabledTexture");
-									final String useHighlightDefinition = frameDefinition.getString("UseHighlight");
-
-									final boolean decorateFileNamesOnThisFrame = frameDefinition.has("DecorateFileNames")
-											|| inDecorateFileNames;
-									final UIFrame normalText = inflate(this.templates.getFrame(normalTextDefinition.getFirst()),
-											simpleButtonFrame, frameDefinition, decorateFileNamesOnThisFrame);
-									setDecoratedText((StringFrame) normalText, normalTextDefinition.getSecond());
-									normalText.setSetAllPoints(true);
-									final UIFrame disabledText = inflate(this.templates.getFrame(disabledTextDefinition.getFirst()),
-											simpleButtonFrame, frameDefinition, decorateFileNamesOnThisFrame);
-									setDecoratedText((StringFrame) disabledText, disabledTextDefinition.getSecond());
-									disabledText.setSetAllPoints(true);
-									final UIFrame highlightText = inflate(this.templates.getFrame(highlightTextDefinition.getFirst()),
-											simpleButtonFrame, frameDefinition, decorateFileNamesOnThisFrame);
-									setDecoratedText((StringFrame) highlightText, highlightTextDefinition.getSecond());
-									highlightText.setSetAllPoints(true);
-									final UIFrame normalTexture = inflate(this.templates.getFrame(normalTextureDefinition),
-											simpleButtonFrame, frameDefinition, decorateFileNamesOnThisFrame);
-									normalTexture.setSetAllPoints(true);
-									final UIFrame pushedTexture = inflate(this.templates.getFrame(pushedTextureDefinition),
-											simpleButtonFrame, frameDefinition, decorateFileNamesOnThisFrame);
-									pushedTexture.setSetAllPoints(true);
-									final UIFrame disabledTexture = inflate(this.templates.getFrame(disabledTextureDefinition),
-											simpleButtonFrame, frameDefinition, decorateFileNamesOnThisFrame);
-									disabledTexture.setSetAllPoints(true);
-									final UIFrame useHighlight = inflate(this.templates.getFrame(useHighlightDefinition), simpleButtonFrame,
-											frameDefinition, decorateFileNamesOnThisFrame);
-									useHighlight.setSetAllPoints(true);
-									simpleButtonFrame.setButtonText(normalText);
-									simpleButtonFrame.setDisabledText(disabledText);
-									simpleButtonFrame.setHighlightText(highlightText);
-									simpleButtonFrame.setControlBackdrop(normalTexture);
-									simpleButtonFrame.setControlDisabledBackdrop(disabledTexture);
-									simpleButtonFrame.setControlMouseOverHighlight(useHighlight);
-									simpleButtonFrame.setControlPushedBackdrop(pushedTexture);
-
-									final Vector2Definition pushedTextOffset = frameDefinition.getVector2("ButtonPushedTextOffset");
-									if (pushedTextOffset != null) {
-										final UIFrame pushedNormalText = inflate(this.templates.getFrame(normalTextDefinition.getFirst()),
-												simpleButtonFrame, frameDefinition, decorateFileNamesOnThisFrame);
-										setDecoratedText((StringFrame) pushedNormalText, normalTextDefinition.getSecond());
-										final UIFrame pushedHighlightText = inflate(
-												this.templates.getFrame(highlightTextDefinition.getFirst()), simpleButtonFrame,
-												frameDefinition, decorateFileNamesOnThisFrame);
-										setDecoratedText((StringFrame) pushedHighlightText, highlightTextDefinition.getSecond());
-										pushedNormalText.addSetPoint(new SetPoint(FramePoint.TOPLEFT, simpleButtonFrame, FramePoint.TOPLEFT,
-												GameUI.convertX(viewport2, pushedTextOffset.getX()),
-												GameUI.convertY(viewport2, pushedTextOffset.getY())));
-										pushedNormalText.addSetPoint(new SetPoint(FramePoint.BOTTOMRIGHT, simpleButtonFrame,
-												FramePoint.BOTTOMRIGHT, GameUI.convertX(viewport2, pushedTextOffset.getX()),
-												GameUI.convertY(viewport2, pushedTextOffset.getY())));
-										pushedHighlightText.addSetPoint(new SetPoint(FramePoint.TOPLEFT, simpleButtonFrame,
-												FramePoint.TOPLEFT, GameUI.convertX(viewport2, pushedTextOffset.getX()),
-												GameUI.convertY(viewport2, pushedTextOffset.getY())));
-										pushedHighlightText.addSetPoint(new SetPoint(FramePoint.BOTTOMRIGHT, simpleButtonFrame,
-												FramePoint.BOTTOMRIGHT, GameUI.convertX(viewport2, pushedTextOffset.getX()),
-												GameUI.convertY(viewport2, pushedTextOffset.getY())));
-										simpleButtonFrame.setPushedText(pushedNormalText);
-										simpleButtonFrame.setPushedHighlightText(pushedHighlightText);
-									}
-									else {
-										simpleButtonFrame.setPushedText(normalText);
-										simpleButtonFrame.setPushedHighlightText(highlightText);
-									}
-
-									inflatedFrame = simpleButtonFrame;
+									final SimpleButtonFrame simpleButtonFrame = new SimpleButtonFrame(frameDefinition.getName(), parent);new GameUIInflatePart2(this, frameDefinition, inflatedFrame, viewport2, inDecorateFileNames, simpleButtonFrame).run();
 								}
 								else if ("GLUEBUTTON".equals(frameDefinition.getFrameType())) {
 									// ButtonText & ControlBackdrop
-									final GlueButtonFrame glueButtonFrame = new GlueButtonFrame(frameDefinition.getName(), parent);
-									// TODO: we should not need to put ourselves in this map 2x, but we do
-									// since there are nested inflate calls happening before the general case
-									// mapping
-									this.nameToFrame.put(frameDefinition.getName(), glueButtonFrame);
-									final String controlBackdropKey = frameDefinition.getString("ControlBackdrop");
-									final String controlPushedBackdropKey = frameDefinition.getString("ControlPushedBackdrop");
-									final String controlDisabledBackdropKey = frameDefinition.getString("ControlDisabledBackdrop");
-									final String controlMouseOverHighlightKey = frameDefinition.getString("ControlMouseOverHighlight");
-									for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
-										if (childDefinition.getName().equals(controlBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(controlPushedBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlPushedBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(controlDisabledBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlDisabledBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(controlMouseOverHighlightKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlMouseOverHighlight(inflatedChild);
-										}
-									}
-									final EnumSet<ControlStyle> controlStyle = ControlStyle
-											.parseControlStyle(frameDefinition.getString("ControlStyle"));
-									if (controlStyle.contains(ControlStyle.AUTOTRACK)
-											&& controlStyle.contains(ControlStyle.HIGHLIGHTONMOUSEOVER)) {
-										glueButtonFrame.setHighlightOnMouseOver(true);
-									}
-									inflatedFrame = glueButtonFrame;
+									final GlueButtonFrame glueButtonFrame = new GlueButtonFrame(frameDefinition.getName(), parent);new GameUIInflatePart11(this, inDecorateFileNames, frameDefinition, glueButtonFrame, inflatedFrame).run();
 								}
 								else if ("BUTTON".equals(frameDefinition.getFrameType())) {
 									// ButtonText & ControlBackdrop
-									final GlueButtonFrame glueButtonFrame = new GlueButtonFrame(frameDefinition.getName(), parent);
-									// TODO: we should not need to put ourselves in this map 2x, but we do
-									// since there are nested inflate calls happening before the general case
-									// mapping
-									this.nameToFrame.put(frameDefinition.getName(), glueButtonFrame);
-									final String controlBackdropKey = frameDefinition.getString("ControlBackdrop");
-									final String controlPushedBackdropKey = frameDefinition.getString("ControlPushedBackdrop");
-									final String controlDisabledBackdropKey = frameDefinition.getString("ControlDisabledBackdrop");
-									final String controlMouseOverHighlightKey = frameDefinition.getString("ControlMouseOverHighlight");
-									for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
-										if (childDefinition.getName().equals(controlBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(controlPushedBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlPushedBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(controlDisabledBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlDisabledBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(controlMouseOverHighlightKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlMouseOverHighlight(inflatedChild);
-										}
-									}
-									inflatedFrame = glueButtonFrame;
+									final GlueButtonFrame glueButtonFrame = new GlueButtonFrame(frameDefinition.getName(), parent);new GameUIInflatePart14(this, glueButtonFrame, frameDefinition, inDecorateFileNames).run();
 								}
 								else if ("CHECKBOX".equals(frameDefinition.getFrameType())
 										|| "GLUECHECKBOX".equals(frameDefinition.getFrameType())) {
 									// ButtonText & ControlBackdrop
-									final CheckBoxFrame glueButtonFrame = new CheckBoxFrame(frameDefinition.getName(), parent);
-									// TODO: we should not need to put ourselves in this map 2x, but we do
-									// since there are nested inflate calls happening before the general case
-									// mapping
-									this.nameToFrame.put(frameDefinition.getName(), glueButtonFrame);
-									final String controlBackdropKey = frameDefinition.getString("ControlBackdrop");
-									final String controlPushedBackdropKey = frameDefinition.getString("ControlPushedBackdrop");
-									final String controlDisabledBackdropKey = frameDefinition.getString("ControlDisabledBackdrop");
-									final String checkBoxCheckHighlightKey = frameDefinition.getString("CheckBoxCheckHighlight");
-									final String checkBoxDisabledCheckHighlightKey = frameDefinition
-											.getString("CheckBoxDisabledCheckHighlight");
-									for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
-										if (childDefinition.getName().equals(controlBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(controlPushedBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlPushedBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(controlDisabledBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlDisabledBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(checkBoxCheckHighlightKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setCheckBoxCheckHighlight(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(checkBoxDisabledCheckHighlightKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setCheckBoxDisabledCheckHighlight(inflatedChild);
-										}
-									}
-									inflatedFrame = glueButtonFrame;
+									final CheckBoxFrame glueButtonFrame = new CheckBoxFrame(frameDefinition.getName(), parent);new GameUIInflatePart10(this, glueButtonFrame, inflatedFrame, inDecorateFileNames, frameDefinition).run();
 								}
 								else if ("TEXTBUTTON".equals(frameDefinition.getFrameType())) {
 									// ButtonText & ControlBackdrop
-									final TextButtonFrame glueButtonFrame = new TextButtonFrame(frameDefinition.getName(), parent);
-									// TODO: we should not need to put ourselves in this map 2x, but we do
-									// since there are nested inflate calls happening before the general case
-									// mapping
-									this.nameToFrame.put(frameDefinition.getName(), glueButtonFrame);
-									final String controlBackdropKey = frameDefinition.getString("ControlBackdrop");
-									final String controlPushedBackdropKey = frameDefinition.getString("ControlPushedBackdrop");
-									final String controlDisabledBackdropKey = frameDefinition.getString("ControlDisabledBackdrop");
-									final String controlMouseOverHighlightKey = frameDefinition.getString("ControlMouseOverHighlight");
-									final Vector2Definition pushedTextOffset = frameDefinition.getVector2("ButtonPushedTextOffset");
-									if (pushedTextOffset != null) {
-										glueButtonFrame.setButtonPushedTextOffsetX(pushedTextOffset.getX());
-										glueButtonFrame.setButtonPushedTextOffsetY(pushedTextOffset.getY());
-									}
-									for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
-										if (childDefinition.getName().equals(controlBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(controlPushedBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlPushedBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(controlDisabledBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlDisabledBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(controlMouseOverHighlightKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, glueButtonFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											glueButtonFrame.setControlMouseOverHighlight(inflatedChild);
-										}
-									}
-									final String controlStyleString = frameDefinition.getString("ControlStyle");
-									if (controlStyleString != null) {
-										final EnumSet<ControlStyle> controlStyle = ControlStyle.parseControlStyle(controlStyleString);
-										if (controlStyle.contains(ControlStyle.AUTOTRACK)
-												&& controlStyle.contains(ControlStyle.HIGHLIGHTONMOUSEOVER)) {
-											glueButtonFrame.setHighlightOnMouseOver(true);
-										}
-									}
-									inflatedFrame = glueButtonFrame;
+									final TextButtonFrame glueButtonFrame = new TextButtonFrame(frameDefinition.getName(), parent);new GameUIInflatePart9(this, glueButtonFrame, frameDefinition, inflatedFrame, inDecorateFileNames).run();
 								}
 								else if ("EDITBOX".equals(frameDefinition.getFrameType())) {
-									final float editBorderSize = convertX(viewport2, frameDefinition.getFloat("EditBorderSize"));
-									final Vector4Definition editCursorColorDefinition = frameDefinition.getVector4("EditCursorColor");
-									Color editCursorColor;
-									if (editCursorColorDefinition == null) {
-										editCursorColor = Color.WHITE;
-									}
-									else {
-										editCursorColor = new Color(editCursorColorDefinition.getX(), editCursorColorDefinition.getY(),
-												editCursorColorDefinition.getZ(), editCursorColorDefinition.getW());
-									}
-									final EditBoxFrame editBoxFrame = new EditBoxFrame(frameDefinition.getName(), parent, editBorderSize,
-											editCursorColor);
-									// TODO: we should not need to put ourselves in this map 2x, but we do
-									// since there are nested inflate calls happening before the general case
-									// mapping
-									this.nameToFrame.put(frameDefinition.getName(), editBoxFrame);
-									final String controlBackdropKey = frameDefinition.getString("ControlBackdrop");
-									final String editTextFrameKey = frameDefinition.getString("EditTextFrame");
-									for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
-										if (childDefinition.getName().equals(controlBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, editBoxFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											editBoxFrame.setControlBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(editTextFrameKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, editBoxFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											final StringFrame editTextFrame = (StringFrame) inflatedChild;
-											inflatedChild.setSetAllPoints(true, editBorderSize);
-											editBoxFrame.setEditTextFrame(editTextFrame);
-											setText(editTextFrame, "");
-										}
-									}
-									inflatedFrame = editBoxFrame;
+									final float editBorderSize = convertX(viewport2, frameDefinition.getFloat("EditBorderSize"));new GameUIInflatePart15(this, parent, editBorderSize, frameDefinition, inDecorateFileNames).run();
 								}
 								else if ("SLASHCHATBOX".equals(frameDefinition.getFrameType())) {
-									final float editBorderSize = convertX(viewport2, frameDefinition.getFloat("EditBorderSize"));
-									final Vector4Definition editCursorColorDefinition = frameDefinition.getVector4("EditCursorColor");
-									Color editCursorColor;
-									if (editCursorColorDefinition == null) {
-										editCursorColor = Color.WHITE;
-									}
-									else {
-										editCursorColor = new Color(editCursorColorDefinition.getX(), editCursorColorDefinition.getY(),
-												editCursorColorDefinition.getZ(), editCursorColorDefinition.getW());
-									}
-									final EditBoxFrame editBoxFrame = new EditBoxFrame(frameDefinition.getName(), parent, editBorderSize,
-											editCursorColor);
-									// TODO: we should not need to put ourselves in this map 2x, but we do
-									// since there are nested inflate calls happening before the general case
-									// mapping
-									this.nameToFrame.put(frameDefinition.getName(), editBoxFrame);
-									final String controlBackdropKey = frameDefinition.getString("ControlBackdrop");
-									for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
-										if (childDefinition.getName().equals(controlBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, editBoxFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											editBoxFrame.setControlBackdrop(inflatedChild);
-										}
-									}
-
-									// TODO this is probably the only case where the inflate() call is hardcoding a
-									// template by name, in the future probably this should not hardcode by name
-									final FrameDefinition battleNetEditBoxTextTemplate = this.templates
-											.getFrame("BattleNetEditBoxTextTemplate");
-									final UIFrame inflatedChild = inflate(battleNetEditBoxTextTemplate, editBoxFrame, frameDefinition,
-											inDecorateFileNames || battleNetEditBoxTextTemplate.has("DecorateFileNames"));
-									final StringFrame editTextFrame = (StringFrame) inflatedChild;
-									inflatedChild.setSetAllPoints(true, editBorderSize);
-									editBoxFrame.setEditTextFrame(editTextFrame);
-									setText(editTextFrame, "");
-
-									inflatedFrame = editBoxFrame;
+									final float editBorderSize = convertX(viewport2, frameDefinition.getFloat("EditBorderSize"));new GameUIInflatePart16(this, editBorderSize, inDecorateFileNames, inflatedFrame, frameDefinition, parent).run();
 								}
 								else if ("CONTROL".equals(frameDefinition.getFrameType())) {
 									final ControlFrame controlFrame = new ControlFrame(frameDefinition.getName(), parent);
@@ -1165,186 +500,15 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 								else if ("LISTBOX".equals(frameDefinition.getFrameType())) {
 									// TODO advanced components here
 									final ListBoxFrame controlFrame = new ListBoxFrame(frameDefinition.getName(), parent, viewport2,
-											this.dataSource);
-									// TODO: we should not need to put ourselves in this map 2x, but we do
-									// since there are nested inflate calls happening before the general case
-									// mapping
-									this.nameToFrame.put(frameDefinition.getName(), controlFrame);
-									final String controlBackdropKey = frameDefinition.getString("ControlBackdrop");
-									final String listBoxScrollBarKey = frameDefinition.getString("ListBoxScrollBar");
-									final Float listBoxBorder = frameDefinition.getFloat("ListBoxBorder");
-									if (listBoxBorder != null) {
-										controlFrame.setListBoxBorder(convertX(viewport2, listBoxBorder));
-									}
-									for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
-										if (childDefinition.getName().equals(controlBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, controlFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											controlFrame.setControlBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(listBoxScrollBarKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, controlFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											controlFrame.setScrollBarFrame((ScrollBarFrame) inflatedChild);
-										}
-									}
-									if (controlFrame.getScrollBarFrame() == null) {
-										// TODO this is probably not how this should work
-										for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
-											if (childDefinition.getFrameType().equals("SCROLLBAR")) {
-												final UIFrame inflatedChild = inflate(childDefinition, controlFrame, frameDefinition,
-														inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-												controlFrame.setScrollBarFrame((ScrollBarFrame) inflatedChild);
-											}
-										}
-									}
-									inflatedFrame = controlFrame;
+											this.dataSource);new GameUIInflatePart17(this, inDecorateFileNames, frameDefinition, viewport2, inflatedFrame, controlFrame).run();
 								}
 								else if ("TEXTAREA".equals(frameDefinition.getFrameType())) {
 									// TODO advanced components here
-									final TextAreaFrame controlFrame = new TextAreaFrame(frameDefinition.getName(), parent, viewport2);
-									// TODO: we should not need to put ourselves in this map 2x, but we do
-									// since there are nested inflate calls happening before the general case
-									// mapping
-									this.nameToFrame.put(frameDefinition.getName(), controlFrame);
-									final String controlBackdropKey = frameDefinition.getString("ControlBackdrop");
-									final String listBoxScrollBarKey = frameDefinition.getString("TextAreaScrollBar");
-									final Float textAreaLineHeight = frameDefinition.getFloat("TextAreaLineHeight");
-									if (textAreaLineHeight != null) {
-										controlFrame.setLineHeight(convertY(viewport2, textAreaLineHeight));
-									}
-									final Float textAreaLineGap = frameDefinition.getFloat("TextAreaLineGap");
-									if (textAreaLineGap != null) {
-										controlFrame.setLineGap(convertY(viewport2, textAreaLineGap));
-									}
-									final Float textAreaInset = frameDefinition.getFloat("TextAreaInset");
-									if (textAreaInset != null) {
-										controlFrame.setInset(convertY(viewport2, textAreaInset));
-									}
-									final Float textAreaMaxLines = frameDefinition.getFloat("TextAreaMaxLines");
-									if (textAreaMaxLines != null) {
-										controlFrame.setMaxLines(textAreaMaxLines.intValue());
-									}
-
-									FontDefinition font = frameDefinition.getFont("FrameFont");
-									if ((font == null) && (parentDefinitionIfAvailable != null)) {
-										font = parentDefinitionIfAvailable.getFont("FrameFont");
-									}
-									this.fontParam.size = (int) convertY(viewport2,
-											(font == null ? (textAreaLineHeight == null ? 0.06f : textAreaLineHeight)
-													: font.getFontSize()));
-									if (this.fontParam.size == 0) {
-										this.fontParam.size = 24;
-									}
-									frameFont = this.dynamicFontGeneratorHolder
-											.getFontGenerator(font == null ? "MasterFont" : font.getFontName())
-											.generateFont(this.fontParam);
-									controlFrame.setFrameFont(frameFont);
-									for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
-										if (childDefinition.getName().equals(controlBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, controlFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											controlFrame.setControlBackdrop(inflatedChild);
-										}
-										else if (childDefinition.getName().equals(listBoxScrollBarKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, controlFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											controlFrame.setScrollBarFrame((ScrollBarFrame) inflatedChild);
-										}
-									}
-									if (controlFrame.getScrollBarFrame() == null) {
-										// TODO this is probably not how this should work
-										for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
-											if (childDefinition.getFrameType().equals("SCROLLBAR")) {
-												final UIFrame inflatedChild = inflate(childDefinition, controlFrame, frameDefinition,
-														inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-												controlFrame.setScrollBarFrame((ScrollBarFrame) inflatedChild);
-											}
-										}
-									}
-									inflatedFrame = controlFrame;
+									final TextAreaFrame controlFrame = new TextAreaFrame(frameDefinition.getName(), parent, viewport2);new GameUIInflatePart5(this, parentDefinitionIfAvailable, viewport2, controlFrame, frameDefinition, frameFont).run();
 								}
 								else if ("MENU".equals(frameDefinition.getFrameType())) {
 									// TODO advanced components here
-									final MenuFrame controlFrame = new MenuFrame(frameDefinition.getName(), parent);
-									// TODO: we should not need to put ourselves in this map 2x, but we do
-									// since there are nested inflate calls happening before the general case
-									// mapping
-									this.nameToFrame.put(frameDefinition.getName(), controlFrame);
-									final String controlBackdropKey = frameDefinition.getString("ControlBackdrop");
-									for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
-										if (childDefinition.getName().equals(controlBackdropKey)) {
-											final UIFrame inflatedChild = inflate(childDefinition, controlFrame, frameDefinition,
-													inDecorateFileNames || childDefinition.has("DecorateFileNames"));
-											inflatedChild.setSetAllPoints(true);
-											controlFrame.setControlBackdrop(inflatedChild);
-										}
-									}
-									final List<FrameDefinitionField> fields = frameDefinition.getFields("MenuItem");
-									FontDefinition font = frameDefinition.getFont("FrameFont");
-									if ((font == null) && (parentDefinitionIfAvailable != null)) {
-										font = parentDefinitionIfAvailable.getFont("FrameFont");
-									}
-									final Float height = frameDefinition.getFloat("Height");
-									this.fontParam.size = (int) convertY(viewport2,
-											(font == null ? (height == null ? 0.06f : height) : font.getFontSize()));
-									if (this.fontParam.size == 0) {
-										this.fontParam.size = 24;
-									}
-									frameFont = this.dynamicFontGeneratorHolder.getFontGenerator(font.getFontName())
-											.generateFont(this.fontParam);
-									controlFrame.setFrameFont(frameFont);
-
-									Color fontHighlightColor;
-									final Vector4Definition fontHighlightColorDefinition = frameDefinition
-											.getVector4("MenuTextHighlightColor");
-									if (fontHighlightColorDefinition == null) {
-										fontHighlightColor = null;
-									}
-									else {
-										fontHighlightColor = new Color(fontHighlightColorDefinition.getX(),
-												fontHighlightColorDefinition.getY(), fontHighlightColorDefinition.getZ(),
-												fontHighlightColorDefinition.getW());
-									}
-
-									Color fontDisabledColor;
-									// TODO the key "MenuTextDisabledColor" was not observed in any sample; I made
-									// it up to fulfill the argument to my function call
-									final Vector4Definition fontDisabledColorDefinition = frameDefinition
-											.getVector4("MenuTextDisabledColor");
-									if (fontDisabledColorDefinition == null) {
-										fontDisabledColor = null;
-									}
-									else {
-										fontDisabledColor = new Color(fontDisabledColorDefinition.getX(),
-												fontDisabledColorDefinition.getY(), fontDisabledColorDefinition.getZ(),
-												fontDisabledColorDefinition.getW());
-									}
-
-									controlFrame.setFontHighlightColor(fontHighlightColor);
-									controlFrame.setFontDisabledColor(fontDisabledColor);
-
-									final Float menuItemHeight = frameDefinition.getFloat("MenuItemHeight");
-									if (menuItemHeight != null) {
-										controlFrame.setItemHeight(convertY(viewport2, menuItemHeight.floatValue()));
-									}
-									final Float menuBorder = frameDefinition.getFloat("MenuBorder");
-									if (menuBorder != null) {
-										controlFrame.setBorder(convertY(viewport2, menuBorder));
-									}
-
-									if (fields != null) {
-										final List<MenuItem> menuItems = new ArrayList<>();
-										for (final FrameDefinitionField field : fields) {
-											final MenuItem menuItem = field.visit(GetMenuItemFieldVisitor.INSTANCE);
-											menuItems.add(new MenuItem(getTemplates().getDecoratedString(menuItem.getText()),
-													menuItem.getNumericValue()));
-										}
-										controlFrame.setItems(viewport2, menuItems);
-									}
-									inflatedFrame = controlFrame;
+									final MenuFrame controlFrame = new MenuFrame(frameDefinition.getName(), parent);new GameUIInflatePart4(this, frameFont, parentDefinitionIfAvailable, viewport2, frameDefinition, controlFrame, inflatedFrame, inDecorateFileNames).run();
 								}
 								else if ("HIGHLIGHT".equals(frameDefinition.getFrameType())) {
 									final String highlightType = frameDefinition.getString("HighlightType");
@@ -1366,56 +530,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 									return textureFrame;
 								}
 								else if ("BACKDROP".equals(frameDefinition.getFrameType())) {
-									final boolean tileBackground = frameDefinition.has("BackdropTileBackground");
-									final boolean mirrored = frameDefinition.has("BackdropMirrored");
-									String backgroundString = frameDefinition.getString("BackdropBackground");
-									String cornerFlagsString = frameDefinition.getString("BackdropCornerFlags");
-									if (cornerFlagsString == null) {
-										cornerFlagsString = "";
-									}
-									final EnumSet<BackdropCornerFlags> cornerFlags = BackdropCornerFlags
-											.parseCornerFlags(cornerFlagsString);
-									final Float cornerSizeNullable = frameDefinition.getFloat("BackdropCornerSize");
-									final float cornerSize = GameUI.convertX(viewport2,
-											cornerSizeNullable == null ? 0.0f : cornerSizeNullable);
-									final Float backgroundSizeNullable = frameDefinition.getFloat("BackdropBackgroundSize");
-									final float backgroundSize = GameUI.convertX(viewport2,
-											backgroundSizeNullable == null ? 0.0f : backgroundSizeNullable);
-									Vector4Definition backgroundInsets = frameDefinition.getVector4("BackdropBackgroundInsets");
-									if (backgroundInsets != null) {
-										backgroundInsets = new Vector4Definition(GameUI.convertX(viewport2, backgroundInsets.getX()),
-												GameUI.convertY(viewport2, backgroundInsets.getW()),
-												GameUI.convertX(viewport2, backgroundInsets.getZ()),
-												GameUI.convertY(viewport2, backgroundInsets.getY()));
-									}
-									else {
-										backgroundInsets = new Vector4Definition(0, 0, 0, 0);
-									}
-									final boolean decorateFileNames = frameDefinition.has("DecorateFileNames") || inDecorateFileNames;
-									String edgeFileString = frameDefinition.getString("BackdropEdgeFile");
-									if (DEBUG_LOG) {
-										LOGGER.info(frameDefinition.getName() + " wants edge file: " + edgeFileString);
-									}
-									if (decorateFileNames && (edgeFileString != null)) {
-										edgeFileString = trySkinField(edgeFileString);
-									}
-									if (decorateFileNames && (edgeFileString != null)) {
-										backgroundString = trySkinField(backgroundString);
-									}
-									final Texture background = backgroundString == null ? null : loadTexture(backgroundString);
-									final Texture edgeFile = edgeFileString == null ? null : loadTexture(edgeFileString);
-									if (DEBUG_LOG) {
-										LOGGER.info(frameDefinition.getName() + " got edge file: " + edgeFile);
-									}
-
-									final BackdropFrame backdropFrame = new BackdropFrame(frameDefinition.getName(), parent,
-											decorateFileNames, tileBackground, background, cornerFlags, cornerSize, backgroundSize,
-											backgroundInsets, edgeFile, mirrored);
-									this.nameToFrame.put(frameDefinition.getName(), backdropFrame);
-									for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
-										backdropFrame.add(inflate(childDefinition, backdropFrame, frameDefinition, decorateFileNames));
-									}
-									inflatedFrame = backdropFrame;
+									final boolean tileBackground = frameDefinition.has("BackdropTileBackground");new GameUIInflatePart7(this, viewport2, inflatedFrame, parent, LOGGER, tileBackground, DEBUG_LOG, frameDefinition, inDecorateFileNames).run();
 								}
 								break;
 
@@ -1435,66 +550,18 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 				}
 				if (((((Enum<?>) _sw2).name().equals("Frame"))) || ((((Enum<?>) _sw2).name().equals("Layer"))) || ((((Enum<?>) _sw2).name().equals("String")))) {
 
-								final Float textLength = frameDefinition.getFloat("TextLength");
-								TextJustify justifyH = frameDefinition.getTextJustify("FontJustificationH");
-								if (justifyH == null) {
-									justifyH = TextJustify.CENTER;
-								}
-								TextJustify justifyV = frameDefinition.getTextJustify("FontJustificationV");
-								if (justifyV == null) {
-									justifyV = TextJustify.MIDDLE;
-								}
+								final Float textLength = frameDefinition.getFloat("TextLength");final GameUIInflatePart12 _s45e = new GameUIInflatePart12(this, frameFont, parent, inflatedFrame, viewport2, frameDefinition);
+_s45e.run();
+if (_s45e.s45Broken) { break; }
 
-								Color fontColor;
-								final Vector4Definition fontColorDefinition = frameDefinition.getVector4("FontColor");
-								if (fontColorDefinition == null) {
-									fontColor = Color.WHITE;
-								}
-								else {
-									fontColor = new Color(fontColorDefinition.getX(), fontColorDefinition.getY(),
-											fontColorDefinition.getZ(), fontColorDefinition.getW());
-								}
-								final FontDefinition font = frameDefinition.getFont("Font");
-								this.fontParam.size = (int) convertY(viewport2, font.getFontSize());
-								if (this.fontParam.size == 0) {
-									this.fontParam.size = 24;
-								}
-								frameFont = this.dynamicFontGeneratorHolder.getFontGenerator(font.getFontName())
-										.generateFont(this.fontParam);
-								String textString = frameDefinition.getName();
-								String text = frameDefinition.getString("Text");
-								if (text != null) {
-									final String decoratedString = this.templates.getDecoratedString(text);
-									if (decoratedString != text) {
-										text = decoratedString;
-									}
-									textString = text;
-								}
-								final StringFrame stringFrame = new StringFrame(frameDefinition.getName(), parent, fontColor, justifyH,
-										justifyV, frameFont, textString, null, null);
-								inflatedFrame = stringFrame;
-								break;
 
 				}
 				if (((((Enum<?>) _sw2).name().equals("Frame"))) || ((((Enum<?>) _sw2).name().equals("Layer"))) || ((((Enum<?>) _sw2).name().equals("String"))) || ((((Enum<?>) _sw2).name().equals("Texture")))) {
 
-								final String file = frameDefinition.getString("File");
-								final boolean decorateFileNames = frameDefinition.has("DecorateFileNames") || inDecorateFileNames;
-								final Vector4Definition texCoord = frameDefinition.getVector4("TexCoord");
-								TextureFrame textureFrame;
-								final String alphaMode = frameDefinition.getString("AlphaMode");
-								if ((alphaMode != null) && alphaMode.equals("ADD")) {
-									final FilterModeTextureFrame filterModeTextureFrame = new FilterModeTextureFrame(
-											frameDefinition.getName(), parent, decorateFileNames, texCoord);
-									filterModeTextureFrame.setFilterMode(MdlxLayerFilterMode2.ADDALPHA);
-									textureFrame = filterModeTextureFrame;
-								}
-								else {
-									textureFrame = new TextureFrame(frameDefinition.getName(), parent, decorateFileNames, texCoord);
-								}
-								textureFrame.setTexture(file, this);
-								inflatedFrame = textureFrame;
-								break;
+								final String file = frameDefinition.getString("File");final GameUIInflatePart21 _s45e = new GameUIInflatePart21(this, inDecorateFileNames, frameDefinition, inflatedFrame, file, parent);
+_s45e.run();
+if (_s45e.s45Broken) { break; }
+
 
 				}
 				if (((((Enum<?>) _sw2).name().equals("Frame"))) || ((((Enum<?>) _sw2).name().equals("Layer"))) || ((((Enum<?>) _sw2).name().equals("String"))) || ((((Enum<?>) _sw2).name().equals("Texture"))) || !_swMatched2) {
@@ -1511,44 +578,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 			if ((inflatedFrame instanceof FocusableFrame) && (frameDefinition.get("TabFocusNext") != null)) {
 				this.focusableFrames.add((FocusableFrame) inflatedFrame);
 			}
-			Float width = frameDefinition.getFloat("Width");
-			if (width != null) {
-				inflatedFrame.setWidth(convertX(viewport2, width));
-			}
-			else {
-				width = frameDefinition.getFloat("TextLength");
-				if (width != null) {
-					if (frameFont != null) {
-						inflatedFrame.setWidth(convertX(viewport2, width * frameFont.getSpaceXadvance()));
-					}
-				}
-			}
-			final Float height = frameDefinition.getFloat("Height");
-			if (height != null) {
-				inflatedFrame.setHeight(convertY(viewport2, height));
-			}
-			for (final AnchorDefinition anchor : frameDefinition.getAnchors()) {
-				inflatedFrame.addAnchor(new AnchorDefinition(anchor.getMyPoint(),
-						convertX(this.viewport, anchor.getX()), convertY(this.viewport, anchor.getY())));
-			}
-			for (final SetPointDefinition setPointDefinition : frameDefinition.getSetPoints()) {
-				final UIFrame otherFrameByName = getFrameByName(setPointDefinition.getOther(),
-						0 /* TODO: createContext */);
-				if (otherFrameByName == null) {
-					LOGGER.error("Failing to pin " + frameDefinition.getName() + " to "
-							+ setPointDefinition.getOther() + " because it was null!");
-					if (PIN_FAIL_IS_FATAL) {
-						throw new IllegalStateException("Failing to pin " + frameDefinition.getName() + " to "
-								+ setPointDefinition.getOther() + " because it was null!");
-					}
-				}
-				else {
-					inflatedFrame.addSetPoint(new SetPoint(setPointDefinition.getMyPoint(), otherFrameByName,
-							setPointDefinition.getOtherPoint(), convertX(this.viewport, setPointDefinition.getX()),
-							convertY(this.viewport, setPointDefinition.getY())));
-				}
-			}
-			this.nameToFrame.put(frameDefinition.getName(), inflatedFrame);
+			Float width = frameDefinition.getFloat("Width");new GameUIInflatePart13(this, frameFont, PIN_FAIL_IS_FATAL, frameDefinition, LOGGER, viewport2, width, inflatedFrame).run();
 		}
 		else {
 			// TODO in production throw some kind of exception here

@@ -231,10 +231,10 @@ public class CUnitData {
 
 	private final CGameplayConstants gameplayConstants;
 	private final ObjectData unitData;
-	private final Map<War3ID, CUnitType> unitIdToUnitType = new HashMap<>();
-	private final Map<String, War3ID> jassLegacyNameToUnitId = new HashMap<>();
+	 final Map<War3ID, CUnitType> unitIdToUnitType = new HashMap<>();
+	 final Map<String, War3ID> jassLegacyNameToUnitId = new HashMap<>();
 	private final CAbilityData abilityData;
-	private final CUpgradeData upgradeData;
+	 final CUpgradeData upgradeData;
 	private final SimulationRenderController simulationRenderController;
 
 	public CUnitData(final CGameplayConstants gameplayConstants, final ObjectData unitData,
@@ -717,121 +717,7 @@ public class CUnitData {
 			catch (final Exception exc) {
 				LOGGER.error("Attack 2 failed to parse with: " + exc.getClass() + ":" + exc.getMessage());
 			}
-			final List<CUnitAttack> enabledAttacks = getEnabledAttacks(attacks, attacksEnabled);
-			final int deathType = unitType.getFieldAsInteger(DEATH_TYPE, 0);
-			final boolean raise = (deathType & 0x1) != 0;
-			final boolean decay = (deathType & 0x2) != 0;
-			final String armorType = unitType.getFieldAsString(ARMOR_TYPE, 0);
-			final float impactZ = unitType.getFieldAsFloat(PROJECTILE_IMPACT_Z, 0);
-			final CDefenseType defenseType = CDefenseType.parseDefenseType(unitType.getFieldAsString(DEFENSE_TYPE, 0));
-			final float deathTime = unitType.getFieldAsFloat(DEATH_TIME, 0);
-			final int goldCost = unitType.getFieldAsInteger(GOLD_COST, 0);
-			final int lumberCost = unitType.getFieldAsInteger(LUMBER_COST, 0);
-			final int buildTime = (int) Math
-					.ceil(unitType.getFieldAsInteger(BUILD_TIME, 0) * WarsmashConstants.GAME_SPEED_TIME_FACTOR);
-			final int goldRepairCost = unitType.getFieldAsInteger(GOLD_REPAIR_COST, 0);
-			final int lumberRepairCost = unitType.getFieldAsInteger(LUMBER_REPAIR_COST, 0);
-			final int repairTime = (int) Math
-					.ceil(unitType.getFieldAsInteger(REPAIR_TIME, 0) * WarsmashConstants.GAME_SPEED_TIME_FACTOR);
-			final int foodUsed = unitType.getFieldAsInteger(FOOD_USED, 0);
-			final int foodMade = unitType.getFieldAsInteger(FOOD_MADE, 0);
-
-			final float castBackswingPoint = unitType.getFieldAsFloat(CAST_BACKSWING_POINT, 0);
-			final float castPoint = unitType.getFieldAsFloat(CAST_POINT, 0);
-
-			final int pointValue = unitType.getFieldAsInteger(POINT_VALUE, 0);
-
-			final int sightRadiusDay = unitType.getFieldAsInteger(SIGHT_RADIUS_DAY, 0);
-			final int sightRadiusNight = unitType.getFieldAsInteger(SIGHT_RADIUS_NIGHT, 0);
-			final boolean extendedLineOfSight = unitType.getFieldAsBoolean(EXTENDED_LOS, 0);
-
-			final int goldBountyAwardedBase = unitType.getFieldAsInteger(GOLD_BOUNTY_AWARDED_BASE, 0);
-			final int goldBountyAwardedDice = unitType.getFieldAsInteger(GOLD_BOUNTY_AWARDED_DICE, 0);
-			final int goldBountyAwardedSides = unitType.getFieldAsInteger(GOLD_BOUNTY_AWARDED_SIDES, 0);
-
-			final int lumberBountyAwardedBase = unitType.getFieldAsInteger(LUMBER_BOUNTY_AWARDED_BASE, 0);
-			final int lumberBountyAwardedDice = unitType.getFieldAsInteger(LUMBER_BOUNTY_AWARDED_DICE, 0);
-			final int lumberBountyAwardedSides = unitType.getFieldAsInteger(LUMBER_BOUNTY_AWARDED_SIDES, 0);
-
-			final boolean revivesHeroes = unitType.getFieldAsBoolean(REVIVES_HEROES, 0);
-
-			final List<War3ID> unitsTrained = parseIDList(unitType.getFieldAsList(UNITS_TRAINED));
-
-			final List<War3ID> upgradesTo = parseIDList(unitType.getFieldAsList(UPGRADES_TO));
-
-			final List<War3ID> researchesAvailable = parseIDList(unitType.getFieldAsList(RESEARCHES_AVAILABLE));
-
-			final List<War3ID> upgradesUsed = parseIDList(unitType.getFieldAsList(UPGRADES_USED));
-			final EnumMap<CUpgradeClass, War3ID> upgradeClassToType = new EnumMap<>(CUpgradeClass.class);
-			for (final War3ID upgradeUsed : upgradesUsed) {
-				final CUpgradeType upgradeType = this.upgradeData.getType(upgradeUsed);
-				if (upgradeType != null) {
-					final CUpgradeClass upgradeClass = upgradeType.getUpgradeClass();
-					if (upgradeClass != null) {
-						upgradeClassToType.put(upgradeClass, upgradeUsed);
-					}
-				}
-			}
-
-			final List<War3ID> structuresBuilt = parseIDList(unitType.getFieldAsList(STRUCTURES_BUILT));
-
-			final List<War3ID> itemsSold = parseIDList(unitType.getFieldAsList(ITEMS_SOLD));
-			final List<War3ID> itemsMade = parseIDList(unitType.getFieldAsList(ITEMS_MADE));
-
-			final War3ID defaultAutocastAbilityId;
-			if ((defaultAutocastAbility != null) && !defaultAutocastAbility.isEmpty()
-					&& !defaultAutocastAbility.equals("_")) {
-				defaultAutocastAbilityId = War3ID.fromString(defaultAutocastAbility);
-			}
-			else {
-				defaultAutocastAbilityId = null;
-			}
-			final List<War3ID> heroAbilityList = parseIDList(heroAbilityListString);
-			final List<War3ID> abilityList = parseIDList(abilityListString);
-
-			final List<String> requirementsString = unitType.getFieldAsList(REQUIRES);
-			final List<String> requirementsLevelsString = unitType.getFieldAsList(REQUIRES_AMOUNT);
-			final List<CUnitTypeRequirement> requirements = parseRequirements(requirementsString,
-					requirementsLevelsString);
-			final int requirementsTiersCount = unitType.getFieldAsInteger(REQUIRES_TIER_COUNT, 0);
-			final List<List<CUnitTypeRequirement>> requirementTiers = new ArrayList<>();
-			for (int i = 1; i <= requirementsTiersCount; i++) {
-				final List<String> requirementsTierString = unitType.getFieldAsList(REQUIRES_TIER_X[i - 1]);
-				final List<CUnitTypeRequirement> tierRequirements = parseRequirements(requirementsTierString,
-						Collections.emptyList());
-				requirementTiers.add(tierRequirements);
-			}
-
-			final EnumSet<CBuildingPathingType> preventedPathingTypes = CBuildingPathingType
-					.parsePathingTypeListSet(unitType.getFieldAsString(PREVENT_PLACE, 0));
-			final EnumSet<CBuildingPathingType> requiredPathingTypes = CBuildingPathingType
-					.parsePathingTypeListSet(unitType.getFieldAsString(REQUIRE_PLACE, 0));
-
-			final String raceString = unitType.getFieldAsString(UNIT_RACE, 0);
-			final CUnitRace unitRace = CUnitRace.parseRace(raceString);
-
-			final boolean hero = Character.isUpperCase(typeId.charAt(0));
-
-			final List<String> heroProperNames = Arrays.asList(properNames.split(","));
-
-			final boolean neutralBuildingShowMinimapIcon = unitType.getFieldAsBoolean(NEUTRAL_BUILDING_SHOW_ICON, 0);
-
-			unitTypeInstance = new CUnitType(unitName, legacyName, typeId, life, lifeRegen, manaRegen, lifeRegenType,
-					manaInitial, manaMaximum, speed, defense, defaultAutocastAbilityId, abilityList, isBldg,
-					movementType, moveHeight, collisionSize, classifications, attacks, attacksEnabled, armorType, raise,
-					decay, defenseType, impactZ, buildingPathingPixelMap, deathTime, targetedAs, acquisitionRange,
-					minimumAttackRange, structuresBuilt, unitsTrained, researchesAvailable, upgradesUsed,
-					upgradeClassToType, upgradesTo, itemsSold, itemsMade, unitRace, goldCost, lumberCost, foodUsed,
-					foodMade, buildTime, goldRepairCost, lumberRepairCost, repairTime, preventedPathingTypes,
-					requiredPathingTypes, propWindow, turnRate, requirements, requirementTiers, unitLevel, hero,
-					strength, strPlus, agility, agiPlus, intelligence, intPlus, primaryAttribute, heroAbilityList,
-					heroProperNames, properNamesCount, canFlee, priority, revivesHeroes, pointValue, castBackswingPoint,
-					castPoint, canBeBuiltOnThem, canBuildOnMe, defenseUpgradeBonus, sightRadiusDay, sightRadiusNight,
-					extendedLineOfSight, goldBountyAwardedBase, goldBountyAwardedDice, goldBountyAwardedSides,
-					lumberBountyAwardedBase, lumberBountyAwardedDice, lumberBountyAwardedSides,
-					neutralBuildingShowMinimapIcon);
-			this.unitIdToUnitType.put(typeId, unitTypeInstance);
-			this.jassLegacyNameToUnitId.put(legacyName, typeId);
+			final List<CUnitAttack> enabledAttacks = getEnabledAttacks(attacks, attacksEnabled);new CUnitDataGetUnitTypeInstancePart1(this, GOLD_REPAIR_COST, DEFENSE_TYPE, unitType, GOLD_COST, ARMOR_TYPE, REPAIR_TIME, BUILD_TIME, DEATH_TIME, FOOD_USED, LUMBER_REPAIR_COST, LUMBER_COST, DEATH_TYPE, PROJECTILE_IMPACT_Z).run();
 		}
 		return unitTypeInstance;
 	}

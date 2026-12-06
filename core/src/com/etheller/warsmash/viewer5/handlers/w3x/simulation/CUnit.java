@@ -144,193 +144,164 @@ public class CUnit extends CWidget {
 
 	private static RegionCheckerImpl regionCheckerImpl = new RegionCheckerImpl();
 
-	private War3ID typeId;
-	private float facing; // degrees
-	private float mana;
-	private int baseMaximumLife;
-	private int maximumLife;
-	private float lifeRegen;
-	private float lifeRegenStrengthBonus;
-	private float lifeRegenBonus;
-	private float manaRegen;
-	private float manaRegenIntelligenceBonus;
-	private float manaRegenBonus;
-	private int baseMaximumMana;
-	private int maximumMana;
-	private int speed;
-	private int agilityDefensePermanentBonus;
-	private float agilityDefenseTemporaryBonus;
-	private int permanentDefenseBonus;
-	private float temporaryDefenseBonus;
-	private float totalTemporaryDefenseBonus;
+	 War3ID typeId;
+	 float facing; // degrees
+	 float mana;
+	 int baseMaximumLife;
+	 int maximumLife;
+	 float lifeRegen;
+	 float lifeRegenStrengthBonus;
+	 float lifeRegenBonus;
+	 float manaRegen;
+	 float manaRegenIntelligenceBonus;
+	 float manaRegenBonus;
+	 int baseMaximumMana;
+	 int maximumMana;
+	 int speed;
+	 int agilityDefensePermanentBonus;
+	 float agilityDefenseTemporaryBonus;
+	 int permanentDefenseBonus;
+	 float temporaryDefenseBonus;
+	 float totalTemporaryDefenseBonus;
 
-	private int speedBonus;
+	 int speedBonus;
 
-	private CUnitDefaultThornsListener flatThornsListener = null;
-	private CUnitDefaultThornsListener percentThornsListener = null;
-	private CUnitDefaultLifestealListener lifestealListener = null;
+	 CUnitDefaultThornsListener flatThornsListener = null;
+	 CUnitDefaultThornsListener percentThornsListener = null;
+	 CUnitDefaultLifestealListener lifestealListener = null;
 
-	private final List<StateModBuff> stateModBuffs = new ArrayList<>();
-	private final Map<NonStackingStatBuffType, Map<String, List<NonStackingStatBuff>>> nonStackingBuffs = new HashMap<>();
-	private final Map<String, List<NonStackingFx>> nonStackingFx = new HashMap<>();
-	private final Map<String, List<CBuff>> nonStackingDisplayBuffs = new HashMap<>();
+	 final List<StateModBuff> stateModBuffs = new ArrayList<>();
+	 final Map<NonStackingStatBuffType, Map<String, List<NonStackingStatBuff>>> nonStackingBuffs = new HashMap<>();
+	 final Map<String, List<NonStackingFx>> nonStackingFx = new HashMap<>();
+	 final Map<String, List<CBuff>> nonStackingDisplayBuffs = new HashMap<>();
 
-	private int currentDefenseDisplay;
-	private float currentDefense;
-	private float baseLifeRegenPerTick;
-	private float currentLifeRegenPerTick;
-	private float currentManaRegenPerTick;
-	private CDefenseType defenseType;
+	 int currentDefenseDisplay;
+	 float currentDefense;
+	 float baseLifeRegenPerTick;
+	 float currentLifeRegenPerTick;
+	 float currentManaRegenPerTick;
+	 CDefenseType defenseType;
 
 	private int cooldownEndTime = 0;
-	private float flyHeight;
-	private float turnRate;
-	private float propWindow;
-	private int playerIndex;
+	 float flyHeight;
+	 float turnRate;
+	 float propWindow;
+	 int playerIndex;
 
-	private final List<CAbility> abilities = new ArrayList<>();
-	private final List<CAbility> disabledAbilities = new ArrayList<>();
-	private final List<Trigger> onTickTriggers = new ArrayList<>();
+	 final List<CAbility> abilities = new ArrayList<>();
+	 final List<CAbility> disabledAbilities = new ArrayList<>();
+	 final List<Trigger> onTickTriggers = new ArrayList<>();
 
-	private CBehavior currentBehavior;
-	private final Queue<COrder> orderQueue = new LinkedList<>();
-	private CUnitType unitType;
+	 CBehavior currentBehavior;
+	 final Queue<COrder> orderQueue = new LinkedList<>();
+	 CUnitType unitType;
 
-	private Rectangle collisionRectangle;
-	private PathingGridRemovablePathingMapInstance pathingInstance;
+	 Rectangle collisionRectangle;
+	 PathingGridRemovablePathingMapInstance pathingInstance;
 
-	private final EnumSet<CUnitClassification> classifications = EnumSet.noneOf(CUnitClassification.class);
-	private final EnumSet<CTargetType> targetedAs = EnumSet.noneOf(CTargetType.class);
+	 final EnumSet<CUnitClassification> classifications = EnumSet.noneOf(CUnitClassification.class);
+	 final EnumSet<CTargetType> targetedAs = EnumSet.noneOf(CTargetType.class);
 
-	private int deathTurnTick;
-	private boolean raisable;
-	private boolean decays;
-	private boolean corpse;
-	private boolean boneCorpse;
-	private boolean falseDeath;
+	 int deathTurnTick;
+	 boolean raisable;
+	 boolean decays;
+	 boolean corpse;
+	 boolean boneCorpse;
+	 boolean falseDeath;
 
-	private transient CUnitAnimationListener unitAnimationListener;
+	 transient CUnitAnimationListener unitAnimationListener;
 
 	// if you use triggers for this then the transient tag here becomes really
 	// questionable -- it already was -- but I meant for those to inform us
 	// which fields shouldn't be persisted if we do game state save later
-	private transient CUnitStateNotifier stateNotifier = new CUnitStateNotifier();
-	private transient List<StateListenerUpdate> stateListenersUpdates = new ArrayList<>();
+	 transient CUnitStateNotifier stateNotifier = new CUnitStateNotifier();
+	 transient List<StateListenerUpdate> stateListenersUpdates = new ArrayList<>();
 	 float acquisitionRange;
 	private transient static AutoAttackTargetFinderEnum autoAttackTargetFinderEnum = new AutoAttackTargetFinderEnum();
 	private transient static AutocastTargetFinderEnum autocastTargetFinderEnum = new AutocastTargetFinderEnum();
-	private transient CAutocastAbility autocastAbility = null;
+	 transient CAutocastAbility autocastAbility = null;
 
-	private transient CBehaviorMove moveBehavior;
+	 transient CBehaviorMove moveBehavior;
 	private transient CBehaviorAttack attackBehavior;
 	private transient CBehaviorAttackMove attackMoveBehavior;
 	private transient CBehaviorFollow followBehavior;
-	private transient CBehaviorPatrol patrolBehavior;
-	private transient CBehaviorStop stopBehavior;
-	private transient CBehaviorHoldPosition holdPositionBehavior;
+	 transient CBehaviorPatrol patrolBehavior;
+	 transient CBehaviorStop stopBehavior;
+	 transient CBehaviorHoldPosition holdPositionBehavior;
 	private transient CBehaviorBoardTransport boardTransportBehavior;
-	private boolean constructing = false;
-	private boolean constructingPaused = false;
-	private boolean structure;
-	private War3ID upgradeIdType = null;
-	private float constructionProgress;
-	private boolean hidden = false;
-	private boolean paused = false;
-	private boolean acceptingOrders = true;
-	private boolean invulnerable = false;
+	 boolean constructing = false;
+	 boolean constructingPaused = false;
+	 boolean structure;
+	 War3ID upgradeIdType = null;
+	 float constructionProgress;
+	 boolean hidden = false;
+	 boolean paused = false;
+	 boolean acceptingOrders = true;
+	 boolean invulnerable = false;
 	private boolean magicImmune = false;
-	private boolean morphImmune = false;
-	private boolean resistant = false;
-	private boolean autoAttack = true;
-	private boolean autoCast = true;
-	private boolean assistAlly = true;
-	private boolean moveDisabled = false;
-	private boolean noUnitCollision = false;
-	private boolean noBuildingCollision = false;
-	private CBehavior defaultBehavior;
-	private CBehavior interruptedDefaultBehavior;
-	private CBehavior interruptedBehavior;
-	private COrder lastStartedOrder = null;
-	private CUnit worker;
-	private boolean workerInside;
+	 boolean morphImmune = false;
+	 boolean resistant = false;
+	 boolean autoAttack = true;
+	 boolean autoCast = true;
+	 boolean assistAlly = true;
+	 boolean moveDisabled = false;
+	 boolean noUnitCollision = false;
+	 boolean noBuildingCollision = false;
+	 CBehavior defaultBehavior;
+	 CBehavior interruptedDefaultBehavior;
+	 CBehavior interruptedBehavior;
+	 COrder lastStartedOrder = null;
+	 CUnit worker;
+	 boolean workerInside;
 	private int powerWorkers;
-	private final War3ID[] buildQueue = new War3ID[WarsmashConstants.BUILD_QUEUE_SIZE];
-	private final QueueItemType[] buildQueueTypes = new QueueItemType[WarsmashConstants.BUILD_QUEUE_SIZE];
-	private boolean queuedUnitFoodPaid = false;
-	private AbilityTarget rallyPoint;
+	 final War3ID[] buildQueue = new War3ID[WarsmashConstants.BUILD_QUEUE_SIZE];
+	 final QueueItemType[] buildQueueTypes = new QueueItemType[WarsmashConstants.BUILD_QUEUE_SIZE];
+	 boolean queuedUnitFoodPaid = false;
+	 AbilityTarget rallyPoint;
 
-	private int foodMade;
-	private int foodUsed;
+	 int foodMade;
+	 int foodUsed;
 
 	private int triggerEditorCustomValue;
 
-	private List<CUnitAttack> unitSpecificAttacks;
+	 List<CUnitAttack> unitSpecificAttacks;
 	private List<CUnitAttack> unitSpecificCurrentAttacks;
 	private boolean disableAttacks;
-	private final CUnitAttackVisionFogModifier attackFogMod;
+	  CUnitAttackVisionFogModifier attackFogMod;
 
 	private final Map<CUnitAttackPreDamageListenerPriority, List<CUnitAttackPreDamageListener>> preDamageListeners = new HashMap<>();
 	private final List<CUnitAttackPostDamageListener> postDamageListeners = new ArrayList<>();
-	private final List<CUnitAttackDamageTakenModificationListener> damageTakenModificationListeners = new ArrayList<>();
-	private final List<CUnitAttackFinalDamageTakenModificationListener> finalDamageTakenModificationListeners = new ArrayList<>();
-	private final List<CUnitAttackDamageTakenListener> damageTakenListeners = new ArrayList<>();
+	 final List<CUnitAttackDamageTakenModificationListener> damageTakenModificationListeners = new ArrayList<>();
+	 final List<CUnitAttackFinalDamageTakenModificationListener> finalDamageTakenModificationListeners = new ArrayList<>();
+	 final List<CUnitAttackDamageTakenListener> damageTakenListeners = new ArrayList<>();
 	private final Map<CUnitDeathReplacementEffectPriority, List<CUnitDeathReplacementEffect>> deathReplacementEffects = new HashMap<>();
 	private final List<CUnitAttackEvasionListener> evasionListeners = new ArrayList<>();
 	private final List<CUnitAttackProjReactionListener> attackProjReactionListeners = new ArrayList<>();
 	private final List<CUnitAbilityProjReactionListener> abilityProjReactionListeners = new ArrayList<>();
 	private final List<CUnitAbilityEffectReactionListener> abilityEffectReactionListeners = new ArrayList<>();
 
-	private final List<CUnitBehaviorChangeListener> behaviorChangeListeners = new ArrayList<>();
+	 final List<CUnitBehaviorChangeListener> behaviorChangeListeners = new ArrayList<>();
 
 	 transient Set<CRegion> containingRegions = new LinkedHashSet<>();
 	 transient Set<CRegion> priorContainingRegions = new LinkedHashSet<>();
 
-	private boolean constructionConsumesWorker;
-	private boolean explodesOnDeath;
-	private War3ID explodesOnDeathBuffId;
-	private final IntIntMap rawcodeToCooldownExpireTime = new IntIntMap();
-	private final IntIntMap rawcodeToCooldownStartTime = new IntIntMap();
+	 boolean constructionConsumesWorker;
+	 boolean explodesOnDeath;
+	 War3ID explodesOnDeathBuffId;
+	 final IntIntMap rawcodeToCooldownExpireTime = new IntIntMap();
+	 final IntIntMap rawcodeToCooldownStartTime = new IntIntMap();
 
-	private byte invisLevels = 0;
-	private CTimer fadeTimer;
-	private final List<Integer> detectorLevels = new ArrayList<>(1);
-	private long detections = 0;
+	 byte invisLevels = 0;
+	 CTimer fadeTimer;
+	 final List<Integer> detectorLevels = new ArrayList<>(1);
+	 long detections = 0;
 
 	private MovementType movementOverride = null;
 
 	public CUnit(final int handleId, final int playerIndex, final float x, final float y, final float life,
 			final War3ID typeId, final float facing, final float mana, final int maximumLife, final float lifeRegen,
 			final int maximumMana, final int speed, final CUnitType unitType) {
-		super(handleId, x, y, life);
-		this.playerIndex = playerIndex;
-		this.typeId = typeId;
-		this.facing = facing;
-		this.mana = mana;
-		this.baseMaximumLife = maximumLife;
-		this.maximumLife = maximumLife;
-		this.lifeRegen = lifeRegen;
-		this.manaRegen = unitType.getManaRegen();
-		this.baseMaximumMana = maximumMana;
-		this.maximumMana = maximumMana;
-		this.speed = speed;
-		this.flyHeight = unitType.getDefaultFlyingHeight();
-		this.turnRate = unitType.getTurnRate();
-		this.propWindow = unitType.getPropWindow();
-		this.unitType = unitType;
-		this.defenseType = unitType.getDefenseType();
-		this.classifications.addAll(unitType.getClassifications());
-		this.targetedAs.addAll(unitType.getTargetedAs());
-		this.acquisitionRange = unitType.getDefaultAcquisitionRange();
-		this.structure = unitType.isBuilding();
-		this.stopBehavior = new CBehaviorStop(this);
-		this.defaultBehavior = this.stopBehavior;
-		this.raisable = unitType.isRaise();
-		this.decays = unitType.isDecay();
-		initializeNonStackingBuffs();
-		initializeListenerLists();
-		addPreDamageListener(CUnitAttackPreDamageListenerPriority.ACCURACY, new CUnitDefaultAccuracyCheckListener());
-		this.attackFogMod = new CUnitAttackVisionFogModifier(this, playerIndex);
-		computeAllDerivedFields();
+		super(handleId, x, y, life);new CUnitCUnitPart1(this, speed, mana, lifeRegen, typeId, maximumMana, unitType, playerIndex, facing, maximumLife).run();
 	}
 
 	 void beginBehavior(final CSimulation game, final CBehavior behavior) {
@@ -373,20 +344,7 @@ public class CUnit extends CWidget {
 	}
 
 	public void regeneratePathingInstance(final CSimulation game, final BufferedImage buildingPathingPixelMap) {
-		float unitX = getX();
-		float unitY = getY();
-		unitX = (float) Math.floor(unitX / 64f) * 64f;
-		unitY = (float) Math.floor(unitY / 64f) * 64f;
-		if (((buildingPathingPixelMap.getWidth() / 2) % 2) == 1) {
-			unitX += 32f;
-		}
-		if (((buildingPathingPixelMap.getHeight() / 2) % 2) == 1) {
-			unitY += 32f;
-		}
-		this.pathingInstance = game.getPathingGrid().blitRemovablePathingOverlayTexture(unitX, unitY,
-				270 /* no rotation, face forward */, buildingPathingPixelMap);
-		setX(unitX);
-		setY(unitY);
+		float unitX = getX();new CUnitRegeneratePathingInstancePart1(this, buildingPathingPixelMap, unitX, game).run();
 	}
 
 	public float getLifeRegenBonus() {
@@ -394,13 +352,11 @@ public class CUnit extends CWidget {
 	}
 
 	public void setLifeRegenStrengthBonus(final float lifeRegenStrengthBonus) {
-		this.lifeRegenStrengthBonus = lifeRegenStrengthBonus;
-		computeDerivedFields(NonStackingStatBuffType.HPGEN);
+		this.lifeRegenStrengthBonus = lifeRegenStrengthBonus;new CUnitSetLifeRegenStrengthBonusPart1(this).run();
 	}
 
 	public void startInvisibilityTimer(final float durationSeconds, final StateModBuff stateModBuff) {
-		this.fadeTimer = new CUnitCTimerUnitFade(this, stateModBuff);
-		this.fadeTimer.setRepeats(false);
+		this.fadeTimer = new CUnitCTimerUnitFade(this, stateModBuff);new CUnitStartInvisibilityTimerPart1(this).run();
 	}
 
 	public void setFadeTimer(final CTimer whichTimer) {
@@ -418,55 +374,11 @@ public class CUnit extends CWidget {
 	public void addNonStackingStatBuff(final NonStackingStatBuff buff) {
 		if (buff.getBuffType() == NonStackingStatBuffType.ALLATK) {
 			Map<String, List<NonStackingStatBuff>> buffKeyMap = this.nonStackingBuffs
-					.get(NonStackingStatBuffType.MELEEATK);
-			if (buffKeyMap == null) {
-				buffKeyMap = new HashMap<>();
-				this.nonStackingBuffs.put(NonStackingStatBuffType.MELEEATK, buffKeyMap);
-			}
-			List<NonStackingStatBuff> theList = buffKeyMap.get(buff.getStackingKey());
-			if (theList == null) {
-				theList = new ArrayList<>();
-				buffKeyMap.put(buff.getStackingKey(), theList);
-			}
-			theList.add(buff);
-
-			buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.RNGDATK);
-			if (buffKeyMap == null) {
-				buffKeyMap = new HashMap<>();
-				this.nonStackingBuffs.put(NonStackingStatBuffType.RNGDATK, buffKeyMap);
-			}
-			theList = buffKeyMap.get(buff.getStackingKey());
-			if (theList == null) {
-				theList = new ArrayList<>();
-				buffKeyMap.put(buff.getStackingKey(), theList);
-			}
-			theList.add(buff);
+					.get(NonStackingStatBuffType.MELEEATK);new CUnitAddNonStackingStatBuffPart1(this, buffKeyMap, buff).run();
 		}
 		else if (buff.getBuffType() == NonStackingStatBuffType.ALLATKPCT) {
 			Map<String, List<NonStackingStatBuff>> buffKeyMap = this.nonStackingBuffs
-					.get(NonStackingStatBuffType.MELEEATKPCT);
-			if (buffKeyMap == null) {
-				buffKeyMap = new HashMap<>();
-				this.nonStackingBuffs.put(NonStackingStatBuffType.MELEEATKPCT, buffKeyMap);
-			}
-			List<NonStackingStatBuff> theList = buffKeyMap.get(buff.getStackingKey());
-			if (theList == null) {
-				theList = new ArrayList<>();
-				buffKeyMap.put(buff.getStackingKey(), theList);
-			}
-			theList.add(buff);
-
-			buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.RNGDATKPCT);
-			if (buffKeyMap == null) {
-				buffKeyMap = new HashMap<>();
-				this.nonStackingBuffs.put(NonStackingStatBuffType.RNGDATKPCT, buffKeyMap);
-			}
-			theList = buffKeyMap.get(buff.getStackingKey());
-			if (theList == null) {
-				theList = new ArrayList<>();
-				buffKeyMap.put(buff.getStackingKey(), theList);
-			}
-			theList.add(buff);
+					.get(NonStackingStatBuffType.MELEEATKPCT);new CUnitAddNonStackingStatBuffPart2(this, buff, buffKeyMap).run();
 		}
 		else {
 			Map<String, List<NonStackingStatBuff>> buffKeyMap = this.nonStackingBuffs.get(buff.getBuffType());
@@ -487,17 +399,7 @@ public class CUnit extends CWidget {
 	public void removeNonStackingStatBuff(final NonStackingStatBuff buff) {
 		if (buff.getBuffType() == NonStackingStatBuffType.ALLATK) {
 			Map<String, List<NonStackingStatBuff>> buffKeyMap = this.nonStackingBuffs
-					.get(NonStackingStatBuffType.MELEEATK);
-			try {
-				buffKeyMap.get(buff.getStackingKey()).remove(buff);
-			}
-			catch (final Exception e) {
-				LOGGER.error(e.getLocalizedMessage());
-				LOGGER.error(e.getStackTrace().toString());
-				LOGGER.error("From: " + getTypeId().asStringValue());
-			}
-
-			buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.RNGDATK);
+					.get(NonStackingStatBuffType.MELEEATK);new CUnitRemoveNonStackingStatBuffPart1(this, buff, buffKeyMap, LOGGER).run();
 			try {
 				buffKeyMap.get(buff.getStackingKey()).remove(buff);
 			}
@@ -509,17 +411,7 @@ public class CUnit extends CWidget {
 		}
 		else if (buff.getBuffType() == NonStackingStatBuffType.ALLATKPCT) {
 			Map<String, List<NonStackingStatBuff>> buffKeyMap = this.nonStackingBuffs
-					.get(NonStackingStatBuffType.MELEEATKPCT);
-			try {
-				buffKeyMap.get(buff.getStackingKey()).remove(buff);
-			}
-			catch (final Exception e) {
-				LOGGER.error(e.getLocalizedMessage());
-				LOGGER.error(e.getStackTrace().toString());
-				LOGGER.error("From: " + getTypeId().asStringValue());
-			}
-
-			buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.RNGDATKPCT);
+					.get(NonStackingStatBuffType.MELEEATKPCT);new CUnitRemoveNonStackingStatBuffPart2(this, LOGGER, buff, buffKeyMap).run();
 			try {
 				buffKeyMap.get(buff.getStackingKey()).remove(buff);
 			}
@@ -562,951 +454,18 @@ public class CUnit extends CWidget {
 	}
 
 	public void computeUnitState(final CSimulation game, final StateModBuffType type) {
-				{
-			final Object _sw76 = type;
-			final boolean _swMatched76 = ((((Enum<?>) _sw76).name().equals("DISABLE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_MELEE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_RANGED_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPECIAL_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPELLS")) || (((Enum<?>) _sw76).name().equals("ETHEREAL"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_ATTACK"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_CAST"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_ASSIST_ALLY"))) || ((((Enum<?>) _sw76).name().equals("MAGIC_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("MORPH_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("RESISTANT"))) || ((((Enum<?>) _sw76).name().equals("SLEEPING")) || (((Enum<?>) _sw76).name().equals("STUN"))) || ((((Enum<?>) _sw76).name().equals("SNARED"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_UNIT_COLLISION"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_BUILDING_COLLISION"))) || ((((Enum<?>) _sw76).name().equals("INVULNERABLE"))) || ((((Enum<?>) _sw76).name().equals("DETECTOR"))) || ((((Enum<?>) _sw76).name().equals("INVISIBLE")) || (((Enum<?>) _sw76).name().equals("DETECTED")));
-			do {
-				if (((((Enum<?>) _sw76).name().equals("DISABLE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_MELEE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_RANGED_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPECIAL_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPELLS")) || (((Enum<?>) _sw76).name().equals("ETHEREAL")))) {
-
-								boolean isDisableAttack = false;
-								boolean isDisableMeleeAttack = false;
-								boolean isDisableRangedAttack = false;
-								boolean isDisableSpecialAttack = false;
-								boolean isDisableSpells = false;
-								boolean isEthereal = false;
-								for (final StateModBuff buff : this.stateModBuffs) {
-									if (buff.getBuffType() == StateModBuffType.DISABLE_ATTACK) {
-										if (buff.getValue() != 0) {
-											isDisableAttack = true;
-										}
-									}
-									if (buff.getBuffType() == StateModBuffType.DISABLE_MELEE_ATTACK) {
-										if (buff.getValue() != 0) {
-											isDisableMeleeAttack = true;
-										}
-									}
-									if (buff.getBuffType() == StateModBuffType.DISABLE_RANGED_ATTACK) {
-										if (buff.getValue() != 0) {
-											isDisableRangedAttack = true;
-										}
-									}
-									if (buff.getBuffType() == StateModBuffType.DISABLE_SPECIAL_ATTACK) {
-										if (buff.getValue() != 0) {
-											isDisableSpecialAttack = true;
-										}
-									}
-									if (buff.getBuffType() == StateModBuffType.DISABLE_SPELLS) {
-										if (buff.getValue() != 0) {
-											isDisableSpells = true;
-										}
-									}
-									if (buff.getBuffType() == StateModBuffType.ETHEREAL) {
-										if (buff.getValue() != 0) {
-											isEthereal = true;
-										}
-									}
-								}
-					//			CAbility attack = this.getFirstAbilityOfType(CAbilityAttack.class);
-					//			if (attack != null) {
-					//				attack.setDisabled(isDisableAttack, CAbilityDisableType.ATTACKDISABLED);
-					//			}
-								for (final CAbility ability : this.abilities) {
-									if (((isDisableAttack || isEthereal) && (ability.getAbilityCategory() == CAbilityCategory.ATTACK))
-											|| (isDisableSpells && (ability.getAbilityCategory() == CAbilityCategory.SPELL)
-													&& !ability.isPhysical())
-											|| (isEthereal && ability.isPhysical()
-													&& ((ability.getAbilityCategory() == CAbilityCategory.SPELL)
-															|| (ability.getAbilityCategory() == CAbilityCategory.CORE)))) {
-										ability.setDisabled(true, CAbilityDisableType.ATTACKDISABLED);
-									}
-									else {
-										ability.setDisabled(false, CAbilityDisableType.ATTACKDISABLED);
-									}
-								}
-								final List<CUnitAttack> newAttackList = new ArrayList<CUnitAttack>();
-								for (int i = 0; i < this.unitSpecificAttacks.size(); i++) {
-									final CUnitAttack attack = this.unitSpecificAttacks.get(i);
-									if (((getUnitType().getAttacksEnabled() & (i + 1)) != 0) && !isDisableAttack
-											&& (!isDisableMeleeAttack || !attack.getWeaponType().equals(CWeaponType.NORMAL))
-											&& (!isDisableRangedAttack || attack.getWeaponType().equals(CWeaponType.NORMAL))
-											&& (!isDisableSpecialAttack || !((attack.getTargetsAllowed().size() == 1)
-													&& attack.getTargetsAllowed().equals(EnumSet.of(CTargetType.TREE))))) {
-										newAttackList.add(attack);
-									}
-
-								}
-								setUnitSpecificCurrentAttacks(newAttackList);
-								notifyAttacksChanged();
-								checkDisabledAbilities(game, isDisableAttack);
-
-								if (isEthereal) {
-									if (!this.damageTakenModificationListeners.contains(CUnitDefaultEtherealDamageModListener.INSTANCE)) {
-										addDamageTakenModificationListener(CUnitDefaultEtherealDamageModListener.INSTANCE);
-									}
-									game.changeUnitVertexColor(this, RenderUnit.ETHEREAL);
-								}
-								else {
-									if (this.damageTakenModificationListeners.contains(CUnitDefaultEtherealDamageModListener.INSTANCE)) {
-										removeDamageTakenModificationListener(CUnitDefaultEtherealDamageModListener.INSTANCE);
-										game.changeUnitVertexColor(this, RenderUnit.DEFAULT);
-									}
-								}
-								break;
-
-				}
-				if (((((Enum<?>) _sw76).name().equals("DISABLE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_MELEE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_RANGED_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPECIAL_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPELLS")) || (((Enum<?>) _sw76).name().equals("ETHEREAL"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_ATTACK")))) {
-
-								boolean isDisableAutoAttack = false;
-								for (final StateModBuff buff : this.stateModBuffs) {
-									if (buff.getBuffType() == StateModBuffType.DISABLE_AUTO_ATTACK) {
-										if (buff.getValue() != 0) {
-											isDisableAutoAttack = true;
-										}
-									}
-								}
-								this.autoAttack = !isDisableAutoAttack;
-								break;
-
-				}
-				if (((((Enum<?>) _sw76).name().equals("DISABLE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_MELEE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_RANGED_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPECIAL_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPELLS")) || (((Enum<?>) _sw76).name().equals("ETHEREAL"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_ATTACK"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_CAST")))) {
-
-								boolean isDisableAutoCast = false;
-								for (final StateModBuff buff : this.stateModBuffs) {
-									if (buff.getBuffType() == StateModBuffType.DISABLE_AUTO_CAST) {
-										if (buff.getValue() != 0) {
-											isDisableAutoCast = true;
-										}
-									}
-								}
-								this.autoCast = !isDisableAutoCast;
-								break;
-
-				}
-				if (((((Enum<?>) _sw76).name().equals("DISABLE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_MELEE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_RANGED_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPECIAL_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPELLS")) || (((Enum<?>) _sw76).name().equals("ETHEREAL"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_ATTACK"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_CAST"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_ASSIST_ALLY")))) {
-
-								boolean isDisableAssistAlly = false;
-								for (final StateModBuff buff : this.stateModBuffs) {
-									if (buff.getBuffType() == StateModBuffType.DISABLE_ASSIST_ALLY) {
-										if (buff.getValue() != 0) {
-											isDisableAssistAlly = true;
-										}
-									}
-								}
-								this.assistAlly = !isDisableAssistAlly;
-								break;
-
-				}
-				if (((((Enum<?>) _sw76).name().equals("DISABLE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_MELEE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_RANGED_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPECIAL_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPELLS")) || (((Enum<?>) _sw76).name().equals("ETHEREAL"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_ATTACK"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_CAST"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_ASSIST_ALLY"))) || ((((Enum<?>) _sw76).name().equals("MAGIC_IMMUNE")))) {
-
-								boolean isMagicImmune = false;
-								for (final StateModBuff buff : this.stateModBuffs) {
-									if (buff.getBuffType() == StateModBuffType.MAGIC_IMMUNE) {
-										if (buff.getValue() != 0) {
-											isMagicImmune = true;
-										}
-									}
-								}
-								setMagicImmune(isMagicImmune);
-								if (isMagicImmune) {
-									if (!this.finalDamageTakenModificationListeners
-											.contains(CUnitDefaultMagicImmuneDamageModListener.INSTANCE)) {
-										addFinalDamageTakenModificationListener(CUnitDefaultMagicImmuneDamageModListener.INSTANCE);
-									}
-								}
-								else {
-									if (this.finalDamageTakenModificationListeners
-											.contains(CUnitDefaultMagicImmuneDamageModListener.INSTANCE)) {
-										removeFinalDamageTakenModificationListener(CUnitDefaultMagicImmuneDamageModListener.INSTANCE);
-									}
-								}
-								break;
-
-				}
-				if (((((Enum<?>) _sw76).name().equals("DISABLE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_MELEE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_RANGED_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPECIAL_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPELLS")) || (((Enum<?>) _sw76).name().equals("ETHEREAL"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_ATTACK"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_CAST"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_ASSIST_ALLY"))) || ((((Enum<?>) _sw76).name().equals("MAGIC_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("MORPH_IMMUNE")))) {
-
-								boolean isMorphImmune = false;
-								for (final StateModBuff buff : this.stateModBuffs) {
-									if (buff.getBuffType() == StateModBuffType.MORPH_IMMUNE) {
-										if (buff.getValue() != 0) {
-											isMorphImmune = true;
-										}
-									}
-								}
-								this.morphImmune = isMorphImmune;
-								break;
-
-				}
-				if (((((Enum<?>) _sw76).name().equals("DISABLE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_MELEE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_RANGED_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPECIAL_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPELLS")) || (((Enum<?>) _sw76).name().equals("ETHEREAL"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_ATTACK"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_CAST"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_ASSIST_ALLY"))) || ((((Enum<?>) _sw76).name().equals("MAGIC_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("MORPH_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("RESISTANT")))) {
-
-								boolean isResistant = false;
-								for (final StateModBuff buff : this.stateModBuffs) {
-									if (buff.getBuffType() == StateModBuffType.RESISTANT) {
-										if (buff.getValue() != 0) {
-											isResistant = true;
-										}
-									}
-								}
-								this.resistant = isResistant;
-								break;
-
-				}
-				if (((((Enum<?>) _sw76).name().equals("DISABLE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_MELEE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_RANGED_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPECIAL_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPELLS")) || (((Enum<?>) _sw76).name().equals("ETHEREAL"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_ATTACK"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_CAST"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_ASSIST_ALLY"))) || ((((Enum<?>) _sw76).name().equals("MAGIC_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("MORPH_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("RESISTANT"))) || ((((Enum<?>) _sw76).name().equals("SLEEPING")) || (((Enum<?>) _sw76).name().equals("STUN")))) {
-
-								boolean isSleeping = false;
-								boolean isStun = false;
-								for (final StateModBuff buff : this.stateModBuffs) {
-									if (buff.getBuffType() == StateModBuffType.SLEEPING) {
-										if (buff.getValue() != 0) {
-											isSleeping = true;
-										}
-									}
-									if (buff.getBuffType() == StateModBuffType.STUN) {
-										if (buff.getValue() != 0) {
-											isStun = true;
-										}
-									}
-								}
-								if (isSleeping || isStun) {
-									if ((this.currentBehavior == null)
-											|| (this.currentBehavior.getHighlightOrderId() != OrderIds.stunned)) {
-										if (this.currentBehavior != null) {
-											this.interruptedBehavior = this.currentBehavior;
-											this.interruptedDefaultBehavior = this.defaultBehavior;
-										}
-										this.currentBehavior = new CBehaviorStun(this);
-										this.currentBehavior.begin(game);
-										setDefaultBehavior(this.currentBehavior);
-										this.stateNotifier.ordersChanged();
-									}
-								}
-								else {
-									if ((this.currentBehavior != null)
-											&& (this.currentBehavior.getHighlightOrderId() == OrderIds.stunned)) {
-					//					this.setAcceptingOrders(true);
-										setDefaultBehavior(this.interruptedDefaultBehavior);
-										this.currentBehavior = pollNextOrderBehavior(game);
-										this.interruptedBehavior = null;
-										this.interruptedDefaultBehavior = null;
-										this.stateNotifier.ordersChanged();
-									}
-								}
-
-								if (isSleeping) {
-									if (!this.damageTakenListeners.contains(CUnitDefaultSleepListener.INSTANCE)) {
-										addDamageTakenListener(CUnitDefaultSleepListener.INSTANCE);
-									}
-								}
-								else {
-									if (this.damageTakenListeners.contains(CUnitDefaultSleepListener.INSTANCE)) {
-										removeDamageTakenListener(CUnitDefaultSleepListener.INSTANCE);
-									}
-								}
-								break;
-
-				}
-				if (((((Enum<?>) _sw76).name().equals("DISABLE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_MELEE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_RANGED_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPECIAL_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPELLS")) || (((Enum<?>) _sw76).name().equals("ETHEREAL"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_ATTACK"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_CAST"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_ASSIST_ALLY"))) || ((((Enum<?>) _sw76).name().equals("MAGIC_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("MORPH_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("RESISTANT"))) || ((((Enum<?>) _sw76).name().equals("SLEEPING")) || (((Enum<?>) _sw76).name().equals("STUN"))) || ((((Enum<?>) _sw76).name().equals("SNARED")))) {
-
-								boolean isSnared = false;
-								for (final StateModBuff buff : this.stateModBuffs) {
-									if (buff.getBuffType() == StateModBuffType.SNARED) {
-										if (buff.getValue() != 0) {
-											isSnared = true;
-										}
-									}
-								}
-								if (isSnared) {
-									setFlyHeight(0);
-									this.moveDisabled = true;
-								}
-								else {
-									if (this.moveDisabled) {
-										setFlyHeight(this.unitType.getDefaultFlyingHeight());
-										this.moveDisabled = false;
-									}
-								}
-								break;
-
-				}
-				if (((((Enum<?>) _sw76).name().equals("DISABLE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_MELEE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_RANGED_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPECIAL_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPELLS")) || (((Enum<?>) _sw76).name().equals("ETHEREAL"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_ATTACK"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_CAST"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_ASSIST_ALLY"))) || ((((Enum<?>) _sw76).name().equals("MAGIC_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("MORPH_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("RESISTANT"))) || ((((Enum<?>) _sw76).name().equals("SLEEPING")) || (((Enum<?>) _sw76).name().equals("STUN"))) || ((((Enum<?>) _sw76).name().equals("SNARED"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_UNIT_COLLISION")))) {
-
-								boolean isDisableCollision = false;
-								for (final StateModBuff buff : this.stateModBuffs) {
-									if (buff.getBuffType() == StateModBuffType.DISABLE_UNIT_COLLISION) {
-										if (buff.getValue() != 0) {
-											isDisableCollision = true;
-										}
-									}
-								}
-								if (isDisableCollision) {
-									if (!this.noUnitCollision) {
-										this.noUnitCollision = true;
-									}
-								}
-								else {
-									if (this.noUnitCollision) {
-										this.noUnitCollision = false;
-									}
-								}
-								break;
-
-				}
-				if (((((Enum<?>) _sw76).name().equals("DISABLE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_MELEE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_RANGED_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPECIAL_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPELLS")) || (((Enum<?>) _sw76).name().equals("ETHEREAL"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_ATTACK"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_CAST"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_ASSIST_ALLY"))) || ((((Enum<?>) _sw76).name().equals("MAGIC_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("MORPH_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("RESISTANT"))) || ((((Enum<?>) _sw76).name().equals("SLEEPING")) || (((Enum<?>) _sw76).name().equals("STUN"))) || ((((Enum<?>) _sw76).name().equals("SNARED"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_UNIT_COLLISION"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_BUILDING_COLLISION")))) {
-
-								boolean isDisableBuildCollision = false;
-								for (final StateModBuff buff : this.stateModBuffs) {
-									if (buff.getBuffType() == StateModBuffType.DISABLE_BUILDING_COLLISION) {
-										if (buff.getValue() != 0) {
-											isDisableBuildCollision = true;
-										}
-									}
-								}
-								if (isDisableBuildCollision) {
-									if (!this.noBuildingCollision) {
-										this.noBuildingCollision = true;
-									}
-								}
-								else {
-									if (this.noBuildingCollision) {
-										this.noBuildingCollision = false;
-									}
-								}
-								break;
-
-				}
-				if (((((Enum<?>) _sw76).name().equals("DISABLE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_MELEE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_RANGED_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPECIAL_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPELLS")) || (((Enum<?>) _sw76).name().equals("ETHEREAL"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_ATTACK"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_CAST"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_ASSIST_ALLY"))) || ((((Enum<?>) _sw76).name().equals("MAGIC_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("MORPH_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("RESISTANT"))) || ((((Enum<?>) _sw76).name().equals("SLEEPING")) || (((Enum<?>) _sw76).name().equals("STUN"))) || ((((Enum<?>) _sw76).name().equals("SNARED"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_UNIT_COLLISION"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_BUILDING_COLLISION"))) || ((((Enum<?>) _sw76).name().equals("INVULNERABLE")))) {
-
-								boolean isInvuln = false;
-								for (final StateModBuff buff : this.stateModBuffs) {
-									if (buff.getBuffType() == StateModBuffType.INVULNERABLE) {
-										if (buff.getValue() != 0) {
-											isInvuln = true;
-										}
-									}
-								}
-								setInvulnerable(isInvuln);
-								this.stateNotifier.abilitiesChanged();
-								break;
-
-				}
-				if (((((Enum<?>) _sw76).name().equals("DISABLE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_MELEE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_RANGED_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPECIAL_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPELLS")) || (((Enum<?>) _sw76).name().equals("ETHEREAL"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_ATTACK"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_CAST"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_ASSIST_ALLY"))) || ((((Enum<?>) _sw76).name().equals("MAGIC_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("MORPH_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("RESISTANT"))) || ((((Enum<?>) _sw76).name().equals("SLEEPING")) || (((Enum<?>) _sw76).name().equals("STUN"))) || ((((Enum<?>) _sw76).name().equals("SNARED"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_UNIT_COLLISION"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_BUILDING_COLLISION"))) || ((((Enum<?>) _sw76).name().equals("INVULNERABLE"))) || ((((Enum<?>) _sw76).name().equals("DETECTOR")))) {
-
-								this.detectorLevels.clear();
-								for (final StateModBuff buff : this.stateModBuffs) {
-									if (buff.getBuffType() == StateModBuffType.DETECTOR) {
-										if (buff.getValue() != 0) {
-											this.detectorLevels.add((int) buff.getValue());
-										}
-									}
-								}
-								break;
-
-				}
-				if (((((Enum<?>) _sw76).name().equals("DISABLE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_MELEE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_RANGED_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPECIAL_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPELLS")) || (((Enum<?>) _sw76).name().equals("ETHEREAL"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_ATTACK"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_CAST"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_ASSIST_ALLY"))) || ((((Enum<?>) _sw76).name().equals("MAGIC_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("MORPH_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("RESISTANT"))) || ((((Enum<?>) _sw76).name().equals("SLEEPING")) || (((Enum<?>) _sw76).name().equals("STUN"))) || ((((Enum<?>) _sw76).name().equals("SNARED"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_UNIT_COLLISION"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_BUILDING_COLLISION"))) || ((((Enum<?>) _sw76).name().equals("INVULNERABLE"))) || ((((Enum<?>) _sw76).name().equals("DETECTOR"))) || ((((Enum<?>) _sw76).name().equals("INVISIBLE")) || (((Enum<?>) _sw76).name().equals("DETECTED")))) {
-
-								byte invisLevels = 0;
-								for (final StateModBuff buff : this.stateModBuffs) {
-									if (buff.getBuffType() == StateModBuffType.INVISIBLE) {
-										if (buff.getValue() != 0) {
-											invisLevels = (byte) (invisLevels | buff.getValue());
-										}
-									}
-								}
-								this.invisLevels = invisLevels;
-
-								long detections = 0;
-								for (final StateModBuff buff : this.stateModBuffs) {
-									if (buff.getBuffType() == StateModBuffType.DETECTED) {
-										if (buff.getValue() != 0) {
-											if ((((byte) buff.getValue()) & this.invisLevels) == this.invisLevels) {
-												detections = (detections | (buff.getValue() >> 8));
-											}
-										}
-									}
-								}
-								this.detections = detections;
-								break;
-
-				}
-				if (((((Enum<?>) _sw76).name().equals("DISABLE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_MELEE_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_RANGED_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPECIAL_ATTACK")) || (((Enum<?>) _sw76).name().equals("DISABLE_SPELLS")) || (((Enum<?>) _sw76).name().equals("ETHEREAL"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_ATTACK"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_AUTO_CAST"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_ASSIST_ALLY"))) || ((((Enum<?>) _sw76).name().equals("MAGIC_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("MORPH_IMMUNE"))) || ((((Enum<?>) _sw76).name().equals("RESISTANT"))) || ((((Enum<?>) _sw76).name().equals("SLEEPING")) || (((Enum<?>) _sw76).name().equals("STUN"))) || ((((Enum<?>) _sw76).name().equals("SNARED"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_UNIT_COLLISION"))) || ((((Enum<?>) _sw76).name().equals("DISABLE_BUILDING_COLLISION"))) || ((((Enum<?>) _sw76).name().equals("INVULNERABLE"))) || ((((Enum<?>) _sw76).name().equals("DETECTOR"))) || ((((Enum<?>) _sw76).name().equals("INVISIBLE")) || (((Enum<?>) _sw76).name().equals("DETECTED"))) || !_swMatched76) {
-
-								break;
-
-				}
-			} while (false);
-		}
-	}
+new CUnitMethodsPart3(this).run(game, type);
+}
 
 	public void computeDerivedFields(final NonStackingStatBuffType type) {
-		Map<String, List<NonStackingStatBuff>> buffKeyMap;
-				{
-			final Object _sw1 = type;
-			final boolean _swMatched1 = ((((Enum<?>) _sw1).name().equals("DEF")) || (((Enum<?>) _sw1).name().equals("DEFPCT"))) || ((((Enum<?>) _sw1).name().equals("HPGEN")) || (((Enum<?>) _sw1).name().equals("HPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXHPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MPGEN")) || (((Enum<?>) _sw1).name().equals("MPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXMPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MVSPDPCT")) || (((Enum<?>) _sw1).name().equals("MVSPD"))) || ((((Enum<?>) _sw1).name().equals("MELEEATK")) || (((Enum<?>) _sw1).name().equals("MELEEATKPCT"))) || ((((Enum<?>) _sw1).name().equals("RNGDATK")) || (((Enum<?>) _sw1).name().equals("RNGDATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ALLATK")) || (((Enum<?>) _sw1).name().equals("ALLATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ATKSPD"))) || ((((Enum<?>) _sw1).name().equals("HPSTEAL"))) || ((((Enum<?>) _sw1).name().equals("THORNS"))) || ((((Enum<?>) _sw1).name().equals("THORNSPCT"))) || ((((Enum<?>) _sw1).name().equals("MAXHPPCT")) || (((Enum<?>) _sw1).name().equals("MAXHP"))) || ((((Enum<?>) _sw1).name().equals("MAXMPPCT")) || (((Enum<?>) _sw1).name().equals("MAXMP")));
-			do {
-				if (((((Enum<?>) _sw1).name().equals("DEF")) || (((Enum<?>) _sw1).name().equals("DEFPCT")))) {
-
-								this.currentDefenseDisplay = this.unitType.getDefense() + this.agilityDefensePermanentBonus
-										+ this.permanentDefenseBonus;
-
-								float totalNSDefBuff = 0;
-								buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.DEF);
-								for (final String key : buffKeyMap.keySet()) {
-									Float buffForKey = null;
-									for (final NonStackingStatBuff buff : buffKeyMap.get(key)) {
-										if (buffForKey == null) {
-											buffForKey = buff.getValue();
-										}
-										else {
-											if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
-												buffForKey += buff.getValue();
-											}
-											else {
-												buffForKey = Math.max(buffForKey, buff.getValue());
-											}
-										}
-									}
-									if (buffForKey == null) {
-										continue;
-									}
-									totalNSDefBuff += buffForKey;
-								}
-								buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.DEFPCT);
-								for (final String key : buffKeyMap.keySet()) {
-									Float buffForKey = null;
-									for (final NonStackingStatBuff buff : buffKeyMap.get(key)) {
-										if (buffForKey == null) {
-											buffForKey = buff.getValue();
-										}
-										else {
-											if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
-												buffForKey += buff.getValue();
-											}
-											else {
-												buffForKey = Math.max(buffForKey, buff.getValue());
-											}
-										}
-									}
-									if (buffForKey == null) {
-										continue;
-									}
-									totalNSDefBuff += buffForKey * this.currentDefenseDisplay;
-								}
-
-								this.totalTemporaryDefenseBonus = this.temporaryDefenseBonus + this.agilityDefenseTemporaryBonus
-										+ totalNSDefBuff;
-								this.currentDefense = this.currentDefenseDisplay + this.totalTemporaryDefenseBonus;
-								break;
-
-				}
-				if (((((Enum<?>) _sw1).name().equals("DEF")) || (((Enum<?>) _sw1).name().equals("DEFPCT"))) || ((((Enum<?>) _sw1).name().equals("HPGEN")) || (((Enum<?>) _sw1).name().equals("HPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXHPGENPCT")))) {
-
-								float totalNSHPGenBuff = 0;
-								buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.HPGEN);
-								for (final String key : buffKeyMap.keySet()) {
-									Float buffForKey = null;
-									for (final NonStackingStatBuff buff : buffKeyMap.get(key)) {
-										if (buffForKey == null) {
-											buffForKey = buff.getValue();
-										}
-										else {
-											if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
-												buffForKey += buff.getValue();
-											}
-											else {
-												buffForKey = Math.max(buffForKey, buff.getValue());
-											}
-										}
-									}
-									if (buffForKey == null) {
-										continue;
-									}
-									totalNSHPGenBuff += buffForKey;
-								}
-								buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.HPGENPCT);
-								for (final String key : buffKeyMap.keySet()) {
-									Float buffForKey = null;
-									for (final NonStackingStatBuff buff : buffKeyMap.get(key)) {
-										if (buffForKey == null) {
-											buffForKey = buff.getValue();
-										}
-										else {
-											if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
-												buffForKey += buff.getValue();
-											}
-											else {
-												buffForKey = Math.max(buffForKey, buff.getValue());
-											}
-										}
-									}
-									if (buffForKey == null) {
-										continue;
-									}
-									totalNSHPGenBuff += buffForKey * (this.lifeRegen + this.lifeRegenBonus + this.lifeRegenStrengthBonus);
-								}
-								buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.MAXHPGENPCT);
-								for (final String key : buffKeyMap.keySet()) {
-									Float buffForKey = null;
-									for (final NonStackingStatBuff buff : buffKeyMap.get(key)) {
-										if (buffForKey == null) {
-											buffForKey = buff.getValue();
-										}
-										else {
-											if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
-												buffForKey += buff.getValue();
-											}
-											else {
-												buffForKey = Math.max(buffForKey, buff.getValue());
-											}
-										}
-									}
-									if (buffForKey == null) {
-										continue;
-									}
-									totalNSHPGenBuff += buffForKey * this.maximumLife;
-								}
-								this.currentLifeRegenPerTick = (this.lifeRegen + this.lifeRegenBonus + this.lifeRegenStrengthBonus
-										+ totalNSHPGenBuff) * WarsmashConstants.SIMULATION_STEP_TIME;
-								break;
-
-				}
-				if (((((Enum<?>) _sw1).name().equals("DEF")) || (((Enum<?>) _sw1).name().equals("DEFPCT"))) || ((((Enum<?>) _sw1).name().equals("HPGEN")) || (((Enum<?>) _sw1).name().equals("HPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXHPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MPGEN")) || (((Enum<?>) _sw1).name().equals("MPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXMPGENPCT")))) {
-
-								float totalNSMPGenBuff = 0;
-								buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.MPGEN);
-								for (final String key : buffKeyMap.keySet()) {
-									Float buffForKey = null;
-									for (final NonStackingStatBuff buff : buffKeyMap.get(key)) {
-										if (buffForKey == null) {
-											buffForKey = buff.getValue();
-										}
-										else {
-											if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
-												buffForKey += buff.getValue();
-											}
-											else {
-												buffForKey = Math.max(buffForKey, buff.getValue());
-											}
-										}
-									}
-									if (buffForKey == null) {
-										continue;
-									}
-									totalNSMPGenBuff += buffForKey;
-								}
-								buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.MPGENPCT);
-								for (final String key : buffKeyMap.keySet()) {
-									Float buffForKey = null;
-									for (final NonStackingStatBuff buff : buffKeyMap.get(key)) {
-										if (buffForKey == null) {
-											buffForKey = buff.getValue();
-										}
-										else {
-											if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
-												buffForKey += buff.getValue();
-											}
-											else {
-												buffForKey = Math.max(buffForKey, buff.getValue());
-											}
-										}
-									}
-									if (buffForKey == null) {
-										continue;
-									}
-									totalNSMPGenBuff += buffForKey
-											* (this.manaRegen + this.manaRegenBonus + this.manaRegenIntelligenceBonus);
-								}
-								buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.MAXMPGENPCT);
-								for (final String key : buffKeyMap.keySet()) {
-									Float buffForKey = null;
-									for (final NonStackingStatBuff buff : buffKeyMap.get(key)) {
-										if (buffForKey == null) {
-											buffForKey = buff.getValue();
-										}
-										else {
-											if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
-												buffForKey += buff.getValue();
-											}
-											else {
-												buffForKey = Math.max(buffForKey, buff.getValue());
-											}
-										}
-									}
-									if (buffForKey == null) {
-										continue;
-									}
-									totalNSMPGenBuff += buffForKey * this.maximumMana;
-								}
-								this.currentManaRegenPerTick = (this.manaRegen + this.manaRegenBonus + this.manaRegenIntelligenceBonus
-										+ totalNSMPGenBuff) * WarsmashConstants.SIMULATION_STEP_TIME;
-								break;
-
-				}
-				if (((((Enum<?>) _sw1).name().equals("DEF")) || (((Enum<?>) _sw1).name().equals("DEFPCT"))) || ((((Enum<?>) _sw1).name().equals("HPGEN")) || (((Enum<?>) _sw1).name().equals("HPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXHPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MPGEN")) || (((Enum<?>) _sw1).name().equals("MPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXMPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MVSPDPCT")) || (((Enum<?>) _sw1).name().equals("MVSPD")))) {
-
-								float totalNSMvSpdBuff = 0;
-								buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.MVSPD);
-								for (final String key : buffKeyMap.keySet()) {
-									Float buffForKey = null;
-									for (final NonStackingStatBuff buff : buffKeyMap.get(key)) {
-										if (buffForKey == null) {
-											buffForKey = buff.getValue();
-										}
-										else {
-											if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
-												buffForKey += buff.getValue();
-											}
-											else {
-												buffForKey = Math.max(buffForKey, buff.getValue());
-											}
-										}
-									}
-									if (buffForKey == null) {
-										continue;
-									}
-									totalNSMvSpdBuff += buffForKey;
-								}
-								buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.MVSPDPCT);
-								for (final String key : buffKeyMap.keySet()) {
-									Float buffForKey = null;
-									for (final NonStackingStatBuff buff : buffKeyMap.get(key)) {
-										if (buffForKey == null) {
-											buffForKey = buff.getValue();
-										}
-										else {
-											if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
-												buffForKey += buff.getValue();
-											}
-											else {
-												buffForKey = Math.max(buffForKey, buff.getValue());
-											}
-										}
-									}
-									if (buffForKey == null) {
-										continue;
-									}
-									totalNSMvSpdBuff += buffForKey * this.speed;
-								}
-								this.speedBonus = Math.round(totalNSMvSpdBuff);
-								break;
-
-				}
-				if (((((Enum<?>) _sw1).name().equals("DEF")) || (((Enum<?>) _sw1).name().equals("DEFPCT"))) || ((((Enum<?>) _sw1).name().equals("HPGEN")) || (((Enum<?>) _sw1).name().equals("HPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXHPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MPGEN")) || (((Enum<?>) _sw1).name().equals("MPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXMPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MVSPDPCT")) || (((Enum<?>) _sw1).name().equals("MVSPD"))) || ((((Enum<?>) _sw1).name().equals("MELEEATK")) || (((Enum<?>) _sw1).name().equals("MELEEATKPCT")))) {
-
-								for (final CUnitAttack attack : getUnitSpecificAttacks()) {
-									if ((attack.getWeaponType() != null) && (attack.getWeaponType() == CWeaponType.NORMAL)) {
-										attack.setNonStackingFlatBuffs(this.nonStackingBuffs.get(NonStackingStatBuffType.MELEEATK));
-										attack.setNonStackingPctBuffs(this.nonStackingBuffs.get(NonStackingStatBuffType.MELEEATKPCT));
-										attack.computeDerivedFields();
-									}
-								}
-								notifyAttacksChanged();
-								break;
-
-				}
-				if (((((Enum<?>) _sw1).name().equals("DEF")) || (((Enum<?>) _sw1).name().equals("DEFPCT"))) || ((((Enum<?>) _sw1).name().equals("HPGEN")) || (((Enum<?>) _sw1).name().equals("HPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXHPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MPGEN")) || (((Enum<?>) _sw1).name().equals("MPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXMPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MVSPDPCT")) || (((Enum<?>) _sw1).name().equals("MVSPD"))) || ((((Enum<?>) _sw1).name().equals("MELEEATK")) || (((Enum<?>) _sw1).name().equals("MELEEATKPCT"))) || ((((Enum<?>) _sw1).name().equals("RNGDATK")) || (((Enum<?>) _sw1).name().equals("RNGDATKPCT")))) {
-
-								for (final CUnitAttack attack : getUnitSpecificAttacks()) {
-									if ((attack.getWeaponType() != null) && (attack.getWeaponType() != CWeaponType.NORMAL)) {
-										attack.setNonStackingFlatBuffs(this.nonStackingBuffs.get(NonStackingStatBuffType.RNGDATK));
-										attack.setNonStackingPctBuffs(this.nonStackingBuffs.get(NonStackingStatBuffType.RNGDATKPCT));
-										attack.computeDerivedFields();
-									}
-								}
-								notifyAttacksChanged();
-								break;
-
-				}
-				if (((((Enum<?>) _sw1).name().equals("DEF")) || (((Enum<?>) _sw1).name().equals("DEFPCT"))) || ((((Enum<?>) _sw1).name().equals("HPGEN")) || (((Enum<?>) _sw1).name().equals("HPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXHPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MPGEN")) || (((Enum<?>) _sw1).name().equals("MPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXMPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MVSPDPCT")) || (((Enum<?>) _sw1).name().equals("MVSPD"))) || ((((Enum<?>) _sw1).name().equals("MELEEATK")) || (((Enum<?>) _sw1).name().equals("MELEEATKPCT"))) || ((((Enum<?>) _sw1).name().equals("RNGDATK")) || (((Enum<?>) _sw1).name().equals("RNGDATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ALLATK")) || (((Enum<?>) _sw1).name().equals("ALLATKPCT")))) {
-
-								for (final CUnitAttack attack : getUnitSpecificAttacks()) {
-									if ((attack.getWeaponType() != null) && (attack.getWeaponType() == CWeaponType.NORMAL)) {
-										attack.setNonStackingFlatBuffs(this.nonStackingBuffs.get(NonStackingStatBuffType.MELEEATK));
-										attack.setNonStackingPctBuffs(this.nonStackingBuffs.get(NonStackingStatBuffType.MELEEATKPCT));
-										attack.computeDerivedFields();
-									}
-								}
-								for (final CUnitAttack attack : getUnitSpecificAttacks()) {
-									if ((attack.getWeaponType() != null) && (attack.getWeaponType() != CWeaponType.NORMAL)) {
-										attack.setNonStackingFlatBuffs(this.nonStackingBuffs.get(NonStackingStatBuffType.RNGDATK));
-										attack.setNonStackingPctBuffs(this.nonStackingBuffs.get(NonStackingStatBuffType.RNGDATKPCT));
-										attack.computeDerivedFields();
-									}
-								}
-								notifyAttacksChanged();
-								break;
-
-				}
-				if (((((Enum<?>) _sw1).name().equals("DEF")) || (((Enum<?>) _sw1).name().equals("DEFPCT"))) || ((((Enum<?>) _sw1).name().equals("HPGEN")) || (((Enum<?>) _sw1).name().equals("HPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXHPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MPGEN")) || (((Enum<?>) _sw1).name().equals("MPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXMPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MVSPDPCT")) || (((Enum<?>) _sw1).name().equals("MVSPD"))) || ((((Enum<?>) _sw1).name().equals("MELEEATK")) || (((Enum<?>) _sw1).name().equals("MELEEATKPCT"))) || ((((Enum<?>) _sw1).name().equals("RNGDATK")) || (((Enum<?>) _sw1).name().equals("RNGDATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ALLATK")) || (((Enum<?>) _sw1).name().equals("ALLATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ATKSPD")))) {
-
-								float totalNSAtkSpdBuff = 0;
-								buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.ATKSPD);
-								for (final String key : buffKeyMap.keySet()) {
-									Float buffForKey = null;
-									for (final NonStackingStatBuff buff : buffKeyMap.get(key)) {
-										if (buffForKey == null) {
-											buffForKey = buff.getValue();
-										}
-										else {
-											if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
-												buffForKey += buff.getValue();
-											}
-											else {
-												buffForKey = Math.max(buffForKey, buff.getValue());
-											}
-										}
-									}
-									if (buffForKey == null) {
-										continue;
-									}
-									totalNSAtkSpdBuff += buffForKey;
-								}
-								for (final CUnitAttack attack : getUnitSpecificAttacks()) {
-									attack.setAttackSpeedModifier(totalNSAtkSpdBuff);
-								}
-								notifyAttacksChanged();
-								break;
-
-				}
-				if (((((Enum<?>) _sw1).name().equals("DEF")) || (((Enum<?>) _sw1).name().equals("DEFPCT"))) || ((((Enum<?>) _sw1).name().equals("HPGEN")) || (((Enum<?>) _sw1).name().equals("HPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXHPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MPGEN")) || (((Enum<?>) _sw1).name().equals("MPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXMPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MVSPDPCT")) || (((Enum<?>) _sw1).name().equals("MVSPD"))) || ((((Enum<?>) _sw1).name().equals("MELEEATK")) || (((Enum<?>) _sw1).name().equals("MELEEATKPCT"))) || ((((Enum<?>) _sw1).name().equals("RNGDATK")) || (((Enum<?>) _sw1).name().equals("RNGDATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ALLATK")) || (((Enum<?>) _sw1).name().equals("ALLATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ATKSPD"))) || ((((Enum<?>) _sw1).name().equals("HPSTEAL")))) {
-
-								float totalNSVampBuff = 0;
-								buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.HPSTEAL);
-								for (final String key : buffKeyMap.keySet()) {
-									Float buffForKey = null;
-									for (final NonStackingStatBuff buff : buffKeyMap.get(key)) {
-										if (buffForKey == null) {
-											buffForKey = buff.getValue();
-										}
-										else {
-											if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
-												buffForKey += buff.getValue();
-											}
-											else {
-												buffForKey = Math.max(buffForKey, buff.getValue());
-											}
-										}
-									}
-									if (buffForKey == null) {
-										continue;
-									}
-									totalNSVampBuff += buffForKey;
-								}
-								if (this.lifestealListener != null) {
-									this.lifestealListener.setAmount(totalNSVampBuff);
-								}
-								else {
-									this.lifestealListener = new CUnitDefaultLifestealListener(totalNSVampBuff);
-									addPostDamageListener(this.lifestealListener);
-								}
-								break;
-
-				}
-				if (((((Enum<?>) _sw1).name().equals("DEF")) || (((Enum<?>) _sw1).name().equals("DEFPCT"))) || ((((Enum<?>) _sw1).name().equals("HPGEN")) || (((Enum<?>) _sw1).name().equals("HPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXHPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MPGEN")) || (((Enum<?>) _sw1).name().equals("MPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXMPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MVSPDPCT")) || (((Enum<?>) _sw1).name().equals("MVSPD"))) || ((((Enum<?>) _sw1).name().equals("MELEEATK")) || (((Enum<?>) _sw1).name().equals("MELEEATKPCT"))) || ((((Enum<?>) _sw1).name().equals("RNGDATK")) || (((Enum<?>) _sw1).name().equals("RNGDATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ALLATK")) || (((Enum<?>) _sw1).name().equals("ALLATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ATKSPD"))) || ((((Enum<?>) _sw1).name().equals("HPSTEAL"))) || ((((Enum<?>) _sw1).name().equals("THORNS")))) {
-
-								float totalNSThornsBuff = 0;
-								buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.THORNS);
-								for (final String key : buffKeyMap.keySet()) {
-									Float buffForKey = null;
-									for (final NonStackingStatBuff buff : buffKeyMap.get(key)) {
-										if (buffForKey == null) {
-											buffForKey = buff.getValue();
-										}
-										else {
-											if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
-												buffForKey += buff.getValue();
-											}
-											else {
-												buffForKey = Math.max(buffForKey, buff.getValue());
-											}
-										}
-									}
-									if (buffForKey == null) {
-										continue;
-									}
-									totalNSThornsBuff += buffForKey;
-								}
-								if (this.flatThornsListener != null) {
-									this.flatThornsListener.setAmount(totalNSThornsBuff);
-								}
-								else {
-									this.flatThornsListener = new CUnitDefaultThornsListener(false, totalNSThornsBuff);
-									addDamageTakenListener(this.flatThornsListener);
-								}
-								break;
-
-				}
-				if (((((Enum<?>) _sw1).name().equals("DEF")) || (((Enum<?>) _sw1).name().equals("DEFPCT"))) || ((((Enum<?>) _sw1).name().equals("HPGEN")) || (((Enum<?>) _sw1).name().equals("HPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXHPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MPGEN")) || (((Enum<?>) _sw1).name().equals("MPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXMPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MVSPDPCT")) || (((Enum<?>) _sw1).name().equals("MVSPD"))) || ((((Enum<?>) _sw1).name().equals("MELEEATK")) || (((Enum<?>) _sw1).name().equals("MELEEATKPCT"))) || ((((Enum<?>) _sw1).name().equals("RNGDATK")) || (((Enum<?>) _sw1).name().equals("RNGDATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ALLATK")) || (((Enum<?>) _sw1).name().equals("ALLATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ATKSPD"))) || ((((Enum<?>) _sw1).name().equals("HPSTEAL"))) || ((((Enum<?>) _sw1).name().equals("THORNS"))) || ((((Enum<?>) _sw1).name().equals("THORNSPCT")))) {
-
-								float totalNSThornsPctBuff = 0;
-								buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.THORNSPCT);
-								for (final String key : buffKeyMap.keySet()) {
-									Float buffForKey = null;
-									for (final NonStackingStatBuff buff : buffKeyMap.get(key)) {
-										if (buffForKey == null) {
-											buffForKey = buff.getValue();
-										}
-										else {
-											if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
-												buffForKey += buff.getValue();
-											}
-											else {
-												buffForKey = Math.max(buffForKey, buff.getValue());
-											}
-										}
-									}
-									if (buffForKey == null) {
-										continue;
-									}
-									totalNSThornsPctBuff += buffForKey;
-								}
-								if (this.percentThornsListener != null) {
-									this.percentThornsListener.setAmount(totalNSThornsPctBuff);
-								}
-								else {
-									this.percentThornsListener = new CUnitDefaultThornsListener(true, totalNSThornsPctBuff);
-									addDamageTakenListener(this.percentThornsListener);
-								}
-								break;
-
-				}
-				if (((((Enum<?>) _sw1).name().equals("DEF")) || (((Enum<?>) _sw1).name().equals("DEFPCT"))) || ((((Enum<?>) _sw1).name().equals("HPGEN")) || (((Enum<?>) _sw1).name().equals("HPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXHPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MPGEN")) || (((Enum<?>) _sw1).name().equals("MPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXMPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MVSPDPCT")) || (((Enum<?>) _sw1).name().equals("MVSPD"))) || ((((Enum<?>) _sw1).name().equals("MELEEATK")) || (((Enum<?>) _sw1).name().equals("MELEEATKPCT"))) || ((((Enum<?>) _sw1).name().equals("RNGDATK")) || (((Enum<?>) _sw1).name().equals("RNGDATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ALLATK")) || (((Enum<?>) _sw1).name().equals("ALLATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ATKSPD"))) || ((((Enum<?>) _sw1).name().equals("HPSTEAL"))) || ((((Enum<?>) _sw1).name().equals("THORNS"))) || ((((Enum<?>) _sw1).name().equals("THORNSPCT"))) || ((((Enum<?>) _sw1).name().equals("MAXHPPCT")) || (((Enum<?>) _sw1).name().equals("MAXHP")))) {
-
-								float totalNSMaxHPBuff = 0;
-								buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.MAXHP);
-								for (final String key : buffKeyMap.keySet()) {
-									Float buffForKey = null;
-									for (final NonStackingStatBuff buff : buffKeyMap.get(key)) {
-										if (buffForKey == null) {
-											buffForKey = buff.getValue();
-										}
-										else {
-											if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
-												buffForKey += buff.getValue();
-											}
-											else {
-												buffForKey = Math.max(buffForKey, buff.getValue());
-											}
-										}
-									}
-									if (buffForKey == null) {
-										continue;
-									}
-									totalNSMaxHPBuff += buffForKey;
-								}
-								buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.MAXHPPCT);
-								for (final String key : buffKeyMap.keySet()) {
-									Float buffForKey = null;
-									for (final NonStackingStatBuff buff : buffKeyMap.get(key)) {
-										if (buffForKey == null) {
-											buffForKey = buff.getValue();
-										}
-										else {
-											if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
-												buffForKey += buff.getValue();
-											}
-											else {
-												buffForKey = Math.max(buffForKey, buff.getValue());
-											}
-										}
-									}
-									if (buffForKey == null) {
-										continue;
-									}
-									totalNSMaxHPBuff += buffForKey * this.baseMaximumLife;
-								}
-								final int newMaxLife = this.baseMaximumLife + Math.round(totalNSMaxHPBuff);
-								if (newMaxLife > this.maximumLife) {
-									this.life += newMaxLife - this.maximumLife;
-									this.maximumLife = newMaxLife;
-								}
-								else {
-									this.maximumLife = newMaxLife;
-									this.life = Math.min(this.life, this.maximumLife);
-								}
-								break;
-
-				}
-				if (((((Enum<?>) _sw1).name().equals("DEF")) || (((Enum<?>) _sw1).name().equals("DEFPCT"))) || ((((Enum<?>) _sw1).name().equals("HPGEN")) || (((Enum<?>) _sw1).name().equals("HPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXHPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MPGEN")) || (((Enum<?>) _sw1).name().equals("MPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXMPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MVSPDPCT")) || (((Enum<?>) _sw1).name().equals("MVSPD"))) || ((((Enum<?>) _sw1).name().equals("MELEEATK")) || (((Enum<?>) _sw1).name().equals("MELEEATKPCT"))) || ((((Enum<?>) _sw1).name().equals("RNGDATK")) || (((Enum<?>) _sw1).name().equals("RNGDATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ALLATK")) || (((Enum<?>) _sw1).name().equals("ALLATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ATKSPD"))) || ((((Enum<?>) _sw1).name().equals("HPSTEAL"))) || ((((Enum<?>) _sw1).name().equals("THORNS"))) || ((((Enum<?>) _sw1).name().equals("THORNSPCT"))) || ((((Enum<?>) _sw1).name().equals("MAXHPPCT")) || (((Enum<?>) _sw1).name().equals("MAXHP"))) || ((((Enum<?>) _sw1).name().equals("MAXMPPCT")) || (((Enum<?>) _sw1).name().equals("MAXMP")))) {
-
-								float totalNSMaxMPBuff = 0;
-								buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.MAXMP);
-								for (final String key : buffKeyMap.keySet()) {
-									Float buffForKey = null;
-									for (final NonStackingStatBuff buff : buffKeyMap.get(key)) {
-										if (buffForKey == null) {
-											buffForKey = buff.getValue();
-										}
-										else {
-											if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
-												buffForKey += buff.getValue();
-											}
-											else {
-												buffForKey = Math.max(buffForKey, buff.getValue());
-											}
-										}
-									}
-									if (buffForKey == null) {
-										continue;
-									}
-									totalNSMaxMPBuff += buffForKey;
-								}
-								buffKeyMap = this.nonStackingBuffs.get(NonStackingStatBuffType.MAXMPPCT);
-								for (final String key : buffKeyMap.keySet()) {
-									Float buffForKey = null;
-									for (final NonStackingStatBuff buff : buffKeyMap.get(key)) {
-										if (buffForKey == null) {
-											buffForKey = buff.getValue();
-										}
-										else {
-											if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
-												buffForKey += buff.getValue();
-											}
-											else {
-												buffForKey = Math.max(buffForKey, buff.getValue());
-											}
-										}
-									}
-									if (buffForKey == null) {
-										continue;
-									}
-									totalNSMaxMPBuff += buffForKey * this.baseMaximumMana;
-								}
-								final int newMaxMana = this.baseMaximumMana + Math.round(totalNSMaxMPBuff);
-								if (newMaxMana > this.maximumMana) {
-									this.mana += newMaxMana - this.maximumMana;
-									this.maximumMana = newMaxMana;
-								}
-								else {
-									this.maximumMana = newMaxMana;
-									this.mana = Math.min(this.mana, this.maximumMana);
-								}
-								break;
-
-				}
-				if (((((Enum<?>) _sw1).name().equals("DEF")) || (((Enum<?>) _sw1).name().equals("DEFPCT"))) || ((((Enum<?>) _sw1).name().equals("HPGEN")) || (((Enum<?>) _sw1).name().equals("HPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXHPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MPGEN")) || (((Enum<?>) _sw1).name().equals("MPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXMPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MVSPDPCT")) || (((Enum<?>) _sw1).name().equals("MVSPD"))) || ((((Enum<?>) _sw1).name().equals("MELEEATK")) || (((Enum<?>) _sw1).name().equals("MELEEATKPCT"))) || ((((Enum<?>) _sw1).name().equals("RNGDATK")) || (((Enum<?>) _sw1).name().equals("RNGDATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ALLATK")) || (((Enum<?>) _sw1).name().equals("ALLATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ATKSPD"))) || ((((Enum<?>) _sw1).name().equals("HPSTEAL"))) || ((((Enum<?>) _sw1).name().equals("THORNS"))) || ((((Enum<?>) _sw1).name().equals("THORNSPCT"))) || ((((Enum<?>) _sw1).name().equals("MAXHPPCT")) || (((Enum<?>) _sw1).name().equals("MAXHP"))) || ((((Enum<?>) _sw1).name().equals("MAXMPPCT")) || (((Enum<?>) _sw1).name().equals("MAXMP"))) || !_swMatched1) {
-
-								break;
-
-				}
-			} while (false);
-		}
-	}
+new CUnitMethodsPart2(this).run(type);
+}
 
 	public NonStackingFx addNonStackingFx(final CSimulation game, final String stackingKey, final War3ID id,
 			final CEffectType target) {
-		List<NonStackingFx> existingArts = this.nonStackingFx.get(stackingKey);
-		final NonStackingFx newFx = new NonStackingFx(stackingKey, id);
-		if (existingArts == null) {
-			existingArts = new ArrayList<>();
-			this.nonStackingFx.put(stackingKey, existingArts);
-		}
-		if (existingArts.isEmpty()) {
-			final SimulationRenderComponent fx = game.createPersistentSpellEffectOnUnit(this, id, target);
-			newFx.setArt(fx);
-		}
-		else {
-			newFx.setArt(existingArts.iterator().next().getArt());
-		}
-		existingArts.add(newFx);
+		List<NonStackingFx> existingArts = this.nonStackingFx.get(stackingKey);final CUnitAddNonStackingFxPart2 _s45h = new CUnitAddNonStackingFxPart2(this, target, existingArts, stackingKey, id, game);
+_s45h.run();
+NonStackingFx newFx = _s45h.newFx;
 		return newFx;
 	}
 
@@ -1521,77 +480,32 @@ public class CUnit extends CWidget {
 	}
 
 	public void addNonStackingDisplayBuff(final CSimulation game, final String stackingKey, final CBuff buff) {
-		List<CBuff> existingBuffs = this.nonStackingDisplayBuffs.get(stackingKey);
-		if (existingBuffs == null) {
-			existingBuffs = new ArrayList<>();
-			this.nonStackingDisplayBuffs.put(stackingKey, existingBuffs);
-		}
-		if (existingBuffs.isEmpty()) {
-			this.add(game, buff);
-		}
-		else {
-			final CBuff currentBuff = this.getFirstAbilityOfType(buff.getClass());
-			if (currentBuff == null) {
-				existingBuffs.clear();
-				this.add(game, buff);
-			}
-			else {
-				if (buff.getLevel() >= currentBuff.getLevel()) {
-					this.remove(game, currentBuff);
-					this.add(game, buff);
-				}
-
-			}
-		}
-		existingBuffs.add(buff);
+		List<CBuff> existingBuffs = this.nonStackingDisplayBuffs.get(stackingKey);final CUnitAddNonStackingDisplayBuffPart1 _s45h = new CUnitAddNonStackingDisplayBuffPart1(this, buff, game, stackingKey, existingBuffs);
+_s45h.run();
+CBuff currentBuff = _s45h.currentBuff;
 	}
 
 	public void removeNonStackingDisplayBuff(final CSimulation game, final String stackingKey, final CBuff buff) {
 		final List<CBuff> existingBuffs = this.nonStackingDisplayBuffs.get(stackingKey);
 		if (existingBuffs != null) {
-			existingBuffs.remove(buff);
-			CBuff currentBuff = this.getFirstAbilityOfType(buff.getClass());
+			existingBuffs.remove(buff);final CUnitRemoveNonStackingDisplayBuffPart2 _s45h = new CUnitRemoveNonStackingDisplayBuffPart2(this, buff);
+_s45h.run();
+CBuff currentBuff = _s45h.currentBuff;
+
 			if (currentBuff == buff) {
 				this.remove(game, currentBuff);
 				if (!existingBuffs.isEmpty()) {
-					currentBuff = null;
-					for (final CBuff iterBuff : existingBuffs) {
-						if ((currentBuff == null) || (currentBuff.getLevel() < iterBuff.getLevel())) {
-							currentBuff = iterBuff;
-						}
-					}
-					this.add(game, currentBuff);
+					currentBuff = null;new CUnitRemoveNonStackingDisplayBuffPart1(this, currentBuff, existingBuffs, game).run();
 				}
 			}
 		}
 	}
 
-	private void initializeNonStackingBuffs() {
-		this.nonStackingBuffs.put(NonStackingStatBuffType.ATKSPD, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.DEF, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.DEFPCT, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.HPGEN, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.HPGENPCT, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.MAXHPGENPCT, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.HPSTEAL, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.MELEEATK, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.MELEEATKPCT, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.MPGEN, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.MPGENPCT, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.MAXMPGENPCT, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.MVSPDPCT, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.MVSPD, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.RNGDATK, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.RNGDATKPCT, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.THORNS, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.THORNSPCT, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.MAXHP, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.MAXHPPCT, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.MAXMP, new HashMap<>(1));
-		this.nonStackingBuffs.put(NonStackingStatBuffType.MAXMPPCT, new HashMap<>(1));
+	 void initializeNonStackingBuffs() {
+		this.nonStackingBuffs.put(NonStackingStatBuffType.ATKSPD, new HashMap<>(1));new CUnitInitializeNonStackingBuffsPart1(this).run();
 	}
 
-	private void initializeListenerLists() {
+	 void initializeListenerLists() {
 		for (final CUnitAttackPreDamageListenerPriority priority : CUnitAttackPreDamageListenerPriority.values()) {
 			this.preDamageListeners.put(priority, new ArrayList<>());
 		}
@@ -1600,57 +514,28 @@ public class CUnit extends CWidget {
 		}
 	}
 
-	private void computeAllDerivedFields() {
-		this.baseLifeRegenPerTick = this.lifeRegen * WarsmashConstants.SIMULATION_STEP_TIME;
-		computeDerivedFields(NonStackingStatBuffType.DEF);
-		computeDerivedFields(NonStackingStatBuffType.HPGEN);
-		computeDerivedFields(NonStackingStatBuffType.MPGEN);
-		if (getUnitSpecificAttacks() != null) {
-			computeDerivedFields(NonStackingStatBuffType.ALLATK);
-			computeDerivedFields(NonStackingStatBuffType.ATKSPD);
-		}
-		computeDerivedFields(NonStackingStatBuffType.HPSTEAL);
-		computeDerivedFields(NonStackingStatBuffType.MVSPD);
-		computeDerivedFields(NonStackingStatBuffType.THORNS);
-		computeDerivedFields(NonStackingStatBuffType.THORNSPCT);
-		computeDerivedFields(NonStackingStatBuffType.MAXHP);
-		computeDerivedFields(NonStackingStatBuffType.MAXMP);
+	 void computeAllDerivedFields() {
+		this.baseLifeRegenPerTick = this.lifeRegen * WarsmashConstants.SIMULATION_STEP_TIME;new CUnitComputeAllDerivedFieldsPart1(this).run();
 	}
 
-	private void computeAllUnitStates(final CSimulation game) {
-		computeUnitState(game, StateModBuffType.DETECTOR);
-		computeUnitState(game, StateModBuffType.INVISIBLE);
-		computeUnitState(game, StateModBuffType.INVULNERABLE);
-		computeUnitState(game, StateModBuffType.ETHEREAL);
-		computeUnitState(game, StateModBuffType.DISABLE_AUTO_ATTACK);
-		computeUnitState(game, StateModBuffType.DISABLE_AUTO_CAST);
-		computeUnitState(game, StateModBuffType.DISABLE_ASSIST_ALLY);
-		computeUnitState(game, StateModBuffType.DISABLE_UNIT_COLLISION);
-		computeUnitState(game, StateModBuffType.DISABLE_BUILDING_COLLISION);
-		computeUnitState(game, StateModBuffType.MAGIC_IMMUNE);
-		computeUnitState(game, StateModBuffType.MORPH_IMMUNE);
-		computeUnitState(game, StateModBuffType.RESISTANT);
-		computeUnitState(game, StateModBuffType.SNARED);
+	 void computeAllUnitStates(final CSimulation game) {
+		computeUnitState(game, StateModBuffType.DETECTOR);new CUnitComputeAllUnitStatesPart1(this, game).run();
 	}
 
 	public void setManaRegenIntelligenceBonus(final float manaRegenIntelligenceBonus) {
-		this.manaRegenIntelligenceBonus = manaRegenIntelligenceBonus;
-		computeDerivedFields(NonStackingStatBuffType.MPGEN);
+		this.manaRegenIntelligenceBonus = manaRegenIntelligenceBonus;new CUnitSetManaRegenIntelligenceBonusPart1(this).run();
 	}
 
 	public void setLifeRegenBonus(final float lifeRegenBonus) {
-		this.lifeRegenBonus = lifeRegenBonus;
-		computeDerivedFields(NonStackingStatBuffType.HPGEN);
+		this.lifeRegenBonus = lifeRegenBonus;new CUnitSetLifeRegenBonusPart1(this).run();
 	}
 
 	public void setManaRegenBonus(final float manaRegenBonus) {
-		this.manaRegenBonus = manaRegenBonus;
-		computeDerivedFields(NonStackingStatBuffType.MPGEN);
+		this.manaRegenBonus = manaRegenBonus;new CUnitSetManaRegenBonusPart1(this).run();
 	}
 
 	public void setManaRegen(final float manaRegen) {
-		this.manaRegen = manaRegen;
-		computeDerivedFields(NonStackingStatBuffType.MPGEN);
+		this.manaRegen = manaRegen;new CUnitSetManaRegenPart1(this).run();
 	}
 
 	public float getManaRegenBonus() {
@@ -1662,18 +547,15 @@ public class CUnit extends CWidget {
 	}
 
 	public void setAgilityDefensePermanentBonus(final int agilityDefensePermanentBonus) {
-		this.agilityDefensePermanentBonus = agilityDefensePermanentBonus;
-		computeDerivedFields(NonStackingStatBuffType.DEF);
+		this.agilityDefensePermanentBonus = agilityDefensePermanentBonus;new CUnitSetAgilityDefensePermanentBonusPart1(this).run();
 	}
 
 	public void setAgilityDefenseTemporaryBonus(final float agilityDefenseTemporaryBonus) {
-		this.agilityDefenseTemporaryBonus = agilityDefenseTemporaryBonus;
-		computeDerivedFields(NonStackingStatBuffType.DEF);
+		this.agilityDefenseTemporaryBonus = agilityDefenseTemporaryBonus;new CUnitSetAgilityDefenseTemporaryBonusPart1(this).run();
 	}
 
 	public void setPermanentDefenseBonus(final int permanentDefenseBonus) {
-		this.permanentDefenseBonus = permanentDefenseBonus;
-		computeDerivedFields(NonStackingStatBuffType.DEF);
+		this.permanentDefenseBonus = permanentDefenseBonus;new CUnitSetPermanentDefenseBonusPart1(this).run();
 	}
 
 	public int getPermanentDefenseBonus() {
@@ -1681,8 +563,7 @@ public class CUnit extends CWidget {
 	}
 
 	public void setTemporaryDefenseBonus(final float temporaryDefenseBonus) {
-		this.temporaryDefenseBonus = temporaryDefenseBonus;
-		computeDerivedFields(NonStackingStatBuffType.DEF);
+		this.temporaryDefenseBonus = temporaryDefenseBonus;new CUnitSetTemporaryDefenseBonusPart1(this).run();
 	}
 
 	public float getTemporaryDefenseBonus() {
@@ -1698,8 +579,7 @@ public class CUnit extends CWidget {
 	}
 
 	public void setUnitAnimationListener(final CUnitAnimationListener unitAnimationListener) {
-		this.unitAnimationListener = unitAnimationListener;
-		this.unitAnimationListener.playAnimation(true, PrimaryTag.STAND, SequenceUtils.EMPTY, 1.0f, true);
+		this.unitAnimationListener = unitAnimationListener;new CUnitSetUnitAnimationListenerPart1(this).run();
 	}
 
 	public CUnitAnimationListener getUnitAnimationListener() {
@@ -1707,32 +587,15 @@ public class CUnit extends CWidget {
 	}
 
 	public void registerOnTickEvent(final Trigger trigger) {
-		this.onTickTriggers.add(trigger);
-		this.stateNotifier.abilitiesChanged();
+		this.onTickTriggers.add(trigger);new CUnitRegisterOnTickEventPart1(this).run();
 	}
 
 	public void unregisterOnTickEvent(final Trigger trigger) {
-		this.onTickTriggers.remove(trigger);
-		this.stateNotifier.abilitiesChanged();
+		this.onTickTriggers.remove(trigger);new CUnitUnregisterOnTickEventPart1(this).run();
 	}
 
 	public void add(final CSimulation simulation, final CAbility ability) {
-		this.abilities.add(ability);
-		ability.onAddDisabled(simulation, this);
-		simulation.onAbilityAddedToUnit(this, ability);
-		if (!ability.isRequirementsMet(simulation, this)) {
-			ability.setDisabled(true, CAbilityDisableType.REQUIREMENTS);
-		}
-		if (simulation.getPlayer(this.playerIndex).isAbilityDisabled(ability.getAlias())) {
-			ability.setDisabled(true, CAbilityDisableType.PLAYER);
-		}
-		if (ability.isDisabled()) {
-			this.disabledAbilities.add(ability);
-		}
-		else {
-			ability.onAdd(simulation, this);
-		}
-		this.stateNotifier.abilitiesChanged();
+		this.abilities.add(ability);new CUnitAddPart2(this, simulation, ability).run();
 	}
 
 	public void add(final CSimulation simulation, final CBuff ability) {
@@ -1740,35 +603,21 @@ public class CUnit extends CWidget {
 			((ABGenericTimedBuff) ability).updateExpiration(simulation, this);
 		}
 		else {
-			this.abilities.add(ability);
-			simulation.onAbilityAddedToUnit(this, ability);
-			ability.onAdd(simulation, this);
-			this.stateNotifier.abilitiesChanged();
+			this.abilities.add(ability);new CUnitAddPart1(this, simulation, ability).run();
 		}
 	}
 
 	public void remove(final CSimulation simulation, final CAbility ability) {
 		if (this.disabledAbilities.contains(ability)) {
-			this.abilities.remove(ability);
-			this.disabledAbilities.remove(ability);
-			simulation.onAbilityRemovedFromUnit(this, ability);
-			ability.onRemoveDisabled(simulation, this);
-			this.stateNotifier.abilitiesChanged();
+			this.abilities.remove(ability);new CUnitRemovePart2(this, ability, simulation).run();
 		}
 		else {
-			this.abilities.remove(ability);
-			simulation.onAbilityRemovedFromUnit(this, ability);
-			ability.onRemove(simulation, this);
-			ability.onRemoveDisabled(simulation, this);
-			this.stateNotifier.abilitiesChanged();
+			this.abilities.remove(ability);new CUnitRemovePart3(this, ability, simulation).run();
 		}
 	}
 
 	public void remove(final CSimulation simulation, final CBuff ability) {
-		this.abilities.remove(ability);
-		simulation.onAbilityRemovedFromUnit(this, ability);
-		ability.onRemove(simulation, this);
-		this.stateNotifier.abilitiesChanged();
+		this.abilities.remove(ability);new CUnitRemovePart1(this, ability).run();
 	}
 
 	public void checkDisabledAbilities(final CSimulation simulation, final boolean disable) {
@@ -1782,8 +631,7 @@ public class CUnit extends CWidget {
 				}
 				if (ability.isDisabled() && !this.disabledAbilities.contains(ability)) {
 //					System.err.println("Disabling ability: " + ability.getAlias().asStringValue());
-					this.disabledAbilities.add(ability);
-					ability.onRemove(simulation, this);
+					this.disabledAbilities.add(ability);new CUnitCheckDisabledAbilitiesPart1(this, ability, simulation).run();
 					if ((this.currentBehavior != null)
 							&& ability.equals(this.currentBehavior.visit(BehaviorAbilityVisitor.INSTANCE))) {
 						performDefaultBehavior(simulation);
@@ -1800,8 +648,7 @@ public class CUnit extends CWidget {
 					ability.setDisabled(false, CAbilityDisableType.PLAYER);
 				}
 				if (!ability.isDisabled()) {
-					ability.onAdd(simulation, this);
-					this.disabledAbilities.remove(ability);
+					ability.onAdd(simulation, this);new CUnitCheckDisabledAbilitiesPart2(this, ability).run();
 				}
 			}
 		}
@@ -1836,87 +683,7 @@ public class CUnit extends CWidget {
 	}
 
 	public void setTypeId(final CSimulation game, final War3ID typeId, final boolean updateArt) {
-		game.getWorldCollision().removeUnit(this);
-		final CPlayer player = game.getPlayer(this.playerIndex);
-		player.removeTechtreeUnlocked(game, this.typeId);
-		this.typeId = typeId;
-		player.addTechtreeUnlocked(game, this.typeId);
-		final float lifeRatio = this.maximumLife == 0 ? 1 : this.life / this.maximumLife;
-		final float manaRatio = this.maximumMana == 0 ? Float.NaN : this.mana / this.maximumMana;
-		final CUnitType previousUnitType = getUnitType();
-		this.unitType = game.getUnitData().getUnitType(typeId);
-		this.maximumMana = this.unitType.getManaMaximum();
-		this.maximumLife = this.unitType.getMaxLife();
-		this.life = lifeRatio * this.maximumLife;
-		this.lifeRegen = this.unitType.getLifeRegen();
-		this.manaRegen = this.unitType.getManaRegen();
-		if (updateArt) {
-			this.flyHeight = this.unitType.getDefaultFlyingHeight();
-		}
-		this.turnRate = this.unitType.getTurnRate();
-		this.propWindow = this.unitType.getPropWindow();
-		this.speed = this.unitType.getSpeed();
-		this.classifications.removeAll(previousUnitType.getClassifications());
-		this.classifications.addAll(this.unitType.getClassifications());
-		this.targetedAs.removeAll(previousUnitType.getTargetedAs());
-		this.targetedAs.addAll(this.unitType.getTargetedAs());
-		this.defenseType = this.unitType.getDefenseType();
-		this.acquisitionRange = this.unitType.getDefaultAcquisitionRange();
-		this.structure = this.unitType.isBuilding();
-		this.raisable = this.unitType.isRaise();
-		this.decays = this.unitType.isDecay();
-		final List<War3ID> sharedAbilities = new ArrayList<War3ID>(previousUnitType.getAbilityList());
-		sharedAbilities.addAll(previousUnitType.getHeroAbilityList());
-		final List<War3ID> newIds = new ArrayList<War3ID>(this.unitType.getAbilityList());
-		newIds.addAll(this.unitType.getHeroAbilityList());
-		sharedAbilities.retainAll(newIds); // TODO Seems wasteful, but need to avoid messing up heros on transform
-		final List<CAbility> persistedAbilities = new ArrayList<>();
-		final List<CAbility> removedAbilities = new ArrayList<>();
-		final List<CAbility> startingAbilities = new ArrayList<>(this.abilities);
-		for (final CAbility ability : startingAbilities) {
-			if (!ability.isPermanent() && !sharedAbilities.contains(ability.getAlias())
-					&& !(ability.getAbilityCategory() == CAbilityCategory.BUFF)) {
-				ability.onRemove(game, this);
-				game.onAbilityRemovedFromUnit(this, ability);
-				removedAbilities.add(ability);
-			}
-			else {
-				persistedAbilities.add(ability);
-			}
-		}
-		for (final CAbility removed : removedAbilities) {
-			this.abilities.remove(removed); // TODO remove inefficient O(N) search
-		}
-		game.unitUpdatedType(this, typeId);
-		game.getUnitData().addMissingDefaultAbilitiesToUnit(game, game.getHandleIdAllocator(), this.unitType, false, -1,
-				this.speed, this);
-		{
-			// Remove and add the persisted abilities, so that some stuff like move and
-			// attack are "first" in the end resulting list. This is "dumb" and a better
-			// design later might be worth considering; it fixes a bug where otherwise
-			// `Chaos` used on a worker into another near identical worker was changing the
-			// ability order used by "smart" such that the unit would prefer Attack over
-			// Harvest
-			for (final CAbility persisted : persistedAbilities) {
-				this.abilities.remove(persisted);
-			}
-			for (final CAbility persisted : persistedAbilities) {
-				this.abilities.add(persisted);
-			}
-		}
-		if (Float.isNaN(manaRatio)) {
-			this.mana = this.unitType.getManaInitial();
-		}
-		else {
-			this.mana = manaRatio * this.maximumMana;
-		}
-		game.getWorldCollision().addUnit(this);
-		for (final CAbility ability : persistedAbilities) {
-			ability.onSetUnitType(game, this);
-			game.onAbilityAddedToUnit(this, ability);
-		}
-		computeAllDerivedFields();
-		computeAllUnitStates(game);
+		game.getWorldCollision().removeUnit(this);new CUnitSetTypeIdPart1(this, game, typeId, updateArt).run();
 	}
 
 	public void setFacing(final float facing) {
@@ -1926,34 +693,23 @@ public class CUnit extends CWidget {
 	}
 
 	public void setMana(final float mana) {
-		this.mana = mana;
-		this.stateNotifier.manaChanged();
+		this.mana = mana;new CUnitSetManaPart1(this).run();
 	}
 
 	public void setMaximumLife(final int maximumLife) {
-		this.baseMaximumLife = maximumLife;
-		computeDerivedFields(NonStackingStatBuffType.MAXHPPCT);
-		computeDerivedFields(NonStackingStatBuffType.MAXHPGENPCT);
+		this.baseMaximumLife = maximumLife;new CUnitSetMaximumLifePart1(this).run();
 	}
 
 	public void addMaxLifeRelative(final CSimulation game, final int hitPointBonus) {
-		final int oldMaximumLife = getMaximumLife();
-		final float oldLife = getLife();
-		final int newMaximumLife = oldMaximumLife + hitPointBonus;
-		final float newLife = (oldLife * newMaximumLife) / oldMaximumLife;
-		setMaximumLife(newMaximumLife);
-		setLife(game, newLife);
+		final int oldMaximumLife = getMaximumLife();new CUnitAddMaxLifeRelativePart1(this, oldMaximumLife, hitPointBonus, game).run();
 	}
 
 	public void setMaximumMana(final int maximumMana) {
-		this.baseMaximumMana = maximumMana;
-		computeDerivedFields(NonStackingStatBuffType.MAXMPPCT);
-		computeDerivedFields(NonStackingStatBuffType.MAXMPGENPCT);
+		this.baseMaximumMana = maximumMana;new CUnitSetMaximumManaPart1(this).run();
 	}
 
 	public void setSpeed(final int speed) {
-		this.speed = speed;
-		computeDerivedFields(NonStackingStatBuffType.MVSPD);
+		this.speed = speed;new CUnitSetSpeedPart1(this).run();
 	}
 
 	public int getSpeed() {
@@ -1964,509 +720,11 @@ public class CUnit extends CWidget {
 	 * Updates one tick of simulation logic and return true if it's time to remove
 	 * this unit from the game.
 	 */
-	public boolean update(final CSimulation game) {
-		for (final StateListenerUpdate update : this.stateListenersUpdates) {
-						{
-				final Object _sw74 = update.getUpdateType();
-					if ((((Enum<?>) _sw74).name().equals("ADD"))) {
+public boolean update(final CSimulation game) {
+return new CUnitMethodsPart1(this, LOGGER).run(game);
+}
 
-										this.stateNotifier.subscribe(update.listener);
-
-
-					}
-					else if ((((Enum<?>) _sw74).name().equals("REMOVE"))) {
-
-										this.stateNotifier.unsubscribe(update.listener);
-
-
-					}
-			}
-		}
-		this.stateListenersUpdates.clear();
-		if (isDead()) {
-			if (!this.falseDeath) {
-				final int gameTurnTick = game.getGameTurnTick();
-				if (!this.corpse) {
-					if (this.collisionRectangle != null) {
-						// Moved this here because doing it on "kill" was able to happen in some cases
-						// while also iterating over the units that are in the collision system, and
-						// then it hit the "writing while iterating" problem.
-						game.getWorldCollision().removeUnit(this);
-					}
-					if (gameTurnTick > (this.deathTurnTick
-							+ (int) (this.unitType.getDeathTime() / WarsmashConstants.SIMULATION_STEP_TIME))) {
-						this.corpse = true;
-						if (!isRaisable()) {
-							this.boneCorpse = true;
-							// start final phase immediately for "cant raise" case
-						}
-						if (!this.unitType.isHero()) {
-							if (!isDecays()) {
-								// if we dont raise AND dont decay, then now that death anim is over
-								// we just delete the unit
-								return true;
-							}
-						}
-						else {
-							game.heroDeathEvent(this);
-						}
-						this.deathTurnTick = gameTurnTick;
-					}
-				}
-				else if (!this.boneCorpse) {
-					if (game.getGameTurnTick() > (this.deathTurnTick + (int) (game.getGameplayConstants().getDecayTime()
-							/ WarsmashConstants.SIMULATION_STEP_TIME))) {
-						this.boneCorpse = true;
-						this.deathTurnTick = gameTurnTick;
-
-						if (isRaisable()) {
-							game.getWorldCollision().addUnit(this);
-						}
-					}
-				}
-				else if (game.getGameTurnTick() > (this.deathTurnTick
-						+ (int) (getEndingDecayTime(game) / WarsmashConstants.SIMULATION_STEP_TIME))) {
-					if (this.unitType.isHero()) {
-						if (!getHeroData().isAwaitingRevive()) {
-							setHidden(true);
-							getHeroData().setAwaitingRevive(true);
-							game.heroDissipateEvent(this);
-						}
-						return false;
-					}
-					return true;
-				}
-			}
-		}
-		else {
-			if (!this.paused) {
-				if ((this.rallyPoint != this) && (this.rallyPoint instanceof CUnit)
-						&& ((CUnit) this.rallyPoint).isDead()) {
-					setRallyPoint(this);
-				}
-				if (this.constructing) {
-					if (!this.constructingPaused) {
-						this.constructionProgress += WarsmashConstants.SIMULATION_STEP_TIME;
-					}
-					final int buildTime;
-					final boolean upgrading = isUpgrading();
-					if (!upgrading) {
-						buildTime = this.unitType.getBuildTime();
-						if (!this.constructingPaused) {
-							final float healthGain = (WarsmashConstants.SIMULATION_STEP_TIME / buildTime)
-									* (this.maximumLife * (1.0f - WarsmashConstants.BUILDING_CONSTRUCT_START_LIFE));
-							setLife(game, Math.min(this.life + healthGain, this.maximumLife));
-						}
-					}
-					else {
-						buildTime = game.getUnitData().getUnitType(this.upgradeIdType).getBuildTime();
-					}
-					if (this.constructionProgress >= buildTime) {
-						this.constructing = false;
-						this.constructingPaused = false;
-						this.constructionProgress = 0;
-						if (this.constructionConsumesWorker) {
-							if (this.worker != null) {
-								game.removeUnit(this.worker);
-								this.worker = null;
-							}
-						}
-						else {
-							popoutWorker(game);
-						}
-						final Iterator<CAbility> abilityIterator = this.abilities.iterator();
-						while (abilityIterator.hasNext()) {
-							final CAbility ability = abilityIterator.next();
-							if (ability instanceof CAbilityBuildInProgress) {
-								abilityIterator.remove();
-							}
-							else {
-								ability.setDisabled(false, CAbilityDisableType.CONSTRUCTION);
-								ability.setIconShowing(true);
-							}
-						}
-						checkDisabledAbilities(game, false);
-						final CPlayer player = game.getPlayer(this.playerIndex);
-						if (upgrading) {
-							if (this.unitType.getFoodMade() != 0) {
-								player.setFoodCap(player.getFoodCap() - this.unitType.getFoodMade());
-							}
-							setTypeId(game, this.upgradeIdType);
-							this.upgradeIdType = null;
-						}
-						if (this.unitType.getFoodMade() != 0) {
-							player.setFoodCap(player.getFoodCap() + this.unitType.getFoodMade());
-						}
-						player.removeTechtreeInProgress(this.unitType.getTypeId());
-						player.addTechtreeUnlocked(game, this.unitType.getTypeId());
-						if (!upgrading) {
-							game.unitConstructFinishEvent(this);
-							fireConstructFinishEvents(game);
-						}
-						else {
-							game.unitUpgradeFinishEvent(this);
-						}
-						if (upgrading || true) {
-							// TODO shouldnt need to play stand here, probably
-							getUnitAnimationListener().playAnimation(false, PrimaryTag.STAND, SequenceUtils.EMPTY, 1.0f,
-									true);
-						}
-						this.stateNotifier.ordersChanged();
-					}
-				}
-				else {
-					final War3ID queuedRawcode = this.buildQueue[0];
-					if (queuedRawcode != null) {
-						// queue step forward
-						if (this.queuedUnitFoodPaid) {
-							this.constructionProgress += WarsmashConstants.SIMULATION_STEP_TIME;
-						}
-						else {
-							if (this.buildQueueTypes[0] == QueueItemType.UNIT) {
-								final CPlayer player = game.getPlayer(this.playerIndex);
-								final CUnitType trainedUnitType = game.getUnitData().getUnitType(queuedRawcode);
-								if (trainedUnitType.getFoodUsed() != 0) {
-									final int newFoodUsed = player.getFoodUsed() + trainedUnitType.getFoodUsed();
-									if (newFoodUsed <= player.getFoodCap()) {
-										player.setFoodUsed(newFoodUsed);
-										this.queuedUnitFoodPaid = true;
-									}
-								}
-								else {
-									this.queuedUnitFoodPaid = true;
-								}
-							}
-							else if (this.buildQueueTypes[0] == QueueItemType.SACRIFICE) {
-								this.queuedUnitFoodPaid = true;
-							}
-							else if (this.buildQueueTypes[0] == QueueItemType.HERO_REVIVE) {
-								final CPlayer player = game.getPlayer(this.playerIndex);
-								final CUnitType trainedUnitType = game.getUnit(queuedRawcode.getValue()).getUnitType();
-								final int newFoodUsed = player.getFoodUsed() + trainedUnitType.getFoodUsed();
-								if (newFoodUsed <= player.getFoodCap()) {
-									player.setFoodUsed(newFoodUsed);
-									this.queuedUnitFoodPaid = true;
-								}
-							}
-							else {
-								this.queuedUnitFoodPaid = true;
-								LOGGER.error(
-										"Unpaid food for non unit queue item ???? Attempting to correct this by setting paid=true");
-							}
-						}
-						if (this.buildQueueTypes[0] == QueueItemType.UNIT) {
-							final CUnitType trainedUnitType = game.getUnitData().getUnitType(queuedRawcode);
-							if (this.constructionProgress >= trainedUnitType.getBuildTime()) {
-								this.constructionProgress = 0;
-								final CUnit trainedUnit = game.createUnit(queuedRawcode, this.playerIndex, getX(),
-										getY(), game.getGameplayConstants().getBuildingAngle());
-								// dont add food cost to player 2x
-								trainedUnit.setFoodUsed(trainedUnitType.getFoodUsed());
-								final CPlayer player = game.getPlayer(this.playerIndex);
-								player.setUnitFoodMade(trainedUnit, trainedUnitType.getFoodMade());
-								player.removeTechtreeInProgress(queuedRawcode);
-								player.addTechtreeUnlocked(game, queuedRawcode);
-								fireTrainFinishEvents(game, trainedUnit);
-								// nudge the trained unit out around us
-								trainedUnit.nudgeAround(game, this);
-								game.unitTrainedEvent(this, trainedUnit);
-								if (this.rallyPoint != null) {
-									final int rallyOrderId = OrderIds.smart;
-									this.rallyPoint.visit(UseAbilityOnTargetByIdVisitor.INSTANCE.reset(game,
-											trainedUnit, rallyOrderId));
-								}
-								for (int i = 0; i < (this.buildQueue.length - 1); i++) {
-									setBuildQueueItem(game, i, this.buildQueue[i + 1], this.buildQueueTypes[i + 1]);
-								}
-								setBuildQueueItem(game, this.buildQueue.length - 1, null, null);
-								this.stateNotifier.queueChanged();
-							}
-						}
-						else if (this.buildQueueTypes[0] == QueueItemType.SACRIFICE) {
-							final CUnitType trainedUnitType = game.getUnitData().getUnitType(queuedRawcode);
-							if (this.constructionProgress >= trainedUnitType.getBuildTime()) {
-								this.constructionProgress = 0;
-								final CUnit trainedUnit = game.createUnit(queuedRawcode, this.playerIndex, getX(),
-										getY(), game.getGameplayConstants().getBuildingAngle());
-
-								game.removeUnit(getWorker());
-
-								// dont add food cost to player 2x
-								trainedUnit.setFoodUsed(trainedUnitType.getFoodUsed());
-								final CPlayer player = game.getPlayer(this.playerIndex);
-								player.setUnitFoodMade(trainedUnit, trainedUnitType.getFoodMade());
-								player.removeTechtreeInProgress(queuedRawcode);
-								player.addTechtreeUnlocked(game, queuedRawcode);
-								fireTrainFinishEvents(game, trainedUnit);
-								// nudge the trained unit out around us
-								trainedUnit.nudgeAround(game, this);
-								game.unitTrainedEvent(this, trainedUnit);
-								if (this.rallyPoint != null) {
-									final int rallyOrderId = OrderIds.smart;
-									this.rallyPoint.visit(UseAbilityOnTargetByIdVisitor.INSTANCE.reset(game,
-											trainedUnit, rallyOrderId));
-								}
-								for (int i = 0; i < (this.buildQueue.length - 1); i++) {
-									setBuildQueueItem(game, i, this.buildQueue[i + 1], this.buildQueueTypes[i + 1]);
-								}
-								setBuildQueueItem(game, this.buildQueue.length - 1, null, null);
-								this.stateNotifier.queueChanged();
-							}
-						}
-						else if (this.buildQueueTypes[0] == QueueItemType.HERO_REVIVE) {
-							final CUnit revivingHero = game.getUnit(queuedRawcode.getValue());
-							final CUnitType trainedUnitType = revivingHero.getUnitType();
-							final CGameplayConstants gameplayConstants = game.getGameplayConstants();
-							if (this.constructionProgress >= gameplayConstants.getHeroReviveTime(
-									trainedUnitType.getBuildTime(), revivingHero.getHeroData().getHeroLevel())) {
-								this.constructionProgress = 0;
-								revivingHero.getHeroData().setReviving(false);
-								revivingHero.getHeroData().setAwaitingRevive(false);
-								revivingHero.corpse = false;
-								revivingHero.boneCorpse = false;
-								revivingHero.deathTurnTick = 0;
-								revivingHero.setX(getX());
-								revivingHero.setY(getY());
-								game.getWorldCollision().addUnit(revivingHero);
-								revivingHero.setPoint(getX(), getY(), game.getWorldCollision(),
-										game.getRegionManager());
-								revivingHero.setHidden(false);
-								revivingHero.setLife(game,
-										revivingHero.getMaximumLife() * gameplayConstants.getHeroReviveLifeFactor());
-								revivingHero.setMana(
-										(revivingHero.getMaximumMana() * gameplayConstants.getHeroReviveManaFactor())
-												+ (gameplayConstants.getHeroReviveManaStart()
-														* trainedUnitType.getManaInitial()));
-								// dont add food cost to player 2x
-								revivingHero.setFoodUsed(trainedUnitType.getFoodUsed());
-								final CPlayer player = game.getPlayer(this.playerIndex);
-								player.setUnitFoodMade(revivingHero, trainedUnitType.getFoodMade());
-								// NOTE: Dont "add techtree unlocked" here, because hero doesn't lose that
-								// status upon death
-								// nudge the trained unit out around us
-								revivingHero.nudgeAround(game, this);
-								game.unitRepositioned(revivingHero); // dont blend animation
-								game.heroReviveEvent(this, revivingHero);
-								if (this.rallyPoint != null) {
-									final int rallyOrderId = OrderIds.smart;
-									this.rallyPoint.visit(UseAbilityOnTargetByIdVisitor.INSTANCE.reset(game,
-											revivingHero, rallyOrderId));
-								}
-								for (int i = 0; i < (this.buildQueue.length - 1); i++) {
-									setBuildQueueItem(game, i, this.buildQueue[i + 1], this.buildQueueTypes[i + 1]);
-								}
-								setBuildQueueItem(game, this.buildQueue.length - 1, null, null);
-								this.stateNotifier.queueChanged();
-							}
-						}
-						else if (this.buildQueueTypes[0] == QueueItemType.RESEARCH) {
-							final CUpgradeType trainedUnitType = game.getUpgradeData().getType(queuedRawcode);
-							// TODO the "getBuildTime" math below probably would be better served to have
-							// been cached, for performance, since we are in the update method. But maybe it
-							// doens't matter.
-							final CPlayer player = game.getPlayer(this.playerIndex);
-							final int techtreeUnlocked = player.getTechtreeUnlocked(queuedRawcode);
-							if (this.constructionProgress >= trainedUnitType.getBuildTime(techtreeUnlocked)) {
-								this.constructionProgress = 0;
-								for (int i = 0; i < (this.buildQueue.length - 1); i++) {
-									setBuildQueueItem(game, i, this.buildQueue[i + 1], this.buildQueueTypes[i + 1]);
-								}
-								setBuildQueueItem(game, this.buildQueue.length - 1, null, null);
-								player.removeTechtreeInProgress(queuedRawcode);
-								player.addTechResearched(game, queuedRawcode, 1);
-								fireResearchFinishEvents(game, queuedRawcode);
-								game.researchFinishEvent(this, queuedRawcode,
-										player.getTechtreeUnlocked(queuedRawcode));
-								this.stateNotifier.queueChanged();
-							}
-						}
-					}
-					if ((this.life < this.maximumLife) || (this.currentLifeRegenPerTick < 0)) {
-						final CRegenType lifeRegenType = getUnitType().getLifeRegenType();
-						boolean active = false;
-												{
-							final Object _sw73 = lifeRegenType;
-								if ((((Enum<?>) _sw73).name().equals("ALWAYS"))) {
-
-																active = true;
-
-
-								}
-								else if ((((Enum<?>) _sw73).name().equals("DAY"))) {
-
-																active = game.isDay();
-
-
-								}
-								else if ((((Enum<?>) _sw73).name().equals("NIGHT"))) {
-
-																active = game.isNight();
-
-
-								}
-								else if ((((Enum<?>) _sw73).name().equals("BLIGHT"))) {
-
-																active = PathingFlags.isPathingFlag(game.getPathingGrid().getPathing(getX(), getY()),
-																		PathingFlags.BLIGHTED);
-
-
-								}
-								else {
-
-																active = false;
-
-								}
-						}
-						if (active) {
-							float lifePlusRegen = this.life + this.currentLifeRegenPerTick;
-							if (lifePlusRegen > this.maximumLife) {
-								lifePlusRegen = this.maximumLife;
-							}
-							this.life = lifePlusRegen;
-							this.stateNotifier.lifeChanged();
-						}
-						else {
-							float lifePlusRegen = (this.life + this.currentLifeRegenPerTick)
-									- this.baseLifeRegenPerTick;
-							if (lifePlusRegen > this.maximumLife) {
-								lifePlusRegen = this.maximumLife;
-							}
-							this.life = lifePlusRegen;
-							this.stateNotifier.lifeChanged();
-						}
-					}
-					if ((this.mana < this.maximumMana) || (this.currentManaRegenPerTick < 0)) {
-						float manaPlusRegen = this.mana + this.currentManaRegenPerTick;
-						if (manaPlusRegen > this.maximumMana) {
-							manaPlusRegen = this.maximumMana;
-						}
-						this.mana = Math.max(manaPlusRegen, 0);
-						this.stateNotifier.manaChanged();
-					}
-					if (this.currentBehavior != null) {
-						final CUnit target = this.currentBehavior.visit(BehaviorTargetUnitVisitor.INSTANCE);
-						if ((target != null) && !game.getPlayer(this.playerIndex).hasAlliance(target.getPlayerIndex(),
-								CAllianceType.SHARED_VISION)) {
-							if (this.attackFogMod.getPlayerIndex() != target.getPlayerIndex()) {
-								game.getPlayer(this.attackFogMod.getPlayerIndex()).removeFogModifer(game,
-										this.attackFogMod);
-								this.attackFogMod.setPlayerIndex(target.getPlayerIndex());
-								game.getPlayer(target.getPlayerIndex()).addFogModifer(game, this.attackFogMod, false);
-							}
-						}
-						else {
-							if (this.attackFogMod.getPlayerIndex() != this.playerIndex) {
-								game.getPlayer(this.attackFogMod.getPlayerIndex()).removeFogModifer(game,
-										this.attackFogMod);
-								this.attackFogMod.setPlayerIndex(this.playerIndex);
-							}
-						}
-
-						beginBehavior(game, this.currentBehavior.update(game));
-					}
-					else {
-						// check to auto acquire targets
-						autoAcquireTargets(game, this.moveDisabled);
-					}
-//					for (CAbility ability : new ArrayList<>(this.abilities)) {
-//						ability.onTick(game, this);
-//					}
-					for (int i = this.abilities.size() - 1; i >= 0; i--) {
-						// okay if it removes self from this during onTick() because of reverse
-						// iteration order
-						this.abilities.get(i).onTick(game, this);
-					}
-					final GlobalScope globalScope = game.getGlobalScope();
-					for (int i = this.onTickTriggers.size() - 1; i >= 0; i--) {
-						final Trigger trigger = this.onTickTriggers.get(i);
-						final TriggerExecutionScope triggerExecutionScope = CommonTriggerExecutionScope
-								.unitTriggerScope(null, trigger, this);
-						if (trigger.evaluate(globalScope, triggerExecutionScope)) {
-							trigger.execute(globalScope, triggerExecutionScope);
-						}
-					}
-				}
-			}
-			else if (!this.constructing) {
-				// Paused units only allow passives to function. Buffs don't tick (except a few)
-				// Base and bonus life/mana regen function, but regen from Str/Int doesn't
-				if ((this.life < this.maximumLife)
-						|| ((this.currentLifeRegenPerTick - this.lifeRegenStrengthBonus) < 0)) {
-					final CRegenType lifeRegenType = getUnitType().getLifeRegenType();
-					boolean active = false;
-										{
-						final Object _sw72 = lifeRegenType;
-							if ((((Enum<?>) _sw72).name().equals("ALWAYS"))) {
-
-														active = true;
-
-
-							}
-							else if ((((Enum<?>) _sw72).name().equals("DAY"))) {
-
-														active = game.isDay();
-
-
-							}
-							else if ((((Enum<?>) _sw72).name().equals("NIGHT"))) {
-
-														active = game.isNight();
-
-
-							}
-							else if ((((Enum<?>) _sw72).name().equals("BLIGHT"))) {
-
-														active = PathingFlags.isPathingFlag(game.getPathingGrid().getPathing(getX(), getY()),
-																PathingFlags.BLIGHTED);
-
-
-							}
-							else {
-
-														active = false;
-
-							}
-					}
-					if (active) {
-						float lifePlusRegen = (this.life + this.currentLifeRegenPerTick)
-								- (this.lifeRegenStrengthBonus * WarsmashConstants.SIMULATION_STEP_TIME);
-						if (lifePlusRegen > this.maximumLife) {
-							lifePlusRegen = this.maximumLife;
-						}
-						this.life = lifePlusRegen;
-						this.stateNotifier.lifeChanged();
-					}
-				}
-				if ((this.mana < this.maximumMana)
-						|| ((this.currentManaRegenPerTick - this.manaRegenIntelligenceBonus) < 0)) {
-					float manaPlusRegen = (this.mana + this.currentManaRegenPerTick)
-							- (this.manaRegenIntelligenceBonus * WarsmashConstants.SIMULATION_STEP_TIME);
-					if (manaPlusRegen > this.maximumMana) {
-						manaPlusRegen = this.maximumMana;
-					}
-					this.mana = Math.max(manaPlusRegen, 0);
-					this.stateNotifier.manaChanged();
-				}
-
-				// try to remove the below line of code, once all the abilities are on tick
-				// triggers and none of them just magically assume tick to be called on all
-				// abilities regardless of what they are (just add this stuff as global,
-				// non-unit tick triggers)
-				for (int i = this.abilities.size() - 1; i >= 0; i--) {
-					// okay if it removes self from this during onTick() because of reverse
-					// iteration order
-					if ((this.abilities.get(i) instanceof AbilityGenericSingleIconPassiveAbility)
-							|| (this.abilities.get(i) instanceof ABTimedTickingPausedBuff)) {
-						this.abilities.get(i).onTick(game, this);
-					}
-				}
-			}
-		}
-		return false;
-
-	}
-
-	private void popoutWorker(final CSimulation game) {
+	 void popoutWorker(final CSimulation game) {
 		if ((this.worker != null) && this.workerInside) {
 			this.worker.setInvulnerable(false);
 			this.worker.setHidden(false);
@@ -2494,9 +752,7 @@ public class CUnit extends CWidget {
 		if ((this.autocastAbility != null) && !this.autocastAbility.isDisabled()) {
 			if (this.autocastAbility.getAutocastType() == AutocastType.NOTARGET) {
 				final BooleanAbilityTargetCheckReceiver<Void> booleanTargetReceiver = BooleanAbilityTargetCheckReceiver
-						.<Void>getInstance().reset();
-				this.autocastAbility.checkCanAutoTargetNoTarget(game, this, this.autocastAbility.getBaseOrderId(),
-						booleanTargetReceiver);
+						.<Void>getInstance().reset();new CUnitAutoAcquireAutocastTargetsPart2(this, booleanTargetReceiver, game).run();
 				if (booleanTargetReceiver.isTargetable()) {
 					return this.order(game, this.autocastAbility.getBaseOrderId(), null);
 				}
@@ -2508,13 +764,7 @@ public class CUnit extends CWidget {
 				else {
 					tempRect.set(getX(), getY(), 0, 0);
 				}
-				final float halfSize = this.acquisitionRange;
-				tempRect.x -= halfSize;
-				tempRect.y -= halfSize;
-				tempRect.width += halfSize * 2;
-				tempRect.height += halfSize * 2;
-				game.getWorldCollision().enumUnitsInRect(tempRect,
-						autocastTargetFinderEnum.reset(game, this, this.autocastAbility, disableMove));
+				final float halfSize = this.acquisitionRange;new CUnitAutoAcquireAutocastTargetsPart1(this, halfSize, autocastTargetFinderEnum, game, disableMove).run();
 				if (autocastTargetFinderEnum.currentUnitTarget != null) {
 					this.order(game, this.autocastAbility.getBaseOrderId(), autocastTargetFinderEnum.currentUnitTarget);
 					return true;
@@ -2532,13 +782,7 @@ public class CUnit extends CWidget {
 			else {
 				tempRect.set(getX(), getY(), 0, 0);
 			}
-			final float halfSize = this.acquisitionRange;
-			tempRect.x -= halfSize;
-			tempRect.y -= halfSize;
-			tempRect.width += halfSize * 2;
-			tempRect.height += halfSize * 2;
-			game.getWorldCollision().enumUnitsInRect(tempRect,
-					autoAttackTargetFinderEnum.reset(game, this, disableMove));
+			final float halfSize = this.acquisitionRange;new CUnitAutoAcquireAttackTargetsPart1(this, halfSize, autoAttackTargetFinderEnum, game, disableMove).run();
 			return autoAttackTargetFinderEnum.foundAnyTarget;
 		}
 		return false;
@@ -2555,80 +799,8 @@ public class CUnit extends CWidget {
 	}
 
 	public void order(final CSimulation game, final COrder order, final boolean queue) {
-		if (isDead()) {
-			return;
-		}
-
-		if (order != null) {
-			final CAbility ability = game.getAbility(order.getAbilityHandleId());
-
-			if (ability != null) {
-				if (!getAbilities().contains(ability)) {
-					// not allowed to use ability of other unit...
-					return;
-				}
-				// Allow the ability to response to the order without actually placing itself in
-				// the queue, nor modifying (interrupting) the queue.
-				if (!ability.checkBeforeQueue(game, this, order.getOrderId(), order.getTarget(game))) {
-					// TODO is this a possible bug vector that the network request doesn't
-					// checkCanUse like the UI before checkBeforeQueue is called??
-					order.fireEvents(game, this);
-					this.stateNotifier.ordersChanged();
-					return;
-				}
-			}
-		}
-
-		if ((this.lastStartedOrder != null) && this.lastStartedOrder.equals(order)
-				&& (this.lastStartedOrder.getOrderId() == OrderIds.smart)) {
-			// I skip your spammed move orders, TODO this will probably break some repeat
-			// attack order or something later
-			return;
-		}
-		if (!queue && (!this.acceptingOrders
-				|| ((this.currentBehavior != null) && !this.currentBehavior.interruptable()))) {
-			for (final COrder queuedOrder : this.orderQueue) {
-				if (queuedOrder != null) {
-					final int abilityHandleId = queuedOrder.getAbilityHandleId();
-					final CAbility ability = game.getAbility(abilityHandleId);
-					ability.onCancelFromQueue(game, this, queuedOrder.getOrderId());
-				}
-			}
-			this.orderQueue.clear();
-			this.orderQueue.add(order);
-			this.stateNotifier.ordersChanged();
-			this.stateNotifier.waypointsChanged();
-		}
-		else if (queue && (this.currentBehavior != this.stopBehavior)
-				&& (this.currentBehavior != this.holdPositionBehavior)) {
-			if (order.getOrderId() == OrderIds.patrol) {
-				if (this.defaultBehavior == this.patrolBehavior) {
-					this.patrolBehavior.addPatrolPoint(order.getTarget(game));
-				}
-				else {
-					this.orderQueue.add(order);
-				}
-			}
-			else {
-				this.orderQueue.add(order);
-			}
-			this.stateNotifier.waypointsChanged();
-		}
-		else {
-			setDefaultBehavior(this.stopBehavior);
-			beginBehavior(game, beginOrder(game, order));
-			for (final COrder queuedOrder : this.orderQueue) {
-				if (queuedOrder != null) {
-					final int abilityHandleId = queuedOrder.getAbilityHandleId();
-					final CAbility ability = game.getAbility(abilityHandleId);
-					ability.onCancelFromQueue(game, this, queuedOrder.getOrderId());
-				}
-			}
-			this.orderQueue.clear();
-			this.stateNotifier.ordersChanged();
-			this.stateNotifier.waypointsChanged();
-		}
-	}
+new CUnitMethodsPart11(this).run(game, order, queue);
+}
 
 	public boolean order(final CSimulation simulation, final int orderId, final AbilityTarget target) {
 		if (orderId == OrderIds.stop) {
@@ -2636,13 +808,11 @@ public class CUnit extends CWidget {
 			return true;
 		}
 		for (final CAbility ability : this.abilities) {
-			final BooleanAbilityActivationReceiver activationReceiver = BooleanAbilityActivationReceiver.INSTANCE;
-			ability.checkCanUse(simulation, this, orderId, activationReceiver);
+			final BooleanAbilityActivationReceiver activationReceiver = BooleanAbilityActivationReceiver.INSTANCE;new CUnitOrderPart1(this, simulation, orderId, activationReceiver, ability).run();
 			if (activationReceiver.isOk()) {
 				if (target == null) {
 					final BooleanAbilityTargetCheckReceiver<Void> booleanTargetReceiver = BooleanAbilityTargetCheckReceiver
-							.<Void>getInstance().reset();
-					ability.checkCanTargetNoTarget(simulation, this, orderId, booleanTargetReceiver);
+							.<Void>getInstance().reset();new CUnitOrderPart3(this, orderId, booleanTargetReceiver, simulation, ability).run();
 					if (booleanTargetReceiver.isTargetable()) {
 						order(simulation, new COrderNoTarget(ability.getHandleId(), orderId, false), false);
 						return true;
@@ -2659,9 +829,10 @@ public class CUnit extends CWidget {
 		return false;
 	}
 
-	private CBehavior beginOrder(final CSimulation game, final COrder order) {
-		this.lastStartedOrder = order;
-		CBehavior nextBehavior;
+	 CBehavior beginOrder(final CSimulation game, final COrder order) {
+		this.lastStartedOrder = order;final CUnitBeginOrderPart2 _s45h6 = new CUnitBeginOrderPart2(this);
+_s45h6.run();
+CBehavior nextBehavior = _s45h6.nextBehavior;
 		if (order != null) {
 			nextBehavior = order.begin(game, this);
 		}
@@ -2755,27 +926,17 @@ public class CUnit extends CWidget {
 	}
 
 	public void setX(final float newX, final CWorldCollision collision, final CRegionManager regionManager) {
-		final float prevX = getX();
-		setX(newX);
-		collision.translate(this, newX - prevX, 0);
-		checkRegionEvents(regionManager);
+		final float prevX = getX();new CUnitSetXPart1(this, newX, regionManager, collision, prevX).run();
 	}
 
 	public void setY(final float newY, final CWorldCollision collision, final CRegionManager regionManager) {
-		final float prevY = getY();
-		setY(newY);
-		collision.translate(this, 0, newY - prevY);
-		checkRegionEvents(regionManager);
+		final float prevY = getY();new CUnitSetYPart1(this, newY, collision, prevY).run();
 	}
 
 	public void setPointAndCheckUnstuck(final float newX, final float newY, final CSimulation game) {
-		final CWorldCollision collision = game.getWorldCollision();
-		final PathingGrid pathingGrid = game.getPathingGrid();
-		;
-		float outputX = newX, outputY = newY;
-		int checkX = 0;
-		int checkY = 0;
-		float collisionSize;
+		final CWorldCollision collision = game.getWorldCollision();final CUnitSetPointAndCheckUnstuckPart3 _s45h = new CUnitSetPointAndCheckUnstuckPart3(this, newX, newY, game);
+_s45h.run();
+CUnitSetPointAndCheckUnstuckPart2 _s45h7 = _s45h._s45h7;float outputY = _s45h.outputY;PathingGrid pathingGrid = _s45h.pathingGrid;float collisionSize = _s45h7.collisionSize;int checkY = _s45h7.checkY;int checkX = _s45h7.checkX;float outputX = _s45h7.outputX;
 		if (isBuilding() && (this.unitType.getBuildingPathingPixelMap() != null)) {
 			tempRect.setSize(this.unitType.getBuildingPathingPixelMap().getWidth() * 32,
 					this.unitType.getBuildingPathingPixelMap().getHeight() * 32);
@@ -2809,22 +970,11 @@ public class CUnit extends CWidget {
 
 	public void setPoint(final float newX, final float newY, final CWorldCollision collision,
 			final CRegionManager regionManager) {
-		final float prevX = getX();
-		final float prevY = getY();
-		setX(newX);
-		setY(newY);
-		collision.translate(this, newX - prevX, newY - prevY);
-		checkRegionEvents(regionManager);
+		final float prevX = getX();new CUnitSetPointPart1(this, collision, prevX, newX, regionManager, newY).run();
 	}
 
-	private void checkRegionEvents(final CRegionManager regionManager) {
-		final Set<CRegion> temp = this.containingRegions;
-		this.containingRegions = this.priorContainingRegions;
-		this.priorContainingRegions = temp;
-		this.containingRegions.clear();
-		regionManager.checkRegions(
-				this.collisionRectangle == null ? tempRect.set(getX(), getY(), 0, 0) : this.collisionRectangle,
-				regionCheckerImpl.reset(this, regionManager));
+	 void checkRegionEvents(final CRegionManager regionManager) {
+		final Set<CRegion> temp = this.containingRegions;new CUnitCheckRegionEventsPart1(this, regionCheckerImpl, regionManager, temp).run();
 		for (final CRegion region : this.priorContainingRegions) {
 			if (!this.containingRegions.contains(region)) {
 				regionManager.onUnitLeaveRegion(this, region);
@@ -2854,31 +1004,17 @@ public class CUnit extends CWidget {
 	}
 
 	public double angleTo(final AbilityTarget target) {
-		final double dx = target.getX() - getX();
-		final double dy = target.getY() - getY();
+		final double dx = target.getX() - getX();final CUnitAngleToPart2 _s45h = new CUnitAngleToPart2(this, target);
+_s45h.run();
+double dy = _s45h.dy;
+
 		return StrictMath.atan2(dy, dx);
 	}
 
 	public double distance(final AbilityTarget target) {
-		double dx = StrictMath.abs(target.getX() - getX());
-		double dy = StrictMath.abs(target.getY() - getY());
-		final float thisCollisionSize = this.unitType.getCollisionSize();
-		float targetCollisionSize;
-		if (target instanceof CUnit) {
-			final CUnitType targetUnitType = ((CUnit) target).getUnitType();
-			targetCollisionSize = targetUnitType.getCollisionSize();
-		}
-		else {
-			targetCollisionSize = 0; // TODO destructable collision size here
-		}
-		if (dx < 0) {
-			dx = 0;
-		}
-		if (dy < 0) {
-			dy = 0;
-		}
-
-		double groundDistance = StrictMath.sqrt((dx * dx) + (dy * dy)) - thisCollisionSize - targetCollisionSize;
+		double dx = StrictMath.abs(target.getX() - getX());final CUnitDistancePart5 _s45h = new CUnitDistancePart5(this, target, dx);
+_s45h.run();
+double dy = _s45h.dy;CUnitDistancePart2 _s45h9 = _s45h._s45h9;double groundDistance = _s45h9.groundDistance;
 		if (groundDistance < 0) {
 			groundDistance = 0;
 		}
@@ -2891,17 +1027,9 @@ public class CUnit extends CWidget {
 	}
 
 	public double distance(final double x, final double y) {
-		double dx = Math.abs(x - getX());
-		double dy = Math.abs(y - getY());
-		final float thisCollisionSize = this.unitType.getCollisionSize();
-		if (dx < 0) {
-			dx = 0;
-		}
-		if (dy < 0) {
-			dy = 0;
-		}
-
-		double groundDistance = StrictMath.sqrt((dx * dx) + (dy * dy)) - thisCollisionSize;
+		double dx = Math.abs(x - getX());final CUnitDistancePart4 _s45h = new CUnitDistancePart4(this, y, dx);
+_s45h.run();
+CUnitDistancePart3 _s45h10 = _s45h._s45h10;double groundDistance = _s45h.groundDistance;double dy = _s45h10.dy;
 		if (groundDistance < 0) {
 			groundDistance = 0;
 		}
@@ -2968,53 +1096,7 @@ public class CUnit extends CWidget {
 		if (wasDead) {
 			return 0;
 		}
-		float trueDamage = 0;
-		if (!this.invulnerable) {
-
-			final CUnitAttackDamageTakenModificationListenerDamageModResult result = new CUnitAttackDamageTakenModificationListenerDamageModResult(
-					damage, bonusDamage);
-			for (final CUnitAttackDamageTakenModificationListener listener : this.damageTakenModificationListeners) {
-				listener.onDamage(simulation, source, this, isAttack, isRanged, attackType, damageType, result);
-			}
-
-			final float damageRatioFromArmorClass = simulation.getGameplayConstants().getDamageRatioAgainst(attackType,
-					getDefenseType());
-			final float damageRatioFromDefense;
-			final float defense = this.currentDefense;
-			if (damageType != CDamageType.NORMAL) {
-				damageRatioFromDefense = 1.0f;
-			}
-			else if (defense >= 0) {
-				damageRatioFromDefense = 1f - ((defense * simulation.getGameplayConstants().getDefenseArmor())
-						/ (1 + (simulation.getGameplayConstants().getDefenseArmor() * defense)));
-			}
-			else {
-				damageRatioFromDefense = 2f
-						- (float) StrictMath.pow(1f - simulation.getGameplayConstants().getDefenseArmor(), -defense);
-			}
-			trueDamage = damageRatioFromArmorClass * damageRatioFromDefense * result.computeFinalDamage();
-
-			for (final CUnitAttackFinalDamageTakenModificationListener listener : new ArrayList<>(
-					this.finalDamageTakenModificationListeners)) {
-				trueDamage = listener.onDamage(simulation, source, this, isAttack, isRanged, attackType, damageType,
-						trueDamage);
-			}
-
-			final boolean wasAboveMax = this.life > this.maximumLife;
-			this.life -= trueDamage;
-			if ((result.computeFinalDamage() < 0) && !wasAboveMax && (this.life > this.maximumLife)) {
-				// NOTE wasAboveMax is for that weird life drain power to drain above max... to
-				// be honest that's a crazy mechanic anyway so I didn't test whether it works
-				// yet
-				this.life = this.maximumLife;
-			}
-			this.stateNotifier.lifeChanged();
-		}
-		for (final CUnitAttackDamageTakenListener listener : new ArrayList<>(this.damageTakenListeners)) {
-			listener.onDamage(simulation, source, this, isAttack, isRanged, damageType, damage, bonusDamage,
-					trueDamage);
-		}
-		simulation.unitDamageEvent(this, weaponSoundType, this.unitType.getArmorType());
+		float trueDamage = 0;new CUnitDamagePart1(this, damage, source, bonusDamage, simulation).run();
 		if (!this.invulnerable && isDead()) {
 			if (!wasDead) {
 				kill(simulation, source);
@@ -3031,8 +1113,7 @@ public class CUnit extends CWidget {
 							final CBehaviorAttack attackBehaviorForAtk = getAttackBehavior();
 							if (attackBehaviorForAtk != null) {
 								beginBehavior(simulation, attackBehaviorForAtk.reset(simulation, OrderIds.attack,
-										attack, source, false, CBehaviorAttackListener.DO_NOTHING));
-								foundMatchingReturnFireAttack = true;
+										attack, source, false, CBehaviorAttackListener.DO_NOTHING));new CUnitDamagePart3(this, foundMatchingReturnFireAttack).run();
 								break;
 							}
 						}
@@ -3040,20 +1121,14 @@ public class CUnit extends CWidget {
 				}
 				if (!foundMatchingReturnFireAttack && this.unitType.isCanFlee() && !isMovementDisabled()
 						&& (this.moveBehavior != null) && (this.playerIndex != source.getPlayerIndex())) {
-					final double angleTo = source.angleTo(this);
-					final int distanceToFlee = getSpeed();
-					beginBehavior(simulation,
-							this.moveBehavior.reset(OrderIds.move,
-									new AbilityPointTarget(
-											(float) (getX() + (distanceToFlee * StrictMath.cos(angleTo))),
-											(float) (getY() + (distanceToFlee * StrictMath.sin(angleTo))))));
+					final double angleTo = source.angleTo(this);new CUnitDamagePart2(this, angleTo, simulation).run();
 				}
 			}
 		}
 		return trueDamage;
 	}
 
-	private void kill(final CSimulation simulation, final CUnit source) {
+	 void kill(final CSimulation simulation, final CUnit source) {
 		beginBehavior(simulation, null);
 
 		final CUnitDeathReplacementResult result = new CUnitDeathReplacementResult();
@@ -3072,15 +1147,7 @@ public class CUnit extends CWidget {
 			return;
 		}
 
-		this.orderQueue.clear();
-		killPathingInstance();
-		popoutWorker(simulation);
-		for (int i = this.abilities.size() - 1; i >= 0; i--) {
-			// okay if it removes self from this during onDeath() because of reverse
-			// iteration order
-			this.abilities.get(i).onDeath(simulation, this);
-		}
-		simulation.getPlayer(this.playerIndex).addFogModifer(simulation, new CUnitDeathVisionFogModifier(this), false);
+		this.orderQueue.clear();new CUnitKillPart2(this, simulation).run();
 		if (source != null) {
 			simulation.getPlayer(source.getPlayerIndex()).addFogModifer(simulation,
 					new CUnitDeathVisionFogModifier(this), false);
@@ -3101,98 +1168,9 @@ public class CUnit extends CWidget {
 			this.deathTurnTick = simulation.getGameTurnTick();
 		}
 
-		final CPlayer player = simulation.getPlayer(this.playerIndex);
-		if (this.foodMade != 0) {
-			player.setUnitFoodMade(this, 0);
-		}
-		if (this.foodUsed != 0) {
-			player.setUnitFoodUsed(this, 0);
-		}
-		if (getHeroData() == null) {
-			if (this.constructing) {
-				player.removeTechtreeInProgress(this.unitType.getTypeId());
-			}
-			else {
-				player.removeTechtreeUnlocked(simulation, this.unitType.getTypeId());
-			}
-		}
-		// else its a hero and techtree "remains unlocked" which is currently meaning
-		// the "limit of 1" remains limited
-
-		// Award hero experience
-		if (source != null) {
-			final CPlayer sourcePlayer = simulation.getPlayer(source.getPlayerIndex());
-			if (!sourcePlayer.hasAlliance(this.playerIndex, CAllianceType.PASSIVE)) {
-				if (player.getPlayerState(simulation, CPlayerState.GIVES_BOUNTY) > 0) {
-					int goldBountyAwarded = this.unitType.getGoldBountyAwardedBase();
-					final int goldBountyAwardedDice = this.unitType.getGoldBountyAwardedDice();
-					final int goldBountyAwardedSides = this.unitType.getGoldBountyAwardedSides();
-					for (int i = 0; i < goldBountyAwardedDice; i++) {
-						final int singleRoll = goldBountyAwardedSides == 0 ? 0
-								: simulation.getSeededRandom().nextInt(goldBountyAwardedSides);
-						goldBountyAwarded += singleRoll + 1;
-					}
-					if (goldBountyAwarded > 0) {
-						sourcePlayer.addGold(goldBountyAwarded);
-						simulation.unitGainResourceEvent(this, sourcePlayer.getId(), ResourceType.GOLD,
-								goldBountyAwarded);
-					}
-					int lumberBountyAwarded = this.unitType.getLumberBountyAwardedBase();
-					final int lumberBountyAwardedDice = this.unitType.getLumberBountyAwardedDice();
-					final int lumberBountyAwardedSides = this.unitType.getLumberBountyAwardedSides();
-					for (int i = 0; i < lumberBountyAwardedDice; i++) {
-						lumberBountyAwarded += simulation.getSeededRandom().nextInt(lumberBountyAwardedSides) + 1;
-					}
-					if (lumberBountyAwarded > 0) {
-						sourcePlayer.addLumber(lumberBountyAwarded);
-						simulation.unitGainResourceEvent(this, sourcePlayer.getId(), ResourceType.LUMBER,
-								lumberBountyAwarded);
-					}
-				}
-				final CGameplayConstants gameplayConstants = simulation.getGameplayConstants();
-				if (gameplayConstants.isBuildingKillsGiveExp() || !source.isBuilding()) {
-					final CUnit killedUnit = this;
-					final CAbilityHero killedUnitHeroData = getHeroData();
-					final boolean killedUnitIsAHero = killedUnitHeroData != null;
-					int availableAwardXp;
-					if (killedUnitIsAHero) {
-						availableAwardXp = gameplayConstants.getGrantHeroXP(killedUnitHeroData.getHeroLevel());
-					}
-					else {
-						availableAwardXp = gameplayConstants.getGrantNormalXP(this.unitType.getLevel());
-					}
-					final List<CUnit> xpReceivingHeroes = new ArrayList<>();
-					final int heroExpRange = gameplayConstants.getHeroExpRange();
-					simulation.getWorldCollision().enumUnitsInRect(new Rectangle(getX() - heroExpRange,
-							getY() - heroExpRange, heroExpRange * 2, heroExpRange * 2), new CUnitExperienceEnumFunction(this, sourcePlayer, killedUnit, heroExpRange, xpReceivingHeroes));
-					if (xpReceivingHeroes.isEmpty()) {
-						if (gameplayConstants.isGlobalExperience()) {
-							for (int i = 0; i < WarsmashConstants.MAX_PLAYERS; i++) {
-								if (sourcePlayer.hasAlliance(i, CAllianceType.SHARED_XP)) {
-									xpReceivingHeroes.addAll(simulation.getPlayerHeroes(i));
-								}
-							}
-						}
-					}
-					for (final CUnit receivingHero : xpReceivingHeroes) {
-						final CAbilityHero heroData = receivingHero.getHeroData();
-						heroData.addXp(simulation, receivingHero,
-								(int) (availableAwardXp * (1f / xpReceivingHeroes.size())
-										* gameplayConstants.getHeroFactorXp(heroData.getHeroLevel())),
-								true);
-					}
-				}
-			}
-		}
-		fireDeathEvents(simulation);
-		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_DEATH);
-		if (eventList != null) {
-			for (final CWidgetEvent event : eventList) {
-				event.fire(this, CommonTriggerExecutionScope.unitDeathScope(JassGameEventsWar3.EVENT_UNIT_DEATH,
-						event.getTrigger(), this, source, simulation.getPlayer(this.playerIndex)));
-			}
-		}
-		simulation.getPlayer(this.playerIndex).fireUnitDeathEvents(this, source);
+		final CPlayer player = simulation.getPlayer(this.playerIndex);final CUnitKillPart1 _s45h11 = new CUnitKillPart1(this, player, source, simulation);
+_s45h11.run();
+CPlayer sourcePlayer = _s45h11.sourcePlayer;
 		if (isExplodesOnDeath()) {
 			setHidden(true);
 			simulation.createDeathExplodeEffect(this, this.explodesOnDeathBuffId);
@@ -3202,8 +1180,7 @@ public class CUnit extends CWidget {
 
 	public void killPathingInstance() {
 		if (this.pathingInstance != null) {
-			this.pathingInstance.remove();
-			this.pathingInstance = null;
+			this.pathingInstance.remove();new CUnitKillPathingInstancePart1(this).run();
 		}
 	}
 
@@ -3219,21 +1196,18 @@ public class CUnit extends CWidget {
 			final CUnit targetUnit = (CUnit) target;
 			final CUnitType targetUnitType = targetUnit.getUnitType();
 			if (targetUnit.isBuilding() && (targetUnitType.getBuildingPathingPixelMap() != null)) {
-				final BufferedImage buildingPathingPixelMap = targetUnitType.getBuildingPathingPixelMap();
-				final float targetX = target.getX();
-				final float targetY = target.getY();
+				final BufferedImage buildingPathingPixelMap = targetUnitType.getBuildingPathingPixelMap();final CUnitCanReachPart3 _s45h = new CUnitCanReachPart3(this, target);
+_s45h.run();
+CUnitCanReachPart2 _s45h12 = _s45h._s45h12;float targetY = _s45h.targetY;float targetX = _s45h12.targetX;
 				if (canReachToPathing(range, targetUnit.getFacing(), buildingPathingPixelMap, targetX, targetY)) {
 					return true;
 				}
 			}
 		}
 		else if (target instanceof CDestructable) {
-			final CDestructable targetDest = (CDestructable) target;
-			final CDestructableType targetDestType = targetDest.getDestType();
-			final BufferedImage pathingPixelMap = targetDest.isDead() ? targetDestType.getPathingDeathPixelMap()
-					: targetDestType.getPathingPixelMap();
-			final float targetX = target.getX();
-			final float targetY = target.getY();
+			final CDestructable targetDest = (CDestructable) target;final CUnitCanReachPart1 _s45h13 = new CUnitCanReachPart1(this, targetDest, target);
+_s45h13.run();
+float targetY = _s45h13.targetY;float targetX = _s45h13.targetX;BufferedImage pathingPixelMap = _s45h13.pathingPixelMap;
 			if ((pathingPixelMap != null) && canReachToPathing(range, 270, pathingPixelMap, targetX, targetY)) {
 				return true;
 			}
@@ -3250,21 +1224,9 @@ public class CUnit extends CWidget {
 		if (buildingPathingPixelMap == null) {
 			return canReach(targetX, targetY, range);
 		}
-		final int rotation = ((int) rotationForPathing + 450) % 360;
-		final float relativeOffsetX = getX() - targetX;
-		final float relativeOffsetY = getY() - targetY;
-		final int gridWidth = (rotation % 180) != 0 ? buildingPathingPixelMap.getHeight()
-				: buildingPathingPixelMap.getWidth();
-		final int gridHeight = (rotation % 180) != 0 ? buildingPathingPixelMap.getWidth()
-				: buildingPathingPixelMap.getHeight();
-		final int relativeGridX = (int) Math.floor(relativeOffsetX / 32f) + (gridWidth / 2);
-		final int relativeGridY = (int) Math.floor(relativeOffsetY / 32f) + (gridHeight / 2);
-		final int rangeInCells = (int) Math.floor(range / 32f) + 1;
-		final int rangeInCellsSquare = rangeInCells * rangeInCells;
-		int minCheckX = relativeGridX - rangeInCells;
-		int minCheckY = relativeGridY - rangeInCells;
-		int maxCheckX = relativeGridX + rangeInCells;
-		int maxCheckY = relativeGridY + rangeInCells;
+		final int rotation = ((int) rotationForPathing + 450) % 360;final CUnitCanReachToPathingPart3 _s45h = new CUnitCanReachToPathingPart3(this, targetX, buildingPathingPixelMap, range, rotation, targetY);
+_s45h.run();
+int maxCheckX = _s45h.maxCheckX;CUnitCanReachToPathingPart2 _s45h14 = _s45h._s45h14;int gridWidth = _s45h14.gridWidth;int relativeGridX = _s45h14.relativeGridX;int minCheckY = _s45h14.minCheckY;int minCheckX = _s45h14.minCheckX;int rangeInCellsSquare = _s45h14.rangeInCellsSquare;int gridHeight = _s45h14.gridHeight;int relativeGridY = _s45h14.relativeGridY;int maxCheckY = _s45h14.maxCheckY;
 		if ((minCheckX < gridWidth) && (maxCheckX >= 0)) {
 			if ((minCheckY < gridHeight) && (maxCheckY >= 0)) {
 				if (minCheckX < 0) {
@@ -3300,28 +1262,26 @@ public class CUnit extends CWidget {
 			final int rotation) {
 
 		// Below: y is downwards (:()
-		int x;
-		int y;
+		int x;int y;
 				{
 			final Object _sw71 = rotation;
 				if ((((Number) _sw71).intValue() == 90)) {
 
-								x = checkY;
-								y = buildingPathingPixelMap.getWidth() - 1 - checkX;
+								x = checkY;y = buildingPathingPixelMap.getWidth() - 1 - checkX;
 
 
 				}
 				else if ((((Number) _sw71).intValue() == 180)) {
 
-								x = buildingPathingPixelMap.getWidth() - 1 - checkX;
-								y = buildingPathingPixelMap.getHeight() - 1 - checkY;
+								x = buildingPathingPixelMap.getWidth() - 1 - checkX;y = buildingPathingPixelMap.getHeight() - 1 - checkY;
 
 
 				}
 				else if ((((Number) _sw71).intValue() == 270)) {
 
-								x = buildingPathingPixelMap.getHeight() - 1 - checkY;
-								y = checkX;
+								x = buildingPathingPixelMap.getHeight() - 1 - checkY;final CUnitGetRGBFromPixelDataPart1 _s45g1 = new CUnitGetRGBFromPixelDataPart1(this, checkX);
+_s45g1.run();
+y = _s45g1.y;
 
 
 				}
@@ -3365,150 +1325,8 @@ public class CUnit extends CWidget {
 
 	public boolean canBeTargetedBy(final CSimulation simulation, final CUnit source, final boolean targeted,
 			final EnumSet<CTargetType> targetsAllowed, final AbilityTargetCheckReceiver<CWidget> receiver) {
-		if ((this == source) && targetsAllowed.contains(CTargetType.NOTSELF)
-				&& !targetsAllowed.contains(CTargetType.SELF)) {
-			receiver.targetCheckFailed(CommandStringErrorKeys.UNABLE_TO_TARGET_SELF);
-			return false;
-		}
-		if (targetsAllowed.contains(CTargetType.PLAYERUNITS) && (source.getPlayerIndex() != getPlayerIndex())) {
-			receiver.targetCheckFailed(CommandStringErrorKeys.MUST_TARGET_ONE_OF_YOUR_OWN_UNITS);
-			return false;
-		}
-		if (targetsAllowed.contains(CTargetType.NON_MAGIC_IMMUNE) && isMagicImmune()) {
-			receiver.targetCheckFailed(CommandStringErrorKeys.THAT_UNIT_IS_IMMUNE_TO_MAGIC);
-			return false;
-		}
-		if (targeted && !isVisible(simulation, source.getPlayerIndex())) {
-			receiver.targetCheckFailed(CommandStringErrorKeys.MUST_TARGET_A_UNIT_WITH_THIS_ACTION);
-			return false;
-		}
-		if (targetsAllowed.containsAll(this.targetedAs) || (!targetsAllowed.contains(CTargetType.GROUND)
-				&& !targetsAllowed.contains(CTargetType.STRUCTURE) && !targetsAllowed.contains(CTargetType.AIR))) {
-			final int sourcePlayerIndex = source.getPlayerIndex();
-			final CPlayer sourcePlayer = simulation.getPlayer(sourcePlayerIndex);
-			if (!targetsAllowed.contains(CTargetType.ENEMIES)
-					|| !sourcePlayer.hasAlliance(this.playerIndex, CAllianceType.PASSIVE)
-					|| targetsAllowed.contains(CTargetType.FRIEND)) {
-				if (!targetsAllowed.contains(CTargetType.FRIEND)
-						|| sourcePlayer.hasAlliance(this.playerIndex, CAllianceType.PASSIVE)
-						|| targetsAllowed.contains(CTargetType.ENEMIES)) {
-					if (!targetsAllowed.contains(CTargetType.MECHANICAL)
-							|| this.classifications.contains(CUnitClassification.MECHANICAL)) {
-						if (!targetsAllowed.contains(CTargetType.ORGANIC)
-								|| !this.classifications.contains(CUnitClassification.MECHANICAL)) {
-							if (!targetsAllowed.contains(CTargetType.ANCIENT)
-									|| this.classifications.contains(CUnitClassification.ANCIENT)) {
-								if (!targetsAllowed.contains(CTargetType.NONANCIENT)
-										|| !this.classifications.contains(CUnitClassification.ANCIENT)) {
-									final boolean invulnerable = isInvulnerable();
-									if ((!invulnerable && (targetsAllowed.contains(CTargetType.VULNERABLE)
-											|| !targetsAllowed.contains(CTargetType.INVULNERABLE)))
-											|| (invulnerable && targetsAllowed.contains(CTargetType.INVULNERABLE))) {
-										if (!targetsAllowed.contains(CTargetType.HERO) || (getHeroData() != null)) {
-											if (!targetsAllowed.contains(CTargetType.NONHERO)
-													|| (getHeroData() == null)) {
-												if (isDead()) {
-													if (isRaisable() && isDecays() && isBoneCorpse()) {
-														if (targetsAllowed.contains(CTargetType.DEAD)) {
-															return true;
-														}
-														else {
-															receiver.targetCheckFailed(
-																	CommandStringErrorKeys.TARGET_MUST_BE_LIVING);
-														}
-													}
-													else {
-														receiver.targetCheckFailed(
-																CommandStringErrorKeys.MUST_TARGET_A_UNIT_WITH_THIS_ACTION);
-													}
-												}
-												else {
-													if (!targetsAllowed.contains(CTargetType.DEAD)
-															|| targetsAllowed.contains(CTargetType.ALIVE)) {
-														return true;
-													}
-													else {
-														receiver.targetCheckFailed(
-																CommandStringErrorKeys.MUST_TARGET_A_CORPSE);
-													}
-												}
-											}
-											else {
-												receiver.targetCheckFailed(
-														CommandStringErrorKeys.UNABLE_TO_TARGET_HEROES);
-											}
-										}
-										else {
-											receiver.targetCheckFailed(CommandStringErrorKeys.MUST_TARGET_A_HERO);
-										}
-									}
-									else {
-										if (invulnerable) {
-											receiver.targetCheckFailed(
-													CommandStringErrorKeys.THAT_TARGET_IS_INVULNERABLE);
-										}
-										else {
-											receiver.targetCheckFailed(
-													CommandStringErrorKeys.UNABLE_TO_TARGET_THIS_UNIT);
-										}
-									}
-								}
-								else {
-									receiver.targetCheckFailed(CommandStringErrorKeys.UNABLE_TO_TARGET_ANCIENTS);
-								}
-							}
-							else {
-								receiver.targetCheckFailed(CommandStringErrorKeys.MUST_TARGET_AN_ANCIENT);
-							}
-						}
-						else {
-							receiver.targetCheckFailed(CommandStringErrorKeys.MUST_TARGET_ORGANIC_UNITS);
-						}
-					}
-					else {
-						receiver.targetCheckFailed(CommandStringErrorKeys.UNABLE_TO_TARGET_ORGANIC_UNITS);
-					}
-				}
-				else {
-					receiver.targetCheckFailed(CommandStringErrorKeys.MUST_TARGET_A_FRIENDLY_UNIT);
-				}
-			}
-			else {
-				receiver.targetCheckFailed(CommandStringErrorKeys.MUST_TARGET_AN_ENEMY_UNIT);
-			}
-		}
-		else {
-			if (this.targetedAs.contains(CTargetType.GROUND) && !targetsAllowed.contains(CTargetType.GROUND)) {
-				receiver.targetCheckFailed(CommandStringErrorKeys.UNABLE_TO_TARGET_GROUND_UNITS);
-			}
-			else if (this.targetedAs.contains(CTargetType.STRUCTURE)
-					&& !targetsAllowed.contains(CTargetType.STRUCTURE)) {
-				receiver.targetCheckFailed(CommandStringErrorKeys.UNABLE_TO_TARGET_BUILDINGS);
-			}
-			else if (this.targetedAs.contains(CTargetType.AIR) && !targetsAllowed.contains(CTargetType.AIR)) {
-				receiver.targetCheckFailed(CommandStringErrorKeys.UNABLE_TO_TARGET_AIR_UNITS);
-			}
-			else if (this.targetedAs.contains(CTargetType.WARD) && !targetsAllowed.contains(CTargetType.WARD)) {
-				receiver.targetCheckFailed(CommandStringErrorKeys.UNABLE_TO_TARGET_WARDS);
-			}
-			else if (targetsAllowed.contains(CTargetType.GROUND)) {
-				receiver.targetCheckFailed(CommandStringErrorKeys.MUST_TARGET_A_GROUND_UNIT);
-			}
-			else if (targetsAllowed.contains(CTargetType.STRUCTURE)) {
-				receiver.targetCheckFailed(CommandStringErrorKeys.MUST_TARGET_A_BUILDING);
-			}
-			else if (targetsAllowed.contains(CTargetType.AIR)) {
-				receiver.targetCheckFailed(CommandStringErrorKeys.MUST_TARGET_AN_AIR_UNIT);
-			}
-			else if (targetsAllowed.contains(CTargetType.WARD)) {
-				receiver.targetCheckFailed(CommandStringErrorKeys.MUST_TARGET_A_WARD);
-			}
-			else {
-				receiver.targetCheckFailed(CommandStringErrorKeys.UNABLE_TO_TARGET_THIS_UNIT);
-			}
-		}
-		return false;
-	}
+return new CUnitMethodsPart4(this).run(simulation, source, targeted, targetsAllowed, receiver);
+}
 
 	public boolean isMovementDisabled() {
 		return (this.moveBehavior == null) || this.moveDisabled;
@@ -3564,16 +1382,7 @@ public class CUnit extends CWidget {
 	}
 
 	public void resurrect(final CSimulation simulation) {
-		simulation.getWorldCollision().removeUnit(this);
-		this.corpse = false;
-		this.boneCorpse = false;
-		this.deathTurnTick = 0;
-		this.explodesOnDeath = false;
-		this.explodesOnDeathBuffId = null;
-		setLife(simulation, getMaximumLife());
-		simulation.getWorldCollision().addUnit(this);
-		simulation.unitUpdatedType(this, this.typeId); // clear out some state
-		this.unitAnimationListener.playAnimation(true, PrimaryTag.STAND, SequenceUtils.EMPTY, 0.0f, true);
+		simulation.getWorldCollision().removeUnit(this);new CUnitResurrectPart1(this, simulation).run();
 	}
 
 
@@ -3649,9 +1458,9 @@ public class CUnit extends CWidget {
 		if (this.interruptedBehavior != null) {
 			return this.interruptedBehavior;
 		}
-		final COrder order = this.orderQueue.poll();
-		final CBehavior nextOrderBehavior = beginOrder(game, order);
-		this.stateNotifier.waypointsChanged();
+		final COrder order = this.orderQueue.poll();final CUnitPollNextOrderBehaviorPart3 _s45h = new CUnitPollNextOrderBehaviorPart3(this, order, game);
+_s45h.run();
+CBehavior nextOrderBehavior = _s45h.nextOrderBehavior;
 		return nextOrderBehavior;
 	}
 
@@ -3699,8 +1508,7 @@ public class CUnit extends CWidget {
 	}
 
 	public void setHidden(final boolean hidden) {
-		this.hidden = hidden;
-		this.stateNotifier.hideStateChanged();
+		this.hidden = hidden;new CUnitSetHiddenPart1(this).run();
 	}
 
 	public void setPaused(final boolean paused) {
@@ -3729,8 +1537,7 @@ public class CUnit extends CWidget {
 	}
 
 	public void setWorker(final CUnit unit, final boolean inside) {
-		this.worker = unit;
-		this.workerInside = inside;
+		this.worker = unit;new CUnitSetWorkerPart1(this, inside).run();
 	}
 
 	public CUnit getWorker() {
@@ -3749,18 +1556,14 @@ public class CUnit extends CWidget {
 		return this.powerWorkers;
 	}
 
-	private void nudgeAround(final CSimulation simulation, final CUnit structure) {
+	 void nudgeAround(final CSimulation simulation, final CUnit structure) {
 		setPointAndCheckUnstuck(structure.getX(), structure.getY(), simulation);
 	}
 
+	void s45SuperSetLife(final CSimulation simulation, final float life) { super.setLife(simulation, life); }
 	@Override
 	public void setLife(final CSimulation simulation, final float life) {
-		final boolean wasDead = isDead();
-		super.setLife(simulation, life);
-		if (isDead() && !wasDead) {
-			kill(simulation, null);
-		}
-		this.stateNotifier.lifeChanged();
+		final boolean wasDead = isDead();new CUnitSetLifePart1(this, life, wasDead, simulation).run();
 	}
 
 	private boolean queue(final CSimulation game, final War3ID rawcode, final QueueItemType queueItemType) {
@@ -3769,8 +1572,7 @@ public class CUnit extends CWidget {
 				setBuildQueueItem(game, i, rawcode, queueItemType);
 				if ((queueItemType == QueueItemType.UNIT) || (queueItemType == QueueItemType.RESEARCH)
 						|| (queueItemType == QueueItemType.SACRIFICE)) {
-					final CPlayer player = game.getPlayer(this.playerIndex);
-					player.addTechtreeInProgress(rawcode);
+					final CPlayer player = game.getPlayer(this.playerIndex);new CUnitQueuePart1(this, player, rawcode).run();
 				}
 				return true;
 			}
@@ -3798,8 +1600,9 @@ public class CUnit extends CWidget {
 			final Object _sw69 = this.buildQueueTypes[0];
 				if ((((Enum<?>) _sw69).name().equals("RESEARCH"))) {
 					 {
-								final War3ID rawcode = this.buildQueue[0];
-								final CUpgradeType trainedUnitType = simulation.getUpgradeData().getType(rawcode);
+								final War3ID rawcode = this.buildQueue[0];final CUnitGetBuildQueueTimeRemainingPart3 _s45p2 = new CUnitGetBuildQueueTimeRemainingPart3(this, rawcode, simulation);
+_s45p2.run();
+CUpgradeType trainedUnitType = _s45p2.trainedUnitType;
 								return trainedUnitType.getBuildTime(simulation.getPlayer(this.playerIndex).getTechtreeUnlocked(rawcode));
 							}
 
@@ -3813,8 +1616,9 @@ public class CUnit extends CWidget {
 				}
 				else if ((((Enum<?>) _sw69).name().equals("HERO_REVIVE"))) {
 					 {
-								final CUnit hero = simulation.getUnit(this.buildQueue[0].getValue());
-								final CUnitType trainedUnitType = hero.getUnitType();
+								final CUnit hero = simulation.getUnit(this.buildQueue[0].getValue());final CUnitGetBuildQueueTimeRemainingPart2 _s45p3 = new CUnitGetBuildQueueTimeRemainingPart2(this, hero);
+_s45p3.run();
+CUnitType trainedUnitType = _s45p3.trainedUnitType;
 								return simulation.getGameplayConstants().getHeroReviveTime(trainedUnitType.getBuildTime(),
 										hero.getHeroData().getHeroLevel());
 							}
@@ -3829,105 +1633,14 @@ public class CUnit extends CWidget {
 	}
 
 	public void cancelBuildQueueItem(final CSimulation game, final int cancelIndex) {
-		if ((cancelIndex >= 0) && (cancelIndex < this.buildQueueTypes.length)) {
-			final QueueItemType cancelledType = this.buildQueueTypes[cancelIndex];
-			if (cancelledType != null) {
-				// TODO refund here!
-				if (cancelIndex == 0) {
-					this.constructionProgress = 0.0f;
-										{
-						final Object _sw68 = cancelledType;
-							if ((((Enum<?>) _sw68).name().equals("SACRIFICE")) || (((Enum<?>) _sw68).name().equals("RESEARCH"))) {
-								 {
-
-													}
-
-							}
-							else if ((((Enum<?>) _sw68).name().equals("UNIT"))) {
-								 {
-														final CPlayer player = game.getPlayer(this.playerIndex);
-														final CUnitType unitType = game.getUnitData().getUnitType(this.buildQueue[cancelIndex]);
-														player.setFoodUsed(player.getFoodUsed() - unitType.getFoodUsed());
-
-													}
-
-							}
-							else if ((((Enum<?>) _sw68).name().equals("HERO_REVIVE"))) {
-								 {
-														final CPlayer player = game.getPlayer(this.playerIndex);
-														final CUnitType unitType = game.getUnit(this.buildQueue[cancelIndex].getValue()).getUnitType();
-														player.setFoodUsed(player.getFoodUsed() - unitType.getFoodUsed());
-
-													}
-
-							}
-					}
-				}
-								{
-					final Object _sw67 = cancelledType;
-						if ((((Enum<?>) _sw67).name().equals("RESEARCH"))) {
-							 {
-												final CPlayer player = game.getPlayer(this.playerIndex);
-												final CUpgradeType upgradeType = game.getUpgradeData().getType(this.buildQueue[cancelIndex]);
-												player.refundFor(upgradeType);
-												player.removeTechtreeInProgress(this.buildQueue[cancelIndex]);
-
-											}
-
-						}
-						else if ((((Enum<?>) _sw67).name().equals("UNIT"))) {
-							 {
-												final CPlayer player = game.getPlayer(this.playerIndex);
-												final CUnitType unitType = game.getUnitData().getUnitType(this.buildQueue[cancelIndex]);
-												player.refundFor(unitType);
-												player.removeTechtreeInProgress(this.buildQueue[cancelIndex]);
-
-											}
-
-						}
-						else if ((((Enum<?>) _sw67).name().equals("SACRIFICE"))) {
-							 {
-												final CPlayer player = game.getPlayer(this.playerIndex);
-												final CUnitType unitType = game.getUnitData().getUnitType(this.buildQueue[cancelIndex]);
-												player.refundFor(unitType);
-												player.removeTechtreeInProgress(this.buildQueue[cancelIndex]);
-
-												getWorker().setHidden(false);
-
-											}
-
-						}
-						else if ((((Enum<?>) _sw67).name().equals("HERO_REVIVE"))) {
-							 {
-												final CPlayer player = game.getPlayer(this.playerIndex);
-												final CUnit hero = game.getUnit(this.buildQueue[cancelIndex].getValue());
-												final CUnitType unitType = hero.getUnitType();
-												final CAbilityHero heroData = hero.getHeroData();
-												heroData.setReviving(false);
-												final CGameplayConstants gameplayConstants = game.getGameplayConstants();
-												player.refund(
-														gameplayConstants.getHeroReviveGoldCost(unitType.getGoldCost(), heroData.getHeroLevel()),
-														gameplayConstants.getHeroReviveLumberCost(unitType.getLumberCost(),
-																heroData.getHeroLevel()));
-
-											}
-
-						}
-				}
-				for (int i = cancelIndex; i < (this.buildQueueTypes.length - 1); i++) {
-					setBuildQueueItem(game, i, this.buildQueue[i + 1], this.buildQueueTypes[i + 1]);
-				}
-				setBuildQueueItem(game, this.buildQueue.length - 1, null, null);
-				this.stateNotifier.queueChanged();
-			}
-		}
-	}
+new CUnitMethodsPart10(this).run(game, cancelIndex);
+}
 
 	public void setBuildQueueItem(final CSimulation game, final int index, final War3ID rawcode,
 			final QueueItemType queueItemType) {
-		this.buildQueue[index] = rawcode;
-		this.buildQueueTypes[index] = queueItemType;
-		final CPlayer player = game.getPlayer(this.playerIndex);
+		this.buildQueue[index] = rawcode;final CUnitSetBuildQueueItemPart4 _s45p1 = new CUnitSetBuildQueueItemPart4(this, index);
+_s45p1.run();
+CPlayer player = _s45p1.player;
 		if (index == 0) {
 			this.queuedUnitFoodPaid = true;
 			if (rawcode != null) {
@@ -3939,10 +1652,7 @@ public class CUnit extends CWidget {
 							player.setFoodUsed(newFoodUsed);
 						}
 						else {
-							this.queuedUnitFoodPaid = false;
-							game.getCommandErrorListener().showInterfaceError(this.playerIndex,
-									CommandStringErrorKeys.NOT_ENOUGH_FOOD);
-							player.removeTechtreeInProgress(rawcode);
+							this.queuedUnitFoodPaid = false;new CUnitSetBuildQueueItemPart1(this, rawcode, game, player).run();
 						}
 					}
 				}
@@ -3954,9 +1664,7 @@ public class CUnit extends CWidget {
 							player.setFoodUsed(newFoodUsed);
 						}
 						else {
-							this.queuedUnitFoodPaid = false;
-							game.getCommandErrorListener().showInterfaceError(this.playerIndex,
-									CommandStringErrorKeys.NOT_ENOUGH_FOOD);
+							this.queuedUnitFoodPaid = false;new CUnitSetBuildQueueItemPart3(this, game).run();
 						}
 					}
 				}
@@ -3966,9 +1674,10 @@ public class CUnit extends CWidget {
 
 	public void queueTrainingUnit(final CSimulation game, final War3ID rawcode) {
 		if (queue(game, rawcode, QueueItemType.UNIT)) {
-			final CPlayer player = game.getPlayer(this.playerIndex);
-			final CUnitType unitType = game.getUnitData().getUnitType(rawcode);
-			final boolean isHeroType = unitType.isHero();
+			final CPlayer player = game.getPlayer(this.playerIndex);final CUnitQueueTrainingUnitPart2 _s45h = new CUnitQueueTrainingUnitPart2(this, rawcode, game);
+_s45h.run();
+boolean isHeroType = _s45h.isHeroType;
+
 			if (isHeroType && (player.getHeroTokens() > 0)) {
 				player.setHeroTokens(player.getHeroTokens() - 1);
 			}
@@ -3980,12 +1689,9 @@ public class CUnit extends CWidget {
 
 	public void queueSacrificingUnit(final CSimulation game, final War3ID rawcode, final CUnit sacrifice) {
 		if (queue(game, rawcode, QueueItemType.SACRIFICE)) {
-			sacrifice.setHidden(true);
-			setWorker(sacrifice, true);
-
-			final CPlayer player = game.getPlayer(this.playerIndex);
-			final CUnitType unitType = game.getUnitData().getUnitType(rawcode);
-			final boolean isHeroType = unitType.isHero();
+			sacrifice.setHidden(true);final CUnitQueueSacrificingUnitPart3 _s45h = new CUnitQueueSacrificingUnitPart3(this, sacrifice, rawcode, game);
+_s45h.run();
+CUnitQueueSacrificingUnitPart2 _s45h18 = _s45h._s45h18;boolean isHeroType = _s45h.isHeroType;CPlayer player = _s45h18.player;CUnitType unitType = _s45h18.unitType;
 			if (isHeroType && (player.getHeroTokens() > 0)) {
 				player.setHeroTokens(player.getHeroTokens() - 1);
 			}
@@ -3997,29 +1703,20 @@ public class CUnit extends CWidget {
 
 	public void queueRevivingHero(final CSimulation game, final CUnit hero) {
 		if (queue(game, new War3ID(hero.getHandleId()), QueueItemType.HERO_REVIVE)) {
-			hero.getHeroData().setReviving(true);
-			final CPlayer player = game.getPlayer(this.playerIndex);
-			final int heroReviveGoldCost = game.getGameplayConstants()
-					.getHeroReviveGoldCost(hero.getUnitType().getGoldCost(), hero.getHeroData().getHeroLevel());
-			final int heroReviveLumberCost = game.getGameplayConstants()
-					.getHeroReviveLumberCost(hero.getUnitType().getGoldCost(), hero.getHeroData().getHeroLevel());
-			player.charge(heroReviveGoldCost, heroReviveLumberCost);
+			hero.getHeroData().setReviving(true);new CUnitQueueRevivingHeroPart1(this, hero, game).run();
 		}
 	}
 
 	public void queueResearch(final CSimulation game, final War3ID rawcode) {
 		if (queue(game, rawcode, QueueItemType.RESEARCH)) {
-			final CPlayer player = game.getPlayer(this.playerIndex);
-			final CUpgradeType upgradeType = game.getUpgradeData().getType(rawcode);
-			player.chargeFor(upgradeType);
+			final CPlayer player = game.getPlayer(this.playerIndex);new CUnitQueueResearchPart1(this, player, rawcode, game).run();
 		}
 	}
 
 
 
 	public void setRallyPoint(final AbilityTarget target) {
-		this.rallyPoint = target;
-		this.stateNotifier.rallyPointChanged();
+		this.rallyPoint = target;new CUnitSetRallyPointPart1(this).run();
 	}
 
 	public void internalPublishHeroStatsChanged() {
@@ -4053,14 +1750,12 @@ public class CUnit extends CWidget {
 	}
 
 	public int setFoodMade(final int foodMade) {
-		final int delta = foodMade - this.foodMade;
-		this.foodMade = foodMade;
+		final int delta = foodMade - this.foodMade;new CUnitSetFoodMadePart1(this, foodMade).run();
 		return delta;
 	}
 
 	public int setFoodUsed(final int foodUsed) {
-		final int delta = foodUsed - this.foodUsed;
-		this.foodUsed = foodUsed;
+		final int delta = foodUsed - this.foodUsed;new CUnitSetFoodUsedPart1(this, foodUsed).run();
 		return delta;
 	}
 
@@ -4167,8 +1862,7 @@ public class CUnit extends CWidget {
 	}
 
 	public void setUnitSpecificCurrentAttacks(final List<CUnitAttack> unitSpecificCurrentAttacks) {
-		this.unitSpecificCurrentAttacks = unitSpecificCurrentAttacks;
-		computeDerivedFields(NonStackingStatBuffType.ATKSPD);
+		this.unitSpecificCurrentAttacks = unitSpecificCurrentAttacks;new CUnitSetUnitSpecificCurrentAttacksPart1(this).run();
 	}
 
 	public List<CUnitAttack> getUnitSpecificAttacks() {
@@ -4186,8 +1880,7 @@ public class CUnit extends CWidget {
 	}
 
 	public void setDisableAttacks(final boolean disableAttacks) {
-		this.disableAttacks = disableAttacks;
-		this.stateNotifier.attacksChanged();
+		this.disableAttacks = disableAttacks;new CUnitSetDisableAttacksPart1(this).run();
 	}
 
 	public boolean isDisableAttacks() {
@@ -4195,11 +1888,7 @@ public class CUnit extends CWidget {
 	}
 
 	public void onPickUpItem(final CSimulation game, final CItem item, final boolean playUserUISounds) {
-		this.stateNotifier.inventoryChanged();
-		if (playUserUISounds) {
-			game.unitPickUpItemEvent(this, item);
-		}
-		firePickUpItemEvents(game, item);
+		this.stateNotifier.inventoryChanged();new CUnitOnPickUpItemPart1(this, item, playUserUISounds, game).run();
 	}
 
 	public void onDropItem(final CSimulation game, final CItem droppedItem, final boolean playUserUISounds) {
@@ -4229,27 +1918,7 @@ public class CUnit extends CWidget {
 	}
 
 	public void onRemove(final CSimulation simulation) {
-		final CPlayer player = simulation.getPlayer(this.playerIndex);
-		if (WarsmashConstants.FIRE_DEATH_EVENTS_ON_REMOVEUNIT) {
-			// Firing userspace triggers here causes items to appear around the player bases
-			// in melee games.
-			// (See "Remove creeps and critters from used start locations" implementation)
-			setLife(simulation, 0);
-		}
-		else {
-			if (!isDead()) {
-				if (this.constructing) {
-					player.removeTechtreeInProgress(this.unitType.getTypeId());
-				}
-				else {
-					player.removeTechtreeUnlocked(simulation, this.unitType.getTypeId());
-				}
-			} // else techtree was removed upon death
-			setHidden(true);
-			// setting hidden to let things that refer to this before it gets garbage
-			// collected see it as basically worthless
-		}
-		simulation.getWorldCollision().removeUnit(this);
+		final CPlayer player = simulation.getPlayer(this.playerIndex);new CUnitOnRemovePart1(this, simulation, player).run();
 	}
 
 
@@ -4257,67 +1926,11 @@ public class CUnit extends CWidget {
 
 
 	public void cancelUpgrade(final CSimulation game) {
-		final CPlayer player = game.getPlayer(this.playerIndex);
-		player.setUnitFoodUsed(this, this.unitType.getFoodUsed());
-		int goldCost, lumberCost;
-		final CUnitType newUpgradeUnitType = game.getUnitData().getUnitType(this.upgradeIdType);
-		if (game.getGameplayConstants().isRelativeUpgradeCosts()) {
-			goldCost = newUpgradeUnitType.getGoldCost() - this.unitType.getGoldCost();
-			lumberCost = newUpgradeUnitType.getLumberCost() - this.unitType.getLumberCost();
-		}
-		else {
-			goldCost = newUpgradeUnitType.getGoldCost();
-			lumberCost = newUpgradeUnitType.getLumberCost();
-		}
-		player.refund(goldCost, lumberCost);
-
-		final Iterator<CAbility> abilityIterator = this.abilities.iterator();
-		while (abilityIterator.hasNext()) {
-			final CAbility ability = abilityIterator.next();
-			if (ability instanceof CAbilityBuildInProgress) {
-				abilityIterator.remove();
-			}
-			else {
-				ability.setDisabled(false, CAbilityDisableType.CONSTRUCTION);
-				ability.setIconShowing(true);
-			}
-		}
-		checkDisabledAbilities(game, false);
-
-		game.unitCancelUpgradingEvent(this, this.upgradeIdType);
-		this.upgradeIdType = null;
-		this.constructing = false;
-		this.constructionProgress = 0;
-		this.unitAnimationListener.playAnimation(true, PrimaryTag.STAND, SequenceUtils.EMPTY, 0.0f, true);
+		final CPlayer player = game.getPlayer(this.playerIndex);new CUnitCancelUpgradePart1(this, player, game).run();
 	}
 
 	public void beginUpgrade(final CSimulation game, final War3ID rawcode) {
-		this.upgradeIdType = rawcode;
-		this.constructing = true;
-		this.constructionProgress = 0;
-
-		final CPlayer player = game.getPlayer(this.playerIndex);
-		final CUnitType newUpgradeUnitType = game.getUnitData().getUnitType(rawcode);
-		player.setUnitFoodUsed(this, newUpgradeUnitType.getFoodUsed());
-		int goldCost, lumberCost;
-		if (game.getGameplayConstants().isRelativeUpgradeCosts()) {
-			goldCost = newUpgradeUnitType.getGoldCost() - this.unitType.getGoldCost();
-			lumberCost = newUpgradeUnitType.getLumberCost() - this.unitType.getLumberCost();
-		}
-		else {
-			goldCost = newUpgradeUnitType.getGoldCost();
-			lumberCost = newUpgradeUnitType.getLumberCost();
-		}
-		player.charge(goldCost, lumberCost);
-		add(game, new CAbilityBuildInProgress(game.getHandleIdAllocator().createId()));
-		for (final CAbility ability : getAbilities()) {
-			ability.visit(AbilityDisableWhileUpgradingVisitor.INSTANCE);
-		}
-		checkDisabledAbilities(game, true);
-		player.addTechtreeInProgress(rawcode);
-
-		game.unitUpgradingEvent(this, rawcode);
-		this.unitAnimationListener.playAnimation(true, PrimaryTag.BIRTH, SequenceUtils.EMPTY, 0.0f, true);
+		this.upgradeIdType = rawcode;new CUnitBeginUpgradePart1(this, rawcode, game).run();
 	}
 
 	public void setUnitState(final CSimulation game, final CUnitState whichUnitState, final float value) {
@@ -4378,210 +1991,13 @@ public class CUnit extends CWidget {
 	}
 
 	public boolean isUnitType(final CUnitTypeJass whichUnitType) {
-				{
-			final Object _sw64 = whichUnitType;
-			final boolean _swMatched64 = ((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT"))) || ((((Enum<?>) _sw64).name().equals("SUMMONED"))) || ((((Enum<?>) _sw64).name().equals("STUNNED"))) || ((((Enum<?>) _sw64).name().equals("PLAGUED"))) || ((((Enum<?>) _sw64).name().equals("SNARED"))) || ((((Enum<?>) _sw64).name().equals("UNDEAD"))) || ((((Enum<?>) _sw64).name().equals("MECHANICAL"))) || ((((Enum<?>) _sw64).name().equals("PEON"))) || ((((Enum<?>) _sw64).name().equals("SAPPER"))) || ((((Enum<?>) _sw64).name().equals("TOWNHALL"))) || ((((Enum<?>) _sw64).name().equals("ANCIENT"))) || ((((Enum<?>) _sw64).name().equals("TAUREN"))) || ((((Enum<?>) _sw64).name().equals("POISONED"))) || ((((Enum<?>) _sw64).name().equals("POLYMORPHED"))) || ((((Enum<?>) _sw64).name().equals("SLEEPING"))) || ((((Enum<?>) _sw64).name().equals("RESISTANT"))) || ((((Enum<?>) _sw64).name().equals("ETHEREAL"))) || ((((Enum<?>) _sw64).name().equals("MAGIC_IMMUNE")));
-			do {
-				if (((((Enum<?>) _sw64).name().equals("HERO")))) {
-
-								return isHero();
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD")))) {
-
-								return isDead();
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE")))) {
-
-								return isBuilding();
-
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING")))) {
-
-								return this.targetedAs.contains(CTargetType.AIR);
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND")))) {
-
-								return this.targetedAs.contains(CTargetType.GROUND);
-
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING")))) {
-
-								for (final CUnitAttack attack : getCurrentAttacks()) {
-									if (attack.getTargetsAllowed().contains(CTargetType.AIR)) {
-										return true;
-									}
-								}
-								return false;
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND")))) {
-
-								for (final CUnitAttack attack : getCurrentAttacks()) {
-									if (attack.getTargetsAllowed().contains(CTargetType.GROUND)) {
-										return true;
-									}
-								}
-								return false;
-
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER")))) {
-
-								boolean hasAttacks = false;
-								for (final CUnitAttack attack : getCurrentAttacks()) {
-									if (attack.getWeaponType() != CWeaponType.NORMAL) {
-										return false;
-									}
-									hasAttacks = true;
-								}
-								return hasAttacks;
-
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER")))) {
-
-								for (final CUnitAttack attack : getCurrentAttacks()) {
-									if (attack.getWeaponType() != CWeaponType.NORMAL) {
-										return true;
-									}
-								}
-								return false;
-
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT")))) {
-
-								return this.classifications.contains(CUnitClassification.GIANT);
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT"))) || ((((Enum<?>) _sw64).name().equals("SUMMONED")))) {
-
-								return this.classifications.contains(CUnitClassification.SUMMONED);
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT"))) || ((((Enum<?>) _sw64).name().equals("SUMMONED"))) || ((((Enum<?>) _sw64).name().equals("STUNNED")))) {
-
-								return getCurrentBehavior().getHighlightOrderId() == OrderIds.stunned;
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT"))) || ((((Enum<?>) _sw64).name().equals("SUMMONED"))) || ((((Enum<?>) _sw64).name().equals("STUNNED"))) || ((((Enum<?>) _sw64).name().equals("PLAGUED")))) {
-
-								throw new UnsupportedOperationException(
-										"cannot ask engine if unit is plagued: plague is not yet implemented");
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT"))) || ((((Enum<?>) _sw64).name().equals("SUMMONED"))) || ((((Enum<?>) _sw64).name().equals("STUNNED"))) || ((((Enum<?>) _sw64).name().equals("PLAGUED"))) || ((((Enum<?>) _sw64).name().equals("SNARED")))) {
-
-								boolean isSnared = false;
-								for (final StateModBuff buff : this.stateModBuffs) {
-									if (buff.getBuffType() == StateModBuffType.SNARED) {
-										if (buff.getValue() != 0) {
-											isSnared = true;
-										}
-									}
-								}
-								return isSnared;
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT"))) || ((((Enum<?>) _sw64).name().equals("SUMMONED"))) || ((((Enum<?>) _sw64).name().equals("STUNNED"))) || ((((Enum<?>) _sw64).name().equals("PLAGUED"))) || ((((Enum<?>) _sw64).name().equals("SNARED"))) || ((((Enum<?>) _sw64).name().equals("UNDEAD")))) {
-
-								return this.classifications.contains(CUnitClassification.UNDEAD);
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT"))) || ((((Enum<?>) _sw64).name().equals("SUMMONED"))) || ((((Enum<?>) _sw64).name().equals("STUNNED"))) || ((((Enum<?>) _sw64).name().equals("PLAGUED"))) || ((((Enum<?>) _sw64).name().equals("SNARED"))) || ((((Enum<?>) _sw64).name().equals("UNDEAD"))) || ((((Enum<?>) _sw64).name().equals("MECHANICAL")))) {
-
-								return this.classifications.contains(CUnitClassification.MECHANICAL);
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT"))) || ((((Enum<?>) _sw64).name().equals("SUMMONED"))) || ((((Enum<?>) _sw64).name().equals("STUNNED"))) || ((((Enum<?>) _sw64).name().equals("PLAGUED"))) || ((((Enum<?>) _sw64).name().equals("SNARED"))) || ((((Enum<?>) _sw64).name().equals("UNDEAD"))) || ((((Enum<?>) _sw64).name().equals("MECHANICAL"))) || ((((Enum<?>) _sw64).name().equals("PEON")))) {
-
-								return this.classifications.contains(CUnitClassification.PEON);
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT"))) || ((((Enum<?>) _sw64).name().equals("SUMMONED"))) || ((((Enum<?>) _sw64).name().equals("STUNNED"))) || ((((Enum<?>) _sw64).name().equals("PLAGUED"))) || ((((Enum<?>) _sw64).name().equals("SNARED"))) || ((((Enum<?>) _sw64).name().equals("UNDEAD"))) || ((((Enum<?>) _sw64).name().equals("MECHANICAL"))) || ((((Enum<?>) _sw64).name().equals("PEON"))) || ((((Enum<?>) _sw64).name().equals("SAPPER")))) {
-
-								return this.classifications.contains(CUnitClassification.SAPPER);
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT"))) || ((((Enum<?>) _sw64).name().equals("SUMMONED"))) || ((((Enum<?>) _sw64).name().equals("STUNNED"))) || ((((Enum<?>) _sw64).name().equals("PLAGUED"))) || ((((Enum<?>) _sw64).name().equals("SNARED"))) || ((((Enum<?>) _sw64).name().equals("UNDEAD"))) || ((((Enum<?>) _sw64).name().equals("MECHANICAL"))) || ((((Enum<?>) _sw64).name().equals("PEON"))) || ((((Enum<?>) _sw64).name().equals("SAPPER"))) || ((((Enum<?>) _sw64).name().equals("TOWNHALL")))) {
-
-								return this.classifications.contains(CUnitClassification.TOWNHALL);
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT"))) || ((((Enum<?>) _sw64).name().equals("SUMMONED"))) || ((((Enum<?>) _sw64).name().equals("STUNNED"))) || ((((Enum<?>) _sw64).name().equals("PLAGUED"))) || ((((Enum<?>) _sw64).name().equals("SNARED"))) || ((((Enum<?>) _sw64).name().equals("UNDEAD"))) || ((((Enum<?>) _sw64).name().equals("MECHANICAL"))) || ((((Enum<?>) _sw64).name().equals("PEON"))) || ((((Enum<?>) _sw64).name().equals("SAPPER"))) || ((((Enum<?>) _sw64).name().equals("TOWNHALL"))) || ((((Enum<?>) _sw64).name().equals("ANCIENT")))) {
-
-								return this.classifications.contains(CUnitClassification.ANCIENT);
-
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT"))) || ((((Enum<?>) _sw64).name().equals("SUMMONED"))) || ((((Enum<?>) _sw64).name().equals("STUNNED"))) || ((((Enum<?>) _sw64).name().equals("PLAGUED"))) || ((((Enum<?>) _sw64).name().equals("SNARED"))) || ((((Enum<?>) _sw64).name().equals("UNDEAD"))) || ((((Enum<?>) _sw64).name().equals("MECHANICAL"))) || ((((Enum<?>) _sw64).name().equals("PEON"))) || ((((Enum<?>) _sw64).name().equals("SAPPER"))) || ((((Enum<?>) _sw64).name().equals("TOWNHALL"))) || ((((Enum<?>) _sw64).name().equals("ANCIENT"))) || ((((Enum<?>) _sw64).name().equals("TAUREN")))) {
-
-								return this.classifications.contains(CUnitClassification.TAUREN);
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT"))) || ((((Enum<?>) _sw64).name().equals("SUMMONED"))) || ((((Enum<?>) _sw64).name().equals("STUNNED"))) || ((((Enum<?>) _sw64).name().equals("PLAGUED"))) || ((((Enum<?>) _sw64).name().equals("SNARED"))) || ((((Enum<?>) _sw64).name().equals("UNDEAD"))) || ((((Enum<?>) _sw64).name().equals("MECHANICAL"))) || ((((Enum<?>) _sw64).name().equals("PEON"))) || ((((Enum<?>) _sw64).name().equals("SAPPER"))) || ((((Enum<?>) _sw64).name().equals("TOWNHALL"))) || ((((Enum<?>) _sw64).name().equals("ANCIENT"))) || ((((Enum<?>) _sw64).name().equals("TAUREN"))) || ((((Enum<?>) _sw64).name().equals("POISONED")))) {
-
-								throw new UnsupportedOperationException(
-										"cannot ask engine if unit is poisoned: poison is not yet implemented");
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT"))) || ((((Enum<?>) _sw64).name().equals("SUMMONED"))) || ((((Enum<?>) _sw64).name().equals("STUNNED"))) || ((((Enum<?>) _sw64).name().equals("PLAGUED"))) || ((((Enum<?>) _sw64).name().equals("SNARED"))) || ((((Enum<?>) _sw64).name().equals("UNDEAD"))) || ((((Enum<?>) _sw64).name().equals("MECHANICAL"))) || ((((Enum<?>) _sw64).name().equals("PEON"))) || ((((Enum<?>) _sw64).name().equals("SAPPER"))) || ((((Enum<?>) _sw64).name().equals("TOWNHALL"))) || ((((Enum<?>) _sw64).name().equals("ANCIENT"))) || ((((Enum<?>) _sw64).name().equals("TAUREN"))) || ((((Enum<?>) _sw64).name().equals("POISONED"))) || ((((Enum<?>) _sw64).name().equals("POLYMORPHED")))) {
-
-								throw new UnsupportedOperationException(
-										"cannot ask engine if unit is POLYMORPHED: POLYMORPHED is not yet implemented");
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT"))) || ((((Enum<?>) _sw64).name().equals("SUMMONED"))) || ((((Enum<?>) _sw64).name().equals("STUNNED"))) || ((((Enum<?>) _sw64).name().equals("PLAGUED"))) || ((((Enum<?>) _sw64).name().equals("SNARED"))) || ((((Enum<?>) _sw64).name().equals("UNDEAD"))) || ((((Enum<?>) _sw64).name().equals("MECHANICAL"))) || ((((Enum<?>) _sw64).name().equals("PEON"))) || ((((Enum<?>) _sw64).name().equals("SAPPER"))) || ((((Enum<?>) _sw64).name().equals("TOWNHALL"))) || ((((Enum<?>) _sw64).name().equals("ANCIENT"))) || ((((Enum<?>) _sw64).name().equals("TAUREN"))) || ((((Enum<?>) _sw64).name().equals("POISONED"))) || ((((Enum<?>) _sw64).name().equals("POLYMORPHED"))) || ((((Enum<?>) _sw64).name().equals("SLEEPING")))) {
-
-								boolean isSleeping = false;
-								for (final StateModBuff buff : this.stateModBuffs) {
-									if (buff.getBuffType() == StateModBuffType.SLEEPING) {
-										if (buff.getValue() != 0) {
-											isSleeping = true;
-										}
-									}
-								}
-								return isSleeping;
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT"))) || ((((Enum<?>) _sw64).name().equals("SUMMONED"))) || ((((Enum<?>) _sw64).name().equals("STUNNED"))) || ((((Enum<?>) _sw64).name().equals("PLAGUED"))) || ((((Enum<?>) _sw64).name().equals("SNARED"))) || ((((Enum<?>) _sw64).name().equals("UNDEAD"))) || ((((Enum<?>) _sw64).name().equals("MECHANICAL"))) || ((((Enum<?>) _sw64).name().equals("PEON"))) || ((((Enum<?>) _sw64).name().equals("SAPPER"))) || ((((Enum<?>) _sw64).name().equals("TOWNHALL"))) || ((((Enum<?>) _sw64).name().equals("ANCIENT"))) || ((((Enum<?>) _sw64).name().equals("TAUREN"))) || ((((Enum<?>) _sw64).name().equals("POISONED"))) || ((((Enum<?>) _sw64).name().equals("POLYMORPHED"))) || ((((Enum<?>) _sw64).name().equals("SLEEPING"))) || ((((Enum<?>) _sw64).name().equals("RESISTANT")))) {
-
-								return this.resistant;
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT"))) || ((((Enum<?>) _sw64).name().equals("SUMMONED"))) || ((((Enum<?>) _sw64).name().equals("STUNNED"))) || ((((Enum<?>) _sw64).name().equals("PLAGUED"))) || ((((Enum<?>) _sw64).name().equals("SNARED"))) || ((((Enum<?>) _sw64).name().equals("UNDEAD"))) || ((((Enum<?>) _sw64).name().equals("MECHANICAL"))) || ((((Enum<?>) _sw64).name().equals("PEON"))) || ((((Enum<?>) _sw64).name().equals("SAPPER"))) || ((((Enum<?>) _sw64).name().equals("TOWNHALL"))) || ((((Enum<?>) _sw64).name().equals("ANCIENT"))) || ((((Enum<?>) _sw64).name().equals("TAUREN"))) || ((((Enum<?>) _sw64).name().equals("POISONED"))) || ((((Enum<?>) _sw64).name().equals("POLYMORPHED"))) || ((((Enum<?>) _sw64).name().equals("SLEEPING"))) || ((((Enum<?>) _sw64).name().equals("RESISTANT"))) || ((((Enum<?>) _sw64).name().equals("ETHEREAL")))) {
-
-								boolean isEthereal = false;
-								for (final StateModBuff buff : this.stateModBuffs) {
-									if (buff.getBuffType() == StateModBuffType.ETHEREAL) {
-										if (buff.getValue() != 0) {
-											isEthereal = true;
-										}
-									}
-								}
-								return isEthereal;
-
-				}
-				if (((((Enum<?>) _sw64).name().equals("HERO"))) || ((((Enum<?>) _sw64).name().equals("DEAD"))) || ((((Enum<?>) _sw64).name().equals("STRUCTURE"))) || ((((Enum<?>) _sw64).name().equals("FLYING"))) || ((((Enum<?>) _sw64).name().equals("GROUND"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_FLYING"))) || ((((Enum<?>) _sw64).name().equals("ATTACKS_GROUND"))) || ((((Enum<?>) _sw64).name().equals("MELEE_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("RANGED_ATTACKER"))) || ((((Enum<?>) _sw64).name().equals("GIANT"))) || ((((Enum<?>) _sw64).name().equals("SUMMONED"))) || ((((Enum<?>) _sw64).name().equals("STUNNED"))) || ((((Enum<?>) _sw64).name().equals("PLAGUED"))) || ((((Enum<?>) _sw64).name().equals("SNARED"))) || ((((Enum<?>) _sw64).name().equals("UNDEAD"))) || ((((Enum<?>) _sw64).name().equals("MECHANICAL"))) || ((((Enum<?>) _sw64).name().equals("PEON"))) || ((((Enum<?>) _sw64).name().equals("SAPPER"))) || ((((Enum<?>) _sw64).name().equals("TOWNHALL"))) || ((((Enum<?>) _sw64).name().equals("ANCIENT"))) || ((((Enum<?>) _sw64).name().equals("TAUREN"))) || ((((Enum<?>) _sw64).name().equals("POISONED"))) || ((((Enum<?>) _sw64).name().equals("POLYMORPHED"))) || ((((Enum<?>) _sw64).name().equals("SLEEPING"))) || ((((Enum<?>) _sw64).name().equals("RESISTANT"))) || ((((Enum<?>) _sw64).name().equals("ETHEREAL"))) || ((((Enum<?>) _sw64).name().equals("MAGIC_IMMUNE")))) {
-
-								return isMagicImmune();
-
-				}
-			} while (false);
-		}
-		return false;
-	}
+return new CUnitMethodsPart6(this).run(whichUnitType);
+}
 
 	public void addCheesyStateModBuff(final CSimulation game, final StateModBuffType type) {
 		// this might be less efficient than the original state mod buff system,
 		// and cannot access the Detector Levels, etc, with the value
-		addStateModBuff(new StateModBuff(type, CHEESY_UNIQUE_NUMBER));
-		computeUnitState(game, type);
+		addStateModBuff(new StateModBuff(type, CHEESY_UNIQUE_NUMBER));new CUnitAddCheesyStateModBuffPart1(this, game, type).run();
 	}
 
 	public boolean removeCheesyStateModBuff(final CSimulation game, final StateModBuffType type) {
@@ -4595,282 +2011,19 @@ public class CUnit extends CWidget {
 			}
 		}
 		if (toRemove != null) {
-			removeStateModBuff(toRemove);
-			computeUnitState(game, type);
+			removeStateModBuff(toRemove);new CUnitRemoveCheesyStateModBuffPart1(this, type, game).run();
 			return true;
 		}
 		return false;
 	}
 
 	public boolean addUnitType(final CSimulation game, final CUnitTypeJass whichUnitType) {
-				{
-			final Object _sw63 = whichUnitType;
-				if ((((Enum<?>) _sw63).name().equals("HERO")) || (((Enum<?>) _sw63).name().equals("ATTACKS_FLYING")) || (((Enum<?>) _sw63).name().equals("ATTACKS_GROUND")) || (((Enum<?>) _sw63).name().equals("MELEE_ATTACKER")) || (((Enum<?>) _sw63).name().equals("RANGED_ATTACKER")) || (((Enum<?>) _sw63).name().equals("PLAGUED")) || (((Enum<?>) _sw63).name().equals("POISONED")) || (((Enum<?>) _sw63).name().equals("POLYMORPHED"))) {
-
-								// types which we are not allowing them to add and remove
-								// I read online on a Hive thing that maybe users expect the API for these types
-								// to be something that doesn't work, i.e. "IsUnitType(UNIT_TYPE_STUNNED)" would
-								// return false on a stunned unit, but would return true if they use
-								// "UnitAddType(UNIT_TYPE_STUNNED)"
-								// then check for it. Seems extremely bogus but it's possible some custom
-								// content might
-								// depend on the pointless "feature" of adding and remove a setting that doesn't
-								// work.
-								// If you are here reading this because you're playing something that depends on
-								// this
-								// "feature" then this would be the place to add it
-								return false;
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("SNARED"))) {
-
-								addCheesyStateModBuff(game, StateModBuffType.SNARED);
-								return true;
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("STUNNED"))) {
-
-								addCheesyStateModBuff(game, StateModBuffType.STUN);
-								return true;
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("SLEEPING"))) {
-
-								addCheesyStateModBuff(game, StateModBuffType.SLEEPING);
-								return true;
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("DEAD"))) {
-
-								if (!isDead()) {
-									kill(game);
-									return true;
-								}
-								return false;
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("STRUCTURE"))) {
-
-								if (!isBuilding()) {
-									// below is maybe not what wc3 actually does. the "Factory" ability
-									// for pocket factory sets it to structure kind of like this,
-									// but probably doesn't interact with its world collision (?)
-									game.getWorldCollision().removeUnit(this);
-									setStructure(true);
-									game.getWorldCollision().addUnit(this);
-									return true;
-								}
-								return false;
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("FLYING"))) {
-
-								return this.targetedAs.add(CTargetType.AIR);
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("GROUND"))) {
-
-								return this.targetedAs.add(CTargetType.GROUND);
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("GIANT"))) {
-
-								return this.classifications.add(CUnitClassification.GIANT);
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("SUMMONED"))) {
-
-								return this.classifications.add(CUnitClassification.SUMMONED);
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("UNDEAD"))) {
-
-								return this.classifications.add(CUnitClassification.UNDEAD);
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("MECHANICAL"))) {
-
-								return this.classifications.add(CUnitClassification.MECHANICAL);
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("PEON"))) {
-
-								return this.classifications.add(CUnitClassification.PEON);
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("SAPPER"))) {
-
-								return this.classifications.add(CUnitClassification.SAPPER);
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("TOWNHALL"))) {
-
-								return this.classifications.add(CUnitClassification.TOWNHALL);
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("ANCIENT"))) {
-
-								return this.classifications.add(CUnitClassification.ANCIENT);
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("TAUREN"))) {
-
-								return this.classifications.add(CUnitClassification.TAUREN);
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("RESISTANT"))) {
-
-								addCheesyStateModBuff(game, StateModBuffType.RESISTANT);
-								return true;
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("ETHEREAL"))) {
-
-								addCheesyStateModBuff(game, StateModBuffType.ETHEREAL);
-								return true;
-
-				}
-				else if ((((Enum<?>) _sw63).name().equals("MAGIC_IMMUNE"))) {
-
-								addCheesyStateModBuff(game, StateModBuffType.MAGIC_IMMUNE);
-								return true;
-
-				}
-		}
-		return false;
-	}
+return new CUnitMethodsPart7(this).run(game, whichUnitType);
+}
 
 	public boolean removeUnitType(final CSimulation game, final CUnitTypeJass whichUnitType) {
-				{
-			final Object _sw62 = whichUnitType;
-				if ((((Enum<?>) _sw62).name().equals("HERO")) || (((Enum<?>) _sw62).name().equals("ATTACKS_FLYING")) || (((Enum<?>) _sw62).name().equals("ATTACKS_GROUND")) || (((Enum<?>) _sw62).name().equals("MELEE_ATTACKER")) || (((Enum<?>) _sw62).name().equals("RANGED_ATTACKER")) || (((Enum<?>) _sw62).name().equals("PLAGUED")) || (((Enum<?>) _sw62).name().equals("POISONED")) || (((Enum<?>) _sw62).name().equals("POLYMORPHED"))) {
-
-								// types which we are not allowing them to add and remove
-								// I read online on a Hive thing that maybe users expect the API for these types
-								// to be something that doesn't work, i.e. "IsUnitType(UNIT_TYPE_STUNNED)" would
-								// return false on a stunned unit, but would return true if they use
-								// "UnitAddType(UNIT_TYPE_STUNNED)"
-								// then check for it. Seems extremely bogus but it's possible some custom
-								// content might
-								// depend on the pointless "feature" of adding and remove a setting that doesn't
-								// work.
-								// If you are here reading this because you're playing something that depends on
-								// this
-								// "feature" then this would be the place to add it
-								return false;
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("SNARED"))) {
-
-								return removeCheesyStateModBuff(game, StateModBuffType.SNARED);
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("STUNNED"))) {
-
-								return removeCheesyStateModBuff(game, StateModBuffType.STUN);
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("SLEEPING"))) {
-
-								return removeCheesyStateModBuff(game, StateModBuffType.SLEEPING);
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("DEAD"))) {
-
-								if (isDead()) {
-									resurrect(game);
-									return true;
-								}
-								return false;
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("STRUCTURE"))) {
-
-								if (isBuilding()) {
-									// below is maybe not what wc3 actually does. the "Factory" ability
-									// for pocket factory sets it to structure kind of like this,
-									// but probably doesn't interact with its world collision (?)
-									game.getWorldCollision().removeUnit(this);
-									setStructure(false);
-									game.getWorldCollision().addUnit(this);
-									return true;
-								}
-								return false;
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("FLYING"))) {
-
-								return this.targetedAs.remove(CTargetType.AIR);
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("GROUND"))) {
-
-								return this.targetedAs.remove(CTargetType.GROUND);
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("GIANT"))) {
-
-								return this.classifications.remove(CUnitClassification.GIANT);
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("SUMMONED"))) {
-
-								return this.classifications.remove(CUnitClassification.SUMMONED);
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("UNDEAD"))) {
-
-								return this.classifications.remove(CUnitClassification.UNDEAD);
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("MECHANICAL"))) {
-
-								return this.classifications.remove(CUnitClassification.MECHANICAL);
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("PEON"))) {
-
-								return this.classifications.remove(CUnitClassification.PEON);
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("SAPPER"))) {
-
-								return this.classifications.remove(CUnitClassification.SAPPER);
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("TOWNHALL"))) {
-
-								return this.classifications.remove(CUnitClassification.TOWNHALL);
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("ANCIENT"))) {
-
-								return this.classifications.remove(CUnitClassification.ANCIENT);
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("TAUREN"))) {
-
-								return this.classifications.remove(CUnitClassification.TAUREN);
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("RESISTANT"))) {
-
-								return removeCheesyStateModBuff(game, StateModBuffType.RESISTANT);
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("ETHEREAL"))) {
-
-								return removeCheesyStateModBuff(game, StateModBuffType.ETHEREAL);
-
-				}
-				else if ((((Enum<?>) _sw62).name().equals("MAGIC_IMMUNE"))) {
-
-								return removeCheesyStateModBuff(game, StateModBuffType.MAGIC_IMMUNE);
-
-				}
-		}
-		return false;
-	}
+return new CUnitMethodsPart8(this).run(game, whichUnitType);
+}
 
 	public int getTriggerEditorCustomValue() {
 		return this.triggerEditorCustomValue;
@@ -4921,74 +2074,30 @@ public class CUnit extends CWidget {
 
 	public void fireSpellEventsNoTarget(final CSimulation game, final JassGameEventsWar3 eventId,
 			final CAbility ability) {
-		final List<CWidgetEvent> eventList = getEventList(eventId);
-		if (eventList != null) {
-			for (final CWidgetEvent event : eventList) {
-				event.fire(this, CommonTriggerExecutionScope.unitSpellNoTargetScope(eventId, event.getTrigger(),
-						ability, this, ability.getAlias()));
-			}
-		}
-		game.getPlayer(this.playerIndex).fireSpellEventsNoTarget(unitSpellEventToPlayerEvent(eventId), ability, this);
-		game.fireSpellEventsNoTarget(eventId, ability, this);
+		final List<CWidgetEvent> eventList = getEventList(eventId);new CUnitFireSpellEventsNoTargetPart1(this, eventId, eventList, ability, game).run();
 	}
 
 	public void fireSpellEventsPointTarget(final CSimulation game, final JassGameEventsWar3 eventId,
 			final CAbility ability, final AbilityPointTarget target) {
-		final List<CWidgetEvent> eventList = getEventList(eventId);
-		if (eventList != null) {
-			for (final CWidgetEvent event : eventList) {
-				event.fire(this, CommonTriggerExecutionScope.unitSpellPointScope(eventId, event.getTrigger(), ability,
-						this, target, ability.getAlias()));
-			}
-		}
-		game.getPlayer(this.playerIndex).fireSpellEventsPointTarget(unitSpellEventToPlayerEvent(eventId), ability, this,
-				target);
-		game.fireSpellEventsPointTarget(eventId, ability, this, target);
+		final List<CWidgetEvent> eventList = getEventList(eventId);new CUnitFireSpellEventsPointTargetPart1(this, target, game, eventId, eventList, ability).run();
 	}
 
 	public void fireSpellEventsUnitTarget(final CSimulation game, final JassGameEventsWar3 eventId,
 			final CAbility ability, final CUnit target) {
-		final List<CWidgetEvent> eventList = getEventList(eventId);
-		if (eventList != null) {
-			for (final CWidgetEvent event : eventList) {
-				event.fire(this, CommonTriggerExecutionScope.unitSpellTargetUnitScope(eventId, event.getTrigger(),
-						ability, this, target, ability.getAlias()));
-			}
-		}
-		game.getPlayer(this.playerIndex).fireSpellEventsUnitTarget(unitSpellEventToPlayerEvent(eventId), ability, this,
-				target);
-		game.fireSpellEventsUnitTarget(eventId, ability, this, target);
+		final List<CWidgetEvent> eventList = getEventList(eventId);new CUnitFireSpellEventsUnitTargetPart1(this, ability, target, game, eventId, eventList).run();
 	}
 
 	public void fireSpellEventsItemTarget(final CSimulation game, final JassGameEventsWar3 eventId,
 			final CAbility ability, final CItem target) {
-		final List<CWidgetEvent> eventList = getEventList(eventId);
-		if (eventList != null) {
-			for (final CWidgetEvent event : eventList) {
-				event.fire(this, CommonTriggerExecutionScope.unitSpellTargetItemScope(eventId, event.getTrigger(),
-						ability, this, target, ability.getAlias()));
-			}
-		}
-		game.getPlayer(this.playerIndex).fireSpellEventsItemTarget(unitSpellEventToPlayerEvent(eventId), ability, this,
-				target);
-		game.fireSpellEventsItemTarget(eventId, ability, this, target);
+		final List<CWidgetEvent> eventList = getEventList(eventId);new CUnitFireSpellEventsItemTargetPart1(this, eventList, game, target, ability, eventId).run();
 	}
 
 	public void fireSpellEventsDestructableTarget(final CSimulation game, final JassGameEventsWar3 eventId,
 			final CAbility ability, final CDestructable target) {
-		final List<CWidgetEvent> eventList = getEventList(eventId);
-		if (eventList != null) {
-			for (final CWidgetEvent event : eventList) {
-				event.fire(this, CommonTriggerExecutionScope.unitSpellTargetDestructableScope(eventId,
-						event.getTrigger(), ability, this, target, ability.getAlias()));
-			}
-		}
-		game.getPlayer(this.playerIndex).fireSpellEventsDestructableTarget(unitSpellEventToPlayerEvent(eventId),
-				ability, this, target);
-		game.fireSpellEventsDestructableTarget(eventId, ability, this, target);
+		final List<CWidgetEvent> eventList = getEventList(eventId);new CUnitFireSpellEventsDestructableTargetPart1(this, eventList, game, eventId, ability, target).run();
 	}
 
-	private JassGameEventsWar3 unitSpellEventToPlayerEvent(final JassGameEventsWar3 eventId) {
+	 JassGameEventsWar3 unitSpellEventToPlayerEvent(final JassGameEventsWar3 eventId) {
 				{
 			final Object _sw61 = eventId;
 				if ((((Enum<?>) _sw61).name().equals("EVENT_UNIT_SPELL_CAST"))) {
@@ -5025,87 +2134,31 @@ public class CUnit extends CWidget {
 	}
 
 	public void firePickUpItemEvents(final CSimulation game, final CItem item) {
-		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_PICKUP_ITEM);
-		if (eventList != null) {
-			for (final CWidgetEvent event : eventList) {
-				event.fire(this, CommonTriggerExecutionScope.unitPickupItemScope(
-						JassGameEventsWar3.EVENT_UNIT_PICKUP_ITEM, event.getTrigger(), this, item));
-			}
-		}
-		game.getPlayer(this.playerIndex).firePickUpItemEvents(this, item, game);
+		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_PICKUP_ITEM);new CUnitFirePickUpItemEventsPart1(this, eventList).run();
 	}
 
 	public void fireOrderEvents(final CSimulation game, final COrderNoTarget order) {
-		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_ISSUED_ORDER);
-		if (eventList != null) {
-			for (final CWidgetEvent event : eventList) {
-				event.fire(this, CommonTriggerExecutionScope.unitOrderScope(JassGameEventsWar3.EVENT_UNIT_ISSUED_ORDER,
-						event.getTrigger(), this, order.getOrderId()));
-			}
-		}
-		game.getPlayer(this.playerIndex).fireOrderEvents(this, game, order);
+		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_ISSUED_ORDER);new CUnitFireOrderEventsPart3(this, game, eventList, order).run();
 	}
 
 	public void fireOrderEvents(final CSimulation game, final COrderTargetPoint order) {
-		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_ISSUED_POINT_ORDER);
-		if (eventList != null) {
-			final AbilityPointTarget target = order.getTarget(game);
-			for (final CWidgetEvent event : eventList) {
-				event.fire(this,
-						CommonTriggerExecutionScope.unitOrderPointScope(
-								JassGameEventsWar3.EVENT_UNIT_ISSUED_POINT_ORDER, event.getTrigger(), this,
-								order.getOrderId(), target.x, target.y));
-			}
-		}
-		game.getPlayer(this.playerIndex).fireOrderEvents(this, game, order);
+		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_ISSUED_POINT_ORDER);new CUnitFireOrderEventsPart2(this, game, eventList, order).run();
 	}
 
 	public void fireOrderEvents(final CSimulation game, final COrderTargetWidget order) {
-		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_ISSUED_TARGET_ORDER);
-		if (eventList != null) {
-			final CWidget target = order.getTarget(game);
-			for (final CWidgetEvent event : eventList) {
-				event.fire(this,
-						CommonTriggerExecutionScope.unitOrderTargetScope(
-								JassGameEventsWar3.EVENT_UNIT_ISSUED_TARGET_ORDER, event.getTrigger(), this,
-								order.getOrderId(), target));
-			}
-		}
-		game.getPlayer(this.playerIndex).fireOrderEvents(this, game, order);
+		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_ISSUED_TARGET_ORDER);new CUnitFireOrderEventsPart1(this, game, eventList, order).run();
 	}
 
 	public void fireConstructFinishEvents(final CSimulation game) {
-		final CUnit constructingUnit = this.worker;
-		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_CONSTRUCT_FINISH);
-		if (eventList != null) {
-			for (final CWidgetEvent event : eventList) {
-				event.fire(this, CommonTriggerExecutionScope.unitConstructFinishScope(
-						JassGameEventsWar3.EVENT_UNIT_CONSTRUCT_FINISH, event.getTrigger(), this, constructingUnit));
-			}
-		}
-		game.getPlayer(this.playerIndex).fireConstructFinishEvents(this, game, constructingUnit);
+		final CUnit constructingUnit = this.worker;new CUnitFireConstructFinishEventsPart1(this, game, constructingUnit).run();
 	}
 
 	public void fireTrainFinishEvents(final CSimulation game, final CUnit trainedUnit) {
-		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_TRAIN_FINISH);
-		if (eventList != null) {
-			for (final CWidgetEvent event : eventList) {
-				event.fire(this, CommonTriggerExecutionScope.unitTrainFinishScope(
-						JassGameEventsWar3.EVENT_UNIT_TRAIN_FINISH, event.getTrigger(), this, trainedUnit));
-			}
-		}
-		game.getPlayer(this.playerIndex).fireTrainFinishEvents(this, game, trainedUnit);
+		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_TRAIN_FINISH);new CUnitFireTrainFinishEventsPart1(this, game, eventList, trainedUnit).run();
 	}
 
 	public void fireResearchFinishEvents(final CSimulation game, final War3ID researched) {
-		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_RESEARCH_FINISH);
-		if (eventList != null) {
-			for (final CWidgetEvent event : eventList) {
-				event.fire(this, CommonTriggerExecutionScope.unitResearchFinishScope(
-						JassGameEventsWar3.EVENT_UNIT_RESEARCH_FINISH, event.getTrigger(), this, researched, game.getPlayer(this.playerIndex)));
-			}
-		}
-		game.getPlayer(this.playerIndex).fireResearchFinishEvents(this, game, researched);
+		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_RESEARCH_FINISH);new CUnitFireResearchFinishEventsPart1(this, game, researched, eventList).run();
 	}
 
 	public boolean isHero() {
@@ -5117,78 +2170,8 @@ public class CUnit extends CWidget {
 	}
 
 	public ResourceType backToWork(final CSimulation game, final ResourceType defaultResourceType) {
-		// if possible, check if this is a worker and send it to work
-		for (final CAbility ability : this.abilities) {
-			if (ability instanceof CAbilityHarvest) {
-				final CAbilityHarvest abilityHarvest = (CAbilityHarvest) ability;
-				final int carriedResourceAmount = abilityHarvest.getCarriedResourceAmount();
-				final ResourceType carriedResourceType = abilityHarvest.getCarriedResourceType();
-				if (carriedResourceAmount != 0) {
-										{
-						final Object _sw60 = carriedResourceType;
-							if ((((Enum<?>) _sw60).name().equals("GOLD"))) {
-
-														if (carriedResourceAmount >= abilityHarvest.getGoldCapacity()) {
-															abilityHarvest.getBehaviorReturnResources().reset(game);
-															this.order(game, OrderIds.returnresources,
-																	abilityHarvest.getBehaviorReturnResources().findNearestDropoffPoint(game));
-														}
-														else {
-															this.order(game, OrderIds.harvest, CBehaviorReturnResources.findNearestMine(this, game));
-														}
-														return ResourceType.GOLD;
-
-							}
-							else if ((((Enum<?>) _sw60).name().equals("LUMBER"))) {
-
-														if (carriedResourceAmount >= abilityHarvest.getLumberCapacity()) {
-															abilityHarvest.getBehaviorReturnResources().reset(game);
-															this.order(game, OrderIds.returnresources,
-																	abilityHarvest.getBehaviorReturnResources().findNearestDropoffPoint(game));
-														}
-														else {
-															this.order(game, OrderIds.harvest, CBehaviorReturnResources.findNearestTree(this,
-																	abilityHarvest, game, abilityHarvest.getLastHarvestTarget()));
-														}
-														return ResourceType.LUMBER;
-
-							}
-							else {
-
-														throw new IllegalStateException(
-																"Worker was carrying a resource of unsupported type: " + carriedResourceType);
-
-							}
-					}
-				}
-				else if (carriedResourceType != null) {
-					if (carriedResourceType == ResourceType.GOLD) {
-						this.order(game, OrderIds.harvest, CBehaviorReturnResources.findNearestMine(this, game));
-						return ResourceType.GOLD;
-					}
-					else if (carriedResourceType == ResourceType.LUMBER) {
-						this.order(game, OrderIds.harvest, CBehaviorReturnResources.findNearestTree(this,
-								abilityHarvest, game, abilityHarvest.getLastHarvestTarget()));
-						return ResourceType.LUMBER;
-					}
-				}
-				else if (defaultResourceType != null) {
-					if (((defaultResourceType == ResourceType.GOLD) || (abilityHarvest.getLumberCapacity() == 0))
-							&& (abilityHarvest.getGoldCapacity() > 0)) {
-						this.order(game, OrderIds.harvest, CBehaviorReturnResources.findNearestMine(this, game));
-						return ResourceType.GOLD;
-					}
-					else if (abilityHarvest.getLumberCapacity() > 0) {
-						this.order(game, OrderIds.harvest, CBehaviorReturnResources.findNearestTree(this,
-								abilityHarvest, game, abilityHarvest.getLastHarvestTarget()));
-						return ResourceType.LUMBER;
-					}
-				}
-			}
-		}
-
-		return null;
-	}
+return new CUnitMethodsPart9(this).run(game, defaultResourceType);
+}
 
 	public void notifyAttacksChanged() {
 		this.stateNotifier.attacksChanged();
@@ -5215,90 +2198,8 @@ public class CUnit extends CWidget {
 	}
 
 	public void updateFogOfWar(final CSimulation game) {
-		if (!isDead() && !this.hidden) {
-			final float sightRadius = game.isDay() ? this.unitType.getSightRadiusDay()
-					: this.unitType.getSightRadiusNight();
-			if (sightRadius > 0) {
-				final float radSq = (sightRadius * sightRadius)
-						/ (CPlayerFogOfWar.GRID_STEP * CPlayerFogOfWar.GRID_STEP);
-				final CPlayerFogOfWar fogOfWar = game.getPlayer(this.playerIndex).getFogOfWar();
-				final boolean flying = getMovementType() == MovementType.FLY;
-				final float myX = getX();
-				final float myY = getY();
-				final int myZ = flying ? Integer.MAX_VALUE : game.getTerrainHeight(myX, myY);
-				final PathingGrid pathingGrid = game.getPathingGrid();
-				byte detections = 0;
-				for (final int detectionLevel : this.detectorLevels) {
-					if ((detectionLevel >> 8) > 0) {
-						detections |= (byte) detectionLevel;
-					}
-				}
-				fogOfWar.setDetecting(pathingGrid.getFogOfWarIndexX(myX), pathingGrid.getFogOfWarIndexY(myY),
-						CFogState.VISIBLE, detections);
-
-				final int myXi = pathingGrid.getFogOfWarIndexX(myX);
-				final int myYi = pathingGrid.getFogOfWarIndexY(myY);
-				final int maxXi = pathingGrid.getFogOfWarIndexX(myX + sightRadius);
-				final int maxYi = pathingGrid.getFogOfWarIndexY(myY + sightRadius);
-				for (int a = 1; a <= Math.max(maxYi - myYi, maxXi - myXi); a++) {
-					detections = 0;
-					for (final int detectionLevel : this.detectorLevels) {
-						if ((detectionLevel >> 8) > a) {
-							detections |= (byte) detectionLevel;
-						}
-					}
-
-					if ((a * a) <= radSq) {
-						fogOfWar.checkCardinalVision(game, pathingGrid, detections, flying, myXi, myYi - a, myXi,
-								(myYi - a) + 1, myX, myY - (a * CPlayerFogOfWar.GRID_STEP), myX,
-								myY - ((a - 1) * CPlayerFogOfWar.GRID_STEP), myZ);
-						fogOfWar.checkCardinalVision(game, pathingGrid, detections, flying, myXi, myYi + a, myXi,
-								(myYi + a) - 1, myX, myY + (a * CPlayerFogOfWar.GRID_STEP), myX,
-								myY + ((a - 1) * CPlayerFogOfWar.GRID_STEP), myZ);
-						fogOfWar.checkCardinalVision(game, pathingGrid, detections, flying, myXi - a, myYi,
-								(myXi - a) + 1, myYi, myX - (a * CPlayerFogOfWar.GRID_STEP), myY,
-								myX - ((a - 1) * CPlayerFogOfWar.GRID_STEP), myY, myZ);
-						fogOfWar.checkCardinalVision(game, pathingGrid, detections, flying, myXi + a, myYi,
-								(myXi + a) - 1, myYi, myX + (a * CPlayerFogOfWar.GRID_STEP), myY,
-								myX + ((a - 1) * CPlayerFogOfWar.GRID_STEP), myY, myZ);
-					}
-				}
-
-				for (int y = 1; y <= (maxYi - myYi); y++) {
-					for (int x = 1; x <= (maxXi - myXi); x++) {
-						final float distance = (x * x) + (y * y);
-						detections = 0;
-						for (final int detectionLevel : this.detectorLevels) {
-							if (((detectionLevel >> 8) * (detectionLevel >> 8)) > distance) {
-								detections |= (byte) detectionLevel;
-							}
-						}
-						if (distance <= radSq) {
-							final int xf = x * CPlayerFogOfWar.GRID_STEP;
-							final int yf = y * CPlayerFogOfWar.GRID_STEP;
-
-							fogOfWar.checkDiagonalVision(game, pathingGrid, detections, flying, x, y, myXi - x,
-									myYi - y, (myXi - x) + 1, (myYi - y) + 1, myX - xf, myY - yf,
-									(myX - xf) + CPlayerFogOfWar.GRID_STEP, (myY - yf) + CPlayerFogOfWar.GRID_STEP,
-									myZ);
-							fogOfWar.checkDiagonalVision(game, pathingGrid, detections, flying, x, y, myXi - x,
-									myYi + y, (myXi - x) + 1, (myYi + y) - 1, myX - xf, myY + yf,
-									(myX - xf) + CPlayerFogOfWar.GRID_STEP, (myY + yf) - CPlayerFogOfWar.GRID_STEP,
-									myZ);
-							fogOfWar.checkDiagonalVision(game, pathingGrid, detections, flying, x, y, myXi + x,
-									myYi - y, (myXi + x) - 1, (myYi - y) + 1, myX + xf, myY - yf,
-									(myX + xf) - CPlayerFogOfWar.GRID_STEP, (myY - yf) + CPlayerFogOfWar.GRID_STEP,
-									myZ);
-							fogOfWar.checkDiagonalVision(game, pathingGrid, detections, flying, x, y, myXi + x,
-									myYi + y, (myXi + x) - 1, (myYi + y) - 1, myX + xf, myY + yf,
-									(myX + xf) - CPlayerFogOfWar.GRID_STEP, (myY + yf) - CPlayerFogOfWar.GRID_STEP,
-									myZ);
-						}
-					}
-				}
-			}
-		}
-	}
+new CUnitMethodsPart12(this).run(game);
+}
 
 	public void setExplodesOnDeath(final boolean explodesOnDeath) {
 		this.explodesOnDeath = explodesOnDeath;
@@ -5319,11 +2220,7 @@ public class CUnit extends CWidget {
 
 	public void addPreDamageListener(final CUnitAttackPreDamageListenerPriority priority,
 			final CUnitAttackPreDamageListener listener) {
-		List<CUnitAttackPreDamageListener> list = this.preDamageListeners.get(priority);
-		if (list == null) {
-			list = new ArrayList<>();
-		}
-		list.add(0, listener);
+		List<CUnitAttackPreDamageListener> list = this.preDamageListeners.get(priority);new CUnitAddPreDamageListenerPart1(this, list, listener).run();
 	}
 
 	public void removePreDamageListener(final CUnitAttackPreDamageListenerPriority priority,
@@ -5339,8 +2236,8 @@ public class CUnit extends CWidget {
 	}
 
 	public void addBehaviorChangeListener(final CUnitBehaviorChangeListener listener) {
-		this.behaviorChangeListeners.add(0, listener);
-	}
+new CUnitMethodsPart5(this).run(listener);
+}
 
 	public void removeBehaviorChangeListener(final CUnitBehaviorChangeListener listener) {
 		this.behaviorChangeListeners.remove(listener);
@@ -5379,11 +2276,7 @@ public class CUnit extends CWidget {
 
 	public void addDeathReplacementEffect(final CUnitDeathReplacementEffectPriority priority,
 			final CUnitDeathReplacementEffect listener) {
-		List<CUnitDeathReplacementEffect> list = this.deathReplacementEffects.get(priority);
-		if (list == null) {
-			list = new ArrayList<>();
-		}
-		list.add(0, listener);
+		List<CUnitDeathReplacementEffect> list = this.deathReplacementEffects.get(priority);new CUnitAddDeathReplacementEffectPart1(this, listener, list).run();
 	}
 
 	public void removeDeathReplacementEffect(final CUnitDeathReplacementEffectPriority priority,
@@ -5439,16 +2332,13 @@ public class CUnit extends CWidget {
 	}
 
 	public void beginCooldown(final CSimulation game, final War3ID abilityId, final float cooldownDuration) {
-		final int gameTurnTick = game.getGameTurnTick();
-		this.rawcodeToCooldownExpireTime.put(abilityId.getValue(),
-				gameTurnTick + (int) StrictMath.ceil(cooldownDuration / WarsmashConstants.SIMULATION_STEP_TIME));
-		this.rawcodeToCooldownStartTime.put(abilityId.getValue(), gameTurnTick);
-		fireCooldownsChangedEvent();
+		final int gameTurnTick = game.getGameTurnTick();new CUnitBeginCooldownPart1(this, gameTurnTick, cooldownDuration, abilityId).run();
 	}
 
 	public int getCooldownRemainingTicks(final CSimulation game, final War3ID abilityId) {
-		final int expireTime = this.rawcodeToCooldownExpireTime.get(abilityId.getValue(), -1);
-		final int gameTurnTick = game.getGameTurnTick();
+		final int expireTime = this.rawcodeToCooldownExpireTime.get(abilityId.getValue(), -1);final CUnitGetCooldownRemainingTicksPart4 _s45h = new CUnitGetCooldownRemainingTicksPart4(this, game);
+_s45h.run();
+int gameTurnTick = _s45h.gameTurnTick;
 		if ((expireTime == -1) || (expireTime <= gameTurnTick)) {
 			return 0;
 		}
@@ -5456,8 +2346,9 @@ public class CUnit extends CWidget {
 	}
 
 	public int getCooldownLengthDisplayTicks(final CSimulation game, final War3ID abilityId) {
-		final int startTime = this.rawcodeToCooldownStartTime.get(abilityId.getValue(), -1);
-		final int expireTime = this.rawcodeToCooldownExpireTime.get(abilityId.getValue(), -1);
+		final int startTime = this.rawcodeToCooldownStartTime.get(abilityId.getValue(), -1);final CUnitGetCooldownLengthDisplayTicksPart4 _s45h = new CUnitGetCooldownLengthDisplayTicksPart4(this, abilityId);
+_s45h.run();
+int expireTime = _s45h.expireTime;
 		if ((startTime == -1) || (expireTime == -1)) {
 			return 0;
 		}

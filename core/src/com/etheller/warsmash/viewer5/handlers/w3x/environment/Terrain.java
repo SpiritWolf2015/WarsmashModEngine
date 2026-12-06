@@ -102,50 +102,50 @@ public class Terrain {
 
 	private final DataTable terrainTable;
 	private final DataTable cliffTable;
-	private final DataTable waterTable;
-	private final int waterTextureCount;
-	private int cliffTexturesSize;
+	 final DataTable waterTable;
+	 final int waterTextureCount;
+	 int cliffTexturesSize;
 	private final List<CliffMesh> cliffMeshes = new ArrayList<>();
 	private final Map<String, Integer> pathToCliff = new HashMap<>();
 	private final Map<String, Integer> groundTextureToId = new HashMap<>();
 	private final List<Integer> cliffToGroundTexture = new ArrayList<>();
 	private final List<IVec3> cliffs = new ArrayList<>();
 	private final DataSource dataSource;
-	private final float[] groundHeights;
-	private final float[] groundCornerHeights;
-	private final short[] groundTextureList;
-	private final float[] waterHeights;
-	private final byte[] waterExistsData;
+	 float[] groundHeights;
+	 float[] groundCornerHeights;
+	 short[] groundTextureList;
+	 float[] waterHeights;
+	 byte[] waterExistsData;
 
-	private int groundTextureData = -1;
-	private final int groundHeight;
-	private final int groundCornerHeight;
-	private final int groundCornerHeightLinear;
-	private final int cliffTextureArray;
-	private final int waterHeight;
-	private final int waterExists;
-	private final int waterTextureArray;
+	 int groundTextureData = -1;
+	 int groundHeight;
+	 int groundCornerHeight;
+	 int groundCornerHeightLinear;
+	 int cliffTextureArray;
+	 int waterHeight;
+	 int waterExists;
+	 int waterTextureArray;
 	private final Camera camera;
 	private final War3MapViewer viewer;
 	public float[] centerOffset;
 	private final WebGL webGL;
-	private final ShaderProgram uberSplatShader;
+	 ShaderProgram uberSplatShader;
 	public final DataTable uberSplatTable;
 
-	private final Map<String, SplatModel> uberSplatModels;
-	private final List<SplatModel> uberSplatModelsList;
+	 Map<String, SplatModel> uberSplatModels;
+	 List<SplatModel> uberSplatModelsList;
 	private int shadowMap;
 	private int fogOfWarMap;
 	public final Map<String, Splat> splats = new HashMap<>();
 	public final Map<String, List<float[]>> shadows = new HashMap<>();
 	public final Map<String, Texture> shadowTextures = new HashMap<>();
-	private final int[] mapBounds;
-	private final float[] shaderMapBounds;
-	private final int[] mapSize;
-	public final SoftwareGroundMesh softwareGroundMesh;
-	public final SoftwareWaterAndGroundMesh softwareWaterAndGroundMesh;
-	private final int testArrayBuffer;
-	private final int testElementBuffer;
+	 int[] mapBounds;
+	 float[] shaderMapBounds;
+	 int[] mapSize;
+	public SoftwareGroundMesh softwareGroundMesh;
+	public SoftwareWaterAndGroundMesh softwareWaterAndGroundMesh;
+	 int testArrayBuffer;
+	 int testElementBuffer;
 	private boolean initShadowsFinished = false;
 	private byte[] staticShadowData;
 	private byte[] shadowData;
@@ -287,183 +287,14 @@ public class Terrain {
 			this.cliffToGroundTexture.add(this.groundTextureToId.get(cliffInfo.getField("groundTile")));
 		}
 
-		updateCliffMeshes(new Rectangle(0, 0, width - 1, height - 1));
-
-		// prepare GPU data
-		this.groundHeights = new float[width * height];
-		this.groundCornerHeights = new float[width * height];
-		this.groundTextureList = new short[(width - 1) * (height - 1) * 4];
-		this.waterHeights = new float[width * height];
-		this.waterExistsData = new byte[width * height];
-
-		updateGroundTextures(new Rectangle(0, 0, width - 1, height - 1));
-		for (int i = 0; i < width; i++) {
-			for (int j = 0; j < height; j++) {
-				this.groundCornerHeights[(j * width) + i] = this.corners[i][j].computeFinalGroundHeight();
-				this.waterExistsData[(j * width) + i] = (byte) this.corners[i][j].getWater();
-				this.groundHeights[(j * width) + i] = this.corners[i][j].getGroundHeight();
-				this.waterHeights[(j * width) + i] = this.corners[i][j].getWaterHeight();
-			}
-		}
-
-		final GL30 gl = Gdx.gl30;
-		// Ground
-		this.groundTextureData = gl.glGenTexture();
-		gl.glBindTexture(GL30.GL_TEXTURE_2D, this.groundTextureData);
-		gl.glTexImage2D(GL30.GL_TEXTURE_2D, 0, GL30.GL_RGBA16UI, width - 1, height - 1, 0, GL30.GL_RGBA_INTEGER,
-				GL30.GL_UNSIGNED_SHORT, RenderMathUtils.wrapShort(this.groundTextureList));
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_MAG_FILTER, GL30.GL_NEAREST);
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_MIN_FILTER, GL30.GL_NEAREST);
-
-		this.groundHeight = gl.glGenTexture();
-		gl.glBindTexture(GL30.GL_TEXTURE_2D, this.groundHeight);
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_MAG_FILTER, GL30.GL_LINEAR);
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_MIN_FILTER, GL30.GL_LINEAR);
-
-		gl.glTexImage2D(GL30.GL_TEXTURE_2D, 0, GL30.GL_R16F, width, height, 0, GL30.GL_RED, GL30.GL_FLOAT,
-				RenderMathUtils.wrap(this.groundHeights));
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_WRAP_S, GL30.GL_CLAMP_TO_EDGE);
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_WRAP_T, GL30.GL_CLAMP_TO_EDGE);
-
-		this.groundCornerHeight = gl.glGenTexture();
-		gl.glBindTexture(GL30.GL_TEXTURE_2D, this.groundCornerHeight);
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_MAG_FILTER, GL30.GL_NEAREST);
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_MIN_FILTER, GL30.GL_NEAREST);
-
-		gl.glTexImage2D(GL30.GL_TEXTURE_2D, 0, GL30.GL_R16F, width, height, 0, GL30.GL_RED, GL30.GL_FLOAT,
-				RenderMathUtils.wrap(this.groundCornerHeights));
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_WRAP_S, GL30.GL_CLAMP_TO_EDGE);
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_WRAP_T, GL30.GL_CLAMP_TO_EDGE);
-
-		this.groundCornerHeightLinear = gl.glGenTexture();
-		gl.glBindTexture(GL30.GL_TEXTURE_2D, this.groundCornerHeightLinear);
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_MAG_FILTER, GL30.GL_LINEAR);
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_MIN_FILTER, GL30.GL_LINEAR);
-
-		gl.glTexImage2D(GL30.GL_TEXTURE_2D, 0, GL30.GL_R16F, width, height, 0, GL30.GL_RED, GL30.GL_FLOAT,
-				RenderMathUtils.wrap(this.groundCornerHeights));
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_WRAP_S, GL30.GL_CLAMP_TO_EDGE);
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_WRAP_T, GL30.GL_CLAMP_TO_EDGE);
-
-		// Cliff
-		this.cliffTextureArray = gl.glGenTexture();
-		gl.glBindTexture(GL30.GL_TEXTURE_2D_ARRAY, this.cliffTextureArray);
-		gl.glTexImage3D(GL30.GL_TEXTURE_2D_ARRAY, 0, GL30.GL_RGBA8, this.cliffTexturesSize, this.cliffTexturesSize,
-				this.cliffTextures.size(), 0, GL30.GL_RGBA, GL30.GL_UNSIGNED_BYTE, null);
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D_ARRAY, GL30.GL_TEXTURE_MIN_FILTER, GL30.GL_LINEAR_MIPMAP_LINEAR);
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D_ARRAY, GL30.GL_TEXTURE_BASE_LEVEL, 0);
-
-		int sub = 0;
-		for (final UnloadedTexture i : this.cliffTextures) {
-			gl.glTexSubImage3D(GL30.GL_TEXTURE_2D_ARRAY, 0, 0, 0, sub, i.width, i.height, 1, GL30.GL_RGBA,
-					GL30.GL_UNSIGNED_BYTE, i.data);
-			sub += 1;
-		}
-		gl.glGenerateMipmap(GL30.GL_TEXTURE_2D_ARRAY);
-
-		// Water
-		this.waterHeight = gl.glGenTexture();
-		gl.glBindTexture(GL30.GL_TEXTURE_2D, this.waterHeight);
-		gl.glTexImage2D(GL30.GL_TEXTURE_2D, 0, GL30.GL_R16F, width, height, 0, GL30.GL_RED, GL30.GL_FLOAT,
-				RenderMathUtils.wrap(this.waterHeights));
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_MAG_FILTER, GL30.GL_NEAREST);
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_MIN_FILTER, GL30.GL_NEAREST);
-
-		this.waterExists = gl.glGenTexture();
-		gl.glBindTexture(GL30.GL_TEXTURE_2D, this.waterExists);
-		gl.glPixelStorei(GL30.GL_UNPACK_ALIGNMENT, 1);
-		gl.glTexImage2D(GL30.GL_TEXTURE_2D, 0, GL30.GL_R8, width, height, 0, GL30.GL_RED, GL30.GL_UNSIGNED_BYTE,
-				RenderMathUtils.wrap(this.waterExistsData));
-		gl.glPixelStorei(GL30.GL_UNPACK_ALIGNMENT, 4);
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_MAG_FILTER, GL30.GL_NEAREST);
-		gl.glTexParameteri(GL30.GL_TEXTURE_2D, GL30.GL_TEXTURE_MIN_FILTER, GL30.GL_NEAREST);
-
-		// Water textures
-		this.waterTextureArray = gl.glGenTexture();
-		gl.glBindTexture(GL30.GL_TEXTURE_2D_ARRAY, this.waterTextureArray);
-
-		if (waterInfo != null) {
-			final String fileName = waterInfo.getField("texFile");
-			final List<BufferedImage> waterTextures = new ArrayList<>();
-			boolean anyWaterTextureNeedsSRGB = false;
-			int waterImageDimension = 128;
-			for (int i = 0; i < this.waterTextureCount; i++) {
-				final AnyExtensionImage imageInfo = ImageUtils.getAnyExtensionImageFixRGB(dataSource,
-						fileName + (i < 10 ? "0" : "") + Integer.toString(i) + texturesExt, "water texture");
-				final BufferedImage image = imageInfo.getImageData();
-				if ((image.getWidth() != 128) || (image.getHeight() != 128)) {
-					LOGGER.error(
-							"Odd water texture size detected of " + image.getWidth() + " x " + image.getHeight());
-					waterImageDimension = image.getWidth();
-				}
-				anyWaterTextureNeedsSRGB |= imageInfo.isNeedsSRGBFix();
-				waterTextures.add(image);
-			}
-			gl.glTexImage3D(GL30.GL_TEXTURE_2D_ARRAY, 0,
-					anyWaterTextureNeedsSRGB ? GL30.GL_SRGB8_ALPHA8 : GL30.GL_RGBA8, waterImageDimension,
-					waterImageDimension, this.waterTextureCount, 0, GL30.GL_RGBA, GL30.GL_UNSIGNED_BYTE, null);
-			gl.glTexParameteri(GL30.GL_TEXTURE_2D_ARRAY, GL30.GL_TEXTURE_WRAP_S, GL30.GL_CLAMP_TO_EDGE);
-			gl.glTexParameteri(GL30.GL_TEXTURE_2D_ARRAY, GL30.GL_TEXTURE_WRAP_T, GL30.GL_CLAMP_TO_EDGE);
-			gl.glTexParameteri(GL30.GL_TEXTURE_2D_ARRAY, GL30.GL_TEXTURE_BASE_LEVEL, 0);
-
-			for (int i = 0; i < waterTextures.size(); i++) {
-				final BufferedImage image = waterTextures.get(i);
-				gl.glTexSubImage3D(GL30.GL_TEXTURE_2D_ARRAY, 0, 0, 0, i, image.getWidth(), image.getHeight(), 1,
-						GL30.GL_RGBA, GL30.GL_UNSIGNED_BYTE, ImageUtils.getTextureBuffer(image));
-			}
-		}
-
-		gl.glGenerateMipmap(GL30.GL_TEXTURE_2D_ARRAY);
-
-		updateGroundHeights(new Rectangle(0, 0, width - 1, height - 1));
-
-		this.groundShader = webGL.createShaderProgram(TerrainShadersTerrain.vert(), TerrainShadersTerrain.frag);
-		this.cliffShader = webGL.createShaderProgram(Cliffs.vert(), Cliffs.frag);
-		this.waterShader = webGL.createShaderProgram(Water.vert(), Water.frag);
-
-		this.uberSplatShader = webGL.createShaderProgram(UberSplat.vert(), UberSplat.frag);
-
-		// TODO collision bodies (?)
-
-		this.centerOffset = w3eFile.getCenterOffset();
-		this.uberSplatModels = new LinkedHashMap<>();
-		this.uberSplatModelsList = new ArrayList<>();
-		this.defaultCameraBounds = w3iFile.getCameraBounds();
-		this.mapBounds = w3iFile.getCameraBoundsComplements();
-		this.shaderMapBounds = new float[] { (this.mapBounds[0] * 128.0f) + this.centerOffset[0],
-				(this.mapBounds[2] * 128.0f) + this.centerOffset[1],
-				((this.columns - this.mapBounds[1] - 1) * 128.0f) + this.centerOffset[0],
-				((this.rows - this.mapBounds[3] - 1) * 128.0f) + this.centerOffset[1] };
-		this.shaderMapBoundsRectangle = new Rectangle(this.shaderMapBounds[0], this.shaderMapBounds[1],
-				this.shaderMapBounds[2] - this.shaderMapBounds[0], this.shaderMapBounds[3] - this.shaderMapBounds[1]);
-		this.mapSize = w3eFile.getMapSize();
-		this.entireMapRectangle = new Rectangle(this.centerOffset[0], this.centerOffset[1],
-				(this.mapSize[0] * 128f) - 128, (this.mapSize[1] * 128f) - 128);
-		this.softwareGroundMesh = new SoftwareGroundMesh(this.groundHeights, this.groundCornerHeights,
-				this.centerOffset, width, height);
-		this.softwareWaterAndGroundMesh = new SoftwareWaterAndGroundMesh(this.waterHeightOffset,
-				this.groundCornerHeights, this.waterHeights, this.waterExistsData, this.centerOffset, width, height);
-
-		this.testArrayBuffer = gl.glGenBuffer();
-		gl.glBindBuffer(GL30.GL_ARRAY_BUFFER, this.testArrayBuffer);
-		gl.glBufferData(GL30.GL_ARRAY_BUFFER, this.softwareGroundMesh.vertices.length,
-				RenderMathUtils.wrap(this.softwareGroundMesh.vertices), GL30.GL_STATIC_DRAW);
-
-		this.testElementBuffer = gl.glGenBuffer();
-//		gl.glBindBuffer(GL30.GL_ELEMENT_ARRAY_BUFFER, this.testElementBuffer);
-//		gl.glBufferData(GL30.GL_ELEMENT_ARRAY_BUFFER, this.softwareGroundMesh.indices.length,
-//				RenderMathUtils.wrap(this.softwareGroundMesh.indices), GL30.GL_STATIC_DRAW);
-
-		this.waveBuilder = new WaveBuilder(this.mapSize, this.waterTable, viewer, this.corners, this.centerOffset,
-				this.waterHeightOffset, w3eFile, w3iFile);
-		this.pathingGrid = new PathingGrid(terrainPathing, this.centerOffset);
+		updateCliffMeshes(new Rectangle(0, 0, width - 1, height - 1));new TerrainTerrainPart1(this, height, width).run();
 	}
 
 	public void createWaves() {
 		this.waveBuilder.createWaves(this);
 	}
 
-	private void updateGroundHeights(final Rectangle area) {
+	 void updateGroundHeights(final Rectangle area) {
 		for (int j = (int) area.y; j < (area.y + area.height); j++) {
 			for (int i = (int) area.x; i < (area.x + area.width); i++) {
 				this.groundHeights[(j * this.columns) + i] = this.corners[i][j].getGroundHeight();
@@ -506,14 +337,14 @@ public class Terrain {
 		updateCornerHeights();
 	}
 
-	private void updateGroundHeights() {
+	 void updateGroundHeights() {
 		Gdx.gl30.glBindTexture(GL30.GL_TEXTURE_2D, this.groundHeight);
 		Gdx.gl30.glTexSubImage2D(GL30.GL_TEXTURE_2D, 0, 0, 0, this.columns, this.rows, GL30.GL_RED, GL30.GL_FLOAT,
 				RenderMathUtils.wrap(this.groundHeights));
 	}
 
 	private void updateCornerHeights() {
-		final FloatBuffer groundCornerHeightsWrapped = RenderMathUtils.wrap(this.groundCornerHeights);
+		FloatBuffer groundCornerHeightsWrapped = RenderMathUtils.wrap(this.groundCornerHeights);
 		Gdx.gl30.glBindTexture(GL30.GL_TEXTURE_2D, this.groundCornerHeight);
 		Gdx.gl30.glTexSubImage2D(GL30.GL_TEXTURE_2D, 0, 0, 0, this.columns, this.rows, GL30.GL_RED, GL30.GL_FLOAT,
 				groundCornerHeightsWrapped);
@@ -527,8 +358,8 @@ public class Terrain {
 	 * was copied from HiveWE
 	 */
 	private void calculateRamps() {
-		final int columns = this.mapSize[0];
-		final int rows = this.mapSize[1];
+		int columns = this.mapSize[0];
+		int rows = this.mapSize[1];
 
 		final String[] ramps = { "AAHL", "AALH", "ABHL", "AHLA", "ALHA", "ALHB", "BALH", "BHLA", "HAAL", "HBAL", "HLAA",
 				"HLAB", "LAAH", "LABH", "LHAA", "LHBA" };
@@ -1062,7 +893,7 @@ public class Terrain {
 	public void renderUberSplats(final boolean onTopLayer) {
 		final GL30 gl = Gdx.gl30;
 		final WebGL webGL = this.webGL;
-		final ShaderProgram shader = this.uberSplatShader;
+		ShaderProgram shader = this.uberSplatShader;
 
 		gl.glDepthMask(false);
 		gl.glEnable(GL30.GL_BLEND);
@@ -1111,7 +942,7 @@ public class Terrain {
 				this.viewer.worldScene.fogSettings.density);
 
 		// Render the cliffs
-		for (final SplatModel splat : this.uberSplatModelsList) {
+		for (SplatModel splat : this.uberSplatModelsList) {
 			if (splat.isHighPriority() == onTopLayer) {
 				splat.render(gl, shader);
 			}
@@ -1295,7 +1126,7 @@ public class Terrain {
 		}
 
 		final byte outsideArea = (byte) 204;
-		final int x0 = this.mapBounds[0] * 4, x1 = (this.mapSize[0] - this.mapBounds[1] - 1) * 4,
+		int x0 = this.mapBounds[0] * 4, x1 = (this.mapSize[0] - this.mapBounds[1] - 1) * 4,
 				y0 = this.mapBounds[2] * 4, y1 = (this.mapSize[1] - this.mapBounds[3] - 1) * 4;
 		for (int y = y0; y < y1; ++y) {
 			for (int x = x0; x < x1; ++x) {
@@ -1376,7 +1207,7 @@ public class Terrain {
 
 //	public Vector3 groundNormal(final Vector3 out, int x, int y) {
 //		final float[] centerOffset = this.centerOffset;
-//		final int[] mapSize = this.mapSize;
+//		int[] mapSize = this.mapSize;
 //
 //		x = (int) ((x - centerOffset[0]) / 128);
 //		y = (int) ((y - centerOffset[1]) / 128);
@@ -1414,11 +1245,11 @@ public class Terrain {
 //		return out;
 //	}
 
-	private final WaveBuilder waveBuilder;
+	 WaveBuilder waveBuilder;
 	public PathingGrid pathingGrid;
-	private final Rectangle shaderMapBoundsRectangle;
-	private final Rectangle entireMapRectangle;
-	private final float[] defaultCameraBounds;
+	 Rectangle shaderMapBoundsRectangle;
+	 Rectangle entireMapRectangle;
+	 float[] defaultCameraBounds;
 
 
 
@@ -1429,10 +1260,10 @@ public class Terrain {
 		final int cellY = (int) userCellSpaceY;
 
 		if ((cellX >= 0) && (cellX < (this.mapSize[0] - 1)) && (cellY >= 0) && (cellY < (this.mapSize[1] - 1))) {
-			final float bottomLeft = this.groundCornerHeights[(cellY * this.columns) + cellX];
-			final float bottomRight = this.groundCornerHeights[(cellY * this.columns) + cellX + 1];
-			final float topLeft = this.groundCornerHeights[((cellY + 1) * this.columns) + cellX];
-			final float topRight = this.groundCornerHeights[((cellY + 1) * this.columns) + cellX + 1];
+			float bottomLeft = this.groundCornerHeights[(cellY * this.columns) + cellX];
+			float bottomRight = this.groundCornerHeights[(cellY * this.columns) + cellX + 1];
+			float topLeft = this.groundCornerHeights[((cellY + 1) * this.columns) + cellX];
+			float topRight = this.groundCornerHeights[((cellY + 1) * this.columns) + cellX + 1];
 			final float sqX = userCellSpaceX - cellX;
 			final float sqY = userCellSpaceY - cellY;
 			float height;
@@ -1490,10 +1321,10 @@ public class Terrain {
 		final int cellY = (int) userCellSpaceY;
 
 		if ((cellX >= 0) && (cellX < (this.mapSize[0] - 1)) && (cellY >= 0) && (cellY < (this.mapSize[1] - 1))) {
-			final float bottomLeft = this.waterHeights[(cellY * this.columns) + cellX];
-			final float bottomRight = this.waterHeights[(cellY * this.columns) + cellX + 1];
-			final float topLeft = this.waterHeights[((cellY + 1) * this.columns) + cellX];
-			final float topRight = this.waterHeights[((cellY + 1) * this.columns) + cellX + 1];
+			float bottomLeft = this.waterHeights[(cellY * this.columns) + cellX];
+			float bottomRight = this.waterHeights[(cellY * this.columns) + cellX + 1];
+			float topLeft = this.waterHeights[((cellY + 1) * this.columns) + cellX];
+			float topRight = this.waterHeights[((cellY + 1) * this.columns) + cellX + 1];
 			final float sqX = userCellSpaceX - cellX;
 			final float sqY = userCellSpaceY - cellY;
 			float height;
