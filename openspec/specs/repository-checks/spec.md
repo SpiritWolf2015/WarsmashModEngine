@@ -8,7 +8,7 @@ Establishes automated static checks for repository content and their execution o
 
 ### Requirement: Local repository check suite
 
-The repository SHALL provide a locally runnable check entry point covering ini configuration, protocol definitions, documentation links, source copyright headers, encoding baseline, check script conventions, comment language over all hand-written sources, commit messages, OpenSpec artifact validation, Java hot-swap shape, and Java source size. Each check MUST report PASS, FAIL, or SKIP with English diagnostics, and the suite MUST exit non-zero on any failure.
+The repository SHALL provide a locally runnable check entry point covering ini configuration, protocol definitions, documentation links, source copyright headers, encoding baseline, check script conventions, comment language over all hand-written sources, Java source format, commit messages, OpenSpec artifact validation, Java hot-swap shape, and Java source size. Each check MUST report PASS, FAIL, or SKIP with English diagnostics, and the suite MUST exit non-zero on any failure.
 
 #### Scenario: Clean repository
 - **WHEN** a maintainer runs the check entry point on a clean checkout
@@ -49,6 +49,14 @@ The repository SHALL provide a locally runnable check entry point covering ini c
 #### Scenario: Comment language on both platforms
 - **WHEN** the check suite runs on a Linux runner and a Windows runner
 - **THEN** the comment language check produces the same result on both
+
+#### Scenario: Java format defect in changed file
+- **WHEN** a Java file changed relative to the base gains space indentation, trailing whitespace, or a wildcard import
+- **THEN** the format check fails with an English diagnostic naming the file and line
+
+#### Scenario: Java format baseline unchanged
+- **WHEN** no handwritten Java file changed relative to the base branch
+- **THEN** the format check reports SKIP and the suite does not fail
 
 ### Requirement: Protobuf definition check
 
