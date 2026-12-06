@@ -7,7 +7,7 @@
 
 ## 2. 构建接线与依赖版本线
 
-- [ ] 2.1 在 `desktop/build.gradle` 接入 `org.graalvm.buildtools.native` 最新稳定 1.1.x，在根 `build.gradle` 登记 GraalVM 25.x / Native Build Tools / LWJGL 3.3.3+ 最新 3.3.x / `gdx-svmhelper` 2.0.1 版本常量并显式覆盖 LibGDX 默认 LWJGL；`./gradlew nativeCompile` 用 `-H:Preserve=all --no-fallback` 跑通首版 spike（能启动、能出 OpenGL 3.3 画面、能出声、能加载 `.w3x`，用本机 1.27a 资产与临时 ini）；验证 `./gradlew build` 与 `python tools/checks/check_encoding.py` 通过
+- [ ] 2.1 在 `desktop/build.gradle` 接入 `org.graalvm.buildtools.native` 最新稳定 1.1.x，在根 `build.gradle` 登记 GraalVM 25.x / Native Build Tools / LWJGL 3.3.3+ 最新 3.3.x / `reachabilityMetadataVersion` 1.0.24 版本常量并显式覆盖 LibGDX 默认 LWJGL（LibGDX 反射由 `graalvmNative.agent` 与版本化元数据覆盖，不再依赖 `gdx-svmhelper`，详见 `remove-gdx-svmhelper`）；`./gradlew nativeCompile` 用 `-H:Preserve=all --no-fallback` 跑通首版 spike（能启动、能出 OpenGL 3.3 画面、能出声、能加载 `.w3x`，用本机 1.27a 资产与临时 ini）；验证 `./gradlew build` 与 `python tools/checks/check_encoding.py` 通过
 - [x] 2.2 固化构建参数（`--no-fallback`、`-O3`、`-H:+AddAllCharsets`、按平台 `.*\.(so|dll|dylib)`、`--initialize-at-run-time` 清单），把 `jars/*.jar` 显式纳入 native-image classpath 并把 `resources/Icon*.png` 与 log4j2 配置纳入 resources；验证 `./gradlew nativeCompile --dry-run` 或实际构建列出参数、`python tools/checks/check_encoding.py` 通过、`desktop:runtime` 与 `desktop:dist` 仍可产出
 
 ## 3. 元数据与运行形态适配

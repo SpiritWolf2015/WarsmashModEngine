@@ -91,7 +91,7 @@ The local check entry point SHALL mechanically verify the authoritative AOT text
 New build tooling and libraries SHALL use their current latest stable release lines, with versions verified against the relevant release metadata and compatibility proven in the build. The AOT runtime license combination with AGPL-3.0 SHALL be reviewed under the project's ADR process and recorded in the license notices.
 
 #### Scenario: Version line chosen
-- **WHEN** a GraalVM, Native Build Tools, LWJGL or libGDX helper version is selected
+- **WHEN** a GraalVM, Native Build Tools, LWJGL or reachability metadata repository version is selected
 - **THEN** it is the latest stable line compatible with JDK 25 and Gradle 9.3, not an older mainline or a preview
 
 #### Scenario: License reviewed
