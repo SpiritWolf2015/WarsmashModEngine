@@ -8,7 +8,7 @@ Establishes automated static checks for repository content and their execution o
 
 ### Requirement: Local repository check suite
 
-The repository SHALL provide a locally runnable check entry point covering ini configuration, protocol definitions, documentation links, source copyright headers, encoding baseline, check script conventions, commit messages, OpenSpec artifact validation, Java hot-swap shape, and Java source size. Each check MUST report PASS, FAIL, or SKIP with English diagnostics, and the suite MUST exit non-zero on any failure.
+The repository SHALL provide a locally runnable check entry point covering ini configuration, protocol definitions, documentation links, source copyright headers, encoding baseline, check script conventions, comment language over all hand-written sources, commit messages, OpenSpec artifact validation, Java hot-swap shape, and Java source size. Each check MUST report PASS, FAIL, or SKIP with English diagnostics, and the suite MUST exit non-zero on any failure.
 
 #### Scenario: Clean repository
 - **WHEN** a maintainer runs the check entry point on a clean checkout
@@ -38,21 +38,41 @@ The repository SHALL provide a locally runnable check entry point covering ini c
 - **WHEN** the entry point runs on a checkout whose Java sources are unchanged relative to the base branch
 - **THEN** the Java shape and size checks still evaluate every Java file
 
+#### Scenario: Comment language full scan
+- **WHEN** the comment language check runs on a checkout with any hand-written Java file containing an English comment
+- **THEN** it reports every offending file and line without using an allowlist
+
+#### Scenario: Comment language self-test
+- **WHEN** the check entry point runs the comment language check
+- **THEN** its self-test covers English comments, Chinese comments, license header exemption, generated source exclusion, Javadoc tag lines, symbol lines, and string literals
+
+#### Scenario: Comment language on both platforms
+- **WHEN** the check suite runs on a Linux runner and a Windows runner
+- **THEN** the comment language check produces the same result on both
+
 ### Requirement: Protobuf definition check
 
-The check suite SHALL validate `.proto` definitions and their references when such files exist, and report an explicit skip when none exist.
+The check suite SHALL validate the repository's actual `.proto` definitions and their references, and the Protobuf forward/backward compatibility test SHALL run as part of validation; an explicit skip is reported only when no `.proto` files exist.
 
 #### Scenario: No proto files
-- **WHEN** the suite runs on the current repository which contains no `.proto` files
+- **WHEN** the suite runs on a checkout which contains no `.proto` files
 - **THEN** the check reports a skip and the suite still passes
 
 #### Scenario: Inconsistent definition
 - **WHEN** a `.proto` file is added whose references do not match its definitions
 - **THEN** the check fails with a diagnostic naming the file
 
+#### Scenario: Actual proto set
+- **WHEN** the suite runs on the migrated repository containing lobby and game `.proto` files
+- **THEN** the check reports the number of files and definitions instead of skipping, and the suite passes
+
+#### Scenario: Compatibility regression
+- **WHEN** a `.proto` change reuses a removed field number or repurposes an existing field number
+- **THEN** the compatibility test fails and the check suite exits non-zero
+
 ### Requirement: Pull request validation
 
-A CI workflow SHALL run the check suite and the full build on every pull request and on pushes to the main branch, and SHALL fail the check when either step fails. The check suite MUST run in a dedicated conventions job that does not require the JDK or Gradle, with read-only permissions, a full checkout history, and pinned tool versions.
+A CI workflow SHALL run the check suite and the full build on every pull request and on pushes to the main branch, and SHALL fail the check when either step fails. The check suite MUST run in a dedicated conventions job that does not require the JDK or Gradle, with read-only permissions, a full checkout history, and pinned tool versions. The Protobuf compatibility test MUST run in the build job.
 
 #### Scenario: Pull request opened
 - **WHEN** a pull request is opened or updated
@@ -73,6 +93,10 @@ A CI workflow SHALL run the check suite and the full build on every pull request
 #### Scenario: Push to main
 - **WHEN** a commit is pushed to the main branch
 - **THEN** the workflow triggers and runs the same conventions and build jobs
+
+#### Scenario: Protobuf compatibility on CI
+- **WHEN** a pull request changes a `.proto` file
+- **THEN** the build job runs the compatibility test and fails on a wire-incompatible change
 
 ### Requirement: Check documentation
 
