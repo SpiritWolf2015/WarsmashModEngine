@@ -15,13 +15,13 @@ status: implemented
 | 评估项 | 实测结果 |
 |---|---|
 | Gradle wrapper | 7.3.3 → **9.3.0**；`./gradlew --version` 输出 Gradle 9.3.0、Launcher JVM 25.0.4、Groovy 4.0.29 |
-| 编译版本 | 6 个模块改为 `java { sourceCompatibility = JavaVersion.VERSION_25 }`；Gradle 9 移除 `JavaPluginConvention`，顶层 `sourceCompatibility = 1.17` 已不可用。源码仍为 Java 8 语法 |
+| 编译版本 | 6 个模块改为 `java { sourceCompatibility = JavaVersion.VERSION_25 }`；Gradle 9 移除 `JavaPluginConvention`，顶层 `sourceCompatibility = 1.17` 已不可用。迁移当时源码仍是旧语法口径，现已放宽为可热更 Java 25 语法子集（见 `CODEBUDDY.md`） |
 | **`org.beryx.runtime`** | **升级到 2.0.1 即兼容 Gradle 9 / JDK 25，无需移除 `desktop:runtime` 或 `server:dist`**。1.12.5 在 `desktop:jre` 抛 `org/codehaus/groovy/vmplugin/v5/PluginDefaultGroovyMethods`（Groovy 4 已移除该类）；2.0.1 下 `desktop:runtime` 成功产出 `desktop/build/image` |
 | Groovy 4 / 废弃 API | `XmlParser`、`XmlNodePrinter` 改为显式 `import groovy.xml.*`；`maven { url ... }` 与 `duplicatesStrategy(...)` 改为赋值语法；`desktop:dist` 改用独立归档名 `warsmash-dist.jar` 以满足 Gradle 9 任务输出校验 |
 | ANTLR 4.7 | **保留不升级**。JDK 25 下 `generateGrammarSource` 正常生成 FDF/JASS 解析代码；Gradle 9 需显式 `compileJava.dependsOn generateGrammarSource` |
 | XStream 1.4.19 | `InRAMUserManager` 的 `toXML` / `fromXML` 往返在 JDK 25 下正常，**不抛 `InaccessibleObjectException`，无需 `--add-opens`**，`applicationDefaultJvmArgs` 保持为空 |
 | LibGDX 1.12.1 / LWJGL native | `desktop:runGame` 在 JDK 25 下成功创建 OpenGL 3.3 core profile 上下文；地图加载仍需正版 War3 资产与测试地图 |
-| Java 8 语法约束 | 2117 个源文件扫描无 `var` / record / 文本块 / switch 表达式 |
+| 当时的旧语法约束 | 2117 个源文件扫描无 `var` / record / 文本块 / switch 表达式；该口径已被可热更 Java 25 语法子集取代 |
 
 设计决策 3 的「分级处理」最终走第 1 级（升级插件），决策 5 的 `--add-opens` 未触发；`desktop:runtime` 与 `desktop:dist` 均保持可用。
 
@@ -76,7 +76,7 @@ Gradle 7 → 9 是两个大版本跳跃，涉及废弃 API 移除、Groovy 4、�
 
 ### 3. 源码本身几乎不用改
 
-6 个模块都是 `sourceCompatibility = 1.17`，改成 25 或改用 toolchain 即可。项目只用 Java 8 语法，在 Java 25 下**向后兼容编译无压力**。
+6 个模块都是 `sourceCompatibility = 1.17`，改成 25 或改用 toolchain 即可。迁移当时源码仅用旧语法，在 Java 25 下**向后兼容编译无压力**；现行口径为可热更 Java 25 语法子集，见 `CODEBUDDY.md`。
 
 ### 4. 依赖兼容性（需验证，非确定阻断）
 

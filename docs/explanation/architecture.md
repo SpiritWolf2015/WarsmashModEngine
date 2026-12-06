@@ -68,7 +68,7 @@ DesktopLauncher.main()
 
 - **数据与代码分离**：仓库不含游戏资产，全部通过 ini 的虚拟文件系统注入
 - **多层转写**：渲染引擎转写自 mdx-m3-viewer，地形转写自 HiveWE，需保留各文件版权声明
-- **Java 17 但只用 Java 8 语法**：见 [ADR 0002](decisions/0002-why-java17.md)
+- **JDK 25 编译，源码限于可热更 Java 25 语法子集**：见 [ADR 0002](decisions/0002-why-java17.md) 的末尾修订段，单一权威为 `CODEBUDDY.md`
 - **AGPL 授权**：见 [ADR 0001](decisions/0001-agpl-license.md)
 
 ## See also

@@ -158,7 +158,7 @@ openspec/changes/v0-2-optimistic-lockstep/
 ...
 ```
 
-完成一个归档一个，增量规范合并进 `openspec/specs/`。项目专属约束（Java 8 语法、锁步确定性、AGPL 版权头、中文 docs）已写入 `openspec/config.yaml`。
+完成一个归档一个，增量规范合并进 `openspec/specs/`。项目专属约束（可热更 Java 25 语法子集、锁步确定性、AGPL 版权头、中文 docs）已写入 `openspec/config.yaml`。
 
 ## See also
 

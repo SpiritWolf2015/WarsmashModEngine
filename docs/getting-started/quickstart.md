@@ -15,7 +15,7 @@ status: complete
 - Gradle 7.3.3 wrapper（仓库自带，无需单独安装）
 - 正版《魔兽争霸 III》资产
 
-项目仅使用 Java 8 语法，但编译目标为 Java 17（`sourceCompatibility = 1.17`）。
+项目以 JDK 25 编译运行，源码限于可热更 Java 25 语法子集（单一权威见 `CODEBUDDY.md` 的「Java 源码与架构原则」小节）。
 
 ## 2. 获取源码
 

@@ -50,7 +50,7 @@ desktop/src/...
 - `desktop`：gdx 后端（lwjgl）、natives、Guava、commons-compress、dds
 - `shared`：log4j2、Netty（`netty-codec-base` / `netty-transport` 4.2.21.Final）、`protobuf-java` 4.36.2、protoc 生成插件
 - `server`：XStream、commons-codec
-- 构建工具：Gradle 9.3.0 wrapper，JDK 25（Java 8 语法）
+- 构建工具：Gradle 9.3.0 wrapper，JDK 25（可热更 Java 25 语法子集，见 `CODEBUDDY.md`）
 
 详见 [ANTLR 工作流](../development/antlr-workflow.md) 与 [代码风格](../development/code-style.md)。
 

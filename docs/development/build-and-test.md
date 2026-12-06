@@ -12,7 +12,7 @@ status: complete
 
 Windows 用 `gradlew.bat`，Linux/macOS 用 `./gradlew`。所有命令在项目根目录执行。
 
-6 个模块通过 `java { sourceCompatibility = JavaVersion.VERSION_25 }` 设置编译版本；Gradle 9 已移除 `JavaPluginConvention`，不能再在顶层写 `sourceCompatibility = 1.17`。源码仍保持 **Java 8 语法**（不使用 `var`、record、文本块、switch 表达式）。
+6 个模块通过 `java { sourceCompatibility = JavaVersion.VERSION_25 }` 设置编译版本；Gradle 9 已移除 `JavaPluginConvention`，不能再在顶层写 `sourceCompatibility = 1.17`。源码使用 **可热更 Java 25 语法子集**（允许 `var`、文本块、`instanceof` 模式匹配、灵活构造器体；禁止 record、sealed、紧凑源文件、模块导入、lambda、switch 等结构生成型语法），以 `CODEBUDDY.md` 的「Java 源码与架构原则」小节为单一权威，由 `check_java_hotswap_shape.py` 的 H1/H2/H3/H4 强制。
 
 ## 常用命令
 

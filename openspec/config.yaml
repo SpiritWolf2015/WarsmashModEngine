@@ -4,7 +4,15 @@ schema: spec-driven
 # Keep concise: only facts an agent cannot reliably infer by reading the code.
 context: |
   Warsmash Mod Engine is a Warcraft III emulator written in Java + LibGDX.
-  - Compile and run with JDK 25, but source must stay Java 8 syntax (no var, records, text blocks).
+  - Compile and run with JDK 25; source MAY use Java 25 syntax only within the hot-swap
+    compatible subset defined by the authoritative "Java 源码与架构原则" section in CODEBUDDY.md.
+    Allowed: local variable type inference (var, JEP 286), text blocks (JEP 378),
+    instanceof pattern matching (JEP 394), flexible constructor bodies (JEP 513).
+    Forbidden: records (JEP 395), sealed types and permits clauses (JEP 409), compact
+    source files and instance main (JEP 512), module import declarations (JEP 511),
+    record patterns (JEP 440), unnamed variables and patterns (JEP 456), preview features,
+    and any construct that adds/removes fields, methods or types or changes the class schema.
+    H1/H2/H3/H4 and the 2000/200 effective-line limits remain hard gates without exception.
   - Build with Gradle 9.3.0 wrapper; Windows uses gradlew.bat.
   - The project is AGPL-3.0. Much code is transcribed from mdx-m3-viewer, HiveWE,
     and other open-source projects: preserve per-file copyright headers when editing.
@@ -24,7 +32,8 @@ context: |
   - Java source gates `check_java_hotswap_shape.py` and `check_java_size.py` are
     full-scan hard gates over handwritten `<module>/src/**/*.java`: exactly one
     top-level type per file and no lambda, method reference, anonymous/nested type,
-    or any switch syntax; class <=2000 and method <=200 effective lines, where only
+    any switch syntax, or structural syntax that generates types or synthetic members
+    (record, sealed, permits, import module, compact source file); class <=2000 and method <=200 effective lines, where only
     comments and blank lines are excluded (string/char/text-block content and
     import/package lines count, and the limit is strict greater-than). Generated and
     build-output sources (build/generated-src, ANTLR/Bison/JFlex/protobuf output,
@@ -52,6 +61,7 @@ rules:
     - State clearly whether the change touches simulation logic or lockstep determinism.
     - State whether it affects supported War3 asset versions (1.22-1.32.10; no 1.33+ models, no Lua).
   design:
+    - For changes touching Java source, confirm the hot-swap compatible Java 25 syntax subset (no records, sealed types, compact source files, module imports) and that H1/H2/H3/H4 stay hard gates.
     - For simulation changes, explain how determinism and the 20 Hz fixed step are preserved.
     - For UI changes, explain which thread performs the state change.
     - Prefer minimal dependencies; introducing a new framework requires recording its reason, license and roadmap basis in design.md (Netty/Protobuf planned by roadmap v0.0.3).
@@ -62,8 +72,9 @@ rules:
   tasks:
     - Break work into small steps verifiable with `./gradlew build`.
     - Include a step that updates the matching docs/ page when behavior changes.
-    - No task may instruct an implementation that violates the Java hot-swap shape or source-size
-      gates, or that changes the 20 Hz fixed step, seeded randomness, or thread ownership.
+    - No task may instruct an implementation that violates the Java hot-swap shape (H1/H2/H3/H4)
+      or source-size gates, uses syntax outside the hot-swap compatible Java 25 subset,
+      or changes the 20 Hz fixed step, seeded randomness, or thread ownership.
 
 operations:
   apply:

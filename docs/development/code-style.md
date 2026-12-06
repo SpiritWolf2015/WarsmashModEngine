@@ -8,7 +8,7 @@ status: complete
 
 ## 硬性规则
 
-1. **JDK 25 编译，但只用 Java 8 语法** — 见 [ADR 0002](../explanation/decisions/0002-why-java17.md)（该 ADR 记录 Java 17 时期的原始决策，编译版本已随构建工具链升级，见 [构建与测试](build-and-test.md)）。不要使用 `var`、record、文本块等 Java 9+ 特性。
+1. **JDK 25 编译，源码限于可热更 Java 25 语法子集** — 以 `CODEBUDDY.md` 的「Java 源码与架构原则」小节为单一权威；[ADR 0002](../explanation/decisions/0002-why-java17.md) 记录 Java 17 时期的原始决策及末尾修订段，编译版本升级见 [构建与测试](build-and-test.md)。允许 `var`、文本块、`instanceof` 模式匹配、灵活构造器体；禁止 record、sealed、紧凑源文件、模块导入、lambda、方法引用、嵌套类、任何 switch 与预览特性，H1/H2/H3/H4 由 `check_java_hotswap_shape.py` 强制。
 2. **UTF-8 编码** — `core/build.gradle` 与两个 parser 模块均已设置 `[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'`；入库文本文件还须无 BOM、LF 行尾、末尾换行、无行尾空格，见 [贡献指南](contributing.md)。
 3. **保留版权声明** — 大量代码转写自外部项目，修改时保留文件头部的原始版权声明。见 [ADR 0001](../explanation/decisions/0001-agpl-license.md)。
 4. **不要编辑生成代码** — `build/generated-src` 由 ANTLR 自动生成。

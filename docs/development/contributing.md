@@ -14,7 +14,7 @@ status: complete
 
 ## 开发环境
 
-- **JDK 25**（`JAVA_HOME` 指向该版本），源码仅用 Java 8 语法，见 [ADR 0002](../explanation/decisions/0002-why-java17.md)
+- **JDK 25**（`JAVA_HOME` 指向该版本），源码限于可热更 Java 25 语法子集，以 `CODEBUDDY.md` 的「Java 源码与架构原则」小节为单一权威；历史决策与修订见 [ADR 0002](../explanation/decisions/0002-why-java17.md)
 - 根目录 `jars/` 必须存在，否则编译失败
 - **Gradle 9.3.0 wrapper**（随仓库提供）
 - Python 3（仅用标准库）用于运行仓库校验脚本

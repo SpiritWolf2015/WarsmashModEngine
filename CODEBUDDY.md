@@ -6,14 +6,14 @@ This file provides guidance to CodeBuddy Code when working with code in this rep
 
 Warsmash Mod Engine 是用 Java + LibGDX 实现的《魔兽争霸 III》模拟器。仓库**不包含游戏资源**，运行必须自行准备正版 War3 资产，并通过 `core/assets/warsmash.ini` 的 `[DataSources]` 与 `[Emulator]` 配置指向这些资产。项目采用 AGPL 许可；大量代码转写自 mdx-m3-viewer、HiveWE 等开源项目，改动时留意各文件自身的版权声明。
 
-技术栈：Java 17（但仅使用 Java 8 语法）、Gradle 7.3.3（wrapper）、LibGDX 1.12.1、ANTLR 4.7、LWJGL/OpenAL。
+技术栈：JDK 25 编译运行（源码限于**可热更 Java 25 语法子集**，见「Java 源码与架构原则」）、Gradle 9.3.0（wrapper）、LibGDX 1.12.1、ANTLR 4.7、LWJGL/OpenAL。
 
 ## 开发工作流：OpenSpec
 
 本项目采用 **OpenSpec 2.x**（spec-driven development）作为开发工作流：写代码前先就"要建什么"达成一致，规格与变更计划存放在仓库的 `openspec/` 目录（`specs/` 是事实来源，`changes/` 是进行中的变更）。
 
 - 项目已用 `openspec init --scope project --tools codebuddy` 初始化；6 个 workflow skills 安装在 `.agents/skills/` 与 `.codebuddy/skills/`，随仓库提交。
-- 项目专属约束写在 `openspec/config.yaml`（Java 8 语法、锁步确定性、渲染线程状态、AGPL 版权头、中文 docs 等）。
+- 项目专属约束写在 `openspec/config.yaml`（可热更 Java 25 语法子集、锁步确定性、渲染线程状态、AGPL 版权头、中文 docs 等）。
 - 常用流程（通过 skill 调用）：
   - `/openspec-explore` — 先想清楚方案（无风险思考）
   - `/openspec-propose <想法>` — 生成 proposal/specs/design/tasks（**只规划，不改代码**）
@@ -143,7 +143,8 @@ test { useJUnitPlatform() }
 
 本小节由 `python tools/check_all.py` 的两个全量硬门禁（`check_java_hotswap_shape.py`、`check_java_size.py`）强制；原则层细则见 `docs/development/architecture-principles.md`。
 
-- **JVM 热更友好结构（H1/H2/H3）**：每个 `.java` 恰好一个顶层类型，禁止成员/静态嵌套类、内部接口/枚举/注解、局部类与匿名内部类；禁止 lambda 与方法引用；禁止任何 `switch` 语法（enum/int/String、箭头/冒号、语句/表达式一律禁）。替代写法：具名顶层类（各自独立文件）、显式 `for` 循环、`if-else` / 等值比较 / 命名策略类。依据 Arthas `retransform` 只能替换方法体、不能增删方法/字段/类的限制。
+- **可热更 Java 25 语法子集（单一权威口径）**：源码可使用 Java 25 语法，但**仅限编译期擦除或只影响方法体/常量池、不新增类型、不生成合成成员、不改变类 schema（父类/接口/修饰符/签名）的语法**。判据来自 Arthas `retransform` 底层 `Instrumentation#retransformClasses` 只能替换已加载类的方法体。**允许**：`var` 局部变量类型推断（JEP 286）、文本块（JEP 378）、`instanceof` 模式匹配（JEP 394）、灵活构造器体（JEP 513）等；仍须通过 `check_java_format.py` 与中文注释/英文运行输出规则。**禁止**：record（JEP 395）、sealed 类/接口与 `permits`（JEP 409）、紧凑源文件与实例 main（JEP 512）、模块导入声明（JEP 511）、record 模式（JEP 440）、未命名变量与模式（JEP 456）、预览特性（如 JEP 507），以及方法/字段增删与签名变更、枚举值增删、`extends`/`implements` 变更（patch/hotfix 发布的 retransform 阻断项，日常停服更新不受限）。本变更不做存量源码的语法迁移，是否采用允许的子集语法由后续各 change 决定。
+- **JVM 热更友好结构（H1/H2/H3/H4）**：每个 `.java` 恰好一个顶层类型，禁止成员/静态嵌套类、内部接口/枚举/注解、局部类与匿名内部类（H1）；禁止 lambda 与方法引用（H2）；禁止任何 `switch` 语法（enum/int/String、箭头/冒号、语句/表达式一律禁，H3）；H4 检测 record / sealed / `permits` / `import module` / 紧凑源文件实例 main 等结构生成型新语法。替代写法：具名顶层类（各自独立文件）、显式 `for` 循环、`if-else` / 等值比较 / 命名策略类。依据 Arthas `retransform` 只能替换方法体、不能增删方法/字段/类的限制。
 - **源文件规模红线**：单类 ≤2000 有效行、单方法 ≤200 有效行；**有效行只剔除注释（`//`、`/* */`、Javadoc）与空行**，字符串/字符/文本块内容与 `import`/`package` 行都算代码；类按整个文件、方法按签名行到配对右括号（含首尾），阈值严格大于才违规（2000/200 合规，2001/201 违规）。
 - **生成源码不纳入检查**：`build/generated-src` 等构建产物、ANTLR/Bison/JFlex/protobuf 生成器输出与带生成器头的入库文件（`SmashJassParser.java`、`SmashJassLexer.java`）排除；手写源码中仅注释出现 "auto-generated" 字样不构成排除依据。
 - **架构原则**：agent 写代码与 PR 评审须遵循单一职责（SRP）、开闭（OCP）、里氏替换（LSP）、依赖倒置（DIP）、接口隔离（ISP）、迪米特法则（LoD）、组合/聚合复用（CARP）；冲突时正确性 > 可读性 > 为原则而抽象，项目级硬约束不得借原则放宽。原则不替代可执行门禁，也不做机械正则判定。
@@ -151,7 +152,7 @@ test { useJUnitPlatform() }
 
 ## 注意事项
 
-- Java 17 必须（Temurin JDK 17 为 README 推荐版本；部分 Linux 发行版的 OpenJDK 17 被报告会导致崩溃）。ini 中的文件路径必须使用正斜杠 `/`。
+- JDK 25 必须（Temurin JDK 25 为 README 推荐版本；源码仍限于可热更 Java 25 语法子集）。ini 中的文件路径必须使用正斜杠 `/`。
 - 本地 jar 由根 `build.gradle` 引入：`buildscript.repositories` 中声明 `flatDir`，`project(":core")` 的依赖块中使用 `api files(fileTree(dir:'../jars', includes: ['*.jar']))`；缺少 `jars/` 会导致编译失败（`core/build.gradle` 本身没有这段配置）。
 - 修改 `antlr-src/*.g4` 后 Gradle 会自动重新生成解析代码；不要直接编辑 `build/generated-src` 下的文件。
 - 渲染依赖 OpenGL 3.3 与若干扩展（实例化绘制、动态阴影、线框），在 `DesktopLauncher.loadExtensions()` 中绑定到 LWJGL；无对应扩展的显卡/驱动可能无法运行。

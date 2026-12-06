@@ -4,7 +4,8 @@
 对照 CODEBUDDY.md 的「Java 源码与架构原则」与 java-hotswap-shape 规格：
   H1 一文件一主体：单文件恰好一个顶层类型，禁止嵌套类型与匿名内部类；
   H2 禁止 lambda 表达式与方法引用；
-  H3 禁止任何 switch 语法。
+  H3 禁止任何 switch 语法；
+  H4 禁止结构生成型新语法（record / sealed / permits / 模块导入 / 紧凑源文件实例 main）。
 判据为词法清理后的保守静态形态，不是完整 Java 解析器：把注释、字符串与字符
 字面量替换为等长空格并保留换行，再用大括号深度区分顶层与嵌套类型。
 生成源码与构建产物（ANTLR/Bison/JFlex/protobuf 输出）不在检查范围内。
@@ -23,10 +24,18 @@ ANON_CLASS = re.compile(r"\bnew\s+[\w.$]+(?:\s*<[^>{};]*>)?\s*\([^()]*\)\s*\{")
 ARROW = re.compile(r"->")
 METHOD_REF = re.compile(r"::\s*(?:new|\w+)")
 SWITCH = re.compile(r"\bswitch\s*\(")
+# H4：结构生成型新语法。判据是「是否改变类 schema / 生成新类型或合成成员」，与语法版本无关。
+H4_PATTERNS = (
+    (re.compile(r"\brecord\s+\w+\s*\("), "record declaration generates fields, accessors and equals/hashCode/toString"),
+    (re.compile(r"\bsealed\s+(?:abstract\s+)?(?:class|interface)\b"), "sealed type changes the class schema"),
+    (re.compile(r"\bpermits\s+\w+"), "permits clause changes the class schema"),
+    (re.compile(r"\bimport\s+module\s+[\w.]+"), "module import declaration changes the import structure"),
+)
+INSTANCE_MAIN = re.compile(r"\bvoid\s+main\s*\(")
 
 
 def scan(cleaned):
-    """返回 [(行号, 规则, 说明)]，规则为 H1a/H1b/H1c/H2/H3。"""
+    """返回 [(行号, 规则, 说明)]，规则为 H1a/H1b/H1c/H2/H3/H4。"""
     depths = brace_depths(cleaned)
     issues = []
     tops = []
@@ -95,6 +104,16 @@ def scan(cleaned):
         issues.append((line_of(cleaned, sw.start()), "H3",
                        "switch syntax SHALL NOT be used, SHALL replace with if-else or named strategy types"))
 
+    for pattern, reason in H4_PATTERNS:
+        for match in pattern.finditer(cleaned):
+            issues.append((line_of(cleaned, match.start()), "H4",
+                           "%s, SHALL NOT be used in the hot-swap compatible syntax subset" % reason))
+    # 紧凑源文件（JEP 512）：文件无顶层类型声明却带实例 main，编译期会生成隐含类。
+    if not tops:
+        for match in INSTANCE_MAIN.finditer(cleaned):
+            issues.append((line_of(cleaned, match.start()), "H4",
+                           "compact source file with instance main generates an implicit class, SHALL NOT be used"))
+
     return sorted(set(issues))
 
 
@@ -105,6 +124,10 @@ def run_self_test():
 
     arrow_switch = "class A { int f(int x) { return switch (x) { case 1 -> 2; default -> 3; }; } }"
     green = "class A { int f(int x) { if (x == 1) { return 2; } return 3; } }"
+    var_green = "class A { void f() { var x = 1; } }"
+    text_block_green = 'class A { String f() { return """hi"""; } }'
+    instanceof_green = "class A { void f(Object o) { if (o instanceof String s) { s.length(); } } }"
+    flexible_ctor_green = "class A { A(int x) { if (x < 0) { throw new IllegalArgumentException(); } } }"
     generated_rel = sorted(GENERATED_FILES)[0]
     cases = [
         ("MULTI_TOP_H1a", hit("class A {} class B {}", "H1a")),
@@ -121,6 +144,20 @@ def run_self_test():
         ("GENERATED_HEADER_SKIPPED", is_generated("x/A.java", "/* made by GNU Bison 3.7.5 */\nclass A {}")),
         ("GENERATED_LIST_SKIPPED", is_generated(generated_rel, "class A {}")),
         ("TODO_COMMENT_NOT_SKIPPED", not is_generated("x/A.java", "// TODO Auto-generated catch block\nclass A {}")),
+        ("RECORD_H4", hit("record Point(int x, int y) {}", "H4")),
+        ("SEALED_CLASS_H4", hit("sealed class A permits B {}", "H4")),
+        ("SEALED_INTERFACE_H4", hit("sealed interface Shape permits Circle {}", "H4")),
+        ("PERMITS_H4", hit("sealed class A permits B {}", "H4")),
+        ("MODULE_IMPORT_H4", hit("import module java.base;\nclass A {}", "H4")),
+        ("COMPACT_SOURCE_H4", hit("void main() { }", "H4")),
+        ("RECORD_IN_COMMENT_NOT_FALSE_POSITIVE",
+         not hit("class A { /* record Point(int x) {} */ void f() {} }", "H4")),
+        ("RECORD_IN_STRING_NOT_FALSE_POSITIVE",
+         not hit('class A { String f() { return "record Point(int x) {}"; } }', "H4")),
+        ("VAR_GREEN", not scan(clean_java(var_green))),
+        ("TEXT_BLOCK_GREEN", not scan(clean_java(text_block_green))),
+        ("INSTANCEOF_PATTERN_GREEN", not scan(clean_java(instanceof_green))),
+        ("FLEXIBLE_CONSTRUCTOR_GREEN", not scan(clean_java(flexible_ctor_green))),
     ]
     return ["SELFTEST %s failed" % name for name, ok in cases if not ok]
 
