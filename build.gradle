@@ -33,7 +33,6 @@ allprojects {
         nativeBuildToolsVersion = '1.1.20'
         reachabilityMetadataVersion = '1.0.24'
         lwjglVersion = '3.3.6'
-        svmHelperVersion = '2.0.1'
     }
 
     repositories {
@@ -83,10 +82,6 @@ project(":desktop") {
         api "com.google.guava:guava:23.5-jre"
         api "org.apache.commons:commons-compress:1.20"
         api "net.nikr:dds:1.0.0"
-        // gdx-svmhelper 自动注册 LibGDX 内部反射；排除其内置的 GraalVM 22.3.1 svm，避免与 25.x 冲突
-        implementation("io.github.berstanio:gdx-svmhelper:$svmHelperVersion") {
-            exclude group: 'org.graalvm.nativeimage', module: 'svm'
-        }
     }
 }
 

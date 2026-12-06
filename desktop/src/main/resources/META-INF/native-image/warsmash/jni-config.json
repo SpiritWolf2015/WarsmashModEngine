@@ -12,5 +12,9 @@
   {
     "name": "org.lwjgl.system.JNI",
     "allDeclaredMethods": true
+  },
+  {
+    "name": "java.awt.Toolkit",
+    "allDeclaredMethods": true
   }
 ]

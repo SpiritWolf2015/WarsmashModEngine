@@ -31,5 +31,10 @@
     "name": "com.etheller.warsmash.util.WarsmashConstants",
     "allDeclaredFields": true,
     "allDeclaredMethods": true
+  },
+  {
+    "name": "com.badlogic.gdx.backends.lwjgl.LwjglApplication",
+    "allDeclaredConstructors": true,
+    "allPublicMethods": true
   }
 ]

@@ -16,13 +16,14 @@ GraalVM for JDK 25 与 JDK 25 同步 GA，Native Build Tools 1.1.x 兼容 Gradle
 
 ## 决策
 
-新增并存的**第三类产物** `nativeCompile`：用 `--no-fallback` 产出不带 JRE 的可执行文件，保留 `desktop:runtime` 与 `desktop:dist` 作为回退；依赖取当前最新稳定线（GraalVM 25.x、Native Build Tools 1.1.x、LWJGL 3.3.3+ 的最新 3.3.x、`io.github.berstanio:gdx-svmhelper` 2.0.1），反射 / JNI / 资源 / ServiceLoader / 动态代理目标版本化登记在 `META-INF/native-image/...`；每个目标平台用匹配 runner 与 C 工具链单独构建，由第 16 项配置一致性门禁校验同口径。
+新增并存的**第三类产物** `nativeCompile`：用 `--no-fallback` 产出不带 JRE 的可执行文件，保留 `desktop:runtime` 与 `desktop:dist` 作为回退；依赖取当前最新稳定线（GraalVM 25.x、Native Build Tools 1.1.x、LWJGL 3.3.3+ 的最新 3.3.x、reachability metadata repository 1.0.24）；依赖线为 helper-free，不再包含 `gdx-svmhelper`，LibGDX 内部反射由 `graalvmNative.agent` 的 tracing agent 覆盖四路径并与 `metadataRepository` 1.0.24 合并，反射 / JNI / 资源 / ServiceLoader / 动态代理目标版本化登记在 `META-INF/native-image/...`；每个目标平台用匹配 runner 与 C 工具链单独构建，由第 16 项配置一致性门禁校验同口径。
 
 **许可复核结论与约束**（本文为条款与事实梳理，**非法律建议**，与 [开源许可与 Fork 限制](../../development/licensing.md) 同口径）：
 
 - 新增依赖与 GraalVM 发行版的许可、版权声明与第三方 NOTICE 逐项登记在 `docs/development/licensing.md` 与发布产物中，不得移除任何既有版权头。
 - GraalVM CE 的 GPLv2 + Classpath Exception 与 Oracle GraalVM 的 GFTC 是两条不同分发路径，选择哪条须在对外发布前明确记录；与 AGPL-3.0 项目静态链接 SubstrateVM 运行时的分发边界须咨询法律专业人士复核。
-- `gdx-svmhelper`、LWJGL 及其 `.*\.(so|dll|dylib)` 原生库按各自许可随包分发并保留声明。
+- 不再随 AOT 产物分发 `gdx-svmhelper`；LWJGL 及其 `.*\.(so|dll|dylib)` 原生库按各自许可随包分发并保留声明。
+- reachability metadata repository（`graalvm-reachability-metadata` 1.0.24）与 GraalVM Native Image tracing agent（`graalvmNative.agent`）按 [开源许可与 Fork 限制](../../development/licensing.md) 登记为构建期元数据源 / 采集工具，不进入分发产物；1.0.24 对照 release metadata 核实为最新稳定线（排除 RC / 预览）。
 - **未复核完成前，native 产物不作为对外默认发布物**，本 ADR 状态保持 `proposed`，`desktop:runtime` 仍是默认产物；PGO 帧时间与 20 Hz 步进稳定性验收不达标同样回退 jlink。
 
 ## 后果

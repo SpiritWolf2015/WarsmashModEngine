@@ -51,6 +51,8 @@ AUTHORITY_MARKERS = (
     (ADR_REL, "非法律建议", "legal disclaimer"),
     (BUILD_AND_TEST_REL, "GraalVM Native Image AOT 产物", "build task documentation"),
     (BUILD_AND_TEST_REL, "nativeCompile", "native task reference"),
+    (CODEBUDDY_REL, "helper-free", "helper-free dependency line"),
+    (CODEBUDDY_REL, "graalvmNative.agent", "tracing agent metadata line"),
     (CODE_STYLE_REL, "AOT 友好形态", "AOT friendly shape statement"),
     (ROADMAP_REL, "去 JRE 分发", "roadmap entry"),
     (LICENSING_REL, "SubstrateVM", "license registration"),
@@ -69,6 +71,9 @@ BUILD_MARKERS = (
     (DESKTOP_BUILD_REL, "fallback = false", "fallback disabled"),
     (DESKTOP_BUILD_REL, "toolchainDetection = true", "toolchain detection"),
     (DESKTOP_BUILD_REL, "metadataCopy", "tracing agent merge"),
+    (DESKTOP_BUILD_REL, "agent {", "tracing agent wiring"),
+    (DESKTOP_BUILD_REL, "metadataCopy {", "agent merge wiring"),
+    (DESKTOP_BUILD_REL, "mergeWithExisting = true", "merge with existing config"),
     (ROOT_BUILD_REL, "resolutionStrategy.eachDependency", "LWJGL override rule"),
 )
 
@@ -77,7 +82,6 @@ VERSION_MARKERS = (
     "nativeBuildToolsVersion = '1.1.20'",
     "reachabilityMetadataVersion = '1.0.24'",
     "lwjglVersion = '3.3.6'",
-    "svmHelperVersion = '2.0.1'",
 )
 
 METADATA_FILES = (
@@ -103,6 +107,16 @@ METADATA_MARKERS = (
     ("jni-config.json", "org.lwjgl", "JNI entry"),
     ("proxy-config.json", "interfaces", "dynamic proxy entry"),
     ("native-image.properties", "--no-fallback", "no fallback properties"),
+    ("reachability-metadata.json", "java.awt.Toolkit", "AWT Toolkit reflection"),
+    ("reachability-metadata.json", "getDefaultToolkit", "AWT Toolkit JNI method"),
+    ("reachability-metadata.json", "com.badlogic.gdx", "LibGDX internal reflection"),
+    ("reachability-metadata.json", "org.lwjgl", "LWJGL reflection"),
+    ("jni-config.json", "java.awt.Toolkit", "AWT Toolkit JNI entry"),
+    ("reflect-config.json", "com.badlogic.gdx", "LibGDX reflection entry"),
+    ("README.md", "menu", "menu path marker"),
+    ("README.md", "map-loading", "map loading path marker"),
+    ("README.md", "networking", "networking path marker"),
+    ("README.md", "save", "save path marker"),
 )
 
 NATIVE_JOBS = ("native-windows", "native-linux", "native-macos")
@@ -187,8 +201,11 @@ def _version_errors(root_build):
     """依赖版本线检查（纯函数）。"""
     if root_build is None:
         return ["%s: required file is missing" % ROOT_BUILD_REL]
-    return ["%s: missing version line %s" % (ROOT_BUILD_REL, marker)
-            for marker in VERSION_MARKERS if marker not in root_build]
+    problems = ["%s: missing version line %s" % (ROOT_BUILD_REL, marker)
+                for marker in VERSION_MARKERS if marker not in root_build]
+    if "svmHelperVersion" in root_build or "gdx-svmhelper" in root_build:
+        problems.append("%s: helper dependency residue must be removed" % ROOT_BUILD_REL)
+    return problems
 
 
 def _metadata_errors(files):
@@ -343,15 +360,30 @@ def _self_test(texts, ci_text, guard, settings, metadata, config_bytes, normaliz
     weakened = dict(texts)
     weakened[CODEBUDDY_REL] = (texts.get(CODEBUDDY_REL) or "").replace(AUTHORITY_MARKERS[0][1], "")
     expect_hit("authority text", _text_errors(weakened), "AOT authority section")
+    weakened = dict(texts)
+    weakened[CODEBUDDY_REL] = (texts.get(CODEBUDDY_REL) or "").replace("helper-free", "")
+    expect_hit("authority text", _text_errors(weakened), "helper-free dependency line")
+    weakened = dict(texts)
+    weakened[CODEBUDDY_REL] = (texts.get(CODEBUDDY_REL) or "").replace("graalvmNative.agent", "")
+    expect_hit("authority text", _text_errors(weakened), "tracing agent metadata line")
 
     expect_clean("build wiring", _build_errors(texts))
     weakened = dict(texts)
     weakened[DESKTOP_BUILD_REL] = (texts.get(DESKTOP_BUILD_REL) or "").replace("'--no-fallback'", "")
     expect_hit("build wiring", _build_errors(weakened), "no fallback argument")
+    weakened = dict(texts)
+    weakened[DESKTOP_BUILD_REL] = (texts.get(DESKTOP_BUILD_REL) or "").replace("agent {", "")
+    expect_hit("build wiring", _build_errors(weakened), "tracing agent wiring")
+    weakened = dict(texts)
+    weakened[DESKTOP_BUILD_REL] = (texts.get(DESKTOP_BUILD_REL) or "").replace(
+        "mergeWithExisting = true", "")
+    expect_hit("build wiring", _build_errors(weakened), "merge with existing config")
 
     expect_clean("version lines", _version_errors(texts.get(ROOT_BUILD_REL)))
     expect_hit("version lines", _version_errors((texts.get(ROOT_BUILD_REL) or "").replace(
         VERSION_MARKERS[0], "")), "missing version line")
+    injected = (texts.get(ROOT_BUILD_REL) or "") + "\n        svmHelperVersion = '2.0.1'\n"
+    expect_hit("helper residue", _version_errors(injected), "helper dependency residue")
 
     expect_clean("metadata manifests", _metadata_errors(metadata))
     weakened = dict(metadata)
@@ -362,6 +394,15 @@ def _self_test(texts, ci_text, guard, settings, metadata, config_bytes, normaliz
     missing = dict(metadata)
     missing.pop("%s/proxy-config.json" % CONFIG_DIR_REL, None)
     expect_hit("metadata manifests", _metadata_errors(missing), "required metadata file is missing")
+    weakened = dict(metadata)
+    if key in weakened:
+        weakened[key] = weakened[key].replace("java.awt.Toolkit", "")
+    expect_hit("metadata manifests", _metadata_errors(weakened), "AWT Toolkit reflection")
+    readme_key = "%s/README.md" % CONFIG_DIR_REL
+    weakened = dict(metadata)
+    if readme_key in weakened:
+        weakened[readme_key] = weakened[readme_key].replace("networking", "")
+    expect_hit("metadata manifests", _metadata_errors(weakened), "networking path marker")
 
     ci_problems, _ = _ci_errors(ci_text, guard)
     expect_clean("CI config", ci_problems)

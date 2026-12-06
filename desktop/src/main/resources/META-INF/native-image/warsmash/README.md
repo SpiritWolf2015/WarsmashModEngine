@@ -10,11 +10,15 @@
 - `reflect-config.json` / `resource-config.json` / `jni-config.json` / `proxy-config.json`：经典格式，覆盖 `BLPReaderSpi` / `BLPWriterSpi` 与 `META-INF/services`、Gson 注册类型、JNI 与动态代理、`resources/Icon*.png` 与 log4j2 配置、按平台 `.*\.(so|dll|dylib)`
 - `native-image.properties`：`--no-fallback` 等基础参数
 
+## 四路径代表性采集标记
+
+`menu`（菜单）、`map-loading`（加载地图）、`networking`（联机）、`save`（存档）。这四条路径各有独立的 tracing agent 采集输出，经 `config-merge-dir` 合并进本目录；`java.awt.Toolkit` 的 `getDefaultToolkit` JNI/反射条目、LibGDX 内部反射目标与 LWJGL JNI 条目均由采集补齐。
+
 ## 维护流程
 
-1. `./gradlew -Pagent=standard runGame` 用 tracing agent 覆盖菜单 / 加载地图 / 联机 / 存档路径，产物在 `desktop/build/native/agent-output/`
-2. `metadataCopy` 的 `config-merge-dir` 合并结果写入本目录（`mergeWithExisting = true`）
-3. 用 `--no-fallback` 的 native 冒烟测试验证，逐项收缩 `-H:Preserve`，删除冗余条目
+1. `./gradlew -Pagent=standard desktop:runGame` 用 tracing agent 覆盖菜单 / 加载地图 / 联机 / 存档路径，产物在 `desktop/build/native/agent-output/`
+2. `desktop:metadataCopy` 的 `config-merge-dir` 合并结果写入本目录（`mergeWithExisting = true`）
+3. 用封闭世界冒烟验证（`--no-fallback` 在 GraalVM 25 已废弃无效果，仅作冻结参数保留），逐项收缩 `-H:Preserve`，删除冗余条目
 4. 新增字段 / 类型可能需同步元数据；`tools/checks/check_native_image_config.py` 校验清单完整性
 
 Gson 的 `RuntimeTypeAdapterFactory.registerSubtype` 用 `.class` 字面量注册，静态分析可达；

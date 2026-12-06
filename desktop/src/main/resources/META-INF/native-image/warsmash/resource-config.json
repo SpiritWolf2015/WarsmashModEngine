@@ -1,12 +1,100 @@
 {
   "resources": {
     "includes": [
-      { "pattern": "META-INF/services/.*" },
-      { "pattern": "javax/imageio/spi/.*\\.class" },
-      { "pattern": "resources/Icon.*\\.png" },
-      { "pattern": "log4j2.*\\.xml" },
-      { "pattern": ".*\\.(so|dll|dylib)" }
+      {
+        "pattern": ".*\\.(so|dll|dylib)"
+      },
+      {
+        "pattern": "META-INF/services/.*"
+      },
+      {
+        "pattern": "javax/imageio/spi/.*\\.class"
+      },
+      {
+        "pattern": "log4j2.*\\.xml"
+      },
+      {
+        "pattern": "resources/Icon.*\\.png"
+      }
     ]
   },
-  "bundles": []
+  "bundles": [
+    {
+      "name": "sun.awt.resources.awt"
+    }
+  ],
+  "globs": [
+    {
+      "glob": ".*\\.(so|dll|dylib)"
+    },
+    {
+      "glob": "META-INF/log4j-provider.properties"
+    },
+    {
+      "glob": "META-INF/org/apache/logging/log4j/core/config/plugins/Log4j2Plugins.dat"
+    },
+    {
+      "glob": "META-INF/services/.*"
+    },
+    {
+      "glob": "META-INF/services/java.net.spi.InetAddressResolverProvider"
+    },
+    {
+      "glob": "META-INF/services/java.time.zone.ZoneRulesProvider"
+    },
+    {
+      "glob": "META-INF/services/javax.xml.parsers.DocumentBuilderFactory"
+    },
+    {
+      "glob": "META-INF/services/org.apache.logging.log4j.core.util.ContextDataProvider"
+    },
+    {
+      "glob": "META-INF/services/org.apache.logging.log4j.core.util.WatchEventService"
+    },
+    {
+      "glob": "META-INF/services/org.apache.logging.log4j.spi.Provider"
+    },
+    {
+      "glob": "META-INF/services/org.apache.logging.log4j.util.PropertySource"
+    },
+    {
+      "glob": "OpenAL64.dll"
+    },
+    {
+      "glob": "gdx64.dll"
+    },
+    {
+      "glob": "log4j2-console.xml"
+    },
+    {
+      "glob": "log4j2.*\\.xml"
+    },
+    {
+      "glob": "log4j2.StatusLogger.properties"
+    },
+    {
+      "glob": "log4j2.component.properties"
+    },
+    {
+      "glob": "log4j2.system.properties"
+    },
+    {
+      "glob": "lwjgl64.dll"
+    },
+    {
+      "glob": "resources/Icon.*\\.png"
+    },
+    {
+      "module": "java.desktop",
+      "glob": "sun/awt/resources/awt_zh.properties"
+    },
+    {
+      "module": "java.desktop",
+      "glob": "sun/awt/resources/awt_zh_Hans.properties"
+    },
+    {
+      "module": "java.desktop",
+      "glob": "sun/awt/resources/awt_zh_Hans_CN.properties"
+    }
+  ]
 }

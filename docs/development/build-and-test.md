@@ -39,9 +39,9 @@ Windows 根目录的 `welaunch.bat` 等价于 `gradlew.bat desktop:runGame -Parg
 
 - **平台要求**：Native Image 不支持交叉编译，构建机必须与目标平台一致；Windows 需 VS C++ 工具链，Linux 需 gcc/glibc，macOS 需对应 C 工具链，且 `JAVA_HOME` 指向匹配 JDK 25 的 GraalVM 25.x。CI 因此为每个目标平台各跑一条 native job。
 - **构建参数**：固定 `--no-fallback`（封闭世界无法闭合时构建失败，绝不产出仍依赖 JVM 的 fallback image）、`-O3`、`-H:+AddAllCharsets`；`jars/*.jar` 显式进 native-image classpath，`resources/Icon*.png`、log4j2 配置与按平台 `.*\.(so|dll|dylib)` 纳入资源。`-H:Preserve=all` 只作首版 spike 脚手架。
-- **元数据**：反射 / JNI / 资源 / ServiceLoader / 动态代理目标版本化登记在 `META-INF/native-image/...` 的 `reachability-metadata.json` 与资源清单；用 tracing agent 覆盖菜单 / 加载地图 / 联机 / 存档路径，`config-merge-dir` 合并后逐项收缩 `-H:Preserve`。新增字段 / 类型可能需同步元数据，由 `check_native_image_config.py` 校验。
+- **元数据**：反射 / JNI / 资源 / ServiceLoader / 动态代理目标版本化登记在 `META-INF/native-image/...` 的 `reachability-metadata.json` 与资源清单；依赖线为 helper-free（不含 `gdx-svmhelper`），由 `graalvmNative.agent` 的 tracing agent 覆盖菜单 / 加载地图 / 联机 / 存档路径，与 `metadataRepository` 1.0.24 一起经 `config-merge-dir` 合并后逐项收缩 `-H:Preserve`。新增字段 / 类型可能需同步元数据，由 `check_native_image_config.py` 校验。
 - **运行时边界**：`WarsmashConstants` 等从 ini 赋值的类声明 `--initialize-at-run-time`；LWJGL 原生库随可执行文件分发并在应用启动前设 `org.lwjgl.librarypath`。
-- **能力边界与验收**：native 产物不具备 JVMTI / `java.lang.instrument` / attach / javaagent APM / 类重定义能力，只能重新发版；这是**产物属性**，不改写 JVM 热更规范与 H1/H2/H3/H4。用本机 1.27a 资产 + 临时 ini 验证能启动、能出 OpenGL 3.3 画面、能出声、能加载 `.w3x`，并用 `--pgo-instrument` / `--pgo` 对比帧时间与 20 Hz 步进稳定性，不达标则**回退 jlink 为默认产物**。
+- **能力边界与验收**：native 产物不具备 JVMTI / `java.lang.instrument` / attach / javaagent APM / 类重定义能力，只能重新发版；这是**产物属性**，不改写 JVM 热更规范与 H1/H2/H3/H4。用本机 1.27a 资产 + 临时 ini 验证能启动、能出 OpenGL 3.3 画面、能出声、能加载 `.w3x`，并用 `--pgo-instrument` / `--pgo` 对比帧时间与 20 Hz 步进稳定性，不达标则**回退 jlink 为默认产物**。2026-12-06 helper-free 冒烟实测：可启动、创建 OpenGL 3.3 上下文且 `java.awt.Toolkit.getDefaultToolkit()` 不再报错；但存量 `mpq.compression.pkware.PKExploder` 的 `ClassCastException` 阻断菜单与地图资源加载，音频与 `.w3x` 加载未达验收，故按口径**记录回退 `desktop:runtime`（jlink）为默认产物**，待该存量问题另行处理。留痕：`remove-gdx-svmhelper` 的 `native-image-libgdx-metadata` delta 共 15 条场景，其中「Smoke test passes」与「Startup metadata failure」（其 WHEN 为未解析的反射 / JNI 目标）两条**未由本次失败分支复现**——原因是存量 `PKExploder` 的 `ClassCastException`，与本次元数据覆盖无关；这两条与 PGO 数值阈值均留待后续独立变更复现或由人拍板，其余 13 条已有对应门禁、注入或采集输出可观察证据。
 
 ## 测试现状
 
