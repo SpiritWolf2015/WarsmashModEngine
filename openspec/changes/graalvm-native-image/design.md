@@ -17,12 +17,13 @@
 **Goals:**
 
 - 产出不带 JRE、可回退的第三类可执行产物，并让构建接线、元数据、运行形态改造、CI 与机械门禁同口径且可验证。
-- 在放弃热更与 APM 的前提下，把 H1/H2/H3/H4 重新定位为确定性与 AOT 静态分析友好形态，不放宽任何硬红线。
+- 在 native 产物放弃热更与 APM 的前提下，**冻结**现有 JVM 热更规范、H1 一文件一主体、H1/H2/H3/H4、2000/200 有效行红线与全部 15 项 CI 检查，不改写其依据表述、不放宽也不收紧任何硬红线。
 - 用实测（启动冒烟 + PGO 帧时间 / 20 Hz 步进对比）决定 native 产物能否成为默认，失败则留在 jlink。
 
 **Non-Goals:**
 
 - 不移除 `desktop:runtime`、`desktop:dist`，不改六个模块 `sourceCompatibility = JavaVersion.VERSION_25` 与 Java 25 可热更语法子集。
+- **不改** `openspec/specs/java-hotswap-shape/spec.md` 的 Purpose 与任何 requirement/场景、不改 `CODEBUDDY.md` 的「Java 源码与架构原则」与「注意事项」既有表述、不改 ADR 0002 修订段、不改 `check_java_hotswap_shape.py` / `check_java_size.py` / `check_java_format.py` 等既有 15 项门禁脚本与 CI 检查步骤；不新增该 capability 的 delta spec。
 - 不新增 `repository-checks` delta（避免与 `subagent-workflow` 活动 MODIFIED 同 requirement 冲突），不改 `check_encoding.py` 白名单、不新增 `sourceSets.test`。
 - 不改 `CSimulation`、技能、行为、战斗、投射物、寻路与 JASS 触发器的语义、数值与控制流；不改 20 Hz 固定步长与渲染线程状态所有权。
 - 不把 MPQ / CASC / Folder 资产、地图或任何游戏派生文件打进镜像；不扩大 War3 资产版本范围；不引入预览版 GraalVM 特性。
@@ -40,9 +41,9 @@
 
 **D5 XStream 持久化迁移到 Gson/Protobuf，其余源码改动最小化。** `InRAMUserManager` 的 `new XStream()` / `toXML` 换成已有 Gson 或 `shared/proto` 的生成类型；ANTLR 4.7 元数据条目逐条核对或升级；其余 Java 源码**不改语义**，只做初始化与加载路径适配。依据：XStream 靠运行时反射遍历字段 + 动态代理 + Unsafe，未注册类型只在 native 构建暴露 `CannotResolveClassException`/`ForbiddenClassException`；Netty 4.2 / Protobuf 4.36 / Log4j2 2.26 在元数据仓库覆盖较全，网络协议层不是主要障碍。备选：给 XStream 全量枚举类型（维护成本随字段增长）、不改（验收期必然暴露）。
 
-**D6 热更动机退役但形态规则保留，直接修订主规格 Purpose。** 实现阶段直接编辑 `openspec/specs/java-hotswap-shape/spec.md` 的 Purpose，把 "compatible with JVM hot-update" 改为确定性与 AOT 静态分析友好口径；`CODEBUDDY.md` 与 ADR 0002 修订段同步；`check_java_hotswap_shape.py` 与 H1/H2/H3/H4 判据**不改**。依据：delta 的 `## Purpose` 对既有 capability 会被忽略，只能直接改主规格；用户已接受放弃热更与 APM，但 H1–H4 消除 lambda / 嵌套类 / switch / record / sealed 恰好降低 AOT 静态分析的不确定性。备选：废除形态门禁（丢失确定性约束）、改门禁脚本语义（超范围）。
+**D6 源码规范与 CI 检查冻结，热更能力缺失只作为产物属性记录。** 用户明确要求本项目 Java 源码仍严格符合 JVM 热更规范、一个 `.java` 只允许声明一个语法主体，**现有项目规范与 CI 检查不变**。因此：不改 `java-hotswap-shape` 主规格 Purpose 与 6 条 requirement、不改 `CODEBUDDY.md` 既有小节、不改 ADR 0002 修订段、不改 `check_java_hotswap_shape.py` 的 H1/H2/H3/H4 判据与 15 项门禁配置；不新增该 capability 的 delta spec。仅在**新增**的 `CODEBUDDY.md` AOT 小节、docs 与运维说明中如实标注「native 产物不具备 JVMTI / `java.lang.instrument` / attach / javaagent APM / 类重定义能力」，并说明这是 AOT 产物属性而非源码规范退役——HotSpot 产物线（jlink / fat jar）仍按既有规范可热更。依据：用户约束高于可行性分析中"动机退役"的建议；且 H1–H4 消除 lambda / 嵌套类 / switch / record / sealed 恰好降低 AOT 静态分析不确定性，无需改规范即可获益。备选：改写主规格 Purpose 或门禁语义（违反用户约束，已否决）、把 native 产物能力缺失写成规范退役（口径失真，已否决）。
 
-**D7 第 16 项门禁复用 `check_git_boundary.py` / `check_subagent_workflow.py` 的已验证形态。** `check_native_image_config.py` 暴露 `run(root) -> (errors, notes)`，校验权威文本与引用、`nativeCompile` 接线与 `--no-fallback`、依赖版本线、元数据与资源清单、CI 三平台 job 与显式步骤、新增配置编码基线；诊断与 notes 英文含文件路径；内嵌每维度真红/真绿自测；`check_all.py` 自动发现，检查数 15→16。依据：与本项目已有两层配置一致性门禁同源，静态检查不依赖目标平台，双平台结果一致。备选：扩 `check_encoding.py` 白名单、CI 内另写检查逻辑（破坏统一入口）。
+**D7 第 16 项门禁复用 `check_git_boundary.py` / `check_subagent_workflow.py` 的已验证形态。** `check_native_image_config.py` 暴露 `run(root) -> (errors, notes)`，校验权威文本与引用、`nativeCompile` 接线与 `--no-fallback`、依赖版本线、元数据与资源清单、CI 三平台 job 与显式步骤、新增配置编码基线，并**额外校验既有 15 项门禁脚本、`java-hotswap-shape` 主规格与 H1/H2/H3/H4 依据表述未被改动**（D6 的冻结约束机械兜底）；诊断与 notes 英文含文件路径；内嵌每维度真红/真绿自测；`check_all.py` 自动发现，检查数 15→16。依据：与本项目已有两层配置一致性门禁同源，静态检查不依赖目标平台，双平台结果一致。备选：扩 `check_encoding.py` 白名单、CI 内另写检查逻辑（破坏统一入口）。
 
 **D8 CI 按目标平台分别构建，验收以实测为准。** native-image 不支持交叉编译，Windows 需 VS C++ 工具链、Linux 需 gcc/glibc；每个目标平台一条 job。`--pgo-instrument` 跑代表性对局后 `--pgo` 重建，对比 native 与 HotSpot 的帧时间与 20 Hz 步进稳定性；用本机 1.27a 资产 + 临时 ini 做启动 / OpenGL 3.3 / 音频 / 加载地图冒烟。依据：可行性分析明确指出无一手帧率基准，通用微服务吞吐曲线不能外推；`--no-fallback` 保证构建期暴露问题。备选：只在一个平台出包（不满足三平台承担）、跳过性能对比直接设默认（可能吃掉 50 ms 帧预算）。
 
@@ -58,13 +59,13 @@
 | LoD | 是 | 只与仓库内构建文件、元数据清单、CI 配置与规范文本交互 |
 | CARP | 是 | 以组合方式复用既有 `desktop:dist` 打包、门禁形态与文档口径，不继承、不复制参考项目实现 |
 
-以上原则**不放宽** Java 热更结构门禁、源码规模门禁、Java 格式门禁、20 Hz 锁步确定性、渲染线程状态所有权与逐文件版权头。
+以上原则**不放宽、不改写** Java 热更结构门禁（H1 一文件一主体与 H1/H2/H3/H4）、源码规模门禁、Java 格式门禁、20 Hz 锁步确定性、渲染线程状态所有权与逐文件版权头；这些门禁脚本与 CI 检查步骤在本变更中一律冻结。
 
 **确定性 / UI 线程说明**：本变更不改模拟语义与 20 Hz 固定步长，随机数仍用 `simulation.getSeededRandom()`；AOT 只改变编译与优化方式，不改变状态推进与帧序。无 JIT 的峰值吞吐下降是**性能风险**而非确定性风险，由 D8 的 PGO 对比与 20 Hz 步进稳定性验收兜底，不达标即回退。OpenGL 上下文创建、能力解析与所有游戏状态访问仍只在渲染线程进行，网络线程仍经 `Gdx.app.postRunnable()` 回交。
 
 ## Risks / Trade-offs
 
-- [JVM 热更 / Arthas / javaagent APM / attach 诊断彻底失效] → 用户已接受；在 `CODEBUDDY.md`、ADR 0002 修订段与 `java-hotswap-shape` 主规格 Purpose 显式记录，运维手册改为"重新发版"
+- [native 产物上 JVM 热更 / Arthas / javaagent APM / attach 诊断不可用] → 用户已接受；仅在新增的 AOT 权威小节、docs 与运维说明中作为**产物属性**标注并改为"重新发版"，不改 `CODEBUDDY.md` 既有表述、ADR 0002 修订段与 `java-hotswap-shape` 主规格 Purpose；HotSpot 产物线仍按既有热更规范运行
 - [无 JIT 的峰值吞吐下降吃掉 50 ms 帧预算] → PGO + 帧时间 / 20 Hz 步进对比实测，设明确回退阈值，不达标保留 jlink 为默认
 - [628 处 Gson 注册类型、自定义 ImageIO SPI、JNI / 动态代理元数据漏配] → tracing agent 多路径采集 + 合并 config，第 16 项门禁校验清单，`--no-fallback` 构建期暴露，逐项收缩 `-H:Preserve`
 - [`WarsmashConstants` 被构建期常量折叠导致 ini 失效] → `--initialize-at-run-time` 明确指定，冒烟测试用不同 `[Emulator]` 值验证
