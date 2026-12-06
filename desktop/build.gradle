@@ -1,5 +1,6 @@
 plugins {
     id 'org.beryx.runtime' version '2.0.1'
+    id 'org.graalvm.buildtools.native' version '1.1.20'
 }
 
 java {
@@ -89,4 +90,48 @@ task afterEclipseImport(description: "Post processing after project generation",
     printer.setPreserveWhitespace(true)
     printer.print(classpath)
   }
+}
+
+// 本地 jar（BLP ImageIO SPI、Gson）显式进 native-image classpath
+dependencies {
+    nativeImageClasspath files(fileTree(dir: '../jars', includes: ['*.jar']))
+}
+
+// GraalVM Native Image AOT 产物：第三类产物，与 desktop:runtime（jlink）/ desktop:dist（fat jar）并存
+graalvmNative {
+    toolchainDetection = true
+
+    metadataRepository {
+        enabled = true
+        version = rootProject.ext.reachabilityMetadataVersion
+    }
+
+    agent {
+        defaultMode = "standard"
+        enabled = true
+        metadataCopy {
+            inputTaskNames.add("runGame")
+            outputDirectories.add("src/main/resources/META-INF/native-image/warsmash/")
+            mergeWithExisting = true
+        }
+    }
+
+    binaries {
+        main {
+            imageName = 'warsmash'
+            mainClass = project.ext.mainClassName
+            fallback = false
+            sharedLibrary = false
+            configurationFileDirectories.from(file('src/main/resources/META-INF/native-image'))
+            buildArgs.addAll(
+                '--no-fallback',
+                '-O3',
+                '-H:+AddAllCharsets',
+                '-H:IncludeResources=resources/Icon.*\\.png',
+                '-H:IncludeResources=log4j2.*\\.xml',
+                '-H:IncludeResources=.*\\.(so|dll|dylib)',
+                '--initialize-at-run-time=com.etheller.warsmash.util.WarsmashConstants'
+            )
+        }
+    }
 }

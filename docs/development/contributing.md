@@ -1,6 +1,6 @@
 ---
 title: 贡献指南
-last_updated: 2026-12-05
+last_updated: 2026-12-06
 status: complete
 ---
 
@@ -26,22 +26,23 @@ status: complete
 1. 从 `main` 创建分支
 2. 改动代码与对应文档（**docs-as-code**：文档与代码同 PR 更新）
 3. 按 [代码风格](code-style.md) 与 [Java 代码格式规范](java-code-format.md) 检查格式、编码基线、注释语言（全量手写源码）、H1/H2/H3 结构、2000/200 有效行与版权头，并按 [架构设计原则](architecture-principles.md) 的检查表逐条自查 SRP/OCP/LSP/DIP/ISP/LoD/CARP；design.md 需写明「架构原则合规」声明，偏离原则时写明理由
-4. 运行 `python tools/check_all.py` 通过全部静态校验：ini 配置、协议定义、文档链接、版权头、`.proto` 定义与引用、编码基线、检查脚本约定、**注释语言**、提交信息、OpenSpec 制品、**Java 源码格式**、**Java 热更形态**、**Java 源规模**、**Git 操作边界**、**Subagent 工作流**。后两项为全量硬门禁，扫描全部手写 Java 源码（`build/generated-src` 与带生成器头的生成源码排除），无 allowlist、不按增量抽样；**Java 源码格式**是增量 ratchet，只检查相对 `origin/main` 有变更的手写 Java 文件。检查逐项打印 `[PASS]` / `[FAIL]` / `[SKIP]`，任一 FAIL 即非零退出；无 `.proto`、无提交 base、无 OpenSpec CLI、无格式基线或无变更 Java 文件时对应检查打印 `[SKIP]` 而不阻断
+4. 运行 `python tools/check_all.py` 通过全部静态校验：ini 配置、协议定义、文档链接、版权头、`.proto` 定义与引用、编码基线、检查脚本约定、**注释语言**、提交信息、OpenSpec 制品、**Java 源码格式**、**Java 热更形态**、**Java 源规模**、**Git 操作边界**、**Subagent 工作流**、**Native Image 配置**（第 16 项 `check_native_image_config.py`）。后两项为全量硬门禁，扫描全部手写 Java 源码（`build/generated-src` 与带生成器头的生成源码排除），无 allowlist、不按增量抽样；**Java 源码格式**是增量 ratchet，只检查相对 `origin/main` 有变更的手写 Java 文件。检查逐项打印 `[PASS]` / `[FAIL]` / `[SKIP]`，任一 FAIL 即非零退出；无 `.proto`、无提交 base、无 OpenSpec CLI、无格式基线或无变更 Java 文件时对应检查打印 `[SKIP]` 而不阻断
 5. 运行 `openspec validate --all --strict --no-interactive` 严格校验制品格式
 6. 运行 `./gradlew build` 验证编译
 7. 提交 PR，说明改了什么、为什么、如何验证；CI 会在 PR 与 `main` 推送上自动重跑第 4～6 步，任一失败即阻断合并
 
 ### CI 分层
 
-`.github/workflows/ci.yml` 拆成三个 job，便于纯 Python 门禁失败快且结果单独可见：
+`.github/workflows/ci.yml` 拆成校验 / 构建 / 三平台 native 三类 job，便于纯 Python 门禁失败快且结果单独可见：
 
 | Job | 运行环境 | 内容 |
 |---|---|---|
-| `conventions` | Ubuntu + Python 3.12 | 不装 JDK/Gradle；只读权限与完整 checkout；`python tools/check_all.py`、显式的 `Run Git operation boundary gate`、`Run subagent workflow gate`、显式的 Java 格式增量门禁、提交信息增量检查、`openspec validate` 严格校验 |
+| `conventions` | Ubuntu + Python 3.12 | 不装 JDK/Gradle；只读权限与完整 checkout；`python tools/check_all.py`、显式的 `Run Git operation boundary gate`、`Run subagent workflow gate`、`Run native image config gate`、显式的 Java 格式增量门禁、提交信息增量检查、`openspec validate` 严格校验 |
 | `build` | Ubuntu + Temurin 25 | `./gradlew build` |
-| `verify-windows` | Windows + Python 3.12 | 重跑 `python tools/check_all.py`，自动发现同一 Java 格式门禁、Git 操作边界与 Subagent 工作流门禁，复验双平台同口径 |
+| `verify-windows` | Windows + Python 3.12 | 重跑 `python tools/check_all.py`，自动发现同一 Java 格式门禁、Git 操作边界、Subagent 工作流与 Native Image 配置门禁，复验双平台同口径 |
+| `native-windows` / `native-linux` / `native-macos` | 各目标平台 runner | 用匹配 runner 与 C 工具链单独执行 `nativeCompile`（不支持交叉编译），产出不带 JRE 的可执行文件 |
 
-`conventions` 固定 `@fission-ai/openspec@2.3.0` 与 Python 3.12，与本地使用同一检查入口，不在 YAML 里另写检查逻辑。CI 的 `run` 只放单行命令、不含 shell 语法，也不含远端同步命令。三个 job 的 `fetch-depth: 0` 保留完整历史，供增量基线解析。
+`conventions` 固定 `@fission-ai/openspec@2.3.0` 与 Python 3.12，与本地使用同一检查入口，不在 YAML 里另写检查逻辑。CI 的 `run` 只放单行命令、不含 shell 语法，也不含远端同步命令。各 job 的 `fetch-depth: 0` 保留完整历史，供增量基线解析。
 
 ### Git 操作边界
 
@@ -60,6 +61,14 @@ Git 权限边界以根目录 [`CODEBUDDY.md`](../../CODEBUDDY.md) 的「Git 操�
 #### 试点顺序
 
 按风险递增：① 只读 `critic` + `change-review.js`（零写入风险，先用已归档的小 change 验证输出格式、对抗验证与静默失败防线）→ ② `check_subagent_workflow.py` + CI 显式步骤 + 双平台验证 → ③ 固化全部角色 → ④ 在文件集确实不相交的小 change 上试 `parallel-implement.js`。一次性全上无法定位是哪一层出问题。
+
+### GraalVM Native Image AOT 产物
+
+AOT 产物线以根目录 [`CODEBUDDY.md`](../../CODEBUDDY.md) 的「GraalVM Native Image AOT 产物」小节为单一权威，`nativeCompile` 产出不带 JRE 的可执行文件，`desktop:runtime` / `desktop:dist` 作为回退原样保留；构建与平台要求见 [构建与测试](build-and-test.md)，许可复核见 [ADR 0003](../explanation/decisions/0003-graalvm-native-image.md)，版本目标见 [版本里程碑规划](roadmap.md)。
+
+`tools/checks/check_native_image_config.py` 由 `check_all.py` 自动发现为第 16 项门禁，在 `conventions` job 以 `Run native image config gate` 显式执行、`verify-windows` 自动覆盖；它校验 `--no-fallback` 接线、依赖版本线、`META-INF/native-image/...` 元数据与资源清单、三平台 native job 与新增配置编码基线，并**额外校验既有 15 项门禁脚本、`java-hotswap-shape` 主规格与 H1/H2/H3/H4 依据表述未被改动**。新增字段 / 类型可能需同步 reachability metadata。
+
+**冻结口径**：本项目 Java 源码仍严格符合 JVM 热更规范、一个 `.java` 只允许声明一个语法主体；native 产物不具备 JVMTI / `java.lang.instrument` / attach / javaagent APM / 类重定义能力，仅作为**产物属性**记录，不是规范退役或依据改写。改动 AOT 接线时不得顺手改「Java 源码与架构原则」「注意事项」既有表述、ADR 0002 修订段与任何既有 CI 检查步骤。
 
 ### Java 格式门禁口径与豁免
 
@@ -83,7 +92,7 @@ Git 权限边界以根目录 [`CODEBUDDY.md`](../../CODEBUDDY.md) 的「Git 操�
 - `CODEOWNERS` 尚未配置
 - markdownlint 尚未接入
 
-CI 已接入编码基线、检查脚本约定、注释语言、提交信息、OpenSpec 制品、Java 源码格式（增量）、Java 热更形态、Java 源规模、Git 操作边界、Subagent 工作流、文档链接、ini 配置、版权头与协议定义校验，见 [如何撰写文档](writing-docs.md) 的校验脚本一节。
+CI 已接入编码基线、检查脚本约定、注释语言、提交信息、OpenSpec 制品、Java 源码格式（增量）、Java 热更形态、Java 源规模、Git 操作边界、Subagent 工作流、Native Image 配置、文档链接、ini 配置、版权头与协议定义校验，见 [如何撰写文档](writing-docs.md) 的校验脚本一节。
 
 ### 整改期 CI 说明
 

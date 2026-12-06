@@ -55,6 +55,16 @@ context: |
     outranks readability, which outranks abstraction for its own sake; principles
     SHALL NOT relax the Java gates, 20 Hz lockstep determinism, render-thread
     state ownership, or per-file copyright headers.
+  - GraalVM Native Image AOT artifact (authoritative section
+    "GraalVM Native Image AOT 产物" in CODEBUDDY.md): nativeCompile produces a
+    JRE-free executable with --no-fallback; desktop:runtime and desktop:dist remain
+    unchanged as rollback artifacts; reachability metadata is versioned under
+    META-INF/native-image/...; each target platform needs its own CI job;
+    tools/checks/check_native_image_config.py is the 16th check discovered by check_all.py.
+    Native artifacts lack JVMTI / java.lang.instrument / attach / javaagent APM /
+    class redefinition as an artifact property ONLY; the JVM hot-swap source rules
+    (H1 one top-level type per .java, H1/H2/H3/H4, 2000/200 effective-line limits)
+    and all 15 existing checks and CI steps stay frozen.
 
 rules:
   proposal:
@@ -62,6 +72,7 @@ rules:
     - State whether it affects supported War3 asset versions (1.22-1.32.10; no 1.33+ models, no Lua).
   design:
     - For changes touching Java source, confirm the hot-swap compatible Java 25 syntax subset (no records, sealed types, compact source files, module imports) and that H1/H2/H3/H4 stay hard gates.
+    - For changes touching the AOT artifact, confirm --no-fallback, the versioned reachability metadata, the per-platform CI jobs and the frozen JVM hot-swap source rules and existing 15 checks.
     - For simulation changes, explain how determinism and the 20 Hz fixed step are preserved.
     - For UI changes, explain which thread performs the state change.
     - Prefer minimal dependencies; introducing a new framework requires recording its reason, license and roadmap basis in design.md (Netty/Protobuf planned by roadmap v0.0.3).
@@ -75,6 +86,9 @@ rules:
     - No task may instruct an implementation that violates the Java hot-swap shape (H1/H2/H3/H4)
       or source-size gates, uses syntax outside the hot-swap compatible Java 25 subset,
       or changes the 20 Hz fixed step, seeded randomness, or thread ownership.
+    - No AOT task may modify the java-hotswap-shape main spec, ADR 0002 revision section,
+      the existing 15 check scripts or their CI steps; record native artifact limitations
+      as artifact properties only.
 
 operations:
   apply:

@@ -1,0 +1,12 @@
+{
+  "resources": {
+    "includes": [
+      { "pattern": "META-INF/services/.*" },
+      { "pattern": "javax/imageio/spi/.*\\.class" },
+      { "pattern": "resources/Icon.*\\.png" },
+      { "pattern": "log4j2.*\\.xml" },
+      { "pattern": ".*\\.(so|dll|dylib)" }
+    ]
+  },
+  "bundles": []
+}

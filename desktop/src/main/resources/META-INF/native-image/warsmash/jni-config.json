@@ -1,0 +1,16 @@
+[
+  {
+    "name": "org.lwjgl.DefaultPlatform",
+    "allDeclaredConstructors": true,
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.lwjgl.LWJGLUtil",
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "org.lwjgl.system.JNI",
+    "allDeclaredMethods": true
+  }
+]

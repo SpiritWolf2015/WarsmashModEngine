@@ -1,0 +1,8 @@
+[
+  {
+    "interfaces": ["java.lang.reflect.InvocationHandler"]
+  },
+  {
+    "interfaces": ["com.google.gson.TypeAdapterFactory"]
+  }
+]

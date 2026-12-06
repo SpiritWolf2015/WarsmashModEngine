@@ -1,0 +1,39 @@
+{
+  "reflection": [
+    {
+      "type": "com.hiveworkshop.blizzard.blp.BLPReaderSpi",
+      "allDeclaredConstructors": true,
+      "allPublicMethods": true
+    },
+    {
+      "type": "com.hiveworkshop.blizzard.blp.BLPWriterSpi",
+      "allDeclaredConstructors": true,
+      "allPublicMethods": true
+    },
+    {
+      "type": "com.google.gson.typeadapters.RuntimeTypeAdapterFactory",
+      "allDeclaredConstructors": true,
+      "allDeclaredMethods": true
+    },
+    {
+      "type": "com.etheller.warsmash.util.WarsmashConstants",
+      "allDeclaredFields": true
+    }
+  ],
+  "resources": {
+    "includes": [
+      { "pattern": "META-INF/services/.*" },
+      { "pattern": "resources/Icon.*\\.png" },
+      { "pattern": "log4j2.*\\.xml" },
+      { "pattern": ".*\\.(so|dll|dylib)" }
+    ]
+  },
+  "jni": [
+    {
+      "type": "org.lwjgl.LWJGLUtil",
+      "allDeclaredFields": true
+    }
+  ],
+  "serialization": [],
+  "bundles": []
+}

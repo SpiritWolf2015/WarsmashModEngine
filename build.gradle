@@ -28,6 +28,12 @@ allprojects {
         log4j2Version = '2.26.1'
         nettyVersion = '4.2.21.Final'
         protobufVersion = '4.36.2'
+        // GraalVM Native Image AOT 产物线：取当前最新稳定线，兼容性由 nativeCompile 实测
+        graalVmVersion = '25.6.5.1'
+        nativeBuildToolsVersion = '1.1.20'
+        reachabilityMetadataVersion = '1.0.24'
+        lwjglVersion = '3.3.6'
+        svmHelperVersion = '1.12.1'
     }
 
     repositories {
@@ -39,6 +45,18 @@ allprojects {
         maven { url = "https://oss.sonatype.org/content/repositories/releases/" }
         maven { url = "https://maven.nikr.net/" }
         maven { url = "https://jitpack.io" }
+    }
+
+    // 显式覆盖 LibGDX 默认 LWJGL：3.3.3+ 才有 Native Image 所需的 ThreadLocalUtil 修复。
+    // 当前 gdx-backend-lwjgl 1.12.1 仍走 org.lwjgl.lwjgl:lwjgl:2.9.3（LWJGL 2），
+    // 该规则对切到 LWJGL 3 后端后的 org.lwjgl group 生效，2.9.3 不做跨大版本强制替换。
+    configurations.configureEach {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == 'org.lwjgl') {
+                details.useVersion rootProject.ext.lwjglVersion
+                details.because 'GraalVM Native Image requires LWJGL 3.3.3+'
+            }
+        }
     }
 }
 
@@ -65,6 +83,10 @@ project(":desktop") {
         api "com.google.guava:guava:23.5-jre"
         api "org.apache.commons:commons-compress:1.20"
         api "net.nikr:dds:1.0.0"
+        // gdx-svmhelper 自动注册 LibGDX 内部反射；排除其内置的 GraalVM 22.3.1 svm，避免与 25.x 冲突
+        implementation("io.github.berstanio:gdx-svmhelper:$svmHelperVersion") {
+            exclude group: 'org.graalvm.nativeimage', module: 'svm'
+        }
     }
 }
 

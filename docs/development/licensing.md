@@ -1,6 +1,6 @@
 ---
 title: 开源许可与 Fork 限制
-last_updated: 2026-12-05
+last_updated: 2026-12-06
 status: complete
 ---
 
@@ -34,6 +34,12 @@ status: complete
 | log4j2（`log4j-api` / `log4j-core`） | Apache-2.0 | v0.0.2 起用于统一日志输出 |
 | Netty（`netty-all`） | Apache-2.0 | v0.0.3 起用于大厅 TCP / 对局 UDP 的 EventLoop 与 codec pipeline |
 | Protobuf（`protobuf-java` 与 `protoc` 生成源码） | BSD-3-Clause | v0.0.3 起用于大厅与对局消息定义及生成源码 |
+| GraalVM CE（native-image 与 SubstrateVM 运行时） | GPLv2 + Classpath Exception | v0.0.5 起用于 `nativeCompile`；静态链接运行时的分发边界须复核，见下文 |
+| Oracle GraalVM | GFTC | 与 GraalVM CE 二选一，对外发布前须明确记录选用哪条分发路径 |
+| `io.github.berstanio:gdx-svmhelper` 1.12.1 系列 | 按项目自身声明登记 | 自动注册 LibGDX 内部反射，随 AOT 产物分发时保留其许可与版权声明 |
+| LWJGL 3.3.3+ 及其 `.*\.(so|dll|dylib)` 原生库 | 按项目自身声明登记 | 显式覆盖 LibGDX 1.12.1 默认版本，按目标平台随可执行文件分发 |
+
+**AOT 产物的许可复核**（[ADR 0003](../explanation/decisions/0003-graalvm-native-image.md)，`status: proposed`）：GraalVM CE 的 GPLv2 + Classpath Exception 与 Oracle GraalVM 的 GFTC 是两条不同的分发路径；与 AGPL-3.0 项目静态链接 SubstrateVM 运行时的分发边界须在对外发布前逐项复核并咨询法律专业人士。新增依赖与 GraalVM 发行版的许可、版权声明与第三方 NOTICE 随发布产物登记，**不得移除任何既有版权头**。复核完成前 native 产物不作为对外默认发布物，`desktop:runtime` 仍是默认产物。本文仍是条款与源码事实梳理，**非法律建议**。
 
 Apache-2.0 与 BSD-3-Clause 均为 GPL-3.0 兼容的宽松许可，引入它们不改变项目自身的 AGPL-3.0 许可，也不替换任何原有版权头；分发时仍需保留各自的许可与版权声明，并遵守上文「分发修改版」的第 3 条逐文件核查要求。`protoc` 生成的 Java 源码带生成器头，按仓库约定排除在 Java 源码门禁之外，但其许可声明同样随发布产物分发。本文仍是条款与源码事实梳理，**非法律建议**。
 

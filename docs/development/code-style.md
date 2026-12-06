@@ -1,6 +1,6 @@
 ---
 title: 代码风格
-last_updated: 2026-12-05
+last_updated: 2026-12-06
 status: complete
 ---
 
@@ -18,6 +18,7 @@ status: complete
 8. **源规模红线** — 单类 ≤2000、单方法 ≤200 有效行；有效行只剔除注释与空行，字符串/文本块内容与 `import`/`package` 行算代码；阈值严格大于才违规。由 `python tools/check_all.py` 全量硬门禁判定。
 9. **架构原则** — agent 写代码与 PR 评审遵循 SRP/OCP/LSP/DIP/ISP/LoD/CARP，提交前按 [架构设计原则](architecture-principles.md) 的检查表自查；原则不得放宽热更结构、规模红线与 20 Hz 锁步确定性。
 10. **Java 格式规范** — 手写 Java 源码按 [Java 代码格式规范](java-code-format.md) 排版：TAB 缩进、120 行宽、K&R 大括号、import 分组与命名等；`tools/checks/check_java_format.py` 只对相对 `origin/main` 有变更的文件做增量门禁，改动到哪个文件就收敛哪个文件。
+11. **AOT 友好形态** — [GraalVM Native Image AOT 产物](../../CODEBUDDY.md) 走封闭世界静态分析：H1 一文件一主体、H2 无 lambda 与方法引用、H3 无 switch、H4 无结构生成型语法恰好降低静态分析的不确定性，**不需要为 AOT 放宽或改写上述任何规则**。反射、JNI、资源与 ServiceLoader 目标须版本化登记在 `META-INF/native-image/...`；新增字段 / 类型可能需同步 reachability metadata，由 `check_native_image_config.py` 校验。源码仍严格符合 JVM 热更规范，native 产物上热更 / APM 不可用只是产物属性；详见 [ADR 0003](../explanation/decisions/0003-graalvm-native-image.md)。
 
 ## 源码布局
 

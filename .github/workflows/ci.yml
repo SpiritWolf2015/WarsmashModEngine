@@ -27,6 +27,8 @@ jobs:
         run: python tools/checks/check_git_boundary.py
       - name: Run subagent workflow gate
         run: python tools/checks/check_subagent_workflow.py
+      - name: Run native image config gate
+        run: python tools/checks/check_native_image_config.py
       - name: Run Java source format gate (ratchet origin/main)
         run: python tools/checks/check_java_format.py --base origin/main
       - name: Validate OpenSpec artifacts
@@ -59,3 +61,59 @@ jobs:
           python-version: '3.12'
       - name: Run repository checks on Windows
         run: python tools/check_all.py
+
+  native-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # 增量 ratchet (origin/main) 与提交信息校验依赖完整历史
+          fetch-depth: 0
+      - uses: graalvm/setup-graalvm@v1
+        with:
+          java-version: '25'
+          distribution: 'graalvm-community'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Build native executable on Windows
+        run: ./gradlew nativeCompile
+      - uses: actions/upload-artifact@v4
+        with:
+          name: warsmash-native-windows
+          path: desktop/build/native/nativeCompile/warsmash.exe
+
+  native-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: graalvm/setup-graalvm@v1
+        with:
+          java-version: '25'
+          distribution: 'graalvm-community'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build native executable on Linux
+        run: ./gradlew nativeCompile
+      - uses: actions/upload-artifact@v4
+        with:
+          name: warsmash-native-linux
+          path: desktop/build/native/nativeCompile/warsmash
+
+  native-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: graalvm/setup-graalvm@v1
+        with:
+          java-version: '25'
+          distribution: 'graalvm-community'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build native executable on macOS
+        run: ./gradlew nativeCompile
+      - uses: actions/upload-artifact@v4
+        with:
+          name: warsmash-native-macos
+          path: desktop/build/native/nativeCompile/warsmash

@@ -126,6 +126,18 @@ test { useJUnitPlatform() }
 - **三层强制**：文档约定（本小节 + `contributing.md` + `openspec/config.yaml` 的 context）→ 工具层（角色 frontmatter、`settings.json` 的 deny 与 hook）→ 机械门禁（`tools/checks/check_subagent_workflow.py` 由 `python tools/check_all.py` 自动发现，检查数由 14 增至 15；CI 的 `conventions` job 显式执行、`verify-windows` 自动覆盖）。配置随仓库分发，新检出机器自动加载；会话启动时加载，改动 `agents/` 或 hook 配置需重启 IDE/CLI。门禁只做静态配置一致性与自测，不证明工作流在真实会话中已加载。
 - **试点顺序**：只读 `critic` + `change-review.js` 先行 → 门禁与 CI → 固化全部角色 → 最后在文件集确实不相交的小 change 上试 `parallel-implement.js`。
 
+## GraalVM Native Image AOT 产物
+
+本小节是仓库内 GraalVM Native Image AOT 产物线的**单一权威**说明，与 `docs/development/build-and-test.md`、`docs/development/contributing.md`、`docs/explanation/decisions/0003-graalvm-native-image.md`、`openspec/config.yaml`、`desktop/build.gradle`、根 `build.gradle`、`.github/workflows/ci.yml` 和 `tools/checks/check_native_image_config.py` 同口径。
+
+- **第三类产物与去 JRE 分发**：`./gradlew nativeCompile` 用 GraalVM Native Image 产出**不带 JRE、不要求机器上装有 JVM** 的单可执行文件；`desktop:runtime`（jlink 精简 JRE 镜像）与 `desktop:dist`（fat jar）作为回退产物**原样保留**，不替换、不废弃。构建固定带 `--no-fallback`，封闭世界无法闭合时构建失败，绝不悄悄产出仍依赖 JVM 的 fallback image。`-H:Preserve=all` 只作首版 spike 脚手架，验收后逐项收缩为精确元数据。
+- **产物属性（非源码规范变更）**：native 产物基于封闭世界 AOT，不具备 JVMTI、`java.lang.instrument`、attach 诊断、javaagent APM 与类重定义能力，运维上以「重新发版」代替热更；这是**产物属性**，不是 JVM 热更规范的退役或依据改写。HotSpot 产物线（jlink / fat jar）仍按既有规范可热更。
+- **源码规范与既有 CI 检查冻结**：本项目 Java 源码仍严格符合 JVM 热更规范、一个 `.java` 只允许声明一个语法主体；「Java 源码与架构原则」「注意事项」既有表述、H1 一文件一主体 / H2 无 lambda 与方法引用 / H3 无 switch / H4 无结构生成型语法、2000/200 有效行红线、`java-hotswap-shape` 主规格 Purpose、ADR 0002 修订段与既有 15 项门禁脚本 / CI 检查步骤**一律不改**。
+- **三平台构建**：Native Image 不支持交叉编译，Windows / Linux / macOS 各用匹配 runner 与 C 工具链单独构建；`conventions` job 显式执行 `Run native image config gate`，`verify-windows` 经 `python tools/check_all.py` 自动覆盖同一脚本。依赖取当前最新稳定线（GraalVM 25.x、Native Build Tools 1.1.x、LWJGL 3.3.3+ 的最新 3.3.x、`gdx-svmhelper` 1.12.1 系列），许可组合按 ADR 0003 复核并登记。
+- **元数据维护**：反射 / JNI / 资源 / ServiceLoader / 动态代理目标必须版本化登记在 `META-INF/native-image/...` 的 `reachability-metadata.json` 与资源清单；用 tracing agent 覆盖菜单 / 加载地图 / 联机 / 存档路径，`config-merge-dir` 合并后至少覆盖 `BLPReaderSpi` / `BLPWriterSpi` 与 `META-INF/services`、Gson 注册类型、`resources/Icon*.png` 与 log4j2 配置、按平台 `.*\.(so|dll|dylib)`，并把 `jars/*.jar` 显式纳入 native-image classpath。新增字段 / 类型可能需同步元数据。
+- **配置一致性门禁**：`tools/checks/check_native_image_config.py` 由 `python tools/check_all.py` 自动发现为第 16 项门禁，静态校验权威文本与引用、`nativeCompile` 接线与 `--no-fallback`、依赖版本线、元数据与资源清单、三平台 CI job 与显式步骤、新增配置编码基线，并额外校验上述冻结规范未被改动；带内嵌真红/真绿自测，诊断一律英文。
+- **验收与回退口径**：用本机 1.27a 资产 + 临时 ini 验证「能启动 / 能出 OpenGL 3.3 画面 / 能出声 / 能加载 `.w3x`」，并用 `--pgo-instrument` / `--pgo` 对比帧时间与 20 Hz 步进稳定性；不达标即记录**回退 jlink 为默认产物**。
+
 ## 仓库校验与工具脚本约定
 
 本小节是仓库规范的单一权威；贡献者细则见 `docs/development/contributing.md`，由 `python tools/check_all.py` 与 CI 共同强制。

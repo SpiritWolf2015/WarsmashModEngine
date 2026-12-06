@@ -1,6 +1,6 @@
 ---
 title: 版本里程碑规划
-last_updated: 2026-12-04
+last_updated: 2026-12-06
 status: complete
 ---
 
@@ -24,6 +24,7 @@ flowchart TD
         A2["v0.0.2 日志与 CI<br/>log4j2 + Python 校验"]
         A3["v0.0.3 网络栈替换<br/>Netty + Protobuf"]
         A4["v0.0.4 开发工作流<br/>subagent"]
+        A5["v0.0.5 去 JRE 分发<br/>GraalVM Native Image"]
     end
 
     subgraph P1["Phase 1 乐观帧同步改造"]
@@ -41,7 +42,7 @@ flowchart TD
         D1["v1.0 内容生态<br/>RPG 地图 + 战役"]
     end
 
-    A1 --> A2 --> A3 --> A4
+    A1 --> A2 --> A3 --> A4 --> A5
     A3 --> B1
     B1 --> B2 --> B3
     B2 --> C1
@@ -86,6 +87,18 @@ flowchart TD
 | 范围 | OpenSpec 2.x 已初始化；建立 subagent 协作开发流程（多 agent 并行处理独立模块）；把校验脚本接入 subagent 的完成判定 |
 | 完成标准 | 形成可复用的多 agent 开发流程；每个版本目标可作为一个 OpenSpec change 管理 |
 | 依赖 | v0.0.2（校验脚本） |
+
+### v0.0.5 去 JRE 分发（GraalVM Native Image AOT 产物）
+
+| 项 | 内容 |
+|---|---|
+| 范围 | 新增 `nativeCompile` 第三类产物（不带 JRE 的可执行文件）；`desktop:runtime`（jlink）与 `desktop:dist`（fat jar）保留作回退；`--no-fallback` + 版本化 reachability metadata；`WarsmashConstants` 运行时初始化与 LWJGL 原生库随包分发；第 16 项配置一致性门禁与三平台 native CI |
+| 完成标准 | 用本机 1.27a 资产 + 临时 ini 能启动、能出 OpenGL 3.3 画面、能出声、能加载 `.w3x`；`--pgo-instrument` / `--pgo` 对比帧时间与 20 Hz 步进稳定性达标 |
+| 风险 | 无 JIT 的峰值吞吐下降可能吃掉 50 ms 帧预算；无交叉编译需三平台各自构建；反射 / JNI / 资源 / ServiceLoader 元数据需持续维护；静态链接 SubstrateVM 运行时的许可边界待复核 |
+| 回退 | 验收不达标或许可复核未完成前，`desktop:runtime` 仍为默认产物，本 ADR 保持 `proposed` |
+| 参考 | [构建与测试](build-and-test.md)、[ADR 0003](../explanation/decisions/0003-graalvm-native-image.md)、[开源许可与 Fork 限制](licensing.md) |
+
+**用户拍板依据**：「去 JRE 分发」是硬需求，接受 native 产物上放弃 JVM 热更与 APM、承担三平台构建与元数据维护；同时明确本项目 Java 源码仍严格符合 JVM 热更规范、一个 `.java` 只允许声明一个语法主体，现有规范与 CI 检查不变。因此 AOT 不是热更规范退役，H1/H2/H3/H4 反而降低 AOT 静态分析的不确定性。
 
 ## 四、Phase 1：乐观帧同步改造
 
@@ -145,6 +158,7 @@ flowchart TD
 | **定点数改造量** | 约 1130 个字段 + 114 处 `Math`，v0.1 可能需拆子阶段 |
 | **v0.1 与 v0.2 不可拆** | 无确定性基础就上乐观推进等于放大 desync 风险 |
 | **AGPL 合规** | 引入 Netty(Apache-2.0)、Protobuf(BSD)、log4j2(Apache-2.0) 需确认许可证兼容，见 [开源许可与 Fork 限制](licensing.md) |
+| **AOT 不替换既有产物** | `nativeCompile` 与 jlink / fat jar 并存；GraalVM CE（GPLv2 + CPE）或 Oracle GraalVM（GFTC）与 AGPL-3.0 静态链接分发的边界按 [ADR 0003](../explanation/decisions/0003-graalvm-native-image.md) 复核，未复核前不作为对外默认发布物 |
 
 ## 八、OpenSpec 落地
 
@@ -153,6 +167,7 @@ flowchart TD
 ```
 openspec/changes/v0-0-1-buildchain/
 openspec/changes/v0-0-3-netty-protobuf/
+openspec/changes/graalvm-native-image/
 openspec/changes/v0-1-determinism/
 openspec/changes/v0-2-optimistic-lockstep/
 ...
