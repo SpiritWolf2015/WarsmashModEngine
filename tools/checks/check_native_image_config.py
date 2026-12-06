@@ -77,7 +77,7 @@ VERSION_MARKERS = (
     "nativeBuildToolsVersion = '1.1.20'",
     "reachabilityMetadataVersion = '1.0.24'",
     "lwjglVersion = '3.3.6'",
-    "svmHelperVersion = '1.12.1'",
+    "svmHelperVersion = '2.0.1'",
 )
 
 METADATA_FILES = (

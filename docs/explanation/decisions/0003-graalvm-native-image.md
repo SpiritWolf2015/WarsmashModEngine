@@ -16,7 +16,7 @@ GraalVM for JDK 25 与 JDK 25 同步 GA，Native Build Tools 1.1.x 兼容 Gradle
 
 ## 决策
 
-新增并存的**第三类产物** `nativeCompile`：用 `--no-fallback` 产出不带 JRE 的可执行文件，保留 `desktop:runtime` 与 `desktop:dist` 作为回退；依赖取当前最新稳定线（GraalVM 25.x、Native Build Tools 1.1.x、LWJGL 3.3.3+ 的最新 3.3.x、`io.github.berstanio:gdx-svmhelper` 1.12.1 系列），反射 / JNI / 资源 / ServiceLoader / 动态代理目标版本化登记在 `META-INF/native-image/...`；每个目标平台用匹配 runner 与 C 工具链单独构建，由第 16 项配置一致性门禁校验同口径。
+新增并存的**第三类产物** `nativeCompile`：用 `--no-fallback` 产出不带 JRE 的可执行文件，保留 `desktop:runtime` 与 `desktop:dist` 作为回退；依赖取当前最新稳定线（GraalVM 25.x、Native Build Tools 1.1.x、LWJGL 3.3.3+ 的最新 3.3.x、`io.github.berstanio:gdx-svmhelper` 2.0.1），反射 / JNI / 资源 / ServiceLoader / 动态代理目标版本化登记在 `META-INF/native-image/...`；每个目标平台用匹配 runner 与 C 工具链单独构建，由第 16 项配置一致性门禁校验同口径。
 
 **许可复核结论与约束**（本文为条款与事实梳理，**非法律建议**，与 [开源许可与 Fork 限制](../../development/licensing.md) 同口径）：
 
