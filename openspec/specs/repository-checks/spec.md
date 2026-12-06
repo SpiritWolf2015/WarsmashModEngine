@@ -8,7 +8,7 @@ Establishes automated static checks for repository content and their execution o
 
 ### Requirement: Local repository check suite
 
-The repository SHALL provide a locally runnable check entry point covering ini configuration, protocol definitions, documentation links, source copyright headers, encoding baseline, check script conventions, comment language over all hand-written sources, Java source format, commit messages, OpenSpec artifact validation, Java hot-swap shape, and Java source size. Each check MUST report PASS, FAIL, or SKIP with English diagnostics, and the suite MUST exit non-zero on any failure.
+The repository SHALL provide a locally runnable check entry point covering ini configuration, protocol definitions, documentation links, source copyright headers, encoding baseline, check script conventions, comment language over all hand-written sources, Java source format, Git boundary, commit messages, OpenSpec artifact validation, Java hot-swap shape, and Java source size. Each check MUST report PASS, FAIL, or SKIP with English diagnostics, and the suite MUST exit non-zero on any failure.
 
 #### Scenario: Clean repository
 - **WHEN** a maintainer runs the check entry point on a clean checkout
@@ -58,6 +58,14 @@ The repository SHALL provide a locally runnable check entry point covering ini c
 - **WHEN** no handwritten Java file changed relative to the base branch
 - **THEN** the format check reports SKIP and the suite does not fail
 
+#### Scenario: Git boundary configuration defect
+- **WHEN** a deny entry, the interceptor wiring, or the authoritative boundary text is removed or weakened
+- **THEN** the boundary check fails with an English diagnostic naming the missing item and the suite exits non-zero
+
+#### Scenario: Git boundary baseline clean
+- **WHEN** the permission matrix, interceptor, and blocked command patterns are intact
+- **THEN** the boundary check passes and reports the number of inspected items
+
 ### Requirement: Protobuf definition check
 
 The check suite SHALL validate the repository's actual `.proto` definitions and their references, and the Protobuf forward/backward compatibility test SHALL run as part of validation; an explicit skip is reported only when no `.proto` files exist.
@@ -105,6 +113,10 @@ A CI workflow SHALL run the check suite and the full build on every pull request
 #### Scenario: Protobuf compatibility on CI
 - **WHEN** a pull request changes a `.proto` file
 - **THEN** the build job runs the compatibility test and fails on a wire-incompatible change
+
+#### Scenario: Git boundary gate on CI
+- **WHEN** the conventions job runs on a pull request or a push to main
+- **THEN** an explicit boundary-check step runs on Linux and the Windows verification job discovers the same check through the shared entry point
 
 ### Requirement: Check documentation
 
