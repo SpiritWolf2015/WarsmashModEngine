@@ -419,7 +419,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 									inflatedFrame = inflatePart8.inflatedFrame;
 								} else if ("POPUPMENU".equals(frameDefinition.getFrameType())) {
 									// ButtonText 与 ControlBackdrop
-									final PopupMenuFrame glueButtonFrame = new com.etheller.warsmash.parsers.fdf.frames.PopupMenuFrame(frameDefinition.getName(), parent);final com.etheller.warsmash.parsers.fdf.GameUIInflatePart3 inflatePart3 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart3(this, inDecorateFileNames, frameDefinition, glueButtonFrame);inflatePart3.run();
+									final PopupMenuFrame glueButtonFrame = new com.etheller.warsmash.parsers.fdf.frames.PopupMenuFrame(frameDefinition.getName(), parent);final com.etheller.warsmash.parsers.fdf.GameUIInflatePart3 inflatePart3 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart3(this, inDecorateFileNames, frameDefinition, glueButtonFrame);inflatePart3.viewport2 = viewport2;inflatePart3.run();
 									inflatedFrame = inflatePart3.inflatedFrame;
 								} else if ("SIMPLEBUTTON".equals(frameDefinition.getFrameType())) {
 									// ButtonText 与 ControlBackdrop

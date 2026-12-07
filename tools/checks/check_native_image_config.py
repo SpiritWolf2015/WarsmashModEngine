@@ -119,6 +119,8 @@ METADATA_MARKERS = (
     ("README.md", "save", "save path marker"),
     ("reachability-metadata.json", "com.badlogic.gdx.graphics.g2d.GlyphLayout$GlyphRun", "GlyphRun pool reflection"),
     ("reflect-config.json", "com.badlogic.gdx.graphics.g2d.GlyphLayout$GlyphRun", "GlyphRun pool constructor entry"),
+    ("reachability-metadata.json", "java.awt.image.Raster", "AWT Raster JNI fields"),
+    ("reachability-metadata.json", "sampleModelTranslateX", "AWT Raster JNI field set"),
 )
 
 NATIVE_JOBS = ("native-windows", "native-linux", "native-macos")
@@ -415,6 +417,14 @@ def _self_test(texts, ci_text, guard, settings, metadata, config_bytes, normaliz
         weakened[classic_key] = weakened[classic_key].replace(
             "com.badlogic.gdx.graphics.g2d.GlyphLayout$GlyphRun", "")
     expect_hit("metadata manifests", _metadata_errors(weakened), "GlyphRun pool constructor entry")
+    weakened = dict(metadata)
+    if key in weakened:
+        weakened[key] = weakened[key].replace("java.awt.image.Raster", "")
+    expect_hit("metadata manifests", _metadata_errors(weakened), "AWT Raster JNI fields")
+    weakened = dict(metadata)
+    if key in weakened:
+        weakened[key] = weakened[key].replace("sampleModelTranslateX", "")
+    expect_hit("metadata manifests", _metadata_errors(weakened), "AWT Raster JNI field set")
 
     ci_problems, _ = _ci_errors(ci_text, guard)
     expect_clean("CI config", ci_problems)
