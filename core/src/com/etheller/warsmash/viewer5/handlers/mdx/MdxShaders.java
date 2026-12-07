@@ -512,7 +512,6 @@ public class MdxShaders {
 			+ "  float aoFactor = orm.r;\r\n"
 			+ "  float tcFactor = orm.a;\r\n"
 			+ "  vec3 lambertFactorSum = vec3(0.0);\r\n"
-			+ "void applyLight(vec4 thisLightColor, vec3 thisLightDir, vec3 normal, vec3 baseColor, vec3 tc, float tcFactor, output vec3 color) {\r\n"
 			+ "  vec3 color = vec3(0.0);\r\n"
 			+ "  \r\n"
 			+ "  float rowPos = (0.5) / u_lightTextureHeight;\r\n"
