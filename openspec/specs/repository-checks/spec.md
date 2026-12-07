@@ -8,7 +8,7 @@ Establishes automated static checks for repository content and their execution o
 
 ### Requirement: Local repository check suite
 
-The repository SHALL provide a locally runnable check entry point covering ini configuration, protocol definitions, documentation links, source copyright headers, encoding baseline, check script conventions, comment language over all hand-written sources, Java source format, Git boundary, commit messages, OpenSpec artifact validation, Java hot-swap shape, and Java source size. Each check MUST report PASS, FAIL, or SKIP with English diagnostics, and the suite MUST exit non-zero on any failure.
+The local check entry point SHALL cover ini configuration, protocol definitions, documentation links, source copyright headers, encoding baseline, check script conventions, comment language over all hand-written sources, Java source format, Git boundary, Subagent workflow, commit messages, OpenSpec artifact validation, Java hot-swap shape, and Java source size. Each check MUST report PASS, FAIL, or SKIP with English diagnostics, and the suite MUST exit non-zero on any failure.
 
 #### Scenario: Clean repository
 - **WHEN** a maintainer runs the check entry point on a clean checkout
@@ -66,6 +66,13 @@ The repository SHALL provide a locally runnable check entry point covering ini c
 - **WHEN** the permission matrix, interceptor, and blocked command patterns are intact
 - **THEN** the boundary check passes and reports the number of inspected items
 
+#### Scenario: Subagent workflow configuration defect
+- **WHEN** a role definition, a review dimension, or the authoritative workflow text is removed or weakened
+- **THEN** the workflow configuration check fails with an English diagnostic naming the missing item and the suite exits non-zero
+#### Scenario: Subagent workflow baseline clean
+- **WHEN** the role definitions, workflows, review dimensions, and permission configuration are intact
+- **THEN** the workflow configuration check passes and reports the number of inspected items
+
 ### Requirement: Protobuf definition check
 
 The check suite SHALL validate the repository's actual `.proto` definitions and their references, and the Protobuf forward/backward compatibility test SHALL run as part of validation; an explicit skip is reported only when no `.proto` files exist.
@@ -117,6 +124,10 @@ A CI workflow SHALL run the check suite and the full build on every pull request
 #### Scenario: Git boundary gate on CI
 - **WHEN** the conventions job runs on a pull request or a push to main
 - **THEN** an explicit boundary-check step runs on Linux and the Windows verification job discovers the same check through the shared entry point
+
+#### Scenario: Subagent workflow gate on CI
+- **WHEN** the conventions job runs on a pull request or a push to main
+- **THEN** an explicit workflow configuration check step runs on Linux and the Windows verification job discovers the same check through the shared entry point
 
 ### Requirement: Check documentation
 
