@@ -117,6 +117,8 @@ METADATA_MARKERS = (
     ("README.md", "map-loading", "map loading path marker"),
     ("README.md", "networking", "networking path marker"),
     ("README.md", "save", "save path marker"),
+    ("reachability-metadata.json", "com.badlogic.gdx.graphics.g2d.GlyphLayout$GlyphRun", "GlyphRun pool reflection"),
+    ("reflect-config.json", "com.badlogic.gdx.graphics.g2d.GlyphLayout$GlyphRun", "GlyphRun pool constructor entry"),
 )
 
 NATIVE_JOBS = ("native-windows", "native-linux", "native-macos")
@@ -403,6 +405,16 @@ def _self_test(texts, ci_text, guard, settings, metadata, config_bytes, normaliz
     if readme_key in weakened:
         weakened[readme_key] = weakened[readme_key].replace("networking", "")
     expect_hit("metadata manifests", _metadata_errors(weakened), "networking path marker")
+    weakened = dict(metadata)
+    if key in weakened:
+        weakened[key] = weakened[key].replace("com.badlogic.gdx.graphics.g2d.GlyphLayout$GlyphRun", "")
+    expect_hit("metadata manifests", _metadata_errors(weakened), "GlyphRun pool reflection")
+    classic_key = "%s/reflect-config.json" % CONFIG_DIR_REL
+    weakened = dict(metadata)
+    if classic_key in weakened:
+        weakened[classic_key] = weakened[classic_key].replace(
+            "com.badlogic.gdx.graphics.g2d.GlyphLayout$GlyphRun", "")
+    expect_hit("metadata manifests", _metadata_errors(weakened), "GlyphRun pool constructor entry")
 
     ci_problems, _ = _ci_errors(ci_text, guard)
     expect_clean("CI config", ci_problems)

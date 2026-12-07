@@ -36,5 +36,9 @@
     "name": "com.badlogic.gdx.backends.lwjgl.LwjglApplication",
     "allDeclaredConstructors": true,
     "allPublicMethods": true
+  },
+  {
+    "name": "com.badlogic.gdx.graphics.g2d.GlyphLayout$GlyphRun",
+    "allDeclaredConstructors": true
   }
 ]

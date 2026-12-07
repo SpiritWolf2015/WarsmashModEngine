@@ -1,14 +1,10 @@
 package com.etheller.warsmash.parsers.fdf;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
-import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,38 +21,20 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import com.etheller.warsmash.datasources.DataSource;
 import com.etheller.warsmash.fdfparser.FDFParser;
 import com.etheller.warsmash.fdfparser.FrameDefinitionVisitor;
-import com.etheller.warsmash.parsers.fdf.datamodel.AnchorDefinition;
-import com.etheller.warsmash.parsers.fdf.datamodel.BackdropCornerFlags;
-import com.etheller.warsmash.parsers.fdf.datamodel.ControlStyle;
-import com.etheller.warsmash.parsers.fdf.datamodel.FontDefinition;
-import com.etheller.warsmash.parsers.fdf.datamodel.FontFlags;
 import com.etheller.warsmash.parsers.fdf.datamodel.FrameClass;
 import com.etheller.warsmash.parsers.fdf.datamodel.FrameDefinition;
-import com.etheller.warsmash.parsers.fdf.datamodel.FramePoint;
 import com.etheller.warsmash.parsers.fdf.datamodel.FrameTemplateEnvironment;
-import com.etheller.warsmash.parsers.fdf.datamodel.MenuItem;
-import com.etheller.warsmash.parsers.fdf.datamodel.SetPointDefinition;
 import com.etheller.warsmash.parsers.fdf.datamodel.TextJustify;
-import com.etheller.warsmash.parsers.fdf.datamodel.Vector2Definition;
 import com.etheller.warsmash.parsers.fdf.datamodel.Vector4Definition;
-import com.etheller.warsmash.parsers.fdf.datamodel.fields.FrameDefinitionField;
-import com.etheller.warsmash.parsers.fdf.datamodel.fields.StringPairFrameDefinitionField;
-import com.etheller.warsmash.parsers.fdf.datamodel.fields.visitor.GetMenuItemFieldVisitor;
 import com.etheller.warsmash.parsers.fdf.frames.AbstractUIFrame;
-import com.etheller.warsmash.parsers.fdf.frames.BackdropFrame;
 import com.etheller.warsmash.parsers.fdf.frames.CheckBoxFrame;
-import com.etheller.warsmash.parsers.fdf.frames.ClickConsumingTextureFrame;
 import com.etheller.warsmash.parsers.fdf.frames.ControlFrame;
-import com.etheller.warsmash.parsers.fdf.frames.EditBoxFrame;
 import com.etheller.warsmash.parsers.fdf.frames.FilterModeTextureFrame;
 import com.etheller.warsmash.parsers.fdf.frames.GlueButtonFrame;
 import com.etheller.warsmash.parsers.fdf.frames.GlueTextButtonFrame;
 import com.etheller.warsmash.parsers.fdf.frames.ListBoxFrame;
 import com.etheller.warsmash.parsers.fdf.frames.MenuFrame;
-import com.etheller.warsmash.parsers.fdf.frames.MenuFrameMenuClickListener;
 import com.etheller.warsmash.parsers.fdf.frames.PopupMenuFrame;
-import com.etheller.warsmash.parsers.fdf.frames.ScrollBarFrame;
-import com.etheller.warsmash.parsers.fdf.frames.SetPoint;
 import com.etheller.warsmash.parsers.fdf.frames.SimpleButtonFrame;
 import com.etheller.warsmash.parsers.fdf.frames.SimpleFrame;
 import com.etheller.warsmash.parsers.fdf.frames.SimpleStatusBarFrame;
@@ -79,6 +57,8 @@ import com.etheller.warsmash.viewer5.handlers.mdx.MdxModel;
 import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.command.FocusableFrame;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxLayerFilterMode2;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public final class GameUI extends AbstractUIFrame implements UIFrame {
 	private static final Logger LOGGER = LogManager.getLogger(GameUI.class);
@@ -88,25 +68,25 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 	public static final boolean DEBUG_LOG = false;
 	private static final boolean PIN_FAIL_IS_FATAL = false;
 	private final DataSource dataSource;
-	 final Element skin;
-	 final Viewport viewport;
+	final Element skin;
+	final Viewport viewport;
 	private final Scene uiScene;
 	private final AbstractMdxModelViewer modelViewer;
 	private final int racialCommandIndex;
-	 final FrameTemplateEnvironment templates;
+	final FrameTemplateEnvironment templates;
 	private final Map<String, Texture> pathToTexture = new HashMap<>();
 	private boolean autoPosition = true;
 	private final FontGeneratorHolder fontGenerator;
-	 final FreeTypeFontParameter fontParam;
-	 final Map<String, UIFrame> nameToFrame = new HashMap<>();
+	final FreeTypeFontParameter fontParam;
+	final Map<String, UIFrame> nameToFrame = new HashMap<>();
 	private final Viewport fdfCoordinateResolutionDummyViewport;
 	private final DataTable skinData;
 	private final Element errorStrings;
 	private final GlyphLayout glyphLayout;
 	private WTS mapStrings;
-	 final BitmapFont font;
+	final BitmapFont font;
 	private final BitmapFont font20;
-	 final DynamicFontGeneratorHolder dynamicFontGeneratorHolder;
+	final DynamicFontGeneratorHolder dynamicFontGeneratorHolder;
 	private final List<FocusableFrame> focusableFrames = new ArrayList<>();
 
 	public GameUI(final DataSource dataSource, final GameSkin skin, final Viewport viewport, final Scene uiScene,
@@ -121,29 +101,28 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 		if (viewport instanceof ExtendViewport) {
 			this.renderBounds.set(0, 0, ((ExtendViewport) viewport).getMinWorldWidth(),
 					((ExtendViewport) viewport).getMinWorldHeight());
-		}
-		else {
+		} else {
 			this.renderBounds.set(0, 0, viewport.getWorldWidth(), viewport.getWorldHeight());
 		}
-		this.templates = new FrameTemplateEnvironment();
+		this.templates = new com.etheller.warsmash.parsers.fdf.datamodel.FrameTemplateEnvironment();
 
-		this.dynamicFontGeneratorHolder = new DynamicFontGeneratorHolder(this.modelViewer.dataSource, this.skin);
+		this.dynamicFontGeneratorHolder = new com.etheller.warsmash.parsers.fdf.DynamicFontGeneratorHolder(this.modelViewer.dataSource, this.skin);
 		this.fontGenerator = this.dynamicFontGeneratorHolder.getFontGenerator("MasterFont");
-		final FreeTypeFontParameter fontParam = new FreeTypeFontParameter();
+		final FreeTypeFontParameter fontParam = new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter();
 		fontParam.size = 32;
 		this.font = this.fontGenerator.generateFont(fontParam);
 		fontParam.size = 20;
 		this.font20 = this.fontGenerator.generateFont(fontParam);
-		this.fontParam = new FreeTypeFontParameter();
-		this.fdfCoordinateResolutionDummyViewport = new FitViewport(0.8f, 0.6f);
+		this.fontParam = new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter();
+		this.fdfCoordinateResolutionDummyViewport = new com.badlogic.gdx.utils.viewport.FitViewport(0.8f, 0.6f);
 		this.skinData = skin.getSkinsTable();
 		this.errorStrings = this.skinData.get("Errors");
-		this.glyphLayout = new GlyphLayout();
+		this.glyphLayout = new com.badlogic.gdx.graphics.g2d.GlyphLayout();
 		this.mapStrings = mapStrings;
 	}
 
 	public static GameSkin loadSkin(final DataSource dataSource, final String skin) {
-		final DataTable skinsTable = new DataTable(StringBundle.EMPTY);
+		final DataTable skinsTable = new com.etheller.warsmash.units.DataTable(StringBundle.EMPTY);
 		try (InputStream stream = dataSource.getResourceAsStream("UI\\war3skins.txt")) {
 			skinsTable.readTXT(stream, true);
 			try (InputStream miscDataTxtStream = dataSource.getResourceAsStream("Units\\CommandFunc.txt")) {
@@ -154,7 +133,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 			}
 		}
 		catch (final IOException e) {
-			throw new RuntimeException(e);
+			throw new java.lang.RuntimeException(e);
 		}
 		// 待办：消除 skin TXT 的重复读取！！
 		if (dataSource.has("war3mapSkin.txt")) {
@@ -162,7 +141,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 				skinsTable.readTXT(miscDataTxtStream, true);
 			}
 			catch (final IOException e) {
-				throw new RuntimeException(e);
+				throw new java.lang.RuntimeException(e);
 			}
 		}
 //		final Element main = skinsTable.get("Main");
@@ -181,16 +160,16 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 				userSkin.setField(key, customSkin.getField(key));
 			}
 		}
-		return new GameSkin(userSkin, skinsTable);
+		return new com.etheller.warsmash.parsers.fdf.GameSkin(userSkin, skinsTable);
 	}
 
 	public static GameSkin loadSkin(final DataSource dataSource, final int skinIndex) {
-		final DataTable skinsTable = new DataTable(StringBundle.EMPTY);
+		final DataTable skinsTable = new com.etheller.warsmash.units.DataTable(StringBundle.EMPTY);
 		try (InputStream stream = dataSource.getResourceAsStream("UI\\war3skins.txt")) {
 			skinsTable.readTXT(stream, true);
 		}
 		catch (final IOException e) {
-			throw new RuntimeException(e);
+			throw new java.lang.RuntimeException(e);
 		}
 		// 待办：消除 skin TXT 的重复读取！！
 		if (dataSource.has("war3mapSkin.txt")) {
@@ -198,7 +177,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 				skinsTable.readTXT(miscDataTxtStream, true);
 			}
 			catch (final IOException e) {
-				throw new RuntimeException(e);
+				throw new java.lang.RuntimeException(e);
 			}
 		}
 		final Element main = skinsTable.get("Main");
@@ -208,9 +187,8 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 		final Element userSkin;
 		if ((skinIndex >= 0) && (skinIndex < skins.length)) {
 			userSkin = skinsTable.get(skins[skinIndex]);
-		}
-		else {
-			userSkin = new Element("UserSkin", skinsTable);
+		} else {
+			userSkin = new com.etheller.warsmash.units.Element("UserSkin", skinsTable);
 		}
 		final Element customSkin = skinsTable.get("CustomSkin");
 		for (final String key : defaultSkin.keySet()) {
@@ -223,16 +201,16 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 				userSkin.setField(key, customSkin.getField(key));
 			}
 		}
-		return new GameSkin(userSkin, skinsTable);
+		return new com.etheller.warsmash.parsers.fdf.GameSkin(userSkin, skinsTable);
 	}
 
 	public void loadTOCFile(final String tocFilePath) throws IOException {
-		final DataSourceFDFParserBuilder dataSourceFDFParserBuilder = new DataSourceFDFParserBuilder(this.dataSource);
-		final FrameDefinitionVisitor fdfVisitor = new FrameDefinitionVisitor(this.templates,
+		final DataSourceFDFParserBuilder dataSourceFDFParserBuilder = new com.etheller.warsmash.parsers.fdf.DataSourceFDFParserBuilder(this.dataSource);
+		final FrameDefinitionVisitor fdfVisitor = new com.etheller.warsmash.fdfparser.FrameDefinitionVisitor(this.templates,
 				dataSourceFDFParserBuilder);
 		LOGGER.error("Loading TOC file: " + tocFilePath);
-		try (BufferedReader reader = new BufferedReader(
-				new InputStreamReader(this.dataSource.getResourceAsStream(tocFilePath)))) {
+		try (BufferedReader reader = new java.io.BufferedReader(
+				new java.io.InputStreamReader(this.dataSource.getResourceAsStream(tocFilePath)))) {
 			String line;
 			int tocLines = 0;
 			while ((line = reader.readLine()) != null) {
@@ -250,18 +228,16 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 
 	public String getSkinField(String file) {
 		if (file == null) {
-			throw new NullPointerException("file is null");
+			throw new java.lang.NullPointerException("file is null");
 		}
 		if (this.skin.hasField(file)) {
 			file = this.skin.getField(file);
-		}
-		else {
+		} else {
 			final String fieldVersioned = file + "_V" + WarsmashConstants.GAME_VERSION;
 			if (this.skin.hasField(fieldVersioned)) {
 				file = this.skin.getField(fieldVersioned);
-			}
-			else {
-				throw new IllegalStateException("Decorated file name lookup not available: " + file);
+			} else {
+				throw new java.lang.IllegalStateException("Decorated file name lookup not available: " + file);
 			}
 		}
 		return file;
@@ -269,12 +245,11 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 
 	public String trySkinField(String file) {
 		if (file == null) {
-			throw new NullPointerException("file is null");
+			throw new java.lang.NullPointerException("file is null");
 		}
 		if (this.skin.hasField(file)) {
 			file = this.skin.getField(file);
-		}
-		else {
+		} else {
 			final String fieldVersioned = file + "_V" + WarsmashConstants.GAME_VERSION;
 			if (this.skin.hasField(fieldVersioned)) {
 				file = this.skin.getField(fieldVersioned);
@@ -299,21 +274,18 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 	public UIFrame createSimpleFrame(final String name, final UIFrame owner, final int createContext) {
 		final FrameDefinition frameDefinition = this.templates.getFrame(name);
 		if (frameDefinition == null) {
-			final SimpleFrame simpleFrame = new SimpleFrame(name, owner);
+			final SimpleFrame simpleFrame = new com.etheller.warsmash.parsers.fdf.frames.SimpleFrame(name, owner);
 			if (owner instanceof AbstractUIFrame) {
 				((AbstractUIFrame) owner).add(simpleFrame);
-			}
-			else {
+			} else {
 				add(simpleFrame);
 			}
 			return simpleFrame;
-		}
-		else if (frameDefinition.getFrameClass() == FrameClass.Frame) {
+		} else if (frameDefinition.getFrameClass() == FrameClass.Frame) {
 			final UIFrame inflated = inflate(frameDefinition, owner, null, frameDefinition.has("DecorateFileNames"));
 			if (owner instanceof AbstractUIFrame) {
 				((AbstractUIFrame) owner).add(inflated);
-			}
-			else {
+			} else {
 				add(inflated);
 			}
 			return inflated;
@@ -323,7 +295,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 
 	public TextureFrame createTextureFrame(final String name, final UIFrame parent, final boolean decorateFileNames,
 			final Vector4Definition texCoord) {
-		final TextureFrame textureFrame = new TextureFrame(name, parent, decorateFileNames, texCoord);
+		final TextureFrame textureFrame = new com.etheller.warsmash.parsers.fdf.frames.TextureFrame(name, parent, decorateFileNames, texCoord);
 		this.nameToFrame.put(name, textureFrame);
 		add(textureFrame);
 		checkInternalMappingSize();
@@ -332,7 +304,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 
 	public TextureFrame createTextureFrame(final String name, final UIFrame parent, final boolean decorateFileNames,
 			final Vector4Definition texCoord, final MdlxLayerFilterMode2 filterMode) {
-		final FilterModeTextureFrame textureFrame = new FilterModeTextureFrame(name, parent, decorateFileNames,
+		final FilterModeTextureFrame textureFrame = new com.etheller.warsmash.parsers.fdf.frames.FilterModeTextureFrame(name, parent, decorateFileNames,
 				texCoord);
 		textureFrame.setFilterMode(filterMode);
 		this.nameToFrame.put(name, textureFrame);
@@ -350,7 +322,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 			final Color highlightColor, final TextJustify justifyH, final TextJustify justifyV,
 			final float fdfFontSize) {
 		final BitmapFont frameFont = generateFont(fdfFontSize);
-		final StringFrame stringFrame = new StringFrame(name, parent, color, justifyH, justifyV, frameFont, name,
+		final StringFrame stringFrame = new com.etheller.warsmash.parsers.fdf.frames.StringFrame(name, parent, color, justifyH, justifyV, frameFont, name,
 				highlightColor, null);
 		this.nameToFrame.put(name, stringFrame);
 		add(stringFrame);
@@ -377,15 +349,14 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 			final FrameDefinition parentDefinitionIfAvailable, final boolean inDecorateFileNames) {
 		UIFrame inflatedFrame = null;
 		BitmapFont frameFont = null;
-		Viewport viewport2 = this.viewport;
-				{
+		Viewport viewport2 = this.viewport; {
 			final Object _sw2 = frameDefinition.getFrameClass();
 			final boolean _swMatched2 = ((((Enum<?>) _sw2).name().equals("Frame"))) || ((((Enum<?>) _sw2).name().equals("Layer"))) || ((((Enum<?>) _sw2).name().equals("String"))) || ((((Enum<?>) _sw2).name().equals("Texture")));
 			do {
 				if (((((Enum<?>) _sw2).name().equals("Frame")))) {
 
 								if ("SIMPLEFRAME".equals(frameDefinition.getFrameType())) {
-									final SimpleFrame simpleFrame = new SimpleFrame(frameDefinition.getName(), parent);
+									final SimpleFrame simpleFrame = new com.etheller.warsmash.parsers.fdf.frames.SimpleFrame(frameDefinition.getName(), parent);
 									// 待办：本不该把自身重复放入该映射两次，但目前确实如此
 									// 因为通用分支之前已发生嵌套的 inflate 调用
 									// mapping
@@ -395,12 +366,11 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 												inDecorateFileNames || childDefinition.has("DecorateFileNames")));
 									}
 									inflatedFrame = simpleFrame;
-								}
-								else if ("SIMPLESTATUSBAR".equals(frameDefinition.getFrameType())) {
+								} else if ("SIMPLESTATUSBAR".equals(frameDefinition.getFrameType())) {
 									final boolean decorateFileNames = frameDefinition.has("DecorateFileNames")
 											|| ((parentDefinitionIfAvailable != null)
 													&& parentDefinitionIfAvailable.has("DecorateFileNames"));
-									final SimpleStatusBarFrame simpleStatusBarFrame = new SimpleStatusBarFrame(frameDefinition.getName(),
+									final SimpleStatusBarFrame simpleStatusBarFrame = new com.etheller.warsmash.parsers.fdf.frames.SimpleStatusBarFrame(frameDefinition.getName(),
 											parent, decorateFileNames, false, 0.0f);
 									for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
 										simpleStatusBarFrame.add(inflate(childDefinition, simpleStatusBarFrame, frameDefinition,
@@ -412,23 +382,22 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 										simpleStatusBarFrame.getBorderFrame().setTexture(barTexture + "Border", this);
 									}
 									inflatedFrame = simpleStatusBarFrame;
-								}
-								else if ("SCROLLBAR".equals(frameDefinition.getFrameType())
+								} else if ("SCROLLBAR".equals(frameDefinition.getFrameType())
 										|| "SLIDER".equals(frameDefinition.getFrameType())) {
-									final boolean vertical = frameDefinition.has("SliderLayoutVertical");new GameUIInflatePart6(this, parentDefinitionIfAvailable, vertical, parent, inDecorateFileNames, frameDefinition).run();
-								}
-								else if ("SPRITE".equals(frameDefinition.getFrameType())) {
+									final boolean vertical = frameDefinition.has("SliderLayoutVertical");final com.etheller.warsmash.parsers.fdf.GameUIInflatePart6 inflatePart6 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart6(this, parentDefinitionIfAvailable, vertical, parent, inDecorateFileNames, frameDefinition);inflatePart6.run();
+									inflatedFrame = inflatePart6.inflatedFrame;
+								} else if ("SPRITE".equals(frameDefinition.getFrameType())) {
 									if (frameDefinition.getName().endsWith("Portrait")) {
-										final SpriteFrame2 spriteFrame = new SpriteFrame2(frameDefinition.getName(), parent, viewport2,
-												this.modelViewer);new GameUIInflatePart19(this, inDecorateFileNames, spriteFrame, frameDefinition, inflatedFrame, viewport2).run();
+										final SpriteFrame2 spriteFrame = new com.etheller.warsmash.parsers.fdf.frames.SpriteFrame2(frameDefinition.getName(), parent, viewport2,
+												this.modelViewer);final com.etheller.warsmash.parsers.fdf.GameUIInflatePart19 inflatePart19 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart19(this, inDecorateFileNames, spriteFrame, frameDefinition, inflatedFrame, viewport2);inflatePart19.run();
+										inflatedFrame = inflatePart19.inflatedFrame;
+									} else {
+										final SpriteFrame spriteFrame = new com.etheller.warsmash.parsers.fdf.frames.SpriteFrame(frameDefinition.getName(), parent, this.uiScene,
+												viewport2);final com.etheller.warsmash.parsers.fdf.GameUIInflatePart20 inflatePart20 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart20(this, inDecorateFileNames, spriteFrame, frameDefinition, inflatedFrame, viewport2);inflatePart20.run();
+										inflatedFrame = inflatePart20.inflatedFrame;
 									}
-									else {
-										final SpriteFrame spriteFrame = new SpriteFrame(frameDefinition.getName(), parent, this.uiScene,
-												viewport2);new GameUIInflatePart20(this, inDecorateFileNames, spriteFrame, frameDefinition, inflatedFrame, viewport2).run();
-									}
-								}
-								else if ("FRAME".equals(frameDefinition.getFrameType())) {
-									final SimpleFrame simpleFrame = new SimpleFrame(frameDefinition.getName(), parent);
+								} else if ("FRAME".equals(frameDefinition.getFrameType())) {
+									final SimpleFrame simpleFrame = new com.etheller.warsmash.parsers.fdf.frames.SimpleFrame(frameDefinition.getName(), parent);
 									// 待办：本不该把自身重复放入该映射两次，但目前确实如此
 									// 因为通用分支之前已发生嵌套的 inflate 调用
 									// mapping
@@ -438,50 +407,49 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 												inDecorateFileNames || childDefinition.has("DecorateFileNames")));
 									}
 									inflatedFrame = simpleFrame;
-								}
-								else if ("DIALOG".equals(frameDefinition.getFrameType())) {
-									final SimpleFrame simpleFrame = new SimpleFrame(frameDefinition.getName(), parent);new GameUIInflatePart18(this, simpleFrame, inDecorateFileNames, SHOW_BLACKNESS_BEHIND_DIALOGS, frameDefinition, inflatedFrame, parent).run();
-								}
-								else if ("TEXT".equals(frameDefinition.getFrameType())) {
-									final Float textLength = frameDefinition.getFloat("TextLength");new GameUIInflatePart1(this, frameDefinition, parentDefinitionIfAvailable, viewport2, parent, frameFont, inflatedFrame).run();
-								}
-								else if ("GLUETEXTBUTTON".equals(frameDefinition.getFrameType())) {
+								} else if ("DIALOG".equals(frameDefinition.getFrameType())) {
+									final SimpleFrame simpleFrame = new com.etheller.warsmash.parsers.fdf.frames.SimpleFrame(frameDefinition.getName(), parent);final com.etheller.warsmash.parsers.fdf.GameUIInflatePart18 inflatePart18 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart18(this, simpleFrame, inDecorateFileNames, SHOW_BLACKNESS_BEHIND_DIALOGS, frameDefinition, inflatedFrame, parent);inflatePart18.run();
+									inflatedFrame = inflatePart18.inflatedFrame;
+								} else if ("TEXT".equals(frameDefinition.getFrameType())) {
+									final Float textLength = frameDefinition.getFloat("TextLength");final com.etheller.warsmash.parsers.fdf.GameUIInflatePart1 inflatePart1 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart1(this, frameDefinition, parentDefinitionIfAvailable, viewport2, parent, frameFont, inflatedFrame);inflatePart1.run();
+									inflatedFrame = inflatePart1.inflatedFrame;
+								} else if ("GLUETEXTBUTTON".equals(frameDefinition.getFrameType())) {
 									// ButtonText 与 ControlBackdrop
-									final GlueTextButtonFrame glueButtonFrame = new GlueTextButtonFrame(frameDefinition.getName(), parent);new GameUIInflatePart8(this, glueButtonFrame, frameDefinition, inDecorateFileNames, inflatedFrame).run();
-								}
-								else if ("POPUPMENU".equals(frameDefinition.getFrameType())) {
+									final GlueTextButtonFrame glueButtonFrame = new com.etheller.warsmash.parsers.fdf.frames.GlueTextButtonFrame(frameDefinition.getName(), parent);final com.etheller.warsmash.parsers.fdf.GameUIInflatePart8 inflatePart8 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart8(this, glueButtonFrame, frameDefinition, inDecorateFileNames, inflatedFrame);inflatePart8.run();
+									inflatedFrame = inflatePart8.inflatedFrame;
+								} else if ("POPUPMENU".equals(frameDefinition.getFrameType())) {
 									// ButtonText 与 ControlBackdrop
-									final PopupMenuFrame glueButtonFrame = new PopupMenuFrame(frameDefinition.getName(), parent);new GameUIInflatePart3(this, inDecorateFileNames, frameDefinition, glueButtonFrame).run();
-								}
-								else if ("SIMPLEBUTTON".equals(frameDefinition.getFrameType())) {
+									final PopupMenuFrame glueButtonFrame = new com.etheller.warsmash.parsers.fdf.frames.PopupMenuFrame(frameDefinition.getName(), parent);final com.etheller.warsmash.parsers.fdf.GameUIInflatePart3 inflatePart3 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart3(this, inDecorateFileNames, frameDefinition, glueButtonFrame);inflatePart3.run();
+									inflatedFrame = inflatePart3.inflatedFrame;
+								} else if ("SIMPLEBUTTON".equals(frameDefinition.getFrameType())) {
 									// ButtonText 与 ControlBackdrop
-									final SimpleButtonFrame simpleButtonFrame = new SimpleButtonFrame(frameDefinition.getName(), parent);new GameUIInflatePart2(this, frameDefinition, inflatedFrame, viewport2, inDecorateFileNames, simpleButtonFrame).run();
-								}
-								else if ("GLUEBUTTON".equals(frameDefinition.getFrameType())) {
+									final SimpleButtonFrame simpleButtonFrame = new com.etheller.warsmash.parsers.fdf.frames.SimpleButtonFrame(frameDefinition.getName(), parent);final com.etheller.warsmash.parsers.fdf.GameUIInflatePart2 inflatePart2 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart2(this, frameDefinition, inflatedFrame, viewport2, inDecorateFileNames, simpleButtonFrame);inflatePart2.run();
+									inflatedFrame = inflatePart2.inflatedFrame;
+								} else if ("GLUEBUTTON".equals(frameDefinition.getFrameType())) {
 									// ButtonText 与 ControlBackdrop
-									final GlueButtonFrame glueButtonFrame = new GlueButtonFrame(frameDefinition.getName(), parent);new GameUIInflatePart11(this, inDecorateFileNames, frameDefinition, glueButtonFrame, inflatedFrame).run();
-								}
-								else if ("BUTTON".equals(frameDefinition.getFrameType())) {
+									final GlueButtonFrame glueButtonFrame = new com.etheller.warsmash.parsers.fdf.frames.GlueButtonFrame(frameDefinition.getName(), parent);final com.etheller.warsmash.parsers.fdf.GameUIInflatePart11 inflatePart11 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart11(this, inDecorateFileNames, frameDefinition, glueButtonFrame, inflatedFrame);inflatePart11.run();
+									inflatedFrame = inflatePart11.inflatedFrame;
+								} else if ("BUTTON".equals(frameDefinition.getFrameType())) {
 									// ButtonText 与 ControlBackdrop
-									final GlueButtonFrame glueButtonFrame = new GlueButtonFrame(frameDefinition.getName(), parent);new GameUIInflatePart14(this, glueButtonFrame, frameDefinition, inDecorateFileNames).run();
-								}
-								else if ("CHECKBOX".equals(frameDefinition.getFrameType())
+									final GlueButtonFrame glueButtonFrame = new com.etheller.warsmash.parsers.fdf.frames.GlueButtonFrame(frameDefinition.getName(), parent);final com.etheller.warsmash.parsers.fdf.GameUIInflatePart14 inflatePart14 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart14(this, glueButtonFrame, frameDefinition, inDecorateFileNames);inflatePart14.run();
+									inflatedFrame = inflatePart14.inflatedFrame;
+								} else if ("CHECKBOX".equals(frameDefinition.getFrameType())
 										|| "GLUECHECKBOX".equals(frameDefinition.getFrameType())) {
 									// ButtonText 与 ControlBackdrop
-									final CheckBoxFrame glueButtonFrame = new CheckBoxFrame(frameDefinition.getName(), parent);new GameUIInflatePart10(this, glueButtonFrame, inflatedFrame, inDecorateFileNames, frameDefinition).run();
-								}
-								else if ("TEXTBUTTON".equals(frameDefinition.getFrameType())) {
+									final CheckBoxFrame glueButtonFrame = new com.etheller.warsmash.parsers.fdf.frames.CheckBoxFrame(frameDefinition.getName(), parent);final com.etheller.warsmash.parsers.fdf.GameUIInflatePart10 inflatePart10 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart10(this, glueButtonFrame, inflatedFrame, inDecorateFileNames, frameDefinition);inflatePart10.run();
+									inflatedFrame = inflatePart10.inflatedFrame;
+								} else if ("TEXTBUTTON".equals(frameDefinition.getFrameType())) {
 									// ButtonText 与 ControlBackdrop
-									final TextButtonFrame glueButtonFrame = new TextButtonFrame(frameDefinition.getName(), parent);new GameUIInflatePart9(this, glueButtonFrame, frameDefinition, inflatedFrame, inDecorateFileNames).run();
-								}
-								else if ("EDITBOX".equals(frameDefinition.getFrameType())) {
-									final float editBorderSize = convertX(viewport2, frameDefinition.getFloat("EditBorderSize"));new GameUIInflatePart15(this, parent, editBorderSize, frameDefinition, inDecorateFileNames).run();
-								}
-								else if ("SLASHCHATBOX".equals(frameDefinition.getFrameType())) {
-									final float editBorderSize = convertX(viewport2, frameDefinition.getFloat("EditBorderSize"));new GameUIInflatePart16(this, editBorderSize, inDecorateFileNames, inflatedFrame, frameDefinition, parent).run();
-								}
-								else if ("CONTROL".equals(frameDefinition.getFrameType())) {
-									final ControlFrame controlFrame = new ControlFrame(frameDefinition.getName(), parent);
+									final TextButtonFrame glueButtonFrame = new com.etheller.warsmash.parsers.fdf.frames.TextButtonFrame(frameDefinition.getName(), parent);final com.etheller.warsmash.parsers.fdf.GameUIInflatePart9 inflatePart9 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart9(this, glueButtonFrame, frameDefinition, inflatedFrame, inDecorateFileNames);inflatePart9.run();
+									inflatedFrame = inflatePart9.inflatedFrame;
+								} else if ("EDITBOX".equals(frameDefinition.getFrameType())) {
+									final float editBorderSize = convertX(viewport2, frameDefinition.getFloat("EditBorderSize"));final com.etheller.warsmash.parsers.fdf.GameUIInflatePart15 inflatePart15 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart15(this, parent, editBorderSize, frameDefinition, inDecorateFileNames);inflatePart15.run();
+									inflatedFrame = inflatePart15.inflatedFrame;
+								} else if ("SLASHCHATBOX".equals(frameDefinition.getFrameType())) {
+									final float editBorderSize = convertX(viewport2, frameDefinition.getFloat("EditBorderSize"));final com.etheller.warsmash.parsers.fdf.GameUIInflatePart16 inflatePart16 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart16(this, editBorderSize, inDecorateFileNames, inflatedFrame, frameDefinition, parent);inflatePart16.run();
+									inflatedFrame = inflatePart16.inflatedFrame;
+								} else if ("CONTROL".equals(frameDefinition.getFrameType())) {
+									final ControlFrame controlFrame = new com.etheller.warsmash.parsers.fdf.frames.ControlFrame(frameDefinition.getName(), parent);
 									// 待办：本不该把自身重复放入该映射两次，但目前确实如此
 									// 因为通用分支之前已发生嵌套的 inflate 调用
 									// mapping
@@ -496,48 +464,46 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 										}
 									}
 									inflatedFrame = controlFrame;
-								}
-								else if ("LISTBOX".equals(frameDefinition.getFrameType())) {
+								} else if ("LISTBOX".equals(frameDefinition.getFrameType())) {
 									// 待办：此处补充高级组件
-									final ListBoxFrame controlFrame = new ListBoxFrame(frameDefinition.getName(), parent, viewport2,
-											this.dataSource);new GameUIInflatePart17(this, inDecorateFileNames, frameDefinition, viewport2, inflatedFrame, controlFrame).run();
-								}
-								else if ("TEXTAREA".equals(frameDefinition.getFrameType())) {
+									final ListBoxFrame controlFrame = new com.etheller.warsmash.parsers.fdf.frames.ListBoxFrame(frameDefinition.getName(), parent, viewport2,
+											this.dataSource);final com.etheller.warsmash.parsers.fdf.GameUIInflatePart17 inflatePart17 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart17(this, inDecorateFileNames, frameDefinition, viewport2, inflatedFrame, controlFrame);inflatePart17.run();
+									inflatedFrame = inflatePart17.inflatedFrame;
+								} else if ("TEXTAREA".equals(frameDefinition.getFrameType())) {
 									// 待办：此处补充高级组件
-									final TextAreaFrame controlFrame = new TextAreaFrame(frameDefinition.getName(), parent, viewport2);new GameUIInflatePart5(this, parentDefinitionIfAvailable, viewport2, controlFrame, frameDefinition, frameFont).run();
-								}
-								else if ("MENU".equals(frameDefinition.getFrameType())) {
+									final TextAreaFrame controlFrame = new com.etheller.warsmash.parsers.fdf.frames.TextAreaFrame(frameDefinition.getName(), parent, viewport2);final com.etheller.warsmash.parsers.fdf.GameUIInflatePart5 inflatePart5 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart5(this, parentDefinitionIfAvailable, viewport2, controlFrame, frameDefinition, frameFont);inflatePart5.run();
+									inflatedFrame = inflatePart5.inflatedFrame;
+								} else if ("MENU".equals(frameDefinition.getFrameType())) {
 									// 待办：此处补充高级组件
-									final MenuFrame controlFrame = new MenuFrame(frameDefinition.getName(), parent);new GameUIInflatePart4(this, frameFont, parentDefinitionIfAvailable, viewport2, frameDefinition, controlFrame, inflatedFrame, inDecorateFileNames).run();
-								}
-								else if ("HIGHLIGHT".equals(frameDefinition.getFrameType())) {
+									final MenuFrame controlFrame = new com.etheller.warsmash.parsers.fdf.frames.MenuFrame(frameDefinition.getName(), parent);final com.etheller.warsmash.parsers.fdf.GameUIInflatePart4 inflatePart4 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart4(this, frameFont, parentDefinitionIfAvailable, viewport2, frameDefinition, controlFrame, inflatedFrame, inDecorateFileNames);inflatePart4.run();
+									inflatedFrame = inflatePart4.inflatedFrame;
+								} else if ("HIGHLIGHT".equals(frameDefinition.getFrameType())) {
 									final String highlightType = frameDefinition.getString("HighlightType");
 									if (!"FILETEXTURE".equals(highlightType)) {
-										throw new IllegalStateException(
-												"Our engine does not know how to handle a non-FILETEXTURE highlight");
+										throw new java.lang.IllegalStateException("Our engine does not know how to handle a "
+												+ "non-FILETEXTURE highlight");
 									}
 									final String highlightAlphaFile = frameDefinition.getString("HighlightAlphaFile");
 									final String highlightAlphaMode = frameDefinition.getString("HighlightAlphaMode");
-									final FilterModeTextureFrame textureFrame = new FilterModeTextureFrame(frameDefinition.getName(),
+									final FilterModeTextureFrame textureFrame = new com.etheller.warsmash.parsers.fdf.frames.FilterModeTextureFrame(frameDefinition.getName(),
 											parent, inDecorateFileNames || frameDefinition.has("DecorateFileNames"), null);
 									textureFrame.setTexture(highlightAlphaFile, this);
 									if ("ADD".equals(highlightAlphaMode)) {
 										textureFrame.setFilterMode(MdlxLayerFilterMode2.ADDALPHA);
-									}
-									else if ("BLEND".equals(highlightAlphaMode)) {
+									} else if ("BLEND".equals(highlightAlphaMode)) {
 										textureFrame.setFilterMode(MdlxLayerFilterMode2.BLEND);
 									}
 									return textureFrame;
-								}
-								else if ("BACKDROP".equals(frameDefinition.getFrameType())) {
-									final boolean tileBackground = frameDefinition.has("BackdropTileBackground");new GameUIInflatePart7(this, viewport2, inflatedFrame, parent, LOGGER, tileBackground, DEBUG_LOG, frameDefinition, inDecorateFileNames).run();
+								} else if ("BACKDROP".equals(frameDefinition.getFrameType())) {
+									final boolean tileBackground = frameDefinition.has("BackdropTileBackground");final com.etheller.warsmash.parsers.fdf.GameUIInflatePart7 inflatePart7 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart7(this, viewport2, inflatedFrame, parent, LOGGER, tileBackground, DEBUG_LOG, frameDefinition, inDecorateFileNames);inflatePart7.run();
+									inflatedFrame = inflatePart7.inflatedFrame;
 								}
 								break;
 
 				}
 				if (((((Enum<?>) _sw2).name().equals("Frame"))) || ((((Enum<?>) _sw2).name().equals("Layer")))) {
 
-								final SimpleFrame simpleFrame = new SimpleFrame(frameDefinition.getName(), parent);
+								final SimpleFrame simpleFrame = new com.etheller.warsmash.parsers.fdf.frames.SimpleFrame(frameDefinition.getName(), parent);
 								simpleFrame.setSetAllPoints(true);
 								this.nameToFrame.put(frameDefinition.getName(), simpleFrame);
 								for (final FrameDefinition childDefinition : frameDefinition.getInnerFrames()) {
@@ -550,17 +516,19 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 				}
 				if (((((Enum<?>) _sw2).name().equals("Frame"))) || ((((Enum<?>) _sw2).name().equals("Layer"))) || ((((Enum<?>) _sw2).name().equals("String")))) {
 
-								final Float textLength = frameDefinition.getFloat("TextLength");final GameUIInflatePart12 _s45e = new GameUIInflatePart12(this, frameFont, parent, inflatedFrame, viewport2, frameDefinition);
-_s45e.run();
-if (_s45e.s45Broken) { break; }
+								final Float textLength = frameDefinition.getFloat("TextLength");final com.etheller.warsmash.parsers.fdf.GameUIInflatePart12 _s45e = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart12(this, frameFont, parent, inflatedFrame, viewport2, frameDefinition);
+								_s45e.run();
+								inflatedFrame = _s45e.inflatedFrame;
+								if (_s45e.s45Broken) { break; }
 
 
 				}
 				if (((((Enum<?>) _sw2).name().equals("Frame"))) || ((((Enum<?>) _sw2).name().equals("Layer"))) || ((((Enum<?>) _sw2).name().equals("String"))) || ((((Enum<?>) _sw2).name().equals("Texture")))) {
 
-								final String file = frameDefinition.getString("File");final GameUIInflatePart21 _s45e = new GameUIInflatePart21(this, inDecorateFileNames, frameDefinition, inflatedFrame, file, parent);
-_s45e.run();
-if (_s45e.s45Broken) { break; }
+								final String file = frameDefinition.getString("File");final com.etheller.warsmash.parsers.fdf.GameUIInflatePart21 _s45e = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart21(this, inDecorateFileNames, frameDefinition, inflatedFrame, file, parent);
+								_s45e.run();
+								inflatedFrame = _s45e.inflatedFrame;
+								if (_s45e.s45Broken) { break; }
 
 
 				}
@@ -569,7 +537,8 @@ if (_s45e.s45Broken) { break; }
 								break;
 
 				}
-			} while (false);
+			} while
+				(false);
 		}
 		if (inflatedFrame != null) {
 			if (frameDefinition.has("SetAllPoints")) {
@@ -578,9 +547,8 @@ if (_s45e.s45Broken) { break; }
 			if ((inflatedFrame instanceof FocusableFrame) && (frameDefinition.get("TabFocusNext") != null)) {
 				this.focusableFrames.add((FocusableFrame) inflatedFrame);
 			}
-			Float width = frameDefinition.getFloat("Width");new GameUIInflatePart13(this, frameFont, PIN_FAIL_IS_FATAL, frameDefinition, LOGGER, viewport2, width, inflatedFrame).run();
-		}
-		else {
+			Float width = frameDefinition.getFloat("Width");new com.etheller.warsmash.parsers.fdf.GameUIInflatePart13(this, frameFont, PIN_FAIL_IS_FATAL, frameDefinition, LOGGER, viewport2, width, inflatedFrame).run();
+		} else {
 			// 待办：生产环境此处应抛出某种异常
 		}
 		checkInternalMappingSize();
@@ -604,7 +572,7 @@ if (_s45e.s45Broken) { break; }
 		// 待办：还没搞清楚 inherits 在做什么，也没实现 createContext
 		// 尽管看起来只是基于整型的映射或索引
 		final FrameDefinition baseTemplateDef = this.templates.getFrame(name);
-		final FrameDefinition frameDefinition = new FrameDefinition(FrameClass.Frame, typeName, name);
+		final FrameDefinition frameDefinition = new com.etheller.warsmash.parsers.fdf.datamodel.FrameDefinition(FrameClass.Frame, typeName, name);
 		if (baseTemplateDef != null) {
 			frameDefinition.inheritFrom(baseTemplateDef, "WITHCHILDREN".equals(inherits));
 		}
@@ -654,8 +622,7 @@ if (_s45e.s45Broken) { break; }
 			final int lastDotIndex = path.lastIndexOf('.');
 			if (lastDotIndex == -1) {
 				path = path + ".blp";
-			}
-			else {
+			} else {
 				path = path.substring(0, lastDotIndex) + ".blp";
 			}
 			try {

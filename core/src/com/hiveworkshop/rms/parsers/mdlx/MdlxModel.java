@@ -1,7 +1,4 @@
 package com.hiveworkshop.rms.parsers.mdlx;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
 
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
@@ -13,6 +10,9 @@ import com.hiveworkshop.rms.parsers.mdlx.mdl.MdlTokenOutputStream;
 import com.hiveworkshop.rms.parsers.mdlx.mdl.MdlUtils;
 import com.hiveworkshop.rms.util.BinaryReader;
 import com.hiveworkshop.rms.util.BinaryWriter;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /** Warcraft 3 模型，支持从二进制 MDX 与文本 MDL 两种格式加载并保存。
  */
@@ -63,7 +63,7 @@ public class MdlxModel {
 	 * @member {string}
 	 */
 	public String animationFile = "";
-	public MdlxExtent extent = new MdlxExtent();
+	public MdlxExtent extent = new com.hiveworkshop.rms.parsers.mdlx.MdlxExtent();
 	public long blendTime = 0;
 	public List<MdlxSequence> sequences = new ArrayList<>();
 	public List<Long /* UInt32 */> globalSequences = new ArrayList<>();
@@ -106,171 +106,73 @@ public class MdlxModel {
 		// MDX 文件以 "MDLX" 开头。
 		if ((buffer.get(0) == 77) && (buffer.get(1) == 68) && (buffer.get(2) == 76) && (buffer.get(3) == 88)) {
 			loadMdx(buffer);
-		}
-		else {
+		} else {
 			loadMdl(buffer);
 		}
 	}
 
 	public void loadMdx(final ByteBuffer buffer) {
-		final BinaryReader reader = new BinaryReader(buffer);
+		final BinaryReader reader = new com.hiveworkshop.rms.util.BinaryReader(buffer);
 
 		if (reader.readTag() != MDLX) {
-			throw new IllegalStateException("WrongMagicNumber");
+			throw new java.lang.IllegalStateException("WrongMagicNumber");
 		}
 
 		while (reader.remaining() > 0) {
 			final int tag = reader.readTag();
 			final int size = reader.readInt32();
 
-						{
-				final Object _sw151 = tag;
-					if ((((Enum<?>) _sw151).name().equals("VERS"))) {
-
-										loadVersionChunk(reader);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("MODL"))) {
-
-										loadModelChunk(reader);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("SEQS"))) {
-
-										loadStaticObjects(this.sequences, MdlxBlockDescriptor.SEQUENCE, reader, size / 132);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("GLBS"))) {
-
-										loadGlobalSequenceChunk(reader, size);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("MTLS"))) {
-
-										loadDynamicObjects(this.materials, MdlxBlockDescriptor.MATERIAL, reader, size);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("TEXS"))) {
-
-										loadStaticObjects(this.textures, MdlxBlockDescriptor.TEXTURE, reader, size / 268);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("TXAN"))) {
-
-										loadDynamicObjects(this.textureAnimations, MdlxBlockDescriptor.TEXTURE_ANIMATION, reader, size);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("GEOS"))) {
-
-										loadDynamicObjects(this.geosets, MdlxBlockDescriptor.GEOSET, reader, size);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("GEOA"))) {
-
-										loadDynamicObjects(this.geosetAnimations, MdlxBlockDescriptor.GEOSET_ANIMATION, reader, size);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("BONE"))) {
-
-										loadDynamicObjects(this.bones, MdlxBlockDescriptor.BONE, reader, size);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("LITE"))) {
-
-										loadDynamicObjects(this.lights, MdlxBlockDescriptor.LIGHT, reader, size);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("HELP"))) {
-
-										loadDynamicObjects(this.helpers, MdlxBlockDescriptor.HELPER, reader, size);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("ATCH"))) {
-
-										loadDynamicObjects(this.attachments, MdlxBlockDescriptor.ATTACHMENT, reader, size);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("PIVT"))) {
-
-										loadPivotPointChunk(reader, size);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("PREM"))) {
-
-										loadDynamicObjects(this.particleEmitters, MdlxBlockDescriptor.PARTICLE_EMITTER, reader, size);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("PRE2"))) {
-
-										loadDynamicObjects(this.particleEmitters2, MdlxBlockDescriptor.PARTICLE_EMITTER2, reader, size);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("CORN"))) {
-
-										loadDynamicObjects(this.particleEmittersPopcorn, MdlxBlockDescriptor.PARTICLE_EMITTER_POPCORN, reader,
-												size);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("RIBB"))) {
-
-										loadDynamicObjects(this.ribbonEmitters, MdlxBlockDescriptor.RIBBON_EMITTER, reader, size);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("CAMS"))) {
-
-										loadDynamicObjects(this.cameras, MdlxBlockDescriptor.CAMERA, reader, size);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("EVTS"))) {
-
-										loadDynamicObjects(this.eventObjects, MdlxBlockDescriptor.EVENT_OBJECT, reader, size);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("CLID"))) {
-
-										loadDynamicObjects(this.collisionShapes, MdlxBlockDescriptor.COLLISION_SHAPE, reader, size);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("FAFX"))) {
-
-										loadStaticObjects(this.faceEffects, MdlxBlockDescriptor.FACE_EFFECT, reader, size / 340);
-
-
-					}
-					else if ((((Enum<?>) _sw151).name().equals("BPOS"))) {
-
-										loadBindPoseChunk(reader, size);
-
-
-					}
-					else {
-
-										LOGGER.error("Unknown chunk: " + new War3ID(tag));
-										this.unknownChunks.add(new MdlxUnknownChunk(reader, size, new War3ID(tag)));
-
-
-					}
+			if (tag == VERS) {
+				loadVersionChunk(reader);
+			} else if (tag == MODL) {
+				loadModelChunk(reader);
+			} else if (tag == SEQS) {
+				loadStaticObjects(this.sequences, MdlxBlockDescriptor.SEQUENCE, reader, size / 132);
+			} else if (tag == GLBS) {
+				loadGlobalSequenceChunk(reader, size);
+			} else if (tag == MTLS) {
+				loadDynamicObjects(this.materials, MdlxBlockDescriptor.MATERIAL, reader, size);
+			} else if (tag == TEXS) {
+				loadStaticObjects(this.textures, MdlxBlockDescriptor.TEXTURE, reader, size / 268);
+			} else if (tag == TXAN) {
+				loadDynamicObjects(this.textureAnimations, MdlxBlockDescriptor.TEXTURE_ANIMATION, reader, size);
+			} else if (tag == GEOS) {
+				loadDynamicObjects(this.geosets, MdlxBlockDescriptor.GEOSET, reader, size);
+			} else if (tag == GEOA) {
+				loadDynamicObjects(this.geosetAnimations, MdlxBlockDescriptor.GEOSET_ANIMATION, reader, size);
+			} else if (tag == BONE) {
+				loadDynamicObjects(this.bones, MdlxBlockDescriptor.BONE, reader, size);
+			} else if (tag == LITE) {
+				loadDynamicObjects(this.lights, MdlxBlockDescriptor.LIGHT, reader, size);
+			} else if (tag == HELP) {
+				loadDynamicObjects(this.helpers, MdlxBlockDescriptor.HELPER, reader, size);
+			} else if (tag == ATCH) {
+				loadDynamicObjects(this.attachments, MdlxBlockDescriptor.ATTACHMENT, reader, size);
+			} else if (tag == PIVT) {
+				loadPivotPointChunk(reader, size);
+			} else if (tag == PREM) {
+				loadDynamicObjects(this.particleEmitters, MdlxBlockDescriptor.PARTICLE_EMITTER, reader, size);
+			} else if (tag == PRE2) {
+				loadDynamicObjects(this.particleEmitters2, MdlxBlockDescriptor.PARTICLE_EMITTER2, reader, size);
+			} else if (tag == CORN) {
+				loadDynamicObjects(this.particleEmittersPopcorn, MdlxBlockDescriptor.PARTICLE_EMITTER_POPCORN, reader,
+						size);
+			} else if (tag == RIBB) {
+				loadDynamicObjects(this.ribbonEmitters, MdlxBlockDescriptor.RIBBON_EMITTER, reader, size);
+			} else if (tag == CAMS) {
+				loadDynamicObjects(this.cameras, MdlxBlockDescriptor.CAMERA, reader, size);
+			} else if (tag == EVTS) {
+				loadDynamicObjects(this.eventObjects, MdlxBlockDescriptor.EVENT_OBJECT, reader, size);
+			} else if (tag == CLID) {
+				loadDynamicObjects(this.collisionShapes, MdlxBlockDescriptor.COLLISION_SHAPE, reader, size);
+			} else if (tag == FAFX) {
+				loadStaticObjects(this.faceEffects, MdlxBlockDescriptor.FACE_EFFECT, reader, size / 340);
+			} else if (tag == BPOS) {
+				loadBindPoseChunk(reader, size);
+			} else {
+				LOGGER.error("Unknown chunk: " + new com.etheller.warsmash.util.War3ID(tag));
+				this.unknownChunks.add(new com.hiveworkshop.rms.parsers.mdlx.MdlxUnknownChunk(reader, size,
+						new com.etheller.warsmash.util.War3ID(tag)));
 			}
 		}
 	}
@@ -330,7 +232,7 @@ public class MdlxModel {
 	}
 
 	public ByteBuffer saveMdx() {
-		final BinaryWriter writer = new BinaryWriter(getByteLength());
+		final BinaryWriter writer = new com.hiveworkshop.rms.util.BinaryWriter(getByteLength());
 
 		writer.writeTag(MDLX);
 		saveVersionChunk(writer);
@@ -446,155 +348,61 @@ public class MdlxModel {
 
 	public void loadMdl(final ByteBuffer buffer) {
 		String token;
-		final MdlTokenInputStream stream = new MdlTokenInputStream(buffer);
+		final MdlTokenInputStream stream = new com.hiveworkshop.rms.parsers.mdlx.mdl.MdlTokenInputStream(buffer);
 
 		while ((token = stream.read()) != null) {
-						{
+			{
 				final Object _sw150 = token;
-					if ((MdlUtils.TOKEN_VERSION.equals(_sw150))) {
-
-										loadVersionBlock(stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_MODEL.equals(_sw150))) {
-
-										loadModelBlock(stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_SEQUENCES.equals(_sw150))) {
-
-										loadNumberedObjectBlock(this.sequences, MdlxBlockDescriptor.SEQUENCE, MdlUtils.TOKEN_ANIM, stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_GLOBAL_SEQUENCES.equals(_sw150))) {
-
-										loadGlobalSequenceBlock(stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_TEXTURES.equals(_sw150))) {
-
-										loadNumberedObjectBlock(this.textures, MdlxBlockDescriptor.TEXTURE, MdlUtils.TOKEN_BITMAP, stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_MATERIALS.equals(_sw150))) {
-
-										loadNumberedObjectBlock(this.materials, MdlxBlockDescriptor.MATERIAL, MdlUtils.TOKEN_MATERIAL, stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_TEXTURE_ANIMS.equals(_sw150))) {
-
-										loadNumberedObjectBlock(this.textureAnimations, MdlxBlockDescriptor.TEXTURE_ANIMATION,
-												MdlUtils.TOKEN_TVERTEX_ANIM, stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_GEOSET.equals(_sw150))) {
-
-										loadObject(this.geosets, MdlxBlockDescriptor.GEOSET, stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_GEOSETANIM.equals(_sw150))) {
-
-										loadObject(this.geosetAnimations, MdlxBlockDescriptor.GEOSET_ANIMATION, stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_BONE.equals(_sw150))) {
-
-										loadObject(this.bones, MdlxBlockDescriptor.BONE, stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_LIGHT.equals(_sw150))) {
-
-										loadObject(this.lights, MdlxBlockDescriptor.LIGHT, stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_HELPER.equals(_sw150))) {
-
-										loadObject(this.helpers, MdlxBlockDescriptor.HELPER, stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_ATTACHMENT.equals(_sw150))) {
-
-										loadObject(this.attachments, MdlxBlockDescriptor.ATTACHMENT, stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_PIVOT_POINTS.equals(_sw150))) {
-
-										loadPivotPointBlock(stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_PARTICLE_EMITTER.equals(_sw150))) {
-
-										loadObject(this.particleEmitters, MdlxBlockDescriptor.PARTICLE_EMITTER, stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_PARTICLE_EMITTER2.equals(_sw150))) {
-
-										loadObject(this.particleEmitters2, MdlxBlockDescriptor.PARTICLE_EMITTER2, stream);
-
-
-					}
-					else if (("ParticleEmitterPopcorn".equals(_sw150))) {
-
-										loadObject(this.particleEmittersPopcorn, MdlxBlockDescriptor.PARTICLE_EMITTER_POPCORN, stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_RIBBON_EMITTER.equals(_sw150))) {
-
-										loadObject(this.ribbonEmitters, MdlxBlockDescriptor.RIBBON_EMITTER, stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_CAMERA.equals(_sw150))) {
-
-										loadObject(this.cameras, MdlxBlockDescriptor.CAMERA, stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_EVENT_OBJECT.equals(_sw150))) {
-
-										loadObject(this.eventObjects, MdlxBlockDescriptor.EVENT_OBJECT, stream);
-
-
-					}
-					else if ((MdlUtils.TOKEN_COLLISION_SHAPE.equals(_sw150))) {
-
-										loadObject(this.collisionShapes, MdlxBlockDescriptor.COLLISION_SHAPE, stream);
-
-
-					}
-					else if (("FaceFX".equals(_sw150))) {
-
-										loadObject(this.faceEffects, MdlxBlockDescriptor.FACE_EFFECT, stream);
-
-
-					}
-					else if (("BindPose".equals(_sw150))) {
-
-										loadBindPoseBlock(stream);
-
-
-					}
-					else {
-
-										throw new IllegalStateException("Unsupported block: " + token);
-
-					}
+				if ((MdlUtils.TOKEN_VERSION.equals(_sw150))) {
+					loadVersionBlock(stream);
+				} else if ((MdlUtils.TOKEN_MODEL.equals(_sw150))) {
+					loadModelBlock(stream);
+				} else if ((MdlUtils.TOKEN_SEQUENCES.equals(_sw150))) {
+					loadNumberedObjectBlock(this.sequences, MdlxBlockDescriptor.SEQUENCE, MdlUtils.TOKEN_ANIM, stream);
+				} else if ((MdlUtils.TOKEN_GLOBAL_SEQUENCES.equals(_sw150))) {
+					loadGlobalSequenceBlock(stream);
+				} else if ((MdlUtils.TOKEN_TEXTURES.equals(_sw150))) {
+					loadNumberedObjectBlock(this.textures, MdlxBlockDescriptor.TEXTURE, MdlUtils.TOKEN_BITMAP, stream);
+				} else if ((MdlUtils.TOKEN_MATERIALS.equals(_sw150))) {
+					loadNumberedObjectBlock(this.materials, MdlxBlockDescriptor.MATERIAL, MdlUtils.TOKEN_MATERIAL, stream);
+				} else if ((MdlUtils.TOKEN_TEXTURE_ANIMS.equals(_sw150))) {
+					loadNumberedObjectBlock(this.textureAnimations, MdlxBlockDescriptor.TEXTURE_ANIMATION,
+							MdlUtils.TOKEN_TVERTEX_ANIM, stream);
+				} else if ((MdlUtils.TOKEN_GEOSET.equals(_sw150))) {
+					loadObject(this.geosets, MdlxBlockDescriptor.GEOSET, stream);
+				} else if ((MdlUtils.TOKEN_GEOSETANIM.equals(_sw150))) {
+					loadObject(this.geosetAnimations, MdlxBlockDescriptor.GEOSET_ANIMATION, stream);
+				} else if ((MdlUtils.TOKEN_BONE.equals(_sw150))) {
+					loadObject(this.bones, MdlxBlockDescriptor.BONE, stream);
+				} else if ((MdlUtils.TOKEN_LIGHT.equals(_sw150))) {
+					loadObject(this.lights, MdlxBlockDescriptor.LIGHT, stream);
+				} else if ((MdlUtils.TOKEN_HELPER.equals(_sw150))) {
+					loadObject(this.helpers, MdlxBlockDescriptor.HELPER, stream);
+				} else if ((MdlUtils.TOKEN_ATTACHMENT.equals(_sw150))) {
+					loadObject(this.attachments, MdlxBlockDescriptor.ATTACHMENT, stream);
+				} else if ((MdlUtils.TOKEN_PIVOT_POINTS.equals(_sw150))) {
+					loadPivotPointBlock(stream);
+				} else if ((MdlUtils.TOKEN_PARTICLE_EMITTER.equals(_sw150))) {
+					loadObject(this.particleEmitters, MdlxBlockDescriptor.PARTICLE_EMITTER, stream);
+				} else if ((MdlUtils.TOKEN_PARTICLE_EMITTER2.equals(_sw150))) {
+					loadObject(this.particleEmitters2, MdlxBlockDescriptor.PARTICLE_EMITTER2, stream);
+				} else if (("ParticleEmitterPopcorn".equals(_sw150))) {
+					loadObject(this.particleEmittersPopcorn, MdlxBlockDescriptor.PARTICLE_EMITTER_POPCORN, stream);
+				} else if ((MdlUtils.TOKEN_RIBBON_EMITTER.equals(_sw150))) {
+					loadObject(this.ribbonEmitters, MdlxBlockDescriptor.RIBBON_EMITTER, stream);
+				} else if ((MdlUtils.TOKEN_CAMERA.equals(_sw150))) {
+					loadObject(this.cameras, MdlxBlockDescriptor.CAMERA, stream);
+				} else if ((MdlUtils.TOKEN_EVENT_OBJECT.equals(_sw150))) {
+					loadObject(this.eventObjects, MdlxBlockDescriptor.EVENT_OBJECT, stream);
+				} else if ((MdlUtils.TOKEN_COLLISION_SHAPE.equals(_sw150))) {
+					loadObject(this.collisionShapes, MdlxBlockDescriptor.COLLISION_SHAPE, stream);
+				} else if (("FaceFX".equals(_sw150))) {
+					loadObject(this.faceEffects, MdlxBlockDescriptor.FACE_EFFECT, stream);
+				} else if (("BindPose".equals(_sw150))) {
+					loadBindPoseBlock(stream);
+				} else {
+					throw new java.lang.IllegalStateException("Unsupported block: " + token);
+				}
 			}
 		}
 	}
@@ -603,9 +411,8 @@ public class MdlxModel {
 		for (final String token : stream.readBlock()) {
 			if (MdlUtils.TOKEN_FORMAT_VERSION.equals(token)) {
 				this.version = stream.readInt();
-			}
-			else {
-				throw new IllegalStateException("Unknown token in Version: " + token);
+			} else {
+				throw new java.lang.IllegalStateException("Unknown token in Version: " + token);
 			}
 		}
 	}
@@ -614,42 +421,24 @@ public class MdlxModel {
 		this.name = stream.read();
 		for (final String token : stream.readBlock()) {
 			if (token.startsWith("Num")) {
-				/* 不关心对象数量，数组会自行增长。包括：NumGeosets、NumGeosetAnims、NumHelpers、NumLights、NumBones、NumAttachments、NumParticleEmitters、NumParticleEmitters2、NumRibbonEmitters、NumEvents
+				/* 不关心对象数量，数组会自行增长。包括：NumGeosets、NumGeosetAnims、NumHelpers、NumLights、
+				 * NumBones、NumAttachments、NumParticleEmitters、NumParticleEmitters2、NumRibbonEmitters、NumEvents
 				 */
 				stream.read();
-			}
-			else {
-								{
+			} else {
+				{
 					final Object _sw149 = token;
-						if ((MdlUtils.TOKEN_BLEND_TIME.equals(_sw149))) {
-
-												this.blendTime = stream.readUInt32();
-
-
-						}
-						else if ((MdlUtils.TOKEN_MINIMUM_EXTENT.equals(_sw149))) {
-
-												stream.readFloatArray(this.extent.min);
-
-
-						}
-						else if ((MdlUtils.TOKEN_MAXIMUM_EXTENT.equals(_sw149))) {
-
-												stream.readFloatArray(this.extent.max);
-
-
-						}
-						else if ((MdlUtils.TOKEN_BOUNDSRADIUS.equals(_sw149))) {
-
-												this.extent.boundsRadius = stream.readFloat();
-
-
-						}
-						else {
-
-												throw new IllegalStateException("Unknown token in Model: " + token);
-
-						}
+					if ((MdlUtils.TOKEN_BLEND_TIME.equals(_sw149))) {
+						this.blendTime = stream.readUInt32();
+					} else if ((MdlUtils.TOKEN_MINIMUM_EXTENT.equals(_sw149))) {
+						stream.readFloatArray(this.extent.min);
+					} else if ((MdlUtils.TOKEN_MAXIMUM_EXTENT.equals(_sw149))) {
+						stream.readFloatArray(this.extent.max);
+					} else if ((MdlUtils.TOKEN_BOUNDSRADIUS.equals(_sw149))) {
+						this.extent.boundsRadius = stream.readFloat();
+					} else {
+						throw new java.lang.IllegalStateException("Unknown token in Model: " + token);
+					}
 				}
 			}
 		}
@@ -666,9 +455,8 @@ public class MdlxModel {
 				object.readMdl(stream, this.version);
 
 				out.add(object);
-			}
-			else {
-				throw new IllegalStateException("Unknown token in " + name + ": " + token);
+			} else {
+				throw new java.lang.IllegalStateException("Unknown token in " + name + ": " + token);
 			}
 		}
 	}
@@ -679,9 +467,8 @@ public class MdlxModel {
 		for (final String token : stream.readBlock()) {
 			if (token.equals(MdlUtils.TOKEN_DURATION)) {
 				this.globalSequences.add(stream.readUInt32());
-			}
-			else {
-				throw new IllegalStateException("Unknown token in GlobalSequences: " + token);
+			} else {
+				throw new java.lang.IllegalStateException("Unknown token in GlobalSequences: " + token);
 			}
 		}
 	}
@@ -719,15 +506,14 @@ public class MdlxModel {
 				}
 
 				stream.read(); // }
-			}
-			else {
-				throw new IllegalStateException("Unknown token in BindPose: " + token);
+			} else {
+				throw new java.lang.IllegalStateException("Unknown token in BindPose: " + token);
 			}
 		}
 	}
 
 	public ByteBuffer saveMdl() {
-		final MdlTokenOutputStream stream = new MdlTokenOutputStream();
+		final MdlTokenOutputStream stream = new com.hiveworkshop.rms.parsers.mdlx.mdl.MdlTokenOutputStream();
 
 		saveVersionBlock(stream);
 		saveModelBlock(stream);
