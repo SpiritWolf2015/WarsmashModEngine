@@ -1,13 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.environment;
-import com.etheller.warsmash.viewer5.handlers.w3x.UberSplat;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
-
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.Buffer;
 import java.nio.ByteBuffer;
 import java.nio.FloatBuffer;
 import java.util.ArrayList;
@@ -15,13 +9,9 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
-import java.util.function.Consumer;
-
-import org.apache.commons.compress.utils.IOUtils;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
@@ -38,8 +28,8 @@ import com.etheller.warsmash.parsers.w3x.w3i.War3MapW3i;
 import com.etheller.warsmash.parsers.w3x.wpm.War3MapWpm;
 import com.etheller.warsmash.units.DataTable;
 import com.etheller.warsmash.units.Element;
-import com.etheller.warsmash.util.ImageUtils;
 import com.etheller.warsmash.util.AnyExtensionImage;
+import com.etheller.warsmash.util.ImageUtils;
 import com.etheller.warsmash.util.RenderMathUtils;
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.util.WorldEditStrings;
@@ -55,21 +45,23 @@ import com.etheller.warsmash.viewer5.handlers.w3x.SplatModel;
 import com.etheller.warsmash.viewer5.handlers.w3x.SplatMover;
 import com.etheller.warsmash.viewer5.handlers.w3x.Variations;
 import com.etheller.warsmash.viewer5.handlers.w3x.W3xSceneLightManager;
-import com.etheller.warsmash.viewer5.handlers.w3x.W3xShaders;
 import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CFogMaskSettings;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.vision.CPlayerFogOfWar;
+import org.apache.commons.compress.utils.IOUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class Terrain {
 	private static final Logger LOGGER = LogManager.getLogger(Terrain.class);
 
 	public static final float CELL_SIZE = 128f;
-	private static final String[] colorTags = { "R", "G", "B", "A" };
-	private static final float[] sizeHeap = new float[2];
-	private static final Vector3 normalHeap1 = new Vector3();
-	private static final Vector3 normalHeap2 = new Vector3();
-	private static final float[] fourComponentHeap = new float[4];
-	private static final Matrix4 tempMatrix = new Matrix4();
+	private static final String[] COLOR_TAGS = { "R", "G", "B", "A" };
+	private static final float[] SIZE_HEAP = new float[2];
+	private static final Vector3 NORMAL_HEAP1 = new com.badlogic.gdx.math.Vector3();
+	private static final Vector3 NORMAL_HEAP2 = new com.badlogic.gdx.math.Vector3();
+	private static final float[] FOUR_COMPONENT_HEAP = new float[4];
+	private static final Matrix4 TEMP_MATRIX = new com.badlogic.gdx.math.Matrix4();
 	public static boolean WIREFRAME_TERRAIN = false;
 	// WC3 中他们没有完成高度 3 斜坡的开发
 	// 其中部分斜坡有一些模型，但总体都很糟糕
@@ -102,50 +94,50 @@ public class Terrain {
 
 	private final DataTable terrainTable;
 	private final DataTable cliffTable;
-	 final DataTable waterTable;
-	 final int waterTextureCount;
-	 int cliffTexturesSize;
+	final DataTable waterTable;
+	final int waterTextureCount;
+	int cliffTexturesSize;
 	private final List<CliffMesh> cliffMeshes = new ArrayList<>();
 	private final Map<String, Integer> pathToCliff = new HashMap<>();
 	private final Map<String, Integer> groundTextureToId = new HashMap<>();
 	private final List<Integer> cliffToGroundTexture = new ArrayList<>();
 	private final List<IVec3> cliffs = new ArrayList<>();
 	private final DataSource dataSource;
-	 float[] groundHeights;
-	 float[] groundCornerHeights;
-	 short[] groundTextureList;
-	 float[] waterHeights;
-	 byte[] waterExistsData;
+	float[] groundHeights;
+	float[] groundCornerHeights;
+	short[] groundTextureList;
+	float[] waterHeights;
+	byte[] waterExistsData;
 
-	 int groundTextureData = -1;
-	 int groundHeight;
-	 int groundCornerHeight;
-	 int groundCornerHeightLinear;
-	 int cliffTextureArray;
-	 int waterHeight;
-	 int waterExists;
-	 int waterTextureArray;
+	int groundTextureData = -1;
+	int groundHeight;
+	int groundCornerHeight;
+	int groundCornerHeightLinear;
+	int cliffTextureArray;
+	int waterHeight;
+	int waterExists;
+	int waterTextureArray;
 	private final Camera camera;
 	private final War3MapViewer viewer;
 	public float[] centerOffset;
 	private final WebGL webGL;
-	 ShaderProgram uberSplatShader;
+	ShaderProgram uberSplatShader;
 	public final DataTable uberSplatTable;
 
-	 Map<String, SplatModel> uberSplatModels;
-	 List<SplatModel> uberSplatModelsList;
+	Map<String, SplatModel> uberSplatModels;
+	List<SplatModel> uberSplatModelsList;
 	private int shadowMap;
 	private int fogOfWarMap;
 	public final Map<String, Splat> splats = new HashMap<>();
 	public final Map<String, List<float[]>> shadows = new HashMap<>();
 	public final Map<String, Texture> shadowTextures = new HashMap<>();
-	 int[] mapBounds;
-	 float[] shaderMapBounds;
-	 int[] mapSize;
+	int[] mapBounds;
+	float[] shaderMapBounds;
+	int[] mapSize;
 	public SoftwareGroundMesh softwareGroundMesh;
 	public SoftwareWaterAndGroundMesh softwareWaterAndGroundMesh;
-	 int testArrayBuffer;
-	 int testElementBuffer;
+	int testArrayBuffer;
+	int testElementBuffer;
 	private boolean initShadowsFinished = false;
 	private byte[] staticShadowData;
 	private byte[] shadowData;
@@ -164,7 +156,7 @@ public class Terrain {
 		this.corners = new RenderCorner[corners[0].length][corners.length];
 		for (int i = 0; i < corners.length; i++) {
 			for (int j = 0; j < corners[i].length; j++) {
-				this.corners[j][i] = new RenderCorner(corners[i][j]);
+				this.corners[j][i] = new com.etheller.warsmash.viewer5.handlers.w3x.environment.RenderCorner(corners[i][j]);
 			}
 		}
 		final int width = w3eFile.getMapSize()[0];
@@ -184,19 +176,19 @@ public class Terrain {
 			}
 		}
 
-		this.terrainTable = new DataTable(worldEditStrings);
+		this.terrainTable = new com.etheller.warsmash.units.DataTable(worldEditStrings);
 		try (InputStream terrainSlkStream = dataSource.getResourceAsStream("TerrainArt\\Terrain.slk")) {
 			this.terrainTable.readSLK(terrainSlkStream);
 		}
-		this.cliffTable = new DataTable(worldEditStrings);
+		this.cliffTable = new com.etheller.warsmash.units.DataTable(worldEditStrings);
 		try (InputStream cliffSlkStream = dataSource.getResourceAsStream("TerrainArt\\CliffTypes.slk")) {
 			this.cliffTable.readSLK(cliffSlkStream);
 		}
-		this.waterTable = new DataTable(worldEditStrings);
+		this.waterTable = new com.etheller.warsmash.units.DataTable(worldEditStrings);
 		try (InputStream waterSlkStream = dataSource.getResourceAsStream("TerrainArt\\Water.slk")) {
 			this.waterTable.readSLK(waterSlkStream);
 		}
-		this.uberSplatTable = new DataTable(worldEditStrings);
+		this.uberSplatTable = new com.etheller.warsmash.units.DataTable(worldEditStrings);
 		try (InputStream uberSlkStream = dataSource.getResourceAsStream("Splats\\UberSplatData.slk")) {
 			this.uberSplatTable.readSLK(uberSlkStream);
 		}
@@ -207,8 +199,7 @@ public class Terrain {
 			this.waterHeightOffset = waterInfo.getFieldFloatValue("height");
 			this.waterTextureCount = waterInfo.getFieldValue("numTex");
 			this.waterIncreasePerFrame = waterInfo.getFieldValue("texRate");
-		}
-		else {
+		} else {
 			this.waterHeightOffset = 0;
 			this.waterTextureCount = 0;
 			this.waterIncreasePerFrame = 0;
@@ -226,13 +217,12 @@ public class Terrain {
 		setWaterBaseColor(1.0f, 1.0f, 1.0f, 1.0f);
 
 		// 悬崖网格
-
 		Map<String, Integer> cliffVars = Variations.CLIFF_VARS;
 		for (final Map.Entry<String, Integer> cliffVar : cliffVars.entrySet()) {
 			final Integer maxVariations = cliffVar.getValue();
 			for (int variation = 0; variation <= maxVariations; variation++) {
 				final String fileName = "Doodads\\Terrain\\Cliffs\\Cliffs" + cliffVar.getKey() + variation + ".mdx";
-				this.cliffMeshes.add(new CliffMesh(fileName, dataSource, Gdx.gl30));
+				this.cliffMeshes.add(new com.etheller.warsmash.viewer5.handlers.w3x.environment.CliffMesh(fileName, dataSource, Gdx.gl30));
 				this.pathToCliff.put("Cliffs" + cliffVar.getKey() + variation, this.cliffMeshes.size() - 1);
 			}
 		}
@@ -242,7 +232,7 @@ public class Terrain {
 			for (int variation = 0; variation <= maxVariations; variation++) {
 				final String fileName = "Doodads\\Terrain\\CityCliffs\\CityCliffs" + cliffVar.getKey() + variation
 						+ ".mdx";
-				this.cliffMeshes.add(new CliffMesh(fileName, dataSource, Gdx.gl30));
+				this.cliffMeshes.add(new com.etheller.warsmash.viewer5.handlers.w3x.environment.CliffMesh(fileName, dataSource, Gdx.gl30));
 				this.pathToCliff.put("CityCliffs" + cliffVar.getKey() + variation, this.cliffMeshes.size() - 1);
 			}
 		}
@@ -251,12 +241,12 @@ public class Terrain {
 		for (final War3ID groundTile : w3eFile.getGroundTiles()) {
 			final Element terrainTileInfo = this.terrainTable.get(groundTile.asStringValue());
 			if (terrainTileInfo == null) {
-				throw new RuntimeException("No terrain info for: " + groundTile.asStringValue());
+				throw new java.lang.RuntimeException("No terrain info for: " + groundTile.asStringValue());
 			}
 			final String dir = terrainTileInfo.getField("dir");
 			final String file = terrainTileInfo.getField("file");
 			this.groundTextures
-					.add(new GroundTexture(dir + "\\" + file + texturesExt, terrainTileInfo, dataSource, Gdx.gl30));
+					.add(new com.etheller.warsmash.viewer5.handlers.w3x.environment.GroundTexture(dir + "\\" + file + texturesExt, terrainTileInfo, dataSource, Gdx.gl30));
 			this.groundTextureToId.put(groundTile.asStringValue(), this.groundTextures.size() - 1);
 		}
 
@@ -264,7 +254,7 @@ public class Terrain {
 
 		this.blightTextureIndex = this.groundTextures.size();
 		this.groundTextures
-				.add(new GroundTexture(tilesets.getField(Character.toString(tileset)).split(",")[1] + texturesExt, null,
+				.add(new com.etheller.warsmash.viewer5.handlers.w3x.environment.GroundTexture(tilesets.getField(Character.toString(tileset)).split(",")[1] + texturesExt, null,
 						dataSource, Gdx.gl30));
 
 		// 悬崖纹理
@@ -280,21 +270,32 @@ public class Terrain {
 					texDir + "\\" + texFile + texturesExt, "cliff texture");
 			final BufferedImage image = imageInfo.getRGBCorrectImageData();
 			this.cliffTextures
-					.add(new UnloadedTexture(image.getWidth(), image.getHeight(), ImageUtils.getTextureBuffer(image),
+					.add(new com.etheller.warsmash.viewer5.handlers.w3x.environment.UnloadedTexture(image.getWidth(), image.getHeight(), ImageUtils.getTextureBuffer(image),
 							cliffInfo.getField("cliffModelDir"), cliffInfo.getField("rampModelDir")));
 			this.cliffTexturesSize = Math.max(this.cliffTexturesSize,
 					this.cliffTextures.get(this.cliffTextures.size() - 1).width);
 			this.cliffToGroundTexture.add(this.groundTextureToId.get(cliffInfo.getField("groundTile")));
 		}
 
-		updateCliffMeshes(new Rectangle(0, 0, width - 1, height - 1));new TerrainTerrainPart1(this, height, width).run();
+		updateCliffMeshes(new com.badlogic.gdx.math.Rectangle(0, 0, width - 1, height - 1));
+		final TerrainTerrainPart1 terrainPart = new com.etheller.warsmash.viewer5.handlers.w3x.environment.TerrainTerrainPart1(this, height, width);
+		terrainPart.webGL = webGL;
+		terrainPart.dataSource = dataSource;
+		terrainPart.viewer = viewer;
+		terrainPart.terrainPathing = terrainPathing;
+		terrainPart.w3eFile = w3eFile;
+		terrainPart.w3iFile = w3iFile;
+		terrainPart.LOGGER = LOGGER;
+		terrainPart.waterInfo = waterInfo;
+		terrainPart.texturesExt = texturesExt;
+		terrainPart.run();
 	}
 
 	public void createWaves() {
 		this.waveBuilder.createWaves(this);
 	}
 
-	 void updateGroundHeights(final Rectangle area) {
+	void updateGroundHeights(final Rectangle area) {
 		for (int j = (int) area.y; j < (area.y + area.height); j++) {
 			for (int i = (int) area.x; i < (area.x + area.width); i++) {
 				this.groundHeights[(j * this.columns) + i] = this.corners[i][j].getGroundHeight();
@@ -337,7 +338,7 @@ public class Terrain {
 		updateCornerHeights();
 	}
 
-	 void updateGroundHeights() {
+	void updateGroundHeights() {
 		Gdx.gl30.glBindTexture(GL30.GL_TEXTURE_2D, this.groundHeight);
 		Gdx.gl30.glTexSubImage2D(GL30.GL_TEXTURE_2D, 0, 0, 0, this.columns, this.rows, GL30.GL_RED, GL30.GL_FLOAT,
 				RenderMathUtils.wrap(this.groundHeights));
@@ -354,15 +355,15 @@ public class Terrain {
 	}
 
 	/**
-	 * calculateRamps() is copied from Riv whereas a lot of the rest of the terrain
-	 * was copied from HiveWE
-	 */
+	* calculateRamps() is copied from Riv whereas a lot of the rest of the terrain
+	* was copied from HiveWE
+	*/
 	private void calculateRamps() {
 		int columns = this.mapSize[0];
 		int rows = this.mapSize[1];
 
 		final String[] ramps = { "AAHL", "AALH", "ABHL", "AHLA", "ALHA", "ALHB", "BALH", "BHLA", "HAAL", "HBAL", "HLAA",
-				"HLAB", "LAAH", "LABH", "LHAA", "LHBA" };
+				("HLAB"), "LAAH", "LABH", "LHAA", "LHBA" };
 
 		// Adjust terrain height inside ramps (set rampAdjust)
 		for (int y = 1; y < (rows - 1); ++y) {
@@ -418,9 +419,11 @@ public class Terrain {
 			}
 		}
 
-		final Rectangle adjusted = new Rectangle(area.x - 2, area.y - 2, area.width + 4, area.height + 4);
-		final Rectangle rampArea = new Rectangle();
-		Intersector.intersectRectangles(new Rectangle(0, 0, this.columns, this.rows), adjusted, rampArea);
+		final Rectangle adjusted = new com.badlogic.gdx.math.Rectangle(area.x - 2, area.y - 2, area.width + 4,
+				area.height + 4);
+		final Rectangle rampArea = new com.badlogic.gdx.math.Rectangle();
+		Intersector.intersectRectangles(new com.badlogic.gdx.math.Rectangle(0, 0, this.columns, this.rows), adjusted,
+				rampArea);
 
 		// 加入新的悬崖网格
 		final int xLimit = (int) ((rampArea.getX() + rampArea.getWidth()) - 1);
@@ -451,18 +454,15 @@ public class Terrain {
 								final int bottomRightCliffTex = bottomRight.getCliffTexture();
 								if (bottomRightCliffTex == 15) {
 									bottomLeftCliffTex -= 14;
-								}
-								else {
+								} else {
 									bottomLeftCliffTex = bottomRightCliffTex;
 									foundTexture = true;
 								}
-							}
-							else {
+							} else {
 								bottomLeftCliffTex = topRightCliffTex;
 								foundTexture = true;
 							}
-						}
-						else {
+						} else {
 							bottomLeftCliffTex = topLeftCliffTex;
 							foundTexture = true;
 						}
@@ -490,20 +490,16 @@ public class Terrain {
 							if (DISALLOW_HEIGHT_3_RAMPS) {
 								if (rampBlockedByCliff) {
 									invalidRamp = true;
-								}
-								else if (topLeftHeight > 1) {
+								} else if (topLeftHeight > 1) {
 									invalidRamp = true;
 									topLeft.setRamp(0);
-								}
-								else if (topRightHeight > 1) {
+								} else if (topRightHeight > 1) {
 									invalidRamp = true;
 									topRight.setRamp(0);
-								}
-								else if (bottomRightHeight > 1) {
+								} else if (bottomRightHeight > 1) {
 									invalidRamp = true;
 									bottomRight.setRamp(0);
-								}
-								else if (bottomLeftHeight > 1) {
+								} else if (bottomLeftHeight > 1) {
 									invalidRamp = true;
 									bottomLeft.setRamp(0);
 								}
@@ -520,7 +516,7 @@ public class Terrain {
 
 								if (this.dataSource.has(fileName)) {
 									if (!this.pathToCliff.containsKey(fileName)) {
-										this.cliffMeshes.add(new CliffMesh(fileName, this.dataSource, Gdx.gl30));
+										this.cliffMeshes.add(new com.etheller.warsmash.viewer5.handlers.w3x.environment.CliffMesh(fileName, this.dataSource, Gdx.gl30));
 										this.pathToCliff.put(fileName, this.cliffMeshes.size() - 1);
 									}
 
@@ -533,7 +529,7 @@ public class Terrain {
 										}
 									}
 
-									this.cliffs.add(new IVec3(i + ((horizontalRamp ? 1 : 0) * (facingLeft ? -1 : 0)),
+									this.cliffs.add(new com.etheller.warsmash.viewer5.handlers.w3x.environment.IVec3(i + ((horizontalRamp ? 1 : 0) * (facingLeft ? -1 : 0)),
 											j - ((verticalRamp ? 1 : 0) * (facingDown ? 1 : 0)),
 											this.pathToCliff.get(fileName)));
 									bottomLeft.romp = true;
@@ -565,7 +561,6 @@ public class Terrain {
 					}
 
 					// 悬崖模型路径
-
 					String fileName = "" + (char) (('A' + topLeft.getLayerHeight()) - base)
 							+ (char) (('A' + topRight.getLayerHeight()) - base)
 							+ (char) (('A' + bottomRight.getLayerHeight()) - base)
@@ -576,14 +571,13 @@ public class Terrain {
 					}
 
 					// 钳制到最大变体数以内
-
 					fileName = this.cliffTextures.get(bottomLeftCliffTex).cliffModelDir + fileName
 							+ Variations.getCliffVariation(this.cliffTextures.get(bottomLeftCliffTex).cliffModelDir,
 									fileName, bottomLeft.getCliffVariation());
 					if (!this.pathToCliff.containsKey(fileName)) {
-						throw new IllegalArgumentException("No such pathToCliff entry: " + fileName);
+						throw new java.lang.IllegalArgumentException("No such pathToCliff entry: " + fileName);
 					}
-					this.cliffs.add(new IVec3(i, j, this.pathToCliff.get(fileName)));
+					this.cliffs.add(new com.etheller.warsmash.viewer5.handlers.w3x.environment.IVec3(i, j, this.pathToCliff.get(fileName)));
 				}
 			}
 		}
@@ -606,9 +600,11 @@ public class Terrain {
 	}
 
 	public void updateGroundTextures(final Rectangle area) {
-		final Rectangle adjusted = new Rectangle(area.x - 1, area.y - 1, area.width + 2, area.height + 2);
-		final Rectangle updateArea = new Rectangle();
-		Intersector.intersectRectangles(new Rectangle(0, 0, this.columns - 1, this.rows - 1), adjusted, updateArea);
+		final Rectangle adjusted = new com.badlogic.gdx.math.Rectangle(area.x - 1, area.y - 1, area.width + 2,
+				area.height + 2);
+		final Rectangle updateArea = new com.badlogic.gdx.math.Rectangle();
+		Intersector.intersectRectangles(new com.badlogic.gdx.math.Rectangle(0, 0, this.columns - 1, this.rows - 1),
+				adjusted, updateArea);
 
 		for (int j = (int) updateArea.getY(); j <= (int) ((updateArea.getY() + updateArea.getHeight()) - 1); j++) {
 			for (int i = (int) updateArea.getX(); i <= (int) ((updateArea.getX() + updateArea.getWidth()) - 1); i++) {
@@ -631,10 +627,10 @@ public class Terrain {
 		this.corners[i][j].hideCliff = true;
 		uploadGroundTexture();
 		try {
-			updateCliffMeshes(new Rectangle(i - 1, j - 1, 1, 1)); // 待办：这样可行吗？
+			updateCliffMeshes(new com.badlogic.gdx.math.Rectangle(i - 1, j - 1, 1, 1)); // 待办：这样可行吗？
 		}
 		catch (final IOException e) {
-			throw new RuntimeException(e);
+			throw new java.lang.RuntimeException(e);
 		}
 	}
 
@@ -646,10 +642,10 @@ public class Terrain {
 	public void flushRemovedTerrainCells() {
 		uploadGroundTexture();
 		try {
-			updateCliffMeshes(new Rectangle(0, 0, this.columns - 1, this.rows - 1));
+			updateCliffMeshes(new com.badlogic.gdx.math.Rectangle(0, 0, this.columns - 1, this.rows - 1));
 		}
 		catch (final IOException e) {
-			throw new RuntimeException(e);
+			throw new java.lang.RuntimeException(e);
 		}
 	}
 
@@ -749,8 +745,8 @@ public class Terrain {
 	}
 
 	private static void loadWaterColor(final float[] out, final String prefix, final Element waterInfo) {
-		for (int i = 0; i < colorTags.length; i++) {
-			final String colorTag = colorTags[i];
+		for (int i = 0; i < COLOR_TAGS.length; i++) {
+			final String colorTag = COLOR_TAGS[i];
 			out[i] = waterInfo == null ? 0.0f : waterInfo.getFieldFloatValue(prefix + "_" + colorTag) / 255f;
 		}
 	}
@@ -762,19 +758,15 @@ public class Terrain {
 		if (texture.extended) {
 			if (variation <= 15) {
 				return (short) (16 + variation);
-			}
-			else if (variation == 16) {
+			} else if (variation == 16) {
 				return 15;
-			}
-			else {
+			} else {
 				return 0;
 			}
-		}
-		else {
+		} else {
 			if (variation == 0) {
 				return 0;
-			}
-			else {
+			} else {
 				return 15;
 			}
 		}
@@ -790,7 +782,6 @@ public class Terrain {
 
 	public void renderGround(final DynamicShadowManager dynamicShadowManager) {
 		// 渲染地块
-
 		this.webGL.useShaderProgram(this.groundShader);
 
 		final GL30 gl = Gdx.gl30;
@@ -863,7 +854,6 @@ public class Terrain {
 
 //		gl.glActiveTexture(GL30.GL_TEXTURE20, /*pathingMap.getTextureStatic()*/);
 //		gl.glActiveTexture(GL30.GL_TEXTURE21, /*pathingMap.getTextureDynamic()*/);
-
 		gl.glActiveTexture(GL30.GL_TEXTURE20);
 		gl.glBindTexture(GL30.GL_TEXTURE_2D, this.shadowMap);
 
@@ -885,7 +875,6 @@ public class Terrain {
 		}
 
 //		gl.glDisableVertexAttribArray(0);
-
 		gl.glEnable(GL30.GL_BLEND);
 
 	}
@@ -904,12 +893,12 @@ public class Terrain {
 
 		shader.setUniformMatrix("u_mvp", this.camera.viewProjectionMatrix);
 		shader.setUniformi("u_heightMap", 0);
-		sizeHeap[0] = this.columns - 1;
-		sizeHeap[1] = this.rows - 1;
-		shader.setUniform2fv("u_size", sizeHeap, 0, 2);
-		sizeHeap[0] = 1 / (float) this.columns;
-		sizeHeap[1] = 1 / (float) this.rows;
-		shader.setUniform2fv("u_pixel", sizeHeap, 0, 2);
+		SIZE_HEAP[0] = this.columns - 1;
+		SIZE_HEAP[1] = this.rows - 1;
+		shader.setUniform2fv("u_size", SIZE_HEAP, 0, 2);
+		SIZE_HEAP[0] = 1 / (float) this.columns;
+		SIZE_HEAP[1] = 1 / (float) this.rows;
+		shader.setUniform2fv("u_pixel", SIZE_HEAP, 0, 2);
 		shader.setUniform2fv("u_centerOffset", this.centerOffset, 0, 2);
 		shader.setUniformi("u_texture", 1);
 		shader.setUniformi("u_shadowMap", 2);
@@ -1020,11 +1009,11 @@ public class Terrain {
 			final float min = Math.min(Math.min(bottomLeft.getLayerHeight() - 2, bottomRight.getLayerHeight() - 2),
 					Math.min(topLeft.getLayerHeight() - 2, topRight.getLayerHeight() - 2));
 
-			fourComponentHeap[0] = i.x;
-			fourComponentHeap[1] = i.y;
-			fourComponentHeap[2] = min;
-			fourComponentHeap[3] = bottomLeft.getCliffTexture();
-			this.cliffMeshes.get(i.z).renderQueue(fourComponentHeap);
+			FOUR_COMPONENT_HEAP[0] = i.x;
+			FOUR_COMPONENT_HEAP[1] = i.y;
+			FOUR_COMPONENT_HEAP[2] = min;
+			FOUR_COMPONENT_HEAP[3] = bottomLeft.getCliffTexture();
+			this.cliffMeshes.get(i.z).renderQueue(FOUR_COMPONENT_HEAP);
 		}
 
 		this.webGL.useShaderProgram(this.cliffShader);
@@ -1033,8 +1022,8 @@ public class Terrain {
 		gl.glDisable(GL30.GL_BLEND);
 
 		// WC3 模型大了 128 倍
-		tempMatrix.set(this.camera.viewProjectionMatrix);
-		gl.glUniformMatrix4fv(this.cliffShader.getUniformLocation("MVP"), 1, false, tempMatrix.val, 0);
+		TEMP_MATRIX.set(this.camera.viewProjectionMatrix);
+		gl.glUniformMatrix4fv(this.cliffShader.getUniformLocation("MVP"), 1, false, TEMP_MATRIX.val, 0);
 		gl.glUniform1i(this.cliffShader.getUniformLocation("show_lighting"), this.viewer.renderLighting);
 
 		final W3xSceneLightManager lightManager = (W3xSceneLightManager) this.viewer.worldScene.getLightManager();
@@ -1091,7 +1080,7 @@ public class Terrain {
 			gl.glTexImage2D(GL30.GL_TEXTURE_2D, 0, GL30.GL_R8, columns, rows, 0, GL30.GL_RED, GL30.GL_UNSIGNED_BYTE,
 					RenderMathUtils.wrap(this.shadowData));
 		}
-		return new TerrainAnon701(this, shadowList, shadowPositionArray);
+		return new com.etheller.warsmash.viewer5.handlers.w3x.environment.TerrainAnon701(this, shadowList, shadowPositionArray);
 	}
 
 	public void blitShadowData(final int columns, final int rows, final float shadowX, final float shadowY,
@@ -1228,15 +1217,15 @@ public class Terrain {
 //			final int sqY = y - cellY;
 //
 //			if ((sqX + sqY) < 1) {
-//				normalHeap1.set(1, 0, bottomRight - bottomLeft);
-//				normalHeap2.set(0, 1, topLeft - bottomLeft);
+//				NORMAL_HEAP1.set(1, 0, bottomRight - bottomLeft);
+//				NORMAL_HEAP2.set(0, 1, topLeft - bottomLeft);
 //			}
 //			else {
-//				normalHeap1.set(-1, 0, topRight - topLeft);
-//				normalHeap2.set(0, 1, topRight - bottomRight);
+//				NORMAL_HEAP1.set(-1, 0, topRight - topLeft);
+//				NORMAL_HEAP2.set(0, 1, topRight - bottomRight);
 //			}
 //
-//			out.set(normalHeap1.crs(normalHeap2)).nor();
+//			out.set(NORMAL_HEAP1.crs(NORMAL_HEAP2)).nor();
 //		}
 //		else {
 //			out.set(0, 0, 1);
@@ -1244,13 +1233,11 @@ public class Terrain {
 //
 //		return out;
 //	}
-
-	 WaveBuilder waveBuilder;
+	WaveBuilder waveBuilder;
 	public PathingGrid pathingGrid;
-	 Rectangle shaderMapBoundsRectangle;
-	 Rectangle entireMapRectangle;
-	 float[] defaultCameraBounds;
-
+	Rectangle shaderMapBoundsRectangle;
+	Rectangle entireMapRectangle;
+	float[] defaultCameraBounds;
 
 
 	public float getGroundHeight(final float x, final float y) {
@@ -1270,8 +1257,7 @@ public class Terrain {
 
 			if ((sqX + sqY) < 1) {
 				height = bottomLeft + ((bottomRight - bottomLeft) * sqX) + ((topLeft - bottomLeft) * sqY);
-			}
-			else {
+			} else {
 				height = topRight + ((bottomRight - topRight) * (1 - sqY)) + ((topLeft - topRight) * (1 - sqX));
 			}
 
@@ -1331,8 +1317,7 @@ public class Terrain {
 
 			if ((sqX + sqY) < 1) {
 				height = bottomLeft + ((bottomRight - bottomLeft) * sqX) + ((topLeft - bottomLeft) * sqY);
-			}
-			else {
+			} else {
 				height = topRight + ((bottomRight - topRight) * (1 - sqY)) + ((topLeft - topRight) * (1 - sqX));
 			}
 
@@ -1343,13 +1328,12 @@ public class Terrain {
 	}
 
 
-
 	public void loadSplats() throws IOException {
 		for (final Map.Entry<String, Splat> entry : this.splats.entrySet()) {
 			final String path = entry.getKey();
 			final Splat splat = entry.getValue();
 
-			final SplatModel splatModel = new SplatModel(Gdx.gl30,
+			final SplatModel splatModel = new com.etheller.warsmash.viewer5.handlers.w3x.SplatModel(Gdx.gl30,
 					(Texture) this.viewer.load(path, PathSolver.DEFAULT, null), splat.locations, this.centerOffset,
 					splat.unitMapping.isEmpty() ? null : splat.unitMapping, false, false, false, false);
 			splatModel.color[3] = splat.opacity;
@@ -1375,7 +1359,7 @@ public class Terrain {
 			final boolean unshaded, final boolean noDepthTest, final boolean highPriority, final boolean aboveWater) {
 		SplatModel splatModel = this.uberSplatModels.get(path);
 		if (splatModel == null) {
-			splatModel = new SplatModel(Gdx.gl30, (Texture) this.viewer.load(path, PathSolver.DEFAULT, null),
+			splatModel = new com.etheller.warsmash.viewer5.handlers.w3x.SplatModel(Gdx.gl30, (Texture) this.viewer.load(path, PathSolver.DEFAULT, null),
 					new ArrayList<>(), this.centerOffset, new ArrayList<>(), unshaded, noDepthTest, highPriority,
 					aboveWater);
 			addSplatBatchModel(path, splatModel);
@@ -1387,16 +1371,13 @@ public class Terrain {
 			final float y2, final float zDepthUpward, final float opacity, final boolean aboveWater) {
 		SplatModel splatModel = this.uberSplatModels.get(texture);
 		if (splatModel == null) {
-			splatModel = new SplatModel(Gdx.gl30, (Texture) this.viewer.load(texture, PathSolver.DEFAULT, null),
+			splatModel = new com.etheller.warsmash.viewer5.handlers.w3x.SplatModel(Gdx.gl30, (Texture) this.viewer.load(texture, PathSolver.DEFAULT, null),
 					new ArrayList<>(), this.centerOffset, new ArrayList<>(), false, false, false, aboveWater);
 			splatModel.color[3] = opacity;
 			addSplatBatchModel(texture, splatModel);
 		}
 		return splatModel.add(x, y, x2, y2, zDepthUpward, this.centerOffset);
 	}
-
-
-
 
 
 	public boolean inPlayableArea(float x, float y) {
@@ -1443,25 +1424,21 @@ public class Terrain {
 
 										return 'L';
 
-					}
-					else if ((((Number) _sw57).intValue() == 1)) {
+					} else if ((((Number) _sw57).intValue() == 1)) {
 
 										return 'H';
 
-					}
-					else if ((((Number) _sw57).intValue() == 2)) {
+					} else if ((((Number) _sw57).intValue() == 2)) {
 
 										return 'X';
 
-					}
-					else {
+					} else {
 
-										throw new IllegalArgumentException("Invalid ramp");
+										throw new java.lang.IllegalArgumentException("Invalid ramp");
 
 					}
 			}
-		}
-		else {
+		} else {
 			return (char) ('A' + layerHeightOffset);
 		}
 	}

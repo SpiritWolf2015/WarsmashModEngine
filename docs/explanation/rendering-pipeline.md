@@ -41,6 +41,8 @@ BLP 解析使用 [blp-iio-plugin](https://github.com/DrSuperGood/blp-iio-plugin)
 - 单位与特效
 - 寻路网格
 
+地形构建拆分部分（`TerrainTerrainPart1`）的上下文由 `Terrain` 构造期通过 public 字段注入，不再依赖构造函数自赋值，地形着色器与纹理构建流程不变。
+
 README 提到 Light 系统存在内存泄漏，会在较慢的计算机上造成逐渐增加的卡顿——这是已知问题。
 
 ## OpenGL 扩展绑定
