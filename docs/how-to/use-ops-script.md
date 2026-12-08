@@ -1,0 +1,105 @@
+---
+title: 使用一站式运维脚本
+last_updated: 2026-12-08
+status: complete
+---
+
+# 使用一站式运维脚本
+
+**目标**：克隆仓库后，只操作 `tools/warsmash.py` 一个 Python 脚本完成构建、运行、校验、发布与排障。
+
+脚本只用 Python 标准库，Windows 与 Linux/macOS 同一入口；根目录由脚本自身位置锚定，可在任意工作目录执行：
+
+```bash
+python tools/warsmash.py --help          # 全部子命令
+python tools/warsmash.py commands        # 按分组列出子命令
+python tools/warsmash.py help run        # 查看某个子命令的参数
+python tools/warsmash.py version
+```
+
+## 按任务选命令
+
+| 我要…… | 命令 |
+|---|---|
+| 编译全项目 | `build` |
+| 启动游戏 | `run` |
+| 启动 MDX 模型查看器 | `viewer` |
+| 带调试器启动 | `debug` |
+| 运行联机服务器 | `server` |
+| 跑单测 | `test` |
+| 产出 jlink 发布镜像 | `runtime` |
+| 打包 fat jar / 服务器 jar | `dist` / `server-dist` |
+| 构建 Native Image | `native` |
+| 跑仓库门禁 | `check` |
+| 跑 Java 格式门禁 | `java-format` |
+| 跑 OpenSpec 校验 | `openspec` |
+| 一次跑完校验与编译 | `verify` |
+| 清理生成物 | `clean` |
+| 检查本机环境 | `doctor`（或 `env`） |
+| 看本地 git 状态 | `status` |
+| 核对 Gradle 版本 | `gradle-version` |
+
+每个命令都可以加 `--help` 查看自身参数，例如 `python tools/warsmash.py clean --help`。
+
+## 启动游戏
+
+```bash
+python tools/warsmash.py run --window
+python tools/warsmash.py run --window --nolog --loadfile WorldEditTestMap.w3x --ini my.ini
+```
+
+`--window`、`--nolog`、`--loadfile`、`--ini` 会被拼成单个 `-Pargs=` 属性传给 Gradle，再由 `desktop/build.gradle` 还原为 `DesktopLauncher` 参数；参数全集见 [CLI 参数](../reference/cli-arguments.md)。`--ini` 的值应是 `core/assets` 下不含空格的相对路径，路径统一用正斜杠。`viewer` 接受同样的选项。
+
+游戏是前台进程，按 `Ctrl+C` 结束；`debug` 会开启 JDWP 5005 端口。
+
+## 构建与资源限制
+
+构建类命令（`build`、`test`、`runtime`、`dist`、`server-dist`、`native`、`verify`）**默认低影响**，不会占满本机 CPU 与内存：
+
+```bash
+python tools/warsmash.py build                  # 默认低影响
+python tools/warsmash.py build --light         # 与默认等价
+python tools/warsmash.py build --full-speed    # 恢复全速
+python tools/warsmash.py test --full-speed     # 单测同样适用
+```
+
+低影响模式追加的 Gradle 选项、堆内存上限与 `--light` / `--full-speed` 的作用范围见 [构建与测试](../development/build-and-test.md)。`run`、`viewer`、`debug`、`server` 等启动类命令不受影响，不会把游戏进程一起降到低优先级。
+
+首次构建前先跑 `doctor` 确认 JDK 25、Gradle wrapper、`jars/`、资产 ini 是否就绪；它会如实报出 `[DataSources]` 中不存在的路径，但不修改任何配置。`doctor --verbose` 额外报告三类发布产物。
+
+## 先预览再执行
+
+所有会调用外部命令的子命令都支持 `--dry-run`，只打印将执行的操作、不触发环境校验：
+
+```bash
+python tools/warsmash.py build --dry-run
+python tools/warsmash.py run --dry-run --window --ini my.ini
+python tools/warsmash.py clean --dry-run
+```
+
+`clean` 另有分级清理：`--level build`（默认，删各模块 `build/`）、`--level logs`（删 `Logs/`）、`--level all`。删除目标限定在仓库内，不会触碰 `.git/`、`jars/`、`resources/`、`*.ini` 等。
+
+## 提交前的校验链
+
+```bash
+python tools/warsmash.py check          # 转发 python tools/check_all.py
+python tools/warsmash.py java-format    # Java 增量格式门禁
+python tools/warsmash.py openspec       # openspec validate --strict
+python tools/warsmash.py verify         # 校验 + build，任一失败即停
+python tools/warsmash.py status         # 本地只读 git status 与 log
+```
+
+`check` 可加 `--root <路径>`；`java-format` 可加 `--base <基线>`，默认 `origin/main`。`verify` 依次执行 `check`、`openspec` 与 `build`，`verify --skip-build` 只跑前两者、不编译。
+
+## 使用约定
+
+- 运行时输出一律英文，前缀为 `RUN:` / `ERROR:` / `WARN:` / `HINT:` / `DRY-RUN:` / `OK:`。
+- 退出码：`0` 正常（`doctor` 与 `--dry-run` 恒 `0`）、`2` 环境或参数校验失败、`127` 命令缺失，其余透传底层命令退出码。
+- 脚本**不包装任何远端同步命令**，也不提供任意命令透传入口；`status` 只做本地只读 `git status` 与 `git log`。远端同步由程序员手动执行。
+
+## See also
+
+- Tutorial → [快速开始](../getting-started/quickstart.md)
+- How-to → [构建发布版镜像](build-release.md)
+- Reference → [CLI 参数](../reference/cli-arguments.md)
+- Explanation → [架构总览](../explanation/architecture.md)

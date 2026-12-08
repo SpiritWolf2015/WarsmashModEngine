@@ -31,7 +31,7 @@ Windows 根目录的 `welaunch.bat` 等价于：
 gradlew.bat desktop:runGame -Pargs="%*"
 ```
 
-`tools/warsmash.py` 提供相同能力的跨平台封装：
+`tools/warsmash.py` 提供相同能力的跨平台封装（完整用法见 [使用一站式运维脚本](../how-to/use-ops-script.md)）：
 
 ```bash
 python tools/warsmash.py run --window --nolog --loadfile WorldEditTestMap.w3x --ini my.ini

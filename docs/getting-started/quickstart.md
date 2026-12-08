@@ -75,7 +75,7 @@ gradlew.bat desktop:runGame        # Windows
 ./gradlew desktop:runGame -Pargs="-window"
 ```
 
-也可以统一走一站式运维脚本，无需区分操作系统：
+也可以统一走一站式运维脚本，无需区分操作系统（完整用法见 [使用一站式运维脚本](../how-to/use-ops-script.md)）：
 
 ```bash
 python tools/warsmash.py run --window

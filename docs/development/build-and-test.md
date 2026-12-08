@@ -35,7 +35,7 @@ Windows 根目录的 `welaunch.bat` 等价于 `gradlew.bat desktop:runGame -Parg
 
 ## 一站式运维脚本
 
-克隆仓库后，常规操作统一走 `tools/warsmash.py`，无需记忆多套入口：
+克隆仓库后，常规操作统一走 `tools/warsmash.py`，无需记忆多套入口（完整用法见 [使用一站式运维脚本](../how-to/use-ops-script.md)）：
 
 ```bash
 python tools/warsmash.py --help                        # 查看全部子命令
