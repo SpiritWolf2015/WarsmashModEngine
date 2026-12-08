@@ -1,15 +1,8 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.ui.menu;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
-
-import java.awt.Desktop;
 import java.io.File;
 import java.io.IOException;
-import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.zip.CRC32C;
 
 import com.badlogic.gdx.utils.IntIntMap;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -21,9 +14,7 @@ import com.etheller.warsmash.parsers.fdf.frames.EditBoxFrame;
 import com.etheller.warsmash.parsers.fdf.frames.GlueButtonFrame;
 import com.etheller.warsmash.parsers.fdf.frames.GlueTextButtonFrame;
 import com.etheller.warsmash.parsers.fdf.frames.ListBoxFrame;
-import com.etheller.warsmash.parsers.fdf.frames.ListBoxFrameListBoxSelelectionListener;
 import com.etheller.warsmash.parsers.fdf.frames.ScrollBarFrame;
-import com.etheller.warsmash.parsers.fdf.frames.ScrollBarFrameScrollBarChangeListener;
 import com.etheller.warsmash.parsers.fdf.frames.SimpleFrame;
 import com.etheller.warsmash.parsers.fdf.frames.SpriteFrame;
 import com.etheller.warsmash.parsers.fdf.frames.StringFrame;
@@ -47,13 +38,12 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CRacePrefer
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.enumtypes.CPlayerSlotState;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.mapsetup.MapInfoPane;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.mapsetup.MapListContainer;
-import com.etheller.warsmash.viewer5.handlers.w3x.ui.mapsetup.PlayerSlotPaneListener;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.mapsetup.TeamSetupPane;
-
 import net.warsmash.uberserver.ChannelServerMessageType;
-import net.warsmash.uberserver.HostedGameVisibility;
 import net.warsmash.uberserver.LobbyGameSpeed;
 import net.warsmash.uberserver.LobbyPlayerType;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class BattleNetUI {
 	static final Logger LOGGER = LogManager.getLogger(BattleNetUI.class);
@@ -159,48 +149,44 @@ public class BattleNetUI {
 
 	public BattleNetUI(final GameUI rootFrame, final Viewport uiViewport, final Scene uiScene,
 			final DataSource dataSource, final BattleNetUIActionListener actionListener) {
-		this.rootFrame = rootFrame;
-		this.uiViewport = uiViewport;
-		this.uiScene = uiScene;
-		this.dataSource = dataSource;
-		this.actionListener = actionListener;
+		this.rootFrame = rootFrame; this.uiViewport = uiViewport; this.uiScene = uiScene;
+		this.dataSource = dataSource; this.actionListener = actionListener;
 		// 创建战网帧
 		this.battleNetMainFrame = rootFrame.createFrame("BattleNetMainFrame", rootFrame, 0, 0);
-		this.battleNetMainFrame.setVisible(false);
+		if (this.battleNetMainFrame != null) { this.battleNetMainFrame.setVisible(false); }
 		this.battleNetDoors = (SpriteFrame) rootFrame.getFrameByName("BattleNetMainBackground", 0);
-		this.battleNetDoors.setVisible(false);
+		if (this.battleNetDoors != null) { this.battleNetDoors.setVisible(false); }
 		this.battleNetChangePasswordPanel = rootFrame.getFrameByName("ChangePasswordPanel", 0);
-		this.battleNetChangePasswordPanel.setVisible(false);
+		if (this.battleNetChangePasswordPanel != null) { this.battleNetChangePasswordPanel.setVisible(false); }
 		this.battleNetChangeEmailPanel = rootFrame.getFrameByName("ChangeEmailPanel", 0);
-		this.battleNetChangeEmailPanel.setVisible(false);
+		if (this.battleNetChangeEmailPanel != null) { this.battleNetChangeEmailPanel.setVisible(false); }
 		this.battleNetPasswordRecoveryPanel = rootFrame.getFrameByName("PasswordRecoveryPanel", 0);
-		this.battleNetPasswordRecoveryPanel.setVisible(false);
+		if (this.battleNetPasswordRecoveryPanel != null) { this.battleNetPasswordRecoveryPanel.setVisible(false); }
 		this.battleNetEmailBindPanel = rootFrame.getFrameByName("EmailBindPanel", 0);
-		this.battleNetEmailBindPanel.setVisible(false);
+		if (this.battleNetEmailBindPanel != null) { this.battleNetEmailBindPanel.setVisible(false); }
 
 		// *******************************************
 		// *
 		// 服务条款面板
 		// *
 		// ******
-
 		this.battleNetTOSPanel = rootFrame.getFrameByName("TOSPanel", 0);
-		this.battleNetTOSPanel.setVisible(false);
+		if (this.battleNetTOSPanel != null) { this.battleNetTOSPanel.setVisible(false); }
 
 		final UIFrame tosTextArea = rootFrame.getFrameByName("TOSTextArea", 0);
 
 		this.battleNetNewAccountPanel = rootFrame.getFrameByName("NewAccountPanel", 0);
-		this.battleNetNewAccountPanel.setVisible(false);
+		if (this.battleNetNewAccountPanel != null) { this.battleNetNewAccountPanel.setVisible(false); }
 
 		this.naAccountName = (EditBoxFrame) rootFrame.getFrameByName("NAAccountName", 0);
 		this.naPassword = (EditBoxFrame) rootFrame.getFrameByName("NAPassword", 0);
 		this.naRepeatPassword = (EditBoxFrame) rootFrame.getFrameByName("NARepeatPassword", 0);
 
 		this.battleNetCancelBackdrop = rootFrame.getFrameByName("CancelBackdrop", 0);
-		this.battleNetCancelBackdrop.setVisible(false);
+		if (this.battleNetCancelBackdrop != null) { this.battleNetCancelBackdrop.setVisible(false); }
 		this.cancelButton = (GlueButtonFrame) rootFrame.getFrameByName("CancelButton", 0);
 		this.battleNetOKBackdrop = rootFrame.getFrameByName("OKBackdrop", 0);
-		this.battleNetOKBackdrop.setVisible(false);
+		if (this.battleNetOKBackdrop != null) { this.battleNetOKBackdrop.setVisible(false); }
 		this.okButton = (GlueButtonFrame) rootFrame.getFrameByName("OKButton", 0);
 
 		// *******************************************
@@ -208,71 +194,70 @@ public class BattleNetUI {
 		// 主登录面板
 		// *
 		// ******
-
 		this.battleNetLoginPanel = rootFrame.getFrameByName("LoginPanel", 0);
-		this.battleNetLoginPanel.setVisible(false);
+		if (this.battleNetLoginPanel != null) { this.battleNetLoginPanel.setVisible(false); }
 
 		this.accountNameEditBox = (EditBoxFrame) rootFrame.getFrameByName("AccountName", 0);
-		final Runnable logonRunnable = new BattleNetUIAnon919(this, actionListener);
-		this.accountNameEditBox.setOnEnter(logonRunnable);
+		final Runnable logonRunnable = new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon919(this, actionListener);
+		if (this.accountNameEditBox != null) { this.accountNameEditBox.setOnEnter(logonRunnable); }
 		this.passwordEditBox = (EditBoxFrame) rootFrame.getFrameByName("Password", 0);
-		this.passwordEditBox.setOnEnter(logonRunnable);
+		if (this.passwordEditBox != null) { this.passwordEditBox.setOnEnter(logonRunnable); }
 		this.passwordRecoveryButton = (GlueButtonFrame) rootFrame.getFrameByName("PasswordRecoveryButton", 0);
-		this.passwordRecoveryButton.setOnClick(new BattleNetUIAnon918(this, actionListener));
+		if (this.passwordRecoveryButton != null) { this.passwordRecoveryButton.setOnClick(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon918(this, actionListener)); }
 		this.selectedRealmValue = (StringFrame) rootFrame.getFrameByName("SelectedRealmValue", 0);
 		this.changeEmailButton = (GlueButtonFrame) rootFrame.getFrameByName("ChangeEmailButton", 0);
-		this.changeEmailButton.setEnabled(false);
+		if (this.changeEmailButton != null) { this.changeEmailButton.setEnabled(false); }
 		this.changePasswordButton = (GlueButtonFrame) rootFrame.getFrameByName("ChangePasswordButton", 0);
 		this.newAccountButton = (GlueButtonFrame) rootFrame.getFrameByName("NewAccountButton", 0);
-		this.newAccountButton.setOnClick(new BattleNetUIAnon1101(this, actionListener));
+		if (this.newAccountButton != null) { this.newAccountButton.setOnClick(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon1101(this, actionListener)); }
 		this.tosButton = (GlueButtonFrame) rootFrame.getFrameByName("TOSButton", 0);
-		this.tosButton.setOnClick(new BattleNetUIRunnable4(this));
+		if (this.tosButton != null) { this.tosButton.setOnClick(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIRunnable4(this)); }
 
-		this.exitLoginRunnable = new BattleNetUIRunnable3(this);
+		this.exitLoginRunnable = new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIRunnable3(this);
 
 		this.logonButton = (GlueButtonFrame) rootFrame.getFrameByName("LogonButton", 0);
-		this.logonButton.setOnClick(logonRunnable);
+		if (this.logonButton != null) { this.logonButton.setOnClick(logonRunnable); }
 
 		this.battleNetChatPanel = rootFrame.createFrame("BattleNetChatPanel", rootFrame, 0, 0);
-		this.battleNetChatPanel.setVisible(false);
+		if (this.battleNetChatPanel != null) { this.battleNetChatPanel.setVisible(false); }
 
 		// ********************************
 		// 聊天面板
 		// ********************************
 		this.adFrame = (BackdropFrame) rootFrame.getFrameByName("AdFrame", 0);
-		this.adFrame.setVisible(false);
+		if (this.adFrame != null) { this.adFrame.setVisible(false); }
 		this.logoFrame = (BackdropFrame) rootFrame.getFrameByName("LogoFrame", 0);
-		this.logoFrame.setVisible(false);
+		if (this.logoFrame != null) { this.logoFrame.setVisible(false); }
 		this.standardGameButton = (GlueButtonFrame) rootFrame.getFrameByName("StandardGameButton", 0);
-		this.standardGameButton.setEnabled(false);
-		this.battleNetChatTopButtons.add(this.standardGameButton);
+		if (this.standardGameButton != null) { this.standardGameButton.setEnabled(false); }
+		if (this.battleNetChatTopButtons != null) { this.battleNetChatTopButtons.add(this.standardGameButton); }
 		this.quickStandardGameButton = (GlueButtonFrame) rootFrame.getFrameByName("QuickStandardGameButton", 0);
-		this.quickStandardGameButton.setEnabled(false);
-		this.battleNetChatTopButtons.add(this.quickStandardGameButton);
+		if (this.quickStandardGameButton != null) { this.quickStandardGameButton.setEnabled(false); }
+		if (this.battleNetChatTopButtons != null) { this.battleNetChatTopButtons.add(this.quickStandardGameButton); }
 		this.standardTeamGameButton = (GlueButtonFrame) rootFrame.getFrameByName("StandardTeamGameButton", 0);
-		this.standardTeamGameButton.setEnabled(false);
-		this.battleNetChatTopButtons.add(this.standardTeamGameButton);
+		if (this.standardTeamGameButton != null) { this.standardTeamGameButton.setEnabled(false); }
+		if (this.battleNetChatTopButtons != null) { this.battleNetChatTopButtons.add(this.standardTeamGameButton); }
 		this.customGameButton = (GlueButtonFrame) rootFrame.getFrameByName("CustomGameButton", 0);
-		this.customGameButton.setOnClick(new BattleNetUIAnon915(this, actionListener));
-		this.battleNetChatTopButtons.add(this.customGameButton);
+		if (this.customGameButton != null) { this.customGameButton.setOnClick(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon915(this, actionListener)); }
+		if (this.battleNetChatTopButtons != null) { this.battleNetChatTopButtons.add(this.customGameButton); }
 		this.tournamentButton = (GlueButtonFrame) rootFrame.getFrameByName("TournamentButton", 0);
-		this.tournamentButton.setEnabled(false);
-		this.battleNetChatTopButtons.add(this.tournamentButton);
+		if (this.tournamentButton != null) { this.tournamentButton.setEnabled(false); }
+		if (this.battleNetChatTopButtons != null) { this.battleNetChatTopButtons.add(this.tournamentButton); }
 		this.ladderButton = (GlueButtonFrame) rootFrame.getFrameByName("LadderButton", 0);
-		this.ladderButton.setEnabled(false);
-		this.battleNetChatTopButtons.add(this.ladderButton);
+		if (this.ladderButton != null) { this.ladderButton.setEnabled(false); }
+		if (this.battleNetChatTopButtons != null) { this.battleNetChatTopButtons.add(this.ladderButton); }
 		this.profileButton = (GlueButtonFrame) rootFrame.getFrameByName("ProfileButton", 0);
-		this.profileButton.setEnabled(false);
-		this.battleNetChatTopButtons.add(this.profileButton);
+		if (this.profileButton != null) { this.profileButton.setEnabled(false); }
+		if (this.battleNetChatTopButtons != null) { this.battleNetChatTopButtons.add(this.profileButton); }
 		this.chatPanel = rootFrame.getFrameByName("ChatPanel", 0);
-		this.chatPanel.setVisible(false);
+		if (this.chatPanel != null) { this.chatPanel.setVisible(false); }
 		this.chatChannelNameLabel = (StringFrame) rootFrame.getFrameByName("ChatChannelNameLabel", 0);
 		this.chatChannelButton = (GlueTextButtonFrame) rootFrame.getFrameByName("ChatChannelButton", 0);
-		this.chatChannelButton.setOnClick(new BattleNetUIAnon914(this, actionListener));
+		if (this.chatChannelButton != null) { this.chatChannelButton.setOnClick(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon914(this, actionListener)); }
 		this.chatTextArea = (TextAreaFrame) rootFrame.getFrameByName("ChatTextArea", 0);
 		final EditBoxFrame chatEditBox = (EditBoxFrame) rootFrame.getFrameByName("BattleNetChatEditBox", 0);
 		chatEditBox.setFilterAllowAny();
-		chatEditBox.setOnEnter(new BattleNetUIAnon913(this, actionListener, chatEditBox, rootFrame, uiViewport));
+		chatEditBox.setOnEnter(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon913(this, actionListener, chatEditBox, rootFrame, uiViewport));
 		this.chatQuitBattleNetButtonContainer = (SimpleFrame) rootFrame
 				.getFrameByName("ChatQuitBattleNetButtonContainer", 0);
 
@@ -280,29 +265,29 @@ public class BattleNetUI {
 		// 频道面板
 		// ********************************
 		this.channelPanel = rootFrame.getFrameByName("ChannelPanel", 0);
-		this.channelPanel.setVisible(false);
+		if (this.channelPanel != null) { this.channelPanel.setVisible(false); }
 
 		this.channelPanelBackButton = (GlueButtonFrame) rootFrame.getFrameByName("BackButton", 0);
-		this.channelPanelBackButton.setOnClick(new BattleNetUIAnon912(this, actionListener));
+		if (this.channelPanelBackButton != null) { this.channelPanelBackButton.setOnClick(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon912(this, actionListener)); }
 		this.channelNameField = (EditBoxFrame) rootFrame.getFrameByName("ChannelNameField", 0);
 		this.channelPanelJoinChannelButton = (GlueButtonFrame) rootFrame.getFrameByName("JoinChannelButton", 0);
-		final Runnable onJoinChannelClick = new BattleNetUIAnon911(this, actionListener);
-		this.channelNameField.setOnEnter(onJoinChannelClick);
-		this.channelPanelJoinChannelButton.setOnClick(onJoinChannelClick);
+		final Runnable onJoinChannelClick = new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon911(this, actionListener);
+		if (this.channelNameField != null) { this.channelNameField.setOnEnter(onJoinChannelClick); }
+		if (this.channelPanelJoinChannelButton != null) { this.channelPanelJoinChannelButton.setOnClick(onJoinChannelClick); }
 
 		// ********************************
 		// 欢迎面板
 		// ********************************
 		this.welcomePanel = rootFrame.getFrameByName("WelcomePanel", 0);
-		this.welcomePanel.setVisible(false);
+		if (this.welcomePanel != null) { this.welcomePanel.setVisible(false); }
 		this.welcomeNewItemCount = (StringFrame) rootFrame.getFrameByName("WelcomeNewItemCount", 0);
 		rootFrame.setText(this.welcomeNewItemCount, "(0)");
 		this.welcomeNewsBoxContainer = (SimpleFrame) rootFrame.getFrameByName("NewsBoxContainer", 0);
 		this.welcomeMOTDText = (StringFrame) rootFrame.getFrameByName("WelcomeMOTDText", 0);
 		this.welcomeUpcomingTournamentPanel = rootFrame.getFrameByName("UpcomingTournamentPanel", 0);
-		this.welcomeUpcomingTournamentPanel.setVisible(false);
+		if (this.welcomeUpcomingTournamentPanel != null) { this.welcomeUpcomingTournamentPanel.setVisible(false); }
 		this.welcomeEnterChatButton = (GlueButtonFrame) rootFrame.getFrameByName("EnterChatButton", 0);
-		this.welcomeEnterChatButton.setOnClick(new BattleNetUIAnon910(this, actionListener));
+		if (this.welcomeEnterChatButton != null) { this.welcomeEnterChatButton.setOnClick(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon910(this, actionListener)); }
 		this.welcomeQuitBattleNetButtonContainer = (SimpleFrame) rootFrame
 				.getFrameByName("WelcomeQuitBattleNetButtonContainer", 0);
 
@@ -310,7 +295,7 @@ public class BattleNetUI {
 		// 退出按钮
 		// ********************************
 		this.quitBattleNetButton = (GlueButtonFrame) rootFrame.getFrameByName("QuitBattleNetButton", 0);
-		this.quitBattleNetButton.setOnClick(new BattleNetUIAnon909(this, actionListener));
+		if (this.quitBattleNetButton != null) { this.quitBattleNetButton.setOnClick(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon909(this, actionListener)); }
 
 		// *******************************************
 		// *
@@ -327,33 +312,32 @@ public class BattleNetUI {
 		// 战网自定义加入面板
 		// *
 		// ******
-
 		this.battleNetCustomJoinPanel = rootFrame.createFrame("BattleNetCustomJoinPanel", rootFrame, 0, 0);
-		this.battleNetCustomJoinPanel.setVisible(false);
+		if (this.battleNetCustomJoinPanel != null) { this.battleNetCustomJoinPanel.setVisible(false); }
 
 		this.customJoinPanelBackButton = (GlueButtonFrame) rootFrame.getFrameByName("CancelButton", 0);
-		this.customJoinPanelBackButton.setOnClick(new BattleNetUIAnon908(this, actionListener));
+		if (this.customJoinPanelBackButton != null) { this.customJoinPanelBackButton.setOnClick(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon908(this, actionListener)); }
 
 		this.customJoinPanelCreateGameButton = (GlueButtonFrame) rootFrame.getFrameByName("CreateGameButton", 0);
-		this.customJoinPanelCreateGameButton.setOnClick(new BattleNetUIAnon907(this, actionListener));
+		if (this.customJoinPanelCreateGameButton != null) { this.customJoinPanelCreateGameButton.setOnClick(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon907(this, actionListener)); }
 
 		this.customJoinPanelLoadGameButton = (GlueButtonFrame) rootFrame.getFrameByName("LoadGameButton", 0);
-		this.customJoinPanelLoadGameButton.setEnabled(false);
+		if (this.customJoinPanelLoadGameButton != null) { this.customJoinPanelLoadGameButton.setEnabled(false); }
 
 		final SimpleFrame joinGameListContainer = (SimpleFrame) this.rootFrame.getFrameByName("JoinGameListContainer",
 				0);
 		this.joinGameListBox = (ListBoxFrame) this.rootFrame.createFrameByType("LISTBOX", "MapListBox",
 				joinGameListContainer, "WITHCHILDREN", 0);
-		this.joinGameListBox.setSetAllPoints(true);
+		if (this.joinGameListBox != null) { this.joinGameListBox.setSetAllPoints(true); }
 		final StringFrame joinGameListLabel = (StringFrame) this.rootFrame.getFrameByName("JoinGameListLabel", 0);
-		this.joinGameListBox.setFrameFont(joinGameListLabel.getFrameFont());
+		if (this.joinGameListBox != null) { this.joinGameListBox.setFrameFont(joinGameListLabel.getFrameFont()); }
 
 		this.joinGameEditBox = (EditBoxFrame) this.rootFrame.getFrameByName("JoinGameNameEditBox", 0);
 
-		this.joinGameListBox.setSelectionListener(new BattleNetUIAnon202(this, rootFrame, uiViewport));
+		if (this.joinGameListBox != null) { this.joinGameListBox.setSelectionListener(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon202(this, rootFrame, uiViewport)); }
 		joinGameListContainer.add(this.joinGameListBox);
 		this.joinGameButton = (GlueButtonFrame) this.rootFrame.getFrameByName("JoinGameButton", 0);
-		this.joinGameButton.setOnClick(new BattleNetUIAnon906(this, actionListener));
+		if (this.joinGameButton != null) { this.joinGameButton.setOnClick(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon906(this, actionListener)); }
 
 		// *******************************************
 		// *
@@ -361,42 +345,41 @@ public class BattleNetUI {
 		// *
 		// ******
 		this.battleNetCustomCreatePanel = rootFrame.createFrame("BattleNetCustomCreatePanel", rootFrame, 0, 0);
-		this.battleNetCustomCreatePanel.setVisible(false);
+		if (this.battleNetCustomCreatePanel != null) { this.battleNetCustomCreatePanel.setVisible(false); }
 
 		final EditBoxFrame customCreatePanelNameEditBox = (EditBoxFrame) rootFrame
 				.getFrameByName("CreateGameNameEditBox", 0);
 
 		this.customCreatePanelBackButton = (GlueButtonFrame) rootFrame.getFrameByName("CancelButton", 0);
-		this.customCreatePanelBackButton.setOnClick(new BattleNetUIAnon905(this, actionListener));
+		if (this.customCreatePanelBackButton != null) { this.customCreatePanelBackButton.setOnClick(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon905(this, actionListener)); }
 
 		this.customCreatePanelCreateButton = (GlueButtonFrame) rootFrame.getFrameByName("CreateGameButton", 0);
 
 		final StringFrame mapListLabel = (StringFrame) this.rootFrame.getFrameByName("MapListLabel", 0);
-		final MapListContainer mapListContainer = new MapListContainer(this.rootFrame, this.uiViewport,
-				"MapListContainer", dataSource, mapListLabel.getFrameFont());
-		mapListContainer.addSelectionListener(new BattleNetUIAnon702(this, actionListener, dataSource, rootFrame, uiViewport));
+		final MapListContainer mapListContainer = new com.etheller.warsmash.viewer5.handlers.w3x.ui.mapsetup.MapListContainer(this.rootFrame, this.uiViewport
+				, "MapListContainer", dataSource, mapListLabel.getFrameFont());
+		mapListContainer.addSelectionListener(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon702(this, actionListener, dataSource, rootFrame, uiViewport));
 
 		this.createGameSpeedValue = (StringFrame) this.rootFrame.getFrameByName("CreateGameSpeedValue", 0);
 
 		this.createGameSpeedSlider = (ScrollBarFrame) this.rootFrame.getFrameByName("CreateGameSpeedSlider", 0);
-		this.createGameSpeedSlider.setChangeListener(new BattleNetUIAnon201(this));
-		this.createGameSpeedSlider.setValue(rootFrame, uiViewport, LobbyGameSpeed.NORMAL.ordinal());
+		if (this.createGameSpeedSlider != null) { this.createGameSpeedSlider.setChangeListener(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon201(this)); }
+		if (this.createGameSpeedSlider != null) {
+			this.createGameSpeedSlider.setValue(rootFrame, uiViewport, LobbyGameSpeed.NORMAL.ordinal()); }
 
 		this.publicGameRadio = (CheckBoxFrame) this.rootFrame.getFrameByName("PublicGameRadio", 0);
 		this.privateGameRadio = (CheckBoxFrame) this.rootFrame.getFrameByName("PrivateGameRadio", 0);
 
-		this.publicGameRadio.setOnClick(new BattleNetUIRunnable2(this));
-		this.privateGameRadio.setOnClick(new BattleNetUIRunnable1(this));
-		this.publicGameRadio.setChecked(true);
+		if (this.publicGameRadio != null) { this.publicGameRadio.setOnClick(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIRunnable2(this)); }
+		if (this.privateGameRadio != null) { this.privateGameRadio.setOnClick(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIRunnable1(this)); }
+		this.publicGameRadio.setChecked(true); {
 //		this.privateGameRadio.setEnabled(false);
-
-		{
 			final SimpleFrame mapInfoPaneContainer = (SimpleFrame) this.rootFrame.getFrameByName("MapInfoPaneContainer",
 					0);
-			this.customCreateMapInfoPane = new MapInfoPane(this.rootFrame, this.uiViewport, mapInfoPaneContainer);
+			this.customCreateMapInfoPane = new com.etheller.warsmash.viewer5.handlers.w3x.ui.mapsetup.MapInfoPane(this.rootFrame, this.uiViewport, mapInfoPaneContainer);
 		}
 
-		this.customCreatePanelCreateButton.setOnClick(new BattleNetUIAnon904(this, actionListener, customCreatePanelNameEditBox, rootFrame, uiScene, uiViewport));
+		if (this.customCreatePanelCreateButton != null) { this.customCreatePanelCreateButton.setOnClick(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon904(this, actionListener, customCreatePanelNameEditBox, rootFrame, uiScene, uiViewport)); }
 
 		// *******************************************
 		// *
@@ -404,32 +387,30 @@ public class BattleNetUI {
 		// *
 		// ******
 		this.battleNetGameChatroom = rootFrame.createFrame("GameChatroom", rootFrame, 0, 0);
-		this.battleNetGameChatroom.setVisible(false);
+		this.battleNetGameChatroom.setVisible(false); {
 
-		{
 			final SimpleFrame teamSetupContainer = (SimpleFrame) this.rootFrame.getFrameByName("TeamSetupContainer", 0);
-			this.gameChatroomTeamSetupPane = new TeamSetupPane(this.rootFrame, this.uiViewport, teamSetupContainer);
-		}
+			this.gameChatroomTeamSetupPane = new com.etheller.warsmash.viewer5.handlers.w3x.ui.mapsetup.TeamSetupPane(this.rootFrame, this.uiViewport, teamSetupContainer);
+		} {
 
-		{
 			final SimpleFrame mapInfoPaneContainer = (SimpleFrame) this.rootFrame.getFrameByName("MapInfoPaneContainer",
 					0);
-			this.gameChatroomMapInfoPane = new MapInfoPane(this.rootFrame, this.uiViewport, mapInfoPaneContainer);
+			this.gameChatroomMapInfoPane = new com.etheller.warsmash.viewer5.handlers.w3x.ui.mapsetup.MapInfoPane(this.rootFrame, this.uiViewport, mapInfoPaneContainer);
 		}
 
 		this.gameChatroomGameNameValue = (StringFrame) this.rootFrame.getFrameByName("GameNameValue", 0);
 
 		this.gameChatroomStartGameButton = (GlueButtonFrame) rootFrame.getFrameByName("StartGameButton", 0);
 
-		this.gameChatroomStartGameButton.setOnClick(new BattleNetUIAnon903(this, actionListener));
+		if (this.gameChatroomStartGameButton != null) { this.gameChatroomStartGameButton.setOnClick(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon903(this, actionListener)); }
 
 		this.gameChatroomCancelButton = (GlueButtonFrame) rootFrame.getFrameByName("CancelButton", 0);
-		this.gameChatroomCancelButton.setOnClick(new BattleNetUIAnon902(this, actionListener));
+		if (this.gameChatroomCancelButton != null) { this.gameChatroomCancelButton.setOnClick(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon902(this, actionListener)); }
 
 		this.gameChatroomChatTextArea = (TextAreaFrame) rootFrame.getFrameByName("ChatTextArea", 0);
 		this.gameChatroomChatEditBox = (EditBoxFrame) rootFrame.getFrameByName("ChatEditBox", 0);
-		this.gameChatroomChatEditBox.setFilterAllowAny();
-		this.gameChatroomChatEditBox.setOnEnter(new BattleNetUIAnon901(this, actionListener, rootFrame, uiViewport));
+		if (this.gameChatroomChatEditBox != null) { this.gameChatroomChatEditBox.setFilterAllowAny(); }
+		if (this.gameChatroomChatEditBox != null) { this.gameChatroomChatEditBox.setOnEnter(new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon901(this, actionListener, rootFrame, uiViewport)); }
 	}
 
 	public void setTopButtonsVisible(final boolean flag) {
@@ -553,8 +534,7 @@ public class BattleNetUI {
 				this.rootFrame.getTemplates().getDecoratedString("CHATCOLOR_TALK_MESSAGE"), message);
 		if (this.currentChannel == null) {
 			this.gameChatroomChatTextArea.addItem(messageText, this.rootFrame, this.uiViewport);
-		}
-		else {
+		} else {
 			this.chatTextArea.addItem(messageText, this.rootFrame, this.uiViewport);
 		}
 	}
@@ -564,32 +544,28 @@ public class BattleNetUI {
 				this.rootFrame.getTemplates().getDecoratedString("CHATCOLOR_EMOTE_MESSAGE"), userName, message);
 		if (this.currentChannel == null) {
 			this.gameChatroomChatTextArea.addItem(messageText, this.rootFrame, this.uiViewport);
-		}
-		else {
+		} else {
 			this.chatTextArea.addItem(messageText, this.rootFrame, this.uiViewport);
 		}
 	}
 
 	public void channelServerMessage(final String userName, final ChannelServerMessageType messageType) {
-		String msgKey;
-				{
+		String msgKey; {
 			final Object _sw131 = messageType;
 				if ((((Enum<?>) _sw131).name().equals("JOIN_GAME"))) {
-					 {
+					{
 								msgKey = "NETMESSAGE_PLAYERJOINED";
 
 							}
 
-				}
-				else if ((((Enum<?>) _sw131).name().equals("LEAVE_GAME"))) {
-					 {
+				} else if ((((Enum<?>) _sw131).name().equals("LEAVE_GAME"))) {
+					{
 								msgKey = "NETMESSAGE_PLAYERLEFT";
 
 							}
 
-				}
-				else {
-					 {
+				} else {
+					{
 								msgKey = "NETERROR_DEFAULTERROR";
 
 							}
@@ -600,8 +576,7 @@ public class BattleNetUI {
 		final String messageText = String.format(this.rootFrame.getTemplates().getDecoratedString(msgKey), userName);
 		if (this.currentChannel == null) {
 			this.gameChatroomChatTextArea.addItem(messageText, this.rootFrame, this.uiViewport);
-		}
-		else {
+		} else {
 			this.chatTextArea.addItem(messageText, this.rootFrame, this.uiViewport);
 		}
 	}
@@ -638,7 +613,7 @@ public class BattleNetUI {
 			final War3MapW3i mapInfo = map.readMapInformation();
 			final WTS wtsFile = Warcraft3MapObjectData.loadWTS(map);
 			this.rootFrame.setMapStrings(wtsFile);
-			final War3MapConfig war3MapConfig = new War3MapConfig(WarsmashConstants.MAX_PLAYERS);
+			final War3MapConfig war3MapConfig = new com.etheller.warsmash.viewer5.handlers.w3x.simulation.config.War3MapConfig(WarsmashConstants.MAX_PLAYERS);
 			setGameChatroomMap(map, mapInfo, war3MapConfig);
 		}
 		catch (final IOException e) {
@@ -659,8 +634,8 @@ public class BattleNetUI {
 		}
 		Jass2.loadConfig(map, this.uiViewport, this.uiScene, this.rootFrame, war3MapConfig,
 				WarsmashConstants.JASS_FILE_LIST).config();
-		final IntIntMap serverSlotToMapSlot = new IntIntMap(WarsmashConstants.MAX_PLAYERS);
-		final IntIntMap mapSlotToServerSlot = new IntIntMap(WarsmashConstants.MAX_PLAYERS);
+		final IntIntMap serverSlotToMapSlot = new com.badlogic.gdx.utils.IntIntMap(WarsmashConstants.MAX_PLAYERS);
+		final IntIntMap mapSlotToServerSlot = new com.badlogic.gdx.utils.IntIntMap(WarsmashConstants.MAX_PLAYERS);
 		int serverSlot = 0;
 		for (int i = 0; i < WarsmashConstants.MAX_PLAYERS; i++) {
 			final CBasePlayer player = war3MapConfig.getPlayer(i);
@@ -668,8 +643,7 @@ public class BattleNetUI {
 				if (mapInfo.hasFlag(War3MapW3iFlags.FIXED_PLAYER_SETTINGS_FOR_CUSTOM_FORCES)) {
 					player.setSlotState(CPlayerSlotState.PLAYING);
 				}
-			}
-			else if (player.getController() == CMapControl.USER) {
+			} else if (player.getController() == CMapControl.USER) {
 				serverSlotToMapSlot.put(serverSlot, i);
 				mapSlotToServerSlot.put(i, serverSlot);
 				serverSlot++;
@@ -679,7 +653,7 @@ public class BattleNetUI {
 		this.gameChatroomMapSlotToServerSlot = mapSlotToServerSlot;
 		this.gameChatroomMapInfoPane.setMap(this.rootFrame, this.uiViewport, map, mapInfo, war3MapConfig);
 		this.gameChatroomTeamSetupPane.setMap(this.rootFrame, this.uiViewport, war3MapConfig,
-				mapInfo.getPlayers().size(), mapInfo, new BattleNetUIAnon701(this));
+				mapInfo.getPlayers().size(), mapInfo, new com.etheller.warsmash.viewer5.handlers.w3x.ui.menu.BattleNetUIAnon701(this));
 
 	}
 
@@ -688,8 +662,7 @@ public class BattleNetUI {
 			final int mapSlot = this.gameChatroomServerSlotToMapSlot.get(slot, -1);
 			if (mapSlot != -1) {
 				LOGGER.error("mapSlot got mapping " + mapSlot + " for " + slot);
-				final CBasePlayer player = this.gameChatroomMapConfig.getPlayer(mapSlot);
-								{
+				final CBasePlayer player = this.gameChatroomMapConfig.getPlayer(mapSlot); {
 					final Object _sw130 = playerType;
 						if ((((Enum<?>) _sw130).name().equals("OPEN"))) {
 
@@ -698,40 +671,35 @@ public class BattleNetUI {
 												player.setAIDifficulty(null);
 
 
-						}
-						else if ((((Enum<?>) _sw130).name().equals("CLOSED"))) {
+						} else if ((((Enum<?>) _sw130).name().equals("CLOSED"))) {
 
 												player.setController(CMapControl.NONE);
 												player.setSlotState(CPlayerSlotState.PLAYING);
 												player.setAIDifficulty(null);
 
 
-						}
-						else if ((((Enum<?>) _sw130).name().equals("COMPUTER_NEWBIE"))) {
+						} else if ((((Enum<?>) _sw130).name().equals("COMPUTER_NEWBIE"))) {
 
 												player.setController(CMapControl.COMPUTER);
 												player.setSlotState(CPlayerSlotState.PLAYING);
 												player.setAIDifficulty(AIDifficulty.NEWBIE);
 
 
-						}
-						else if ((((Enum<?>) _sw130).name().equals("COMPUTER_NORMAL"))) {
+						} else if ((((Enum<?>) _sw130).name().equals("COMPUTER_NORMAL"))) {
 
 												player.setController(CMapControl.COMPUTER);
 												player.setSlotState(CPlayerSlotState.PLAYING);
 												player.setAIDifficulty(AIDifficulty.NORMAL);
 
 
-						}
-						else if ((((Enum<?>) _sw130).name().equals("COMPUTER_INSANE"))) {
+						} else if ((((Enum<?>) _sw130).name().equals("COMPUTER_INSANE"))) {
 
 												player.setController(CMapControl.COMPUTER);
 												player.setSlotState(CPlayerSlotState.PLAYING);
 												player.setAIDifficulty(AIDifficulty.INSANE);
 
 
-						}
-						else if ((((Enum<?>) _sw130).name().equals("USER"))) {
+						} else if ((((Enum<?>) _sw130).name().equals("USER"))) {
 
 												player.setController(CMapControl.USER);
 												player.setSlotState(CPlayerSlotState.PLAYING);
@@ -742,15 +710,13 @@ public class BattleNetUI {
 				}
 				this.gameChatroomTeamSetupPane.notifyPlayerDataUpdated(mapSlot, this.rootFrame, this.uiViewport,
 						this.gameChatroomMapConfig, this.gameChatroomMapInfo);
+			} else {
+				LOGGER.error("gameLobbySlotSetPlayerType(" + slot + "," + playerType
+					+ ") failed, no such map slot");
 			}
-			else {
-				LOGGER.error(
-						"gameLobbySlotSetPlayerType(" + slot + "," + playerType + ") failed, no such map slot");
-			}
-		}
-		else {
-			LOGGER.error(
-					"gameLobbySlotSetPlayerType(" + slot + "," + playerType + ") failed, no ServerSlotToMapSlot");
+		} else {
+			LOGGER.error("gameLobbySlotSetPlayerType(" + slot + "," + playerType
+				+ ") failed, no ServerSlotToMapSlot");
 		}
 	}
 
@@ -763,12 +729,10 @@ public class BattleNetUI {
 				player.setName(userName);
 				this.gameChatroomTeamSetupPane.notifyPlayerDataUpdated(mapSlot, this.rootFrame, this.uiViewport,
 						this.gameChatroomMapConfig, this.gameChatroomMapInfo);
-			}
-			else {
+			} else {
 				LOGGER.error("gameLobbySlotSetPlayer(" + slot + "," + userName + ") failed, no such map slot");
 			}
-		}
-		else {
+		} else {
 			LOGGER.error("gameLobbySlotSetPlayer(" + slot + "," + userName + ") failed, no ServerSlotToMapSlot");
 		}
 	}
@@ -781,8 +745,7 @@ public class BattleNetUI {
 				final CBasePlayer player = this.gameChatroomMapConfig.getPlayer(mapSlot);
 				if (raceItemIndex == 0) {
 					player.setRacePref(WarsmashConstants.RACE_MANAGER.getRandomRacePreference());
-				}
-				else {
+				} else {
 					final CRace race = WarsmashConstants.RACE_MANAGER.getRace(raceItemIndex);
 					final CRacePreference racePreference = WarsmashConstants.RACE_MANAGER
 							.getRacePreferenceForRace(race);
@@ -790,15 +753,13 @@ public class BattleNetUI {
 				}
 				this.gameChatroomTeamSetupPane.notifyPlayerDataUpdated(mapSlot, this.rootFrame, this.uiViewport,
 						this.gameChatroomMapConfig, this.gameChatroomMapInfo);
+			} else {
+				LOGGER.error("gameLobbySlotSetPlayerRace(" + slot + "," + raceItemIndex
+					+ ") failed, no such map slot");
 			}
-			else {
-				LOGGER.error(
-						"gameLobbySlotSetPlayerRace(" + slot + "," + raceItemIndex + ") failed, no such map slot");
-			}
-		}
-		else {
-			LOGGER.error(
-					"gameLobbySlotSetPlayerRace(" + slot + "," + raceItemIndex + ") failed, no ServerSlotToMapSlot");
+		} else {
+			LOGGER.error("gameLobbySlotSetPlayerRace(" + slot + "," + raceItemIndex
+				+ ") failed, no ServerSlotToMapSlot");
 		}
 	}
 
@@ -808,7 +769,7 @@ public class BattleNetUI {
 					this.customCreateCurrentMapConfig);
 		}
 		catch (final IOException e) {
-			throw new IllegalStateException(e);
+			throw new java.lang.IllegalStateException(e);
 		}
 	}
 

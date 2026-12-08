@@ -54,7 +54,7 @@ status: complete
 
 **已实现（核心）**：单位 / 技能 / 行为 / 寻路 / 投射物 / 迷雾 / 昼夜的 Java 模拟内核、JASS VM 与触发器、20Hz 确定性锁步、虚拟文件系统、MPQ/CASC/SLK/WTS 加载、FDF UI、大厅协议。分别见 [游戏逻辑架构](game-logic-architecture.md)、[帧同步实现](lockstep-simulation.md)、[资源加载管线](asset-pipeline.md)、[网络架构](networking.md)。
 
-**未实现（周边）**：录像、断线重连与追帧、存档、内置战役内容，以及其他被 `ENABLE_NOT_YET_IMPLEMENTED_BUTTONS` 关掉的入口（局域网按钮、选项、制作人员名单等）。
+**未实现（周边）**：录像、断线重连与追帧、存档、内置战役内容，以及其他被 `ENABLE_NOT_YET_IMPLEMENTED_BUTTONS` 关掉的入口（局域网按钮、选项、制作人员名单等）。战网账号面板（改邮箱 / 改密码 / 找回密码 / 邮箱绑定）同样如此：FDF 帧定义未提供对应面板，`BattleNetUI` 构造期跳过这些缺失面板、不实现其业务，菜单构建不再因空面板中断。
 
 这个分布符合"模拟器核心优先"的定位——能把一张地图跑起来并联网对战，但缺少 War3 客户端的完整外围功能。
 
