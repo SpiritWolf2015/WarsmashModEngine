@@ -1,6 +1,6 @@
 ---
 title: 构建与测试
-last_updated: 2026-12-06
+last_updated: 2026-12-08
 status: complete
 ---
 
@@ -32,6 +32,31 @@ Windows 根目录的 `welaunch.bat` 等价于 `gradlew.bat desktop:runGame -Parg
 `desktop:runtime` 及 server 的 application 任务由 `org.beryx.runtime` **2.0.1** 插件提供；1.12.5 在 Gradle 9 / JDK 25 下会在 `desktop:jre` 失败（Groovy 4 移除了 `PluginDefaultGroovyMethods`）。
 
 `desktop:dist` 产出含 assets 的 fat jar `warsmash-dist.jar`，与常规 `desktop-1.0.jar` 分开存放，避免 Gradle 9 的任务输出校验冲突。
+
+## 一站式运维脚本
+
+克隆仓库后，常规操作统一走 `tools/warsmash.py`，无需记忆多套入口：
+
+```bash
+python tools/warsmash.py --help                        # 查看全部子命令
+python tools/warsmash.py doctor                       # 只读环境自检
+python tools/warsmash.py run --window --ini my.ini    # 启动游戏
+python tools/warsmash.py build                        # 全项目编译
+python tools/warsmash.py check                        # 仓库门禁
+python tools/warsmash.py clean --dry-run              # 只列出将删除的目录
+```
+
+子命令分组（完整清单由 `commands` 子命令给出）：
+
+| 分组 | 子命令 |
+|---|---|
+| 构建 | `build`、`test`、`runtime`、`dist`、`server-dist`、`native`、`gradle-version` |
+| 启动 | `run`、`viewer`、`debug`、`server` |
+| 校验 | `check`、`java-format`、`openspec`、`verify` |
+| 清理 | `clean` |
+| 查询 | `doctor`、`env`、`status`、`version`、`commands`、`help` |
+
+脚本只用 Python 标准库且跨平台：Windows 自动选 `gradlew.bat`，Linux/macOS 选 `./gradlew`。`run` 把 `--window`、`--nolog`、`--loadfile`、`--ini` 拼成单个 `-Pargs=` 元素传给 Gradle，口径见 [CLI 参数](../reference/cli-arguments.md)。所有会调用外部命令的子命令都支持 `--dry-run`，只打印命令行、不触发环境校验；`clean` 另有 `--level build|logs|all` 分级清理。脚本不包装任何远端同步命令，`status` 只做本地只读 `git status` 与 `git log`。
 
 ## GraalVM Native Image AOT 产物
 

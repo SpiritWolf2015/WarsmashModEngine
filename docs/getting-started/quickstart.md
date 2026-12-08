@@ -1,6 +1,6 @@
 ---
 title: 快速开始
-last_updated: 2026-12-04
+last_updated: 2026-12-08
 status: complete
 ---
 
@@ -75,9 +75,16 @@ gradlew.bat desktop:runGame        # Windows
 ./gradlew desktop:runGame -Pargs="-window"
 ```
 
+也可以统一走一站式运维脚本，无需区分操作系统：
+
+```bash
+python tools/warsmash.py run --window
+```
+
 ## 5. 验证与下一步
 
 - 出现菜单屏幕 → 启动成功
+- 环境与资产配置自检 → `python tools/warsmash.py doctor`
 - 加载地图测试 → [加载测试地图](run-a-map.md)
 - 黑屏 / 找不到资源 → [排查资产缺失](../how-to/troubleshoot-assets.md)
 

@@ -1,0 +1,693 @@
+#!/usr/bin/env python3
+"""Warsmash Mod Engine 一站式运维脚本（跨平台，纯 Python 标准库）。
+
+克隆仓库后全部常规操作收敛到本脚本：`python tools/warsmash.py --help` 查看清单。
+设计参考外部项目的统一运维入口形态：argparse 子命令分派、外部命令一律列表形式
+调用、危险操作分级并支持 --dry-run、环境显式校验、运行时输出与源码注释分语言。
+
+约定：
+- 运行时输出一律英文；源码注释与 docstring 用简体中文。
+- 不经过 shell 解释命令；调用仓库内 Python 脚本一律用 sys.executable。
+- 不包装任何远端同步命令，也不提供任意命令透传入口。
+- 根目录由 __file__ 锚定，不依赖当前工作目录。
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+VERSION = "1.0.0"
+JDK_MAJOR = 25
+GRADLE_VERSION = "9.3.0"
+MODULES = ("desktop", "core", "server", "shared", "fdfparser", "jassparser")
+ASSETS_DIR = ROOT / "core" / "assets"
+DEFAULT_INI = "warsmash.ini"
+QUADTREE_TEST = "com.etheller.warsmash.util.QuadtreeTest"
+OPENSPEC_HINT = "npm install -g @fission-ai/openspec@2.3.0"
+JDK_HINT = "set JAVA_HOME to a JDK 25 installation"
+ASSET_HINT = "prepare licensed War3 assets and pass --ini <path> (use forward slashes)"
+TOKEN_HINT = "use simple tokens without spaces, quotes or shell metacharacters"
+
+# 启动参数拼成单个 -Pargs= 元素，禁止会被 Windows 批处理二次解析的字符。
+SAFE_TOKEN = re.compile(r"^[A-Za-z0-9._/\-=:]+$")
+JAVA_VERSION = re.compile(r'version\s+"(\d+)')
+RESOURCES = {"../../resources", "..\\..\\resources"}
+VALID_TYPES = {"MPQ", "CASC", "Folder"}
+CLEAN_LOG_TARGETS = ("Logs", "core/assets/Logs")
+ARTIFACT_IMAGE = "desktop/build/image"
+ARTIFACT_JAR = "desktop/build/libs/warsmash-dist.jar"
+ARTIFACT_NATIVE = "desktop/build/native/nativeCompile/warsmash"
+COMMAND_GROUPS = (
+    ("build", ("build", "test", "runtime", "dist", "server-dist", "native", "gradle-version")),
+    ("launch", ("run", "viewer", "debug", "server")),
+    ("checks", ("check", "java-format", "openspec", "verify")),
+    ("cleanup", ("clean",)),
+    ("inspect", ("doctor", "env", "status", "version", "commands", "help")),
+)
+
+
+# ---- 输出与外部命令 ----
+
+def emit(*parts):
+    """输出一行运行时信息，统一走英文前缀。"""
+    try:
+        print(*parts, flush=True)
+    except OSError:
+        # 管道被下游提前关闭时不应让只读命令抛栈退出。
+        pass
+
+
+def run_command(argv, quiet=False):
+    """以列表形式执行外部命令；quiet 用于只读探测，不打印命令行。"""
+    if not quiet:
+        emit("RUN: " + " ".join(str(part) for part in argv))
+    options = {"cwd": str(ROOT)}
+    if quiet:
+        options["capture_output"] = True
+        options["text"] = True
+    try:
+        return subprocess.run(argv, **options)
+    except FileNotFoundError:
+        if not quiet:
+            emit("ERROR: command not found: " + str(argv[0]))
+        return None
+    except OSError as exc:
+        if not quiet:
+            emit("ERROR: cannot execute command: " + str(exc))
+        return None
+
+
+def execute(argv):
+    """执行外部命令并把退出码映射为脚本退出码。"""
+    result = run_command(argv)
+    return 127 if result is None else result.returncode
+
+
+def dry_print(argv):
+    """打印 dry-run 命令行并返回成功码。"""
+    emit("DRY-RUN: " + " ".join(str(part) for part in argv))
+    return 0
+
+
+def cli_path(name, hint):
+    """解析外部 CLI；缺失时给出英文提示并返回 None。"""
+    found = shutil.which(name)
+    if found is None:
+        emit("ERROR: " + name + " not found on PATH")
+        emit("HINT: " + hint)
+    return found
+
+
+def gradle_cmd():
+    """返回 Gradle wrapper 的绝对路径列表；缺失时返回 None。"""
+    name = "gradlew.bat" if os.name == "nt" else "gradlew"
+    path = ROOT / name
+    if not path.is_file():
+        emit("ERROR: Gradle wrapper not found: " + path.as_posix())
+        return None
+    return [str(path)]
+
+
+def gradle_argv(tasks, extra=None):
+    """拼装 Gradle 命令行，首元素恒为 wrapper 绝对路径。"""
+    base = gradle_cmd()
+    if base is None:
+        return None
+    result = list(base)
+    result.extend(tasks)
+    if extra:
+        result.extend(extra)
+    return result
+
+
+def python_argv(rel, extra=None):
+    """用 sys.executable 拼装仓库内 Python 脚本命令行。"""
+    result = [sys.executable, str(ROOT / rel)]
+    if extra:
+        result.extend(extra)
+    return result
+
+
+def gradle_action(args, tasks, extra=None, need_jdk=True):
+    """执行 Gradle 任务，统一处理 dry-run 与环境前置校验。"""
+    argv = gradle_argv(tasks, extra)
+    if argv is None:
+        return 127
+    if args.dry_run:
+        return dry_print(argv)
+    if not require_gradle():
+        return 127
+    if need_jdk:
+        ok, _ = require_jdk()
+        if not ok:
+            return 2
+    return execute(argv)
+
+
+def python_action(args, rel, extra=None):
+    """用 sys.executable 执行仓库内 Python 脚本。"""
+    argv = python_argv(rel, extra)
+    if args.dry_run:
+        return dry_print(argv)
+    return execute(argv)
+
+
+# ---- 环境与启动参数 ----
+
+def java_candidates():
+    """按候选链收集 java 可执行文件的绝对路径。"""
+    name = "java.exe" if os.name == "nt" else "java"
+    out = []
+    for key in ("JAVA_HOME", "GRAALVM_HOME"):
+        home = os.environ.get(key)
+        if home:
+            out.append(str(Path(home) / "bin" / name))
+    found = shutil.which("java")
+    if found:
+        out.append(found)
+    return out
+
+
+def java_major(executable):
+    """运行 java -version 并解析主版本号；失败返回 None。"""
+    argv = [executable, "-version"]
+    result = run_command(argv, quiet=True)
+    if result is None:
+        return None
+    text = (result.stderr or "") + (result.stdout or "")
+    match = JAVA_VERSION.search(text)
+    if match:
+        return int(match.group(1))
+    return None
+
+
+def require_jdk():
+    """校验 JDK 主版本；JAVA_HOME 显式设置时严格校验，不静默回退到 PATH。"""
+    home = os.environ.get("JAVA_HOME")
+    if home:
+        name = "java.exe" if os.name == "nt" else "java"
+        executable = str(Path(home) / "bin" / name)
+        if java_major(executable) == JDK_MAJOR:
+            return True, executable
+        emit("WARN: JAVA_HOME does not point to JDK %d" % JDK_MAJOR)
+        emit("HINT: " + JDK_HINT)
+        return False, ""
+    for executable in java_candidates():
+        if java_major(executable) == JDK_MAJOR:
+            return True, executable
+    emit("WARN: no JDK %d detected" % JDK_MAJOR)
+    emit("HINT: " + JDK_HINT)
+    return False, ""
+
+
+def require_gradle():
+    """校验 wrapper 存在，并报告 distribution 版本口径。"""
+    if gradle_cmd() is None:
+        return False
+    props = ROOT / "gradle" / "wrapper" / "gradle-wrapper.properties"
+    if props.is_file():
+        text = props.read_text(encoding="utf-8", errors="replace")
+        if GRADLE_VERSION not in text:
+            emit("WARN: gradle-wrapper.properties does not reference " + GRADLE_VERSION)
+    return True
+
+
+def args_property(tokens):
+    """把启动参数拼成单个 -Pargs= 属性元素；非法 token 返回 None。"""
+    for token in tokens:
+        if not SAFE_TOKEN.match(token):
+            emit("ERROR: unsafe launch token: " + token)
+            emit("HINT: " + TOKEN_HINT)
+            return None
+    return "-Pargs=" + " ".join(tokens)
+
+
+def launch_tokens(args):
+    """按固定顺序把启动选项转成 token 列表。"""
+    tokens = []
+    if getattr(args, "window", False):
+        tokens.append("-window")
+    if getattr(args, "nolog", False):
+        tokens.append("-nolog")
+    if getattr(args, "loadfile", None):
+        tokens.extend(("-loadfile", args.loadfile))
+    if getattr(args, "ini", None):
+        tokens.extend(("-ini", args.ini))
+    return tokens
+
+
+def launch_extra(tokens):
+    """把 token 列表转成 Gradle 的额外参数列表。"""
+    if not tokens:
+        return []
+    value = args_property(tokens)
+    if value is None:
+        return None
+    return [value]
+
+
+# ---- 清理动作 ----
+
+def clean_targets(level):
+    """按级别收集已存在且位于仓库内的清理目标。"""
+    rels = []
+    if level in ("build", "all"):
+        rels.append("build")
+        rels.extend(module + "/build" for module in MODULES)
+    if level in ("logs", "all"):
+        rels.extend(CLEAN_LOG_TARGETS)
+    out = []
+    for rel in rels:
+        path = ROOT / rel
+        if not path.exists():
+            continue
+        if not path.resolve().is_relative_to(ROOT):
+            emit("WARN: refusing path outside repository: " + rel)
+            continue
+        out.append(path)
+    return out
+
+
+def apply_clean(level, dry_run):
+    """分级清理生成物；dry-run 只列清单，不触发任何环境依赖。"""
+    targets = clean_targets(level)
+    if not targets:
+        emit("OK: nothing to clean")
+        return 0
+    for path in targets:
+        rel = path.relative_to(ROOT).as_posix()
+        if dry_run:
+            emit("DRY-RUN: would remove " + rel)
+            continue
+        if path.is_dir():
+            shutil.rmtree(path, ignore_errors=True)
+        else:
+            path.unlink(missing_ok=True)
+        emit("removed " + rel)
+    return 0
+
+
+# ---- 只读环境自检 ----
+
+def ini_fields(path):
+    """按仓库口径解析 ini 字段，跳过注释与段标题。"""
+    out = {}
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = line.strip()
+        if not line or line.startswith(("//", ";", "[")):
+            continue
+        if "=" in line:
+            key, value = line.split("=", 1)
+            out[key.strip()] = value.strip().strip('"')
+    return out
+
+
+def report_jdk():
+    """报告 JDK 25 探测结果。"""
+    ok, _ = require_jdk()
+    if ok:
+        emit("OK: JDK %d detected" % JDK_MAJOR)
+    return ok
+
+
+def report_wrapper():
+    """报告 Gradle wrapper 与 distribution 版本口径。"""
+    name = "gradlew.bat" if os.name == "nt" else "gradlew"
+    path = ROOT / name
+    if not path.is_file():
+        emit("WARN: Gradle wrapper missing: " + name)
+        return
+    if os.name != "nt" and not os.access(path, os.X_OK):
+        emit("WARN: Gradle wrapper is not executable")
+    emit("OK: Gradle wrapper found: " + name)
+    props = ROOT / "gradle" / "wrapper" / "gradle-wrapper.properties"
+    if props.is_file() and GRADLE_VERSION in props.read_text(encoding="utf-8", errors="replace"):
+        emit("OK: wrapper distribution is " + GRADLE_VERSION)
+    else:
+        emit("WARN: wrapper distribution does not reference " + GRADLE_VERSION)
+        emit("HINT: run python tools/warsmash.py gradle-version")
+
+
+def report_jars():
+    """报告本地 jar 依赖。"""
+    jars = ROOT / "jars"
+    count = len(list(jars.glob("*.jar"))) if jars.is_dir() else 0
+    if count:
+        emit("OK: %d local jars found" % count)
+    else:
+        emit("WARN: no local jars found in jars/")
+        emit("HINT: local jars/ directory is required by core")
+
+
+def report_assets(ini_rel):
+    """报告 assets 工作目录与 [DataSources] 配置，不假设任何本机资产位置。"""
+    if not ASSETS_DIR.is_dir():
+        emit("WARN: core/assets is missing")
+        return
+    emit("OK: core/assets found")
+    if (ROOT / "resources").is_dir():
+        emit("OK: repository resources folder found")
+    else:
+        emit("WARN: repository resources folder is missing")
+        emit("HINT: prepare the repository resources folder")
+    ini = ASSETS_DIR / ini_rel
+    if not ini.is_file():
+        emit("WARN: ini not found: " + ini_rel)
+        return
+    emit("OK: ini found: " + ini_rel)
+    fields = ini_fields(ini)
+    count = fields.get("Count")
+    if count is None or not count.isdigit():
+        emit("WARN: ini has no valid Count")
+        return
+    if not RESOURCES.intersection(fields.values()):
+        emit("WARN: ini does not include the repository resources folder")
+        emit("HINT: every [DataSources] config must include the repository resources folder")
+    for index in range(int(count)):
+        key = "%02d" % index if index < 10 else str(index)
+        kind = fields.get("Type" + key)
+        path = fields.get("Path" + key)
+        if kind is None or path is None:
+            emit("WARN: ini missing Type%s / Path%s" % (key, key))
+            continue
+        if kind not in VALID_TYPES:
+            emit("WARN: ini Type%s has invalid type %s" % (key, kind))
+        if "\\" in path:
+            emit("WARN: ini Path%s must use forward slashes" % key)
+        resolved = Path(path) if Path(path).is_absolute() else ASSETS_DIR / path
+        if not resolved.exists():
+            emit("WARN: data source Path%s not present: %s" % (key, path))
+            emit("HINT: " + ASSET_HINT)
+
+
+def report_emulator(ini_rel):
+    """报告 Emulator 版本口径，不修改配置。"""
+    ini = ASSETS_DIR / ini_rel
+    if not ini.is_file():
+        return
+    players = ini_fields(ini).get("MaxPlayers")
+    if players:
+        emit("OK: MaxPlayers=" + players)
+    emit("HINT: 1.22-1.28 uses MaxPlayers=16, 1.29+ uses 28")
+
+
+def report_tools():
+    """报告 OpenSpec CLI、git 与 native 工具链。"""
+    if shutil.which("openspec"):
+        emit("OK: openspec CLI found")
+    else:
+        emit("WARN: openspec CLI not found in PATH")
+        emit("HINT: " + OPENSPEC_HINT)
+    if shutil.which("git"):
+        emit("OK: git found")
+    else:
+        emit("WARN: git not found in PATH")
+    if shutil.which("native-image"):
+        emit("OK: native-image found")
+    else:
+        emit("WARN: native-image not found in PATH")
+        emit("HINT: nativeCompile needs GraalVM 25.x and a matching C toolchain")
+    if os.name == "nt" and not shutil.which("cl"):
+        emit("WARN: cl not found in PATH")
+        emit("HINT: nativeCompile on Windows needs VS 2022 17.6+ x64 build tools")
+
+
+def report_artifacts():
+    """报告三类发布产物是否存在。"""
+    native = ARTIFACT_NATIVE + ".exe" if os.name == "nt" else ARTIFACT_NATIVE
+    for rel in (ARTIFACT_IMAGE, ARTIFACT_JAR, native):
+        if (ROOT / rel).exists():
+            emit("OK: artifact present: " + rel)
+        else:
+            emit("WARN: artifact absent: " + rel)
+
+
+def doctor(verbose, ini_rel):
+    """只读环境自检，缺项只给出警告与提示，恒返回 0。"""
+    emit("Warsmash environment report")
+    report_jdk()
+    report_wrapper()
+    report_jars()
+    report_assets(ini_rel)
+    report_emulator(ini_rel)
+    report_tools()
+    if verbose:
+        report_artifacts()
+    emit("HINT: doctor is read-only and always exits 0")
+    return 0
+
+
+# ---- 子命令 ----
+
+def cmd_build(args):
+    """全项目编译并运行已配置的测试。"""
+    return gradle_action(args, ["build"])
+
+
+def cmd_run(args):
+    """启动游戏，可透传窗口、日志、地图与 ini 参数。"""
+    extra = launch_extra(launch_tokens(args))
+    if extra is None:
+        return 2
+    return gradle_action(args, ["desktop:runGame"], extra)
+
+
+def cmd_viewer(args):
+    """启动 MDX 模型查看器。"""
+    extra = launch_extra(launch_tokens(args))
+    if extra is None:
+        return 2
+    return gradle_action(args, ["desktop:runViewer"], extra)
+
+
+def cmd_debug(args):
+    """带调试器启动游戏。"""
+    return gradle_action(args, ["desktop:debug"])
+
+
+def cmd_server(args):
+    """运行 WarsmashServer。"""
+    tokens = getattr(args, "arg", None) or []
+    extra = launch_extra(tokens)
+    if extra is None:
+        return 2
+    return gradle_action(args, ["server:run"], extra)
+
+
+def cmd_runtime(args):
+    """构建 jlink 发布镜像。"""
+    return gradle_action(args, ["desktop:runtime"])
+
+
+def cmd_dist(args):
+    """打包桌面版 fat jar。"""
+    return gradle_action(args, ["desktop:dist"])
+
+
+def cmd_server_dist(args):
+    """打包服务器 jar。"""
+    return gradle_action(args, ["server:dist"])
+
+
+def cmd_native(args):
+    """构建 GraalVM Native Image 单可执行文件。"""
+    emit("HINT: nativeCompile needs GraalVM 25.x and a matching C toolchain")
+    return gradle_action(args, ["nativeCompile"])
+
+
+def cmd_test(args):
+    """运行单测；--core 时启用历史遗留的 QuadtreeTest。"""
+    if args.core:
+        core_build = ROOT / "core" / "build.gradle"
+        text = core_build.read_text(encoding="utf-8", errors="replace") if core_build.is_file() else ""
+        if "sourceSets.test.java.srcDirs" not in text:
+            emit("ERROR: core/build.gradle does not enable sourceSets.test")
+            emit("HINT: add sourceSets.test.java.srcDirs and JUnit test dependencies first")
+            return 2
+        return gradle_action(args, ["core:test", "--tests", QUADTREE_TEST])
+    return gradle_action(args, [":shared:test", ":server:test"])
+
+
+def cmd_check(args):
+    """转发仓库统一门禁入口。"""
+    root = getattr(args, "root", None)
+    extra = ["--root", root] if root else None
+    return python_action(args, "tools/check_all.py", extra)
+
+
+def cmd_java_format(args):
+    """运行 Java 源码增量格式门禁。"""
+    base = args.base or os.environ.get("CHECK_JAVA_FORMAT_BASE") or "origin/main"
+    return python_action(args, "tools/checks/check_java_format.py", ["--base", base])
+
+
+def cmd_openspec(args):
+    """运行 OpenSpec 严格校验。"""
+    if args.dry_run:
+        emit("DRY-RUN: openspec validate --all --strict --no-interactive")
+        return 0
+    exe = cli_path("openspec", OPENSPEC_HINT)
+    if exe is None:
+        return 127
+    argv = [exe, "validate", "--all", "--strict", "--no-interactive"]
+    return execute(argv)
+
+
+def cmd_verify(args):
+    """依次执行 check、openspec 与 build，任一非零立即停止。"""
+    steps = [cmd_check, cmd_openspec]
+    if not args.skip_build:
+        steps.append(cmd_build)
+    for step in steps:
+        code = step(args)
+        if code != 0:
+            return code
+    return 0
+
+
+def cmd_clean(args):
+    """清理构建产物与日志。"""
+    return apply_clean(args.level, args.dry_run)
+
+
+def cmd_doctor(args):
+    """只读环境自检。"""
+    return doctor(args.verbose, args.ini or DEFAULT_INI)
+
+
+def cmd_status(args):
+    """显示本地只读 git 状态与最近提交。"""
+    if args.dry_run:
+        emit("DRY-RUN: git status --short --branch")
+        emit("DRY-RUN: git log --oneline -5")
+        return 0
+    exe = cli_path("git", "git is required for the status command")
+    if exe is None:
+        return 127
+    status_argv = [exe, "status", "--short", "--branch"]
+    code = execute(status_argv)
+    if code != 0:
+        return code
+    log_argv = [exe, "log", "--oneline", "-5"]
+    return execute(log_argv)
+
+
+def cmd_gradle_version(args):
+    """核对 Gradle 版本与 Launcher JVM。"""
+    return gradle_action(args, ["--version"])
+
+
+def cmd_version(args):
+    """打印脚本版本。"""
+    emit("warsmash ops " + VERSION)
+    return 0
+
+
+def cmd_commands(args):
+    """按分组列出全部子命令名。"""
+    for group, names in COMMAND_GROUPS:
+        emit(group + ": " + ", ".join(names))
+    return 0
+
+
+def cmd_help(args):
+    """打印整体帮助或指定子命令的帮助。"""
+    parser = build_parser()
+    if not args.topic:
+        parser.print_help()
+        return 0
+    for action in parser._actions:
+        if isinstance(action, argparse._SubParsersAction) and args.topic in action.choices:
+            action.choices[args.topic].print_help()
+            return 0
+    emit("ERROR: unknown command: " + args.topic)
+    return 2
+
+
+# ---- 解析器与入口 ----
+
+def make_parser(sub, common, name, func, text):
+    """创建一个子解析器并绑定处理函数。"""
+    child = sub.add_parser(name, parents=[common], help=text, description=text)
+    child.set_defaults(func=func)
+    return child
+
+
+def build_parser():
+    """构建命令行解析器，子命令用 set_defaults(func=...) 分派。"""
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--dry-run", action="store_true",
+                        help="print actions without executing them")
+    parser = argparse.ArgumentParser(
+        prog="warsmash.py",
+        description="Warsmash Mod Engine unified dev/ops entry (cross-platform Python).",
+    )
+    parser.add_argument("--dry-run", action="store_true", dest="global_dry_run",
+                        help="print actions without executing them")
+    sub = parser.add_subparsers(dest="command")
+
+    make_parser(sub, common, "build", cmd_build, "build the whole project")
+    child = make_parser(sub, common, "run", cmd_run, "launch the game")
+    child.add_argument("--window", action="store_true", help="start in windowed mode")
+    child.add_argument("--nolog", action="store_true", help="keep stdout on the console")
+    child.add_argument("--loadfile", default=None, help="map or toc file to load at startup")
+    child.add_argument("--ini", default=None, help="ini file under core/assets")
+    child = make_parser(sub, common, "viewer", cmd_viewer, "launch the MDX model viewer")
+    child.add_argument("--window", action="store_true", help="start in windowed mode")
+    child.add_argument("--nolog", action="store_true", help="keep stdout on the console")
+    child.add_argument("--loadfile", default=None, help="file to load at startup")
+    child.add_argument("--ini", default=None, help="ini file under core/assets")
+    make_parser(sub, common, "debug", cmd_debug, "launch the game with a debugger")
+    child = make_parser(sub, common, "server", cmd_server, "run WarsmashServer")
+    child.add_argument("--arg", action="append", default=None,
+                       help="extra launch token, repeatable")
+    make_parser(sub, common, "runtime", cmd_runtime, "build the jlink release image")
+    make_parser(sub, common, "dist", cmd_dist, "build the desktop fat jar")
+    make_parser(sub, common, "server-dist", cmd_server_dist, "build the server jar")
+    make_parser(sub, common, "native", cmd_native, "build the GraalVM native image")
+    child = make_parser(sub, common, "test", cmd_test, "run the configured unit tests")
+    child.add_argument("--core", action="store_true", help="run the legacy QuadtreeTest instead")
+    child = make_parser(sub, common, "check", cmd_check, "run the repository check suite")
+    child.add_argument("--root", default=None, help="repository root to inspect")
+    child = make_parser(sub, common, "java-format", cmd_java_format, "run the Java format gate")
+    child.add_argument("--base", default=None, help="diff base for the incremental ratchet")
+    make_parser(sub, common, "openspec", cmd_openspec, "run the OpenSpec strict validation")
+    child = make_parser(sub, common, "verify", cmd_verify, "run check, openspec and build in order")
+    child.add_argument("--skip-build", action="store_true", help="only run the two validation steps")
+    child = make_parser(sub, common, "clean", cmd_clean, "remove generated artifacts")
+    child.add_argument("--level", choices=("build", "logs", "all"), default="build",
+                       help="cleanup scope, defaults to build")
+    child = make_parser(sub, common, "doctor", cmd_doctor, "report the local environment")
+    child.add_argument("--verbose", action="store_true", help="also report release artifacts")
+    child.add_argument("--ini", default=None, help="ini file name under core/assets")
+    child = make_parser(sub, common, "env", cmd_doctor, "alias of doctor")
+    child.add_argument("--verbose", action="store_true", help="also report release artifacts")
+    child.add_argument("--ini", default=None, help="ini file name under core/assets")
+    make_parser(sub, common, "status", cmd_status, "show local git status and recent commits")
+    make_parser(sub, common, "gradle-version", cmd_gradle_version, "print the Gradle version")
+    make_parser(sub, common, "version", cmd_version, "print the script version")
+    make_parser(sub, common, "commands", cmd_commands, "list all subcommands")
+    child = make_parser(sub, common, "help", cmd_help, "print help for a command")
+    child.add_argument("topic", nargs="?", default=None, help="command to describe")
+    return parser
+
+
+def main(argv=None):
+    """解析参数并分派到子命令处理函数。"""
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    args.dry_run = bool(getattr(args, "dry_run", False)) or bool(getattr(args, "global_dry_run", False))
+    if args.command is None:
+        parser.print_help()
+        return 0
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
