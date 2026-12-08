@@ -30,10 +30,16 @@ status: complete
 ## 依赖
 
 - `shared` 依赖 log4j2、Netty（`netty-codec-base` / `netty-transport`）与 `protobuf-java`，并生成 Protobuf 源码
-- `server` 依赖 `shared`，并引入 XStream 与 commons-codec
+- `server` 依赖 `shared`，并引入 Gson（`jars/gson-2.10.jar`）与 commons-codec
 - `core` 依赖 `shared`
 
 模块依赖全景见 [模块职责](../reference/modules.md)。
+
+## 用户存档格式与迁移
+
+`InRAMUserManager` 把用户列表持久化到工作目录的 `users.db`，现为 Gson 的 JSON 数组（`UserImpl[]`），`transient` 的变更监听器不入库。这是为了消除 XStream 的运行时反射遍历字段与动态代理，避免封闭世界 AOT 构建期的 `CannotResolveClassException` 类风险。
+
+旧版 `users.db` 是 XStream XML（以 `<list>` 开头）。服务器启动时若检测到该格式会抛出英文诊断并拒绝启动，不会静默丢弃用户数据：要么删除旧文件让用户重新注册，要么先用旧版服务器（或 XStream）读出用户列表，再按 `UserImpl` / `UserStats` / `UserRanking` 的字段名转成 JSON 数组写回 `users.db`。转换后首次 `notifyUsersUpdated()` 会用 Gson 覆盖写回，格式即固定为 JSON。
 
 ## See also
 

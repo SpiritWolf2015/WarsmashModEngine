@@ -130,8 +130,21 @@ graalvmNative {
                 '-H:IncludeResources=resources/Icon.*\\.png',
                 '-H:IncludeResources=log4j2.*\\.xml',
                 '-H:IncludeResources=.*\\.(so|dll|dylib)',
-                '--initialize-at-run-time=com.etheller.warsmash.util.WarsmashConstants'
+                '--initialize-at-run-time=com.etheller.warsmash.util.WarsmashConstants,com.etheller.warsmash.datasources.CascDataSource,com.etheller.warsmash.datasources.MpqDataSource'
             )
         }
     }
+}
+
+// 原生库随可执行文件分发，并由 DesktopLauncher 在 LwjglApplication 初始化前设置 org.lwjgl.librarypath
+task copyNativeLibraries(type: Copy) {
+    from { configurations.runtimeClasspath.findAll { it.name.contains('natives-desktop') }.collect { zipTree(it) } }
+    include '**/*.dll', '**/*.so', '**/*.dylib'
+    eachFile { it.path = it.name }
+    includeEmptyDirs = false
+    into file('build/native/nativeCompile')
+}
+
+tasks.named('nativeCompile') {
+    finalizedBy copyNativeLibraries
 }

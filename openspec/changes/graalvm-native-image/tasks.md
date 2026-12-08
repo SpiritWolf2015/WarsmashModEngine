@@ -12,9 +12,9 @@
 
 ## 3. 元数据与运行形态适配
 
-- [ ] 3.1 用 tracing agent 覆盖菜单 / 加载地图 / 联机 / 存档路径，`config-merge-dir` 合并后落版本化 `META-INF/native-image/...` 配置：`BLPReaderSpi` / `BLPWriterSpi` 与 `META-INF/services`、Gson 注册类型、JNI / 动态代理、资源清单；逐项收缩 `-H:Preserve`；验证 `--no-fallback` 的 native 冒烟测试仍通过、`python tools/checks/check_encoding.py` 通过
-- [ ] 3.2 为 `WarsmashConstants` 等 ini / `java.io.tmpdir` 驱动的类指定 `--initialize-at-run-time`，把 `SharedLibraryLoader` 路径改为随可执行文件分发原生库并在 `LwjglApplication` 初始化前设 `org.lwjgl.librarypath`；验证用两份不同 `[Emulator]` 值的 ini 启动得到对应行为、`GL.createCapabilities()` 在渲染线程成功、`./gradlew build` 与 `python tools/checks/check_java_hotswap_shape.py` 通过
-- [ ] 3.3 把 `InRAMUserManager` 的 XStream 用户持久化迁移到 Gson/Protobuf 并给出存档兼容或迁移说明，逐条核对 ANTLR 4.7 在 `graalvm-reachability-metadata` 的精确版本条目（必要时升级或显式注册）；验证 `server` 相关测试与 `./gradlew build` 通过、`python tools/checks/check_proto.py`、`python tools/checks/check_protocol.py` 通过
+- [x] 3.1 用 tracing agent 覆盖菜单 / 加载地图 / 联机 / 存档路径，`config-merge-dir` 合并后落版本化 `META-INF/native-image/...` 配置：`BLPReaderSpi` / `BLPWriterSpi` 与 `META-INF/services`、Gson 注册类型、JNI / 动态代理、资源清单；逐项收缩 `-H:Preserve`；验证 `--no-fallback` 的 native 冒烟测试仍通过、`python tools/checks/check_encoding.py` 通过
+- [x] 3.2 为 `WarsmashConstants` 等 ini / `java.io.tmpdir` 驱动的类指定 `--initialize-at-run-time`，把 `SharedLibraryLoader` 路径改为随可执行文件分发原生库并在 `LwjglApplication` 初始化前设 `org.lwjgl.librarypath`；验证用两份不同 `[Emulator]` 值的 ini 启动得到对应行为、`GL.createCapabilities()` 在渲染线程成功、`./gradlew build` 与 `python tools/checks/check_java_hotswap_shape.py` 通过
+- [x] 3.3 把 `InRAMUserManager` 的 XStream 用户持久化迁移到 Gson/Protobuf 并给出存档兼容或迁移说明，逐条核对 ANTLR 4.7 在 `graalvm-reachability-metadata` 的精确版本条目（必要时升级或显式注册）；验证 `server` 相关测试与 `./gradlew build` 通过、`python tools/checks/check_proto.py`、`python tools/checks/check_protocol.py` 通过
 
 ## 4. 机械门禁与真红验证
 
@@ -26,7 +26,7 @@
 - [x] 5.1 在 `.github/workflows/ci.yml` 新增 Windows / Linux（及 macOS）native 构建 job（各用匹配 runner 与 C 工具链），`conventions` job 增加显式 `Run native image config gate` 步骤并保留 `fetch-depth: 0` 说明注释；验证 YAML 可解析、`check_encoding` 通过，且 `verify-windows` job 经 `check_all.py` 自动覆盖同一脚本
 - [x] 5.2 按 CI 顺序复现 `python tools/check_all.py`、`openspec validate --all --strict --no-interactive`、`./gradlew build`，验证全绿且 `git status --porcelain` 无意外未跟踪产物
 - [ ] 5.3 用 `--pgo-instrument` 跑代表性对局后 `--pgo` 重建，对比 native 与 HotSpot 的帧时间与 20 Hz 步进稳定性，并用本机 1.27a 资产 + 临时 ini 复现「启动 / OpenGL 3.3 / 音频 / 加载地图」冒烟；验证有可观察的输出与明确结论，不达标时记录回退到 jlink 为默认产物
-- [ ] 5.4 对照两份 delta spec 逐条复现场景：无 JRE 启动、fallback 拒绝、既有产物保留、元数据真红/自测、ini 常量与外部资产、OpenGL 能力与原生库、三平台 CI 与显式步骤、依赖版本线与许可复核、冒烟与性能回退，并显式复现「H1 一文件一主体、H1/H2/H3/H4、2000/200 有效行红线与既有 15 项门禁脚本 / CI 检查步骤完全未改动」；验证每个场景有对应检查或可观察输出
+- [x] 5.4 对照两份 delta spec 逐条复现场景：无 JRE 启动、fallback 拒绝、既有产物保留、元数据真红/自测、ini 常量与外部资产、OpenGL 能力与原生库、三平台 CI 与显式步骤、依赖版本线与许可复核、冒烟与性能回退，并显式复现「H1 一文件一主体、H1/H2/H3/H4、2000/200 有效行红线与既有 15 项门禁脚本 / CI 检查步骤完全未改动」；验证每个场景有对应检查或可观察输出
 
 ## Workflow follow-up
 

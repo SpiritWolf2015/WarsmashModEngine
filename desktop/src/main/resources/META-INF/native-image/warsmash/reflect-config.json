@@ -40,5 +40,42 @@
   {
     "name": "com.badlogic.gdx.graphics.g2d.GlyphLayout$GlyphRun",
     "allDeclaredConstructors": true
+  },
+  {
+    "name": "com.etheller.warsmash.audio.WavSound",
+    "allPublicConstructors": true
+  },
+  {
+    "name": "com.etheller.warsmash.audio.OggSound",
+    "allPublicConstructors": true
+  },
+  {
+    "name": "com.etheller.warsmash.audio.Mp3Sound",
+    "allPublicConstructors": true
+  },
+  {
+    "name": "com.etheller.warsmash.audio.FlacSound",
+    "allPublicConstructors": true
+  },
+  {
+    "name": "com.etheller.warsmash.audio.WavMusic",
+    "allPublicConstructors": true
+  },
+  {
+    "name": "com.etheller.warsmash.audio.OggMusic",
+    "allPublicConstructors": true
+  },
+  {
+    "name": "com.etheller.warsmash.audio.Mp3Music",
+    "allPublicConstructors": true
+  },
+  {
+    "name": "com.etheller.warsmash.audio.FlacMusic",
+    "allPublicConstructors": true
+  },
+  {
+    "name": "com.badlogic.gdx.graphics.g2d.GlyphLayout",
+    "allDeclaredConstructors": true,
+    "allPublicConstructors": true
   }
 ]

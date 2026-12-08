@@ -21,5 +21,11 @@
 3. 用封闭世界冒烟验证（`--no-fallback` 在 GraalVM 25 已废弃无效果，仅作冻结参数保留），逐项收缩 `-H:Preserve`，删除冗余条目
 4. 新增字段 / 类型可能需同步元数据；`tools/checks/check_native_image_config.py` 校验清单完整性
 
-Gson 的 `RuntimeTypeAdapterFactory.registerSubtype` 用 `.class` 字面量注册，静态分析可达；
-业务类型由 tracing agent 补齐，不在此手写枚举。
+  Gson 的 `RuntimeTypeAdapterFactory.registerSubtype` 用 `.class` 字面量注册，静态分析可达；
+  业务类型由 tracing agent 补齐，不在此手写枚举。
+
+## 依赖元数据核对
+
+`org.antlr:antlr4:4.7` 在 `reachabilityMetadataVersion` 1.0.24 仓库的 `org.antlr` 条目中无精确版本（仅有 `antlr/3.5.2`、`antlr-runtime/3.5.2`、`antlr4-runtime/4.10`、`ST4/4.0.8`）；该依赖只用于 Gradle 构建期生成 `fdfparser` / `jassparser` 的静态 Java 源码，运行时不经 ANTLR 运行时反射，因此无需升级或显式注册。
+
+`jni-config.json` 的 `com.sun.imageio.plugins.jpeg.JPEGImageReader` 条目覆盖 `initReaderIDs` 的 `GetMethodID` 回调；AWT 图像类（`java.awt.image.*` / `sun.awt.image.*` 与 `JPEGQTable` / `JPEGHuffmanTable`）以 `allDeclaredMethods` / `allDeclaredFields` 覆盖 `awt.dll` 的 `initIDs` 与 `ImagingLib` 的 JNI `GetFieldID` / `GetMethodID` 链，`reachability-metadata.json` 同时以 `jniAccessible` 精确登记 `Raster` / `SampleModel` 等字段。`server` 的 `InRAMUserManager` 已从 XStream 迁到 Gson，不再有运行期反射遍历字段的元数据需求。

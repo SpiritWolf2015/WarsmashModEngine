@@ -24,7 +24,6 @@ allprojects {
         appName = "warsmash"
         gdxVersion = '1.12.1'
         antlrVersion = '4.7'
-        xstreamVersion = '1.4.19'
         log4j2Version = '2.26.1'
         nettyVersion = '4.2.21.Final'
         protobufVersion = '4.36.2'
@@ -65,7 +64,7 @@ project(":server") {
 
     dependencies {
         implementation project(":shared")
-        api "com.thoughtworks.xstream:xstream:$xstreamVersion"
+        api files(fileTree(dir:'../jars', includes: ['gson-2.10.jar']))
         api "commons-codec:commons-codec:1.9"
     }
 }

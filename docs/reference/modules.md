@@ -49,7 +49,7 @@ desktop/src/...
 - `core`：LibGDX（gdx / box2d / freetype）、Guava、commons-compress、dds、以及 `jars/` 下的本地 jar
 - `desktop`：gdx 后端（lwjgl）、natives、Guava、commons-compress、dds
 - `shared`：log4j2、Netty（`netty-codec-base` / `netty-transport` 4.2.21.Final）、`protobuf-java` 4.36.2、protoc 生成插件
-- `server`：XStream、commons-codec
+- `server`：Gson（`jars/gson-2.10.jar`）、commons-codec
 - 构建工具：Gradle 9.3.0 wrapper，JDK 25（可热更 Java 25 语法子集，见 `CODEBUDDY.md`）
 
 详见 [ANTLR 工作流](../development/antlr-workflow.md) 与 [代码风格](../development/code-style.md)。
