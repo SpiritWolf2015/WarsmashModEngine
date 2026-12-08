@@ -58,6 +58,8 @@ README 提到 Light 系统存在内存泄漏，会在较慢的计算机上造成
 
 GLSL 代码最初几乎原样复制自上述项目，只做必要修改，因此同一项目内不同功能的 GLSL 版本存在差异。这是历史遗留，不是有意设计。
 
+几何发射器（`GeometryEmitterFuncs.renderEmitter`）按 `int` 类型常量（`EMITTER_PARTICLE2` / `EMITTER_RIBBON` / `EMITTER_SPLAT`）分派缓冲与着色器绑定，不按 Enum 名；该处「整数误套 Enum 模板」导致的 `ClassCastException: Integer cannot be cast to Enum` 已修复，四类发射器的绑定目标与顺序不变。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

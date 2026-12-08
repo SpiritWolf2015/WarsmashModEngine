@@ -1,8 +1,4 @@
 package com.etheller.warsmash.viewer5.handlers.mdx;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
-
 import java.nio.ByteBuffer;
 import java.nio.FloatBuffer;
 import java.util.List;
@@ -23,6 +19,8 @@ import com.etheller.warsmash.viewer5.handlers.EmitterObject;
 import com.etheller.warsmash.viewer5.handlers.w3x.W3xSceneLightManager;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.IVec3;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxParticleEmitter2HeadOrTail;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 // 已发射对象可使用的总存储量。
 // 这足以支持全部 MDX 几何发射器。
@@ -74,12 +72,19 @@ public class GeometryEmitterFuncs {
 	public static final int EMITTER_UBERSPLAT = 3;
 	public static final int EMITTER_SPN = 4; // Retera 出于某些原因添加
 
-	private static final Vector3 locationHeap = new Vector3();
-	private static final Vector3 startHeap = new Vector3();
-	private static final Vector3 endHeap = new Vector3();
-	private static final float[] vectorTemp = new float[3];
-	private static final Vector3[] vector3Heap = { new Vector3(), new Vector3(), new Vector3(), new Vector3(),
-			new Vector3(), new Vector3() };
+	private static
+		final Vector3 locationHeap = new com.badlogic.gdx.math.Vector3();
+	private static
+		final Vector3 startHeap = new com.badlogic.gdx.math.Vector3();
+	private static
+		final Vector3 endHeap = new com.badlogic.gdx.math.Vector3();
+	private static
+		final float[] vectorTemp = new float[3];
+	private static
+		final Vector3[] vector3Heap = { new com.badlogic.gdx.math.Vector3(),
+				new com.badlogic.gdx.math.Vector3(), new com.badlogic.gdx.math.Vector3(),
+				new com.badlogic.gdx.math.Vector3(), new com.badlogic.gdx.math.Vector3(),
+				new com.badlogic.gdx.math.Vector3() };
 
 	public static void bindParticleEmitter2Buffer(final ParticleEmitter2 emitter, final ClientBuffer buffer) {
 		final MdxComplexInstance instance = emitter.instance;
@@ -118,8 +123,7 @@ public class GeometryEmitterFuncs {
 					floatView.put(p0Offset + 3, velocity.x);
 					floatView.put(p0Offset + 4, velocity.y);
 //					floatView.put(p0Offset + 5, velocity.z);
-				}
-				else {
+				} else {
 					floatView.put(p0Offset + 3, 0);
 					floatView.put(p0Offset + 4, 0);
 				}
@@ -199,8 +203,7 @@ public class GeometryEmitterFuncs {
 		if ((replaceableId > 0) && (replaceableId < WarsmashConstants.REPLACEABLE_TEXTURE_LIMIT)
 				&& (instance.replaceableTextures[(int) replaceableId] != null)) {
 			texture = instance.replaceableTextures[(int) replaceableId];
-		}
-		else {
+		} else {
 			texture = emitterObject.internalTexture;
 		}
 
@@ -209,8 +212,7 @@ public class GeometryEmitterFuncs {
 		// 在默认矩形与广告牌矩形之间选择
 		if (emitterObject.xYQuad != 0) {
 			vectors = camera.vectors;
-		}
-		else {
+		} else {
 			vectors = camera.billboardedVectors;
 		}
 
@@ -345,8 +347,8 @@ public class GeometryEmitterFuncs {
 			final IVec3 normal = object.normal;
 
 			if (floatView.limit() < (p0Offset + 11)) {
-				LOGGER.error(
-						"FloatView has a limit of " + floatView.limit() + " which is not large enough. Aborting");
+				LOGGER.error("FloatView has a limit of " + floatView.limit()
+					+ " which is not large enough. Aborting");
 				continue;
 			}
 			floatView.put(p0Offset + 0, vertices[0]);
@@ -491,11 +493,9 @@ public class GeometryEmitterFuncs {
 			if (emitterObject2.headOrTail.isIncludesHead() && emitterObject2.headOrTail.isIncludesTail()) {
 				alive *= 2;
 			}
-		}
-		else if (emitterType == EMITTER_RIBBON) {
+		} else if (emitterType == EMITTER_RIBBON) {
 			alive -= 1;
-		}
-		else if (emitterType == EMITTER_SPN) {
+		} else if (emitterType == EMITTER_SPN) {
 			return;
 		}
 
@@ -508,36 +508,18 @@ public class GeometryEmitterFuncs {
 
 			buffer.reserve(size);
 
-						{
-				final Object _sw39 = emitterType;
-					if ((((Enum<?>) _sw39).name().equals("EMITTER_PARTICLE2"))) {
-
-										bindParticleEmitter2Buffer((ParticleEmitter2) emitter, buffer);
-										bindParticleEmitter2Shader((ParticleEmitter2) emitter, shader);
-
-
-					}
-					else if ((((Enum<?>) _sw39).name().equals("EMITTER_RIBBON"))) {
-
-										bindRibbonEmitterBuffer((RibbonEmitter) emitter, buffer);
-										bindRibbonEmitterShader((RibbonEmitter) emitter, shader);
-
-
-					}
-					else if ((((Enum<?>) _sw39).name().equals("EMITTER_SPLAT"))) {
-
-										bindEventObjectSplEmitterBuffer((EventObjectSplEmitter) emitter, buffer);
-										bindEventObjectSplEmitterShader((EventObjectSplEmitter) emitter, shader);
-
-
-					}
-					else {
-
-										bindEventObjectUbrEmitterBuffer((EventObjectUbrEmitter) emitter, buffer);
-										bindEventObjectUbrEmitterShader((EventObjectUbrEmitter) emitter, shader);
-
-
-					}
+			if (emitterType == EMITTER_PARTICLE2) {
+				bindParticleEmitter2Buffer((ParticleEmitter2) emitter, buffer);
+				bindParticleEmitter2Shader((ParticleEmitter2) emitter, shader);
+			} else if (emitterType == EMITTER_RIBBON) {
+				bindRibbonEmitterBuffer((RibbonEmitter) emitter, buffer);
+				bindRibbonEmitterShader((RibbonEmitter) emitter, shader);
+			} else if (emitterType == EMITTER_SPLAT) {
+				bindEventObjectSplEmitterBuffer((EventObjectSplEmitter) emitter, buffer);
+				bindEventObjectSplEmitterShader((EventObjectSplEmitter) emitter, shader);
+			} else {
+				bindEventObjectUbrEmitterBuffer((EventObjectUbrEmitter) emitter, buffer);
+				bindEventObjectUbrEmitterShader((EventObjectUbrEmitter) emitter, shader);
 			}
 
 			buffer.bindAndUpdate(size);
