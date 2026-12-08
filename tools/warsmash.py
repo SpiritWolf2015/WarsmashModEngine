@@ -10,6 +10,8 @@
 - 不经过 shell 解释命令；调用仓库内 Python 脚本一律用 sys.executable。
 - 不包装任何远端同步命令，也不提供任意命令透传入口。
 - 根目录由 __file__ 锚定，不依赖当前工作目录。
+- 构建类 Gradle 任务默认低影响（限制 worker 数、降低进程优先级、不常驻
+  daemon、限制堆内存），避免编译时拖慢桌面；--full-speed 可恢复全速。
 """
 from __future__ import annotations
 
@@ -25,6 +27,9 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = "1.0.0"
 JDK_MAJOR = 25
 GRADLE_VERSION = "9.3.0"
+LIGHT_WORKERS = "2"
+LIGHT_HEAP_MB = 1024
+LIGHT_PRIORITY = "low"
 MODULES = ("desktop", "core", "server", "shared", "fdfparser", "jassparser")
 ASSETS_DIR = ROOT / "core" / "assets"
 DEFAULT_INI = "warsmash.ini"
@@ -114,12 +119,14 @@ def gradle_cmd():
     return [str(path)]
 
 
-def gradle_argv(tasks, extra=None):
+def gradle_argv(tasks, extra=None, leading=None):
     """拼装 Gradle 命令行，首元素恒为 wrapper 绝对路径。"""
     base = gradle_cmd()
     if base is None:
         return None
     result = list(base)
+    if leading:
+        result.extend(leading)
     result.extend(tasks)
     if extra:
         result.extend(extra)
@@ -134,9 +141,21 @@ def python_argv(rel, extra=None):
     return result
 
 
-def gradle_action(args, tasks, extra=None, need_jdk=True):
-    """执行 Gradle 任务，统一处理 dry-run 与环境前置校验。"""
-    argv = gradle_argv(tasks, extra)
+def low_impact_options(args):
+    """返回低影响构建的 Gradle 选项；--full-speed 时返回空列表。"""
+    if not getattr(args, "light", True):
+        return []
+    return ["--max-workers", LIGHT_WORKERS,
+            "--priority", LIGHT_PRIORITY,
+            "--no-parallel",
+            "--no-daemon",
+            "-Dorg.gradle.jvmargs=-Xmx%dm" % LIGHT_HEAP_MB]
+
+
+def gradle_action(args, tasks, extra=None, need_jdk=True, throttle=True):
+    """执行 Gradle 任务，统一处理资源限制、dry-run 与环境前置校验。"""
+    leading = low_impact_options(args) if throttle else None
+    argv = gradle_argv(tasks, extra, leading)
     if argv is None:
         return 127
     if args.dry_run:
@@ -455,7 +474,7 @@ def cmd_run(args):
     extra = launch_extra(launch_tokens(args))
     if extra is None:
         return 2
-    return gradle_action(args, ["desktop:runGame"], extra)
+    return gradle_action(args, ["desktop:runGame"], extra, throttle=False)
 
 
 def cmd_viewer(args):
@@ -463,12 +482,12 @@ def cmd_viewer(args):
     extra = launch_extra(launch_tokens(args))
     if extra is None:
         return 2
-    return gradle_action(args, ["desktop:runViewer"], extra)
+    return gradle_action(args, ["desktop:runViewer"], extra, throttle=False)
 
 
 def cmd_debug(args):
     """带调试器启动游戏。"""
-    return gradle_action(args, ["desktop:debug"])
+    return gradle_action(args, ["desktop:debug"], throttle=False)
 
 
 def cmd_server(args):
@@ -477,7 +496,7 @@ def cmd_server(args):
     extra = launch_extra(tokens)
     if extra is None:
         return 2
-    return gradle_action(args, ["server:run"], extra)
+    return gradle_action(args, ["server:run"], extra, throttle=False)
 
 
 def cmd_runtime(args):
@@ -580,7 +599,7 @@ def cmd_status(args):
 
 def cmd_gradle_version(args):
     """核对 Gradle 版本与 Launcher JVM。"""
-    return gradle_action(args, ["--version"])
+    return gradle_action(args, ["--version"], throttle=False)
 
 
 def cmd_version(args):
@@ -624,6 +643,10 @@ def build_parser():
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--dry-run", action="store_true",
                         help="print actions without executing them")
+    common.add_argument("--light", dest="light", action="store_true", default=True,
+                        help="low-impact build with capped workers and low priority (default)")
+    common.add_argument("--full-speed", dest="light", action="store_false",
+                        help="run build tasks without resource limits")
     parser = argparse.ArgumentParser(
         prog="warsmash.py",
         description="Warsmash Mod Engine unified dev/ops entry (cross-platform Python).",

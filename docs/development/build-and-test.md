@@ -41,7 +41,7 @@ Windows 根目录的 `welaunch.bat` 等价于 `gradlew.bat desktop:runGame -Parg
 python tools/warsmash.py --help                        # 查看全部子命令
 python tools/warsmash.py doctor                       # 只读环境自检
 python tools/warsmash.py run --window --ini my.ini    # 启动游戏
-python tools/warsmash.py build                        # 全项目编译
+python tools/warsmash.py build                        # 全项目编译（默认低影响）
 python tools/warsmash.py check                        # 仓库门禁
 python tools/warsmash.py clean --dry-run              # 只列出将删除的目录
 ```
@@ -57,6 +57,16 @@ python tools/warsmash.py clean --dry-run              # 只列出将删除的目
 | 查询 | `doctor`、`env`、`status`、`version`、`commands`、`help` |
 
 脚本只用 Python 标准库且跨平台：Windows 自动选 `gradlew.bat`，Linux/macOS 选 `./gradlew`。`run` 把 `--window`、`--nolog`、`--loadfile`、`--ini` 拼成单个 `-Pargs=` 元素传给 Gradle，口径见 [CLI 参数](../reference/cli-arguments.md)。所有会调用外部命令的子命令都支持 `--dry-run`，只打印命令行、不触发环境校验；`clean` 另有 `--level build|logs|all` 分级清理。脚本不包装任何远端同步命令，`status` 只做本地只读 `git status` 与 `git log`。
+
+构建类子命令（`build`、`test`、`runtime`、`dist`、`server-dist`、`native`、`verify`）默认走**低影响模式**，避免编译时占满本机 CPU 与内存拖慢桌面：
+
+```bash
+python tools/warsmash.py build                  # 默认低影响
+python tools/warsmash.py build --light         # 与默认等价，可显式声明
+python tools/warsmash.py build --full-speed    # 恢复全速编译
+```
+
+低影响模式在 Gradle 命令行前追加 `--max-workers 2`（并发 worker 上限）、`--priority low`（降低 Gradle daemon 及其所有子进程的操作系统调度优先级）、`--no-parallel`、`--no-daemon`（避免常驻 daemon）与 `-Dorg.gradle.jvmargs=-Xmx1024m`（覆盖 `gradle.properties` 的 `-Xmx1500m` 堆上限）。`run`、`viewer`、`debug`、`server` 等启动类命令不受影响，避免把游戏进程一起降到低优先级；`--dry-run` 可直接查看拼装结果。
 
 ## GraalVM Native Image AOT 产物
 

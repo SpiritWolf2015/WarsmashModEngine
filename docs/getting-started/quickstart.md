@@ -85,6 +85,7 @@ python tools/warsmash.py run --window
 
 - 出现菜单屏幕 → 启动成功
 - 环境与资产配置自检 → `python tools/warsmash.py doctor`
+- 编译全项目（默认低影响，不占满本机资源）→ `python tools/warsmash.py build`，详见 [构建与测试](../development/build-and-test.md)
 - 加载地图测试 → [加载测试地图](run-a-map.md)
 - 黑屏 / 找不到资源 → [排查资产缺失](../how-to/troubleshoot-assets.md)
 
