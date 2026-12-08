@@ -35,6 +35,8 @@ private void loadAndCacheMapConfigs(final String mapFilename) throws IOException
 
 Dota / 澄海 3C 的核心内容正是"地图内的自定义单位/技能数据 + 大量 JASS 触发器"，这两类数据项目都能读取。详见 [资源加载管线](asset-pipeline.md) 与 [游戏业务逻辑架构](game-logic-architecture.md)。
 
+Object Editor 变更集按变量类型应用后不再落入 unreachable 哨兵，地图加载可越过该阶段继续后续流程。
+
 ## 二、支撑 RPG 地图的关键子系统
 
 | 需求 | 项目能力 | 证据 |

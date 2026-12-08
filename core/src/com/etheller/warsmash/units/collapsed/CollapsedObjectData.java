@@ -1,7 +1,4 @@
 package com.etheller.warsmash.units.collapsed;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
 
 import java.util.List;
 import java.util.Map;
@@ -14,12 +11,14 @@ import com.etheller.warsmash.units.custom.War3ObjectDataChangeset;
 import com.etheller.warsmash.units.manager.MutableObjectDataWorldEditorDataType;
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.util.WorldEditStrings;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class CollapsedObjectData {
 	private static final Logger LOGGER = LogManager.getLogger(CollapsedObjectData.class);
 
-
-	public static void apply(final WorldEditStrings worldEditStrings, final MutableObjectDataWorldEditorDataType worldEditorDataType,
+	public static void apply(final WorldEditStrings worldEditStrings,
+			final MutableObjectDataWorldEditorDataType worldEditorDataType,
 			final ObjectData sourceSLKData, final ObjectData sourceSLKMetaData,
 			final War3ObjectDataChangeset editorData) {
 		if (worldEditorDataType == MutableObjectDataWorldEditorDataType.ABILITIES) {
@@ -92,130 +91,80 @@ public class CollapsedObjectData {
 				metaDataName += (char) ('A' + (data - 1));
 			}
 			if (repeatCount > 0) {
-								{
-					final Object _sw21 = appendIndexMode;
-						if (("0".equals(_sw21))) {
-							 {
-												index = level - 1;
-
-											}
-
+				final Object _sw21 = appendIndexMode;
+				if ("0".equals(_sw21)) {
+					index = level - 1;
+				} else if ("1".equals(_sw21)) {
+					final int upgradeExtensionLevel = level - 1;
+					if (upgradeExtensionLevel > 0) {
+						metaDataName += Integer.toString(upgradeExtensionLevel);
+					}
+				} else if ("".equals(_sw21)) {
+					if ((index == -1) || (repeatCount >= 10)) {
+						if (level == 0) {
+							level = 1;
 						}
-						else if (("1".equals(_sw21))) {
-							 {
-												final int upgradeExtensionLevel = level - 1;
-												if (upgradeExtensionLevel > 0) {
-													metaDataName += Integer.toString(upgradeExtensionLevel);
-												}
-
-											}
-
+						if (repeatCount >= 10) {
+							metaDataName += String.format("%2d", level).replace(' ', '0');
+						} else {
+							metaDataName += Integer.toString(level);
 						}
-						else if (("".equals(_sw21))) {
-							 {
-												if ((index == -1) || (repeatCount >= 10)) {
-													if (level == 0) {
-														level = 1;
-													}
-													if (repeatCount >= 10) {
-														metaDataName += String.format("%2d", level).replace(' ', '0');
-													}
-													else {
-														metaDataName += Integer.toString(level);
-													}
-												}
-												else {
-													index = level - 1;
-												}
-
-											}
-
+					} else {
+						index = level - 1;
+					}
+				} else {
+					if ((index == -1) || (repeatCount >= 10)) {
+						if (level == 0) {
+							level = 1;
 						}
-						else {
-							 {
-												if ((index == -1) || (repeatCount >= 10)) {
-													if (level == 0) {
-														level = 1;
-													}
-													if (repeatCount >= 10) {
-														metaDataName += String.format("%2d", level).replace(' ', '0');
-													}
-													else {
-														metaDataName += Integer.toString(level);
-													}
-												}
-												else {
-													index = level - 1;
-												}
-
-											}
-
+						if (repeatCount >= 10) {
+							metaDataName += String.format("%2d", level).replace(' ', '0');
+						} else {
+							metaDataName += Integer.toString(level);
 						}
+					} else {
+						index = level - 1;
+					}
 				}
 			}
 			final String slkKey = metaDataName;
-						{
-				final Object _sw20 = change.getVartype();
-				final boolean _swMatched20 = ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_BOOLEAN)) || ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_INT)) || ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_REAL)) || ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_STRING)) || ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_UNREAL));
-				do {
-					if (((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_BOOLEAN))) {
-						 {
-										gameObject.setField(slk, slkKey, Integer.toString(change.getLongval()), index);
-										break;
-									}
-
+			final Object _sw20 = change.getVartype();
+			if ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_BOOLEAN)) {
+				gameObject.setField(slk, slkKey, Integer.toString(change.getLongval()), index);
+			} else if ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_BOOLEAN)
+					|| (((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_INT)) {
+				gameObject.setField(slk, slkKey, Integer.toString(change.getLongval()), index);
+			} else if ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_BOOLEAN)
+					|| (((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_INT)
+					|| (((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_REAL)) {
+				gameObject.setField(slk, slkKey, Float.toString(change.getRealval()), index);
+			} else if ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_BOOLEAN)
+					|| (((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_INT)
+					|| (((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_REAL)
+					|| (((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_STRING)) {
+				final String fieldValue = change.getStrval();
+				if (index == -1) {
+					gameObject.clearFieldList(slk, slkKey);
+					final int indexOfComma = fieldValue.indexOf(",");
+					if (indexOfComma != -1) {
+						final String[] splitLine = fieldValue.split(",");
+						for (int splitChunkId = 0; splitChunkId < splitLine.length; splitChunkId++) {
+							gameObject.setField(slk, slkKey, splitLine[splitChunkId], splitChunkId);
+						}
+					} else {
+						gameObject.setField(slk, slkKey, fieldValue, index);
 					}
-					if (((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_BOOLEAN)) || ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_INT))) {
-						 {
-										gameObject.setField(slk, slkKey, Integer.toString(change.getLongval()), index);
-										break;
-									}
-
-					}
-					if (((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_BOOLEAN)) || ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_INT)) || ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_REAL))) {
-						 {
-										gameObject.setField(slk, slkKey, Float.toString(change.getRealval()), index);
-										break;
-									}
-
-					}
-					if (((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_BOOLEAN)) || ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_INT)) || ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_REAL)) || ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_STRING))) {
-						 {
-										final String fieldValue = change.getStrval();
-										if (index == -1) {
-											gameObject.clearFieldList(slk, slkKey);
-											final int indexOfComma = fieldValue.indexOf(",");
-											if (indexOfComma != -1) {
-												final String[] splitLine = fieldValue.split(",");
-												for (int splitChunkId = 0; splitChunkId < splitLine.length; splitChunkId++) {
-													gameObject.setField(slk, slkKey, splitLine[splitChunkId], splitChunkId);
-												}
-											}
-											else {
-												gameObject.setField(slk, slkKey, fieldValue, index);
-											}
-										}
-										else {
-											gameObject.setField(slk, slkKey, fieldValue, index);
-										}
-										break;
-									}
-
-					}
-					if (((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_BOOLEAN)) || ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_INT)) || ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_REAL)) || ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_STRING)) || ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_UNREAL))) {
-						 {
-										gameObject.setField(slk, slkKey, Float.toString(change.getRealval()), index);
-										break;
-									}
-
-					}
-					if (((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_BOOLEAN)) || ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_INT)) || ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_REAL)) || ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_STRING)) || ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_UNREAL)) || !_swMatched20) {
-
-										throw new IllegalStateException("Unsupported type: " + change.getVartype());
-
-					}
-				} while (false);
-			throw new IllegalStateException("unreachable");
+				} else {
+					gameObject.setField(slk, slkKey, fieldValue, index);
+				}
+			} else if ((((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_BOOLEAN)
+					|| (((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_INT)
+					|| (((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_REAL)
+					|| (((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_STRING)
+					|| (((Number) _sw20).intValue() == War3ObjectDataChangeset.VAR_TYPE_UNREAL)) {
+				gameObject.setField(slk, slkKey, Float.toString(change.getRealval()), index);
+			} else {
+				throw new java.lang.IllegalStateException("Unsupported type: " + change.getVartype());
 			}
 		}
 	}
@@ -229,8 +178,7 @@ public class CollapsedObjectData {
 			if (name.startsWith("WESTRING")) {
 				if (!name.contains(" ")) {
 					name = worldEditStrings.getString(name);
-				}
-				else {
+				} else {
 					final String[] names = name.split(" ");
 					name = "";
 					for (final String subName : names) {
@@ -239,8 +187,7 @@ public class CollapsedObjectData {
 						}
 						if (subName.startsWith("WESTRING")) {
 							name += worldEditStrings.getString(subName);
-						}
-						else {
+						} else {
 							name += subName;
 						}
 					}
