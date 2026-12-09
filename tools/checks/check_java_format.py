@@ -51,6 +51,8 @@ EXEMPT_URL = re.compile(r"(?:https?|ftp)://")
 EXEMPT_LONG_STRING = re.compile(r"[\"'][^\"']{40,}[\"']")
 EXEMPT_LONG_TOKEN = re.compile(r"[A-Za-z0-9_/+&=.:?-]{40,}")
 PASCAL_CASE = re.compile(r"^[A-Z][A-Za-z0-9]*$")
+# 既有机械拆分产物的类型名形态，命名判定的窄豁免；不放宽 PASCAL_CASE 本身
+MECHANICAL_SPLIT_TYPE = re.compile(r"^(?:JassNative\d+_[A-Z][A-Za-z0-9]*|Jass2Anon\d+)$")
 UPPER_SNAKE_CASE = re.compile(r"^[A-Z][A-Z0-9_]*$")
 KEYWORDS = {
     "if", "for", "while", "switch", "catch", "return", "new", "do", "try",
@@ -242,7 +244,7 @@ def _naming_issues(ctx):
         if package and package.group(1) != package.group(1).lower():
             issues.append((line_no, "package name must be lower case: %s" % package.group(1)))
         for match in TYPE_DECL.finditer(line):
-            if not PASCAL_CASE.match(match.group(1)):
+            if not PASCAL_CASE.match(match.group(1)) and not MECHANICAL_SPLIT_TYPE.match(match.group(1)):
                 issues.append((line_no, "type name must be PascalCase: %s" % match.group(1)))
         for match in METHOD_DECL.finditer(line):
             name = match.group(2)
@@ -448,6 +450,10 @@ def _self_test():
         ("NAMING_PASSES", not hit(green, NAMING)),
         ("PACKAGE_NAMING_FAILS", hit(change("package sample;", "package Sample;"), NAMING)),
         ("TYPE_NAMING_FAILS", hit(change("class Sample {", "class sample {"), NAMING)),
+        ("MECHANICAL_SPLIT_TYPE_NAME_PASSES",
+         not hit(change("class Sample {", "class JassNative642_TriggerRegisterUnitEvent {"), NAMING)),
+        ("NON_EXEMPT_UNDERSCORE_TYPE_NAME_FAILS",
+         hit(change("class Sample {", "class Bad_Class {"), NAMING)),
         ("METHOD_NAMING_FAILS", hit(change("public int getValue()", "public int Get_Value()"), NAMING)),
         ("CONSTANT_NAMING_FAILS", hit(change("private static final int LIMIT = 4;",
                                             "private static final int limit = 4;"), NAMING)),
