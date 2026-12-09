@@ -44,6 +44,7 @@ status: complete
 - 包名全小写；类名 PascalCase；方法与变量 camelCase；`static final` 常量 UPPER_SNAKE_CASE。
 - 命名只检查可用词法清理可靠判定的声明，完整语义命名由 review 负责。
 - 既有的机械拆分类名 `JassNative<数字>_<PascalCase>` 与 `Jass2Anon<数字>` 是历史结构，由 `check_java_format.py` 的 `MECHANICAL_SPLIT_TYPE` 形态白名单豁免类型名判定；其它含下划线或小写开头的类名仍报 `FMT_NAMING`，逐次扩展豁免均须人拍板。
+- 构造表达式 `new <Type>(` 不是方法声明，由 `check_java_format.py` 对 `METHOD_DECL` 匹配 `new` 前缀的窄豁免跳过方法名判定；其它含下划线或首字母大写的方法声明仍报 `FMT_NAMING`，逐次扩展豁免均须人拍板。
 
 ## 注释排版
 

@@ -247,6 +247,9 @@ def _naming_issues(ctx):
             if not PASCAL_CASE.match(match.group(1)) and not MECHANICAL_SPLIT_TYPE.match(match.group(1)):
                 issues.append((line_no, "type name must be PascalCase: %s" % match.group(1)))
         for match in METHOD_DECL.finditer(line):
+            # 构造表达式 new <Type>( 不是方法声明，跳过方法名判定
+            if match.group(1) == "new":
+                continue
             name = match.group(2)
             if name in KEYWORDS or name in type_names:
                 continue
@@ -454,6 +457,11 @@ def _self_test():
          not hit(change("class Sample {", "class JassNative642_TriggerRegisterUnitEvent {"), NAMING)),
         ("NON_EXEMPT_UNDERSCORE_TYPE_NAME_FAILS",
          hit(change("class Sample {", "class Bad_Class {"), NAMING)),
+        ("CONSTRUCTOR_CALL_NAME_PASSES",
+         not hit(change("\t\tArrayList<String> items = new ArrayList<>();",
+                        "\t\tObject item = new War3ID(skill);"), NAMING)),
+        ("NON_EXEMPT_METHOD_NAME_WITH_CONSTRUCTOR_CALL_FAILS",
+         hit(change("public int getValue()", "public int Get_Value() { new War3ID(skill); }"), NAMING)),
         ("METHOD_NAMING_FAILS", hit(change("public int getValue()", "public int Get_Value()"), NAMING)),
         ("CONSTANT_NAMING_FAILS", hit(change("private static final int LIMIT = 4;",
                                             "private static final int limit = 4;"), NAMING)),
