@@ -15,7 +15,7 @@
 - **运行形态改造**：`WarsmashConstants` 等从 `warsmash.ini` 运行时赋值的类声明 `--initialize-at-run-time`，避免构建期常量折叠使 `[Emulator]` 配置失效；`SharedLibraryLoader` 路径改为随可执行文件分发原生库并设 `org.lwjgl.librarypath`；`server` 的 XStream 用户持久化迁移到 Gson/Protobuf，消除 `CannotResolveClassException` 类风险；ANTLR 4.7 元数据条目逐条核对或升级
 - **源码规范与 CI 检查冻结**：`CODEBUDDY.md` 的「Java 源码与架构原则」、`java-hotswap-shape` 主规格 Purpose 与 H1 一文件一主体 / H2 无 lambda 与方法引用 / H3 无 switch / H4 无结构生成型语法、2000/200 有效行红线、`check_java_hotswap_shape.py` / `check_java_size.py` / `check_java_format.py` 等**现有 15 项门禁与 CI 检查步骤一律不改**；ADR 0002 修订段与既有热更依据表述保持不变。native 产物不具备 JVMTI / `java.lang.instrument` / attach / javaagent APM / 类重定义能力，仅作为**产物属性**在新权威小节与运维说明中如实标注，不写成规范退役或依据改写
 - **门禁与 CI**：新增第 16 项 `tools/checks/check_native_image_config.py`，复用 `check_git_boundary.py` / `check_subagent_workflow.py` 的已验证形态（规范文本与引用、构建接线、元数据与资源清单、依赖版本线、CI 三平台 job、编码基线 + 内嵌真红/真绿自测）；CI 新增 Windows / Linux / macOS（或先 Win+Linux）native 构建 job，`conventions` 增加显式步骤，`verify-windows` 经 `check_all.py` 自动覆盖
-- **验收与回退**：`--no-fallback` 强制构建期暴露问题；用本机 1.27a 资产 + 临时 ini 验证能启动、能出 OpenGL 3.3 画面、能出声、能加载 `.w3x`；`--pgo-instrument` / `--pgo` 对比 native 与 HotSpot 的帧时间与 20 Hz 步进稳定性，不达标则回退 jlink 产物
+- **验收与回退**：`--no-fallback` 强制构建期暴露问题；用本机 1.27a 资产 + 临时 ini 验证能启动、能出 OpenGL 3.3 画面、能出声、能加载 `.w3x`；直接实测 native 与 HotSpot 的帧时间与 20 Hz 步进稳定性，只报实测曲线与相对结论、不设数值阈值、不虚构通过结论，不达标则回退 jlink 产物；开源工具链无 PGO 与 GraalNN / ML 静态 profile 推断，CE 下 `-O3`≡`-O2`，峰值吞吐不是硬指标，优化旋钮限开源可达项（Serial GC 堆调优与 `-march=native`）
 - **BREAKING（流程与运维层面）**：native 产物不再支持 JVM 热更、Arthas、attach 诊断与 javaagent APM；发布必须为每个目标平台单独构建；新增字段/类型可能需要同步元数据
 
 ## Capabilities

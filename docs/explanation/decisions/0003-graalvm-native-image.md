@@ -24,7 +24,7 @@ GraalVM for JDK 25 与 JDK 25 同步 GA，Native Build Tools 1.1.x 兼容 Gradle
 - GraalVM CE 的 GPLv2 + Classpath Exception 与 Oracle GraalVM 的 GFTC 是两条不同分发路径，选择哪条须在对外发布前明确记录；与 AGPL-3.0 项目静态链接 SubstrateVM 运行时的分发边界须咨询法律专业人士复核。
 - 不再随 AOT 产物分发 `gdx-svmhelper`；LWJGL 及其 `.*\.(so|dll|dylib)` 原生库按各自许可随包分发并保留声明。
 - reachability metadata repository（`graalvm-reachability-metadata` 1.0.24）与 GraalVM Native Image tracing agent（`graalvmNative.agent`）按 [开源许可与 Fork 限制](../../development/licensing.md) 登记为构建期元数据源 / 采集工具，不进入分发产物；1.0.24 对照 release metadata 核实为最新稳定线（排除 RC / 预览）。
-- **未复核完成前，native 产物不作为对外默认发布物**，本 ADR 状态保持 `proposed`，`desktop:runtime` 仍是默认产物；PGO 帧时间与 20 Hz 步进稳定性验收不达标同样回退 jlink。
+- **未复核完成前，native 产物不作为对外默认发布物**，本 ADR 状态保持 `proposed`，`desktop:runtime` 仍是默认产物；直接实测的帧时间与 20 Hz 步进稳定性验收不达标同样回退 jlink（开源工具链无 PGO 与 GraalNN / ML 静态 profile 推断，峰值吞吐不是硬指标，只报实测曲线与相对结论、不设数值阈值）。
 
 ## 后果
 

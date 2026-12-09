@@ -100,12 +100,12 @@ New build tooling and libraries SHALL use their current latest stable release li
 
 ### Requirement: Acceptance and rollback
 
-The native artifact SHALL be accepted only after a no-fallback build starts, creates an OpenGL 3.3 context, plays audio and loads a map using local War3 assets, and after profile-guided builds show acceptable frame times and 20 Hz step stability relative to HotSpot. If acceptance fails, the jlink image SHALL remain the default artifact.
+The native artifact SHALL be accepted only after a no-fallback build starts, creates an OpenGL 3.3 context, plays audio and loads a map using local War3 assets, and after a direct measurement of frame times and 20 Hz step stability relative to HotSpot produces observable output with only measured curves and relative conclusions. No profile-guided build step SHALL be required. If acceptance fails, the jlink image SHALL remain the default artifact.
 
 #### Scenario: Smoke test passes
 - **WHEN** the native executable runs with local 1.27a assets and a temporary ini
 - **THEN** it launches, renders, plays audio and loads the map without a JVM
 
 #### Scenario: Performance regression
-- **WHEN** PGO comparison shows frame times or 20 Hz step stability worse than the acceptance threshold
+- **WHEN** the direct measurement has no observable output or shows frame times or 20 Hz step stability worse than HotSpot
 - **THEN** the change is not promoted and the jlink image remains the default artifact

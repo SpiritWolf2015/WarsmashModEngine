@@ -18,7 +18,7 @@
 
 - 产出不带 JRE、可回退的第三类可执行产物，并让构建接线、元数据、运行形态改造、CI 与机械门禁同口径且可验证。
 - 在 native 产物放弃热更与 APM 的前提下，**冻结**现有 JVM 热更规范、H1 一文件一主体、H1/H2/H3/H4、2000/200 有效行红线与全部 15 项 CI 检查，不改写其依据表述、不放宽也不收紧任何硬红线。
-- 用实测（启动冒烟 + PGO 帧时间 / 20 Hz 步进对比）决定 native 产物能否成为默认，失败则留在 jlink。
+- 用实测（启动冒烟 + 直接实测帧时间 / 20 Hz 步进稳定性对比）决定 native 产物能否成为默认，失败则留在 jlink。
 
 **Non-Goals:**
 
@@ -45,7 +45,7 @@
 
 **D7 第 16 项门禁复用 `check_git_boundary.py` / `check_subagent_workflow.py` 的已验证形态。** `check_native_image_config.py` 暴露 `run(root) -> (errors, notes)`，校验权威文本与引用、`nativeCompile` 接线与 `--no-fallback`、依赖版本线、元数据与资源清单、CI 三平台 job 与显式步骤、新增配置编码基线，并**额外校验既有 15 项门禁脚本、`java-hotswap-shape` 主规格与 H1/H2/H3/H4 依据表述未被改动**（D6 的冻结约束机械兜底）；诊断与 notes 英文含文件路径；内嵌每维度真红/真绿自测；`check_all.py` 自动发现，检查数 15→16。依据：与本项目已有两层配置一致性门禁同源，静态检查不依赖目标平台，双平台结果一致。备选：扩 `check_encoding.py` 白名单、CI 内另写检查逻辑（破坏统一入口）。
 
-**D8 CI 按目标平台分别构建，验收以实测为准。** native-image 不支持交叉编译，Windows 需 VS C++ 工具链、Linux 需 gcc/glibc；每个目标平台一条 job。`--pgo-instrument` 跑代表性对局后 `--pgo` 重建，对比 native 与 HotSpot 的帧时间与 20 Hz 步进稳定性；用本机 1.27a 资产 + 临时 ini 做启动 / OpenGL 3.3 / 音频 / 加载地图冒烟。依据：可行性分析明确指出无一手帧率基准，通用微服务吞吐曲线不能外推；`--no-fallback` 保证构建期暴露问题。备选：只在一个平台出包（不满足三平台承担）、跳过性能对比直接设默认（可能吃掉 50 ms 帧预算）。
+**D8 CI 按目标平台分别构建，验收以实测为准。** native-image 不支持交叉编译，Windows 需 VS C++ 工具链、Linux 需 gcc/glibc；每个目标平台一条 job。直接实测 native 与 HotSpot 的帧时间与 20 Hz 步进稳定性，只报实测曲线与相对结论、不设数值阈值；用本机 1.27a 资产 + 临时 ini 做启动 / OpenGL 3.3 / 音频 / 加载地图冒烟。依据：可行性分析明确指出无一手帧率基准，通用微服务吞吐曲线不能外推；`--no-fallback` 保证构建期暴露问题；开源工具链（GraalVM CE / Mandrel / Liberica NIK）无 PGO 与 GraalNN / ML 静态 profile 推断，CE 下 `-O3`≡`-O2`，峰值吞吐不是硬指标，优化旋钮限 Serial GC 堆调优与 `-march=native`。备选：只在一个平台出包（不满足三平台承担）、跳过性能对比直接设默认（可能吃掉 50 ms 帧预算）、改用闭源 Oracle GraalVM 取得 PGO（用户否决）。
 
 ### Architecture Principles Compliance
 
@@ -61,12 +61,12 @@
 
 以上原则**不放宽、不改写** Java 热更结构门禁（H1 一文件一主体与 H1/H2/H3/H4）、源码规模门禁、Java 格式门禁、20 Hz 锁步确定性、渲染线程状态所有权与逐文件版权头；这些门禁脚本与 CI 检查步骤在本变更中一律冻结。
 
-**确定性 / UI 线程说明**：本变更不改模拟语义与 20 Hz 固定步长，随机数仍用 `simulation.getSeededRandom()`；AOT 只改变编译与优化方式，不改变状态推进与帧序。无 JIT 的峰值吞吐下降是**性能风险**而非确定性风险，由 D8 的 PGO 对比与 20 Hz 步进稳定性验收兜底，不达标即回退。OpenGL 上下文创建、能力解析与所有游戏状态访问仍只在渲染线程进行，网络线程仍经 `Gdx.app.postRunnable()` 回交。
+**确定性 / UI 线程说明**：本变更不改模拟语义与 20 Hz 固定步长，随机数仍用 `simulation.getSeededRandom()`；AOT 只改变编译与优化方式，不改变状态推进与帧序。无 JIT 的峰值吞吐下降是**性能风险**而非确定性风险，由 D8 的直接实测帧时间 / 20 Hz 步进稳定性验收兜底，不达标即回退。OpenGL 上下文创建、能力解析与所有游戏状态访问仍只在渲染线程进行，网络线程仍经 `Gdx.app.postRunnable()` 回交。
 
 ## Risks / Trade-offs
 
 - [native 产物上 JVM 热更 / Arthas / javaagent APM / attach 诊断不可用] → 用户已接受；仅在新增的 AOT 权威小节、docs 与运维说明中作为**产物属性**标注并改为"重新发版"，不改 `CODEBUDDY.md` 既有表述、ADR 0002 修订段与 `java-hotswap-shape` 主规格 Purpose；HotSpot 产物线仍按既有热更规范运行
-- [无 JIT 的峰值吞吐下降吃掉 50 ms 帧预算] → PGO + 帧时间 / 20 Hz 步进对比实测，设明确回退阈值，不达标保留 jlink 为默认
+- [无 JIT 的峰值吞吐下降吃掉 50 ms 帧预算] → 直接实测帧时间 / 20 Hz 步进稳定性曲线与相对结论，只报实测、不设数值阈值、不虚构通过结论，不达标保留 jlink 为默认；峰值吞吐不是硬指标，开源工具链无 PGO 与 GraalNN / ML 静态 profile 推断，CE 下 `-O3`≡`-O2`，优化旋钮限 Serial GC 堆调优与 `-march=native`
 - [628 处 Gson 注册类型、自定义 ImageIO SPI、JNI / 动态代理元数据漏配] → tracing agent 多路径采集 + 合并 config，第 16 项门禁校验清单，`--no-fallback` 构建期暴露，逐项收缩 `-H:Preserve`
 - [`WarsmashConstants` 被构建期常量折叠导致 ini 失效] → `--initialize-at-run-time` 明确指定，冒烟测试用不同 `[Emulator]` 值验证
 - [LWJGL 原生库加载路径在 native image 下不稳] → 随包分发 + `org.lwjgl.librarypath`，锁 3.3.3+，按平台 `IncludeResources`
@@ -78,4 +78,4 @@
 
 ## Migration Plan
 
-无数据或 API 迁移；存档格式仅 `InRAMUserManager` 的 XML→Gson/Protobuf 需要一次性读取兼容或显式迁移说明。上线顺序：规范文本与 ADR / roadmap → 构建接线与依赖版本线（先 spike）→ 元数据与运行形态适配 → 第 16 项门禁与真红验证 → CI 三平台 job → 冒烟与 PGO 验收 → 决定是否设为默认产物。回滚只需停用 native job、移除 `nativeCompile` 接线与元数据配置，`desktop:runtime` / `desktop:dist` 始终可用，15→16 项门禁之外的检查不受影响；本变更不执行任何远端同步动作。
+无数据或 API 迁移；存档格式仅 `InRAMUserManager` 的 XML→Gson/Protobuf 需要一次性读取兼容或显式迁移说明。上线顺序：规范文本与 ADR / roadmap → 构建接线与依赖版本线（先 spike）→ 元数据与运行形态适配 → 第 16 项门禁与真红验证 → CI 三平台 job → 冒烟与直接实测验收 → 决定是否设为默认产物。回滚只需停用 native job、移除 `nativeCompile` 接线与元数据配置，`desktop:runtime` / `desktop:dist` 始终可用，15→16 项门禁之外的检查不受影响；本变更不执行任何远端同步动作。

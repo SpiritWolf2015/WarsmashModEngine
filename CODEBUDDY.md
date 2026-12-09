@@ -137,7 +137,7 @@ test { useJUnitPlatform() }
 - **三平台构建**：Native Image 不支持交叉编译，Windows / Linux / macOS 各用匹配 runner 与 C 工具链单独构建；`conventions` job 显式执行 `Run native image config gate`，`verify-windows` 经 `python tools/check_all.py` 自动覆盖同一脚本。依赖取当前最新稳定线（GraalVM 25.x、Native Build Tools 1.1.x、LWJGL 3.3.3+ 的最新 3.3.x、reachability metadata repository 1.0.24）；依赖线为 helper-free，不再包含 `gdx-svmhelper`，LibGDX 内部反射由 `graalvmNative.agent` 的 tracing agent 覆盖菜单 / 加载地图 / 联机 / 存档四路径并与 `metadataRepository` 1.0.24 合并为版本化配置，许可组合按 ADR 0003 复核并登记。
 - **元数据维护**：反射 / JNI / 资源 / ServiceLoader / 动态代理目标必须版本化登记在 `META-INF/native-image/...` 的 `reachability-metadata.json` 与资源清单；用 tracing agent 覆盖菜单 / 加载地图 / 联机 / 存档路径，`config-merge-dir` 合并后至少覆盖 `BLPReaderSpi` / `BLPWriterSpi` 与 `META-INF/services`、Gson 注册类型、`resources/Icon*.png` 与 log4j2 配置、按平台 `.*\.(so|dll|dylib)`，并把 `jars/*.jar` 显式纳入 native-image classpath。新增字段 / 类型可能需同步元数据。
 - **配置一致性门禁**：`tools/checks/check_native_image_config.py` 由 `python tools/check_all.py` 自动发现为第 16 项门禁，静态校验权威文本与引用、`nativeCompile` 接线与 `--no-fallback`、依赖版本线、元数据与资源清单、三平台 CI job 与显式步骤、新增配置编码基线，并额外校验上述冻结规范未被改动；带内嵌真红/真绿自测，诊断一律英文。
-- **验收与回退口径**：用本机 1.27a 资产 + 临时 ini 验证「能启动 / 能出 OpenGL 3.3 画面 / 能出声 / 能加载 `.w3x`」，并用 `--pgo-instrument` / `--pgo` 对比帧时间与 20 Hz 步进稳定性；不达标即记录**回退 jlink 为默认产物**。
+- **验收与回退口径**：用本机 1.27a 资产 + 临时 ini 验证「能启动 / 能出 OpenGL 3.3 画面 / 能出声 / 能加载 `.w3x`」，并直接实测 native 与 HotSpot 的帧时间与 20 Hz 步进稳定性，只报实测曲线与相对结论、不设数值阈值、不虚构通过结论；不达标即记录**回退 jlink 为默认产物**。开源工具链（GraalVM CE / Mandrel / Liberica NIK）无 PGO 与 GraalNN / ML 静态 profile 推断，CE 下 `-O3`≡`-O2`，峰值吞吐不是硬指标，优化旋钮限开源可达项（Serial GC 堆调优与 `-march=native`）。
 
 ## 仓库校验与工具脚本约定
 

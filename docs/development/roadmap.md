@@ -93,7 +93,7 @@ flowchart TD
 | 项 | 内容 |
 |---|---|
 | 范围 | 新增 `nativeCompile` 第三类产物（不带 JRE 的可执行文件）；`desktop:runtime`（jlink）与 `desktop:dist`（fat jar）保留作回退；`--no-fallback` + 版本化 reachability metadata；`WarsmashConstants` 运行时初始化与 LWJGL 原生库随包分发；第 16 项配置一致性门禁与三平台 native CI |
-| 完成标准 | 用本机 1.27a 资产 + 临时 ini 能启动、能出 OpenGL 3.3 画面、能出声、能加载 `.w3x`；`--pgo-instrument` / `--pgo` 对比帧时间与 20 Hz 步进稳定性达标 |
+| 完成标准 | 用本机 1.27a 资产 + 临时 ini 能启动、能出 OpenGL 3.3 画面、能出声、能加载 `.w3x`；直接实测 native 与 HotSpot 的帧时间与 20 Hz 步进稳定性，只报实测曲线与相对结论，不设数值阈值、不虚构通过结论 |
 | 风险 | 无 JIT 的峰值吞吐下降可能吃掉 50 ms 帧预算；无交叉编译需三平台各自构建；反射 / JNI / 资源 / ServiceLoader 元数据需持续维护；静态链接 SubstrateVM 运行时的许可边界待复核 |
 | 回退 | 验收不达标或许可复核未完成前，`desktop:runtime` 仍为默认产物，本 ADR 保持 `proposed` |
 | 参考 | [构建与测试](build-and-test.md)、[ADR 0003](../explanation/decisions/0003-graalvm-native-image.md)、[开源许可与 Fork 限制](licensing.md) |
