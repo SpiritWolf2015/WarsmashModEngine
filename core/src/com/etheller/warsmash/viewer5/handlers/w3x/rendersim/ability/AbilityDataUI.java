@@ -1,8 +1,4 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
-
 import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -21,7 +17,8 @@ import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.util.WarsmashConstants;
 import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.COrderButton;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.definitions.impl.AbilityFields;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class AbilityDataUI {
 	private static final Logger LOGGER = LogManager.getLogger(AbilityDataUI.class);
@@ -47,14 +44,14 @@ public class AbilityDataUI {
 	private static final String ABILITY_HOTKEY_LEARN = "Researchhotkey"; // 由 'arhk' 替换而来
 
 	private static final String CASTER_ART = "CasterArt"; // 由 'acat' 替换而来
-	private static final String[] CASTER_ART_ATTACHMENT_POINT = { "Casterattach", // 由 'acap' 替换而来
-			"Casterattach1" }; // 由 'aca1' 替换而来
+	private static final String[] CASTER_ART_ATTACHMENT_POINT = { "Casterattach" // 由 'acap' 替换而来
+			, "Casterattach1" }; // 由 'aca1' 替换而来
 	private static final String CASTER_ART_ATTACHMENT_COUNT = "Casterattachcount"; // 由 'acac' 替换而来
 	private static final String TARGET_ART = "TargetArt"; // 由 'atat' 替换而来
-	private static final String[] TARGET_ART_ATTACHMENT_POINT = { "Targetattach", "Targetattach1",
+	private static final String[] TARGET_ART_ATTACHMENT_POINT = { "Targetattach", "Targetattach1"
 			// 由 'ata0' 替换而来
-			"Targetattach2", "Targetattach3", "Targetattach4", // 由 'ata2' 替换而来
-			"Targetattach5" }; // 由 'ata5' 替换而来
+			, "Targetattach2", "Targetattach3", "Targetattach4" // 由 'ata2' 替换而来
+			, "Targetattach5" }; // 由 'ata5' 替换而来
 	private static final String TARGET_ART_ATTACHMENT_COUNT = "Targetattachcount"; // 由 'atac' 替换而来
 	private static final String SPECIAL_ART = "SpecialArt"; // 由 'asat' 替换而来
 	private static final String SPECIAL_ART_ATTACHMENT_POINT = "Specialattach"; // 由 'aspt' 替换而来
@@ -72,9 +69,9 @@ public class AbilityDataUI {
 	private static final String BUFF_ABILITY_EFFECT_SOUND_LOOPED = "Effectsoundlooped"; // 由 'fefl' 替换而来
 
 	private static final String BUFF_TARGET_ART = "TargetArt"; // 由 'ftat' 替换而来
-	private static final String[] BUFF_TARGET_ART_ATTACHMENT_POINT = { "Targetattach", // 由 'fta0' 替换而来
-			"Targetattach1", "Targetattach2", "Targetattach3", "Targetattach4", // 由 'fta1' 替换而来
-			"Targetattach5" }; // 由 'fta5' 替换而来
+	private static final String[] BUFF_TARGET_ART_ATTACHMENT_POINT = { "Targetattach" // 由 'fta0' 替换而来
+			, "Targetattach1", "Targetattach2", "Targetattach3", "Targetattach4" // 由 'fta1' 替换而来
+			, "Targetattach5" }; // 由 'fta5' 替换而来
 	private static final String BUFF_TARGET_ART_ATTACHMENT_COUNT = "Targetattachcount"; // 由 'ftac' 替换而来
 	private static final String BUFF_SPECIAL_ART = "SpecialArt"; // 由 'fsat' 替换而来
 	private static final String BUFF_SPECIAL_ART_ATTACHMENT_POINT = "Specialattach"; // 由 'fspt' 替换而来
@@ -104,7 +101,7 @@ public class AbilityDataUI {
 	private static final String UPGRADE_UBER_TIP = "Ubertip"; // 由 'gub1' 替换而来
 	private static final String UPGRADE_HOTKEY = "Hotkey"; // 由 'ghk1' 替换而来
 
-	 final Map<War3ID, AbilityUI> rawcodeToUI = new HashMap<>();
+	final Map<War3ID, AbilityUI> rawcodeToUI = new HashMap<>();
 	private final Map<War3ID, BuffUI> rawcodeToBuffUI = new HashMap<>();
 	private final Map<War3ID, UnitIconUI> rawcodeToUnitUI = new HashMap<>();
 	private final Map<War3ID, ItemUI> rawcodeToItemUI = new HashMap<>();
@@ -127,7 +124,7 @@ public class AbilityDataUI {
 	private final IconUI rallyUI;
 	private final IconUI selectSkillUI;
 	private final IconUI neutralInteractUI;
-	 final String disabledPrefix;
+	final String disabledPrefix;
 	private final Map<COrderButton, OrderButtonUI> buttonToRenderPeer = new HashMap<>();
 
 	public AbilityDataUI(final Warcraft3MapRuntimeObjectData allObjectData, final GameUI gameUI,
@@ -139,7 +136,44 @@ public class AbilityDataUI {
 		final ObjectData upgradeData = allObjectData.getUpgrades();
 		this.disabledPrefix = gameUI.getSkinField("CommandButtonDisabledArtPath");
 		for (final String alias : abilityData.keySet()) {
-			final GameObject abilityTypeData = abilityData.get(alias);new AbilityDataUIAbilityDataUIPart1(this, ICON_TURN_OFF, ICON_RESEARCH, gameUI, abilityTypeData, ICON_NORMAL).run();
+			final GameObject abilityTypeData = abilityData.get(alias);
+			final var part = new com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability.AbilityDataUIAbilityDataUIPart1(
+					this, ICON_TURN_OFF, ICON_RESEARCH, gameUI, abilityTypeData, ICON_NORMAL);
+			part.EFFECT_ART = EFFECT_ART;
+			part.ABILITY_HOTKEY_LEARN = ABILITY_HOTKEY_LEARN;
+			part.MISSILE_ARC = MISSILE_ARC;
+			part.TARGET_ART_ATTACHMENT_POINT = TARGET_ART_ATTACHMENT_POINT;
+			part.SPECIAL_ART = SPECIAL_ART;
+			part.ABILITY_RESEARCH_UBER_TIP = ABILITY_RESEARCH_UBER_TIP;
+			part.ABILITY_HOTKEY_TURNOFF = ABILITY_HOTKEY_TURNOFF;
+			part.CASTER_ART_ATTACHMENT_POINT = CASTER_ART_ATTACHMENT_POINT;
+			part.SPECIAL_ART_ATTACHMENT_POINT = SPECIAL_ART_ATTACHMENT_POINT;
+			part.ABILITY_HOTKEY_NORMAL = ABILITY_HOTKEY_NORMAL;
+			part.allObjectData = allObjectData;
+			part.LIGHTNING_EFFECTS = LIGHTNING_EFFECTS;
+			part.TARGET_ART_ATTACHMENT_COUNT = TARGET_ART_ATTACHMENT_COUNT;
+			part.AREA_EFFECT_ART = AREA_EFFECT_ART;
+			part.MISSILE_ART = MISSILE_ART;
+			part.CASTER_ART = CASTER_ART;
+			part.ABILITY_UN_TIP = ABILITY_UN_TIP;
+			part.ABILITY_RESEARCH_TIP = ABILITY_RESEARCH_TIP;
+			part.ABILITY_TIP = ABILITY_TIP;
+			part.ABILITY_EFFECT_SOUND = ABILITY_EFFECT_SOUND;
+			part.ICON_TURN_OFF_XY = ICON_TURN_OFF_XY;
+			part.ICON_NORMAL_XY = ICON_NORMAL_XY;
+			part.ABILITY_UN_UBER_TIP = ABILITY_UN_UBER_TIP;
+			part.ICON_RESEARCH_XY = ICON_RESEARCH_XY;
+			part.ABILITY_UBER_TIP = ABILITY_UBER_TIP;
+			part.CASTER_ART_ATTACHMENT_COUNT = CASTER_ART_ATTACHMENT_COUNT;
+			part.TARGET_ART = TARGET_ART;
+			part.alias = alias;
+			part.ABILITY_EFFECT_SOUND_LOOPED = ABILITY_EFFECT_SOUND_LOOPED;
+			part.ICON_TURN_OFF = ICON_TURN_OFF;
+			part.ICON_RESEARCH = ICON_RESEARCH;
+			part.gameUI = gameUI;
+			part.abilityTypeData = abilityTypeData;
+			part.ICON_NORMAL = ICON_NORMAL;
+			part.run();
 		}
 		for (final String alias : buffData.keySet()) {
 			// 待办：基本可以确定 WC3 里 buff 与技能存在同一张
@@ -163,7 +197,7 @@ public class AbilityDataUI {
 						: targetArtPaths.get(Math.max(0, Math.min(i, targetAttachmentIndexMax)));
 				final String attachmentPointKey = tryGet(BUFF_TARGET_ART_ATTACHMENT_POINT, i);
 				final List<String> attachmentPoints = abilityTypeData.getFieldAsList(attachmentPointKey);
-				targetArt.add(new EffectAttachmentUI(modelPath, attachmentPoints));
+				targetArt.add(new com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability.EffectAttachmentUI(modelPath, attachmentPoints));
 			}
 			final List<EffectAttachmentUI> specialArt = new ArrayList<>();
 			final List<String> specialArtPaths = Arrays
@@ -172,7 +206,7 @@ public class AbilityDataUI {
 				final String modelPath = specialArtPaths.get(i);
 				final List<String> attachmentPoints = Arrays
 						.asList(abilityTypeData.getFieldAsString(BUFF_SPECIAL_ART_ATTACHMENT_POINT, 0).split(","));
-				specialArt.add(new EffectAttachmentUI(modelPath, attachmentPoints));
+				specialArt.add(new com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability.EffectAttachmentUI(modelPath, attachmentPoints));
 			}
 			final List<EffectAttachmentUI> effectArt = new ArrayList<>();
 			final List<String> effectArtPaths = Arrays
@@ -185,20 +219,20 @@ public class AbilityDataUI {
 				final List<String> attachmentPoints = ((effectAttach == null) || effectAttach.isEmpty())
 						? Collections.emptyList()
 						: Arrays.asList(effectAttach);
-				effectArt.add(new EffectAttachmentUI(modelPath, attachmentPoints));
+				effectArt.add(new com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability.EffectAttachmentUI(modelPath, attachmentPoints));
 			}
 			final List<EffectAttachmentUI> missileArt = new ArrayList<>();
 			final List<String> missileArtPaths = Arrays
 					.asList(abilityTypeData.getFieldAsString(BUFF_MISSILE_ART, 0).split(","));
 			for (final String missileArtPath : missileArtPaths) {
-				missileArt.add(new EffectAttachmentUI(missileArtPath, Collections.emptyList()));
+				missileArt.add(new com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability.EffectAttachmentUI(missileArtPath, Collections.emptyList()));
 			}
 
 			final String effectSound = abilityTypeData.getFieldAsString(BUFF_ABILITY_EFFECT_SOUND, 0);
 			final String effectSoundLooped = abilityTypeData.getFieldAsString(BUFF_ABILITY_EFFECT_SOUND_LOOPED, 0);
 
 			this.rawcodeToBuffUI.put(War3ID.fromString(alias),
-					new BuffUI(new IconUI(iconNormal, iconNormalDisabled, 0, 0, iconTip, iconUberTip, '\0'), targetArt,
+					new com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability.BuffUI(new com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability.IconUI(iconNormal, iconNormalDisabled, 0, 0, iconTip, iconUberTip, '\0'), targetArt,
 							specialArt, effectArt, missileArt, effectSound, effectSoundLooped));
 		}
 		for (final String alias : unitData.keySet()) {
@@ -213,7 +247,7 @@ public class AbilityDataUI {
 			final char iconHotkey = getHotkey(abilityTypeData, UNIT_HOTKEY);
 			final Texture iconNormal = gameUI.loadTexture(iconNormalPath);
 			final Texture iconNormalDisabled = gameUI.loadTexture(disable(iconNormalPath, this.disabledPrefix));
-			this.rawcodeToUnitUI.put(War3ID.fromString(alias), new UnitIconUI(iconNormal, iconNormalDisabled,
+			this.rawcodeToUnitUI.put(War3ID.fromString(alias), new com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability.UnitIconUI(iconNormal, iconNormalDisabled,
 					iconNormalX, iconNormalY, iconTip, iconUberTip, iconHotkey, reviveTip, awakenTip));
 		}
 		for (final String alias : itemData.keySet()) {
@@ -229,8 +263,8 @@ public class AbilityDataUI {
 			final Texture iconNormalDisabled = gameUI.loadTexture(disable(iconNormalPath, this.disabledPrefix));
 			this.rawcodeToItemUI
 					.put(War3ID.fromString(alias),
-							new ItemUI(
-									new IconUI(iconNormal, iconNormalDisabled, iconNormalX, iconNormalY, iconTip,
+							new com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability.ItemUI(
+									new com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability.IconUI(iconNormal, iconNormalDisabled, iconNormalX, iconNormalY, iconTip,
 											iconUberTip, iconHotkey),
 									abilityTypeData.getName(), iconDescription, iconNormalPath));
 		}
@@ -249,7 +283,7 @@ public class AbilityDataUI {
 				final char iconHotkey = getHotkey(upgradeTypeData, UPGRADE_HOTKEY, upgradeLevelValue);
 				final Texture iconNormal = gameUI.loadTexture(iconNormalPath);
 				final Texture iconNormalDisabled = gameUI.loadTexture(disable(iconNormalPath, this.disabledPrefix));
-				upgradeIconsByLevel.add(new IconUI(iconNormal, iconNormalDisabled, iconNormalX, iconNormalY, iconTip,
+				upgradeIconsByLevel.add(new com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability.IconUI(iconNormal, iconNormalDisabled, iconNormalX, iconNormalY, iconTip,
 						iconUberTip, iconHotkey));
 			}
 			this.rawcodeToUpgradeUI.put(War3ID.fromString(alias), upgradeIconsByLevel);
@@ -275,7 +309,7 @@ public class AbilityDataUI {
 		this.neutralInteractUI = getUI(War3ID.fromString("Anei")).getOnIconUI(0);
 	}
 
-	 static String parseUbertip(final Warcraft3MapRuntimeObjectData allObjectData, final String originalText) {
+	static String parseUbertip(final Warcraft3MapRuntimeObjectData allObjectData, final String originalText) {
 		String tooltipText = originalText;
 		int openBracketIndex = tooltipText.indexOf('<');
 		int closeBracketIndex = tooltipText.indexOf('>');
@@ -299,12 +333,10 @@ public class AbilityDataUI {
 				if (unit != null) {
 					if (percent) {
 						valueText = Integer.toString((int) (unit.readSLKTagFloat(codeTextParts[1]) * 100f));
-					}
-					else {
+					} else {
 						valueText = unit.readSLKTag(codeTextParts[1]);
 					}
-				}
-				else {
+				} else {
 					valueText = codeText + "{missing}";
 				}
 			}
@@ -319,17 +351,17 @@ public class AbilityDataUI {
 		return tooltipText;
 	}
 
-	 char getHotkey(final GameObject abilityTypeData, final String abilityHotkeyNormal) {
+	char getHotkey(final GameObject abilityTypeData, final String abilityHotkeyNormal) {
 		return getHotkey(abilityTypeData, abilityHotkeyNormal, 0);
 	}
 
-	 char getHotkey(final GameObject abilityTypeData, final String abilityHotkeyNormal, final int index) {
+	char getHotkey(final GameObject abilityTypeData, final String abilityHotkeyNormal, final int index) {
 		final String iconHotkeyString = abilityTypeData.getFieldAsString(abilityHotkeyNormal, index);
 		final char itemHotkey = getHotkeyChar(iconHotkeyString);
 		return itemHotkey;
 	}
 
-	 IconUI createBuiltInIconUI(final GameUI gameUI, final String key, final String disabledPrefix) {
+	IconUI createBuiltInIconUI(final GameUI gameUI, final String key, final String disabledPrefix) {
 		final Element builtInAbility = gameUI.getSkinData().get(key);
 		final String iconPath = gameUI.trySkinField(builtInAbility.getField("Art"));
 		final Texture icon = gameUI.loadTexture(iconPath);
@@ -340,7 +372,7 @@ public class AbilityDataUI {
 		final String uberTip = builtInAbility.getField("UberTip");
 		final String hotkeyString = builtInAbility.getField("Hotkey");
 		final char hotkey = getHotkeyChar(hotkeyString);
-		return new IconUI(icon, iconDisabled, buttonPositionX, buttonPositionY, tip, uberTip, hotkey);
+		return new com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability.IconUI(icon, iconDisabled, buttonPositionX, buttonPositionY, tip, uberTip, hotkey);
 	}
 
 	private IconUI createBuiltInIconUISplit(final GameUI gameUI, final String key, final String funckey,
@@ -360,7 +392,7 @@ public class AbilityDataUI {
 		final String uberTip = builtInAbility.getField("UberTip");
 		final String hotkeyString = builtInAbility.getField("Hotkey");
 		final char hotkey = getHotkeyChar(hotkeyString);
-		return new IconUI(icon, iconDisabled, buttonPositionX, buttonPositionY, tip, uberTip, hotkey);
+		return new com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability.IconUI(icon, iconDisabled, buttonPositionX, buttonPositionY, tip, uberTip, hotkey);
 	}
 
 	private char getHotkeyChar(final String hotkeyString) {
@@ -377,11 +409,10 @@ public class AbilityDataUI {
 					return WarsmashConstants.SPECIAL_ESCAPE_KEYCODE;
 				}
 				return (char) hotkeyInt;
-			}
-			else {
+			} else {
 				String resultStr;
 				try {
-					resultStr = new String(hotkeyString.getBytes(), "utf-8");
+					resultStr = new java.lang.String(hotkeyString.getBytes(), "utf-8");
 				}
 				catch (final UnsupportedEncodingException e) {
 					LOGGER.catching(e);
@@ -416,8 +447,7 @@ public class AbilityDataUI {
 		if (upgradeUI != null) {
 			if (level < upgradeUI.size()) {
 				return upgradeUI.get(level);
-			}
-			else {
+			} else {
 				return upgradeUI.get(upgradeUI.size() - 1);
 			}
 		}
@@ -509,7 +539,7 @@ public class AbilityDataUI {
 		return this.disabledPrefix;
 	}
 
-	 String tryGet(final String[] ids, final int index) {
+	String tryGet(final String[] ids, final int index) {
 		if ((index >= 0) && (index < ids.length)) {
 			return ids[index];
 		}
@@ -521,7 +551,7 @@ public class AbilityDataUI {
 	}
 
 	public void createRenderPeer(final COrderButton orderButton) {
-		this.buttonToRenderPeer.put(orderButton, new OrderButtonUI());
+		this.buttonToRenderPeer.put(orderButton, new com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability.OrderButtonUI());
 	}
 
 	public void removeRenderPeer(final COrderButton orderButton) {

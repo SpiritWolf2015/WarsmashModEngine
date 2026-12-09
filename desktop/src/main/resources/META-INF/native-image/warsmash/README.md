@@ -22,7 +22,10 @@
 4. 新增字段 / 类型可能需同步元数据；`tools/checks/check_native_image_config.py` 校验清单完整性
 
   Gson 的 `RuntimeTypeAdapterFactory.registerSubtype` 用 `.class` 字面量注册，静态分析可达；
-  业务类型由 tracing agent 补齐，不在此手写枚举。
+  业务类型由 tracing agent 补齐，不在此手写枚举。`AbilityBuilderFile` 是例外：`AbilityBuilderParserUtil`
+  直接以 `gson.fromJson(..., AbilityBuilderFile.class)` 解析 `abilityBehaviors` 配置，未登记无参构造器时
+  Gson 回退到 `UnsafeAllocator` 并在 native 产物上抛 `unsafeAllocated` 诊断，故在
+  `reachability-metadata.json` 与 `reflect-config.json` 精确登记该类型的构造器与字段。
 
 ## 依赖元数据核对
 
