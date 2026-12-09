@@ -53,7 +53,7 @@ ANTLR 生成配置使用 `-visitor -no-listener`，生成代码在 `build/genera
 
 ## 触发器与 CSimulation
 
-JASS 触发器在运行时操作 `CSimulation` 中的对象（`CUnit`、`CPlayer`、`CWidget` 等）。handle 类型通过 `Scope.registerHandleType()` 注册，与 Java 对象建立映射。详见 [游戏逻辑层](simulation.md)。
+JASS 触发器在运行时操作 `CSimulation` 中的对象（`CUnit`、`CPlayer`、`CWidget` 等）。handle 类型通过 `Scope.registerHandleType()` 注册，与 Java 对象建立映射。触发器注册类 native 对 null 句柄返回空事件句柄、不再解引用，避免地图脚本因空单位句柄中断；详见 [游戏逻辑层](simulation.md)。
 
 ## 已知事项
 
