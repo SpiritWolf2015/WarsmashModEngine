@@ -56,7 +56,11 @@ CUnitUpdateFogOfWarPart1 _s45p = _s45h._s45p;
 						}
 						if (distance <= radSq) {
 							final int xf = x * CPlayerFogOfWar.GRID_STEP;
-								new CUnitUpdateFogOfWarPart2(this.outer, game, detections, pathingGrid, x, flying, myXi, y).run();
+								final CUnitUpdateFogOfWarPart2 part2 = new CUnitUpdateFogOfWarPart2(this.outer,
+									game, detections, pathingGrid, x, flying, myXi, y);
+							part2.myY = myY; part2.fogOfWar = fogOfWar; part2.myYi = myYi;
+							part2.xf = xf; part2.myZ = myZ; part2.myX = myX;
+							part2.run();
 						}
 					}
 				}
