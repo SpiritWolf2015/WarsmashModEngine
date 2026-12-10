@@ -1,0 +1,53 @@
+# 容器化入口：编译、JUnit 测试、仓库门禁、对局服务器与大厅服务器。
+# 容器定位为 headless，不提供图形显示栈与画面转发，也不把正版 War3 资产打进镜像。
+# 正版资产与临时 ini 只在运行时以只读卷挂载，ini 内路径一律用正斜杠；
+# 用法：docker compose run --rm -v /path/to/war3:/opt/war3:ro -v /path/to/my.ini:/opt/warsmash.ini:ro server
+x-asset-mounts:
+  - "/path/to/war3:/opt/war3:ro"
+  - "/path/to/my.ini:/opt/warsmash.ini:ro"
+
+# 共用 builder 镜像的公共配置：源码 bind mount、依赖缓存命名卷、低影响 Gradle 参数。
+x-builder-base: &builder-base
+  build:
+    context: .
+    target: builder
+  image: warsmash-builder:latest
+  working_dir: /workspace
+  volumes:
+    - .:/workspace
+    - gradle-cache:/gradle-cache
+  environment:
+    GRADLE_USER_HOME: /gradle-cache
+
+services:
+  build:
+    <<: *builder-base
+    command: ["./gradlew", "build", "--no-daemon", "--max-workers", "2", "--priority", "low", "--no-parallel", "-Dorg.gradle.jvmargs=-Xmx1024m"]
+
+  test:
+    <<: *builder-base
+    command: ["./gradlew", ":shared:test", ":server:test", "--no-daemon", "--max-workers", "2", "--priority", "low", "--no-parallel", "-Dorg.gradle.jvmargs=-Xmx1024m"]
+
+  check:
+    <<: *builder-base
+    command: ["python", "tools/check_all.py"]
+
+  server:
+    <<: *builder-base
+    command: ["./gradlew", "server:run", "--no-daemon", "--max-workers", "2", "--priority", "low", "-Dorg.gradle.jvmargs=-Xmx1024m"]
+    ports:
+      - "6115:6115/udp"
+    stdin_open: true
+    tty: true
+
+  lobby:
+    build:
+      context: .
+      target: runtime
+    image: warsmash-server:latest
+    ports:
+      - "6119:6119/tcp"
+    command: ["java", "-cp", "/opt/warsmash/server-1.0.jar", "com.etheller.warsmash.networking.uberserver.GamingNetworkServerMain"]
+
+volumes:
+  gradle-cache:

@@ -1,0 +1,21 @@
+# 构建上下文排除项：只留源码、构建配置、门禁与文档所需的文件
+.git/
+.gradle/
+build/
+*/build/
+Logs/
+core/assets/Logs/
+__pycache__/
+*.py[cod]
+*.bak
+*.tmp
+users.db
+
+# 正版 War3 资产不进镜像层，运行时以只读卷挂载并用正斜杠路径的 ini 指向
+*.mpq
+*.w3x
+*.w3m
+*.blp
+*.dds
+*.tga
+*.flac
