@@ -12,10 +12,10 @@ public class StatBuffFromDataField {
 	private Boolean percentageOverride;
 	private DataFieldLetter targetMeleeField;
 	private DataFieldLetter targetRangeField;
-	
+
 	private transient NonStackingStatBuff buff;
 	private transient NonStackingStatBuff secondAtkBuff;
-	
+
 	public StatBuffFromDataField(StatBuffFromDataField statBuff) {
 		this.type = statBuff.getType();
 		this.percentageBooleanField = statBuff.getPercentageBooleanField();
@@ -79,7 +79,7 @@ public class StatBuffFromDataField {
 	public void setSecondAtkBuff(NonStackingStatBuff secondAtkBuff) {
 		this.secondAtkBuff = secondAtkBuff;
 	}
-	
+
 	public NonStackingStatBuffType convertToNonStackingType(CAbilityTypeAbilityBuilderLevelData abilityData) {
 		boolean percentage = false;
 		if (this.isPercentageOverride() != null) {
@@ -105,12 +105,20 @@ public class StatBuffFromDataField {
 			boolean targetMelee = false;
 			boolean targetRange = false;
 			if (this.getTargetMeleeField() != null) {
-				targetMelee = Integer.parseInt(
-						abilityData.getData().get(this.getTargetMeleeField().getIndex())) == 1;
+				try {
+					targetMelee = Integer.parseInt(
+							abilityData.getData().get(this.getTargetMeleeField().getIndex())) == 1;
+				} catch (NumberFormatException exc) {
+					targetMelee = false;
+				}
 			}
 			if (this.getTargetRangeField() != null) {
-				targetRange = Integer.parseInt(
-						abilityData.getData().get(this.getTargetRangeField().getIndex())) == 1;
+				try {
+					targetRange = Integer.parseInt(
+							abilityData.getData().get(this.getTargetRangeField().getIndex())) == 1;
+				} catch (NumberFormatException exc) {
+					targetRange = false;
+				}
 			}
 
 			return this.getType().toAtkNonStackingStatBuffType(percentage, targetMelee, targetRange);
