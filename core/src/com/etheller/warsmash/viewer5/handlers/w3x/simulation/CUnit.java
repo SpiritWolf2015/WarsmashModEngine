@@ -1,14 +1,9 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
-
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.List;
@@ -18,34 +13,25 @@ import java.util.Set;
 
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.IntIntMap;
-import com.etheller.interpreter.ast.scope.GlobalScope;
-import com.etheller.interpreter.ast.scope.TriggerExecutionScope;
 import com.etheller.interpreter.ast.scope.trigger.Trigger;
-import com.etheller.warsmash.parsers.jass.scope.CommonTriggerExecutionScope;
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.util.WarsmashConstants;
 import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.SequenceUtils;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.MovementType;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingFlags;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGridRemovablePathingMapInstance;
-import com.etheller.warsmash.viewer5.handlers.w3x.rendersim.RenderUnit;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnitStateNotifier;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbility;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbilityAttack;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbilityCategory;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbilityDisableType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbilityVisitor;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.GetAbilityByRawcodeVisitor;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.autocast.AutocastType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.autocast.CAutocastAbility;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.build.CAbilityBuildInProgress;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.cargohold.CAbilityCargoHold;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.generic.AbilityGenericSingleIconPassiveAbility;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.generic.CBuff;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.generic.CLevelingAbility;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.harvest.CAbilityHarvest;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.hero.CAbilityHero;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.inventory.CAbilityInventory;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.item.shop.CAbilityNeutralBuilding;
@@ -57,9 +43,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting.AbilityTarget;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting.AbilityTargetVisitor;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.buff.ABGenericTimedBuff;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.buff.ABTimedTickingPausedBuff;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.BehaviorAbilityVisitor;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.BehaviorTargetUnitVisitor;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CBehavior;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CBehaviorAttack;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CBehaviorAttackListener;
@@ -70,19 +54,12 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CBehavior
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CBehaviorMove;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CBehaviorPatrol;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CBehaviorStop;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CBehaviorStun;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CRangedBehavior;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.build.AbilityDisableWhileUpgradingVisitor;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.harvest.CBehaviorReturnResources;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CAttackType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CDefenseType;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CRegenType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CTargetType;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CWeaponType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUnitAttack;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitAttackDamageTakenListener;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitAttackDamageTakenModificationListener;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitAttackDamageTakenModificationListenerDamageModResult;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitAttackEvasionListener;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitAttackFinalDamageTakenModificationListener;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitAttackPostDamageListener;
@@ -92,11 +69,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.list
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitDeathReplacementEffectPriority;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitDeathReplacementResult;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitDeathReplacementStacking;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitDefaultAccuracyCheckListener;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitDefaultEtherealDamageModListener;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitDefaultLifestealListener;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitDefaultMagicImmuneDamageModListener;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitDefaultSleepListener;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitDefaultThornsListener;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.projectile.CAttackProjectile;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.projectile.CProjectile;
@@ -109,19 +82,15 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.COrderTarget
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIds;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CAllianceType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CPlayer;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CPlayerState;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.vision.CPlayerFogOfWar;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.vision.CUnitAttackVisionFogModifier;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.vision.CUnitDeathVisionFogModifier;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.region.CRegion;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.region.CRegionEnumFunction;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.region.CRegionManager;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.state.CUnitState;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.timers.CTimer;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.JassGameEventsWar3;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.enumtypes.CDamageType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.enumtypes.CEffectType;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.enumtypes.CFogState;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.unit.CUnitBehaviorChangeListener;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.unit.CUnitTypeJass;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.unit.CWidgetEvent;
@@ -133,9 +102,9 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.unit.StateModBuffTy
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityTargetCheckReceiver;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.BooleanAbilityActivationReceiver;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.BooleanAbilityTargetCheckReceiver;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.CommandStringErrorKeys;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.ResourceType;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.SimulationRenderComponent;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class CUnit extends CWidget {
 	private static final Logger LOGGER = LogManager.getLogger(CUnit.class);
@@ -144,167 +113,170 @@ public class CUnit extends CWidget {
 
 	private static RegionCheckerImpl regionCheckerImpl = new RegionCheckerImpl();
 
-	 War3ID typeId;
-	 float facing; // degrees
-	 float mana;
-	 int baseMaximumLife;
-	 int maximumLife;
-	 float lifeRegen;
-	 float lifeRegenStrengthBonus;
-	 float lifeRegenBonus;
-	 float manaRegen;
-	 float manaRegenIntelligenceBonus;
-	 float manaRegenBonus;
-	 int baseMaximumMana;
-	 int maximumMana;
-	 int speed;
-	 int agilityDefensePermanentBonus;
-	 float agilityDefenseTemporaryBonus;
-	 int permanentDefenseBonus;
-	 float temporaryDefenseBonus;
-	 float totalTemporaryDefenseBonus;
+	War3ID typeId;
+	float facing; // degrees
+	float mana;
+	int baseMaximumLife;
+	int maximumLife;
+	float lifeRegen;
+	float lifeRegenStrengthBonus;
+	float lifeRegenBonus;
+	float manaRegen;
+	float manaRegenIntelligenceBonus;
+	float manaRegenBonus;
+	int baseMaximumMana;
+	int maximumMana;
+	int speed;
+	int agilityDefensePermanentBonus;
+	float agilityDefenseTemporaryBonus;
+	int permanentDefenseBonus;
+	float temporaryDefenseBonus;
+	float totalTemporaryDefenseBonus;
 
-	 int speedBonus;
+	int speedBonus;
 
-	 CUnitDefaultThornsListener flatThornsListener = null;
-	 CUnitDefaultThornsListener percentThornsListener = null;
-	 CUnitDefaultLifestealListener lifestealListener = null;
+	CUnitDefaultThornsListener flatThornsListener = null;
+	CUnitDefaultThornsListener percentThornsListener = null;
+	CUnitDefaultLifestealListener lifestealListener = null;
 
-	 final List<StateModBuff> stateModBuffs = new ArrayList<>();
-	 final Map<NonStackingStatBuffType, Map<String, List<NonStackingStatBuff>>> nonStackingBuffs = new HashMap<>();
-	 final Map<String, List<NonStackingFx>> nonStackingFx = new HashMap<>();
-	 final Map<String, List<CBuff>> nonStackingDisplayBuffs = new HashMap<>();
+	final List<StateModBuff> stateModBuffs = new ArrayList<>();
+	final Map<NonStackingStatBuffType, Map<String, List<NonStackingStatBuff>>> nonStackingBuffs = new HashMap<>();
+	final Map<String, List<NonStackingFx>> nonStackingFx = new HashMap<>();
+	final Map<String, List<CBuff>> nonStackingDisplayBuffs = new HashMap<>();
 
-	 int currentDefenseDisplay;
-	 float currentDefense;
-	 float baseLifeRegenPerTick;
-	 float currentLifeRegenPerTick;
-	 float currentManaRegenPerTick;
-	 CDefenseType defenseType;
+	int currentDefenseDisplay;
+	float currentDefense;
+	float baseLifeRegenPerTick;
+	float currentLifeRegenPerTick;
+	float currentManaRegenPerTick;
+	CDefenseType defenseType;
 
 	private int cooldownEndTime = 0;
-	 float flyHeight;
-	 float turnRate;
-	 float propWindow;
-	 int playerIndex;
+	float flyHeight;
+	float turnRate;
+	float propWindow;
+	int playerIndex;
 
-	 final List<CAbility> abilities = new ArrayList<>();
-	 final List<CAbility> disabledAbilities = new ArrayList<>();
-	 final List<Trigger> onTickTriggers = new ArrayList<>();
+	final List<CAbility> abilities = new ArrayList<>();
+	final List<CAbility> disabledAbilities = new ArrayList<>();
+	final List<Trigger> onTickTriggers = new ArrayList<>();
 
-	 CBehavior currentBehavior;
-	 final Queue<COrder> orderQueue = new LinkedList<>();
-	 CUnitType unitType;
+	CBehavior currentBehavior;
+	final Queue<COrder> orderQueue = new LinkedList<>();
+	CUnitType unitType;
 
-	 Rectangle collisionRectangle;
-	 PathingGridRemovablePathingMapInstance pathingInstance;
+	Rectangle collisionRectangle;
+	PathingGridRemovablePathingMapInstance pathingInstance;
 
-	 final EnumSet<CUnitClassification> classifications = EnumSet.noneOf(CUnitClassification.class);
-	 final EnumSet<CTargetType> targetedAs = EnumSet.noneOf(CTargetType.class);
+	final EnumSet<CUnitClassification> classifications = EnumSet.noneOf(CUnitClassification.class);
+	final EnumSet<CTargetType> targetedAs = EnumSet.noneOf(CTargetType.class);
 
-	 int deathTurnTick;
-	 boolean raisable;
-	 boolean decays;
-	 boolean corpse;
-	 boolean boneCorpse;
-	 boolean falseDeath;
+	int deathTurnTick;
+	boolean raisable;
+	boolean decays;
+	boolean corpse;
+	boolean boneCorpse;
+	boolean falseDeath;
 
-	 transient CUnitAnimationListener unitAnimationListener;
+	transient CUnitAnimationListener unitAnimationListener;
 
 	// 如果这里用触发器，那么 transient 标记就变得很
 	// 可疑——本来就可疑——但我原本是想用它们告诉我们
 	// 若以后做游戏状态存档，哪些字段不该被持久化
-	 transient CUnitStateNotifier stateNotifier = new CUnitStateNotifier();
-	 transient List<StateListenerUpdate> stateListenersUpdates = new ArrayList<>();
-	 float acquisitionRange;
+	transient CUnitStateNotifier stateNotifier = new CUnitStateNotifier();
+	transient List<StateListenerUpdate> stateListenersUpdates = new ArrayList<>();
+	float acquisitionRange;
 	private transient static AutoAttackTargetFinderEnum autoAttackTargetFinderEnum = new AutoAttackTargetFinderEnum();
 	private transient static AutocastTargetFinderEnum autocastTargetFinderEnum = new AutocastTargetFinderEnum();
-	 transient CAutocastAbility autocastAbility = null;
+	transient CAutocastAbility autocastAbility = null;
 
-	 transient CBehaviorMove moveBehavior;
+	transient CBehaviorMove moveBehavior;
 	private transient CBehaviorAttack attackBehavior;
 	private transient CBehaviorAttackMove attackMoveBehavior;
 	private transient CBehaviorFollow followBehavior;
-	 transient CBehaviorPatrol patrolBehavior;
-	 transient CBehaviorStop stopBehavior;
-	 transient CBehaviorHoldPosition holdPositionBehavior;
+	transient CBehaviorPatrol patrolBehavior;
+	transient CBehaviorStop stopBehavior;
+	transient CBehaviorHoldPosition holdPositionBehavior;
 	private transient CBehaviorBoardTransport boardTransportBehavior;
-	 boolean constructing = false;
-	 boolean constructingPaused = false;
-	 boolean structure;
-	 War3ID upgradeIdType = null;
-	 float constructionProgress;
-	 boolean hidden = false;
-	 boolean paused = false;
-	 boolean acceptingOrders = true;
-	 boolean invulnerable = false;
+	boolean constructing = false;
+	boolean constructingPaused = false;
+	boolean structure;
+	War3ID upgradeIdType = null;
+	float constructionProgress;
+	boolean hidden = false;
+	boolean paused = false;
+	boolean acceptingOrders = true;
+	boolean invulnerable = false;
 	private boolean magicImmune = false;
-	 boolean morphImmune = false;
-	 boolean resistant = false;
-	 boolean autoAttack = true;
-	 boolean autoCast = true;
-	 boolean assistAlly = true;
-	 boolean moveDisabled = false;
-	 boolean noUnitCollision = false;
-	 boolean noBuildingCollision = false;
-	 CBehavior defaultBehavior;
-	 CBehavior interruptedDefaultBehavior;
-	 CBehavior interruptedBehavior;
-	 COrder lastStartedOrder = null;
-	 CUnit worker;
-	 boolean workerInside;
+	boolean morphImmune = false;
+	boolean resistant = false;
+	boolean autoAttack = true;
+	boolean autoCast = true;
+	boolean assistAlly = true;
+	boolean moveDisabled = false;
+	boolean noUnitCollision = false;
+	boolean noBuildingCollision = false;
+	CBehavior defaultBehavior;
+	CBehavior interruptedDefaultBehavior;
+	CBehavior interruptedBehavior;
+	COrder lastStartedOrder = null;
+	CUnit worker;
+	boolean workerInside;
 	private int powerWorkers;
-	 final War3ID[] buildQueue = new War3ID[WarsmashConstants.BUILD_QUEUE_SIZE];
-	 final QueueItemType[] buildQueueTypes = new QueueItemType[WarsmashConstants.BUILD_QUEUE_SIZE];
-	 boolean queuedUnitFoodPaid = false;
-	 AbilityTarget rallyPoint;
+	final War3ID[] buildQueue = new War3ID[WarsmashConstants.BUILD_QUEUE_SIZE];
+	final QueueItemType[] buildQueueTypes = new QueueItemType[WarsmashConstants.BUILD_QUEUE_SIZE];
+	boolean queuedUnitFoodPaid = false;
+	AbilityTarget rallyPoint;
 
-	 int foodMade;
-	 int foodUsed;
+	int foodMade;
+	int foodUsed;
 
 	private int triggerEditorCustomValue;
 
-	 List<CUnitAttack> unitSpecificAttacks;
+	List<CUnitAttack> unitSpecificAttacks;
 	private List<CUnitAttack> unitSpecificCurrentAttacks;
 	private boolean disableAttacks;
-	  CUnitAttackVisionFogModifier attackFogMod;
+	CUnitAttackVisionFogModifier attackFogMod;
 
-	private final Map<CUnitAttackPreDamageListenerPriority, List<CUnitAttackPreDamageListener>> preDamageListeners = new HashMap<>();
+	private final Map<CUnitAttackPreDamageListenerPriority,
+		List<CUnitAttackPreDamageListener>> preDamageListeners = new HashMap<>();
 	private final List<CUnitAttackPostDamageListener> postDamageListeners = new ArrayList<>();
-	 final List<CUnitAttackDamageTakenModificationListener> damageTakenModificationListeners = new ArrayList<>();
-	 final List<CUnitAttackFinalDamageTakenModificationListener> finalDamageTakenModificationListeners = new ArrayList<>();
-	 final List<CUnitAttackDamageTakenListener> damageTakenListeners = new ArrayList<>();
-	private final Map<CUnitDeathReplacementEffectPriority, List<CUnitDeathReplacementEffect>> deathReplacementEffects = new HashMap<>();
+	final List<CUnitAttackDamageTakenModificationListener> damageTakenModificationListeners = new ArrayList<>();
+	final List<CUnitAttackFinalDamageTakenModificationListener> finalDamageTakenModificationListeners = new ArrayList<>();
+	final List<CUnitAttackDamageTakenListener> damageTakenListeners = new ArrayList<>();
+	private final Map<CUnitDeathReplacementEffectPriority,
+		List<CUnitDeathReplacementEffect>> deathReplacementEffects = new HashMap<>();
 	private final List<CUnitAttackEvasionListener> evasionListeners = new ArrayList<>();
 	private final List<CUnitAttackProjReactionListener> attackProjReactionListeners = new ArrayList<>();
 	private final List<CUnitAbilityProjReactionListener> abilityProjReactionListeners = new ArrayList<>();
 	private final List<CUnitAbilityEffectReactionListener> abilityEffectReactionListeners = new ArrayList<>();
 
-	 final List<CUnitBehaviorChangeListener> behaviorChangeListeners = new ArrayList<>();
+	final List<CUnitBehaviorChangeListener> behaviorChangeListeners = new ArrayList<>();
 
-	 transient Set<CRegion> containingRegions = new LinkedHashSet<>();
-	 transient Set<CRegion> priorContainingRegions = new LinkedHashSet<>();
+	transient Set<CRegion> containingRegions = new LinkedHashSet<>();
+	transient Set<CRegion> priorContainingRegions = new LinkedHashSet<>();
 
-	 boolean constructionConsumesWorker;
-	 boolean explodesOnDeath;
-	 War3ID explodesOnDeathBuffId;
-	 final IntIntMap rawcodeToCooldownExpireTime = new IntIntMap();
-	 final IntIntMap rawcodeToCooldownStartTime = new IntIntMap();
+	boolean constructionConsumesWorker;
+	boolean explodesOnDeath;
+	War3ID explodesOnDeathBuffId;
+	final IntIntMap rawcodeToCooldownExpireTime = new IntIntMap();
+	final IntIntMap rawcodeToCooldownStartTime = new IntIntMap();
 
-	 byte invisLevels = 0;
-	 CTimer fadeTimer;
-	 final List<Integer> detectorLevels = new ArrayList<>(1);
-	 long detections = 0;
+	byte invisLevels = 0;
+	CTimer fadeTimer;
+	final List<Integer> detectorLevels = new ArrayList<>(1);
+	long detections = 0;
 
 	private MovementType movementOverride = null;
 
 	public CUnit(final int handleId, final int playerIndex, final float x, final float y, final float life,
 			final War3ID typeId, final float facing, final float mana, final int maximumLife, final float lifeRegen,
 			final int maximumMana, final int speed, final CUnitType unitType) {
-		super(handleId, x, y, life);new CUnitCUnitPart1(this, speed, mana, lifeRegen, typeId, maximumMana, unitType, playerIndex, facing, maximumLife).run();
+		super(handleId, x, y, life);new CUnitCUnitPart1(this,
+			speed, mana, lifeRegen, typeId, maximumMana, unitType, playerIndex, facing, maximumLife).run();
 	}
 
-	 void beginBehavior(final CSimulation game, final CBehavior behavior) {
+	void beginBehavior(final CSimulation game, final CBehavior behavior) {
 		if (this.currentBehavior != behavior) {
 			final int lastBehaviorHighlightOrderId = this.currentBehavior != null
 					? this.currentBehavior.getHighlightOrderId()
@@ -375,12 +347,10 @@ public class CUnit extends CWidget {
 		if (buff.getBuffType() == NonStackingStatBuffType.ALLATK) {
 			Map<String, List<NonStackingStatBuff>> buffKeyMap = this.nonStackingBuffs
 					.get(NonStackingStatBuffType.MELEEATK);new CUnitAddNonStackingStatBuffPart1(this, buffKeyMap, buff).run();
-		}
-		else if (buff.getBuffType() == NonStackingStatBuffType.ALLATKPCT) {
+		} else if (buff.getBuffType() == NonStackingStatBuffType.ALLATKPCT) {
 			Map<String, List<NonStackingStatBuff>> buffKeyMap = this.nonStackingBuffs
 					.get(NonStackingStatBuffType.MELEEATKPCT);new CUnitAddNonStackingStatBuffPart2(this, buff, buffKeyMap).run();
-		}
-		else {
+		} else {
 			Map<String, List<NonStackingStatBuff>> buffKeyMap = this.nonStackingBuffs.get(buff.getBuffType());
 			if (buffKeyMap == null) {
 				buffKeyMap = new HashMap<>();
@@ -399,7 +369,8 @@ public class CUnit extends CWidget {
 	public void removeNonStackingStatBuff(final NonStackingStatBuff buff) {
 		if (buff.getBuffType() == NonStackingStatBuffType.ALLATK) {
 			Map<String, List<NonStackingStatBuff>> buffKeyMap = this.nonStackingBuffs
-					.get(NonStackingStatBuffType.MELEEATK);new CUnitRemoveNonStackingStatBuffPart1(this, buff, buffKeyMap, LOGGER).run();
+					.get(NonStackingStatBuffType.MELEEATK);
+						new CUnitRemoveNonStackingStatBuffPart1(this, buff, buffKeyMap, LOGGER).run();
 			try {
 				buffKeyMap.get(buff.getStackingKey()).remove(buff);
 			}
@@ -408,10 +379,10 @@ public class CUnit extends CWidget {
 				LOGGER.error(e.getStackTrace().toString());
 				LOGGER.error("From: " + getTypeId().asStringValue());
 			}
-		}
-		else if (buff.getBuffType() == NonStackingStatBuffType.ALLATKPCT) {
+		} else if (buff.getBuffType() == NonStackingStatBuffType.ALLATKPCT) {
 			Map<String, List<NonStackingStatBuff>> buffKeyMap = this.nonStackingBuffs
-					.get(NonStackingStatBuffType.MELEEATKPCT);new CUnitRemoveNonStackingStatBuffPart2(this, LOGGER, buff, buffKeyMap).run();
+					.get(NonStackingStatBuffType.MELEEATKPCT);
+						new CUnitRemoveNonStackingStatBuffPart2(this, LOGGER, buff, buffKeyMap).run();
 			try {
 				buffKeyMap.get(buff.getStackingKey()).remove(buff);
 			}
@@ -420,8 +391,7 @@ public class CUnit extends CWidget {
 				LOGGER.error(e.getStackTrace().toString());
 				LOGGER.error("From: " + getTypeId().asStringValue());
 			}
-		}
-		else {
+		} else {
 			final Map<String, List<NonStackingStatBuff>> buffKeyMap = this.nonStackingBuffs.get(buff.getBuffType());
 			try {
 				buffKeyMap.get(buff.getStackingKey()).remove(buff);
@@ -463,7 +433,9 @@ new CUnitMethodsPart2(this).run(type);
 
 	public NonStackingFx addNonStackingFx(final CSimulation game, final String stackingKey, final War3ID id,
 			final CEffectType target) {
-		List<NonStackingFx> existingArts = this.nonStackingFx.get(stackingKey);final CUnitAddNonStackingFxPart2 _s45h = new CUnitAddNonStackingFxPart2(this, target, existingArts, stackingKey, id, game);
+		List<NonStackingFx> existingArts = this.nonStackingFx.get(stackingKey);
+			final CUnitAddNonStackingFxPart2 _s45h = new CUnitAddNonStackingFxPart2(this,
+				target, existingArts, stackingKey, id, game);
 _s45h.run();
 NonStackingFx newFx = _s45h.newFx;
 		return newFx;
@@ -480,7 +452,9 @@ NonStackingFx newFx = _s45h.newFx;
 	}
 
 	public void addNonStackingDisplayBuff(final CSimulation game, final String stackingKey, final CBuff buff) {
-		List<CBuff> existingBuffs = this.nonStackingDisplayBuffs.get(stackingKey);final CUnitAddNonStackingDisplayBuffPart1 _s45h = new CUnitAddNonStackingDisplayBuffPart1(this, buff, game, stackingKey, existingBuffs);
+		List<CBuff> existingBuffs = this.nonStackingDisplayBuffs.get(stackingKey);
+			final CUnitAddNonStackingDisplayBuffPart1 _s45h = new CUnitAddNonStackingDisplayBuffPart1(this,
+				buff, game, stackingKey, existingBuffs);
 _s45h.run();
 CBuff currentBuff = _s45h.currentBuff;
 	}
@@ -488,7 +462,8 @@ CBuff currentBuff = _s45h.currentBuff;
 	public void removeNonStackingDisplayBuff(final CSimulation game, final String stackingKey, final CBuff buff) {
 		final List<CBuff> existingBuffs = this.nonStackingDisplayBuffs.get(stackingKey);
 		if (existingBuffs != null) {
-			existingBuffs.remove(buff);final CUnitRemoveNonStackingDisplayBuffPart2 _s45h = new CUnitRemoveNonStackingDisplayBuffPart2(this, buff);
+			existingBuffs.remove(buff);
+				final CUnitRemoveNonStackingDisplayBuffPart2 _s45h = new CUnitRemoveNonStackingDisplayBuffPart2(this, buff);
 _s45h.run();
 CBuff currentBuff = _s45h.currentBuff;
 
@@ -501,11 +476,12 @@ CBuff currentBuff = _s45h.currentBuff;
 		}
 	}
 
-	 void initializeNonStackingBuffs() {
-		this.nonStackingBuffs.put(NonStackingStatBuffType.ATKSPD, new HashMap<>(1));new CUnitInitializeNonStackingBuffsPart1(this).run();
+	void initializeNonStackingBuffs() {
+		this.nonStackingBuffs.put(NonStackingStatBuffType.ATKSPD, new HashMap<>(1));
+			new CUnitInitializeNonStackingBuffsPart1(this).run();
 	}
 
-	 void initializeListenerLists() {
+	void initializeListenerLists() {
 		for (final CUnitAttackPreDamageListenerPriority priority : CUnitAttackPreDamageListenerPriority.values()) {
 			this.preDamageListeners.put(priority, new ArrayList<>());
 		}
@@ -514,11 +490,12 @@ CBuff currentBuff = _s45h.currentBuff;
 		}
 	}
 
-	 void computeAllDerivedFields() {
-		this.baseLifeRegenPerTick = this.lifeRegen * WarsmashConstants.SIMULATION_STEP_TIME;new CUnitComputeAllDerivedFieldsPart1(this).run();
+	void computeAllDerivedFields() {
+		this.baseLifeRegenPerTick = this.lifeRegen * WarsmashConstants.SIMULATION_STEP_TIME;
+			new CUnitComputeAllDerivedFieldsPart1(this).run();
 	}
 
-	 void computeAllUnitStates(final CSimulation game) {
+	void computeAllUnitStates(final CSimulation game) {
 		computeUnitState(game, StateModBuffType.DETECTOR);new CUnitComputeAllUnitStatesPart1(this, game).run();
 	}
 
@@ -547,11 +524,13 @@ CBuff currentBuff = _s45h.currentBuff;
 	}
 
 	public void setAgilityDefensePermanentBonus(final int agilityDefensePermanentBonus) {
-		this.agilityDefensePermanentBonus = agilityDefensePermanentBonus;new CUnitSetAgilityDefensePermanentBonusPart1(this).run();
+		this.agilityDefensePermanentBonus = agilityDefensePermanentBonus;
+			new CUnitSetAgilityDefensePermanentBonusPart1(this).run();
 	}
 
 	public void setAgilityDefenseTemporaryBonus(final float agilityDefenseTemporaryBonus) {
-		this.agilityDefenseTemporaryBonus = agilityDefenseTemporaryBonus;new CUnitSetAgilityDefenseTemporaryBonusPart1(this).run();
+		this.agilityDefenseTemporaryBonus = agilityDefenseTemporaryBonus;
+			new CUnitSetAgilityDefenseTemporaryBonusPart1(this).run();
 	}
 
 	public void setPermanentDefenseBonus(final int permanentDefenseBonus) {
@@ -601,8 +580,7 @@ CBuff currentBuff = _s45h.currentBuff;
 	public void add(final CSimulation simulation, final CBuff ability) {
 		if (this.abilities.contains(ability) && (ability instanceof ABGenericTimedBuff)) {
 			((ABGenericTimedBuff) ability).updateExpiration(simulation, this);
-		}
-		else {
+		} else {
 			this.abilities.add(ability);new CUnitAddPart1(this, simulation, ability).run();
 		}
 	}
@@ -610,8 +588,7 @@ CBuff currentBuff = _s45h.currentBuff;
 	public void remove(final CSimulation simulation, final CAbility ability) {
 		if (this.disabledAbilities.contains(ability)) {
 			this.abilities.remove(ability);new CUnitRemovePart2(this, ability, simulation).run();
-		}
-		else {
+		} else {
 			this.abilities.remove(ability);new CUnitRemovePart3(this, ability, simulation).run();
 		}
 	}
@@ -638,8 +615,7 @@ CBuff currentBuff = _s45h.currentBuff;
 					}
 				}
 			}
-		}
-		else {
+		} else {
 			for (final CAbility ability : new ArrayList<>(this.disabledAbilities)) {
 				if (ability.isRequirementsMet(simulation, this)) {
 					ability.setDisabled(false, CAbilityDisableType.REQUIREMENTS);
@@ -660,8 +636,8 @@ CBuff currentBuff = _s45h.currentBuff;
 	}
 
 	/**
-	 * @return facing in DEGREES
-	 */
+	* @return facing in DEGREES
+	*/
 	public float getFacing() {
 		return this.facing;
 	}
@@ -701,7 +677,8 @@ CBuff currentBuff = _s45h.currentBuff;
 	}
 
 	public void addMaxLifeRelative(final CSimulation game, final int hitPointBonus) {
-		final int oldMaximumLife = getMaximumLife();new CUnitAddMaxLifeRelativePart1(this, oldMaximumLife, hitPointBonus, game).run();
+		final int oldMaximumLife = getMaximumLife();
+			new CUnitAddMaxLifeRelativePart1(this, oldMaximumLife, hitPointBonus, game).run();
 	}
 
 	public void setMaximumMana(final int maximumMana) {
@@ -717,12 +694,12 @@ CBuff currentBuff = _s45h.currentBuff;
 	}
 
 	/** 更新一帧模拟逻辑，返回 true 表示该把此单位从游戏中移除。
-	 */
+	*/
 public boolean update(final CSimulation game) {
 return new CUnitMethodsPart1(this, LOGGER).run(game);
 }
 
-	 void popoutWorker(final CSimulation game) {
+	void popoutWorker(final CSimulation game) {
 		if ((this.worker != null) && this.workerInside) {
 			this.worker.setInvulnerable(false);
 			this.worker.setHidden(false);
@@ -754,15 +731,14 @@ return new CUnitMethodsPart1(this, LOGGER).run(game);
 				if (booleanTargetReceiver.isTargetable()) {
 					return this.order(game, this.autocastAbility.getBaseOrderId(), null);
 				}
-			}
-			else if (this.autocastAbility.getAutocastType() != AutocastType.NONE) {
+			} else if (this.autocastAbility.getAutocastType() != AutocastType.NONE) {
 				if (this.collisionRectangle != null) {
 					tempRect.set(this.collisionRectangle);
-				}
-				else {
+				} else {
 					tempRect.set(getX(), getY(), 0, 0);
 				}
-				final float halfSize = this.acquisitionRange;new CUnitAutoAcquireAutocastTargetsPart1(this, halfSize, autocastTargetFinderEnum, game, disableMove).run();
+				final float halfSize = this.acquisitionRange;
+					new CUnitAutoAcquireAutocastTargetsPart1(this, halfSize, autocastTargetFinderEnum, game, disableMove).run();
 				if (autocastTargetFinderEnum.currentUnitTarget != null) {
 					this.order(game, this.autocastAbility.getBaseOrderId(), autocastTargetFinderEnum.currentUnitTarget);
 					return true;
@@ -776,11 +752,11 @@ return new CUnitMethodsPart1(this, LOGGER).run(game);
 		if (!getCurrentAttacks().isEmpty() && !this.classifications.contains(CUnitClassification.PEON)) {
 			if (this.collisionRectangle != null) {
 				tempRect.set(this.collisionRectangle);
-			}
-			else {
+			} else {
 				tempRect.set(getX(), getY(), 0, 0);
 			}
-			final float halfSize = this.acquisitionRange;new CUnitAutoAcquireAttackTargetsPart1(this, halfSize, autoAttackTargetFinderEnum, game, disableMove).run();
+			final float halfSize = this.acquisitionRange;
+				new CUnitAutoAcquireAttackTargetsPart1(this, halfSize, autoAttackTargetFinderEnum, game, disableMove).run();
 			return autoAttackTargetFinderEnum.foundAnyTarget;
 		}
 		return false;
@@ -806,17 +782,18 @@ new CUnitMethodsPart11(this).run(game, order, queue);
 			return true;
 		}
 		for (final CAbility ability : this.abilities) {
-			final BooleanAbilityActivationReceiver activationReceiver = BooleanAbilityActivationReceiver.INSTANCE;new CUnitOrderPart1(this, simulation, orderId, activationReceiver, ability).run();
+			final BooleanAbilityActivationReceiver activationReceiver = BooleanAbilityActivationReceiver.INSTANCE;
+				new CUnitOrderPart1(this, simulation, orderId, activationReceiver, ability).run();
 			if (activationReceiver.isOk()) {
 				if (target == null) {
 					final BooleanAbilityTargetCheckReceiver<Void> booleanTargetReceiver = BooleanAbilityTargetCheckReceiver
-							.<Void>getInstance().reset();new CUnitOrderPart3(this, orderId, booleanTargetReceiver, simulation, ability).run();
+							.<Void>getInstance().reset();
+								new CUnitOrderPart3(this, orderId, booleanTargetReceiver, simulation, ability).run();
 					if (booleanTargetReceiver.isTargetable()) {
 						order(simulation, new COrderNoTarget(ability.getHandleId(), orderId, false), false);
 						return true;
 					}
-				}
-				else {
+				} else {
 					final boolean targetable = target.visit(new CUnitOrderTargetVisitor(this, ability, simulation, orderId));
 					if (targetable) {
 						return true;
@@ -827,14 +804,13 @@ new CUnitMethodsPart11(this).run(game, order, queue);
 		return false;
 	}
 
-	 CBehavior beginOrder(final CSimulation game, final COrder order) {
+	CBehavior beginOrder(final CSimulation game, final COrder order) {
 		this.lastStartedOrder = order;final CUnitBeginOrderPart2 _s45h6 = new CUnitBeginOrderPart2(this);
 _s45h6.run();
 CBehavior nextBehavior = _s45h6.nextBehavior;
 		if (order != null) {
 			nextBehavior = order.begin(game, this);
-		}
-		else {
+		} else {
 			nextBehavior = this.defaultBehavior;
 		}
 		return nextBehavior;
@@ -932,19 +908,22 @@ CBehavior nextBehavior = _s45h6.nextBehavior;
 	}
 
 	public void setPointAndCheckUnstuck(final float newX, final float newY, final CSimulation game) {
-		final CWorldCollision collision = game.getWorldCollision();final CUnitSetPointAndCheckUnstuckPart3 _s45h = new CUnitSetPointAndCheckUnstuckPart3(this, newX, newY, game);
+		final CWorldCollision collision = game.getWorldCollision();
+			final CUnitSetPointAndCheckUnstuckPart3 _s45h = new CUnitSetPointAndCheckUnstuckPart3(this, newX, newY, game);
 _s45h.run();
-CUnitSetPointAndCheckUnstuckPart2 _s45h7 = _s45h._s45h7;float outputY = _s45h.outputY;PathingGrid pathingGrid = _s45h.pathingGrid;float collisionSize = _s45h7.collisionSize;int checkY = _s45h7.checkY;int checkX = _s45h7.checkX;float outputX = _s45h7.outputX;
+CUnitSetPointAndCheckUnstuckPart2 _s45h7 = _s45h._s45h7;
+	float outputY = _s45h.outputY;
+		PathingGrid pathingGrid = _s45h.pathingGrid;
+			float collisionSize = _s45h7.collisionSize;
+				int checkY = _s45h7.checkY;int checkX = _s45h7.checkX;float outputX = _s45h7.outputX;
 		if (isBuilding() && (this.unitType.getBuildingPathingPixelMap() != null)) {
 			tempRect.setSize(this.unitType.getBuildingPathingPixelMap().getWidth() * 32,
 					this.unitType.getBuildingPathingPixelMap().getHeight() * 32);
 			collisionSize = tempRect.getWidth() / 2;
-		}
-		else if (this.collisionRectangle != null) {
+		} else if (this.collisionRectangle != null) {
 			tempRect.set(this.collisionRectangle);
 			collisionSize = this.unitType.getCollisionSize();
-		}
-		else {
+		} else {
 			tempRect.setSize(16, 16);
 			collisionSize = this.unitType.getCollisionSize();
 		}
@@ -971,8 +950,9 @@ CUnitSetPointAndCheckUnstuckPart2 _s45h7 = _s45h._s45h7;float outputY = _s45h.ou
 		final float prevX = getX();new CUnitSetPointPart1(this, collision, prevX, newX, regionManager, newY).run();
 	}
 
-	 void checkRegionEvents(final CRegionManager regionManager) {
-		final Set<CRegion> temp = this.containingRegions;new CUnitCheckRegionEventsPart1(this, regionCheckerImpl, regionManager, temp).run();
+	void checkRegionEvents(final CRegionManager regionManager) {
+		final Set<CRegion> temp = this.containingRegions;
+			new CUnitCheckRegionEventsPart1(this, regionCheckerImpl, regionManager, temp).run();
 		for (final CRegion region : this.priorContainingRegions) {
 			if (!this.containingRegions.contains(region)) {
 				regionManager.onUnitLeaveRegion(this, region);
@@ -1010,7 +990,8 @@ double dy = _s45h.dy;
 	}
 
 	public double distance(final AbilityTarget target) {
-		double dx = StrictMath.abs(target.getX() - getX());final CUnitDistancePart5 _s45h = new CUnitDistancePart5(this, target, dx);
+		double dx = StrictMath.abs(target.getX() - getX());
+			final CUnitDistancePart5 _s45h = new CUnitDistancePart5(this, target, dx);
 _s45h.run();
 double dy = _s45h.dy;CUnitDistancePart2 _s45h9 = _s45h._s45h9;double groundDistance = _s45h9.groundDistance;
 		if (groundDistance < 0) {
@@ -1099,8 +1080,7 @@ CUnitDistancePart3 _s45h10 = _s45h._s45h10;double groundDistance = _s45h.groundD
 			if (!wasDead) {
 				kill(simulation, source);
 			}
-		}
-		else {
+		} else {
 			if ((this.currentBehavior == null)
 					|| ((this.currentBehavior == this.defaultBehavior) && this.currentBehavior.interruptable())) {
 				boolean foundMatchingReturnFireAttack = false;
@@ -1111,7 +1091,8 @@ CUnitDistancePart3 _s45h10 = _s45h._s45h10;double groundDistance = _s45h.groundD
 							final CBehaviorAttack attackBehaviorForAtk = getAttackBehavior();
 							if (attackBehaviorForAtk != null) {
 								beginBehavior(simulation, attackBehaviorForAtk.reset(simulation, OrderIds.attack,
-										attack, source, false, CBehaviorAttackListener.DO_NOTHING));new CUnitDamagePart3(this, foundMatchingReturnFireAttack).run();
+										attack, source, false, CBehaviorAttackListener.DO_NOTHING));
+											new CUnitDamagePart3(this, foundMatchingReturnFireAttack).run();
 								break;
 							}
 						}
@@ -1126,7 +1107,7 @@ CUnitDistancePart3 _s45h10 = _s45h._s45h10;double groundDistance = _s45h.groundD
 		return trueDamage;
 	}
 
-	 void kill(final CSimulation simulation, final CUnit source) {
+	void kill(final CSimulation simulation, final CUnit source) {
 		beginBehavior(simulation, null);
 
 		final CUnitDeathReplacementResult result = new CUnitDeathReplacementResult();
@@ -1161,12 +1142,12 @@ CUnitDistancePart3 _s45h10 = _s45h._s45h10;double groundDistance = _s45h.groundD
 
 		if (this.constructing) {
 			simulation.createDeathExplodeEffect(this, this.explodesOnDeathBuffId);
-		}
-		else {
+		} else {
 			this.deathTurnTick = simulation.getGameTurnTick();
 		}
 
-		final CPlayer player = simulation.getPlayer(this.playerIndex);final CUnitKillPart1 _s45h11 = new CUnitKillPart1(this, player, source, simulation);
+		final CPlayer player = simulation.getPlayer(this.playerIndex);
+			final CUnitKillPart1 _s45h11 = new CUnitKillPart1(this, player, source, simulation);
 _s45h11.run();
 CPlayer sourcePlayer = _s45h11.sourcePlayer;
 		if (isExplodesOnDeath()) {
@@ -1194,16 +1175,17 @@ CPlayer sourcePlayer = _s45h11.sourcePlayer;
 			final CUnit targetUnit = (CUnit) target;
 			final CUnitType targetUnitType = targetUnit.getUnitType();
 			if (targetUnit.isBuilding() && (targetUnitType.getBuildingPathingPixelMap() != null)) {
-				final BufferedImage buildingPathingPixelMap = targetUnitType.getBuildingPathingPixelMap();final CUnitCanReachPart3 _s45h = new CUnitCanReachPart3(this, target);
+				final BufferedImage buildingPathingPixelMap = targetUnitType.getBuildingPathingPixelMap();
+					final CUnitCanReachPart3 _s45h = new CUnitCanReachPart3(this, target);
 _s45h.run();
 CUnitCanReachPart2 _s45h12 = _s45h._s45h12;float targetY = _s45h.targetY;float targetX = _s45h12.targetX;
 				if (canReachToPathing(range, targetUnit.getFacing(), buildingPathingPixelMap, targetX, targetY)) {
 					return true;
 				}
 			}
-		}
-		else if (target instanceof CDestructable) {
-			final CDestructable targetDest = (CDestructable) target;final CUnitCanReachPart1 _s45h13 = new CUnitCanReachPart1(this, targetDest, target);
+		} else if (target instanceof CDestructable) {
+			final CDestructable targetDest = (CDestructable) target;
+				final CUnitCanReachPart1 _s45h13 = new CUnitCanReachPart1(this, targetDest, target);
 _s45h13.run();
 float targetY = _s45h13.targetY;float targetX = _s45h13.targetX;BufferedImage pathingPixelMap = _s45h13.pathingPixelMap;
 			if ((pathingPixelMap != null) && canReachToPathing(range, 270, pathingPixelMap, targetX, targetY)) {
@@ -1222,9 +1204,18 @@ float targetY = _s45h13.targetY;float targetX = _s45h13.targetX;BufferedImage pa
 		if (buildingPathingPixelMap == null) {
 			return canReach(targetX, targetY, range);
 		}
-		final int rotation = ((int) rotationForPathing + 450) % 360;final CUnitCanReachToPathingPart3 _s45h = new CUnitCanReachToPathingPart3(this, targetX, buildingPathingPixelMap, range, rotation, targetY);
+		final int rotation = ((int) rotationForPathing + 450) % 360;
+			final CUnitCanReachToPathingPart3 _s45h = new CUnitCanReachToPathingPart3(this,
+				targetX, buildingPathingPixelMap, range, rotation, targetY);
 _s45h.run();
-int maxCheckX = _s45h.maxCheckX;CUnitCanReachToPathingPart2 _s45h14 = _s45h._s45h14;int gridWidth = _s45h14.gridWidth;int relativeGridX = _s45h14.relativeGridX;int minCheckY = _s45h14.minCheckY;int minCheckX = _s45h14.minCheckX;int rangeInCellsSquare = _s45h14.rangeInCellsSquare;int gridHeight = _s45h14.gridHeight;int relativeGridY = _s45h14.relativeGridY;int maxCheckY = _s45h14.maxCheckY;
+int maxCheckX = _s45h.maxCheckX;
+	CUnitCanReachToPathingPart2 _s45h14 = _s45h._s45h14;
+		int gridWidth = _s45h14.gridWidth;
+			int relativeGridX = _s45h14.relativeGridX;
+				int minCheckY = _s45h14.minCheckY;
+					int minCheckX = _s45h14.minCheckX;
+						int rangeInCellsSquare = _s45h14.rangeInCellsSquare;
+							int gridHeight = _s45h14.gridHeight;int relativeGridY = _s45h14.relativeGridY;int maxCheckY = _s45h14.maxCheckY;
 		if ((minCheckX < gridWidth) && (maxCheckX >= 0)) {
 			if ((minCheckY < gridHeight) && (maxCheckY >= 0)) {
 				if (minCheckX < 0) {
@@ -1260,36 +1251,32 @@ int maxCheckX = _s45h.maxCheckX;CUnitCanReachToPathingPart2 _s45h14 = _s45h._s45
 			final int rotation) {
 
 		// Below: y is downwards (:()
-		int x;int y;
-				{
+		int x;int y; {
 			final Object _sw71 = rotation;
 				if ((((Number) _sw71).intValue() == 90)) {
 
 								x = checkY;y = buildingPathingPixelMap.getWidth() - 1 - checkX;
 
 
-				}
-				else if ((((Number) _sw71).intValue() == 180)) {
+				} else if ((((Number) _sw71).intValue() == 180)) {
 
 								x = buildingPathingPixelMap.getWidth() - 1 - checkX;y = buildingPathingPixelMap.getHeight() - 1 - checkY;
 
 
-				}
-				else if ((((Number) _sw71).intValue() == 270)) {
+				} else if ((((Number) _sw71).intValue() == 270)) {
 
-								x = buildingPathingPixelMap.getHeight() - 1 - checkY;final CUnitGetRGBFromPixelDataPart1 _s45g1 = new CUnitGetRGBFromPixelDataPart1(this, checkX);
+								x = buildingPathingPixelMap.getHeight() - 1 - checkY;
+									final CUnitGetRGBFromPixelDataPart1 _s45g1 = new CUnitGetRGBFromPixelDataPart1(this, checkX);
 _s45g1.run();
 y = _s45g1.y;
 
 
-				}
-				else if ((((Number) _sw71).intValue() == 0)) {
+				} else if ((((Number) _sw71).intValue() == 0)) {
 
 								x = checkX;
 								y = checkY;
 
-				}
-				else {
+				} else {
 
 								x = checkX;
 								y = checkY;
@@ -1353,8 +1340,7 @@ return new CUnitMethodsPart4(this).run(simulation, source, targeted, targetsAllo
 	public void setNoCollisionMovementType(final boolean active) {
 		if (active) {
 			this.movementOverride = MovementType.FOOT_NO_COLLISION;
-		}
-		else {
+		} else {
 			this.movementOverride = null;
 		}
 	}
@@ -1382,9 +1368,6 @@ return new CUnitMethodsPart4(this).run(simulation, source, targeted, targetsAllo
 	public void resurrect(final CSimulation simulation) {
 		simulation.getWorldCollision().removeUnit(this);new CUnitResurrectPart1(this, simulation).run();
 	}
-
-
-
 
 
 	public CBehaviorMove getMoveBehavior() {
@@ -1456,7 +1439,8 @@ return new CUnitMethodsPart4(this).run(simulation, source, targeted, targetsAllo
 		if (this.interruptedBehavior != null) {
 			return this.interruptedBehavior;
 		}
-		final COrder order = this.orderQueue.poll();final CUnitPollNextOrderBehaviorPart3 _s45h = new CUnitPollNextOrderBehaviorPart3(this, order, game);
+		final COrder order = this.orderQueue.poll();
+			final CUnitPollNextOrderBehaviorPart3 _s45h = new CUnitPollNextOrderBehaviorPart3(this, order, game);
 _s45h.run();
 CBehavior nextOrderBehavior = _s45h.nextOrderBehavior;
 		return nextOrderBehavior;
@@ -1554,7 +1538,7 @@ CBehavior nextOrderBehavior = _s45h.nextOrderBehavior;
 		return this.powerWorkers;
 	}
 
-	 void nudgeAround(final CSimulation simulation, final CUnit structure) {
+	void nudgeAround(final CSimulation simulation, final CUnit structure) {
 		setPointAndCheckUnstuck(structure.getX(), structure.getY(), simulation);
 	}
 
@@ -1593,36 +1577,35 @@ CBehavior nextOrderBehavior = _s45h.nextOrderBehavior;
 	public float getBuildQueueTimeRemaining(final CSimulation simulation) {
 		if (!isBuildQueueActive()) {
 			return 0;
-		}
-				{
+		} {
 			final Object _sw69 = this.buildQueueTypes[0];
 				if ((((Enum<?>) _sw69).name().equals("RESEARCH"))) {
-					 {
-								final War3ID rawcode = this.buildQueue[0];final CUnitGetBuildQueueTimeRemainingPart3 _s45p2 = new CUnitGetBuildQueueTimeRemainingPart3(this, rawcode, simulation);
+					{
+								final War3ID rawcode = this.buildQueue[0];
+									final CUnitGetBuildQueueTimeRemainingPart3 _s45p2 = new CUnitGetBuildQueueTimeRemainingPart3(this,
+										rawcode, simulation);
 _s45p2.run();
 CUpgradeType trainedUnitType = _s45p2.trainedUnitType;
 								return trainedUnitType.getBuildTime(simulation.getPlayer(this.playerIndex).getTechtreeUnlocked(rawcode));
 							}
 
-				}
-				else if ((((Enum<?>) _sw69).name().equals("SACRIFICE")) || (((Enum<?>) _sw69).name().equals("UNIT"))) {
-					 {
+				} else if ((((Enum<?>) _sw69).name().equals("SACRIFICE")) || (((Enum<?>) _sw69).name().equals("UNIT"))) {
+					{
 								final CUnitType trainedUnitType = simulation.getUnitData().getUnitType(this.buildQueue[0]);
 								return trainedUnitType.getBuildTime();
 							}
 
-				}
-				else if ((((Enum<?>) _sw69).name().equals("HERO_REVIVE"))) {
-					 {
-								final CUnit hero = simulation.getUnit(this.buildQueue[0].getValue());final CUnitGetBuildQueueTimeRemainingPart2 _s45p3 = new CUnitGetBuildQueueTimeRemainingPart2(this, hero);
+				} else if ((((Enum<?>) _sw69).name().equals("HERO_REVIVE"))) {
+					{
+								final CUnit hero = simulation.getUnit(this.buildQueue[0].getValue());
+									final CUnitGetBuildQueueTimeRemainingPart2 _s45p3 = new CUnitGetBuildQueueTimeRemainingPart2(this, hero);
 _s45p3.run();
 CUnitType trainedUnitType = _s45p3.trainedUnitType;
 								return simulation.getGameplayConstants().getHeroReviveTime(trainedUnitType.getBuildTime(),
 										hero.getHeroData().getHeroLevel());
 							}
 
-				}
-				else {
+				} else {
 
 								return 0;
 
@@ -1636,7 +1619,8 @@ new CUnitMethodsPart10(this).run(game, cancelIndex);
 
 	public void setBuildQueueItem(final CSimulation game, final int index, final War3ID rawcode,
 			final QueueItemType queueItemType) {
-		this.buildQueue[index] = rawcode;final CUnitSetBuildQueueItemPart4 _s45p1 = new CUnitSetBuildQueueItemPart4(this, index);
+		this.buildQueue[index] = rawcode;
+			final CUnitSetBuildQueueItemPart4 _s45p1 = new CUnitSetBuildQueueItemPart4(this, index);
 _s45p1.run();
 CPlayer player = _s45p1.player;
 		if (index == 0) {
@@ -1648,20 +1632,17 @@ CPlayer player = _s45p1.player;
 						final int newFoodUsed = player.getFoodUsed() + unitType.getFoodUsed();
 						if (newFoodUsed <= player.getFoodCap()) {
 							player.setFoodUsed(newFoodUsed);
-						}
-						else {
+						} else {
 							this.queuedUnitFoodPaid = false;new CUnitSetBuildQueueItemPart1(this, rawcode, game, player).run();
 						}
 					}
-				}
-				else if (queueItemType == QueueItemType.HERO_REVIVE) {
+				} else if (queueItemType == QueueItemType.HERO_REVIVE) {
 					final CUnitType unitType = game.getUnit(this.buildQueue[index].getValue()).getUnitType();
 					if (unitType.getFoodUsed() != 0) {
 						final int newFoodUsed = player.getFoodUsed() + unitType.getFoodUsed();
 						if (newFoodUsed <= player.getFoodCap()) {
 							player.setFoodUsed(newFoodUsed);
-						}
-						else {
+						} else {
 							this.queuedUnitFoodPaid = false;new CUnitSetBuildQueueItemPart3(this, game).run();
 						}
 					}
@@ -1672,14 +1653,14 @@ CPlayer player = _s45p1.player;
 
 	public void queueTrainingUnit(final CSimulation game, final War3ID rawcode) {
 		if (queue(game, rawcode, QueueItemType.UNIT)) {
-			final CPlayer player = game.getPlayer(this.playerIndex);final CUnitQueueTrainingUnitPart2 _s45h = new CUnitQueueTrainingUnitPart2(this, rawcode, game);
+			final CPlayer player = game.getPlayer(this.playerIndex);
+				final CUnitQueueTrainingUnitPart2 _s45h = new CUnitQueueTrainingUnitPart2(this, rawcode, game);
 _s45h.run();
 boolean isHeroType = _s45h.isHeroType;
 
 			if (isHeroType && (player.getHeroTokens() > 0)) {
 				player.setHeroTokens(player.getHeroTokens() - 1);
-			}
-			else {
+			} else {
 				player.chargeFor(unitType);
 			}
 		}
@@ -1687,13 +1668,14 @@ boolean isHeroType = _s45h.isHeroType;
 
 	public void queueSacrificingUnit(final CSimulation game, final War3ID rawcode, final CUnit sacrifice) {
 		if (queue(game, rawcode, QueueItemType.SACRIFICE)) {
-			sacrifice.setHidden(true);final CUnitQueueSacrificingUnitPart3 _s45h = new CUnitQueueSacrificingUnitPart3(this, sacrifice, rawcode, game);
+			sacrifice.setHidden(true);
+				final CUnitQueueSacrificingUnitPart3 _s45h = new CUnitQueueSacrificingUnitPart3(this, sacrifice, rawcode, game);
 _s45h.run();
-CUnitQueueSacrificingUnitPart2 _s45h18 = _s45h._s45h18;boolean isHeroType = _s45h.isHeroType;CPlayer player = _s45h18.player;CUnitType unitType = _s45h18.unitType;
+CUnitQueueSacrificingUnitPart2 _s45h18 = _s45h._s45h18;
+	boolean isHeroType = _s45h.isHeroType;CPlayer player = _s45h18.player;CUnitType unitType = _s45h18.unitType;
 			if (isHeroType && (player.getHeroTokens() > 0)) {
 				player.setHeroTokens(player.getHeroTokens() - 1);
-			}
-			else {
+			} else {
 				player.chargeFor(unitType);
 			}
 		}
@@ -1707,10 +1689,10 @@ CUnitQueueSacrificingUnitPart2 _s45h18 = _s45h._s45h18;boolean isHeroType = _s45
 
 	public void queueResearch(final CSimulation game, final War3ID rawcode) {
 		if (queue(game, rawcode, QueueItemType.RESEARCH)) {
-			final CPlayer player = game.getPlayer(this.playerIndex);new CUnitQueueResearchPart1(this, player, rawcode, game).run();
+			final CPlayer player = game.getPlayer(this.playerIndex);
+				new CUnitQueueResearchPart1(this, player, rawcode, game).run();
 		}
 	}
-
 
 
 	public void setRallyPoint(final AbilityTarget target) {
@@ -1726,7 +1708,6 @@ CUnitQueueSacrificingUnitPart2 _s45h18 = _s45h._s45h18;boolean isHeroType = _s45
 	}
 
 
-
 	@Override
 	public <T> T visit(final AbilityTargetVisitor<T> visitor) {
 		return visitor.accept(this);
@@ -1736,7 +1717,6 @@ CUnitQueueSacrificingUnitPart2 _s45h18 = _s45h._s45h18;boolean isHeroType = _s45
 	public <T> T visit(final CWidgetVisitor<T> visitor) {
 		return visitor.accept(this);
 	}
-
 
 
 	public int getFoodMade() {
@@ -1906,7 +1886,6 @@ CUnitQueueSacrificingUnitPart2 _s45h18 = _s45h._s45h18;boolean isHeroType = _s45
 	}
 
 
-
 	public boolean isBuilding() {
 		return this.structure;
 	}
@@ -1918,9 +1897,6 @@ CUnitQueueSacrificingUnitPart2 _s45h18 = _s45h._s45h18;boolean isHeroType = _s45
 	public void onRemove(final CSimulation simulation) {
 		final CPlayer player = simulation.getPlayer(this.playerIndex);new CUnitOnRemovePart1(this, simulation, player).run();
 	}
-
-
-
 
 
 	public void cancelUpgrade(final CSimulation game) {
@@ -1939,20 +1915,17 @@ CUnitQueueSacrificingUnitPart2 _s45h18 = _s45h._s45h18;boolean isHeroType = _s45
 								setLife(game, value);
 
 
-				}
-				else if ((((Enum<?>) _sw66).name().equals("MANA"))) {
+				} else if ((((Enum<?>) _sw66).name().equals("MANA"))) {
 
 								setMana(value);
 
 
-				}
-				else if ((((Enum<?>) _sw66).name().equals("MAX_LIFE"))) {
+				} else if ((((Enum<?>) _sw66).name().equals("MAX_LIFE"))) {
 
 								setMaximumLife((int) value);
 
 
-				}
-				else if ((((Enum<?>) _sw66).name().equals("MAX_MANA"))) {
+				} else if ((((Enum<?>) _sw66).name().equals("MAX_MANA"))) {
 
 								setMaximumMana((int) value);
 
@@ -1968,18 +1941,15 @@ CUnitQueueSacrificingUnitPart2 _s45h18 = _s45h._s45h18;boolean isHeroType = _s45
 
 								return getLife();
 
-				}
-				else if ((((Enum<?>) _sw65).name().equals("MANA"))) {
+				} else if ((((Enum<?>) _sw65).name().equals("MANA"))) {
 
 								return getMana();
 
-				}
-				else if ((((Enum<?>) _sw65).name().equals("MAX_LIFE"))) {
+				} else if ((((Enum<?>) _sw65).name().equals("MAX_LIFE"))) {
 
 								return getMaximumLife();
 
-				}
-				else if ((((Enum<?>) _sw65).name().equals("MAX_MANA"))) {
+				} else if ((((Enum<?>) _sw65).name().equals("MAX_MANA"))) {
 
 								return getMaximumMana();
 
@@ -1995,7 +1965,8 @@ return new CUnitMethodsPart6(this).run(whichUnitType);
 	public void addCheesyStateModBuff(final CSimulation game, final StateModBuffType type) {
 		// 这可能比原来的状态修改 buff 系统效率更低，
 		// 且无法用该值访问 Detector Levels 等数据
-		addStateModBuff(new StateModBuff(type, CHEESY_UNIQUE_NUMBER));new CUnitAddCheesyStateModBuffPart1(this, game, type).run();
+		addStateModBuff(new StateModBuff(type, CHEESY_UNIQUE_NUMBER));
+			new CUnitAddCheesyStateModBuffPart1(this, game, type).run();
 	}
 
 	public boolean removeCheesyStateModBuff(final CSimulation game, final StateModBuffType type) {
@@ -2046,8 +2017,7 @@ return new CUnitMethodsPart8(this).run(game, whichUnitType);
 		final CLevelingAbility ability = getAbility(GetAbilityByRawcodeVisitor.getInstance().reset(abilityId));
 		if (ability == null) {
 			return 0;
-		}
-		else {
+		} else {
 			return ability.getLevel();
 		}
 	}
@@ -2064,66 +2034,65 @@ return new CUnitMethodsPart8(this).run(game, whichUnitType);
 			final AbilityTarget target) {
 		if (target == null) {
 			fireSpellEventsNoTarget(game, eventId, ability);
-		}
-		else {
+		} else {
 			target.visit(new CUnitAnon701(CUnit.this, ability, eventId, game));
 		}
 	}
 
 	public void fireSpellEventsNoTarget(final CSimulation game, final JassGameEventsWar3 eventId,
 			final CAbility ability) {
-		final List<CWidgetEvent> eventList = getEventList(eventId);new CUnitFireSpellEventsNoTargetPart1(this, eventId, eventList, ability, game).run();
+		final List<CWidgetEvent> eventList = getEventList(eventId);
+			new CUnitFireSpellEventsNoTargetPart1(this, eventId, eventList, ability, game).run();
 	}
 
 	public void fireSpellEventsPointTarget(final CSimulation game, final JassGameEventsWar3 eventId,
 			final CAbility ability, final AbilityPointTarget target) {
-		final List<CWidgetEvent> eventList = getEventList(eventId);new CUnitFireSpellEventsPointTargetPart1(this, target, game, eventId, eventList, ability).run();
+		final List<CWidgetEvent> eventList = getEventList(eventId);
+			new CUnitFireSpellEventsPointTargetPart1(this, target, game, eventId, eventList, ability).run();
 	}
 
 	public void fireSpellEventsUnitTarget(final CSimulation game, final JassGameEventsWar3 eventId,
 			final CAbility ability, final CUnit target) {
-		final List<CWidgetEvent> eventList = getEventList(eventId);new CUnitFireSpellEventsUnitTargetPart1(this, ability, target, game, eventId, eventList).run();
+		final List<CWidgetEvent> eventList = getEventList(eventId);
+			new CUnitFireSpellEventsUnitTargetPart1(this, ability, target, game, eventId, eventList).run();
 	}
 
 	public void fireSpellEventsItemTarget(final CSimulation game, final JassGameEventsWar3 eventId,
 			final CAbility ability, final CItem target) {
-		final List<CWidgetEvent> eventList = getEventList(eventId);new CUnitFireSpellEventsItemTargetPart1(this, eventList, game, target, ability, eventId).run();
+		final List<CWidgetEvent> eventList = getEventList(eventId);
+			new CUnitFireSpellEventsItemTargetPart1(this, eventList, game, target, ability, eventId).run();
 	}
 
 	public void fireSpellEventsDestructableTarget(final CSimulation game, final JassGameEventsWar3 eventId,
 			final CAbility ability, final CDestructable target) {
-		final List<CWidgetEvent> eventList = getEventList(eventId);new CUnitFireSpellEventsDestructableTargetPart1(this, eventList, game, eventId, ability, target).run();
+		final List<CWidgetEvent> eventList = getEventList(eventId);
+			new CUnitFireSpellEventsDestructableTargetPart1(this, eventList, game, eventId, ability, target).run();
 	}
 
-	 JassGameEventsWar3 unitSpellEventToPlayerEvent(final JassGameEventsWar3 eventId) {
+	JassGameEventsWar3 unitSpellEventToPlayerEvent(final JassGameEventsWar3 eventId) {
 				{
 			final Object _sw61 = eventId;
 				if ((((Enum<?>) _sw61).name().equals("EVENT_UNIT_SPELL_CAST"))) {
 
 								return JassGameEventsWar3.EVENT_PLAYER_UNIT_SPELL_CAST;
 
-				}
-				else if ((((Enum<?>) _sw61).name().equals("EVENT_UNIT_SPELL_CHANNEL"))) {
+				} else if ((((Enum<?>) _sw61).name().equals("EVENT_UNIT_SPELL_CHANNEL"))) {
 
 								return JassGameEventsWar3.EVENT_PLAYER_UNIT_SPELL_CHANNEL;
 
-				}
-				else if ((((Enum<?>) _sw61).name().equals("EVENT_UNIT_SPELL_EFFECT"))) {
+				} else if ((((Enum<?>) _sw61).name().equals("EVENT_UNIT_SPELL_EFFECT"))) {
 
 								return JassGameEventsWar3.EVENT_PLAYER_UNIT_SPELL_EFFECT;
 
-				}
-				else if ((((Enum<?>) _sw61).name().equals("EVENT_UNIT_SPELL_FINISH"))) {
+				} else if ((((Enum<?>) _sw61).name().equals("EVENT_UNIT_SPELL_FINISH"))) {
 
 								return JassGameEventsWar3.EVENT_PLAYER_UNIT_SPELL_FINISH;
 
-				}
-				else if ((((Enum<?>) _sw61).name().equals("EVENT_UNIT_SPELL_ENDCAST"))) {
+				} else if ((((Enum<?>) _sw61).name().equals("EVENT_UNIT_SPELL_ENDCAST"))) {
 
 								return JassGameEventsWar3.EVENT_PLAYER_UNIT_SPELL_ENDCAST;
 
-				}
-				else {
+				} else {
 
 								return null;
 
@@ -2132,31 +2101,40 @@ return new CUnitMethodsPart8(this).run(game, whichUnitType);
 	}
 
 	public void firePickUpItemEvents(final CSimulation game, final CItem item) {
-		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_PICKUP_ITEM);new CUnitFirePickUpItemEventsPart1(this, eventList).run();
+		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_PICKUP_ITEM);
+		final CUnitFirePickUpItemEventsPart1 part = new CUnitFirePickUpItemEventsPart1(this, eventList);
+		part.game = game; part.item = item;
+		part.run();
 	}
 
 	public void fireOrderEvents(final CSimulation game, final COrderNoTarget order) {
-		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_ISSUED_ORDER);new CUnitFireOrderEventsPart3(this, game, eventList, order).run();
+		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_ISSUED_ORDER);
+			new CUnitFireOrderEventsPart3(this, game, eventList, order).run();
 	}
 
 	public void fireOrderEvents(final CSimulation game, final COrderTargetPoint order) {
-		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_ISSUED_POINT_ORDER);new CUnitFireOrderEventsPart2(this, game, eventList, order).run();
+		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_ISSUED_POINT_ORDER);
+			new CUnitFireOrderEventsPart2(this, game, eventList, order).run();
 	}
 
 	public void fireOrderEvents(final CSimulation game, final COrderTargetWidget order) {
-		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_ISSUED_TARGET_ORDER);new CUnitFireOrderEventsPart1(this, game, eventList, order).run();
+		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_ISSUED_TARGET_ORDER);
+			new CUnitFireOrderEventsPart1(this, game, eventList, order).run();
 	}
 
 	public void fireConstructFinishEvents(final CSimulation game) {
-		final CUnit constructingUnit = this.worker;new CUnitFireConstructFinishEventsPart1(this, game, constructingUnit).run();
+		final CUnit constructingUnit = this.worker;
+			new CUnitFireConstructFinishEventsPart1(this, game, constructingUnit).run();
 	}
 
 	public void fireTrainFinishEvents(final CSimulation game, final CUnit trainedUnit) {
-		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_TRAIN_FINISH);new CUnitFireTrainFinishEventsPart1(this, game, eventList, trainedUnit).run();
+		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_TRAIN_FINISH);
+			new CUnitFireTrainFinishEventsPart1(this, game, eventList, trainedUnit).run();
 	}
 
 	public void fireResearchFinishEvents(final CSimulation game, final War3ID researched) {
-		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_RESEARCH_FINISH);new CUnitFireResearchFinishEventsPart1(this, game, researched, eventList).run();
+		final List<CWidgetEvent> eventList = getEventList(JassGameEventsWar3.EVENT_UNIT_RESEARCH_FINISH);
+			new CUnitFireResearchFinishEventsPart1(this, game, researched, eventList).run();
 	}
 
 	public boolean isHero() {
@@ -2218,7 +2196,8 @@ new CUnitMethodsPart12(this).run(game);
 
 	public void addPreDamageListener(final CUnitAttackPreDamageListenerPriority priority,
 			final CUnitAttackPreDamageListener listener) {
-		List<CUnitAttackPreDamageListener> list = this.preDamageListeners.get(priority);new CUnitAddPreDamageListenerPart1(this, list, listener).run();
+		List<CUnitAttackPreDamageListener> list = this.preDamageListeners.get(priority);
+			new CUnitAddPreDamageListenerPart1(this, list, listener).run();
 	}
 
 	public void removePreDamageListener(final CUnitAttackPreDamageListenerPriority priority,
@@ -2274,7 +2253,8 @@ new CUnitMethodsPart5(this).run(listener);
 
 	public void addDeathReplacementEffect(final CUnitDeathReplacementEffectPriority priority,
 			final CUnitDeathReplacementEffect listener) {
-		List<CUnitDeathReplacementEffect> list = this.deathReplacementEffects.get(priority);new CUnitAddDeathReplacementEffectPart1(this, listener, list).run();
+		List<CUnitDeathReplacementEffect> list = this.deathReplacementEffects.get(priority);
+			new CUnitAddDeathReplacementEffectPart1(this, listener, list).run();
 	}
 
 	public void removeDeathReplacementEffect(final CUnitDeathReplacementEffectPriority priority,
@@ -2330,11 +2310,13 @@ new CUnitMethodsPart5(this).run(listener);
 	}
 
 	public void beginCooldown(final CSimulation game, final War3ID abilityId, final float cooldownDuration) {
-		final int gameTurnTick = game.getGameTurnTick();new CUnitBeginCooldownPart1(this, gameTurnTick, cooldownDuration, abilityId).run();
+		final int gameTurnTick = game.getGameTurnTick();
+			new CUnitBeginCooldownPart1(this, gameTurnTick, cooldownDuration, abilityId).run();
 	}
 
 	public int getCooldownRemainingTicks(final CSimulation game, final War3ID abilityId) {
-		final int expireTime = this.rawcodeToCooldownExpireTime.get(abilityId.getValue(), -1);final CUnitGetCooldownRemainingTicksPart4 _s45h = new CUnitGetCooldownRemainingTicksPart4(this, game);
+		final int expireTime = this.rawcodeToCooldownExpireTime.get(abilityId.getValue(), -1);
+			final CUnitGetCooldownRemainingTicksPart4 _s45h = new CUnitGetCooldownRemainingTicksPart4(this, game);
 _s45h.run();
 int gameTurnTick = _s45h.gameTurnTick;
 		if ((expireTime == -1) || (expireTime <= gameTurnTick)) {
@@ -2344,7 +2326,8 @@ int gameTurnTick = _s45h.gameTurnTick;
 	}
 
 	public int getCooldownLengthDisplayTicks(final CSimulation game, final War3ID abilityId) {
-		final int startTime = this.rawcodeToCooldownStartTime.get(abilityId.getValue(), -1);final CUnitGetCooldownLengthDisplayTicksPart4 _s45h = new CUnitGetCooldownLengthDisplayTicksPart4(this, abilityId);
+		final int startTime = this.rawcodeToCooldownStartTime.get(abilityId.getValue(), -1);
+			final CUnitGetCooldownLengthDisplayTicksPart4 _s45h = new CUnitGetCooldownLengthDisplayTicksPart4(this, abilityId);
 _s45h.run();
 int expireTime = _s45h.expireTime;
 		if ((startTime == -1) || (expireTime == -1)) {
