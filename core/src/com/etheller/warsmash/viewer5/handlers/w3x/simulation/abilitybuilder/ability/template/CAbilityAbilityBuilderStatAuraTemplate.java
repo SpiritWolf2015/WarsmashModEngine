@@ -30,7 +30,7 @@ public class CAbilityAbilityBuilderStatAuraTemplate extends AbilityGenericSingle
 	private List<CAbilityTypeAbilityBuilderLevelData> levelData;
 	private Map<String, Object> localStore;
 
-	private Set<CUnit> auraGroup;
+	private Set<CUnit> auraGroup = new HashSet<>();
 	private int loopTick = 0;
 
 	private static final Rectangle RECYCLE_RECT = new Rectangle();
