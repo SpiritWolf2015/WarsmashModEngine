@@ -1,4 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.ui;
+import java.util.EnumSet;
+
+import com.etheller.warsmash.viewer5.handlers.w3x.SecondaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.rendersim.RenderUnitType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CPlayerColor;
 
@@ -25,7 +28,8 @@ public class MeleeUISetCinematicScenePart1 {
 			this.outer.rootFrame.setText(this.outer.cinematicDialogueText, text);
 			this.outer.cinematicPortrait.setCinematicTalkingHead(
 					unitTypeData == null ? null : unitTypeData.getPortraitModel(), color.getHandleId(),
-					unitTypeData == null ? null : unitTypeData.getRequiredAnimationNames(), sceneDuration);
+					unitTypeData == null ? EnumSet.noneOf(SecondaryTag.class) : unitTypeData.getRequiredAnimationNames(),
+						sceneDuration);
 			this.outer.cinematicPortrait.talk(null, voiceoverDuration);
 	}
 }
