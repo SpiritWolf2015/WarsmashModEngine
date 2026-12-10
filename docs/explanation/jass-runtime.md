@@ -53,7 +53,7 @@ ANTLR 生成配置使用 `-visitor -no-listener`，生成代码在 `build/genera
 
 ## 触发器与 CSimulation
 
-JASS 触发器在运行时操作 `CSimulation` 中的对象（`CUnit`、`CPlayer`、`CWidget` 等）。handle 类型通过 `Scope.registerHandleType()` 注册，与 Java 对象建立映射。触发器注册类 native 对 null 句柄返回空事件句柄、不再解引用，避免地图脚本因空单位句柄中断；单位类 native 同样按各自返回类型对 null 句柄提前返回、不再解引用（nothing 返回 `null`、句柄返回空句柄、数值返回零值、布尔返回 `FALSE`），避免空单位句柄触发 `NullPointerException` 中断地图脚本；英雄技能选择类 native（如 `SelectHeroSkill`）同属 nothing 返回类型，按同一形态提前返回；渲染对等体类 native（如 `SetUnitTimeScale`）在 `War3MapViewer.getRenderPeer` 返回 null 时（渲染对等体尚未建立，与空句柄语义不同）同样按 nothing 语义提前返回 `null`、不再解引用 `RenderUnit.instance`，非 null 路径仍按原顺序设置动画速度；详见 [游戏逻辑层](simulation.md)。
+JASS 触发器在运行时操作 `CSimulation` 中的对象（`CUnit`、`CPlayer`、`CWidget` 等）。handle 类型通过 `Scope.registerHandleType()` 注册，与 Java 对象建立映射。触发器注册类 native 对 null 句柄返回空事件句柄、不再解引用，避免地图脚本因空单位句柄中断；单位类 native 同样按各自返回类型对 null 句柄提前返回、不再解引用（nothing 返回 `null`、句柄返回空句柄、数值返回零值、布尔返回 `FALSE`），避免空单位句柄触发 `NullPointerException` 中断地图脚本；英雄技能选择类 native（如 `SelectHeroSkill`）同属 nothing 返回类型，按同一形态提前返回；单位归属类 native（如 `SetUnitOwner`）也是 nothing 返回类型，在三个参数取值完成后、调用 `CUnit.setPlayerIndex` 之前按同一形态提前返回 `null`，非 null 路径仍按原顺序设置玩家索引；渲染对等体类 native（如 `SetUnitTimeScale`）在 `War3MapViewer.getRenderPeer` 返回 null 时（渲染对等体尚未建立，与空句柄语义不同）同样按 nothing 语义提前返回 `null`、不再解引用 `RenderUnit.instance`，非 null 路径仍按原顺序设置动画速度；详见 [游戏逻辑层](simulation.md)。
 
 ## 已知事项
 
