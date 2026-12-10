@@ -1,36 +1,11 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.rendersim;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingType;
-import java.util.EnumSet;
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Quaternion;
-import com.badlogic.gdx.math.Vector3;
-import com.etheller.warsmash.parsers.fdf.GameUI;
 import com.etheller.warsmash.util.RenderMathUtils;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxComplexInstance;
-import com.etheller.warsmash.viewer5.handlers.mdx.MdxModel;
-import com.etheller.warsmash.viewer5.handlers.mdx.Sequence;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens;
 import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
-import com.etheller.warsmash.viewer5.handlers.w3x.SecondaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.SequenceUtils;
-import com.etheller.warsmash.viewer5.handlers.w3x.SplatMover;
-import com.etheller.warsmash.viewer5.handlers.w3x.UnitSoundset;
 import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.BuildingShadow;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.MovementType;
-import com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability.AbilityDataUI;
-import com.etheller.warsmash.viewer5.handlers.w3x.rendersim.commandbuttons.CommandButtonListener;
-import com.etheller.warsmash.viewer5.handlers.w3x.rendersim.commandbuttons.CommandCardPopulatingAbilityVisitor;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CWidget;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbility;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.generic.AbilityGenericSingleIconPassiveAbility;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.generic.CBuff;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.timers.CTimer;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.enumtypes.CRarityControl;
 
 public class RenderUnitUpdateAnimationsPart1 {
 	public boolean swimming;
@@ -47,12 +22,13 @@ public class RenderUnitUpdateAnimationsPart1 {
 	public float dx;
 	public boolean standingOnWater;
 	public final RenderUnit outer;
-	public RenderUnitUpdateAnimationsPart1(final RenderUnit outer, final boolean swimming, final boolean colorNeedsUpdate, final boolean working, final boolean invisible, final War3MapViewer map, final float groundHeight) {
+	public RenderUnitUpdateAnimationsPart1(final RenderUnit outer, final boolean swimming, final boolean colorNeedsUpdate,
+		final boolean working, final boolean invisible, final War3MapViewer map, final float groundHeight) {
 		this.outer = outer;
 		this.currentWalkableUnder = currentWalkableUnder;
 		this.movementType = movementType;
 		this.dy = dy;
-		this.tempQuat = tempQuat;
+		this.tempQuat = RenderUnit.tempQuat;
 		this.deltaTime = deltaTime;
 		this.dx = dx;
 		this.standingOnWater = standingOnWater;
@@ -71,12 +47,11 @@ public class RenderUnitUpdateAnimationsPart1 {
 		if (invisible && !this.outer.invisible) {
 			// 立即变为隐形
 			colorNeedsUpdate = true;
-		}
-		else if (!invisible && this.outer.invisible) {
+		} else if (!invisible && this.outer.invisible) {
 			// 立即显示
 			colorNeedsUpdate = true;
-		}
-		else if ((this.outer.simulationUnit.getFadeTimer() != null) && this.outer.simulationUnit.getFadeTimer().isRunning()) {
+		} else if (
+			(this.outer.simulationUnit.getFadeTimer() != null) && this.outer.simulationUnit.getFadeTimer().isRunning()) {
 			colorNeedsUpdate = true;
 		}
 		this.outer.invisible = invisible;
@@ -94,15 +69,13 @@ public class RenderUnitUpdateAnimationsPart1 {
 				this.outer.unitAnimationListenerImpl.playAnimation(true, PrimaryTag.DEATH, SequenceUtils.EMPTY, 1.0f, true);
 				this.outer.removeSplats(map);
 			}
-		}
-		else if (building != this.outer.building) {
+		} else if (building != this.outer.building) {
 			if (building) {
 				if (this.outer.shadow != null) {
 					this.outer.shadow.hide();
 				}
 				this.outer.createBuildingDecalSplats(map);
-			}
-			else {
+			} else {
 				if (this.outer.shadow != null) {
 					this.outer.shadow.show(map.terrain.centerOffset);
 				}
@@ -114,13 +87,11 @@ public class RenderUnitUpdateAnimationsPart1 {
 			if (this.outer.simulationUnit.getUnitType().isHero()) {
 				this.outer.unitAnimationListenerImpl.playAnimationWithDuration(true, PrimaryTag.DISSIPATE,
 						SequenceUtils.EMPTY, this.outer.simulationUnit.getEndingDecayTime(map.simulation), true);
-			}
-			else {
+			} else {
 				this.outer.unitAnimationListenerImpl.playAnimationWithDuration(true, PrimaryTag.DECAY, SequenceUtils.BONE,
 						this.outer.simulationUnit.getEndingDecayTime(map.simulation), true);
 			}
-		}
-		else if (corpse && !this.outer.corpse) {
+		} else if (corpse && !this.outer.corpse) {
 			this.outer.unitAnimationListenerImpl.playAnimationWithDuration(true, PrimaryTag.DECAY, SequenceUtils.FLESH,
 					map.simulation.getGameplayConstants().getDecayTime(), true);
 		}
@@ -157,8 +128,7 @@ public class RenderUnitUpdateAnimationsPart1 {
 					- ((this.outer.orientationInterpolation.getEndingAccelCutoff() - absoluteFacingDeltaRadians)
 							/ this.outer.orientationInterpolation.getEndingAccelCutoff()))
 					* (this.outer.orientationInterpolation.getMaxVelocity()) * turningSign;
-		}
-		else {
+		} else {
 			acceleration = this.outer.orientationInterpolation.getStartingAcceleration() * turningSign;
 			this.outer.currentTurnVelocity = this.outer.currentTurnVelocity + acceleration;
 		}
@@ -201,8 +171,7 @@ public class RenderUnitUpdateAnimationsPart1 {
 					rollSampleBackwardY);
 			rollSampleGroundHeight2 = this.outer.getGroundHeightSample(groundHeight, currentWalkableUnder, rollSampleForwardX,
 					rollSampleForwardY);
-		}
-		else {
+		} else {
 			final float pitchGroundHeight1 = map.terrain.getGroundHeight(pitchSampleBackwardX, pitchSampleBackwardY);
 			final float pitchGroundHeight2 = map.terrain.getGroundHeight(pitchSampleForwardX, pitchSampleForwardY);
 			final float rollGroundHeight1 = map.terrain.getGroundHeight(rollSampleBackwardX, rollSampleBackwardY);
@@ -216,8 +185,7 @@ public class RenderUnitUpdateAnimationsPart1 {
 						map.terrain.getWaterHeight(rollSampleBackwardX, rollSampleBackwardY));
 				rollSampleGroundHeight2 = Math.max(rollGroundHeight2,
 						map.terrain.getWaterHeight(rollSampleForwardX, rollSampleForwardY));
-			}
-			else {
+			} else {
 				pitchSampleGroundHeight1 = pitchGroundHeight1;
 				pitchSampleGroundHeight2 = pitchGroundHeight2;
 				rollSampleGroundHeight1 = rollGroundHeight1;
