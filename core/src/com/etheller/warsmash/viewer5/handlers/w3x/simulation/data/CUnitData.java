@@ -720,7 +720,7 @@ public class CUnitData {
 			part.defaultAutocastAbility = defaultAutocastAbility; part.PREVENT_PLACE = PREVENT_PLACE; part.speed = speed;
 			part.collisionSize = collisionSize; part.strPlus = strPlus; part.CAST_POINT = CAST_POINT;
 			part.LUMBER_BOUNTY_AWARDED_BASE = LUMBER_BOUNTY_AWARDED_BASE;
-			part.run();
+			part.run(); unitTypeInstance = part.unitTypeInstance;
 		}
 		return unitTypeInstance;
 	}

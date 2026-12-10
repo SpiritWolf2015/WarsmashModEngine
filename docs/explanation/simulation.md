@@ -51,6 +51,7 @@ status: complete
 - `units/manager/MutableObjectData` — 可变单位数据与变更通知
 - `DataTable` / `Element` — 通用表数据结构
 - `CUnitData` 构造单位类型实例时，`CUnitDataGetUnitTypeInstancePart1` 拆分部分的字段键名与运行期上下文由调用点通过 public 字段注入，不再依赖构造函数自赋值
+- `CUnitData.getUnitTypeInstance` 在 `part.run()` 后把拆分部分构造的 `CUnitType` 经 public 字段回写到局部变量再返回，首次构造不会返回 null
 
 README 提到项目有两套 SLK 解析器和两套 INI 解析器（一套来自 ReteraModelStudio，一套转写自查看器），主要使用前者。
 
