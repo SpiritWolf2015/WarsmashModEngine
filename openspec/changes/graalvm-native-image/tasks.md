@@ -25,7 +25,7 @@
 
 - [x] 5.1 在 `.github/workflows/ci.yml` 新增 Windows / Linux（及 macOS）native 构建 job（各用匹配 runner 与 C 工具链），`conventions` job 增加显式 `Run native image config gate` 步骤并保留 `fetch-depth: 0` 说明注释；验证 YAML 可解析、`check_encoding` 通过，且 `verify-windows` job 经 `check_all.py` 自动覆盖同一脚本
 - [x] 5.2 按 CI 顺序复现 `python tools/check_all.py`、`openspec validate --all --strict --no-interactive`、`./gradlew build`，验证全绿且 `git status --porcelain` 无意外未跟踪产物
-- [ ] 5.3 直接实测 native 与 HotSpot 的帧时间与 20 Hz 步进稳定性（只报实测曲线与相对结论、不设数值阈值、不虚构通过结论），并用本机 1.27a 资产 + 临时 ini 复现「启动 / OpenGL 3.3 / 音频 / 加载地图」冒烟；开源工具链无 PGO 与 GraalNN / ML 静态 profile 推断，CE 下 `-O3`≡`-O2`，优化旋钮只用 Serial GC 堆调优与 `-march=native`；验证有可观察的输出与明确结论，不达标时记录回退到 jlink 为默认产物
+- [x] 5.3 直接实测 native 与 HotSpot 的帧时间与 20 Hz 步进稳定性（只报实测曲线与相对结论、不设数值阈值、不虚构通过结论），并用本机 1.27a 资产 + 临时 ini 复现「启动 / OpenGL 3.3 / 音频 / 加载地图」冒烟；开源工具链无 PGO 与 GraalNN / ML 静态 profile 推断，CE 下 `-O3`≡`-O2`，优化旋钮只用 Serial GC 堆调优与 `-march=native`；验证有可观察的输出与明确结论，不达标时记录回退到 jlink 为默认产物
 - [x] 5.4 对照两份 delta spec 逐条复现场景：无 JRE 启动、fallback 拒绝、既有产物保留、元数据真红/自测、ini 常量与外部资产、OpenGL 能力与原生库、三平台 CI 与显式步骤、依赖版本线与许可复核、冒烟与性能回退，并显式复现「H1 一文件一主体、H1/H2/H3/H4、2000/200 有效行红线与既有 15 项门禁脚本 / CI 检查步骤完全未改动」；验证每个场景有对应检查或可观察输出
 
 ## Workflow follow-up
