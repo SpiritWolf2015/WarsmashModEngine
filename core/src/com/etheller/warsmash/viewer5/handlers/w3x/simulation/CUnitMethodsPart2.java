@@ -19,7 +19,7 @@ public class CUnitMethodsPart2 {
 		for (final NonStackingStatBuffType t : NonStackingStatBuffType.values()) {
 			if (this.outer.nonStackingBuffs.get(t) == null) { this.outer.nonStackingBuffs.put(t, new HashMap<>()); } }
 
-		Map<String, List<NonStackingStatBuff>> buffKeyMap = null; {
+		Map<String, List<NonStackingStatBuff>> buffKeyMap = new HashMap<>(); {
 			final Object _sw1 = type;
 			final boolean _swMatched1 = ((((Enum<?>) _sw1).name().equals("DEF")) || (((Enum<?>) _sw1).name().equals("DEFPCT"))) || ((((Enum<?>) _sw1).name().equals("HPGEN")) || (((Enum<?>) _sw1).name().equals("HPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXHPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MPGEN")) || (((Enum<?>) _sw1).name().equals("MPGENPCT")) || (((Enum<?>) _sw1).name().equals("MAXMPGENPCT"))) || ((((Enum<?>) _sw1).name().equals("MVSPDPCT")) || (((Enum<?>) _sw1).name().equals("MVSPD"))) || ((((Enum<?>) _sw1).name().equals("MELEEATK")) || (((Enum<?>) _sw1).name().equals("MELEEATKPCT"))) || ((((Enum<?>) _sw1).name().equals("RNGDATK")) || (((Enum<?>) _sw1).name().equals("RNGDATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ALLATK")) || (((Enum<?>) _sw1).name().equals("ALLATKPCT"))) || ((((Enum<?>) _sw1).name().equals("ATKSPD"))) || ((((Enum<?>) _sw1).name().equals("HPSTEAL"))) || ((((Enum<?>) _sw1).name().equals("THORNS"))) || ((((Enum<?>) _sw1).name().equals("THORNSPCT"))) || ((((Enum<?>) _sw1).name().equals("MAXHPPCT")) || (((Enum<?>) _sw1).name().equals("MAXHP"))) || ((((Enum<?>) _sw1).name().equals("MAXMPPCT")) || (((Enum<?>) _sw1).name().equals("MAXMP")));
 			do {
