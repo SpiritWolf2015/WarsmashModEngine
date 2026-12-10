@@ -1,13 +1,6 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.data;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
-
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -18,9 +11,8 @@ import java.util.Set;
 import com.etheller.warsmash.units.GameObject;
 import com.etheller.warsmash.units.ObjectData;
 import com.etheller.warsmash.util.War3ID;
-import com.etheller.warsmash.util.WarsmashConstants;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.MovementType;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CGameplayConstants;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
@@ -49,10 +41,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.queue.CAb
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.queue.CAbilityReviveHero;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.upgrade.CAbilityUpgrade;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CAttackType;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CDefenseType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CRegenType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CTargetType;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CUpgradeClass;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CWeaponType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUnitAttack;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUnitAttackInstant;
@@ -61,9 +51,10 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUni
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUnitAttackMissileLine;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUnitAttackMissileSplash;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUnitAttackNormal;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.pathing.CBuildingPathingType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CPlayer;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.SimulationRenderController;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class CUnitData {
 	private static final Logger LOGGER = LogManager.getLogger(CUnitData.class);
@@ -181,9 +172,9 @@ public class CUnitData {
 	private static final String REQUIRES = "Requires"; // 由 'ureq' 替换而来
 	private static final String REQUIRES_AMOUNT = "Requiresamount"; // 由 'urqa' 替换而来
 	private static final String REQUIRES_TIER_COUNT = "Requirescount"; // 由 'urqc' 替换而来
-	private static final String[] REQUIRES_TIER_X = { "Requires1", "Requires2", // 由 'urq1' 替换而来
-			"Requires3", "Requires4", "Requires5", "Requires6", // 由 'urq3' 替换而来
-			"Requires7", "Requires8", "Requires9" }; // 由 'urq7' 替换而来
+	// 由 'urq1'、'urq3'、'urq7' 替换而来
+	private static final String[] REQUIRES_TIER_X = { "Requires1", "Requires2", "Requires3", "Requires4"
+			, "Requires5", "Requires6", "Requires7", "Requires8", "Requires9" };
 
 	private static final String GOLD_COST = "goldcost"; // 由 'ugol' 替换而来
 	private static final String LUMBER_COST = "lumbercost"; // 由 'ulum' 替换而来
@@ -231,10 +222,10 @@ public class CUnitData {
 
 	private final CGameplayConstants gameplayConstants;
 	private final ObjectData unitData;
-	 final Map<War3ID, CUnitType> unitIdToUnitType = new HashMap<>();
-	 final Map<String, War3ID> jassLegacyNameToUnitId = new HashMap<>();
+	final Map<War3ID, CUnitType> unitIdToUnitType = new HashMap<>();
+	final Map<String, War3ID> jassLegacyNameToUnitId = new HashMap<>();
 	private final CAbilityData abilityData;
-	 final CUpgradeData upgradeData;
+	final CUpgradeData upgradeData;
 	private final SimulationRenderController simulationRenderController;
 
 	public CUnitData(final CGameplayConstants gameplayConstants, final ObjectData unitData,
@@ -318,32 +309,27 @@ public class CUnitData {
 										unit.add(simulation, new CAbilityOrcBuild(handleIdAllocator.createId(), structuresBuilt));
 
 
-					}
-					else if ((((Enum<?>) _sw109).name().equals("HUMAN"))) {
+					} else if ((((Enum<?>) _sw109).name().equals("HUMAN"))) {
 
 										unit.add(simulation, new CAbilityHumanBuild(handleIdAllocator.createId(), structuresBuilt));
 
 
-					}
-					else if ((((Enum<?>) _sw109).name().equals("UNDEAD"))) {
+					} else if ((((Enum<?>) _sw109).name().equals("UNDEAD"))) {
 
 										unit.add(simulation, new CAbilityUndeadBuild(handleIdAllocator.createId(), structuresBuilt));
 
 
-					}
-					else if ((((Enum<?>) _sw109).name().equals("NIGHTELF"))) {
+					} else if ((((Enum<?>) _sw109).name().equals("NIGHTELF"))) {
 
 										unit.add(simulation, new CAbilityNightElfBuild(handleIdAllocator.createId(), structuresBuilt));
 
 
-					}
-					else if ((((Enum<?>) _sw109).name().equals("NAGA"))) {
+					} else if ((((Enum<?>) _sw109).name().equals("NAGA"))) {
 
 										unit.add(simulation, new CAbilityNagaBuild(handleIdAllocator.createId(), structuresBuilt));
 
 
-					}
-					else if ((((Enum<?>) _sw109).name().equals("CREEPS")) || (((Enum<?>) _sw109).name().equals("CRITTERS")) || (((Enum<?>) _sw109).name().equals("DEMON")) || (((Enum<?>) _sw109).name().equals("OTHER"))) {
+					} else if ((((Enum<?>) _sw109).name().equals("CREEPS")) || (((Enum<?>) _sw109).name().equals("CRITTERS")) || (((Enum<?>) _sw109).name().equals("DEMON")) || (((Enum<?>) _sw109).name().equals("OTHER"))) {
 
 										unit.add(simulation, new CAbilityOrcBuild(handleIdAllocator.createId(), structuresBuilt));
 
@@ -392,8 +378,7 @@ public class CUnitData {
 						&& (createAbility instanceof CAutocastAbility)) {
 					((CAutocastAbility) createAbility).setAutoCastOn(unit, true);
 				}
-			}
-			else {
+			} else {
 				if (ability.equals(unitTypeInstance.getDefaultAutocastAbility())
 						&& (existingAbility instanceof CAutocastAbility)) {
 					((CAutocastAbility) existingAbility).setAutoCastOn(unit, true);
@@ -438,32 +423,27 @@ public class CUnitData {
 										unit.add(simulation, new CAbilityOrcBuild(handleIdAllocator.createId(), structuresBuilt));
 
 
-					}
-					else if ((((Enum<?>) _sw108).name().equals("HUMAN"))) {
+					} else if ((((Enum<?>) _sw108).name().equals("HUMAN"))) {
 
 										unit.add(simulation, new CAbilityHumanBuild(handleIdAllocator.createId(), structuresBuilt));
 
 
-					}
-					else if ((((Enum<?>) _sw108).name().equals("UNDEAD"))) {
+					} else if ((((Enum<?>) _sw108).name().equals("UNDEAD"))) {
 
 										unit.add(simulation, new CAbilityUndeadBuild(handleIdAllocator.createId(), structuresBuilt));
 
 
-					}
-					else if ((((Enum<?>) _sw108).name().equals("NIGHTELF"))) {
+					} else if ((((Enum<?>) _sw108).name().equals("NIGHTELF"))) {
 
 										unit.add(simulation, new CAbilityNightElfBuild(handleIdAllocator.createId(), structuresBuilt));
 
 
-					}
-					else if ((((Enum<?>) _sw108).name().equals("NAGA"))) {
+					} else if ((((Enum<?>) _sw108).name().equals("NAGA"))) {
 
 										unit.add(simulation, new CAbilityNagaBuild(handleIdAllocator.createId(), structuresBuilt));
 
 
-					}
-					else if ((((Enum<?>) _sw108).name().equals("CREEPS")) || (((Enum<?>) _sw108).name().equals("CRITTERS")) || (((Enum<?>) _sw108).name().equals("DEMON")) || (((Enum<?>) _sw108).name().equals("OTHER"))) {
+					} else if ((((Enum<?>) _sw108).name().equals("CREEPS")) || (((Enum<?>) _sw108).name().equals("CRITTERS")) || (((Enum<?>) _sw108).name().equals("DEMON")) || (((Enum<?>) _sw108).name().equals("OTHER"))) {
 
 										unit.add(simulation, new CAbilityOrcBuild(handleIdAllocator.createId(), structuresBuilt));
 
@@ -500,8 +480,7 @@ public class CUnitData {
 				final CAbilityHero abil = unit.getFirstAbilityOfType(CAbilityHero.class);
 				abil.setSkillsAvailable(heroAbilityList);
 				abil.recalculateAllStats(simulation, unit);
-			}
-			else {
+			} else {
 				unit.add(simulation, new CAbilityHero(handleIdAllocator.createId(), heroAbilityList));
 				// 按英雄数据调整数值后重置初始魔法值
 				unit.setMana(manaInitial);
@@ -519,8 +498,7 @@ public class CUnitData {
 						&& (createAbility instanceof CAutocastAbility)) {
 					((CAutocastAbility) createAbility).setAutoCastOn(unit, true);
 				}
-			}
-			else {
+			} else {
 				if (ability.equals(unitTypeInstance.getDefaultAutocastAbility())
 						&& (existingAbility instanceof CAutocastAbility)) {
 					((CAutocastAbility) existingAbility).setAutoCastOn(unit, true);
@@ -542,8 +520,7 @@ public class CUnitData {
 			final String legacyName = getLegacyName(unitType);
 			final int life = unitType.getFieldAsInteger(HIT_POINT_MAXIMUM, 0);
 			final float lifeRegen = unitType.getFieldAsFloat(HIT_POINT_REGEN, 0);
-			final CRegenType lifeRegenType = CRegenType
-					.parseRegenType(unitType.getFieldAsString(HIT_POINT_REGEN_TYPE, 0));
+			final CRegenType lifeRegenType = CRegenType.parseRegenType(unitType.getFieldAsString(HIT_POINT_REGEN_TYPE, 0));
 			final int manaInitial = unitType.getFieldAsInteger(MANA_INITIAL_AMOUNT, 0);
 			final int manaMaximum = unitType.getFieldAsInteger(MANA_MAXIMUM, 0);
 			final float manaRegen = unitType.getFieldAsFloat(MANA_REGEN, 0);
@@ -590,14 +567,12 @@ public class CUnitData {
 			// 注意：下面 uamn 预期类型为 int，不太确定当初为何
 			// 这样定，但我会支持它
 			final float minimumAttackRange = unitType.getFieldAsInteger(MINIMUM_ATTACK_RANGE, 0);
-			final EnumSet<CTargetType> targetedAs = CTargetType
-					.parseTargetTypeSet(unitType.getFieldAsList(TARGETED_AS));
+			final EnumSet<CTargetType> targetedAs = CTargetType.parseTargetTypeSet(unitType.getFieldAsList(TARGETED_AS));
 			final List<String> classificationStringList = unitType.getFieldAsList(CLASSIFICATION);
 			final EnumSet<CUnitClassification> classifications = EnumSet.noneOf(CUnitClassification.class);
 			if (!classificationStringList.isEmpty()) {
 				for (final String unitEditorKey : classificationStringList) {
-					final CUnitClassification unitClassification = CUnitClassification
-							.parseUnitClassification(unitEditorKey);
+					final CUnitClassification unitClassification = CUnitClassification.parseUnitClassification(unitEditorKey);
 					if (unitClassification != null) {
 						classifications.add(unitClassification);
 					}
@@ -614,8 +589,7 @@ public class CUnitData {
 				final int areaOfEffectSmallDamage = unitType.getFieldAsInteger(ATTACK1_AREA_OF_EFFECT_QUARTER_DMG, 0);
 				final EnumSet<CTargetType> areaOfEffectTargets = CTargetType
 						.parseTargetTypeSet(unitType.getFieldAsList(ATTACK1_AREA_OF_EFFECT_TARGETS));
-				final CAttackType attackType = CAttackType
-						.parseAttackType(unitType.getFieldAsString(ATTACK1_ATTACK_TYPE, 0));
+				final CAttackType attackType = CAttackType.parseAttackType(unitType.getFieldAsString(ATTACK1_ATTACK_TYPE, 0));
 				final float cooldownTime = unitType.getFieldAsFloat(ATTACK1_COOLDOWN, 0);
 				final int damageBase = unitType.getFieldAsInteger(ATTACK1_DMG_BASE, 0);
 				final float damageFactorMedium = unitType.getFieldAsFloat(ATTACK1_DAMAGE_FACTOR_HALF, 0);
@@ -629,8 +603,7 @@ public class CUnitData {
 				final int maximumNumberOfTargets = unitType.getFieldAsInteger(ATTACK1_TARGET_COUNT, 0);
 				final float projectileArc = unitType.getFieldAsFloat(ATTACK1_PROJECTILE_ARC, 0);
 				final String projectileArt = unitType.getFieldAsString(ATTACK1_MISSILE_ART, 0);
-				final boolean projectileHomingEnabled = unitType.getFieldAsBoolean(ATTACK1_PROJECTILE_HOMING_ENABLED,
-						0);
+				final boolean projectileHomingEnabled = unitType.getFieldAsBoolean(ATTACK1_PROJECTILE_HOMING_ENABLED, 0);
 				final int projectileSpeed = unitType.getFieldAsInteger(ATTACK1_PROJECTILE_SPEED, 0);
 				final int range = unitType.getFieldAsInteger(ATTACK1_RANGE, 0);
 				final float rangeMotionBuffer = unitType.getFieldAsFloat(ATTACK1_RANGE_MOTION_BUFFER, 0);
@@ -662,8 +635,7 @@ public class CUnitData {
 				final int areaOfEffectSmallDamage = unitType.getFieldAsInteger(ATTACK2_AREA_OF_EFFECT_QUARTER_DMG, 0);
 				final EnumSet<CTargetType> areaOfEffectTargets = CTargetType
 						.parseTargetTypeSet(unitType.getFieldAsList(ATTACK2_AREA_OF_EFFECT_TARGETS));
-				final CAttackType attackType = CAttackType
-						.parseAttackType(unitType.getFieldAsString(ATTACK2_ATTACK_TYPE, 0));
+				final CAttackType attackType = CAttackType.parseAttackType(unitType.getFieldAsString(ATTACK2_ATTACK_TYPE, 0));
 				final float cooldownTime = unitType.getFieldAsFloat(ATTACK2_COOLDOWN, 0);
 				final int damageBase = unitType.getFieldAsInteger(ATTACK2_DMG_BASE, 0);
 				final float damageFactorMedium = unitType.getFieldAsFloat(ATTACK2_DAMAGE_FACTOR_HALF, 0);
@@ -683,8 +655,7 @@ public class CUnitData {
 					projectileSpeed = unitType.getFieldAsInteger(ATTACK1_PROJECTILE_SPEED, 0);
 					projectileArc = unitType.getFieldAsFloat(ATTACK1_PROJECTILE_ARC, 0);
 				}
-				final boolean projectileHomingEnabled = unitType.getFieldAsBoolean(ATTACK2_PROJECTILE_HOMING_ENABLED,
-						0);
+				final boolean projectileHomingEnabled = unitType.getFieldAsBoolean(ATTACK2_PROJECTILE_HOMING_ENABLED, 0);
 				final int range = unitType.getFieldAsInteger(ATTACK2_RANGE, 0);
 				final float rangeMotionBuffer = unitType.getFieldAsFloat(ATTACK2_RANGE_MOTION_BUFFER, 0);
 				boolean showUI = unitType.getFieldAsBoolean(ATTACK2_SHOW_UI, 0);
@@ -717,7 +688,39 @@ public class CUnitData {
 			catch (final Exception exc) {
 				LOGGER.error("Attack 2 failed to parse with: " + exc.getClass() + ":" + exc.getMessage());
 			}
-			final List<CUnitAttack> enabledAttacks = getEnabledAttacks(attacks, attacksEnabled);new CUnitDataGetUnitTypeInstancePart1(this, GOLD_REPAIR_COST, DEFENSE_TYPE, unitType, GOLD_COST, ARMOR_TYPE, REPAIR_TIME, BUILD_TIME, DEATH_TIME, FOOD_USED, LUMBER_REPAIR_COST, LUMBER_COST, DEATH_TYPE, PROJECTILE_IMPACT_Z).run();
+			final List<CUnitAttack> enabledAttacks = getEnabledAttacks(attacks, attacksEnabled);
+			final var part = new CUnitDataGetUnitTypeInstancePart1(this, GOLD_REPAIR_COST, DEFENSE_TYPE,
+					unitType, GOLD_COST, ARMOR_TYPE, REPAIR_TIME, BUILD_TIME, DEATH_TIME, FOOD_USED,
+					LUMBER_REPAIR_COST, LUMBER_COST, DEATH_TYPE, PROJECTILE_IMPACT_Z);
+			part.primaryAttribute = primaryAttribute; part.properNamesCount = properNamesCount; part.canFlee = canFlee;
+			part.agiPlus = agiPlus; part.canBuildOnMe = canBuildOnMe; part.intelligence = intelligence; part.intPlus = intPlus;
+			part.priority = priority; part.canBeBuiltOnThem = canBeBuiltOnThem; part.defenseUpgradeBonus = defenseUpgradeBonus;
+			part.REQUIRES_TIER_COUNT = REQUIRES_TIER_COUNT; part.POINT_VALUE = POINT_VALUE;
+			part.abilityListString = abilityListString; part.buildingPathingPixelMap = buildingPathingPixelMap;
+			part.classifications = classifications; part.ITEMS_SOLD = ITEMS_SOLD; part.manaInitial = manaInitial;
+			part.attacksEnabled = attacksEnabled; part.unitName = unitName;
+			part.GOLD_BOUNTY_AWARDED_SIDES = GOLD_BOUNTY_AWARDED_SIDES; part.UNITS_TRAINED = UNITS_TRAINED;
+			part.lifeRegenType = lifeRegenType; part.unitLevel = unitLevel;
+			part.GOLD_BOUNTY_AWARDED_BASE = GOLD_BOUNTY_AWARDED_BASE; part.FOOD_MADE = FOOD_MADE;
+			part.UPGRADES_USED = UPGRADES_USED; part.strength = strength; part.REVIVES_HEROES = REVIVES_HEROES;
+			part.REQUIRES = REQUIRES; part.REQUIRES_TIER_X = REQUIRES_TIER_X; part.REQUIRE_PLACE = REQUIRE_PLACE;
+			part.typeId = typeId; part.defense = defense; part.LUMBER_BOUNTY_AWARDED_SIDES = LUMBER_BOUNTY_AWARDED_SIDES;
+			part.isBldg = isBldg; part.agility = agility; part.GOLD_BOUNTY_AWARDED_DICE = GOLD_BOUNTY_AWARDED_DICE;
+			part.UPGRADES_TO = UPGRADES_TO; part.heroAbilityListString = heroAbilityListString;
+			part.SIGHT_RADIUS_NIGHT = SIGHT_RADIUS_NIGHT; part.properNames = properNames;
+			part.NEUTRAL_BUILDING_SHOW_ICON = NEUTRAL_BUILDING_SHOW_ICON; part.lifeRegen = lifeRegen; part.turnRate = turnRate;
+			part.STRUCTURES_BUILT = STRUCTURES_BUILT; part.CAST_BACKSWING_POINT = CAST_BACKSWING_POINT; part.attacks = attacks;
+			part.moveHeight = moveHeight; part.EXTENDED_LOS = EXTENDED_LOS; part.manaRegen = manaRegen;
+			part.UNIT_RACE = UNIT_RACE; part.REQUIRES_AMOUNT = REQUIRES_AMOUNT; part.legacyName = legacyName;
+			part.ITEMS_MADE = ITEMS_MADE; part.minimumAttackRange = minimumAttackRange;
+			part.LUMBER_BOUNTY_AWARDED_DICE = LUMBER_BOUNTY_AWARDED_DICE; part.manaMaximum = manaMaximum;
+			part.propWindow = propWindow; part.RESEARCHES_AVAILABLE = RESEARCHES_AVAILABLE;
+			part.SIGHT_RADIUS_DAY = SIGHT_RADIUS_DAY; part.movementType = movementType; part.life = life;
+			part.targetedAs = targetedAs; part.acquisitionRange = acquisitionRange;
+			part.defaultAutocastAbility = defaultAutocastAbility; part.PREVENT_PLACE = PREVENT_PLACE; part.speed = speed;
+			part.collisionSize = collisionSize; part.strPlus = strPlus; part.CAST_POINT = CAST_POINT;
+			part.LUMBER_BOUNTY_AWARDED_BASE = LUMBER_BOUNTY_AWARDED_BASE;
+			part.run();
 		}
 		return unitTypeInstance;
 	}
@@ -767,8 +770,7 @@ public class CUnitData {
 				if (i < requirementsLevelsString.size()) {
 					if (requirementsLevelsString.get(i).isEmpty()) {
 						level = 1;
-					}
-					else {
+					} else {
 						try {
 							level = Integer.parseInt(requirementsLevelsString.get(i));
 						}
@@ -776,13 +778,11 @@ public class CUnitData {
 							level = 1;
 						}
 					}
-				}
-				else if (requirementsLevelsString.size() > 0) {
+				} else if (requirementsLevelsString.size() > 0) {
 					final String requirementLevel = requirementsLevelsString.get(requirementsLevelsString.size() - 1);
 					if (requirementLevel.isEmpty()) {
 						level = 1;
-					}
-					else {
+					} else {
 						try {
 							level = Integer.parseInt(requirementLevel);
 						}
@@ -790,8 +790,7 @@ public class CUnitData {
 							level = 1;
 						}
 					}
-				}
-				else {
+				} else {
 					level = 1;
 				}
 				requirements.add(new CUnitTypeRequirement(War3ID.fromString(item), level));
@@ -811,8 +810,7 @@ public class CUnitData {
 			final float newSumBonusAtLevel = sumBonusAtLevel + statPerLevel;
 			if (i == 0) {
 				table[i] = (int) newSumBonusAtLevel;
-			}
-			else {
+			} else {
 				table[i] = (int) newSumBonusAtLevel - table[i - 1];
 			}
 			sumBonusAtLevel = newSumBonusAtLevel;
@@ -830,8 +828,7 @@ public class CUnitData {
 			final boolean projectileHomingEnabled, final int projectileSpeed, final int range,
 			final float rangeMotionBuffer, final boolean showUI, final EnumSet<CTargetType> targetsAllowed,
 			final String weaponSound, final CWeaponType weaponType) {
-		final CUnitAttack attack;
-				{
+		final CUnitAttack attack; {
 			final Object _sw107 = weaponType;
 				if ((((Enum<?>) _sw107).name().equals("MISSILE"))) {
 
@@ -841,8 +838,7 @@ public class CUnitData {
 										projectileSpeed);
 
 
-				}
-				else if ((((Enum<?>) _sw107).name().equals("MBOUNCE"))) {
+				} else if ((((Enum<?>) _sw107).name().equals("MBOUNCE"))) {
 
 								attack = new CUnitAttackMissileBounce(animationBackswingPoint, animationDamagePoint, attackType,
 										cooldownTime, damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range,
@@ -851,8 +847,7 @@ public class CUnitData {
 										areaOfEffectFullDamage, areaOfEffectTargets);
 
 
-				}
-				else if ((((Enum<?>) _sw107).name().equals("MSPLASH")) || (((Enum<?>) _sw107).name().equals("ARTILLERY"))) {
+				} else if ((((Enum<?>) _sw107).name().equals("MSPLASH")) || (((Enum<?>) _sw107).name().equals("ARTILLERY"))) {
 
 								attack = new CUnitAttackMissileSplash(animationBackswingPoint, animationDamagePoint, attackType,
 										cooldownTime, damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range,
@@ -861,8 +856,7 @@ public class CUnitData {
 										areaOfEffectSmallDamage, areaOfEffectTargets, damageFactorMedium, damageFactorSmall);
 
 
-				}
-				else if ((((Enum<?>) _sw107).name().equals("MLINE")) || (((Enum<?>) _sw107).name().equals("ALINE"))) {
+				} else if ((((Enum<?>) _sw107).name().equals("MLINE")) || (((Enum<?>) _sw107).name().equals("ALINE"))) {
 
 								attack = new CUnitAttackMissileLine(animationBackswingPoint, animationDamagePoint, attackType, cooldownTime,
 										damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range, rangeMotionBuffer, showUI,
@@ -870,24 +864,21 @@ public class CUnitData {
 										projectileSpeed, damageSpillDistance, damageSpillRadius);
 
 
-				}
-				else if ((((Enum<?>) _sw107).name().equals("INSTANT"))) {
+				} else if ((((Enum<?>) _sw107).name().equals("INSTANT"))) {
 
 								attack = new CUnitAttackInstant(animationBackswingPoint, animationDamagePoint, attackType, cooldownTime,
 										damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range, rangeMotionBuffer, showUI,
 										targetsAllowed, weaponSound, weaponType, projectileArt);
 
 
-				}
-				else if ((((Enum<?>) _sw107).name().equals("NORMAL"))) {
+				} else if ((((Enum<?>) _sw107).name().equals("NORMAL"))) {
 
 								attack = new CUnitAttackNormal(animationBackswingPoint, animationDamagePoint, attackType, cooldownTime,
 										damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range, rangeMotionBuffer, showUI,
 										targetsAllowed, weaponSound, weaponType);
 
 
-				}
-				else {
+				} else {
 
 								attack = new CUnitAttackNormal(animationBackswingPoint, animationDamagePoint, attackType, cooldownTime,
 										damageBase, damageDice, damageSidesPerDie, damageUpgradeAmount, range, rangeMotionBuffer, showUI,

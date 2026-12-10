@@ -1,66 +1,27 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.data;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.EnumSet;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
+
 import com.etheller.warsmash.units.GameObject;
-import com.etheller.warsmash.units.ObjectData;
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.util.WarsmashConstants;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.MovementType;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CGameplayConstants;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnitClassification;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnitType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnitTypeRequirement;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUpgradeType;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.HandleIdAllocator;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbility;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbilityAttack;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbilityMove;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.GetAbilityByRawcodeVisitor;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.autocast.CAutocastAbility;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.build.CAbilityHumanBuild;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.build.CAbilityNagaBuild;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.build.CAbilityNightElfBuild;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.build.CAbilityOrcBuild;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.build.CAbilityUndeadBuild;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.generic.CLevelingAbility;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.hero.CAbilityHero;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.hero.CPrimaryAttribute;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.inventory.CAbilityInventory;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.item.shop.CAbilitySellItems;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.queue.CAbilityQueue;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.queue.CAbilityRally;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.queue.CAbilityReviveHero;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.upgrade.CAbilityUpgrade;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CAttackType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CDefenseType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CRegenType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CTargetType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CUpgradeClass;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CWeaponType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUnitAttack;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUnitAttackInstant;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUnitAttackMissile;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUnitAttackMissileBounce;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUnitAttackMissileLine;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUnitAttackMissileSplash;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUnitAttackNormal;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.pathing.CBuildingPathingType;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CPlayer;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.SimulationRenderController;
 
 public class CUnitDataGetUnitTypeInstancePart1 {
 	public String GOLD_REPAIR_COST;
@@ -149,81 +110,13 @@ public class CUnitDataGetUnitTypeInstancePart1 {
 	public boolean canBeBuiltOnThem;
 	public int defenseUpgradeBonus;
 	public final CUnitData outer;
-	public CUnitDataGetUnitTypeInstancePart1(final CUnitData outer, final String GOLD_REPAIR_COST, final String DEFENSE_TYPE, final GameObject unitType, final String GOLD_COST, final String ARMOR_TYPE, final String REPAIR_TIME, final String BUILD_TIME, final String DEATH_TIME, final String FOOD_USED, final String LUMBER_REPAIR_COST, final String LUMBER_COST, final String DEATH_TYPE, final String PROJECTILE_IMPACT_Z) {
+	public CUnitDataGetUnitTypeInstancePart1(final CUnitData outer,
+			final String GOLD_REPAIR_COST, final String DEFENSE_TYPE, final GameObject unitType, final String GOLD_COST,
+			final String ARMOR_TYPE, final String REPAIR_TIME, final String BUILD_TIME, final String DEATH_TIME,
+			final String FOOD_USED, final String LUMBER_REPAIR_COST, final String LUMBER_COST, final String DEATH_TYPE,
+			final String PROJECTILE_IMPACT_Z) {
 		this.outer = outer;
-		this.primaryAttribute = primaryAttribute;
-		this.properNamesCount = properNamesCount;
-		this.canFlee = canFlee;
-		this.agiPlus = agiPlus;
-		this.canBuildOnMe = canBuildOnMe;
-		this.intelligence = intelligence;
-		this.intPlus = intPlus;
-		this.priority = priority;
-		this.canBeBuiltOnThem = canBeBuiltOnThem;
-		this.defenseUpgradeBonus = defenseUpgradeBonus;
 
-		this.REQUIRES_TIER_COUNT = REQUIRES_TIER_COUNT;
-		this.POINT_VALUE = POINT_VALUE;
-		this.abilityListString = abilityListString;
-		this.buildingPathingPixelMap = buildingPathingPixelMap;
-		this.classifications = classifications;
-		this.ITEMS_SOLD = ITEMS_SOLD;
-		this.manaInitial = manaInitial;
-		this.attacksEnabled = attacksEnabled;
-		this.unitName = unitName;
-		this.GOLD_BOUNTY_AWARDED_SIDES = GOLD_BOUNTY_AWARDED_SIDES;
-		this.UNITS_TRAINED = UNITS_TRAINED;
-		this.lifeRegenType = lifeRegenType;
-		this.unitLevel = unitLevel;
-		this.unitTypeInstance = unitTypeInstance;
-		this.GOLD_BOUNTY_AWARDED_BASE = GOLD_BOUNTY_AWARDED_BASE;
-		this.FOOD_MADE = FOOD_MADE;
-		this.UPGRADES_USED = UPGRADES_USED;
-		this.strength = strength;
-		this.REVIVES_HEROES = REVIVES_HEROES;
-		this.REQUIRES = REQUIRES;
-		this.REQUIRES_TIER_X = REQUIRES_TIER_X;
-		this.REQUIRE_PLACE = REQUIRE_PLACE;
-		this.typeId = typeId;
-		this.defense = defense;
-		this.LUMBER_BOUNTY_AWARDED_SIDES = LUMBER_BOUNTY_AWARDED_SIDES;
-		this.isBldg = isBldg;
-		this.agility = agility;
-		this.GOLD_BOUNTY_AWARDED_DICE = GOLD_BOUNTY_AWARDED_DICE;
-		this.UPGRADES_TO = UPGRADES_TO;
-		this.heroAbilityListString = heroAbilityListString;
-		this.SIGHT_RADIUS_NIGHT = SIGHT_RADIUS_NIGHT;
-		this.properNames = properNames;
-		this.NEUTRAL_BUILDING_SHOW_ICON = NEUTRAL_BUILDING_SHOW_ICON;
-		this.lifeRegen = lifeRegen;
-		this.turnRate = turnRate;
-		this.STRUCTURES_BUILT = STRUCTURES_BUILT;
-		this.CAST_BACKSWING_POINT = CAST_BACKSWING_POINT;
-		this.attacks = attacks;
-		this.moveHeight = moveHeight;
-		this.EXTENDED_LOS = EXTENDED_LOS;
-		this.manaRegen = manaRegen;
-		this.UNIT_RACE = UNIT_RACE;
-		this.REQUIRES_AMOUNT = REQUIRES_AMOUNT;
-		this.legacyName = legacyName;
-		this.ITEMS_MADE = ITEMS_MADE;
-		this.minimumAttackRange = minimumAttackRange;
-		this.LUMBER_BOUNTY_AWARDED_DICE = LUMBER_BOUNTY_AWARDED_DICE;
-		this.manaMaximum = manaMaximum;
-		this.propWindow = propWindow;
-		this.RESEARCHES_AVAILABLE = RESEARCHES_AVAILABLE;
-		this.SIGHT_RADIUS_DAY = SIGHT_RADIUS_DAY;
-		this.movementType = movementType;
-		this.life = life;
-		this.targetedAs = targetedAs;
-		this.acquisitionRange = acquisitionRange;
-		this.defaultAutocastAbility = defaultAutocastAbility;
-		this.PREVENT_PLACE = PREVENT_PLACE;
-		this.speed = speed;
-		this.collisionSize = collisionSize;
-		this.strPlus = strPlus;
-		this.CAST_POINT = CAST_POINT;
-		this.LUMBER_BOUNTY_AWARDED_BASE = LUMBER_BOUNTY_AWARDED_BASE;
 
 		this.GOLD_REPAIR_COST = GOLD_REPAIR_COST;
 		this.DEFENSE_TYPE = DEFENSE_TYPE;
@@ -307,8 +200,7 @@ public class CUnitDataGetUnitTypeInstancePart1 {
 			if ((defaultAutocastAbility != null) && !defaultAutocastAbility.isEmpty()
 					&& !defaultAutocastAbility.equals("_")) {
 				defaultAutocastAbilityId = War3ID.fromString(defaultAutocastAbility);
-			}
-			else {
+			} else {
 				defaultAutocastAbilityId = null;
 			}
 			final List<War3ID> heroAbilityList = this.outer.parseIDList(heroAbilityListString);
