@@ -12,7 +12,6 @@ import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.util.WarsmashConstants;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnitEnumFunction;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.generic.AbilityGenericSingleIconPassiveAbility;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.generic.CBuff;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.buff.ABGenericAuraBuff;
@@ -22,7 +21,6 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.pars
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.types.impl.CAbilityTypeAbilityBuilderLevelData;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CTargetType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.enumtypes.CEffectType;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.unit.CUnitTypeJass;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.unit.NonStackingStatBuff;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.unit.NonStackingStatBuffType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.SimulationRenderComponent;
@@ -35,7 +33,7 @@ public class CAbilityAbilityBuilderStatAuraTemplate extends AbilityGenericSingle
 	private Set<CUnit> auraGroup;
 	private int loopTick = 0;
 
-	private static final Rectangle recycleRect = new Rectangle();
+	private static final Rectangle RECYCLE_RECT = new Rectangle();
 	private EnumSet<CTargetType> targetsAllowed = null;
 	private float range = 0;
 
@@ -95,7 +93,7 @@ public class CAbilityAbilityBuilderStatAuraTemplate extends AbilityGenericSingle
 			}
 		}
 	}
-	
+
 	private void addNewBuffs(StatBuffFromDataField statBuff) {
 		for (CUnit unit : auraGroup) {
 			unit.addNonStackingStatBuff(statBuff.getBuff());
@@ -107,8 +105,10 @@ public class CAbilityAbilityBuilderStatAuraTemplate extends AbilityGenericSingle
 
 	private void createNewBuffs(StatBuffFromDataField parsedBuff) {
 		NonStackingStatBuffType type = parsedBuff.convertToNonStackingType(levelData.get(getLevel() - 1));
-		NonStackingStatBuff newBuff = null;
-				{
+		if (type == null) {
+			return;
+		}
+		NonStackingStatBuff newBuff = null; {
 			final Object _sw95 = type;
 				if ((((Enum<?>) _sw95).name().equals("RNGDATK")) || (((Enum<?>) _sw95).name().equals("RNGDATKPCT"))) {
 
@@ -118,8 +118,7 @@ public class CAbilityAbilityBuilderStatAuraTemplate extends AbilityGenericSingle
 								targetRange = true;
 
 
-				}
-				else if ((((Enum<?>) _sw95).name().equals("MELEEATK")) || (((Enum<?>) _sw95).name().equals("MELEEATKPCT"))) {
+				} else if ((((Enum<?>) _sw95).name().equals("MELEEATK")) || (((Enum<?>) _sw95).name().equals("MELEEATKPCT"))) {
 
 								newBuff = new NonStackingStatBuff(type, this.auraStackingKey, Float
 										.parseFloat(levelData.get(getLevel() - 1).getData().get(parsedBuff.getDataField().getIndex())));
@@ -127,8 +126,7 @@ public class CAbilityAbilityBuilderStatAuraTemplate extends AbilityGenericSingle
 								targetMelee = true;
 
 
-				}
-				else if ((((Enum<?>) _sw95).name().equals("ALLATK"))) {
+				} else if ((((Enum<?>) _sw95).name().equals("ALLATK"))) {
 
 								newBuff = new NonStackingStatBuff(NonStackingStatBuffType.MELEEATK, this.auraStackingKey, Float
 										.parseFloat(levelData.get(getLevel() - 1).getData().get(parsedBuff.getDataField().getIndex())));
@@ -140,8 +138,7 @@ public class CAbilityAbilityBuilderStatAuraTemplate extends AbilityGenericSingle
 								targetRange = true;
 
 
-				}
-				else if ((((Enum<?>) _sw95).name().equals("ALLATKPCT"))) {
+				} else if ((((Enum<?>) _sw95).name().equals("ALLATKPCT"))) {
 
 								newBuff = new NonStackingStatBuff(NonStackingStatBuffType.MELEEATKPCT, this.auraStackingKey, Float
 										.parseFloat(levelData.get(getLevel() - 1).getData().get(parsedBuff.getDataField().getIndex())));
@@ -153,8 +150,7 @@ public class CAbilityAbilityBuilderStatAuraTemplate extends AbilityGenericSingle
 								targetRange = true;
 
 
-				}
-				else {
+				} else {
 
 								newBuff = new NonStackingStatBuff(type, this.auraStackingKey, Float
 										.parseFloat(levelData.get(getLevel() - 1).getData().get(parsedBuff.getDataField().getIndex())));
@@ -178,8 +174,7 @@ public class CAbilityAbilityBuilderStatAuraTemplate extends AbilityGenericSingle
 			NonStackingStatBuffType type = statBuff.convertToNonStackingType(levelData.get(getLevel() - 1));
 			if (type == null) {
 				continue;
-			}
-						{
+			} {
 				final Object _sw94 = type;
 					if ((((Enum<?>) _sw94).name().equals("ALLATK"))) {
 
@@ -199,8 +194,7 @@ public class CAbilityAbilityBuilderStatAuraTemplate extends AbilityGenericSingle
 										}
 
 
-					}
-					else if ((((Enum<?>) _sw94).name().equals("ALLATKPCT"))) {
+					} else if ((((Enum<?>) _sw94).name().equals("ALLATKPCT"))) {
 
 										if (statBuff.getSecondAtkBuff() == null) {
 											removeExistingBuffs(statBuff);
@@ -218,8 +212,7 @@ public class CAbilityAbilityBuilderStatAuraTemplate extends AbilityGenericSingle
 										}
 
 
-					}
-					else {
+					} else {
 
 										if (statBuff.getSecondAtkBuff() != null) {
 											removeExistingBuffs(statBuff);
@@ -288,8 +281,8 @@ public class CAbilityAbilityBuilderStatAuraTemplate extends AbilityGenericSingle
 			}
 		}
 		if (loopTick % ENTER_GROUP_TICKS == 0) {
-			recycleRect.set(unit.getX() - range, unit.getY() - range, range * 2, range * 2);
-			game.getWorldCollision().enumUnitsInRect(recycleRect, new CAbilityAbilityBuilderStatAuraTemplateAnon201(CAbilityAbilityBuilderStatAuraTemplate.this, auraGroup, game, range, targetMelee, targetRange, targetsAllowed, unit));
+			RECYCLE_RECT.set(unit.getX() - range, unit.getY() - range, range * 2, range * 2);
+			game.getWorldCollision().enumUnitsInRect(RECYCLE_RECT, new CAbilityAbilityBuilderStatAuraTemplateAnon201(CAbilityAbilityBuilderStatAuraTemplate.this, auraGroup, game, range, targetMelee, targetRange, targetsAllowed, unit));
 		}
 		loopTick++;
 		loopTick = loopTick % (RESET_GROUP_TICKS);
