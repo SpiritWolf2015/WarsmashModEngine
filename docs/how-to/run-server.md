@@ -40,13 +40,13 @@ gradlew.bat server:run          # Windows
 
 ## 容器启动
 
-容器入口是并列的 headless 路径，不替代上述本机命令。基础镜像为 Debian 13，builder 用开源 Eclipse Temurin 25 JDK 与 GraalVM CE 25 产出两个服务器 native 可执行文件，runtime 镜像不含 JRE；编译/校验命令见 [构建与测试](../development/build-and-test.md)。
+容器入口是并列的 headless 路径，不替代上述本机命令。基础镜像为 Debian 13，builder 用开源 Eclipse Temurin 25 JDK 与 GraalVM CE 25 产出两个服务器 native 可执行文件，runtime 镜像不含 JRE；编译/校验命令见 [构建与测试](../development/build-and-test.md)。Docker 配置集中在 `tools/docker/`：`Dockerfile`、`docker-compose.yml` 与 `Dockerfile.dockerignore`，命令仍在仓库根目录执行。
 
 ```bash
-docker build --target builder -t warsmash-builder .
-docker build --target runtime -t warsmash-server .
-docker compose run --rm server     # 对局服务器 WarsmashServer，UDP 6115
-docker compose run --rm lobby      # 大厅服务器 GamingNetworkServerMain，TCP 6119
+docker build -f tools/docker/Dockerfile --target builder -t warsmash-builder .
+docker build -f tools/docker/Dockerfile --target runtime -t warsmash-server .
+docker compose -f tools/docker/docker-compose.yml run --rm server     # 对局服务器 WarsmashServer，UDP 6115
+docker compose -f tools/docker/docker-compose.yml run --rm lobby      # 大厅服务器 GamingNetworkServerMain，TCP 6119
 ```
 
 `server` 与 `lobby` 都基于 `runtime` 镜像的 native 可执行文件启动：`server` 运行 `warsmash-game-server`（`WarsmashServer`，端口映射 `6115:6115/udp`），`lobby` 运行 `warsmash-lobby-server`（`GamingNetworkServerMain`，端口映射 `6119:6119/tcp`）；镜像内不含 JRE、fat jar、源码与构建中间物，也不挂载 Gradle 缓存。可执行文件由 `nativeGameServerCompile` / `nativeLobbyServerCompile` 两个任务产出，带 `--no-fallback` 与 `-march=compatibility`，元数据版本化登记在 `server/src/main/resources/META-INF/native-image/warsmash-server/`。容器内不再提供 `./gradlew server:run` 开发入口，本机仍可用上述命令。客户端 ini 的 `[GamingNetwork] Server` 仍指向部署地址，容器不改变协议版本匹配要求。
@@ -56,13 +56,13 @@ docker compose run --rm lobby      # 大厅服务器 GamingNetworkServerMain，T
 **标准输入**：`server` 服务保持 `stdin_open` 且不分配 TTY，交互终端输入 `start` 或用管道送入都能调用 `startGame()`，日志会出现 `sending finishedTurn`：
 
 ```bash
-printf "start\n" | docker compose run --rm -T server
+printf "start\n" | docker compose -f tools/docker/docker-compose.yml run --rm -T server
 ```
 
 **资产与 ini**：正版 War3 资产不进镜像层，需要时用只读卷挂载并配正斜杠路径的临时 ini；`[DataSources]` 仍须包含仓库根 `resources`：
 
 ```bash
-docker compose run --rm \
+docker compose -f tools/docker/docker-compose.yml run --rm \
   -v /path/to/war3:/opt/war3:ro \
   -v /path/to/my.ini:/opt/warsmash.ini:ro \
   server
