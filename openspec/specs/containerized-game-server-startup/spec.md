@@ -8,11 +8,11 @@ Defines how the containerized game server starts from the packaged server distri
 
 ### Requirement: Game server starts from the runtime image
 
-The compose server service SHALL start the game server from the runtime image's packaged server distribution instead of a Gradle-managed project, without mounting the repository sources or a dependency cache.
+The compose server service SHALL start the game server from the runtime image's native executable instead of a Gradle-managed project or a Java classpath, without mounting the repository sources or a dependency cache.
 
 #### Scenario: Server service runs without Gradle
 - **WHEN** the server service is run
-- **THEN** the game server process starts from the packaged distribution with no Gradle wrapper, daemon or mounted repository present
+- **THEN** the game server process starts from the native executable with no Gradle wrapper, daemon, JRE or mounted repository present
 
 #### Scenario: Runtime image shared with lobby
 - **WHEN** the compose configuration is inspected
