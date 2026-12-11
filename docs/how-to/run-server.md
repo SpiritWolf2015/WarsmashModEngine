@@ -1,6 +1,6 @@
 ---
 title: 运行联机服务器
-last_updated: 2026-12-10
+last_updated: 2026-12-11
 status: complete
 ---
 
@@ -49,7 +49,13 @@ docker compose run --rm server     # 对局服务器 WarsmashServer，UDP 6115
 docker compose run --rm lobby      # 大厅服务器 GamingNetworkServerMain，TCP 6119
 ```
 
-`server` 服务挂载仓库源码后执行 `./gradlew server:run`，端口映射为 `6115:6115/udp`，标准输入 `start` 仍可调用 `startGame()`；`lobby` 服务基于 `runtime` 镜像，从 `server:dist` 产出的 fat jar 以 `java -cp` 启动 `GamingNetworkServerMain`，端口映射为 `6119:6119/tcp`，镜像内不含源码与构建中间物。客户端 ini 的 `[GamingNetwork] Server` 仍指向部署地址，容器不改变协议版本匹配要求。
+`server` 与 `lobby` 都基于 `runtime` 镜像，从 `server:dist` 产出的 fat jar 以 `java -cp` 启动：`server` 启动 `WarsmashServer`（端口映射 `6115:6115/udp`），`lobby` 启动 `GamingNetworkServerMain`（端口映射 `6119:6119/tcp`）；镜像内不含源码与构建中间物，也不挂载 Gradle 缓存。容器内不再提供 `./gradlew server:run` 开发入口，本机仍可用上述命令。客户端 ini 的 `[GamingNetwork] Server` 仍指向部署地址，容器不改变协议版本匹配要求。
+
+**标准输入**：`server` 服务保持 `stdin_open` 且不分配 TTY，交互终端输入 `start` 或用管道送入都能调用 `startGame()`，日志会出现 `sending finishedTurn`：
+
+```bash
+printf "start\n" | docker compose run --rm -T server
+```
 
 **资产与 ini**：正版 War3 资产不进镜像层，需要时用只读卷挂载并配正斜杠路径的临时 ini；`[DataSources]` 仍须包含仓库根 `resources`：
 

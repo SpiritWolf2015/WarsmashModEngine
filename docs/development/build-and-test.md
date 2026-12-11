@@ -1,6 +1,6 @@
 ---
 title: 构建与测试
-last_updated: 2026-12-10
+last_updated: 2026-12-11
 status: complete
 ---
 
@@ -82,7 +82,13 @@ docker compose run --rm server                        # 对局服务器，UDP 61
 docker compose run --rm lobby                         # 大厅服务器，TCP 6119
 ```
 
-`docker-compose.yml` 把仓库根目录 bind mount 到 `/workspace`，把 `gradle-cache` 命名卷挂到 `/gradle-cache`（即 `GRADLE_USER_HOME`），因此改源码后无需重建镜像；Gradle 命令沿用低影响参数（`--no-daemon`、`--max-workers 2`、`--priority low`、`--no-parallel`）。`check` 服务在镜像内用 `python`（由 `python-is-python3` 提供）执行统一门禁入口，输出仍为 `[PASS]` / `[FAIL]` / `[SKIP]`。`.dockerignore` 排除 `.git/`、`.gradle/`、各模块 `build/`、`Logs/` 与资产类文件，门禁所需的 `CODEBUDDY.md`、`openspec/`、`.codebuddy/`、`.github/workflows/ci.yml` 与 `tools/` 仍在构建上下文内。
+`docker-compose.yml` 的 `build` / `test` / `check` 服务把仓库根目录 bind mount 到 `/workspace`，把 `gradle-cache` 命名卷挂到 `/gradle-cache`（即 `GRADLE_USER_HOME`），因此改源码后无需重建镜像；Gradle 命令沿用低影响参数（`--no-daemon`、`--max-workers 2`、`--priority low`、`--no-parallel`）。`check` 服务在镜像内用 `python`（由 `python-is-python3` 提供）执行统一门禁入口，输出仍为 `[PASS]` / `[FAIL]` / `[SKIP]`。`.dockerignore` 排除 `.git/`、`.gradle/`、各模块 `build/`、`Logs/` 与资产类文件，门禁所需的 `CODEBUDDY.md`、`openspec/`、`.codebuddy/`、`.github/workflows/ci.yml` 与 `tools/` 仍在构建上下文内。
+
+**服务器容器**：`server` 与 `lobby` 都基于 `runtime` 镜像的 fat jar 启动，不挂载源码与 `gradle-cache` 卷；容器内不再提供 `./gradlew server:run` 开发入口。`server` 保持 `stdin_open` 且不分配 TTY，交互终端输入 `start` 或管道送入都能调用 `startGame()`，日志出现 `sending finishedTurn`：
+
+```bash
+printf "start\n" | docker compose run --rm -T server
+```
 
 **不提供图形客户端**：镜像内不装 Mesa / OpenGL / X11 栈，也不做 `DISPLAY` 转发；`desktop:runGame`、`desktop:runViewer`、`nativeCompile` 与 `desktop:runtime` 仍按本机命令使用。正版 War3 资产不入镜像，需要时以只读卷挂载并用正斜杠路径的临时 ini 指向：
 

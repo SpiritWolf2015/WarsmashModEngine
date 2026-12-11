@@ -33,12 +33,14 @@ services:
     command: ["python", "tools/check_all.py"]
 
   server:
-    <<: *builder-base
-    command: ["./gradlew", "server:run", "--no-daemon", "--max-workers", "2", "--priority", "low", "-Dorg.gradle.jvmargs=-Xmx1024m"]
+    build:
+      context: .
+      target: runtime
+    image: warsmash-server:latest
+    command: ["java", "-cp", "/opt/warsmash/server-1.0.jar", "com.etheller.warsmash.networking.WarsmashServer"]
     ports:
       - "6115:6115/udp"
     stdin_open: true
-    tty: true
 
   lobby:
     build:
