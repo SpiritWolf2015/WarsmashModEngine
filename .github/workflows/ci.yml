@@ -100,6 +100,27 @@ jobs:
           name: warsmash-native-linux
           path: desktop/build/native/nativeCompile/warsmash
 
+  server-native-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # 增量 ratchet (origin/main) 与提交信息校验依赖完整历史
+          fetch-depth: 0
+      - uses: graalvm/setup-graalvm@v1
+        with:
+          java-version: '25'
+          distribution: 'graalvm-community'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build server native executables on Linux
+        run: ./gradlew :server:nativeGameServerCompile :server:nativeLobbyServerCompile
+      - uses: actions/upload-artifact@v7
+        with:
+          name: warsmash-server-native-linux
+          path: |
+            server/build/native/nativeCompile/warsmash-game-server
+            server/build/native/nativeCompile/warsmash-lobby-server
+
   native-macos:
     runs-on: macos-latest
     steps:

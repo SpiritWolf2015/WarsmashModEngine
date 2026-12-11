@@ -1,0 +1,39 @@
+[
+  {
+    "name": "io.netty.channel.socket.nio.NioDatagramChannel",
+    "allDeclaredConstructors": true,
+    "allPublicConstructors": true
+  },
+  {
+    "name": "io.netty.channel.socket.nio.NioServerSocketChannel",
+    "allDeclaredConstructors": true,
+    "allPublicConstructors": true
+  },
+  {
+    "name": "io.netty.channel.socket.nio.NioSocketChannel",
+    "allDeclaredConstructors": true,
+    "allPublicConstructors": true
+  },
+  {
+    "name": "com.google.protobuf.GeneratedMessageV3",
+    "allDeclaredFields": true,
+    "allDeclaredMethods": true
+  },
+  {
+    "name": "com.google.gson.typeadapters.RuntimeTypeAdapterFactory",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.etheller.warsmash.networking.uberserver.users.UserImpl",
+    "allDeclaredConstructors": true,
+    "allDeclaredFields": true,
+    "allDeclaredMethods": true
+  },
+  {
+    "name": "com.etheller.warsmash.networking.uberserver.users.UserStats",
+    "allDeclaredConstructors": true,
+    "allDeclaredFields": true
+  }
+]

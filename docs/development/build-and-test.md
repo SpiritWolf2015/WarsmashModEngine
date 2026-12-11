@@ -70,7 +70,7 @@ python tools/warsmash.py build --full-speed    # 恢复全速编译
 
 ## 容器化构建与校验
 
-容器入口是并列的 headless 路径：多阶段 `Dockerfile` 以 Debian 13 (trixie) 为基础镜像（`builder` 用 `debian:13`、`runtime` 用 `debian:13-slim`），叠加开源 Eclipse Temurin `25.0.5.1+2` 固定版本的 JDK / JRE（带 SHA256 校验，与 CI 的 `actions/setup-java` `distribution: temurin` 主线一致）。`builder` 阶段编译、跑测试与跑门禁，`runtime` 阶段只携带 JRE 与 `server:dist` 产出的服务器 fat jar。命令在仓库根目录执行，需 Docker Engine 与 Compose 插件；首次构建需网络访问 Maven 仓库下载 Gradle 9.3.0 distribution 与依赖，之后由 `gradle-cache` 命名卷复用。
+容器入口是并列的 headless 路径：多阶段 `Dockerfile` 以 Debian 13 (trixie) 为基础镜像（`builder` 用 `debian:13`、`runtime` 用 `debian:13-slim`），叠加开源 Eclipse Temurin `25.0.5.1+2` 固定版本的 JDK / JRE（带 SHA256 校验，与 CI 的 `actions/setup-java` `distribution: temurin` 主线一致）。`builder` 阶段编译、跑测试与跑门禁，并用固定版本 GraalVM CE 25.6.5.1 产出两个服务器 native 可执行文件；`runtime` 阶段只携带这两个可执行文件，不含 JRE 与 fat jar。命令在仓库根目录执行，需 Docker Engine 与 Compose 插件；首次构建需网络访问 Maven 仓库下载 Gradle 9.3.0 distribution 与依赖，之后由 `gradle-cache` 命名卷复用。
 
 ```bash
 docker build --target builder -t warsmash-builder .     # 编译 / 测试 / 门禁镜像
@@ -84,7 +84,7 @@ docker compose run --rm lobby                         # 大厅服务器，TCP 61
 
 `docker-compose.yml` 的 `build` / `test` / `check` 服务把仓库根目录 bind mount 到 `/workspace`，把 `gradle-cache` 命名卷挂到 `/gradle-cache`（即 `GRADLE_USER_HOME`），因此改源码后无需重建镜像；Gradle 命令沿用低影响参数（`--no-daemon`、`--max-workers 2`、`--priority low`、`--no-parallel`）。`check` 服务在镜像内用 `python`（由 `python-is-python3` 提供）执行统一门禁入口，输出仍为 `[PASS]` / `[FAIL]` / `[SKIP]`。`.dockerignore` 排除 `.git/`、`.gradle/`、各模块 `build/`、`Logs/` 与资产类文件，门禁所需的 `CODEBUDDY.md`、`openspec/`、`.codebuddy/`、`.github/workflows/ci.yml` 与 `tools/` 仍在构建上下文内。
 
-**服务器容器**：`server` 与 `lobby` 都基于 `runtime` 镜像的 fat jar 启动，不挂载源码与 `gradle-cache` 卷；容器内不再提供 `./gradlew server:run` 开发入口。`server` 保持 `stdin_open` 且不分配 TTY，交互终端输入 `start` 或管道送入都能调用 `startGame()`，日志出现 `sending finishedTurn`：
+**服务器容器**：`server` 与 `lobby` 都基于 `runtime` 镜像的 native 可执行文件（`warsmash-game-server` / `warsmash-lobby-server`）启动，不挂载源码与 `gradle-cache` 卷，镜像内无 JRE 与 fat jar；容器内不再提供 `./gradlew server:run` 开发入口。可执行文件带 `--no-fallback` 与 `-march=compatibility`，元数据见 [运行联机服务器](../how-to/run-server.md)；若验收不达标按回退口径恢复 JRE + fat jar 镜像为默认容器产物。`server` 保持 `stdin_open` 且不分配 TTY，交互终端输入 `start` 或管道送入都能调用 `startGame()`，日志出现 `sending finishedTurn`：
 
 ```bash
 printf "start\n" | docker compose run --rm -T server

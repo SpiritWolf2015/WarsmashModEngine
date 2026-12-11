@@ -29,6 +29,10 @@ SETTINGS_REL = ".codebuddy/settings.json"
 GUARD_REL = "tools/guard_git_remote.py"
 GATE_REL = "tools/checks/check_native_image_config.py"
 CONFIG_DIR_REL = "desktop/src/main/resources/META-INF/native-image/warsmash"
+SERVER_BUILD_REL = "server/build.gradle"
+SERVER_CONFIG_DIR_REL = "server/src/main/resources/META-INF/native-image/warsmash-server"
+SERVER_NATIVE_JOB = "server-native-linux"
+SERVER_NATIVE_TASKS = "run: ./gradlew :server:nativeGameServerCompile :server:nativeLobbyServerCompile"
 CI_STEP_NAME = "Run native image config gate"
 CI_FETCH_COMMENT = "完整历史"
 
@@ -124,6 +128,24 @@ METADATA_MARKERS = (
 )
 
 NATIVE_JOBS = ("native-windows", "native-linux", "native-macos")
+SERVER_BUILD_MARKERS = (
+    (SERVER_BUILD_REL, "id 'org.graalvm.buildtools.native' version '1.1.20'", "server native plugin wiring"),
+    (SERVER_BUILD_REL, "create('gameServer')", "game server binary"),
+    (SERVER_BUILD_REL, "create('lobbyServer')", "lobby server binary"),
+    (SERVER_BUILD_REL, "'--no-fallback'", "server no fallback argument"),
+    (SERVER_BUILD_REL, "metadataRepository {", "server metadata repository"),
+    (SERVER_BUILD_REL, "inputTaskNames.add(\"runLobby\")", "lobby agent path"),
+    (SERVER_BUILD_REL, "nativeImageClasspath", "server local jar classpath"),
+)
+SERVER_METADATA_MARKERS = (
+    ("reachability-metadata.json", "io.netty", "Netty reflection entry"),
+    ("reachability-metadata.json", "com.google.protobuf", "Protobuf reflection entry"),
+    ("reachability-metadata.json", "com.google.gson", "Gson registration entry"),
+    ("reachability-metadata.json", "META-INF/services", "service loader resources"),
+    ("resource-config.json", "log4j2", "logging configuration"),
+    ("native-image.properties", "--no-fallback", "server no fallback properties"),
+    ("README.md", "runLobby", "lobby agent path marker"),
+)
 FROZEN_CHECKS = (
     "tools/checks/check_comment_language.py",
     "tools/checks/check_commit_messages.py",
@@ -266,6 +288,39 @@ def _ci_errors(ci_text, guard):
     if ci_text.count("run: python tools/check_all.py") < 2 or "verify-windows:" not in ci_text:
         problems.append("%s: conventions and verify-windows must share the same check entry point" % CI_REL)
     return problems, steps
+
+
+def _server_errors(texts, ci_text, metadata):
+    """服务器 native 产物线的接线、元数据与 CI job 检查（纯函数）。"""
+    problems = []
+    for rel, marker, label in SERVER_BUILD_MARKERS:
+        text = texts.get(rel)
+        if text is None:
+            problems.append("%s: required file is missing" % rel)
+        elif marker not in text:
+            problems.append("%s: missing server native wiring (%s)" % (rel, label))
+    if ci_text is None:
+        problems.append("%s: required file is missing" % CI_REL)
+    else:
+        if "%s:" % SERVER_NATIVE_JOB not in ci_text:
+            problems.append("%s: server native CI job %s is missing" % (CI_REL, SERVER_NATIVE_JOB))
+        if SERVER_NATIVE_TASKS not in ci_text:
+            problems.append("%s: server native CI tasks are missing" % CI_REL)
+    checked = set()
+    for name, marker, label in SERVER_METADATA_MARKERS:
+        rel = "%s/%s" % (SERVER_CONFIG_DIR_REL, name)
+        if rel not in metadata:
+            problems.append("%s: required server metadata file is missing" % rel)
+            continue
+        if marker not in metadata[rel]:
+            problems.append("%s: missing server metadata item (%s)" % (rel, label))
+        if name.endswith(".json") and name not in checked:
+            checked.add(name)
+            try:
+                json.loads(metadata[rel])
+            except ValueError as exc:
+                problems.append("%s: invalid JSON: %s" % (rel, exc))
+    return problems
 
 
 def _boundary_errors(guard, settings):
@@ -426,6 +481,22 @@ def _self_test(texts, ci_text, guard, settings, metadata, config_bytes, normaliz
         weakened[key] = weakened[key].replace("sampleModelTranslateX", "")
     expect_hit("metadata manifests", _metadata_errors(weakened), "AWT Raster JNI field set")
 
+    expect_clean("server native wiring", _server_errors(texts, ci_text, metadata))
+    weakened = dict(texts)
+    weakened[SERVER_BUILD_REL] = (texts.get(SERVER_BUILD_REL) or "").replace(
+        "create('gameServer')", "")
+    expect_hit("server native wiring", _server_errors(weakened, ci_text, metadata),
+               "game server binary")
+    expect_hit("server native wiring", _server_errors(
+        texts, (ci_text or "").replace("server-native-linux:", ""), metadata),
+        "server native CI job")
+    server_key = "%s/reachability-metadata.json" % SERVER_CONFIG_DIR_REL
+    weakened = dict(metadata)
+    if server_key in weakened:
+        weakened[server_key] = weakened[server_key].replace("io.netty", "")
+    expect_hit("server native wiring", _server_errors(texts, ci_text, weakened),
+               "Netty reflection entry")
+
     ci_problems, _ = _ci_errors(ci_text, guard)
     expect_clean("CI config", ci_problems)
     expect_hit("CI config", _ci_errors((ci_text or "").replace(CI_STEP_NAME, ""), guard)[0],
@@ -460,7 +531,7 @@ def run(root):
     errors, notes = [], []
     rels = set(rel for rel, _, _ in AUTHORITY_MARKERS) | set(rel for rel, _, _ in BUILD_MARKERS)
     rels |= set(rel for rel, _, _ in FROZEN_MARKERS)
-    rels |= {ROOT_BUILD_REL, CI_REL, SETTINGS_REL, GATE_REL}
+    rels |= {ROOT_BUILD_REL, SERVER_BUILD_REL, CI_REL, SETTINGS_REL, GATE_REL}
     texts = {}
     for rel in sorted(rels):
         texts[rel] = _read_text(root, rel, errors)
@@ -474,12 +545,12 @@ def run(root):
             errors.append("%s: invalid JSON: %s" % (SETTINGS_REL, exc.msg))
     metadata = {}
     config_bytes = {}
-    config_dir = root / CONFIG_DIR_REL
-    for path in sorted(config_dir.glob("*")) if config_dir.is_dir() else []:
-        if path.is_file():
-            rel = path.relative_to(root).as_posix()
-            config_bytes[rel] = path.read_bytes()
-            metadata[rel] = path.read_text(encoding="utf-8", errors="replace")
+    for config_dir in (root / CONFIG_DIR_REL, root / SERVER_CONFIG_DIR_REL):
+        for path in sorted(config_dir.glob("*")) if config_dir.is_dir() else []:
+            if path.is_file():
+                rel = path.relative_to(root).as_posix()
+                config_bytes[rel] = path.read_bytes()
+                metadata[rel] = path.read_text(encoding="utf-8", errors="replace")
     for rel in FROZEN_CHECKS:
         if not (root / rel).is_file():
             errors.append("%s: frozen check script is missing" % rel)
@@ -489,6 +560,7 @@ def run(root):
     errors.extend(_build_errors(texts))
     errors.extend(_version_errors(texts.get(ROOT_BUILD_REL)))
     errors.extend(_metadata_errors(metadata))
+    errors.extend(_server_errors(texts, texts.get(CI_REL), metadata))
     ci_problems, steps = _ci_errors(texts.get(CI_REL), guard)
     errors.extend(ci_problems)
     errors.extend(_boundary_errors(guard, settings))
@@ -501,13 +573,16 @@ def run(root):
 
     inspected = (len(AUTHORITY_MARKERS) + len(BUILD_MARKERS) + len(VERSION_MARKERS)
                  + len(METADATA_FILES) + len(METADATA_MARKERS) + len(NATIVE_JOBS)
+                 + len(SERVER_BUILD_MARKERS) + len(SERVER_METADATA_MARKERS) + 1
                  + len(FROZEN_CHECKS) + len(FROZEN_MARKERS) + len(GATE_DIMENSIONS)
                  + len(DENY_SAMPLES) + len(steps) + len(config_bytes) + cases)
     notes.append("%d native image items inspected: %d authority markers, %d build markers, %d version lines, "
-                 "%d metadata files, %d metadata markers, %d native jobs, %d frozen checks, "
+                 "%d metadata files, %d metadata markers, %d native jobs, %d server build markers, "
+                 "%d server metadata markers, %d server CI job, %d frozen checks, "
                  "%d gate dimensions, %d CI run steps, %d encoding files, %d self-test cases"
                  % (inspected, len(AUTHORITY_MARKERS), len(BUILD_MARKERS), len(VERSION_MARKERS),
-                    len(METADATA_FILES), len(METADATA_MARKERS), len(NATIVE_JOBS), len(FROZEN_CHECKS),
+                    len(METADATA_FILES), len(METADATA_MARKERS), len(NATIVE_JOBS),
+                    len(SERVER_BUILD_MARKERS), len(SERVER_METADATA_MARKERS), 1, len(FROZEN_CHECKS),
                     len(GATE_DIMENSIONS), len(steps), len(config_bytes), cases))
     return errors, notes
 

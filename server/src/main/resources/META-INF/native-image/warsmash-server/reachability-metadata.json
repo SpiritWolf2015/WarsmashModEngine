@@ -1,0 +1,64 @@
+{
+  "reflection": [
+    {
+      "type": "io.netty.channel.socket.nio.NioDatagramChannel",
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true
+    },
+    {
+      "type": "io.netty.channel.socket.nio.NioServerSocketChannel",
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true
+    },
+    {
+      "type": "io.netty.channel.socket.nio.NioSocketChannel",
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true
+    },
+    {
+      "type": "io.netty.channel.DefaultChannelConfig",
+      "allDeclaredConstructors": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "com.google.protobuf.GeneratedMessageV3",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true
+    },
+    {
+      "type": "com.google.gson.typeadapters.RuntimeTypeAdapterFactory",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "com.etheller.warsmash.networking.uberserver.users.UserImpl",
+      "allDeclaredConstructors": true,
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true
+    },
+    {
+      "type": "com.etheller.warsmash.networking.uberserver.users.UserStats",
+      "allDeclaredConstructors": true,
+      "allDeclaredFields": true
+    }
+  ],
+  "resources": {
+    "includes": [
+      {
+        "pattern": "META-INF/services/.*"
+      },
+      {
+        "pattern": "META-INF/org/apache/logging/log4j/core/config/plugins/Log4j2Plugins.dat"
+      },
+      {
+        "pattern": "log4j2.*\\.xml"
+      },
+      {
+        "pattern": "log4j2.component.properties"
+      }
+    ]
+  },
+  "jni": [],
+  "serialization": []
+}

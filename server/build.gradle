@@ -1,5 +1,6 @@
 plugins {
     id 'org.beryx.runtime' version '2.0.1'
+    id 'org.graalvm.buildtools.native' version '1.1.20'
 }
 
 import groovy.xml.XmlParser
@@ -36,6 +37,60 @@ application {
 	mainClass = project.ext.mainClassName
 	applicationName = 'warsmashgn'
 	applicationDefaultJvmArgs = []
+}
+
+// 服务器 Native Image 产物线：两套服务器各一个具名 binary，共用版本化配置目录。
+graalvmNative {
+    toolchainDetection = true
+
+    metadataRepository {
+        enabled = true
+        version = rootProject.ext.reachabilityMetadataVersion
+        excludedModules.addAll("io.netty:netty-common", "io.netty:netty-buffer", "io.netty:netty-transport", "io.netty:netty-resolver")
+    }
+
+    agent {
+        defaultMode = "standard"
+        enabled = true
+        metadataCopy {
+            inputTaskNames.add("run")
+            inputTaskNames.add("runLobby")
+            outputDirectories.add("src/main/resources/META-INF/native-image/warsmash-server/")
+            mergeWithExisting = true
+        }
+    }
+
+    binaries {
+        create('gameServer') {
+            imageName = 'warsmash-game-server'
+            mainClass = 'com.etheller.warsmash.networking.WarsmashServer'
+        }
+        create('lobbyServer') {
+            imageName = 'warsmash-lobby-server'
+            mainClass = 'com.etheller.warsmash.networking.uberserver.GamingNetworkServerMain'
+        }
+        all {
+            buildArgs.addAll(
+                '--no-fallback',
+                '-march=compatibility',
+                '--initialize-at-run-time=io.netty.buffer.ByteBufAllocator,io.netty.buffer.UnpooledByteBufAllocator,io.netty.util.internal.PlatformDependent0',
+                '-H:+AddAllCharsets',
+                '-H:IncludeResources=log4j2.*\\.xml',
+                '-H:IncludeResources=META-INF/services/.*'
+            )
+            configurationFileDirectories.from(file('src/main/resources/META-INF/native-image'))
+        }
+    }
+}
+
+dependencies {
+    nativeImageClasspath files(fileTree(dir: '../jars', includes: ['*.jar']))
+}
+
+// 大厅服务器启动路径供 tracing agent 覆盖。
+tasks.register('runLobby', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.etheller.warsmash.networking.uberserver.GamingNetworkServerMain'
 }
 
 task dist(type: Jar) {

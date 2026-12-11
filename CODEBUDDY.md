@@ -139,6 +139,8 @@ test { useJUnitPlatform() }
 - **配置一致性门禁**：`tools/checks/check_native_image_config.py` 由 `python tools/check_all.py` 自动发现为第 16 项门禁，静态校验权威文本与引用、`nativeCompile` 接线与 `--no-fallback`、依赖版本线、元数据与资源清单、三平台 CI job 与显式步骤、新增配置编码基线，并额外校验上述冻结规范未被改动；带内嵌真红/真绿自测，诊断一律英文。
 - **验收与回退口径**：用本机 1.27a 资产 + 临时 ini 验证「能启动 / 能出 OpenGL 3.3 画面 / 能出声 / 能加载 `.w3x`」，并直接实测 native 与 HotSpot 的帧时间与 20 Hz 步进稳定性，只报实测曲线与相对结论、不设数值阈值、不虚构通过结论；不达标即记录**回退 jlink 为默认产物**。开源工具链（GraalVM CE / Mandrel / Liberica NIK）无 PGO 与 GraalNN / ML 静态 profile 推断，CE 下 `-O3`≡`-O2`，峰值吞吐不是硬指标，优化旋钮限开源可达项（Serial GC 堆调优与 `-march=native`）。
 
+- **服务器 Native Image 产物**：`server/build.gradle` 注册 `gameServer` / `lobbyServer` 两个具名 native binary（任务 `nativeGameServerCompile` / `nativeLobbyServerCompile`），固定带 `--no-fallback` 与 `-march=compatibility`；反射 / JNI / 资源 / ServiceLoader / 动态代理目标版本化登记在 `server/src/main/resources/META-INF/native-image/warsmash-server/`，由 `graalvmNative.agent` 覆盖 `run` / `runLobby` 路径并与 `metadataRepository` 1.0.24 合并。Docker runtime 仍用 `debian:13-slim`，只复制两个可执行文件、不带 JRE 与 fat jar；CI 新增 `server-native-linux` job，第 16 项门禁新增服务器 marker / 自测但保持 16 项检查与 8 维度不变。验收只报实测与相对结论、不设数值阈值，不达标即记录回退 JRE + fat jar 镜像为默认容器产物。
+
 ## 仓库校验与工具脚本约定
 
 本小节是仓库规范的单一权威；贡献者细则见 `docs/development/contributing.md`，由 `python tools/check_all.py` 与 CI 共同强制。
