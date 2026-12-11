@@ -8,7 +8,7 @@
 
 ## What Changes
 
-- **构建镜像**：新增多阶段 `Dockerfile`，以开源的 Eclipse Temurin JDK 25 为基础镜像（与 CI 的 `actions/setup-java` `distribution: temurin` 一致），builder 阶段固定 JDK 25、预装 Gradle wrapper 所需的无头工具并预热依赖缓存；不使用 Oracle JDK / Oracle GraalVM 等闭源发行版。
+- **构建镜像**：新增多阶段 `Dockerfile`，以 Debian 13 (trixie) 为基础镜像，叠加开源 Eclipse Temurin 25 固定版本的 JDK / JRE（与 CI 的 `actions/setup-java` `distribution: temurin` 主线一致，带 SHA256 校验），builder 阶段固定 JDK 25、预装 Gradle wrapper 所需的无头工具并预热依赖缓存；不使用 Oracle JDK / Oracle GraalVM 等闭源发行版。
 - **运行镜像**：runtime 阶段只携带 JRE 与 `server:dist` 产物（对局服务器 `WarsmashServer`、大厅服务器 `GamingNetworkServerMain`），不复制源码、不复制 `jars/` 之外的构建中间物，声明 UDP 6115 与 TCP 6119。
 - **compose 服务**：新增 `docker-compose.yml`，提供 `build`（`./gradlew build`）、`test`（`:shared:test` / `:server:test`）、`check`（`python tools/check_all.py`）与 `server`（`server:run` / 大厅产物）等入口；仓库源码与 Gradle/Python 缓存经挂载或命名卷提供，便于反复执行而不重建镜像。
 - **资产边界**：新增 `.dockerignore` 排除 `build/`、`.gradle/`、`Logs/`、`.git/`、本机资产与 ini 中的绝对路径；正版 War3 资产**不入镜像**，运行时以只读卷挂载并用正斜杠路径的临时 ini 指向，符合 AGPL 与资产版权边界。
@@ -36,4 +36,4 @@
 - 运行形态：服务器容器以 headless 方式绑定 UDP 6115 / TCP 6119；不安装 Mesa/OpenGL/X11 栈，也不提供 `-window` 图形启动示例
 - **模拟逻辑与锁步确定性**：不触及 `CSimulation`、技能、行为、寻路与 JASS 触发器，不改 20 Hz 固定步长、`simulation.getSeededRandom()`、渲染线程状态所有权与 `Gdx.app.postRunnable()` 分布；容器只是运行环境的替换，不改变游戏状态语义
 - **War3 资产版本**：不影响，仍为 1.22–1.32.10（不支持 1.33+ 模型、不支持 Lua）；资产经只读卷与 ini 的 `[DataSources]` 读取，`MaxPlayers` 等版本相关配置口径不变
-- **许可与版权**：基础镜像取开源 Temurin JDK 25，与 AGPL-3.0 项目及「只用开源工具链」偏好一致；不复制任何转写文件版权头内容，不把正版资产打包进镜像
+- **许可与版权**：基础镜像取 Debian 13，JDK / JRE 取开源 Temurin 25 固定版本，与 AGPL-3.0 项目及「只用开源工具链」偏好一致；不复制任何转写文件版权头内容，不把正版资产打包进镜像

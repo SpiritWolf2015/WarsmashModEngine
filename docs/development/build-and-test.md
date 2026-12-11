@@ -70,7 +70,7 @@ python tools/warsmash.py build --full-speed    # 恢复全速编译
 
 ## 容器化构建与校验
 
-容器入口是并列的 headless 路径：多阶段 `Dockerfile` 的 `builder` 阶段用开源 Eclipse Temurin JDK 25（与 CI 的 `actions/setup-java` `distribution: temurin` 一致）编译、跑测试与跑门禁，`runtime` 阶段只携带 JRE 与 `server:dist` 产出的服务器 fat jar。命令在仓库根目录执行，需 Docker Engine 与 Compose 插件；首次构建需网络访问 Maven 仓库下载 Gradle 9.3.0 distribution 与依赖，之后由 `gradle-cache` 命名卷复用。
+容器入口是并列的 headless 路径：多阶段 `Dockerfile` 以 Debian 13 (trixie) 为基础镜像（`builder` 用 `debian:13`、`runtime` 用 `debian:13-slim`），叠加开源 Eclipse Temurin `25.0.5.1+2` 固定版本的 JDK / JRE（带 SHA256 校验，与 CI 的 `actions/setup-java` `distribution: temurin` 主线一致）。`builder` 阶段编译、跑测试与跑门禁，`runtime` 阶段只携带 JRE 与 `server:dist` 产出的服务器 fat jar。命令在仓库根目录执行，需 Docker Engine 与 Compose 插件；首次构建需网络访问 Maven 仓库下载 Gradle 9.3.0 distribution 与依赖，之后由 `gradle-cache` 命名卷复用。
 
 ```bash
 docker build --target builder -t warsmash-builder .     # 编译 / 测试 / 门禁镜像

@@ -40,7 +40,7 @@ gradlew.bat server:run          # Windows
 
 ## 容器启动
 
-容器入口是并列的 headless 路径，不替代上述本机命令。基础镜像取开源 Eclipse Temurin JDK 25，编译/校验命令见 [构建与测试](../development/build-and-test.md)。
+容器入口是并列的 headless 路径，不替代上述本机命令。基础镜像为 Debian 13，JDK / JRE 取开源 Eclipse Temurin 25 固定版本，编译/校验命令见 [构建与测试](../development/build-and-test.md)。
 
 ```bash
 docker build --target builder -t warsmash-builder .

@@ -28,9 +28,9 @@
 
 选择单份多阶段 `Dockerfile`（`builder` / `runtime`）加一份 `docker-compose.yml`：builder 阶段装 JDK 25 与 wrapper 所需无头工具并产出 `server:dist`，runtime 阶段只从 builder 复制服务器产物与 JRE 运行时，不复制仓库源码与 `build/` 中间物；compose 的 `build` / `test` / `check` 服务复用 builder 镜像并 bind mount 仓库根目录，改源码后无需重建。人已按此拍板。备选方案中，「单个开发镜像」没有精简运行镜像，服务器部署仍要带整套源码与 Gradle 缓存；「按用途拆分多个 Dockerfile」会让 JDK 版本与依赖预热逻辑重复、后续易漂移。多阶段在一份文件里保持分层单一职责，又让运行镜像与构建期解耦。
 
-### D2 基础镜像取开源 Eclipse Temurin JDK 25
+### D2 基础镜像固定为 Debian 13，JDK 取开源 Temurin 25 固定版本
 
-builder 与 runtime 都以开源 Temurin JDK 25 为基础，与 CI 的 `actions/setup-java` `distribution: temurin` 一致，便于本机容器与 CI 复现同一 JDK。理由与许可：Temurin 按 GPLv2 + Classpath Exception 分发，Docker Engine / Compose 与构建工具链为开源软件，符合 AGPL-3.0 项目「只用开源工具链」的硬约束；明确排除 Oracle JDK / Oracle GraalVM 等闭源发行版。备选「Gradle 官方镜像」自带 Gradle 但项目已用 9.3.0 wrapper，版本口径会变成两套；「带 GraalVM 的镜像」会把 AOT 工具链拖进本次范围，无必要。
+用户拍板基础镜像用 **Debian 13 (trixie)**：builder 用 `debian:13`，runtime 用 `debian:13-slim`；JDK / JRE 则从 Adoptium 官方 release 下载开源 Eclipse Temurin `25.0.5.1+2` 的固定版本 tarball，硬编码 SHA256 校验后解到 `JAVA_HOME=/opt/java/openjdk`。理由：实测 `eclipse-temurin:25-jdk` 默认变体是 Ubuntu 26.04.1 LTS，且官方无 `25-jdk-trixie` / `25-jdk-debian` 标签，直接沿用会与 Debian 13 要求冲突；Debian 13 仓库自带的 OpenJDK 只有 21，不满足 JDK 25。固定 release 与校验和避免 `latest` 漂移，也与 CI 的 `actions/setup-java` `distribution: temurin` 复现同一 JDK 25 主线。许可：Debian、Temurin（GPLv2 + Classpath Exception）、Docker Engine / Compose 均为开源，符合 AGPL-3.0 项目「只用开源工具链」的硬约束；明确排除 Oracle JDK / Oracle GraalVM 等闭源发行版。备选「Gradle 官方镜像」自带 Gradle 但项目已用 9.3.0 wrapper，版本口径会变成两套；「带 GraalVM 的镜像」会把 AOT 工具链拖进本次范围，无必要。
 
 ### D3 缓存靠命名卷，不在镜像内预热 Gradle 依赖
 
@@ -60,7 +60,7 @@ builder 与 runtime 都以开源 Temurin JDK 25 为基础，与 CI 的 `actions/
 - [ini 中的资产绝对路径在容器内不存在，抛 `NoSuchFileException`] → 按 D5 用只读挂载 + 正斜杠临时 ini；文档给出示例，不在镜像内置默认资产
 - [LWJGL 原生库 / OpenGL 在容器无显示环境下初始化失败] → headless 范围只覆盖编译、测试、门禁与服务器；服务器路径不依赖 OpenGL，明确不验收图形客户端
 - [新增文件触发 `check_encoding.py` 等既有门禁失败] → 新文件按编码基线书写，`python tools/check_all.py` 作为不改动的回归基线逐项核对
-- [基础镜像后续升级导致 JDK 小版本漂移] → 固定 JDK 25 主线的开源镜像标签并在文档登记；不引入闭源发行版作为替代
+- [基础镜像后续升级导致 JDK 小版本漂移] → 固定 Debian 13 基础镜像标签与 Temurin `25.0.5.1+2` 的 release URL、SHA256 校验和并在文档登记；不引入闭源发行版作为替代
 
 ## Migration Plan
 

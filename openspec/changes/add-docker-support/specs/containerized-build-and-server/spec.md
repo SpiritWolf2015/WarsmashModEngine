@@ -16,7 +16,7 @@ The container image SHALL provide an open-source JDK 25 and the headless prerequ
 
 #### Scenario: Open-source base distribution
 - **WHEN** the image is built from its declared base
-- **THEN** the base is an open-source JDK 25 distribution and no closed-source JDK distribution is referenced
+- **THEN** the base is an open-source Debian 13 distribution, the JDK 25 comes from an open-source Temurin release and no closed-source JDK distribution is referenced
 
 ### Requirement: Multi-stage image layers
 
