@@ -1,6 +1,6 @@
 ---
 title: CLI 参数
-last_updated: 2026-12-08
+last_updated: 2026-12-12
 status: complete
 ---
 
@@ -38,6 +38,8 @@ python tools/warsmash.py run --window --nolog --loadfile WorldEditTestMap.w3x --
 ```
 
 脚本把 `-window -nolog -loadfile WorldEditTestMap.w3x -ini my.ini` 拼成**单个** `-Pargs=` 元素（Windows 下以列表形式传给 `gradlew.bat`，不经过 shell 解释），再由 `desktop/build.gradle` 的 `split()` 还原为 Java 参数；因此参数值不支持空格与 shell 元字符，路径统一用正斜杠。可用 `--dry-run` 只打印拼装结果。
+
+`run-native` 直接启动 native 单可执行文件，参数以列表形式传给进程本身，不经 Gradle 属性拼装，因此不受上述 token 限制；`--ini` 相对 `core/assets` 解析或传绝对路径，完整用法见 [运行 Native Image 二进制](../how-to/use-ops-script.md#运行-native-image-二进制)。
 
 ## 默认行为
 

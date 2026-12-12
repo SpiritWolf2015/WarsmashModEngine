@@ -21,6 +21,7 @@ import re
 import shutil
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,9 +49,14 @@ CLEAN_LOG_TARGETS = ("Logs", "core/assets/Logs")
 ARTIFACT_IMAGE = "desktop/build/image"
 ARTIFACT_JAR = "desktop/build/libs/warsmash-dist.jar"
 ARTIFACT_NATIVE = "desktop/build/native/nativeCompile/warsmash"
+NATIVE_DIR = ROOT / "desktop" / "build" / "native" / "nativeCompile"
+NATIVE_JAWT_STUB = ROOT / "native-run-lib" / "libjawt.so"
+GRADLE_CACHE_LWJGL = (Path.home() / ".gradle" / "caches" / "modules-2" / "files-2.1"
+                      / "org.lwjgl.lwjgl" / "lwjgl-platform")
+NATIVE_LIB_SUFFIXES = (".so", ".dll", ".dylib")
 COMMAND_GROUPS = (
     ("build", ("build", "test", "runtime", "dist", "server-dist", "native", "gradle-version")),
-    ("launch", ("run", "viewer", "debug", "server")),
+    ("launch", ("run", "run-native", "viewer", "debug", "server")),
     ("checks", ("check", "java-format", "openspec", "verify")),
     ("cleanup", ("clean",)),
     ("inspect", ("doctor", "env", "status", "version", "commands", "help")),
@@ -68,11 +74,13 @@ def emit(*parts):
         pass
 
 
-def run_command(argv, quiet=False):
+def run_command(argv, quiet=False, cwd=None, env=None):
     """以列表形式执行外部命令；quiet 用于只读探测，不打印命令行。"""
     if not quiet:
         emit("RUN: " + " ".join(str(part) for part in argv))
-    options = {"cwd": str(ROOT)}
+    options = {"cwd": str(cwd or ROOT)}
+    if env is not None:
+        options["env"] = env
     if quiet:
         options["capture_output"] = True
         options["text"] = True
@@ -462,6 +470,112 @@ def doctor(verbose, ini_rel):
     return 0
 
 
+# ---- Native 产物运行 ----
+
+def native_platform_tag():
+    """返回当前平台对应的 LWJGL natives jar 后缀。"""
+    if os.name == "nt":
+        return "natives-windows.jar"
+    if sys.platform == "darwin":
+        return "natives-osx.jar"
+    return "natives-linux.jar"
+
+
+def prepare_native_runtime():
+    """幂等补齐 native 产物目录里的原生库与图标资源。"""
+    if not NATIVE_DIR.is_dir():
+        emit("ERROR: native artifact directory not found: " + NATIVE_DIR.as_posix())
+        return False
+    tag = native_platform_tag()
+    jar = None
+    if GRADLE_CACHE_LWJGL.is_dir():
+        for candidate in sorted(GRADLE_CACHE_LWJGL.rglob("*.jar")):
+            if candidate.name.endswith(tag):
+                jar = candidate
+                break
+    if jar is None:
+        emit("WARN: LWJGL natives jar not found in Gradle cache; platform: " + tag)
+    else:
+        with zipfile.ZipFile(str(jar)) as archive:
+            for name in archive.namelist():
+                if not name.lower().endswith(NATIVE_LIB_SUFFIXES):
+                    continue
+                target = NATIVE_DIR / name.rsplit("/", 1)[-1]
+                if not target.is_file():
+                    target.write_bytes(archive.read(name))
+    if os.name != "nt":
+        if NATIVE_JAWT_STUB.is_file():
+            shutil.copyfile(str(NATIVE_JAWT_STUB), str(NATIVE_DIR / "libjawt.so"))
+        else:
+            emit("WARN: libjawt stub not found; Linux needs SUNWprivate_1.1: " + NATIVE_JAWT_STUB.as_posix())
+    icons = ASSETS_DIR / "resources"
+    link = NATIVE_DIR / "resources"
+    if not icons.is_dir():
+        emit("WARN: icon resources not found: " + icons.as_posix())
+    elif not (link.is_symlink() or link.is_file() or link.is_dir()):
+        if os.name == "nt":
+            shutil.copytree(str(icons), str(link))
+        else:
+            link.symlink_to(icons, target_is_directory=True)
+    return True
+
+
+def detect_xauthority():
+    """在 Linux 上从 Xorg 进程命令行探测 -auth 参数。"""
+    proc = Path("/proc")
+    if not proc.is_dir():
+        return None
+    for entry in proc.iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            parts = entry.joinpath("cmdline").read_bytes().split(b"\0")
+        except OSError:
+            continue
+        for index, part in enumerate(parts):
+            if part == b"-auth" and index + 1 < len(parts):
+                value = parts[index + 1].decode("utf-8", "replace")
+                if value:
+                    return value
+    return None
+
+
+def native_environment(args):
+    """构造 native 二进制运行所需环境变量。"""
+    env = os.environ.copy()
+    if os.name == "nt":
+        return env
+    env["DISPLAY"] = getattr(args, "display", None) or env.get("DISPLAY") or ":0"
+    if not env.get("XAUTHORITY"):
+        auth = detect_xauthority()
+        if auth:
+            env["XAUTHORITY"] = auth
+    stub_dir = NATIVE_JAWT_STUB.parent
+    if (stub_dir / "libjawt.so").is_file():
+        existing = env.get("LD_LIBRARY_PATH")
+        env["LD_LIBRARY_PATH"] = str(stub_dir) + (os.pathsep + existing if existing else "")
+    return env
+
+
+def native_launch_tokens(args):
+    """把启动选项转成 native 二进制的 argv 列表，不经 Gradle 属性转义。"""
+    tokens = []
+    if getattr(args, "window", False):
+        tokens.append("-window")
+    if getattr(args, "nolog", False):
+        tokens.append("-nolog")
+    if getattr(args, "loadfile", None):
+        tokens.extend(("-loadfile", args.loadfile))
+    if getattr(args, "ini", None):
+        ini = Path(args.ini)
+        if not ini.is_absolute():
+            ini = ASSETS_DIR / ini
+        tokens.extend(("-ini", ini.as_posix()))
+    for token in getattr(args, "arg", None) or []:
+        tokens.append(token)
+    return tokens
+
+
 # ---- 子命令 ----
 
 def cmd_build(args):
@@ -475,6 +589,22 @@ def cmd_run(args):
     if extra is None:
         return 2
     return gradle_action(args, ["desktop:runGame"], extra, throttle=False)
+
+
+def cmd_run_native(args):
+    """运行 native 单可执行文件，可透传窗口、日志、地图与 ini 参数。"""
+    binary = NATIVE_DIR / ("warsmash.exe" if os.name == "nt" else "warsmash")
+    argv = [str(binary)] + native_launch_tokens(args)
+    if args.dry_run:
+        return dry_print(argv)
+    if not binary.is_file():
+        emit("ERROR: native executable not found: " + binary.as_posix())
+        emit("HINT: build it first with: python tools/warsmash.py native")
+        return 2
+    if not prepare_native_runtime():
+        return 2
+    result = run_command(argv, cwd=NATIVE_DIR, env=native_environment(args))
+    return 127 if result is None else result.returncode
 
 
 def cmd_viewer(args):
@@ -661,6 +791,14 @@ def build_parser():
     child.add_argument("--nolog", action="store_true", help="keep stdout on the console")
     child.add_argument("--loadfile", default=None, help="map or toc file to load at startup")
     child.add_argument("--ini", default=None, help="ini file under core/assets")
+    child = make_parser(sub, common, "run-native", cmd_run_native, "run the native executable")
+    child.add_argument("--window", action="store_true", help="start in windowed mode")
+    child.add_argument("--nolog", action="store_true", help="keep stdout on the console")
+    child.add_argument("--loadfile", default=None, help="map or toc file to load at startup")
+    child.add_argument("--ini", default=None, help="ini path, relative to core/assets or absolute")
+    child.add_argument("--display", default=None, help="X11 display on Linux")
+    child.add_argument("--arg", action="append", default=None,
+                       help="extra native argument, repeatable")
     child = make_parser(sub, common, "viewer", cmd_viewer, "launch the MDX model viewer")
     child.add_argument("--window", action="store_true", help="start in windowed mode")
     child.add_argument("--nolog", action="store_true", help="keep stdout on the console")

@@ -1,6 +1,6 @@
 ---
 title: 使用一站式运维脚本
-last_updated: 2026-12-08
+last_updated: 2026-12-12
 status: complete
 ---
 
@@ -23,6 +23,7 @@ python tools/warsmash.py version
 |---|---|
 | 编译全项目 | `build` |
 | 启动游戏 | `run` |
+| 运行 Native Image 二进制 | `run-native` |
 | 启动 MDX 模型查看器 | `viewer` |
 | 带调试器启动 | `debug` |
 | 运行联机服务器 | `server` |
@@ -52,6 +53,19 @@ python tools/warsmash.py run --window --nolog --loadfile WorldEditTestMap.w3x --
 
 游戏是前台进程，按 `Ctrl+C` 结束；`debug` 会开启 JDWP 5005 端口。
 
+## 运行 Native Image 二进制
+
+`native` 产出的单可执行文件不带 JRE，用 `run-native` 直接启动；脚本以产物目录为工作目录、列表形式传参，不经 Gradle `-Pargs=` 转义，因此地图路径可以含空格或括号：
+
+```bash
+python tools/warsmash.py run-native --window --nolog \
+  --loadfile "/path/to/Maps/FrozenThrone/(4)LostTemple.w3x" --ini my.ini
+```
+
+启动前脚本用 Python 标准库幂等补齐运行依赖：从 Gradle 缓存的 `lwjgl-platform-*-natives-<平台>.jar` 解压原生库到产物目录、把 `core/assets/resources` 链接（Windows 下复制）为产物目录的 `resources`、在 Linux 上复制 `native-run-lib/libjawt.so`（GraalVM CE 的 `libjawt.so` 缺 `SUNWprivate_1.1` 版本符号）并设置 `DISPLAY`、`XAUTHORITY` 与 `LD_LIBRARY_PATH`。`XAUTHORITY` 从 `/proc` 里的 Xorg `-auth` 参数探测，可用 `--display` 覆盖显示；`--arg` 可重复追加原生参数。Linux 上缺少 stub 时脚本给出英文 WARN，不生成 ELF 文件。
+
+`--ini` 相对 `core/assets` 解析，也可传绝对路径（统一正斜杠）；`--dry-run` 只打印将执行的命令行，不校验产物是否存在。产物缺失时先用 `native` 构建。
+
 ## 构建与资源限制
 
 构建类命令（`build`、`test`、`runtime`、`dist`、`server-dist`、`native`、`verify`）**默认低影响**，不会占满本机 CPU 与内存：
@@ -63,7 +77,7 @@ python tools/warsmash.py build --full-speed    # 恢复全速
 python tools/warsmash.py test --full-speed     # 单测同样适用
 ```
 
-低影响模式追加的 Gradle 选项、堆内存上限与 `--light` / `--full-speed` 的作用范围见 [构建与测试](../development/build-and-test.md)。`run`、`viewer`、`debug`、`server` 等启动类命令不受影响，不会把游戏进程一起降到低优先级。
+低影响模式追加的 Gradle 选项、堆内存上限与 `--light` / `--full-speed` 的作用范围见 [构建与测试](../development/build-and-test.md)。`run`、`run-native`、`viewer`、`debug`、`server` 等启动类命令不受影响，不会把游戏进程一起降到低优先级。
 
 首次构建前先跑 `doctor` 确认 JDK 25、Gradle wrapper、`jars/`、资产 ini 是否就绪；它会如实报出 `[DataSources]` 中不存在的路径，但不修改任何配置。`doctor --verbose` 额外报告三类发布产物。
 
@@ -74,6 +88,7 @@ python tools/warsmash.py test --full-speed     # 单测同样适用
 ```bash
 python tools/warsmash.py build --dry-run
 python tools/warsmash.py run --dry-run --window --ini my.ini
+python tools/warsmash.py run-native --dry-run --window --ini my.ini
 python tools/warsmash.py clean --dry-run
 ```
 
