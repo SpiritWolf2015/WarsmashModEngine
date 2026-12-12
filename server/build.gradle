@@ -52,6 +52,8 @@ graalvmNative {
     agent {
         defaultMode = "standard"
         enabled = true
+        // tracing agent 只覆盖两条服务器启动路径，普通 JDK 上的 test 任务不带 native-image-agent 库。
+        tasksToInstrumentPredicate.set({ task -> task.name == 'run' || task.name == 'runLobby' } as java.util.function.Predicate)
         metadataCopy {
             inputTaskNames.add("run")
             inputTaskNames.add("runLobby")
