@@ -20,7 +20,7 @@
 
 - [x] 3.1 运行 `python tools/check_all.py`、`openspec validate --strict` 与 `./gradlew build`，验证全部检查为 `[PASS]` 或 `[SKIP]` 且 validate 通过。
 - [x] 3.2 做双路径冒烟：HotSpot `desktop:runGame` 与 `nativeCompile` 产物分别加载 `LostTemple.w3x`，断言两条路径日志里两类 ERROR 均消失且画面正常，验证 `specs/replaceable-texture-path-resolution/spec.md` 与 `specs/jass-native-registration/spec.md` 的场景全部可复现。
-- [ ] 3.3 用 `git diff --stat` 抽查改动范围，按项目流程做本地提交并报告本地提交 hash（明确未推送），验证提交信息含中文且 `check_commit_messages.py` 增量通过。
+- [x] 3.3 用 `git diff --stat` 抽查改动范围，按项目流程做本地提交并报告本地提交 hash（明确未推送），验证提交信息含中文且 `check_commit_messages.py` 增量通过。
 
 ## Workflow follow-up
 
