@@ -7,7 +7,7 @@
 ## What Changes
 
 - 修正可替换纹理 / 阴影 / 模型路径求解：按资产版本与数据源实际内容选择 BLP 或 DDS，避免对 1.27a 资产拼出 `_diffuse.dds` 等 HD 名称；把"合法可选资源缺失"从逐条 ERROR 改为可观测但不洪泛的降级处理，同时保留 1.32+ 的 DDS 路径行为。
-- 补齐 JASS native 注册：为 `common.j` 声明但 `Jass2` 未注册的 native（至少 `CreateTimer`、`CreateGroup`）按既有机械拆分约定补实现并注册；使 `JassNativeManager.checkUnregisteredNatives()` 产生可观测的未注册报告，避免继续静默返回零值。
+- 补齐 JASS native 注册：在 `jassparser` 层为"声明但环境未注册"的 native（含 `ConfigEnvironment` 路径上的 `CreateTimer` / `CreateGroup`）提供 `DefaultNativeFunction` 默认实现，并让 `JassNativeManager.checkUnregisteredNatives()` 产生可观测的差集报告，避免继续逐次打 ERROR 且静默走零值回退。
 - 不改动 native-image 元数据、jlink / fat jar 回退产物、16 项门禁数量、8 个评审维度与既有 CI 步骤；不引入新依赖。
 
 ## Capabilities
@@ -23,7 +23,7 @@
 
 ## Impact
 
-- 代码范围：`core/src/com/etheller/warsmash/viewer5/ModelViewer.java`、`viewer5/handlers/mdx/MdxModel.java`、`viewer5/handlers/mdx/ReplaceableIds.java`、`viewer5/handlers/w3x/rendersim/RenderWidgetTypeData.java`、`viewer5/handlers/w3x/environment/Terrain.java`、`core/src/com/etheller/warsmash/parsers/jass/Jass2.java`（及新增的 `JassNative<数字>_<PascalCase>` 文件）、`jassparser/src/com/etheller/interpreter/ast/function/JassNativeManager.java` 与 `NativeJassFunction.java`。
+- 代码范围：`core/src/com/etheller/warsmash/viewer5/ModelViewer.java`、`viewer5/handlers/mdx/MdxComplexInstance.java`、`viewer5/handlers/mdx/MdxModel.java`、`viewer5/handlers/mdx/ReplaceableIds.java`、`viewer5/handlers/w3x/rendersim/RenderWidgetTypeData.java`、`viewer5/handlers/w3x/environment/Terrain.java`、`core/src/com/etheller/warsmash/parsers/jass/CommonEnvironmentInitPart2.java`、`ConfigEnvironment.java`、`jassparser/src/com/etheller/interpreter/ast/function/JassNativeManager.java`；不改 `Jass2.java` 注册序列与 `NativeJassFunction.java` 的零值回退语义。
 - 触及 simulation / 锁步确定性：`CreateTimer` 一类 native 的实现接入 `CSimulation` 定时器（`CTimerNativeEvent`），**必须保持 20 Hz 锁步确定性**，不得引入未播种 RNG、墙钟时间或线程调度；贴图路径求解不触及 simulation 状态，仍只在渲染线程访问游戏状态。
 - 支持的 War3 资产版本：修复必须同时覆盖 1.22–1.28 的 BLP/MPQ 路径与 1.32.10 的 DDS/CASC 路径，不得假设 1.33+ 模型格式或 Lua；ini 路径继续只用正斜杠。
 - 规范约束：可热更 Java 25 语法子集、H1/H2/H3/H4、2000/200 有效行红线、中文注释与英文运行输出、转写文件版权头、`python tools/check_all.py`、`./gradlew build` 与双路径冒烟；新增 `.java` 文件一律一文件一主体。

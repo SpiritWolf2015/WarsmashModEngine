@@ -37,6 +37,7 @@ import com.etheller.warsmash.viewer5.Camera;
 import com.etheller.warsmash.viewer5.PathSolver;
 import com.etheller.warsmash.viewer5.RawOpenGLTextureResource;
 import com.etheller.warsmash.viewer5.Texture;
+import com.etheller.warsmash.viewer5.TexturePathResolver;
 import com.etheller.warsmash.viewer5.gl.DataTexture;
 import com.etheller.warsmash.viewer5.gl.Extensions;
 import com.etheller.warsmash.viewer5.gl.WebGL;
@@ -1062,7 +1063,8 @@ public class Terrain {
 
 	public BuildingShadow addShadow(final String file, final float shadowX, final float shadowY) {
 		if (!this.shadows.containsKey(file)) {
-			final String path = "ReplaceableTextures\\Shadows\\" + file + ".blp";
+			final String shadowPath = "ReplaceableTextures\\Shadows\\" + file + ".blp";
+final String path = TexturePathResolver.resolve(this.viewer.dataSource, shadowPath);
 			this.shadows.put(file, new ArrayList<>());
 			this.shadowTextures.put(file, (Texture) this.viewer.load(path, PathSolver.DEFAULT, null));
 		}

@@ -1,21 +1,16 @@
 package com.etheller.warsmash.viewer5.handlers.mdx;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.apache.commons.compress.utils.IOUtils;
-
 import com.badlogic.gdx.graphics.GL20;
 import com.etheller.warsmash.viewer5.ModelInstance;
 import com.etheller.warsmash.viewer5.ModelViewer;
 import com.etheller.warsmash.viewer5.PathSolver;
 import com.etheller.warsmash.viewer5.Texture;
+import com.etheller.warsmash.viewer5.TexturePathResolver;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxAttachment;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxBone;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxCamera;
@@ -33,9 +28,11 @@ import com.hiveworkshop.rms.parsers.mdlx.MdlxParticleEmitter2;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxRibbonEmitter;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxSequence;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxTexture;
-import com.hiveworkshop.rms.parsers.mdlx.MdlxTextureWrapMode;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxTextureAnimation;
-
+import com.hiveworkshop.rms.parsers.mdlx.MdlxTextureWrapMode;
+import org.apache.commons.compress.utils.IOUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 	private static final Logger LOGGER = LogManager.getLogger(MdxModel.class);
 
@@ -85,8 +82,7 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 	public ModelInstance createInstance(final int type) {
 		if (type == 1) {
 			return new MdxSimpleInstance(this);
-		}
-		else {
+		} else {
 			return new MdxComplexInstance(this);
 		}
 	}
@@ -96,8 +92,7 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 
 		if (bufferOrParser instanceof MdlxModel) {
 			parser = (MdlxModel) bufferOrParser;
-		}
-		else {
+		} else {
 			LOGGER.error("Wasting memory with conversion from InputStream to buffer in MdxModel");
 			parser = new MdlxModel(ByteBuffer.wrap(IOUtils.toByteArray((InputStream) bufferOrParser)));
 		}
@@ -192,15 +187,9 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 			}
 
 			if ((texture.reforged || reforged) && !path.endsWith(".dds")) {
-				final String ddsPath = path.substring(0, path.length() - 4) + ".dds";
-				if (viewer.dataSource.has(ddsPath.replace("\\", "/"))
-						|| viewer.dataSource.has(ddsPath.replace("/", "\\")) || path.endsWith(".tif")) {
-					path = ddsPath;
-				}
-				else {
-				}
-			}
-			else if ("".equals(path)) {
+				// DDS 变体只在数据源确认存在时替换，避免 1.27a 上请求不存在的 HD 路径。
+				path = TexturePathResolver.resolve(viewer.dataSource, path);
+			} else if ("".equals(path)) {
 				path = "Textures\\white.blp";
 			}
 
@@ -377,7 +366,6 @@ public class MdxModel extends com.etheller.warsmash.viewer5.Model<MdxHandler> {
 	public List<Geoset> getGeosets() {
 		return this.geosets;
 	}
-
 
 
 	public List<Camera> getCameras() {

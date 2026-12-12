@@ -4,9 +4,9 @@
 
 动机见 `proposal.md` 的 Why，需求契约见 `specs/replaceable-texture-path-resolution/spec.md` 与 `specs/jass-native-registration/spec.md`。当前状态与约束：
 
-- `ModelViewer.load()` 在 `pathSolver` 解析后先用 `dataSource.has(finalSrc)` 判断，不存在时才尝试把扩展名换成 `.dds`，仍不存在就逐条打 `Attempting to load non-existant file:` 并继续加载；`MdxModel` 在 `texture.reforged || reforged` 时把 `.blp` 换 `.dds` 并同时探测 `\` 与 `/` 两种形式；`RenderWidgetTypeData.getShadowTexture()` 与 `Terrain` 也有 BLP→DDS 的 fallback；`ReplaceableIds` 提供 `LordaeronTree\LordaeronSummerTree` 一类基名，日志里出现的 `LordaeronSnowTree_diffuse.dds` 属于 HD 派生名，不在 1.27a MPQ 中。
+- `ModelViewer.load()` 在 `pathSolver` 解析后先用 `dataSource.has(finalSrc)` 判断，不存在时才尝试把扩展名换成 `.dds`，仍不存在就逐条打 `Attempting to load non-existant file:` 并继续加载；**日志里的 `LordaeronSnowTree_diffuse.dds` / `_normal.dds` / `_orm.dds` 来自 `MdxComplexInstance.java:707-712`**，不是 `MdxModel`；`MdxModel` 在 `texture.reforged || reforged` 时把 `.blp` 换 `.dds` 并探测两种分隔符，`RenderWidgetTypeData.getShadowTexture()`、`Terrain`、`ParticleEmitter2Object` 也各有一处 BLP 路径拼接。
 - 数据源侧 `FolderDataSource` 会把 `\` 与 `/` 都换成平台分隔符，`MpqDataSource` 用 `HashLookup(filepath)` 按 MPQ 哈希查表，`CompoundDataSource` 依次委托；`CascDataSource` 统一小写并转成 `\` 再查 `filealiases.json`。分隔符/大小写处理分散，路径解析缺少单一收敛点。
-- `Jass2` 用 `getJassNativeManager().createNative("Name", new JassNative<数字>_<PascalCase>(...))` 机械注册 native；`CreateTimer` 与 `CreateGroup` 没有注册，`JassNativeManager.checkUnregisteredNatives()` 为空 TODO；`NativeJassFunction.checkNativeExists()` 在 `implementation == null` 时打 ERROR 并返回 `returnType.getNullValue()`。
+- **JASS 真实缺口**：`CreateTimer` 已在 `CommonEnvironmentInitPart1.java:539` 注册（实现是机械拆分错配名的 `JassNative961_GetUnitName`，其 `call()` 返回 timerType 的 `CTimerJass`）；`CreateGroup` 的实现 `Jass2Anon703` 已存在，但 `CommonEnvironmentInitPart2.java` 的注册行被 `//` 注释掉；`Jass2.java` 不是这些 native 的注册入口。`Jass2.loadConfig(..., WarsmashConstants.JASS_FILE_LIST)` 会解析 common.j / Blizzard.j / war3map.j，而 `ConfigEnvironment` 只注册 config 子集，于是配置脚本调用 `CreateTimer` / `CreateGroup` 时 `NativeJassFunction.checkNativeExists()` 打 `Call to native function that was declared but had no native implementation:` 并返回零值；`JassNativeManager.checkUnregisteredNatives()` 为空 TODO，三处调用点（Jass2.java:311/377/405）拿不到报告。
 - 约束：可热更 Java 25 语法子集与 H1/H2/H3/H4、2000/200 有效行红线为硬门禁；任何触及 JASS / `CSimulation` 的改动必须保持 20 Hz 锁步确定性，游戏状态只在渲染线程访问；支持 1.22–1.32.10 资产（1.27a 为 BLP/MPQ，1.32.10 为 DDS/CASC），不得引入 1.33+ 或 Lua；native 产物线（`--no-fallback`、版本化 reachability 元数据、三平台 CI、冻结的 JVM 热更源码规则与 16 项门禁 / 8 维度）不改；注释用中文、运行输出用英文、转写文件保留前 30 行版权头。
 
 ## Goals / Non-Goals
@@ -28,7 +28,7 @@
 
 ### D1 在数据源查找边界收敛路径解析，而不是逐处硬编码 HD 后缀
 
-把"分隔符归一 + 大小写 + 扩展名候选（BLP 优先，DDS 仅当数据源确认存在）"收敛到一处路径解析辅助逻辑，供 `ModelViewer.load`、`MdxModel`、`RenderWidgetTypeData.getShadowTexture`、`Terrain` 与 `ParticleEmitter2Object` 复用；`ReplaceableIds` 仍只提供基名，不再由调用方拼 `_diffuse` / `_normal` / `_orm` 之类 HD 派生名。这样 1.27a 的 BLP 与 1.32.10 的 DDS 都在"数据源里存在才用"的同一判据下成立。
+把"分隔符归一 + 大小写 + 扩展名候选（BLP 优先，DDS 仅当数据源确认存在）"收敛到一处路径解析辅助逻辑，供 `ModelViewer.load`、`MdxComplexInstance`（HD 派生名）、`MdxModel`、`RenderWidgetTypeData.getShadowTexture`、`Terrain` 与 `ParticleEmitter2Object` 复用；`ReplaceableIds` 仍只提供基名，HD 派生名改为"数据源里存在才请求"，1.27a 上不再产生 `_diffuse` / `_normal` / `_orm` 的加载尝试。这样 1.27a 的 BLP 与 1.32.10 的 DDS 都在同一判据下成立。
 
 - 备选：全局把 `\` 替换成 `/`。**不采纳**——MPQ 的 `HashLookup` 与 CASC 的 `filealiases.json` 都按 `\` 形式建键，全局替换会破坏 1.27a 查找。
 - 备选：只把日志级别从 ERROR 降为 DEBUG 掩盖现象。**不采纳**——缺失仍在，且丢失可观测性，与两条 spec 的验收场景冲突。
@@ -42,11 +42,13 @@
 
 ### D3 补齐 JASS native 注册并让缺口可观测
 
-按项目既有机械拆分约定为 `CreateTimer`、`CreateGroup` 各新建一个 `JassNative<数字>_<PascalCase>` 顶层类型文件（一文件一主体、无 lambda / 方法引用 / switch / 嵌套类型），在 `Jass2` 的注册序列中用 `createNative` 补上；`JassNativeManager.checkUnregisteredNatives()` 实现为比较"声明集合"与"注册集合"的差集，打印有界英文诊断（不改变现有调用点 311 / 377 / 405 的时机）。`CreateTimer` 接入已有的 `CTimerNativeEvent` 与 `CSimulation` 定时器，`CreateGroup` 接入现有 unit group 数据结构，不新增类型体系。
+`CreateTimer`（`CommonEnvironmentInitPart1.java:539`）与 `CreateGroup`（`CommonEnvironmentInitPart2.java:279`）在 `CommonEnvironment` 里**都已注册**；报错来自 `Jass2.loadConfig(..., JASS_FILE_LIST)` 的 `ConfigEnvironment`（以及同类轻量环境）：它解析 common.j / Blizzard.j / war3map.j 声明了全部 native，却只注册 config 子集。这些大文件各有 200+ 存量 `check_java_format.py` 违规，改动会触发无法收敛的全量 ratchet，因此修复下沉到 `jassparser` 模块：新增 `DefaultNativeFunction`（返回声明类型零值），`JassNativeManager.registerNativeCode()` 在 `nativeCode == null` 时把名字记入未实现集合并改用默认实现，`checkUnregisteredNatives()` 按名称排序打印有界英文诊断（不改变现有调用点 311 / 377 / 405 的时机）。这样不再出现 `Call to native function that was declared but had no native implementation:` 的逐次 ERROR，缺口仍由一次有界报告可见；`CommonEnvironment` 的完整 timer/group 语义、`CSimulation` 的 handle id 分配与 20 Hz 步进都不变，不引入墙钟或未播种 RNG。
 
 - 备选：在 `NativeJassFunction` 里把零值回退改为抛异常。**不采纳**——改变既有地图脚本行为与兼容性，且会放大到所有未注册 native。
 - 备选：用反射 / ServiceLoader 自动发现 native 实现。**不采纳**——封闭世界 native image 需要额外元数据，且与"不改 native 元数据"及冻结门禁冲突。
-- 备选：只实现 `checkUnregisteredNatives()` 报告、不补实现。**不采纳**——`CreateTimer` / `CreateGroup` 仍会让地图脚本静默失效，不满足 spec 的首条需求。
+- 备选：只实现 `checkUnregisteredNatives()` 报告、不补实现。**不采纳**——`CreateTimer` / `CreateGroup` 仍会让配置脚本静默失效，不满足 spec 的首条需求。
+- 备选：在 `ConfigEnvironment` / `Jass2` 里逐环境补注册。**不采纳**——这些文件有 200+ 存量格式违规，改动会触发全量 ratchet 收敛，且是逐环境打补丁而非收敛缺口。
+- 备选：为 `CreateTimer` / `CreateGroup` 各新建一个 `JassNative<数字>_<PascalCase>` 文件并在 `Jass2` 注册。**不采纳**——实现已存在且注册入口不在这里，会重复造轮子且治不了轻量环境的缺口。
 
 ### D4 锁步确定性与线程归属
 
@@ -56,9 +58,9 @@
 
 - [收敛路径解析可能改变 1.32.10 DDS/CASC 的命中顺序] → 候选顺序固定为"原路径 → 数据源确认存在的 DDS"，并用 1.27a 与 1.32.10 两套资产各跑一次加载冒烟，断言日志与画面。
 - [有界去重诊断可能掩盖真实缺失] → 诊断仍保留英文文本与路径集合，验收断言"特定路径的 ERROR 消失"而非"所有 ERROR 消失"；必需资源失败行为不变。
-- [新增 `JassNative*` 文件触及 H1/H2/H3/H4 与 2000/200 有效行红线] → 每个文件一个顶层类型，复用既有 `JassNative*` 写法，提交前跑 `check_java_hotswap_shape.py` / `check_java_size.py` 与 `check_java_format.py --base origin/main`。
+- [改动 `CommonEnvironmentInitPart2` / `ConfigEnvironment` 触及 H1/H2/H3/H4 与 2000/200 有效行红线] → 只取消注释/插入注册行，不新增方法体或嵌套类型；提交前跑 `check_java_hotswap_shape.py` / `check_java_size.py` 与 `check_java_format.py --base origin/main`。
+- [`ConfigEnvironment` 的轻量实现可能偏离 `CommonEnvironment` 的完整语义] → 只覆盖配置脚本实际调用的两个 native，返回合法 handle 值；完整 timer/group 语义仍由 `CommonEnvironment` 负责，冒烟断言两条路径日志一致。
 - [注册顺序影响 `checkUnregisteredNatives()` 的差集结果] → 检查点仍在既有三处调用之后执行，报告按名称排序输出，保证可复现。
-- [改动 `Jass2` 超大文件可能触发 2000/200 有效行红线] → 只插入注册行，不新增方法体；若增量 ratchet 报行宽/格式问题只修新增行。
 
 ## Migration Plan
 

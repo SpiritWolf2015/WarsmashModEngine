@@ -7,9 +7,9 @@ import com.etheller.warsmash.datasources.DataSource;
 import com.etheller.warsmash.units.GameObject;
 import com.etheller.warsmash.units.ObjectData;
 import com.etheller.warsmash.util.War3ID;
+import com.etheller.warsmash.viewer5.TexturePathResolver;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxModel;
 import com.etheller.warsmash.viewer5.handlers.w3x.MdxAssetLoader;
-
 public abstract class RenderWidgetTypeData<T> {
 	protected final ObjectData objectData;
 	protected final DataSource dataSource;
@@ -36,11 +36,7 @@ public abstract class RenderWidgetTypeData<T> {
 	}
 
 	protected final String getShadowTexture(String unitShadow) {
-		String shadowTexture = "ReplaceableTextures\\Shadows\\" + unitShadow + ".blp";
-		if (!this.dataSource.has(shadowTexture)) {
-			shadowTexture = "ReplaceableTextures\\Shadows\\" + unitShadow + ".dds"; // fallback
-		}
-		return shadowTexture;
+return TexturePathResolver.resolve(this.dataSource, "ReplaceableTextures\\Shadows\\" + unitShadow + ".blp");
 	}
 
 	protected final MdxModel getPortraitModel(final String path, final MdxModel model) {
@@ -48,8 +44,7 @@ public abstract class RenderWidgetTypeData<T> {
 		final String portraitPath = path.substring(0, path.length() - 4) + "_portrait.mdx";
 		if (this.dataSource.has(portraitPath)) {
 			portraitModel = this.mapViewer.loadModelMdx(portraitPath);
-		}
-		else {
+		} else {
 			portraitModel = model;
 		}
 		return portraitModel;

@@ -1,8 +1,4 @@
 package com.etheller.warsmash.viewer5.handlers.mdx;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
-
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
@@ -27,22 +23,24 @@ import com.etheller.warsmash.viewer5.Scene;
 import com.etheller.warsmash.viewer5.SkeletalNode;
 import com.etheller.warsmash.viewer5.Texture;
 import com.etheller.warsmash.viewer5.TextureMapper;
+import com.etheller.warsmash.viewer5.TexturePathResolver;
 import com.etheller.warsmash.viewer5.UpdatableObject;
 import com.etheller.warsmash.viewer5.gl.DataTexture;
 import com.etheller.warsmash.viewer5.handlers.w3x.DynamicShadowManager;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxGeoset;
-
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 public class MdxComplexInstance extends ModelInstance {
 	private static final Logger LOGGER = LogManager.getLogger(MdxComplexInstance.class);
 
-	private static final float[] visibilityHeap = new float[1];
-	private static final float[] translationHeap = new float[3];
-	private static final float[] rotationHeap = new float[4];
-	private static final float[] scaleHeap = new float[3];
-	private static final float[] colorHeap = new float[3];
-	private static final float[] alphaHeap = new float[1];
-	private static final long[] textureIdHeap = new long[1];
-	private static final Vector3 intersectionHeap = new Vector3();
+	private static final float[] VISIBILITY_HEAP = new float[1];
+	private static final float[] TRANSLATION_HEAP = new float[3];
+	private static final float[] ROTATION_HEAP = new float[4];
+	private static final float[] SCALE_HEAP = new float[3];
+	private static final float[] COLOR_HEAP = new float[3];
+	private static final float[] ALPHA_HEAP = new float[1];
+	private static final long[] TEXTURE_ID_HEAP = new long[1];
+	private static final Vector3 INTERSECTION_HEAP = new Vector3();
 
 	public List<LightInstance> lights = new ArrayList<>();
 	public List<AttachmentInstance> attachments = new ArrayList<>();
@@ -180,14 +178,11 @@ public class MdxComplexInstance extends ModelInstance {
 
 			if ("SPN".equals(type)) {
 				emitter = new EventObjectSpnEmitter(this, emitterObject);
-			}
-			else if ("SPL".equals(type) || "FPT".equals(type)) {
+			} else if ("SPL".equals(type) || "FPT".equals(type)) {
 				emitter = new EventObjectSplEmitter(this, emitterObject);
-			}
-			else if ("UBR".equals(type)) {
+			} else if ("UBR".equals(type)) {
 				emitter = new EventObjectUbrEmitter(this, emitterObject);
-			}
-			else {
+			} else {
 				emitter = new EventObjectSndEmitter(this, emitterObject);
 			}
 
@@ -258,8 +253,7 @@ public class MdxComplexInstance extends ModelInstance {
 
 		if (genericObject.parentId == -1) {
 			node.parent = this;
-		}
-		else {
+		} else {
 			node.parent = nodes[genericObject.parentId];
 		}
 
@@ -269,14 +263,11 @@ public class MdxComplexInstance extends ModelInstance {
 
 		if (genericObject.billboarded != 0) {
 			node.billboarded = true;
-		}
-		else if (genericObject.billboardedX != 0) {
+		} else if (genericObject.billboardedX != 0) {
 			node.billboardedX = true;
-		}
-		else if (genericObject.billboardedY != 0) {
+		} else if (genericObject.billboardedY != 0) {
 			node.billboardedY = true;
-		}
-		else if (genericObject.billboardedZ != 0) {
+		} else if (genericObject.billboardedZ != 0) {
 			node.billboardedZ = true;
 		}
 
@@ -315,9 +306,9 @@ public class MdxComplexInstance extends ModelInstance {
 			final SkeletalNode node = sortedNodes[i];
 			final GenericNode parent = node.parent;
 
-			genericObject.getVisibility(visibilityHeap, sequence, frame, counter);
+			genericObject.getVisibility(VISIBILITY_HEAP, sequence, frame, counter);
 
-			final boolean objectVisible = visibilityHeap[0] > 0;
+			final boolean objectVisible = VISIBILITY_HEAP[0] > 0;
 			final boolean nodeVisible = forced || (parent.visible && objectVisible);
 
 			node.visible = nodeVisible;
@@ -340,37 +331,36 @@ public class MdxComplexInstance extends ModelInstance {
 
 					// Translation
 					if (forced || variants.translation[sequence]) {
-						genericObject.getTranslation(translationHeap, sequence, frame, counter);
+						genericObject.getTranslation(TRANSLATION_HEAP, sequence, frame, counter);
 
-						localLocation.x = translationHeap[0];
-						localLocation.y = translationHeap[1];
-						localLocation.z = translationHeap[2];
+						localLocation.x = TRANSLATION_HEAP[0];
+						localLocation.y = TRANSLATION_HEAP[1];
+						localLocation.z = TRANSLATION_HEAP[2];
 					}
 
 					// Rotation
 					if (forced || variants.rotation[sequence]) {
-						genericObject.getRotation(rotationHeap, sequence, frame, counter);
+						genericObject.getRotation(ROTATION_HEAP, sequence, frame, counter);
 
-						localRotation.x = rotationHeap[0];
-						localRotation.y = rotationHeap[1];
-						localRotation.z = rotationHeap[2];
-						localRotation.w = rotationHeap[3];
+						localRotation.x = ROTATION_HEAP[0];
+						localRotation.y = ROTATION_HEAP[1];
+						localRotation.z = ROTATION_HEAP[2];
+						localRotation.w = ROTATION_HEAP[3];
 					}
 
 					// Scale
 					if (forced || variants.scale[sequence]) {
-						genericObject.getScale(scaleHeap, sequence, frame, counter);
+						genericObject.getScale(SCALE_HEAP, sequence, frame, counter);
 
-						localScale.x = scaleHeap[0];
-						localScale.y = scaleHeap[1];
-						localScale.z = scaleHeap[2];
+						localScale.x = SCALE_HEAP[0];
+						localScale.y = SCALE_HEAP[1];
+						localScale.z = SCALE_HEAP[2];
 					}
 				}
 				if (overrideWorldRotation != null) {
 					if (node.preOverrideLocalRotation != null) {
 						localRotation.set(node.preOverrideLocalRotation);
-					}
-					else {
+					} else {
 						localRotation.set(overrideWorldRotation);
 						localRotation.mulLeft(parent.inverseWorldRotation);
 					}
@@ -429,21 +419,20 @@ public class MdxComplexInstance extends ModelInstance {
 			if (geosetAnimation != null) {
 				// Color
 				if (forced || (geosetAnimation.variants.get("color")[sequence] != 0)) {
-					geosetAnimation.getColor(colorHeap, sequence, frame, counter);
+					geosetAnimation.getColor(COLOR_HEAP, sequence, frame, counter);
 
-					geosetColor[0] = colorHeap[0];
-					geosetColor[1] = colorHeap[1];
-					geosetColor[2] = colorHeap[2];
+					geosetColor[0] = COLOR_HEAP[0];
+					geosetColor[1] = COLOR_HEAP[1];
+					geosetColor[2] = COLOR_HEAP[2];
 				}
 
 				// Alpha
 				if (forced || (geosetAnimation.variants.get("alpha")[sequence] != 0)) {
-					geosetAnimation.getAlpha(alphaHeap, sequence, frame, counter);
+					geosetAnimation.getAlpha(ALPHA_HEAP, sequence, frame, counter);
 
-					geosetColor[3] = alphaHeap[0];
+					geosetColor[3] = ALPHA_HEAP[0];
 				}
-			}
-			else if (forced) {
+			} else if (forced) {
 				geosetColor[0] = 1;
 				geosetColor[1] = 1;
 				geosetColor[2] = 1;
@@ -459,43 +448,42 @@ public class MdxComplexInstance extends ModelInstance {
 
 			// Alpha
 			if (forced || (layer.variants.get("alpha")[sequence] != 0)) {
-				layer.getAlpha(alphaHeap, sequence, frame, counter);
+				layer.getAlpha(ALPHA_HEAP, sequence, frame, counter);
 
-				layerAlphas[i] = alphaHeap[0];
+				layerAlphas[i] = ALPHA_HEAP[0];
 			}
 
 			// 精灵动画
 			if (forced || (layer.variants.get("textureId")[sequence] != 0)) {
-				layer.getTextureId(textureIdHeap, sequence, frame, counter);
+				layer.getTextureId(TEXTURE_ID_HEAP, sequence, frame, counter);
 
-				layerTextures[i] = (int) textureIdHeap[0];
+				layerTextures[i] = (int) TEXTURE_ID_HEAP[0];
 			}
 
 			if (textureAnimation != null) {
 				// UV 平移动画
 				if (forced || (textureAnimation.variants.get("translation")[sequence] != 0)) {
-					textureAnimation.getTranslation(translationHeap, sequence, frame, counter);
+					textureAnimation.getTranslation(TRANSLATION_HEAP, sequence, frame, counter);
 
-					uvAnim[0] = translationHeap[0];
-					uvAnim[1] = translationHeap[1];
+					uvAnim[0] = TRANSLATION_HEAP[0];
+					uvAnim[1] = TRANSLATION_HEAP[1];
 				}
 
 				// UV 旋转动画
 				if (forced || (textureAnimation.variants.get("rotation")[sequence] != 0)) {
-					textureAnimation.getRotation(rotationHeap, sequence, frame, counter);
+					textureAnimation.getRotation(ROTATION_HEAP, sequence, frame, counter);
 
-					uvAnim[2] = rotationHeap[2];
-					uvAnim[3] = rotationHeap[3];
+					uvAnim[2] = ROTATION_HEAP[2];
+					uvAnim[3] = ROTATION_HEAP[3];
 				}
 
 				// UV 缩放动画
 				if (forced || (textureAnimation.variants.get("scale")[sequence] != 0)) {
-					textureAnimation.getScale(scaleHeap, sequence, frame, counter);
+					textureAnimation.getScale(SCALE_HEAP, sequence, frame, counter);
 
-					uvAnim[4] = scaleHeap[0];
+					uvAnim[4] = SCALE_HEAP[0];
 				}
-			}
-			else if (forced) {
+			} else if (forced) {
 				uvAnim[0] = 0;
 				uvAnim[1] = 0;
 				uvAnim[2] = 0;
@@ -600,8 +588,7 @@ public class MdxComplexInstance extends ModelInstance {
 
 					resetEventEmitters();
 					sequenceRestarted = true;
-				}
-				else if (this.sequenceLoopMode == SequenceLoopMode.LOOP_TO_NEXT_ANIMATION) { // 伪排队动画
+				} else if (this.sequenceLoopMode == SequenceLoopMode.LOOP_TO_NEXT_ANIMATION) { // 伪排队动画
 					// mode
 					final float framesPast = this.floatingFrame - animEnd;
 
@@ -613,8 +600,7 @@ public class MdxComplexInstance extends ModelInstance {
 					resetEventEmitters();
 					this.forced = true;
 					sequenceRestarted = true;
-				}
-				else {
+				} else {
 					this.floatingFrame = this.frame = (int) animEnd; // 待办：不做类型转换
 					this.counter -= integerFrameTime;
 					this.allowParticleSpawn = false;
@@ -624,8 +610,7 @@ public class MdxComplexInstance extends ModelInstance {
 				}
 
 				this.sequenceEnded = !sequenceRestarted;
-			}
-			else {
+			} else {
 				this.sequenceEnded = false;
 			}
 		}
@@ -642,17 +627,14 @@ public class MdxComplexInstance extends ModelInstance {
 				// 更新批次
 				updateBatches(forced);
 			}
-		}
-		else {
+		} else {
 			// let variants = model.variants;
-
 			// if (forced || variants.nodes[sequenceId]) {
 			// 更新节点
 			updateNodes(dt, forced);
 
 			updateBoneTexture();
 			// }
-
 			// if (forced || variants.batches[sequenceId]) {
 			// 更新批次
 			updateBatches(forced);
@@ -682,12 +664,12 @@ public class MdxComplexInstance extends ModelInstance {
 
 	/** 设置该实例的队伍颜色。 */
 	public MdxComplexInstance setTeamColor(final int id) {
-		this.replaceableTextures[1] = (Texture) this.model.viewer.load(
-				"ReplaceableTextures\\" + ReplaceableIds.getPathString(1) + ReplaceableIds.getIdString(id) + ".blp",
-				PathSolver.DEFAULT, null);
-		this.replaceableTextures[2] = (Texture) this.model.viewer.load(
-				"ReplaceableTextures\\" + ReplaceableIds.getPathString(2) + ReplaceableIds.getIdString(id) + ".blp",
-				PathSolver.DEFAULT, null);
+		final String teamColorPath1 = "ReplaceableTextures\\" + ReplaceableIds.getPathString(1)
+				+ ReplaceableIds.getIdString(id) + ".blp";
+		this.replaceableTextures[1] = (Texture) this.model.viewer.load(teamColorPath1, PathSolver.DEFAULT, null);
+		final String teamColorPath2 = "ReplaceableTextures\\" + ReplaceableIds.getPathString(2)
+				+ ReplaceableIds.getIdString(id) + ".blp";
+		this.replaceableTextures[2] = (Texture) this.model.viewer.load(teamColorPath2, PathSolver.DEFAULT, null);
 		for (final AttachmentInstance attachmentInstance : this.attachments) {
 			if (attachmentInstance.internalInstance != null) {
 				attachmentInstance.internalInstance.setTeamColor(id);
@@ -704,12 +686,22 @@ public class MdxComplexInstance extends ModelInstance {
 
 	@Override
 	public void setReplaceableTextureHD(final int replaceableTextureId, final String replaceableTextureFile) {
-		this.replaceableTextures_diffuse[replaceableTextureId] = (Texture) this.model.viewer
-				.load(replaceableTextureFile + "_diffuse.dds", PathSolver.DEFAULT, null);
-		this.replaceableTextures_normal[replaceableTextureId] = (Texture) this.model.viewer
-				.load(replaceableTextureFile + "_normal.dds", PathSolver.DEFAULT, null);
-		this.replaceableTextures_orm[replaceableTextureId] = (Texture) this.model.viewer
-				.load(replaceableTextureFile + "_orm.dds", PathSolver.DEFAULT, null);
+		// HD 派生名只在数据源里真实存在时才请求，1.27a 的 BLP 资产不再拼出不存在的 DDS 文件。
+		final String diffusePath = replaceableTextureFile + "_diffuse.dds";
+		if (TexturePathResolver.exists(this.model.viewer.dataSource, diffusePath)) {
+			this.replaceableTextures_diffuse[replaceableTextureId] = (Texture) this.model.viewer.load(diffusePath,
+					PathSolver.DEFAULT, null);
+		}
+		final String normalPath = replaceableTextureFile + "_normal.dds";
+		if (TexturePathResolver.exists(this.model.viewer.dataSource, normalPath)) {
+			this.replaceableTextures_normal[replaceableTextureId] = (Texture) this.model.viewer.load(normalPath,
+					PathSolver.DEFAULT, null);
+		}
+		final String ormPath = replaceableTextureFile + "_orm.dds";
+		if (TexturePathResolver.exists(this.model.viewer.dataSource, ormPath)) {
+			this.replaceableTextures_orm[replaceableTextureId] = (Texture) this.model.viewer.load(ormPath,
+					PathSolver.DEFAULT, null);
+		}
 	}
 
 	/** 设置该实例的顶点颜色。 */
@@ -758,8 +750,7 @@ public class MdxComplexInstance extends ModelInstance {
 				this.frame = 0;
 				this.floatingFrame = 0;
 				this.allowParticleSpawn = false;
-			}
-			else {
+			} else {
 				if ((this.blendTime > 0) && (lastSequence != -1)) {
 					if ((this.blendTimeRemaining <= 0) && (this.counter > 0)) {
 						this.blendTimeRemaining = this.blendTime;
@@ -818,8 +809,7 @@ public class MdxComplexInstance extends ModelInstance {
 	public Bounds getBounds() {
 		if (this.sequence == -1) {
 			return this.model.bounds;
-		}
-		else {
+		} else {
 			if (((MdxModel) this.model).sequences.isEmpty()) {
 				LOGGER.error("Printing diagnostics for corrupted state MdxComplexInstance (about to crash)");
 				LOGGER.error("Model name: " + ((MdxModel) this.model).name);
@@ -827,8 +817,7 @@ public class MdxComplexInstance extends ModelInstance {
 			final Bounds sequenceBounds = ((MdxModel) this.model).sequences.get(this.sequence).getBounds();
 			if (sequenceBounds.r == 0) {
 				return this.model.bounds;
-			}
-			else {
+			} else {
 				return sequenceBounds;
 			}
 		}
@@ -846,9 +835,9 @@ public class MdxComplexInstance extends ModelInstance {
 		ray.getEndPoint(intersection, 99999);
 		for (final CollisionShape collisionShape : collisionShapes) {
 			final MdxNode mdxNode = this.nodes[collisionShape.index];
-			if (collisionShape.checkIntersect(ray, mdxNode, intersectionHeap)) {
-				if (intersectionHeap.dst2(ray.origin) < intersection.dst2(ray.origin)) {
-					intersection.set(intersectionHeap);
+			if (collisionShape.checkIntersect(ray, mdxNode, INTERSECTION_HEAP)) {
+				if (INTERSECTION_HEAP.dst2(ray.origin) < intersection.dst2(ray.origin)) {
+					intersection.set(INTERSECTION_HEAP);
 				}
 				intersected = true;
 			}
@@ -863,13 +852,13 @@ public class MdxComplexInstance extends ModelInstance {
 		ray.getEndPoint(intersection, 99999);
 		for (final Geoset geoset : mdxModel.geosets) {
 			if (!geoset.unselectable) {
-				geoset.getAlpha(alphaHeap, this.sequence, this.frame, this.counter);
-				if (alphaHeap[0] > 0) {
+				geoset.getAlpha(ALPHA_HEAP, this.sequence, this.frame, this.counter);
+				if (ALPHA_HEAP[0] > 0) {
 					final MdlxGeoset mdlxGeoset = geoset.mdlxGeoset;
 					if (CollisionShape.intersectRayTriangles(ray, this, mdlxGeoset.getVertices(), mdlxGeoset.getFaces(),
-							3, intersectionHeap)) {
-						if (intersectionHeap.dst2(ray.origin) < intersection.dst2(ray.origin)) {
-							intersection.set(intersectionHeap);
+							3, INTERSECTION_HEAP)) {
+						if (INTERSECTION_HEAP.dst2(ray.origin) < intersection.dst2(ray.origin)) {
+							intersection.set(INTERSECTION_HEAP);
 						}
 						intersected = true;
 					}
@@ -895,8 +884,8 @@ public class MdxComplexInstance extends ModelInstance {
 		if (collisionShapes.isEmpty() || alwaysUseMesh) {
 			for (final Geoset geoset : mdxModel.geosets) {
 				if (!geoset.unselectable) {
-					geoset.getAlpha(alphaHeap, this.sequence, this.frame, this.counter);
-					if (alphaHeap[0] > 0) {
+					geoset.getAlpha(ALPHA_HEAP, this.sequence, this.frame, this.counter);
+					if (ALPHA_HEAP[0] > 0) {
 						final MdlxGeoset mdlxGeoset = geoset.mdlxGeoset;
 						if (CollisionShape.intersectRayTriangles(ray, this, mdlxGeoset.getVertices(),
 								mdlxGeoset.getFaces(), 3, intersection)) {

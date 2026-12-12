@@ -2,11 +2,11 @@ package com.etheller.warsmash.viewer5.handlers.mdx;
 
 import com.etheller.warsmash.util.WarsmashConstants;
 import com.etheller.warsmash.viewer5.Texture;
+import com.etheller.warsmash.viewer5.TexturePathResolver;
 import com.etheller.warsmash.viewer5.handlers.EmitterObject;
 import com.hiveworkshop.rms.parsers.mdlx.AnimationMap;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxParticleEmitter2;
 import com.hiveworkshop.rms.parsers.mdlx.MdlxParticleEmitter2HeadOrTail;
-
 public class ParticleEmitter2Object extends GenericObject implements EmitterObject {
 	public float width;
 	public float length;
@@ -57,14 +57,12 @@ public class ParticleEmitter2Object extends GenericObject implements EmitterObje
 
 		if (replaceableId == 0) {
 			this.internalTexture = model.getTextures().get(emitter.getTextureId());
-		}
-		else if ((replaceableId == 1) || (replaceableId == 2)) {
+		} else if ((replaceableId == 1) || (replaceableId == 2)) {
 			this.teamColored = 1;
-		}
-		else {
-			this.internalTexture = (Texture) model.viewer.load(
-					"ReplaceableTextures\\" + ReplaceableIds.getPathString(replaceableId) + ".blp", model.pathSolver,
-					model.solverParams);
+		} else {
+			final String basePath = "ReplaceableTextures\\" + ReplaceableIds.getPathString(replaceableId) + ".blp";
+			final String texturePath = TexturePathResolver.resolve(model.viewer.dataSource, basePath);
+			this.internalTexture = (Texture) model.viewer.load(texturePath, model.pathSolver, model.solverParams);
 		}
 
 		this.replaceableId = emitter.getReplaceableId();

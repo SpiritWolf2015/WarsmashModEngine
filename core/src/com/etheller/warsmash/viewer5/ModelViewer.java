@@ -1,8 +1,4 @@
 package com.etheller.warsmash.viewer5;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
-
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -22,7 +18,8 @@ import com.etheller.warsmash.viewer5.gl.ClientBuffer;
 import com.etheller.warsmash.viewer5.gl.WebGL;
 import com.etheller.warsmash.viewer5.handlers.ResourceHandler;
 import com.etheller.warsmash.viewer5.handlers.ResourceHandlerConstructionParams;
-
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 public abstract class ModelViewer {
 	private static final Logger LOGGER = LogManager.getLogger(ModelViewer.class);
 
@@ -43,6 +40,7 @@ public abstract class ModelViewer {
 	public boolean audioEnabled;
 	private final Map<Model, List<TextureMapper>> textureMappers;
 	private final Set<ResourceHandler> handlers;
+		private final Set<String> missingResourcePaths;
 
 	public ModelViewer(final DataSource dataSource, final CanvasProvider canvas) {
 		this.dataSource = dataSource;
@@ -50,6 +48,7 @@ public abstract class ModelViewer {
 		this.resources = new ArrayList<>();
 		this.fetchCache = new HashMap<>();
 		this.handlers = new HashSet<ResourceHandler>();
+				this.missingResourcePaths = new HashSet<>();
 		this.frameTime = 1000 / 60;
 		this.gl = Gdx.gl;
 		this.webGL = new WebGL(this.gl);
@@ -152,16 +151,10 @@ public abstract class ModelViewer {
 		if (pathSolver != null) {
 			final SolvedPath solved = pathSolver.solve(src, solverParams);
 
-			finalSrc = solved.getFinalSrc();
-			if (!this.dataSource.has(finalSrc)) {
-				final String ddsPath = finalSrc.substring(0, finalSrc.lastIndexOf('.')) + ".dds";
-				if (this.dataSource.has(ddsPath)) {
-					finalSrc = ddsPath;
-				}
-				else {
-					LOGGER.error("Attempting to load non-existant file: " + finalSrc);
-				}
-			}
+						finalSrc = TexturePathResolver.resolve(this.dataSource, solved.getFinalSrc());
+						if (!this.dataSource.has(finalSrc)) {
+								reportMissingResource(finalSrc);
+						}
 			extension = solved.getExtension();
 			isFetch = solved.isFetch();
 
@@ -172,10 +165,9 @@ public abstract class ModelViewer {
 			if (extension.charAt(0) != '.') {
 				extension = '.' + extension;
 			}
-			// 内置纹理来源
-			// ---- 待办：此处不使用 JS 代码
-
-			final Object[] handlerAndDataType = this.findHandler(extension.toLowerCase());
+		// 内置纹理来源
+		// ---- 待办：此处不使用 JS 代码
+		final Object[] handlerAndDataType = this.findHandler(extension.toLowerCase());
 
 			// 该文件类型是否有对应处理器？
 			if (handlerAndDataType != null) {
@@ -195,8 +187,7 @@ public abstract class ModelViewer {
 
 //				if (isFetch) {
 				this.fetchCache.put(finalSrc, resource);
-//				}
-
+				//}
 				// 待办：这是同步的权宜写法，跳过了部分 Ghostwolf 代码
 				try {
 					resource.loadData(this.dataSource.getResourceAsStream(finalSrc), null);
@@ -206,14 +197,12 @@ public abstract class ModelViewer {
 				}
 
 				return resource;
-			}
-			else {
+			} else {
 				throw new IllegalStateException("Missing handler for: " + finalSrc);
 			}
-		}
-		else {
-			throw new IllegalStateException(
-					"Could not resolve " + finalSrc + ". Did you forget to pass a path solver?");
+		} else {
+			throw new IllegalStateException("Could not resolve " + finalSrc
+					+ ". Did you forget to pass a path solver?");
 		}
 
 	}
@@ -232,21 +221,21 @@ public abstract class ModelViewer {
 	}
 
 	/**
-	 * Load something generic.
-	 *
-	 * Unlike load(), this does not use handlers or construct any internal objects.
-	 *
-	 * `dataType` can be one of: `"image"`, `"string"`, `"arrayBuffer"`, `"blob"`.
-	 *
-	 * If `callback` isn't given, the resource's `data` is the fetch data, according
-	 * to `dataType`.
-	 *
-	 * If `callback` is given, the resource's `data` is the value returned by it
-	 * when called with the fetch data.
-	 *
-	 * If `callback` returns a promise, the resource's `data` will be whatever the
-	 * promise resolved to.
-	 */
+	* Load something generic.
+	*
+	* Unlike load(), this does not use handlers or construct any internal objects.
+	*
+	* `dataType` can be one of: `"image"`, `"string"`, `"arrayBuffer"`, `"blob"`.
+	*
+	* If `callback` isn't given, the resource's `data` is the fetch data, according
+	* to `dataType`.
+	*
+	* If `callback` is given, the resource's `data` is the value returned by it
+	* when called with the fetch data.
+	*
+	* If `callback` returns a promise, the resource's `data` will be whatever the
+	* promise resolved to.
+	*/
 	public GenericResource loadGeneric(final String path, final FetchDataTypeName dataType,
 			final LoadGenericCallback callback, final DataSource dataSource) {
 		final Resource cachedResource = this.fetchCache.get(path);
@@ -282,8 +271,7 @@ public abstract class ModelViewer {
 		this.render();
 	}
 
-//	public Resource loadGeneric(String path, String dataType, )
-
+	//public Resource loadGeneric(String path, String dataType, )
 	public boolean unload(final Resource resource) {
 		// 待办：自动生成的方法存根
 		final String fetchUrl = resource.fetchUrl;
@@ -344,8 +332,7 @@ public abstract class ModelViewer {
 
 		if (texture instanceof Texture) { // 不为 null？
 			map.put(key, texture);
-		}
-		else {
+		} else {
 			map.remove(key);
 		}
 
@@ -363,6 +350,13 @@ public abstract class ModelViewer {
 		mappers.add(mapper);
 
 		return mapper;
+	}
+
+	/** 可选资源缺失时按路径去重给出有界英文诊断，避免逐条 ERROR 洪泛。 */
+	private void reportMissingResource(final String path) {
+		if (this.missingResourcePaths.add(path)) {
+			LOGGER.warn("Optional resource not found: " + path);
+		}
 	}
 
 	private void onResourceLoadError() {

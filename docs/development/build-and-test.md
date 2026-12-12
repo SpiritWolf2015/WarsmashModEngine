@@ -1,6 +1,6 @@
 ---
 title: 构建与测试
-last_updated: 2026-12-11
+last_updated: 2026-12-12
 status: complete
 ---
 
@@ -170,6 +170,16 @@ test { useJUnitPlatform() }
 `fdfparser` 与 `jassparser` 的 ANTLR 生成代码在各自 `build/generated-src`。修改 `antlr-src/*.g4` 后 Gradle 自动重新生成；不要直接编辑生成目录。Gradle 9 下由 `compileJava.dependsOn generateGrammarSource` 显式保证生成先于编译。详见 [ANTLR 工作流](antlr-workflow.md)。
 
 `shared/proto/` 的 `.proto` 由 `com.google.protobuf` 插件（`protobuf-gradle-plugin` 0.10.1）调用固定版本 `protoc`（与 `protobufVersion` 一致）生成 Java 源码到 `shared/build/generated/sources/proto/main/java`。生成源码带生成器头、不入库，按仓库约定排除在 `check_java_hotswap_shape.py` / `check_java_size.py` 之外；`.proto` 定义由 `check_proto.py` 的基线与 `check_protocol.py` 的文档表格校验，见 [网络消息协议](../reference/network-protocol.md)。
+
+## 资产路径与日志断言
+
+可替换纹理、阴影与模型路径统一由 `core/src/com/etheller/warsmash/viewer5/TexturePathResolver.java` 解析：候选顺序为原路径优先、DDS 仅当数据源确认存在，分隔符同时尝试 `\` 与 `/`；大小写由具体数据源负责（CASC 内部统一小写，MPQ 哈希大小写不敏感）。1.22–1.28 的 1.27a 资产走 BLP/MPQ，1.32.10 走 DDS/CASC，两条线共用"数据源里存在才用"的判据，不拼 `_diffuse.dds` / `_normal.dds` / `_orm.dds` 一类不存在的 HD 派生名。
+
+可选资源缺失时由 `ModelViewer.reportMissingResource()` 按路径去重给出一条英文 WARN（`Optional resource not found: <path>`），不再逐条打 `Attempting to load non-existant file:` 的 ERROR；必需资源的失败行为不变。验收时用 1.27a 资产加载 `LostTemple.w3x` 并断言日志里没有 `Attempting to load non-existant file: ReplaceableTextures\LordaeronTree\LordaeronSnowTree_*.dds`、`Attempting to load non-existant file: _.mdx`，同时核对地形/树木/阴影仍渲染；HotSpot 用 `desktop:runGame`，native 产物用 `python tools/warsmash.py run-native`（见 [使用一站式运维脚本](../how-to/use-ops-script.md)）。
+
+## JASS native 注册验收
+
+`common.j` / `Blizzard.j` / `war3map.j` 声明的 native 由 `JassNativeManager` 统一装配：环境通过 `createNative` 注册实现，`registerNativeCode` 在环境未提供实现时记录名字并改用 `DefaultNativeFunction`（返回声明类型零值），`checkUnregisteredNatives()` 在 `loadCommon` / `loadConfig` / `loadJUI` 三处调用点按名称排序打印一次有界英文诊断 `Declared natives without implementation: ...`。因此 1.27a 加载 `LostTemple.w3x` 的日志里不应再出现逐次 `Call to native function that was declared but had no native implementation: CreateTimer / CreateGroup`，诊断只在环境装配结束时出现一次。`CommonEnvironment` 的 `CreateTimer` / `CreateGroup` 实现仍分别返回 `CTimerJass` / `UnitGroup` 句柄，计时器事件由 `CSimulation` 的 20 Hz 固定步进驱动；验收时同一 seed 重复两次冒烟，断言日志一致。
 
 ## See also
 
