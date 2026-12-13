@@ -19,7 +19,7 @@
 
 - [x] 3.1 运行 `python tools/check_all.py`、`openspec validate --strict` 与 `./gradlew build`，验证全部检查为 `[PASS]` 或 `[SKIP]` 且 validate 通过。
 - [x] 3.2 双路径冒烟：HotSpot `desktop:runGame` 与 `nativeCompile` 产物分别加载 `LostTemple.w3x`，断言 5 个农民、金矿、3D 场景完整、`NoSuchMethodError` 与两类初始化 ERROR 均无回归，用截图与 `specs/melee-map-initialization/spec.md` 场景核对。
-- [ ] 3.3 用 `git diff --stat` 抽查改动范围，按项目流程做本地提交并报告本地提交 hash（明确未推送），验证提交信息含中文且 `check_commit_messages.py` 增量通过。
+- [x] 3.3 用 `git diff --stat` 抽查改动范围，按项目流程做本地提交并报告本地提交 hash（明确未推送），验证提交信息含中文且 `check_commit_messages.py` 增量通过。
 
 ## Workflow follow-up
 
