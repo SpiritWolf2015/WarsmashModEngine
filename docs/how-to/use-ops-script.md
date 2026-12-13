@@ -24,6 +24,7 @@ python tools/warsmash.py version
 | 编译全项目 | `build` |
 | 启动游戏 | `run` |
 | 运行 Native Image 二进制 | `run-native` |
+| 按默认操作序列自测一局 | `play` |
 | 启动 MDX 模型查看器 | `viewer` |
 | 带调试器启动 | `debug` |
 | 运行联机服务器 | `server` |
@@ -77,7 +78,7 @@ python tools/warsmash.py build --full          # 不加资源限制，隔离的 
 python tools/warsmash.py test --full           # 单测同样适用
 ```
 
-`--lite` 与 `--full` 互斥，只能选一个，不传默认 `--lite`。Debian 13 VM 已设为 4 核 CPU / 8 GiB 内存且与宿主机隔离，可放心用 `--full` 编译（例如 `python3 tools/warsmash.py native --full`）。资源限制的具体 Gradle 选项与作用范围见 [构建与测试](../development/build-and-test.md)。`run`、`run-native`、`viewer`、`debug`、`server` 等启动类命令不受影响，不会把游戏进程一起降到低优先级。
+`--lite` 与 `--full` 互斥，只能选一个，不传默认 `--lite`。Debian 13 VM 已设为 4 核 CPU / 8 GiB 内存且与宿主机隔离，可放心用 `--full` 编译（例如 `python3 tools/warsmash.py native --full`）。资源限制的具体 Gradle 选项与作用范围见 [构建与测试](../development/build-and-test.md)。`run`、`run-native`、`play`、`viewer`、`debug`、`server` 等启动类命令不受影响，不会把游戏进程一起降到低优先级。`play` 额外接受 `--mode native|hotspot`、`--wait`（等待地图加载标记）、`--steps`（输入后运行时长）、`--out`（日志与截图目录），用法见 [构建与测试](../development/build-and-test.md)。
 
 首次构建前先跑 `doctor` 确认 JDK 25、Gradle wrapper、`jars/`、资产 ini 是否就绪；它会如实报出 `[DataSources]` 中不存在的路径，但不修改任何配置。`doctor --verbose` 额外报告三类发布产物。
 

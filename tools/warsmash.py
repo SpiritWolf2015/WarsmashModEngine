@@ -21,6 +21,8 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import time
 import zipfile
 from pathlib import Path
 
@@ -54,9 +56,15 @@ NATIVE_JAWT_STUB = ROOT / "native-run-lib" / "libjawt.so"
 GRADLE_CACHE_LWJGL = (Path.home() / ".gradle" / "caches" / "modules-2" / "files-2.1"
                       / "org.lwjgl.lwjgl" / "lwjgl-platform")
 NATIVE_LIB_SUFFIXES = (".so", ".dll", ".dylib")
+PLAY_WINDOW_TITLE = "WarsmashGdxMultiScreenGame"
+PLAY_LOADED_MARKER = "WarsmashGdxMapScreen - Loaded"
+PLAY_ERROR_MARKERS = ("Exception in thread", "JassException", "NullPointerException")
+PLAY_BOX_SELECT = ("mousemove", "860", "360", "mousedown", "1", "sleep", "0.4",
+                  "mousemove", "1040", "530", "sleep", "0.4", "mouseup", "1")
+PLAY_RIGHT_CLICK = ("mousemove", "1150", "610", "click", "3")
 COMMAND_GROUPS = (
     ("build", ("build", "test", "runtime", "dist", "server-dist", "native", "gradle-version")),
-    ("launch", ("run", "run-native", "viewer", "debug", "server")),
+    ("launch", ("run", "run-native", "play", "viewer", "debug", "server")),
     ("checks", ("check", "java-format", "openspec", "verify")),
     ("cleanup", ("clean",)),
     ("inspect", ("doctor", "env", "status", "version", "commands", "help")),
@@ -607,6 +615,139 @@ def cmd_run_native(args):
     return 127 if result is None else result.returncode
 
 
+def play_argv(args):
+    """按模式拼装游戏启动命令行。"""
+    if args.mode == "native":
+        binary = NATIVE_DIR / ("warsmash.exe" if os.name == "nt" else "warsmash")
+        if not binary.is_file():
+            emit("ERROR: native executable not found: " + binary.as_posix())
+            emit("HINT: build it first with: python tools/warsmash.py native")
+            return None
+        if not prepare_native_runtime():
+            return None
+        return [str(binary)] + native_launch_tokens(args)
+    extra = launch_extra(launch_tokens(args))
+    if extra is None:
+        return None
+    return gradle_argv(["desktop:runGame"], extra)
+
+
+def spawn_command(argv, cwd=None, env=None, log_path=None):
+    """以列表形式后台启动外部命令，并把输出写入指定日志文件。"""
+    emit("RUN: " + " ".join(str(part) for part in argv))
+    handle = open(log_path, "w", encoding="utf-8", errors="replace") if log_path else None
+    options = {"cwd": str(cwd or ROOT), "stdout": handle, "stderr": subprocess.STDOUT}
+    if env is not None:
+        options["env"] = env
+    try:
+        return subprocess.Popen(argv, **options), handle
+    except (FileNotFoundError, OSError) as exc:
+        emit("ERROR: cannot execute command: " + str(exc))
+        if handle is not None:
+            handle.close()
+        return None, None
+
+
+def wait_for_log_marker(log_path, marker, timeout):
+    """轮询日志直到出现目标标记或超时，返回是否命中。"""
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if log_path.is_file() and marker in log_path.read_text(encoding="utf-8", errors="replace"):
+            return True
+        time.sleep(1)
+    return False
+
+
+def play_window_id():
+    """用 xdotool 查找游戏窗口 id；缺失工具或窗口时返回 None。"""
+    tool = shutil.which("xdotool")
+    if tool is None:
+        return None
+    result = run_command([tool, "search", "--name", PLAY_WINDOW_TITLE], quiet=True)
+    if result is None or result.returncode != 0:
+        return None
+    lines = [line.strip() for line in (result.stdout or "").splitlines() if line.strip()]
+    return lines[0] if lines else None
+
+
+def play_input(tokens):
+    """用 xdotool 执行一段默认人工操作；返回是否成功。"""
+    tool = shutil.which("xdotool")
+    if tool is None:
+        return False
+    result = run_command([tool] + list(tokens), quiet=True)
+    return result is not None and result.returncode == 0
+
+
+def play_screenshot(shot_path):
+    """在 X11 上用 scrot 截图，返回是否落盘。"""
+    tool = shutil.which("scrot")
+    if tool is None:
+        return False
+    result = run_command([tool, "-o", str(shot_path)], quiet=True)
+    return result is not None and result.returncode == 0 and shot_path.is_file()
+
+
+def play_report(log_path, shot_path, inputs_done):
+    """读取日志并输出英文断言报告，返回退出码。"""
+    text = log_path.read_text(encoding="utf-8", errors="replace") if log_path.is_file() else ""
+    if PLAY_LOADED_MARKER not in text:
+        emit("ERROR: map load marker missing: " + PLAY_LOADED_MARKER)
+        return 2
+    found = [marker for marker in PLAY_ERROR_MARKERS if marker in text]
+    if found:
+        for marker in found:
+            emit("ERROR: unexpected log marker: " + marker)
+        return 2
+    if not inputs_done:
+        emit("WARN: scripted input skipped; no X11 automation tool available")
+    emit("OK: playtest log assertions passed")
+    emit("LOG: " + log_path.as_posix())
+    emit("SHOT: " + shot_path.as_posix())
+    return 0
+
+
+def cmd_play(args):
+    """按默认人工操作序列启动并自测一局，收集日志与截图后给出英文断言报告。"""
+    out_dir = Path(args.out) if args.out else Path(tempfile.gettempdir()) / "warsmash-play"
+    log_path = out_dir / "play.log"
+    shot_path = out_dir / "play.png"
+    argv = play_argv(args)
+    if argv is None:
+        return 2
+    if args.dry_run:
+        return dry_print(argv)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    env = native_environment(args) if args.mode == "native" else None
+    cwd = NATIVE_DIR if args.mode == "native" else ROOT
+    proc, handle = spawn_command(argv, cwd=cwd, env=env, log_path=log_path)
+    if proc is None:
+        return 2
+    loaded = wait_for_log_marker(log_path, PLAY_LOADED_MARKER, args.wait)
+    inputs_done = False
+    if loaded:
+        window = play_window_id()
+        if window is not None:
+            play_input(("windowactivate", "--sync", window))
+        inputs_done = play_input(PLAY_BOX_SELECT) and play_input(PLAY_RIGHT_CLICK)
+        time.sleep(args.steps)
+        if not play_screenshot(shot_path):
+            emit("WARN: screenshot not captured; X11 tool unavailable")
+    else:
+        emit("ERROR: timed out waiting for map load")
+    proc.terminate()
+    try:
+        proc.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait(timeout=10)
+    if handle is not None:
+        handle.close()
+    if not loaded:
+        return 2
+    return play_report(log_path, shot_path, inputs_done)
+
+
 def cmd_viewer(args):
     """启动 MDX 模型查看器。"""
     extra = launch_extra(launch_tokens(args))
@@ -802,6 +943,22 @@ def build_parser():
     child.add_argument("--display", default=None, help="X11 display on Linux")
     child.add_argument("--arg", action="append", default=None,
                        help="extra native argument, repeatable")
+    child = make_parser(sub, common, "play", cmd_play,
+                        "run a scripted playthrough and assert its log")
+    child.add_argument("--mode", choices=("hotspot", "native"), default="native",
+                       help="launch the game through Gradle or the native executable")
+    child.add_argument("--window", action="store_true", help="start in windowed mode")
+    child.add_argument("--nolog", action="store_true", help="keep stdout on the console")
+    child.add_argument("--loadfile", default=None, help="map or toc file to load at startup")
+    child.add_argument("--ini", default=None, help="ini path, relative to core/assets or absolute")
+    child.add_argument("--display", default=None, help="X11 display on Linux")
+    child.add_argument("--arg", action="append", default=None,
+                       help="extra launch token, repeatable")
+    child.add_argument("--out", default=None, help="directory for the log and screenshot")
+    child.add_argument("--wait", type=int, default=60,
+                       help="seconds to wait for the map load marker")
+    child.add_argument("--steps", type=int, default=30,
+                       help="seconds to keep the game running after scripted input")
     child = make_parser(sub, common, "viewer", cmd_viewer, "launch the MDX model viewer")
     child.add_argument("--window", action="store_true", help="start in windowed mode")
     child.add_argument("--nolog", action="store_true", help="keep stdout on the console")

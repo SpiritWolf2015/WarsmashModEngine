@@ -123,27 +123,30 @@ ini 的 `[DataSources]` 必须包含仓库根 `resources`，路径一律正斜�
 
 ## 测试现状
 
-v0.0.3 起 `shared` 与 `server` 模块声明了 `testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"`、`testRuntimeOnly "org.junit.platform:junit-platform-launcher"` 与 `sourceSets.test.java.srcDirs = ["test/"]`，并配置 `test { useJUnitPlatform() }`。`./gradlew build` 与 CI 的 build job 会运行这些测试（Protobuf 编解码往返、前后兼容、有序层重传、回合 barrier、大厅端到端流程）。
+`shared` / `server` 自 v0.0.3 起、`core` / `jassparser` / `fdfparser` 自本轮质量建设起，均声明 `testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"`、`testRuntimeOnly "org.junit.platform:junit-platform-launcher"`、`sourceSets.test.java.srcDirs = ["test/"]` 与 `test { useJUnitPlatform() }`。`./gradlew build`、`python tools/warsmash.py test` 与 CI 的 build job 都会运行这些测试；`python tools/warsmash.py test --core` 仍可单独跑历史遗留的 `QuadtreeTest`。
+
+测试按被测模块放在各自 `test/` 下，覆盖：`units`（`DataTable` / `Element` 字段与继承）、`datasources`（`FolderDataSource` / `CompoundDataSource` 的路径归一与优先级）、`parsers/w3x`（W3E / W3I / DOO 解析的空流默认值）、`simulation`（订单状态机、`OrderIds`、`War3MapConfig`、`CSimulation` 固定种子 20 Hz 步进）、`jassparser`（`GlobalScope`、`JassNativeManager`、`DefaultNativeFunction`、类型 token）、`fdfparser`（`FrameDefinition` / `FrameClass`），以及 `MeleeUITouchDownPart9` 等已修拆分转写缺陷的定向回归。强依赖 `Gdx.input` / OpenGL 的 UI 与渲染层不做单测，由下述自动玩一局冒烟覆盖。
 
 ```bash
-./gradlew :shared:test                                   # shared 模块全部测试
-./gradlew :server:test                                   # 大厅端到端测试
+python tools/warsmash.py test --full                     # 五模块全部单测
 ./gradlew build                                          # 全项目编译 + 测试
+./gradlew core:test --tests com.etheller.warsmash.util.QuadtreeTest
 ```
 
-`shared/build.gradle` 里 `compileJava.dependsOn "generateProto"` 保证 protoc 生成源码先于编译。
+`shared/build.gradle` 里 `compileJava.dependsOn "generateProto"` 保证 protoc 生成源码先于编译。新增 `<module>/test/**/*.java` 会被 `java_source_files()` 纳入 H1/H2/H3/H4、2000/200 有效行、中文注释与增量格式 ratchet，因此测试类统一一文件一主体、无 lambda 与匿名类、`assertThrows` 用 try/catch 替代、TAB 缩进、固定种子与内存字节数组，不触碰渲染线程与 `Gdx.input`。
 
-`core/test/com/etheller/warsmash/util/QuadtreeTest.java` 仍是历史遗留测试，位于 `core/test/` 而非 Gradle 默认的 `src/test/java`，且 `core` 未配置 `sourceSets.test` 与 JUnit 依赖，因此**默认不会运行它**。若要单独启用，在 `core/build.gradle` 末尾加入：
+## 自动玩一局自测
 
-```gradle
-sourceSets.test.java.srcDirs = ["test/"]
-dependencies {
-    testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
-}
-test { useJUnitPlatform() }
+Java 侧 `core/test/com/etheller/warsmash/viewer5/handlers/w3x/simulation/AutoPlayGameTest.java` 用 `MiscDataStubFactory` 与 `SimulationRenderControllerStub` 构造最小 `CSimulation`，复现「默认人工操作正常玩一局」的订单下发（`smart` 目标订单）与 20 Hz 步进：断言初始状态、`getGameTurnTick()` 单调递增、同 seed 两次运行结果一致，随 `./gradlew build` 自动执行、无需 X11。
+
+Python 侧 `python tools/warsmash.py play` 负责真实启动、驱动、等待、日志/截图断言与报告：`--mode native|hotspot` 复用 `run-native` / `runGame` 的启动链，Linux 下用 `xdotool` 按默认序列框选 5 个农民并右键金矿、`scrot` 截图落 `--out`，断言日志中 `Exception in thread` / `JassException` / `NullPointerException` 为 0 且有 `WarsmashGdxMapScreen - Loaded`，输出 `OK:` / `ERROR:` 与 0/2 退出码；无 X11 自动化工具时跳过输入注入并给英文 WARN，不伪装通过。该子命令不挂进 `test` 任务、不改 CI 步骤。
+
+```bash
+python tools/warsmash.py play --mode native --ini <ini 路径> \
+  --loadfile <地图路径> --display :0 --out /tmp/autoplay --wait 60 --steps 30
 ```
 
-然后 `./gradlew core:test --tests com.etheller.warsmash.util.QuadtreeTest`。
+人工验收前建议按上述命令与 `python tools/warsmash.py verify`、`python tools/warsmash.py openspec` 跑完整套，再核对截图中的城镇大厅、5 个农民、金矿与 HUD 人口/资源变化。
 
 ## 日志
 
