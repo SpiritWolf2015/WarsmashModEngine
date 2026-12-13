@@ -59,9 +59,9 @@ NATIVE_LIB_SUFFIXES = (".so", ".dll", ".dylib")
 PLAY_WINDOW_TITLE = "WarsmashGdxMultiScreenGame"
 PLAY_LOADED_MARKER = "WarsmashGdxMapScreen - Loaded"
 PLAY_ERROR_MARKERS = ("Exception in thread", "JassException", "NullPointerException")
-PLAY_BOX_SELECT = ("mousemove", "860", "360", "mousedown", "1", "sleep", "0.4",
-                  "mousemove", "1040", "530", "sleep", "0.4", "mouseup", "1")
-PLAY_RIGHT_CLICK = ("mousemove", "1150", "610", "click", "3")
+PLAY_BASE_WIDTH = 1920
+PLAY_BASE_HEIGHT = 1080
+PLAY_INPUT_MARKERS = ("Selecting a unit", "CBehaviorMove - init path")
 COMMAND_GROUPS = (
     ("build", ("build", "test", "runtime", "dist", "server-dist", "native", "gradle-version")),
     ("launch", ("run", "run-native", "play", "viewer", "debug", "server")),
@@ -670,6 +670,33 @@ def play_window_id():
     return lines[0] if lines else None
 
 
+def play_scale():
+    """读取屏幕几何并返回相对基准分辨率的缩放比。"""
+    tool = shutil.which("xdotool")
+    if tool is None:
+        return 1.0, 1.0
+    result = run_command([tool, "getdisplaygeometry"], quiet=True)
+    if result is None or result.returncode != 0:
+        return 1.0, 1.0
+    parts = (result.stdout or "").split()
+    if len(parts) < 2:
+        return 1.0, 1.0
+    try:
+        return float(parts[0]) / PLAY_BASE_WIDTH, float(parts[1]) / PLAY_BASE_HEIGHT
+    except ValueError:
+        return 1.0, 1.0
+
+
+def play_input_tokens():
+    """按当前屏幕分辨率生成默认人工操作序列。"""
+    scale_x, scale_y = play_scale()
+    box = ("mousemove", str(int(860 * scale_x)), str(int(360 * scale_y)), "mousedown", "1",
+           "sleep", "0.4", "mousemove", str(int(1040 * scale_x)), str(int(530 * scale_y)),
+           "sleep", "0.4", "mouseup", "1")
+    right = ("mousemove", str(int(1150 * scale_x)), str(int(610 * scale_y)), "click", "3")
+    return box, right
+
+
 def play_input(tokens):
     """用 xdotool 执行一段默认人工操作；返回是否成功。"""
     tool = shutil.which("xdotool")
@@ -701,6 +728,10 @@ def play_report(log_path, shot_path, inputs_done):
         return 2
     if not inputs_done:
         emit("WARN: scripted input skipped; no X11 automation tool available")
+    else:
+        for marker in PLAY_INPUT_MARKERS:
+            if marker not in text:
+                emit("WARN: scripted input ran but marker not observed: " + marker)
     emit("OK: playtest log assertions passed")
     emit("LOG: " + log_path.as_posix())
     emit("SHOT: " + shot_path.as_posix())
@@ -729,7 +760,8 @@ def cmd_play(args):
         window = play_window_id()
         if window is not None:
             play_input(("windowactivate", "--sync", window))
-        inputs_done = play_input(PLAY_BOX_SELECT) and play_input(PLAY_RIGHT_CLICK)
+        box_select, right_click = play_input_tokens()
+        inputs_done = play_input(box_select) and play_input(right_click)
         time.sleep(args.steps)
         if not play_screenshot(shot_path):
             emit("WARN: screenshot not captured; X11 tool unavailable")
