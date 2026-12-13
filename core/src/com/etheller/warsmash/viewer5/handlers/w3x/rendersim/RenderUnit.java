@@ -1,5 +1,4 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.rendersim;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingType;
 
 import java.util.EnumSet;
 
@@ -12,16 +11,15 @@ import com.etheller.warsmash.util.RenderMathUtils;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxComplexInstance;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxModel;
 import com.etheller.warsmash.viewer5.handlers.mdx.Sequence;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens;
 import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.SecondaryTag;
-import com.etheller.warsmash.viewer5.handlers.w3x.SequenceUtils;
 import com.etheller.warsmash.viewer5.handlers.w3x.SplatMover;
 import com.etheller.warsmash.viewer5.handlers.w3x.UnitSoundset;
 import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.BuildingShadow;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.MovementType;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingType;
 import com.etheller.warsmash.viewer5.handlers.w3x.rendersim.ability.AbilityDataUI;
 import com.etheller.warsmash.viewer5.handlers.w3x.rendersim.commandbuttons.CommandButtonListener;
 import com.etheller.warsmash.viewer5.handlers.w3x.rendersim.commandbuttons.CommandCardPopulatingAbilityVisitor;
@@ -37,39 +35,39 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.enumtypes.C
 public class RenderUnit implements RenderWidget {
 	public static final Color ETHEREAL = new Color(0.75f, 1, 0.5f, 0.5f);
 	public static final Color DEFAULT = new Color(1, 1, 1, 1);
-	public static final Quaternion tempQuat = new Quaternion();
-	private static final float[] heapZ = new float[3];
+	public static Quaternion tempQuat = new Quaternion();
+	private static float[] heapZ = new float[3];
 	public MdxComplexInstance instance;
 	public final float[] location = new float[3];
 	public float selectionScale;
 	public UnitSoundset soundset;
 	public MdxModel portraitModel;
 	public int playerIndex;
-	 final CUnit simulationUnit;
+	final CUnit simulationUnit;
 	public SplatMover shadow;
 	public BuildingShadow buildingShadowInstance;
 	public SplatMover selectionCircle;
 	public SplatMover selectionPreviewHighlight;
 
-	 float facing;
+	float facing;
 
-	 boolean swimming;
-	 boolean working;
-	 boolean invisible;
+	boolean swimming;
+	boolean working;
+	boolean invisible;
 
-	 boolean dead = false;
+	boolean dead = false;
 
-	 UnitAnimationListenerImpl unitAnimationListenerImpl;
-	 OrientationInterpolation orientationInterpolation;
-	 float currentTurnVelocity = 0;
+	UnitAnimationListenerImpl unitAnimationListenerImpl;
+	OrientationInterpolation orientationInterpolation;
+	float currentTurnVelocity = 0;
 	public long lastUnitResponseEndTimeMillis;
-	 boolean corpse;
-	 boolean boneCorpse;
-	 boolean building;
-	 RenderUnitType typeData;
+	boolean corpse;
+	boolean boneCorpse;
+	boolean building;
+	RenderUnitType typeData;
 	public MdxModel specialArtModel;
 	public SplatMover uberSplat;
-	 float selectionHeight;
+	float selectionHeight;
 	private RenderUnit preferredSelectionReplacement;
 	private float[] currentColor = { 1, 1, 1, 1 };
 
@@ -185,8 +183,7 @@ public class RenderUnit implements RenderWidget {
 			}
 			this.instance.hide();
 			return;
-		}
-		else {
+		} else {
 			this.instance.show();
 			if (wasHidden) {
 				if (this.selectionCircle != null) {
@@ -216,8 +213,7 @@ public class RenderUnit implements RenderWidget {
 			// 它们实际所在的位置
 			this.location[0] += (speedDelta * simDx) / distanceToSimulation;
 			this.location[1] += (speedDelta * simDy) / distanceToSimulation;
-		}
-		else {
+		} else {
 			this.location[0] = simulationX;
 			this.location[1] = simulationY;
 		}
@@ -239,8 +235,7 @@ public class RenderUnit implements RenderWidget {
 		if (standingOnWater) {
 			groundHeightTerrainAndWater = Math.max(groundHeightTerrain,
 					map.terrain.getWaterHeight(this.location[0], this.location[1]));
-		}
-		else {
+		} else {
 			// 地面单位的脚会没入水面之下
 			groundHeightTerrainAndWater = groundHeightTerrain;
 		}
@@ -248,8 +243,7 @@ public class RenderUnit implements RenderWidget {
 			// 船只不能上桥
 			groundHeight = groundHeightTerrainAndWater;
 			currentWalkableUnder = null;
-		}
-		else {
+		} else {
 			currentWalkableUnder = map.getHighestWalkableUnder(this.location[0], this.location[1]);
 			War3MapViewer.gdxRayHeap.set(this.location[0], this.location[1], 4096, 0, 0, -8192);
 			if ((currentWalkableUnder != null)
@@ -258,8 +252,7 @@ public class RenderUnit implements RenderWidget {
 					&& (War3MapViewer.intersectionHeap.z > groundHeightTerrainAndWater)) {
 				groundHeight = War3MapViewer.intersectionHeap.z;
 				swimming = false; // 娜迦皇家卫兵应当滑行过桥，而不是在岩石里游泳
-			}
-			else {
+			} else {
 				groundHeight = groundHeightTerrainAndWater;
 				currentWalkableUnder = null;
 			}
@@ -269,8 +262,7 @@ public class RenderUnit implements RenderWidget {
 			if (this.unitAnimationListenerImpl.addSecondaryTag(SecondaryTag.SWIM)) {
 				changedAnimationProperties = true;
 			}
-		}
-		else if (!swimming && this.swimming) {
+		} else if (!swimming && this.swimming) {
 			if (this.unitAnimationListenerImpl.removeSecondaryTag(SecondaryTag.SWIM)) {
 				changedAnimationProperties = true;
 			}
@@ -279,8 +271,7 @@ public class RenderUnit implements RenderWidget {
 			if (this.unitAnimationListenerImpl.addSecondaryTag(SecondaryTag.WORK)) {
 				changedAnimationProperties = true;
 			}
-		}
-		else if (!working && this.working) {
+		} else if (!working && this.working) {
 			if (this.unitAnimationListenerImpl.removeSecondaryTag(SecondaryTag.WORK)) {
 				changedAnimationProperties = true;
 			}
@@ -288,14 +279,23 @@ public class RenderUnit implements RenderWidget {
 		if (changedAnimationProperties) {
 			this.unitAnimationListenerImpl.forceResetCurrentAnimation();
 		}
-		boolean colorNeedsUpdate = false;new RenderUnitUpdateAnimationsPart1(this, swimming, colorNeedsUpdate, working, invisible, map, groundHeight).run();
+		boolean colorNeedsUpdate = false;
+		final RenderUnitUpdateAnimationsPart1 animations = new RenderUnitUpdateAnimationsPart1(this, swimming,
+				colorNeedsUpdate, working, invisible, map, groundHeight);
+		animations.deltaTime = deltaTime;
+		animations.dx = dx;
+		animations.dy = dy;
+		animations.movementType = movementType;
+		animations.currentWalkableUnder = currentWalkableUnder;
+		animations.standingOnWater = standingOnWater;
+		animations.run();
 		if (!dead && this.simulationUnit.isConstructingOrUpgrading()) {
 			this.instance.setFrameByRatio(
 					this.simulationUnit.getConstructionProgress() / this.simulationUnit.getUnitType().getBuildTime());
 		}
 	}
 
-	 void removeSplats(final War3MapViewer map) {
+	void removeSplats(final War3MapViewer map) {
 		if (this.shadow != null) {
 			this.shadow.destroy(Gdx.gl30, map.terrain.centerOffset);
 			this.shadow = null;
@@ -340,7 +340,7 @@ public class RenderUnit implements RenderWidget {
 		}
 	}
 
-	 float getGroundHeightSample(final float groundHeight, final MdxComplexInstance currentWalkableUnder,
+	float getGroundHeightSample(final float groundHeight, final MdxComplexInstance currentWalkableUnder,
 			final float sampleX, final float sampleY) {
 		final float sampleGroundHeight;
 		War3MapViewer.gdxRayHeap.origin.x = sampleX;
@@ -348,8 +348,7 @@ public class RenderUnit implements RenderWidget {
 		if (currentWalkableUnder.intersectRayWithCollision(War3MapViewer.gdxRayHeap, War3MapViewer.intersectionHeap,
 				true, true)) {
 			sampleGroundHeight = War3MapViewer.intersectionHeap.z;
-		}
-		else {
+		} else {
 			sampleGroundHeight = groundHeight;
 		}
 		return sampleGroundHeight;
@@ -509,12 +508,11 @@ public class RenderUnit implements RenderWidget {
 		updateColor(map);
 	}
 
-	 void updateColor(final War3MapViewer map) {
+	void updateColor(final War3MapViewer map) {
 		float finalAlpha = this.currentColor[3];
 		if (this.invisible) {
 			finalAlpha *= 0.5f;
-		}
-		else {
+		} else {
 			final CTimer fadeTimer = this.simulationUnit.getFadeTimer();
 			if ((fadeTimer != null) && fadeTimer.isRunning()) {
 				final float fadeAmount = map.getRemainingSecondsForRender(fadeTimer) / fadeTimer.getTimeoutTime();
@@ -571,8 +569,7 @@ public class RenderUnit implements RenderWidget {
 					changedAnimProps = true;
 				}
 			}
-		}
-		else {
+		} else {
 			for (final SecondaryTag tag : secondaryTags) {
 				if (this.unitAnimationListenerImpl.removeSecondaryTag(tag)) {
 					changedAnimProps = true;
@@ -590,8 +587,7 @@ public class RenderUnit implements RenderWidget {
 			if ("head".equals(boneNameString.toLowerCase())) {
 				this.unitAnimationListenerImpl.lockHeadFacing(renderPeerTarget.instance,
 						new Vector3(offsetX, offsetY, offsetZ));
-			}
-			else if ("turret".equals(boneNameString.toLowerCase())) {
+			} else if ("turret".equals(boneNameString.toLowerCase())) {
 				this.unitAnimationListenerImpl.lockTurretFacing(renderPeerTarget.instance,
 						new Vector3(offsetX, offsetY, offsetZ));
 			}

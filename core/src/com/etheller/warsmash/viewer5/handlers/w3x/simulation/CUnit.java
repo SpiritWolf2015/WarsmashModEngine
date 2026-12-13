@@ -1620,7 +1620,7 @@ new CUnitMethodsPart10(this).run(game, cancelIndex);
 	public void setBuildQueueItem(final CSimulation game, final int index, final War3ID rawcode,
 			final QueueItemType queueItemType) {
 		this.buildQueue[index] = rawcode;
-			final CUnitSetBuildQueueItemPart4 _s45p1 = new CUnitSetBuildQueueItemPart4(this, index);
+			final CUnitSetBuildQueueItemPart4 _s45p1 = new CUnitSetBuildQueueItemPart4(this, index, game, queueItemType);
 _s45p1.run();
 CPlayer player = _s45p1.player;
 		if (index == 0) {
