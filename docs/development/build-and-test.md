@@ -181,6 +181,25 @@ test { useJUnitPlatform() }
 
 `common.j` / `Blizzard.j` / `war3map.j` 声明的 native 由 `JassNativeManager` 统一装配：环境通过 `createNative` 注册实现，`registerNativeCode` 在环境未提供实现时记录名字并改用 `DefaultNativeFunction`（返回声明类型零值），`checkUnregisteredNatives()` 在 `loadCommon` / `loadConfig` / `loadJUI` 三处调用点按名称排序打印一次有界英文诊断 `Declared natives without implementation: ...`。因此 1.27a 加载 `LostTemple.w3x` 的日志里不应再出现逐次 `Call to native function that was declared but had no native implementation: CreateTimer / CreateGroup`，诊断只在环境装配结束时出现一次。`CommonEnvironment` 的 `CreateTimer` / `CreateGroup` 实现仍分别返回 `CTimerJass` / `UnitGroup` 句柄，计时器事件由 `CSimulation` 的 20 Hz 固定步进驱动；验收时同一 seed 重复两次冒烟，断言日志一致。
 
+## Melee 初始化诊断
+
+`fix-melee-map-initialization` 的诊断落在 `jassparser` 的 `InitializationDiagnostics`：按路径 / 函数名 / 对象类别去重输出有界英文 INFO，不改变加载行为。挂钩点为 `GlobalScope.createThread(String, ...)`（函数名与声明状态）、`War3Map.getResourceAsStream()` / `has()`（实际命中的 `.j` 路径与大小写）与 `War3Map.readUnits()` / `readDoodads()`（预置单位、预置物、地形装饰物总数）。
+
+诊断命令（1.27a 资产 + 临时 ini，路径用正斜杠；`--loadfile` 的 token 不接受括号等 shell 元字符，可先把地图复制成无括号路径）：
+
+```bash
+python tools/warsmash.py native                 # 改过 Java 后需重建 native 二进制
+python tools/warsmash.py run-native --window --nolog \
+  --loadfile /tmp/LostTemple.w3x --ini /path/to/warsmash-linux.ini
+./gradlew desktop:runGame -Pargs="-window -nolog -loadfile /tmp/LostTemple.w3x -ini /path/to/warsmash.ini"
+```
+
+日志断言（每类只出现一次，按去重键）：`JASS script path resolved: <path>` 与 `JASS script path not found: <path>` 用于核对 `WarsmashConstants.JASS_FILE_LIST` 三个脚本在 MPQ 上的命中与基名回退；`Initialization thread <name> declared=<true|false>` 用于核对 `config` / `abilities_main` / `main` / `PreloadFiles` 的装配；`Map <kind> count: <n>` 用于核对 `war3mapUnits.doo` / `war3map.doo` 是否真的被读取。截图验收在 X11 下用 `scrot -o /tmp/melee-diag.png`，对照 `melee-map-initialization` 的场景核对城镇大厅、5 个农民、金矿、HUD 人口与资源数字以及 3D 场景黑色区域；同一 seed 重复两次冒烟应得到一致的计数与诊断。
+
+Debian 13 VM 上的 HotSpot 路径若用 GraalVM CE 作 JVM，会因 `libjawt.so` 不带 `SUNWprivate_1.1` 版本符号而报 `NoClassDefFoundError: org.lwjgl.Sys`；这是 VM 的 JDK 限制，native 二进制用 `native-run-lib` 的 stub 不受影响。双路径冒烟的 HotSpot 一侧需在 libjawt 匹配的 JDK 上进行，不据此虚构通过结论。
+
+**melee 初始化验收**：`fix-melee-map-initialization` 的结论是 `CommonEnvironmentInitPart3` 末行把机械拆分错配名的 `JassNative760_RemoveDestructable`（实际为 `CreateUnit` 实现）赋给了自身字段，导致 `CommonEnvironment` 用 null 注册 `CreateUnit`，`JassNativeManager` 回退到 `DefaultNativeFunction` 的零值，melee 脚本创建起始单位、金矿与城镇大厅全部失效。修复后验收断言：日志中不再出现 `JassException: Exception on Line -1` 与 `Unable to spawn jass thread`（可选入口 `abilities_main` 缺失改由 `Optional initialization thread not declared: abilities_main` 一次有界 WARN 报告，`main` 线程仍排队），不再出现重复的 `IllegalArgumentException: input == null!` 堆栈（可选资源缺失由 `ModelViewer.reportMissingResource()` 去重并跳过 null 流），且 `Declared natives without implementation in this environment` 的差集不再含 `CreateUnit`；截图核对城镇大厅、5 个农民、金矿、HUD 人口与资源数字以及 3D 场景黑色区域，逐条对照 `melee-map-initialization` 的场景。同一 seed 重复两次冒烟应得到一致的计数与诊断。2026-12-13 双路径实测留痕：native 侧 `/tmp/melee-fix-native.log` / `/tmp/melee-fix-native.png` 与 HotSpot 侧 `/tmp/melee-fix-hotspot.log` 的三类初始化 ERROR 均为 0、`NoSuchMethodError` / `NoSuchFieldError` 均为 0；native 截图出现城镇大厅、5 个农民、金矿与完整雪地场景，HUD 人口由 `0/12` 变为 `5/12`。Debian 13 VM 的 HotSpot 一侧受 GraalVM CE 的 `libjawt.so` 限制，改由本机 Windows + KonaJDK 25 补齐。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

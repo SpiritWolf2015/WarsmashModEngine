@@ -1,5 +1,6 @@
 package com.etheller.warsmash.viewer5;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.ArrayList;
@@ -189,12 +190,17 @@ public abstract class ModelViewer {
 				this.fetchCache.put(finalSrc, resource);
 				//}
 				// 待办：这是同步的权宜写法，跳过了部分 Ghostwolf 代码
-				try {
-					resource.loadData(this.dataSource.getResourceAsStream(finalSrc), null);
+			try {
+				final InputStream resourceStream = this.dataSource.getResourceAsStream(finalSrc);
+				if (resourceStream == null) {
+					reportMissingResource(finalSrc);
+				} else {
+					resource.loadData(resourceStream, null);
 				}
-				catch (final Exception e) {
-					throw new IllegalStateException("Unable to load data: " + finalSrc, e);
-				}
+			}
+			catch (final Exception e) {
+				throw new IllegalStateException("Unable to load data: " + finalSrc, e);
+			}
 
 				return resource;
 			} else {

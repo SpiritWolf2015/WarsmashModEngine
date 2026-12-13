@@ -1,7 +1,4 @@
 package com.etheller.interpreter.ast.scope;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -43,6 +40,7 @@ import com.etheller.interpreter.ast.statement.JassStatement;
 import com.etheller.interpreter.ast.struct.JassStructMemberType;
 import com.etheller.interpreter.ast.struct.JassStructMemberTypeDefinition;
 import com.etheller.interpreter.ast.type.JassTypeToken;
+import com.etheller.interpreter.ast.util.InitializationDiagnostics;
 import com.etheller.interpreter.ast.util.JassLog;
 import com.etheller.interpreter.ast.util.JassSettings;
 import com.etheller.interpreter.ast.value.ArrayJassType;
@@ -58,6 +56,8 @@ import com.etheller.interpreter.ast.value.visitor.ArrayPrimitiveTypeVisitor;
 import com.etheller.interpreter.ast.value.visitor.HandleJassTypeVisitor;
 import com.etheller.interpreter.ast.value.visitor.HandleTypeSuperTypeLoadingVisitor;
 import com.etheller.interpreter.ast.value.visitor.JassTypeGettingValueVisitor;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public final class GlobalScope {
 	private static final Logger LOGGER = LogManager.getLogger(GlobalScope.class);
@@ -78,7 +78,8 @@ public final class GlobalScope {
 	private final List<NativeJassFunction> indexedNativeFunctions = new ArrayList<>();
 	private final Map<String, JassType> types = new HashMap<>();
 	private final Map<String, JassModuleDefinitionBlock> modules = new HashMap<>();
-	private final HandleTypeSuperTypeLoadingVisitor handleTypeSuperTypeLoadingVisitor = new HandleTypeSuperTypeLoadingVisitor();
+	private final HandleTypeSuperTypeLoadingVisitor handleTypeSuperTypeLoadingVisitor =
+			new HandleTypeSuperTypeLoadingVisitor();
 	private final ArrayDeque<QueuedCallback> triggerQueue = new ArrayDeque<>();
 	private final ArrayDeque<QueuedCallback> runningTriggerQueue = new ArrayDeque<>();
 	private final List<JassThread> threads = new ArrayList<>();
@@ -118,8 +119,7 @@ public final class GlobalScope {
 			while (frame != null) {
 				if (frame.functionNameMetaData != null) {
 					copiedStack.add(new JassStackElement(frame.functionNameMetaData, frame.debugLineNo));
-				}
-				else {
+				} else {
 					copiedStack.add(new JassStackElement("<unknown source>", "<unknown function>", -1));
 				}
 				frame = frame.stackBase;
@@ -307,8 +307,7 @@ public final class GlobalScope {
 				if (memberTypeDefinition.getQualifiers().contains(JassQualifier.STATIC)) {
 					staticMemberTypes.add(new JassStructMemberType(memberTypeDefinition.getQualifiers(), resolvedType,
 							memberTypeDefinition.getId(), memberTypeDefinition.getDefaultValueExpression()));
-				}
-				else {
+				} else {
 					memberTypes.add(new JassStructMemberType(memberTypeDefinition.getQualifiers(), resolvedType,
 							memberTypeDefinition.getId(), memberTypeDefinition.getDefaultValueExpression()));
 				}
@@ -344,7 +343,8 @@ public final class GlobalScope {
 		for (final JassImplementModuleDefinition implementModuleDefinition : implementModuleDefinitions) {
 			final String moduleName = implementModuleDefinition.getModuleName();
 			if (modulesImplementedByStruct.add(moduleName)) {
-				final JassModuleDefinitionBlock module = scope.forEachPossibleResolvedIdentifier(moduleName, new GlobalScopeModuleLookup(this));
+				final JassModuleDefinitionBlock module = scope.forEachPossibleResolvedIdentifier(moduleName,
+						new GlobalScopeModuleLookup(this));
 				if (module != null) {
 					implementModules(modulesImplementedByStruct, module.getImplementModuleDefinitions(), memberTypes,
 							implementedMethodDefinitions, scope, structName);
@@ -355,11 +355,10 @@ public final class GlobalScope {
 								memberTypeDefinition.getId(), memberTypeDefinition.getDefaultValueExpression()));
 					}
 					implementedMethodDefinitions.addAll(module.getMethodDefinitions());
-				}
-				else {
+				} else {
 					if (!implementModuleDefinition.isOptional()) {
-						throw new IllegalStateException(
-								"missing module: \"" + moduleName + "\" for struct \"" + structName + "\"");
+						throw new IllegalStateException("missing module: \"" + moduleName + "\" for struct \""
+								+ structName + "\"");
 					}
 				}
 			}
@@ -382,8 +381,7 @@ public final class GlobalScope {
 		final int newSectionStart = this.instructions.size();
 		if (this.lastGlobalsBlockEndInstructionPtr != -1) {
 			this.instructions.set(this.lastGlobalsBlockEndInstructionPtr, new BranchInstruction(newSectionStart));
-		}
-		else {
+		} else {
 			this.functionNameToInstructionPtr.put(INIT_GLOBALS_AUTOGEN_FXN_NAME, this.instructions.size());
 		}
 		this.instructions.add(new BeginFunctionInstruction(lineNo, sourceFile, INIT_GLOBALS_AUTOGEN_FXN_NAME));
@@ -409,8 +407,7 @@ public final class GlobalScope {
 		final JassType type = this.types.get(text);
 		if (type != null) {
 			return type;
-		}
-		else {
+		} else {
 			throw new RuntimeException("Unknown type: " + text);
 		}
 	}
@@ -468,22 +465,19 @@ public final class GlobalScope {
 				JassType jassType = this.types.get(type);
 				if (jassType == null) {
 					if (JassSettings.CONTINUE_EXECUTING_ON_ERROR) {
-						LOGGER.error(
-								"Generating stub declaration for type " + type + " because it does not exist natively");
+						LOGGER.error("Generating stub declaration for type " + type
+								+ " because it does not exist natively");
 						jassType = registerHandleType(type);
-					}
-					else {
-						throw new RuntimeException(
-								"unable to declare type " + type + " because it does not exist natively");
+					} else {
+						throw new RuntimeException("unable to declare type " + type
+								+ " because it does not exist natively");
 					}
 				}
 				jassType.visit(this.handleTypeSuperTypeLoadingVisitor.reset(handleSuperType));
-			}
-			else {
+			} else {
 				throw new RuntimeException("type " + type + " cannot extend primitive type " + supertype);
 			}
-		}
-		else {
+		} else {
 			throw new RuntimeException("type " + type + " cannot extend unknown type " + supertype);
 		}
 	}
@@ -545,6 +539,7 @@ public final class GlobalScope {
 	public JassThread createThread(final String functionName, final List<JassValue> arguments,
 			final TriggerExecutionScope triggerExecutionScope) {
 		final UserJassFunction userJassFunction = this.functionNameToDefinition.get(functionName);
+		InitializationDiagnostics.reportThreadAssembly(functionName, userJassFunction != null);
 		if (userJassFunction != null) {
 			final Integer userFunctionInstructionPtr = getUserFunctionInstructionPtr(functionName);
 			final int instructionPtr = userFunctionInstructionPtr == null ? -1 : userFunctionInstructionPtr;
@@ -559,21 +554,19 @@ public final class GlobalScope {
 				final JassValue argument = arguments.get(i);
 				if (!parameter.matchesType(argument)) {
 					if ((parameter == null) || (argument == null)) {
-						LOGGER.error(
-								"We called some Jass function with incorrect argument types, and the types were null!!!");
+						LOGGER.error("We called some Jass function with incorrect argument types, and the types were null!!!");
 					}
 					LOGGER.error(
 							parameter.getType() + " != " + argument.visit(JassTypeGettingValueVisitor.getInstance()));
-					throw new RuntimeException(
-							"Invalid type " + argument.visit(JassTypeGettingValueVisitor.getInstance()).getName()
-									+ " for specified argument " + parameter.getType().getName());
+					throw new RuntimeException("Invalid type "
+							+ argument.visit(JassTypeGettingValueVisitor.getInstance()).getName()
+							+ " for specified argument " + parameter.getType().getName());
 				}
 				jassStackFrame.push(argument);
 			}
 			final JassThread jassThread = new JassThread(jassStackFrame, this, triggerExecutionScope, instructionPtr);
 			return jassThread;
-		}
-		else {
+		} else {
 			throw new IllegalStateException("Unable to spawn jass thread for function name: " + functionName);
 		}
 	}
@@ -582,15 +575,14 @@ public final class GlobalScope {
 	 * @return true if all threads have terminated
 	 */
 	public boolean runThreads() {
-		boolean anyThreadsAdded = false;
-		do {
+		boolean anyThreadsAdded = true;
+		while (anyThreadsAdded) {
 			runOneThreadLooop();
 			anyThreadsAdded = !this.newThreads.isEmpty();
 			Collections.reverse(this.newThreads);
 			this.threads.addAll(this.newThreads);
 			this.newThreads.clear();
 		}
-		while (anyThreadsAdded);
 		return this.threads.isEmpty();
 	}
 
@@ -602,8 +594,7 @@ public final class GlobalScope {
 			while (!thread.isSleeping()) {
 				if (thread.instructionPtr == -1) {
 					break;
-				}
-				else {
+				} else {
 					this.instructions.get(thread.instructionPtr++).run(thread);
 				}
 			}
@@ -623,13 +614,11 @@ public final class GlobalScope {
 			runThreadUntilCompletion(thread);
 			if (thread.instructionPtr == -1) {
 				jassReturnValue = thread.stackFrame.getLast(0);
-			}
-			else {
+			} else {
 				if (!JassSettings.CONTINUE_EXECUTING_ON_ERROR) {
 					throw new IllegalStateException("The " + contextNameForError
 							+ " created a thread that did not immediately return; did you call TriggerSleepAction where it is unsupported??");
-				}
-				else {
+				} else {
 					return defaultValue;
 				}
 			}
@@ -650,8 +639,7 @@ public final class GlobalScope {
 						this.threads.remove(threadIndex);
 						this.yieldedCurrentThread = false;
 						break;
-					}
-					else {
+					} else {
 						this.instructions.get(thread.instructionPtr++).run(thread);
 					}
 				}
@@ -685,8 +673,8 @@ public final class GlobalScope {
 		final VariableEvent variableEvent = new VariableEvent(trigger, limitOp, doubleValue);
 		final GlobalScopeAssignable assignableGlobal = getAssignableGlobal(varName);
 		if (assignableGlobal == null) {
-			throw new IllegalArgumentException(
-					"registerVariableEvent failed to find var with name: \"" + varName + "\"");
+			throw new IllegalArgumentException("registerVariableEvent failed to find var with name: \""
+					+ varName + "\"");
 		}
 		assignableGlobal.add(variableEvent);
 		return new GlobalScopeAnon1301(this, trigger, assignableGlobal, variableEvent);
@@ -715,10 +703,6 @@ public final class GlobalScope {
 			trigger.fire(this);
 		}
 	}
-
-
-
-
 
 	public HandleJassType getHandleType(final String typeName) {
 		// 待办：避免强制类型转换

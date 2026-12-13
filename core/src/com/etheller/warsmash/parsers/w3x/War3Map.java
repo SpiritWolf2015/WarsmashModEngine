@@ -10,9 +10,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.zip.Checksum;
 
-import org.apache.commons.compress.utils.IOUtils;
-import org.apache.commons.compress.utils.SeekableInMemoryByteChannel;
-
+import com.etheller.interpreter.ast.util.InitializationDiagnostics;
 import com.etheller.warsmash.datasources.CompoundDataSource;
 import com.etheller.warsmash.datasources.DataSource;
 import com.etheller.warsmash.datasources.FolderDataSource;
@@ -26,9 +24,10 @@ import com.etheller.warsmash.parsers.w3x.w3r.War3MapW3r;
 import com.etheller.warsmash.parsers.w3x.wpm.War3MapWpm;
 import com.etheller.warsmash.units.custom.WTS;
 import com.google.common.io.LittleEndianDataInputStream;
-
 import mpq.MPQArchive;
 import mpq.MPQException;
+import org.apache.commons.compress.utils.IOUtils;
+import org.apache.commons.compress.utils.SeekableInMemoryByteChannel;
 
 /**
  * Warcraft 3 map (W3X and W3M).
@@ -45,7 +44,6 @@ public class War3Map implements DataSource {
 			// 1.) Copy map into RAM
 			// 2.) Setup a Data Source that will read assets
 			// 来自地图或游戏，其中地图优先。
-
 			SeekableByteChannel sbc;
 			sbc = new SeekableInMemoryByteChannel(dataSource.read(mapFileName).array());
 			this.internalMpqContentsDataSource = new MpqDataSource(new MPQArchive(sbc), sbc);
@@ -64,8 +62,7 @@ public class War3Map implements DataSource {
 		try {
 			if (mapFileName.isDirectory()) {
 				this.internalMpqContentsDataSource = new FolderDataSource(mapFileName.toPath());
-			}
-			else {
+			} else {
 				// 稍复杂，原理如下：
 				// 1.) Copy map into RAM
 				// 2.) Setup a Data Source that will read assets
@@ -126,6 +123,8 @@ public class War3Map implements DataSource {
 				this.dataSource.getResourceAsStream("war3map.doo"))) {
 			doodadsFile = new War3MapDoo(stream, war3MapW3i);
 		}
+		InitializationDiagnostics.reportObjectCount("preplaced doodads", doodadsFile.getDoodads().size());
+		InitializationDiagnostics.reportObjectCount("terrain doodads", doodadsFile.getTerrainDoodads().size());
 		return doodadsFile;
 	}
 
@@ -135,6 +134,7 @@ public class War3Map implements DataSource {
 				this.dataSource.getResourceAsStream("war3mapUnits.doo"))) {
 			unitsFile = new War3MapUnitsDoo(stream, war3MapW3i);
 		}
+		InitializationDiagnostics.reportObjectCount("preplaced units", unitsFile.getUnits().size());
 		return unitsFile;
 	}
 
@@ -160,6 +160,9 @@ public class War3Map implements DataSource {
 
 	@Override
 	public InputStream getResourceAsStream(final String filepath) throws IOException {
+		if (InitializationDiagnostics.isJassScriptPath(filepath)) {
+			InitializationDiagnostics.reportScriptHit(filepath);
+		}
 		return this.dataSource.getResourceAsStream(filepath);
 	}
 
@@ -175,7 +178,16 @@ public class War3Map implements DataSource {
 
 	@Override
 	public boolean has(final String filepath) {
-		return this.dataSource.has(filepath);
+		if (!InitializationDiagnostics.isJassScriptPath(filepath)) {
+			return this.dataSource.has(filepath);
+		}
+		final boolean found = this.dataSource.has(filepath);
+		if (found) {
+			InitializationDiagnostics.reportScriptHit(filepath);
+		} else {
+			InitializationDiagnostics.reportScriptMiss(filepath);
+		}
+		return found;
 	}
 
 	@Override
