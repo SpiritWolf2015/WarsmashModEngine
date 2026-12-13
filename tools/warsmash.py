@@ -660,7 +660,8 @@ def cmd_test(args):
             emit("HINT: add sourceSets.test.java.srcDirs and JUnit test dependencies first")
             return 2
         return gradle_action(args, ["core:test", "--tests", QUADTREE_TEST])
-    return gradle_action(args, [":shared:test", ":server:test"])
+    return gradle_action(args, [":shared:test", ":server:test", ":core:test", ":jassparser:test",
+                               ":fdfparser:test"])
 
 
 def cmd_check(args):
