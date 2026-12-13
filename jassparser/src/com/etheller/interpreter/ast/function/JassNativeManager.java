@@ -60,6 +60,6 @@ public class JassNativeManager {
 		}
 		final List<String> names = new ArrayList<>(this.unimplementedNativeNames);
 		Collections.sort(names);
-		LOGGER.error("Declared natives without implementation: " + String.join(", ", names));
+		LOGGER.warn("Declared natives without implementation in this environment: " + String.join(", ", names));
 	}
 }

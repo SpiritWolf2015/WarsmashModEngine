@@ -125,6 +125,7 @@ METADATA_MARKERS = (
     ("reflect-config.json", "com.badlogic.gdx.graphics.g2d.GlyphLayout$GlyphRun", "GlyphRun pool constructor entry"),
     ("reachability-metadata.json", "java.awt.image.Raster", "AWT Raster JNI fields"),
     ("reachability-metadata.json", "sampleModelTranslateX", "AWT Raster JNI field set"),
+    ("reachability-metadata.json", "java.nio.ByteBuffer", "LWJGL JNI ByteBuffer bridge methods"),
 )
 
 NATIVE_JOBS = ("native-windows", "native-linux", "native-macos")
@@ -480,6 +481,10 @@ def _self_test(texts, ci_text, guard, settings, metadata, config_bytes, normaliz
     if key in weakened:
         weakened[key] = weakened[key].replace("sampleModelTranslateX", "")
     expect_hit("metadata manifests", _metadata_errors(weakened), "AWT Raster JNI field set")
+    weakened = dict(metadata)
+    if key in weakened:
+        weakened[key] = weakened[key].replace("java.nio.ByteBuffer", "")
+    expect_hit("metadata manifests", _metadata_errors(weakened), "LWJGL JNI ByteBuffer bridge methods")
 
     expect_clean("server native wiring", _server_errors(texts, ci_text, metadata))
     weakened = dict(texts)
