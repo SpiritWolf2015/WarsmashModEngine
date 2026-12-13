@@ -594,7 +594,7 @@ CBuff currentBuff = _s45h.currentBuff;
 	}
 
 	public void remove(final CSimulation simulation, final CBuff ability) {
-		this.abilities.remove(ability);new CUnitRemovePart1(this, ability).run();
+		this.abilities.remove(ability);new CUnitRemovePart1(this, ability, simulation).run();
 	}
 
 	public void checkDisabledAbilities(final CSimulation simulation, final boolean disable) {
@@ -904,7 +904,7 @@ CBehavior nextBehavior = _s45h6.nextBehavior;
 	}
 
 	public void setY(final float newY, final CWorldCollision collision, final CRegionManager regionManager) {
-		final float prevY = getY();new CUnitSetYPart1(this, newY, collision, prevY).run();
+		final float prevY = getY();new CUnitSetYPart1(this, newY, collision, prevY, regionManager).run();
 	}
 
 	public void setPointAndCheckUnstuck(final float newX, final float newY, final CSimulation game) {
@@ -1075,7 +1075,9 @@ CUnitDistancePart3 _s45h10 = _s45h._s45h10;double groundDistance = _s45h.groundD
 		if (wasDead) {
 			return 0;
 		}
-		float trueDamage = 0;new CUnitDamagePart1(this, damage, source, bonusDamage, simulation).run();
+		float trueDamage = 0;
+		new CUnitDamagePart1(this, damage, source, bonusDamage, simulation, isAttack, isRanged,
+				attackType, damageType, weaponSoundType, trueDamage).run();
 		if (!this.invulnerable && isDead()) {
 			if (!wasDead) {
 				kill(simulation, source);

@@ -23,7 +23,9 @@ public class SplitPartContractTest {
 	private static final Pattern LOCAL_DECL = Pattern.compile("\\b(?:final\\s+)?[\\w<>\\[\\], .?]+?\\s+(\\w+)\\s*=\\s*[^;]+;");
 	private static final String CRITICAL_PART_NAMES = "CUnitSetBuildQueueItemPart2.java,CUnitSetBuildQueueItemPart4.java"
 			+ ",CUnitGetBuildQueueTimeRemainingPart3.java,MeleeUICreateScriptDialogPart2.java"
-			+ ",RenderUnitUpdateAnimationsPart1.java,CUnitOrderPart2.java";
+			+ ",RenderUnitUpdateAnimationsPart1.java,CUnitOrderPart2.java"
+			+ ",CUnitDamagePart1.java,CUnitRemovePart1.java,CUnitSetYPart1.java"
+			+ ",CUnitBackToWorkPart3.java";
 
 	@Test
 	public void criticalPartsHaveNoFieldShadowing() throws Exception {

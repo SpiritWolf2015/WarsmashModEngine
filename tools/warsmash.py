@@ -671,30 +671,55 @@ def play_window_id():
 
 
 def play_scale():
-    """读取屏幕几何并返回相对基准分辨率的缩放比。"""
+    """读取游戏窗口几何并返回相对基准分辨率的缩放比与屏幕偏移。"""
     tool = shutil.which("xdotool")
     if tool is None:
-        return 1.0, 1.0
+        return 1.0, 1.0, 0, 0
+    window = play_window_id()
+    if window is not None:
+        result = run_command([tool, "getwindowgeometry", "--shell", window], quiet=True)
+        if result is not None and result.returncode == 0:
+            values = {}
+            for line in (result.stdout or "").splitlines():
+                if "=" in line:
+                    key, value = line.split("=", 1)
+                    values[key.strip()] = value.strip()
+            try:
+                width = float(values["WIDTH"])
+                height = float(values["HEIGHT"])
+                return (width / PLAY_BASE_WIDTH, height / PLAY_BASE_HEIGHT,
+                        int(values.get("X", "0")), int(values.get("Y", "0")))
+            except (KeyError, ValueError):
+                pass
     result = run_command([tool, "getdisplaygeometry"], quiet=True)
     if result is None or result.returncode != 0:
-        return 1.0, 1.0
+        return 1.0, 1.0, 0, 0
     parts = (result.stdout or "").split()
     if len(parts) < 2:
-        return 1.0, 1.0
+        return 1.0, 1.0, 0, 0
     try:
-        return float(parts[0]) / PLAY_BASE_WIDTH, float(parts[1]) / PLAY_BASE_HEIGHT
+        return float(parts[0]) / PLAY_BASE_WIDTH, float(parts[1]) / PLAY_BASE_HEIGHT, 0, 0
     except ValueError:
-        return 1.0, 1.0
+        return 1.0, 1.0, 0, 0
 
 
 def play_input_tokens():
-    """按当前屏幕分辨率生成默认人工操作序列。"""
-    scale_x, scale_y = play_scale()
-    box = ("mousemove", str(int(860 * scale_x)), str(int(360 * scale_y)), "mousedown", "1",
-           "sleep", "0.4", "mousemove", str(int(1040 * scale_x)), str(int(530 * scale_y)),
+    """按游戏窗口几何生成默认人工操作序列。"""
+    scale_x, scale_y, offset_x, offset_y = play_scale()
+
+    def point(base_x, base_y):
+        """把基准坐标映射到当前窗口的屏幕坐标。"""
+        return str(int(offset_x + base_x * scale_x)), str(int(offset_y + base_y * scale_y))
+
+    select_start = point(860, 360)
+    select_end = point(1040, 530)
+    mine = point(1150, 610)
+    town = point(735, 200)
+    box = ("mousemove", select_start[0], select_start[1], "mousedown", "1",
+           "sleep", "0.4", "mousemove", select_end[0], select_end[1],
            "sleep", "0.4", "mouseup", "1")
-    right = ("mousemove", str(int(1150 * scale_x)), str(int(610 * scale_y)), "click", "3")
-    town_hall = ("mousemove", str(int(735 * scale_x)), str(int(200 * scale_y)), "click", "1")
+    right = ("mousemove", mine[0], mine[1], "click", "3")
+    town_hall = ("mousemove", town[0], town[1], "click", "1")
     train_worker = ("key", "q")
     return box, right, town_hall, train_worker
 
