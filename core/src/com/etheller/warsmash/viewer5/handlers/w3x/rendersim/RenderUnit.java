@@ -280,15 +280,8 @@ public class RenderUnit implements RenderWidget {
 			this.unitAnimationListenerImpl.forceResetCurrentAnimation();
 		}
 		boolean colorNeedsUpdate = false;
-		final RenderUnitUpdateAnimationsPart1 animations = new RenderUnitUpdateAnimationsPart1(this, swimming,
-				colorNeedsUpdate, working, invisible, map, groundHeight);
-		animations.deltaTime = deltaTime;
-		animations.dx = dx;
-		animations.dy = dy;
-		animations.movementType = movementType;
-		animations.currentWalkableUnder = currentWalkableUnder;
-		animations.standingOnWater = standingOnWater;
-		animations.run();
+new RenderUnitUpdateAnimationsPart1(this, swimming, colorNeedsUpdate, working, invisible, map, groundHeight,
+deltaTime, dx, dy, movementType, currentWalkableUnder, standingOnWater).run();
 		if (!dead && this.simulationUnit.isConstructingOrUpgrading()) {
 			this.instance.setFrameByRatio(
 					this.simulationUnit.getConstructionProgress() / this.simulationUnit.getUnitType().getBuildTime());

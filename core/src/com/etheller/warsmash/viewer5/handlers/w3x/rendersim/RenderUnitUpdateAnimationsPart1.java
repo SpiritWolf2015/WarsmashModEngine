@@ -23,7 +23,9 @@ public class RenderUnitUpdateAnimationsPart1 {
 	public boolean standingOnWater;
 	public final RenderUnit outer;
 public RenderUnitUpdateAnimationsPart1(final RenderUnit outer, final boolean swimming, final boolean colorNeedsUpdate,
-final boolean working, final boolean invisible, final War3MapViewer map, final float groundHeight) {
+final boolean working, final boolean invisible, final War3MapViewer map, final float groundHeight,
+final float deltaTime, final float dx, final float dy, final MovementType movementType,
+final MdxComplexInstance currentWalkableUnder, final boolean standingOnWater) {
 		this.outer = outer;
 		this.currentWalkableUnder = currentWalkableUnder;
 		this.movementType = movementType;

@@ -694,7 +694,9 @@ def play_input_tokens():
            "sleep", "0.4", "mousemove", str(int(1040 * scale_x)), str(int(530 * scale_y)),
            "sleep", "0.4", "mouseup", "1")
     right = ("mousemove", str(int(1150 * scale_x)), str(int(610 * scale_y)), "click", "3")
-    return box, right
+    town_hall = ("mousemove", str(int(735 * scale_x)), str(int(200 * scale_y)), "click", "1")
+    train_worker = ("key", "q")
+    return box, right, town_hall, train_worker
 
 
 def play_input(tokens):
@@ -760,9 +762,12 @@ def cmd_play(args):
         window = play_window_id()
         if window is not None:
             play_input(("windowactivate", "--sync", window))
-        box_select, right_click = play_input_tokens()
+        box_select, right_click, town_hall, train_worker = play_input_tokens()
         inputs_done = play_input(box_select) and play_input(right_click)
-        time.sleep(args.steps)
+        time.sleep(max(1, args.steps // 2))
+        if inputs_done:
+            inputs_done = play_input(town_hall) and play_input(train_worker)
+        time.sleep(max(1, args.steps // 2))
         if not play_screenshot(shot_path):
             emit("WARN: screenshot not captured; X11 tool unavailable")
     else:
