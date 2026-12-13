@@ -167,7 +167,7 @@ CWidget targetWidget = _s45hC.targetWidget;
 								final MeleeUITouchDownPart9 _s45t9 = new MeleeUITouchDownPart9(this.outer, ordered,
 										abilityToUse, rallied, attacked);
 _s45t9.run();
-rallied = _s45t9.rallied;attacked = _s45t9.attacked;
+rallied = _s45t9.rallied;attacked = _s45t9.attacked;ordered = _s45t9.ordered;
 								}
 							}
 							if (ordered) {
