@@ -1,6 +1,6 @@
 ---
 title: 使用一站式运维脚本
-last_updated: 2026-12-12
+last_updated: 2026-12-13
 status: complete
 ---
 
@@ -68,16 +68,16 @@ python tools/warsmash.py run-native --window --nolog \
 
 ## 构建与资源限制
 
-构建类命令（`build`、`test`、`runtime`、`dist`、`server-dist`、`native`、`verify`）**默认低影响**，不会占满本机 CPU 与内存：
+构建类命令（`build`、`test`、`runtime`、`dist`、`server-dist`、`native`、`verify`）默认走 `--lite`：4 个 worker、低进程优先级、不常驻 daemon、Gradle 堆上限 4 GiB（并让 Gradle JVM 只识别 4 核），不会占满本机 CPU 与内存：
 
 ```bash
-python tools/warsmash.py build                  # 默认低影响
-python tools/warsmash.py build --light         # 与默认等价
-python tools/warsmash.py build --full-speed    # 恢复全速
-python tools/warsmash.py test --full-speed     # 单测同样适用
+python tools/warsmash.py build                  # 默认 lite（4 核 / 4 GiB 上限）
+python tools/warsmash.py build --lite          # 显式声明，与默认等价
+python tools/warsmash.py build --full          # 不加资源限制，隔离的 VM 上可用
+python tools/warsmash.py test --full           # 单测同样适用
 ```
 
-低影响模式追加的 Gradle 选项、堆内存上限与 `--light` / `--full-speed` 的作用范围见 [构建与测试](../development/build-and-test.md)。`run`、`run-native`、`viewer`、`debug`、`server` 等启动类命令不受影响，不会把游戏进程一起降到低优先级。
+`--lite` 与 `--full` 互斥，只能选一个，不传默认 `--lite`。Debian 13 VM 已设为 4 核 CPU / 8 GiB 内存且与宿主机隔离，可放心用 `--full` 编译（例如 `python3 tools/warsmash.py native --full`）。资源限制的具体 Gradle 选项与作用范围见 [构建与测试](../development/build-and-test.md)。`run`、`run-native`、`viewer`、`debug`、`server` 等启动类命令不受影响，不会把游戏进程一起降到低优先级。
 
 首次构建前先跑 `doctor` 确认 JDK 25、Gradle wrapper、`jars/`、资产 ini 是否就绪；它会如实报出 `[DataSources]` 中不存在的路径，但不修改任何配置。`doctor --verbose` 额外报告三类发布产物。
 

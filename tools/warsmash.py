@@ -10,8 +10,8 @@
 - 不经过 shell 解释命令；调用仓库内 Python 脚本一律用 sys.executable。
 - 不包装任何远端同步命令，也不提供任意命令透传入口。
 - 根目录由 __file__ 锚定，不依赖当前工作目录。
-- 构建类 Gradle 任务默认低影响（限制 worker 数、降低进程优先级、不常驻
-  daemon、限制堆内存），避免编译时拖慢桌面；--full-speed 可恢复全速。
+- 构建类 Gradle 任务默认走 --lite（4 worker、低优先级、不常驻 daemon、
+  4 GiB 堆上限），避免编译时拖慢桌面；隔离的虚拟机可用 --full 全速。
 """
 from __future__ import annotations
 
@@ -28,9 +28,9 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = "1.0.0"
 JDK_MAJOR = 25
 GRADLE_VERSION = "9.3.0"
-LIGHT_WORKERS = "2"
-LIGHT_HEAP_MB = 1024
-LIGHT_PRIORITY = "low"
+LITE_WORKERS = "4"
+LITE_HEAP_MB = 4096
+LITE_PRIORITY = "low"
 MODULES = ("desktop", "core", "server", "shared", "fdfparser", "jassparser")
 ASSETS_DIR = ROOT / "core" / "assets"
 DEFAULT_INI = "warsmash.ini"
@@ -150,14 +150,14 @@ def python_argv(rel, extra=None):
 
 
 def low_impact_options(args):
-    """返回低影响构建的 Gradle 选项；--full-speed 时返回空列表。"""
-    if not getattr(args, "light", True):
+    """返回 lite 模式的 Gradle 资源限制；--full 时返回空列表。"""
+    if getattr(args, "full", False):
         return []
-    return ["--max-workers", LIGHT_WORKERS,
-            "--priority", LIGHT_PRIORITY,
+    return ["--max-workers", LITE_WORKERS,
+            "--priority", LITE_PRIORITY,
             "--no-parallel",
             "--no-daemon",
-            "-Dorg.gradle.jvmargs=-Xmx%dm" % LIGHT_HEAP_MB]
+            "-Dorg.gradle.jvmargs=-Xmx%dm -XX:ActiveProcessorCount=%s" % (LITE_HEAP_MB, LITE_WORKERS)]
 
 
 def gradle_action(args, tasks, extra=None, need_jdk=True, throttle=True):
@@ -773,10 +773,12 @@ def build_parser():
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--dry-run", action="store_true",
                         help="print actions without executing them")
-    common.add_argument("--light", dest="light", action="store_true", default=True,
-                        help="low-impact build with capped workers and low priority (default)")
-    common.add_argument("--full-speed", dest="light", action="store_false",
-                        help="run build tasks without resource limits")
+    resource = common.add_mutually_exclusive_group()
+    resource.add_argument("--lite", dest="full", action="store_false",
+                          help="lightweight build with 4 workers and a 4 GiB heap (default)")
+    resource.add_argument("--full", dest="full", action="store_true",
+                          help="run build tasks without resource limits (for isolated VMs)")
+    common.set_defaults(full=False)
     parser = argparse.ArgumentParser(
         prog="warsmash.py",
         description="Warsmash Mod Engine unified dev/ops entry (cross-platform Python).",

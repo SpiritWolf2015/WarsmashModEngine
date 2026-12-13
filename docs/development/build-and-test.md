@@ -1,6 +1,6 @@
 ---
 title: 构建与测试
-last_updated: 2026-12-12
+last_updated: 2026-12-13
 status: complete
 ---
 
@@ -58,15 +58,15 @@ python tools/warsmash.py clean --dry-run              # 只列出将删除的目
 
 脚本只用 Python 标准库且跨平台：Windows 自动选 `gradlew.bat`，Linux/macOS 选 `./gradlew`。`run` 把 `--window`、`--nolog`、`--loadfile`、`--ini` 拼成单个 `-Pargs=` 元素传给 Gradle，口径见 [CLI 参数](../reference/cli-arguments.md)。所有会调用外部命令的子命令都支持 `--dry-run`，只打印命令行、不触发环境校验；`clean` 另有 `--level build|logs|all` 分级清理。脚本不包装任何远端同步命令，`status` 只做本地只读 `git status` 与 `git log`。
 
-构建类子命令（`build`、`test`、`runtime`、`dist`、`server-dist`、`native`、`verify`）默认走**低影响模式**，避免编译时占满本机 CPU 与内存拖慢桌面：
+构建类子命令（`build`、`test`、`runtime`、`dist`、`server-dist`、`native`、`verify`）默认走 `--lite`，避免编译时占满本机 CPU 与内存拖慢桌面：
 
 ```bash
-python tools/warsmash.py build                  # 默认低影响
-python tools/warsmash.py build --light         # 与默认等价，可显式声明
-python tools/warsmash.py build --full-speed    # 恢复全速编译
+python tools/warsmash.py build                  # 默认 lite（4 核 / 4 GiB 上限）
+python tools/warsmash.py build --lite          # 显式声明，与默认等价
+python tools/warsmash.py build --full          # 不加资源限制
 ```
 
-低影响模式在 Gradle 命令行前追加 `--max-workers 2`（并发 worker 上限）、`--priority low`（降低 Gradle daemon 及其所有子进程的操作系统调度优先级）、`--no-parallel`、`--no-daemon`（避免常驻 daemon）与 `-Dorg.gradle.jvmargs=-Xmx1024m`（覆盖 `gradle.properties` 的 `-Xmx1500m` 堆上限）。`run`、`viewer`、`debug`、`server` 等启动类命令不受影响，避免把游戏进程一起降到低优先级；`--dry-run` 可直接查看拼装结果。
+`--lite` 与 `--full` 互斥，不传默认 `--lite`。lite 在 Gradle 命令行前追加 `--max-workers 4`（并发 worker 上限）、`--priority low`（降低 Gradle daemon 及其所有子进程的操作系统调度优先级）、`--no-parallel`、`--no-daemon`（避免常驻 daemon）与 `-Dorg.gradle.jvmargs=-Xmx4096m -XX:ActiveProcessorCount=4`（覆盖 `gradle.properties` 的 `-Xmx1500m` 堆上限，并让 Gradle JVM 只识别 4 核）。`--full` 不追加任何限制选项，适合与宿主机隔离、已设 4 核 / 8 GiB 的 Debian 13 VM。`run`、`viewer`、`debug`、`server` 等启动类命令不受影响，避免把游戏进程一起降到低优先级；`--dry-run` 可直接查看拼装结果。
 
 ## 容器化构建与校验
 
