@@ -1661,7 +1661,7 @@ boolean isHeroType = _s45h.isHeroType;
 			if (isHeroType && (player.getHeroTokens() > 0)) {
 				player.setHeroTokens(player.getHeroTokens() - 1);
 			} else {
-				player.chargeFor(unitType);
+				player.chargeFor(game.getUnitData().getUnitType(rawcode));
 			}
 		}
 	}
