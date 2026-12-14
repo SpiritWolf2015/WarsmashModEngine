@@ -92,7 +92,7 @@ task afterEclipseImport(description: "Post processing after project generation",
   }
 }
 
-// 本地 jar（BLP ImageIO SPI、Gson）显式进 native-image classpath
+// 本地 jar（BLP ImageIO SPI、Gson、DDS ImageIO SPI）显式进 native-image classpath
 dependencies {
     nativeImageClasspath files(fileTree(dir: '../jars', includes: ['*.jar']))
 }

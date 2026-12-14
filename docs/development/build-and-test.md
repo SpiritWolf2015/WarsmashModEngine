@@ -164,7 +164,7 @@ python tools/warsmash.py play --mode native --ini <ini 路径> \
 
 - JDK 25（`JAVA_HOME` 指向该版本）
 - Gradle 9.3.0 wrapper（随仓库提供，无需单独安装 Gradle）
-- 根目录 `jars/`（BLP 图像插件、Gson 等本地依赖）
+- 根目录 `jars/`（BLP 图像插件、Gson、DDS ImageIO 插件 `dds-1.0.0.jar` 等本地依赖）
 - 网络可访问 Maven 仓库（首次构建需下载依赖）
 - 仅 `nativeCompile` 另需：匹配 JDK 25 的 GraalVM 25.x 与本机 C 工具链（见上文「GraalVM Native Image AOT 产物」）
 

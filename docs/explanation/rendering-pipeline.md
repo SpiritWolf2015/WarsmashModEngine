@@ -1,6 +1,6 @@
 ---
 title: 渲染管线
-last_updated: 2026-12-04
+last_updated: 2026-12-14
 status: complete
 ---
 
@@ -29,7 +29,7 @@ status: complete
 - MDX 模型
 - 纹理：BLP、TGA、DDS
 
-BLP 解析使用 [blp-iio-plugin](https://github.com/DrSuperGood/blp-iio-plugin)（通过 `jars/` 引入），未移植查看器自带的 BLP 解析器。TGA 解析器来自 ReteraModelStudio（OgerLord 的实现）。1.32+ 起纹理改为 DDS，由 `net.nikr:dds` 依赖处理。
+BLP 解析使用 [blp-iio-plugin](https://github.com/DrSuperGood/blp-iio-plugin)（通过 `jars/` 引入），未移植查看器自带的 BLP 解析器。TGA 解析器来自 ReteraModelStudio（OgerLord 的实现）。1.32+ 起纹理改为 DDS，由 `jars/dds-1.0.0.jar`（Java DDS ImageIO Plugin，GPL-2.0）经 `META-INF/services` 注册处理；该库原发布仓库 `maven.nikr.net` 已不可达，因此随仓库自带，避免 CI 首次解析依赖超时。
 
 ## 地图场景总装配
 
