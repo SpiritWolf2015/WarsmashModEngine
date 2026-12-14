@@ -22,7 +22,7 @@
 
 ## 5. 本地提交
 
-- [ ] 5.1 按项目流程做本地提交并报告本地提交 hash（明确未推送），验证提交信息含中文、`python tools/checks/check_commit_messages.py --base origin/main` 增量通过、`git status --short` 干净。
+- [x] 5.1 按项目流程做本地提交并报告本地提交 hash（明确未推送），验证提交信息含中文、`python tools/checks/check_commit_messages.py --base origin/main` 增量通过、`git status --short` 干净。
 
 ## Workflow follow-up
 
