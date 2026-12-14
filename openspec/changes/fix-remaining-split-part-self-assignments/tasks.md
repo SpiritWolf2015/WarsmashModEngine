@@ -26,7 +26,7 @@
 - [x] 5.1 重跑全仓扫描，断言未补偿构造自赋值与 `run()` 局部遮蔽均为 0；验证 `./gradlew core:test` 中 `SplitPartContractTest` 全绿且报告扫描部件数大于 100，`python tools/warsmash.py test --full`、`./gradlew build` 通过。
 - [x] 5.2 运行 `python tools/warsmash.py check`、`python tools/warsmash.py java-format --base origin/main`、`python tools/warsmash.py verify`、`openspec validate --strict`，验证 16 checks 0 issues、43 spec items 通过、build 成功，且 `git diff --stat` 不含 `tools/checks/`、`.github/workflows/`、`openspec/specs/` 的改动。
 - [x] 5.3 双路径冒烟：`python tools/warsmash.py play --mode native` 与 HotSpot 路径加载 1.27a `LostTemple.w3x`，断言两类日志均无 `Exception in thread` / `JassException` / `NullPointerException`、有 `WarsmashGdxMapScreen - Loaded`，HUD 金币从起始值增长且农民朝向各异；同步 `docs/development/build-and-test.md` 的契约测试说明（含四向 See also 与 `last_updated`），验证 `python tools/check_all.py` 通过。
-- [ ] 5.4 按项目流程做本地提交并报告本地提交 hash（明确未推送），验证提交信息含中文、`check_commit_messages.py --base origin/main` 增量通过、`git status --short` 干净。
+- [x] 5.4 按项目流程做本地提交并报告本地提交 hash（明确未推送），验证提交信息含中文、`check_commit_messages.py --base origin/main` 增量通过、`git status --short` 干净。
 
 ## Workflow follow-up
 
