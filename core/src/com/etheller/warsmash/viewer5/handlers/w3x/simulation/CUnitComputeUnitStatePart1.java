@@ -18,7 +18,7 @@ public class CUnitComputeUnitStatePart1 {
 	public CSimulation game;
 	public boolean isEthereal;
 	public final CUnit outer;
-	public CUnitComputeUnitStatePart1(final CUnit outer, final boolean isDisableAttack) {
+	public CUnitComputeUnitStatePart1(final CUnit outer, final boolean isDisableAttack, final CSimulation game) {
 		this.outer = outer;
 		this.game = game;
 

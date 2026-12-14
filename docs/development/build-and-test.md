@@ -1,6 +1,6 @@
 ---
 title: 构建与测试
-last_updated: 2026-12-13
+last_updated: 2026-12-14
 status: complete
 ---
 
@@ -125,7 +125,7 @@ ini 的 `[DataSources]` 必须包含仓库根 `resources`，路径一律正斜�
 
 `shared` / `server` 自 v0.0.3 起、`core` / `jassparser` / `fdfparser` 自本轮质量建设起，均声明 `testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"`、`testRuntimeOnly "org.junit.platform:junit-platform-launcher"`、`sourceSets.test.java.srcDirs = ["test/"]` 与 `test { useJUnitPlatform() }`。`./gradlew build`、`python tools/warsmash.py test` 与 CI 的 build job 都会运行这些测试；`python tools/warsmash.py test --core` 仍可单独跑历史遗留的 `QuadtreeTest`。
 
-测试按被测模块放在各自 `test/` 下，覆盖：`units`（`DataTable` / `Element` 字段与继承）、`datasources`（`FolderDataSource` / `CompoundDataSource` 的路径归一与优先级）、`parsers/w3x`（W3E / W3I / DOO 解析的空流默认值）、`simulation`（订单状态机、`OrderIds`、`War3MapConfig`、`CSimulation` 固定种子 20 Hz 步进）、`jassparser`（`GlobalScope`、`JassNativeManager`、`DefaultNativeFunction`、类型 token）、`fdfparser`（`FrameDefinition` / `FrameClass`），以及 `MeleeUITouchDownPart9` 等已修拆分转写缺陷的定向回归。`core/test/com/etheller/warsmash/util/SplitPartContractTest.java` 是源码级契约回归：递归扫描 `core/src` 下所有机械拆分 `*Part*.java`，对纳入 `CRITICAL_PART_NAMES` 的关键部件断言不存在「构造函数自赋值」（`this.X = X;` 且 X 不是构造参数）与「`run()` 局部变量遮蔽同名字段」两类缺陷，并用反射断言动画部件的帧参数字段与训练队列部件的构造参数个数；这正是多次「进游戏随便一玩就报错」的根因形态。强依赖 `Gdx.input` / OpenGL 的 UI 与渲染层不做单测，由下述自动玩一局冒烟覆盖。
+测试按被测模块放在各自 `test/` 下，覆盖：`units`（`DataTable` / `Element` 字段与继承）、`datasources`（`FolderDataSource` / `CompoundDataSource` 的路径归一与优先级）、`parsers/w3x`（W3E / W3I / DOO 解析的空流默认值）、`simulation`（订单状态机、`OrderIds`、`War3MapConfig`、`CSimulation` 固定种子 20 Hz 步进）、`jassparser`（`GlobalScope`、`JassNativeManager`、`DefaultNativeFunction`、类型 token）、`fdfparser`（`FrameDefinition` / `FrameClass`），以及 `MeleeUITouchDownPart9` 等已修拆分转写缺陷的定向回归。`core/test/com/etheller/warsmash/util/SplitPartContractTest.java` 是全仓源码级契约回归：递归扫描 `core/src` 下所有机械拆分 `*Part*.java`（当前 394 个），不再用 `CRITICAL_PART_NAMES` 白名单限制覆盖范围；对每个部件的「构造函数自赋值」（`this.X = X;` 且 X 不是构造参数）继续判定该字段是否在部件 `run()` 体内或以调用方 `<instance>.<field> =` 形式被显式补偿赋值，只有两处都无才算违规，同时断言 `run()` 局部变量不遮蔽同名字段。测试还用反射断言动画部件的帧参数字段、训练队列部件与本次修复部件的构造参数个数，以及 FDF 帧膨胀、Melee UI 更新与单位状态计算部件的上下文字段存在性；这正是多次「进游戏随便一玩就报错」的根因形态。可用「临时新增一个带未补偿自赋值的 Part 类」验证真红诊断点名文件与字段，移除后恢复绿。强依赖 `Gdx.input` / OpenGL 的 UI 与渲染层不做单测，由下述自动玩一局冒烟覆盖。
 
 ```bash
 python tools/warsmash.py test --full                     # 五模块全部单测

@@ -384,7 +384,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 									inflatedFrame = simpleStatusBarFrame;
 								} else if ("SCROLLBAR".equals(frameDefinition.getFrameType())
 										|| "SLIDER".equals(frameDefinition.getFrameType())) {
-									final boolean vertical = frameDefinition.has("SliderLayoutVertical");final com.etheller.warsmash.parsers.fdf.GameUIInflatePart6 inflatePart6 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart6(this, parentDefinitionIfAvailable, vertical, parent, inDecorateFileNames, frameDefinition);inflatePart6.run();
+									final boolean vertical = frameDefinition.has("SliderLayoutVertical");final com.etheller.warsmash.parsers.fdf.GameUIInflatePart6 inflatePart6 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart6(this, parentDefinitionIfAvailable, vertical, parent, inDecorateFileNames, frameDefinition);inflatePart6.viewport2 = viewport2;inflatePart6.run();
 									inflatedFrame = inflatePart6.inflatedFrame;
 								} else if ("SPRITE".equals(frameDefinition.getFrameType())) {
 									if (frameDefinition.getName().endsWith("Portrait")) {
@@ -471,7 +471,7 @@ public final class GameUI extends AbstractUIFrame implements UIFrame {
 									inflatedFrame = inflatePart17.inflatedFrame;
 								} else if ("TEXTAREA".equals(frameDefinition.getFrameType())) {
 									// 待办：此处补充高级组件
-									final TextAreaFrame controlFrame = new com.etheller.warsmash.parsers.fdf.frames.TextAreaFrame(frameDefinition.getName(), parent, viewport2);final com.etheller.warsmash.parsers.fdf.GameUIInflatePart5 inflatePart5 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart5(this, parentDefinitionIfAvailable, viewport2, controlFrame, frameDefinition, frameFont);inflatePart5.run();
+									final TextAreaFrame controlFrame = new com.etheller.warsmash.parsers.fdf.frames.TextAreaFrame(frameDefinition.getName(), parent, viewport2);final com.etheller.warsmash.parsers.fdf.GameUIInflatePart5 inflatePart5 = new com.etheller.warsmash.parsers.fdf.GameUIInflatePart5(this, parentDefinitionIfAvailable, viewport2, controlFrame, frameDefinition, frameFont);inflatePart5.inDecorateFileNames = inDecorateFileNames;inflatePart5.run();
 									inflatedFrame = inflatePart5.inflatedFrame;
 								} else if ("MENU".equals(frameDefinition.getFrameType())) {
 									// 待办：此处补充高级组件

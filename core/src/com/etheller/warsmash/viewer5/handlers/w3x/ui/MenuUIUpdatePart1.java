@@ -23,7 +23,6 @@ public class MenuUIUpdatePart1 {
 	public final MenuUI outer;
 	public MenuUIUpdatePart1(final MenuUI outer, final Logger LOGGER) {
 		this.outer = outer;
-		this.uiOrderListener = uiOrderListener;
 		this.localPlayerIndex = this.outer.beginGameInformation.localPlayerIndex;
 
 		this.LOGGER = LOGGER;
