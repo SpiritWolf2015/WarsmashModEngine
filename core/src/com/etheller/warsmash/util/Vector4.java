@@ -24,9 +24,9 @@ public class Vector4 implements Serializable, Vector<Vector4> {
 	public final static Vector4 Y = new Vector4(0, 1, 0, 0);
 	public final static Vector4 Z = new Vector4(0, 0, 1, 0);
 	public final static Vector4 W = new Vector4(0, 0, 0, 1);
-	public final static Vector4 Zero = new Vector4(0, 0, 0, 0);
+	public final static Vector4 ZERO = new Vector4(0, 0, 0, 0);
 
-	private final static Matrix4 tmpMat = new Matrix4();
+	private final static Matrix4 TMP_MAT = new Matrix4();
 
 	/** Constructs a vector at (0,0,0,0) */
 	public Vector4() {
@@ -113,7 +113,7 @@ public class Vector4 implements Serializable, Vector<Vector4> {
 
 	/** 按给定值缩放本向量。@param vx 为 X 值，@param vy 为 Y 值，@param vz 为 Z 值，@param vw 为 W 值，@return 返回该向量用于链式调用 */
 	public Vector4 scl(final float vx, final float vy, final float vz, final float vw) {
-		return this.set(this.x * vx, this.y * vy, this.z * vz, this.z * vw);
+		return this.set(this.x * vx, this.y * vy, this.z * vz, this.w * vw);
 	}
 
 	@Override
