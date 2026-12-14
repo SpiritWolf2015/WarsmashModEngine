@@ -41,6 +41,7 @@ status: complete
 | GraalVM Native Image tracing agent（`graalvmNative.agent`） | 随 GraalVM CE / Native Build Tools 提供的构建期工具 | 不进入分发产物 |
 | LWJGL 3.3.3+ 及其 `.*\.(so|dll|dylib)` 原生库 | 按项目自身声明登记 | 显式覆盖 LibGDX 1.12.1 默认版本，按目标平台随可执行文件分发 |
 | Java DDS ImageIO Plugin（`jars/dds-1.0.0.jar`，原坐标 `net.nikr:dds:1.0.0`） | GPL-2.0（按上游 POM 声明） | 1.32+ 纹理解析用，经 `META-INF/services` 注册；原发布仓库 `maven.nikr.net` 已不可达故随仓库自带，与 AGPL-3.0 组合的分发边界随 [ADR 0003](../explanation/decisions/0003-graalvm-native-image.md) 一并复核 |
+| JaCoCo（`org.jacoco:org.jacoco.agent` 0.8.16，Gradle 内置 jacoco 插件） | EPL-2.0（按上游声明登记） | 构建期覆盖率采集与报告工具，随 [ADR 0003](../explanation/decisions/0003-graalvm-native-image.md) 的构建期元数据源口径登记，不进入分发产物 |
 
 **AOT 产物的许可复核**（[ADR 0003](../explanation/decisions/0003-graalvm-native-image.md)，`status: proposed`）：GraalVM CE 的 GPLv2 + Classpath Exception 与 Oracle GraalVM 的 GFTC 是两条不同的分发路径；与 AGPL-3.0 项目静态链接 SubstrateVM 运行时的分发边界须在对外发布前逐项复核并咨询法律专业人士。新增依赖与 GraalVM 发行版的许可、版权声明与第三方 NOTICE 随发布产物登记，**不得移除任何既有版权头**。复核完成前 native 产物不作为对外默认发布物，`desktop:runtime` 仍是默认产物。本文仍是条款与源码事实梳理，**非法律建议**。
 

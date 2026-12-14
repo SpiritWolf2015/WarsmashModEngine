@@ -135,6 +135,17 @@ python tools/warsmash.py test --full                     # 五模块全部单测
 
 `shared/build.gradle` 里 `compileJava.dependsOn "generateProto"` 保证 protoc 生成源码先于编译。新增 `<module>/test/**/*.java` 会被 `java_source_files()` 纳入 H1/H2/H3/H4、2000/200 有效行、中文注释与增量格式 ratchet，因此测试类统一一文件一主体、无 lambda 与匿名类、`assertThrows` 用 try/catch 替代、TAB 缩进、固定种子与内存字节数组，不触碰渲染线程与 `Gdx.input`。
 
+## 测试覆盖率
+
+覆盖率由 Gradle 内置 `jacoco` 插件（`jacocoVersion = '0.8.16'`，当前最新稳定线）采集：`./gradlew build` / `check` 会为有测试的 Java 模块生成 XML 报告到 `<module>/build/reports/jacoco/test/jacocoTestReport.xml`，并执行 `jacocoTestCoverageVerification` 的按模块行覆盖率下限（core 2.5%、shared 5.5%、server 25%、jassparser 2.5%、fdfparser 1.0%）；`desktop` 无测试源码，报告任务 SKIPPED 不算失败。`python tools/warsmash.py coverage` 汇总 5 个 XML、打印英文的逐模块与总行/分支覆盖率，并断言总行覆盖率不低于 3.0%（脚本常量 `COVERAGE_MIN`），`verify` 链也包含该命令；`--min` 只用于诊断注入，不改动版本化下限。
+
+```bash
+python tools/warsmash.py coverage               # 汇总报告并执行 ratchet 门禁
+python tools/warsmash.py coverage --min 0.9     # 诊断注入：应失败并给出英文诊断
+```
+
+首次实测基线（JDK 25 + JaCoCo 0.8.16）：总行 3.57%（4061/113616）、总分支 1.78%（808/45379）、指令 3.10%、方法 3.24%、类 5.97%；分模块行覆盖率 core 2.70%、shared 5.93%、server 29.26%、jassparser 3.08%、fdfparser 1.32%。分母包含 ANTLR 生成源码（`FDFParser` / `FDFLexer`）与 protoc 输出，因而数值结构性偏低；强依赖 `Gdx.input` / OpenGL 的 UI 与渲染层不做单测，由下述自动玩一局冒烟覆盖。**下限是 ratchet 式阈值，只阻止覆盖归零或大幅倒退，门禁通过不代表覆盖率达标，也不声称覆盖率提升**；提升覆盖率需另起变更补业务单测。报告落在各模块 `build/` 下，是构建产物、不入库；CI 的 `./gradlew build` 步骤会自动执行门禁，无需新增 CI 步骤或 `tools/checks/` 脚本，16 项检查数与 8 个评审维度不变。
+
 ## 自动玩一局自测
 
 Java 侧 `core/test/com/etheller/warsmash/viewer5/handlers/w3x/simulation/AutoPlayGameTest.java` 用 `MiscDataStubFactory` 与 `SimulationRenderControllerStub` 构造最小 `CSimulation`，复现「默认人工操作正常玩一局」的订单下发（`smart` 目标订单）与 20 Hz 步进：断言初始状态、`getGameTurnTick()` 单调递增、同 seed 两次运行结果一致，随 `./gradlew build` 自动执行、无需 X11。

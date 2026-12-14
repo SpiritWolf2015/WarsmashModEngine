@@ -1,0 +1,63 @@
+# Spec Delta
+
+## Purpose
+
+Defines the observable contract for tracking unit-test coverage as a repeatable repository metric, so that coverage reports and a ratchet-style gate are produced by the normal build and the unified ops entry point.
+
+## ADDED Requirements
+
+### Requirement: Coverage reports are produced by the normal build
+
+The normal build and check tasks SHALL produce a machine-readable XML coverage report for every Java module that has tests, containing line and branch counters. A module without tests SHALL NOT fail the build merely because it produces no coverage data.
+
+#### Scenario: Build produces per-module reports
+
+- **WHEN** the standard build command runs on a clean checkout
+- **THEN** each module with tests has an XML report with non-zero covered lines and branch counters, and the build succeeds
+
+#### Scenario: Module without tests is tolerated
+
+- **WHEN** the desktop module has no test sources and therefore no execution data
+- **THEN** report generation for that module is skipped, no error is raised, and the other modules' reports remain available
+
+### Requirement: A ratchet-style gate blocks coverage regressions
+
+A coverage gate SHALL fail with an English diagnostic when a module's line coverage or the aggregate line coverage falls below a versioned minimum. The minimum MUST stay at or below the first measured baseline and MUST NOT be presented as evidence of improved coverage.
+
+#### Scenario: Current baseline passes the gate
+
+- **WHEN** the gate runs against the current test suite whose aggregate line coverage was measured at 3.57%
+- **THEN** the gate passes, reports the measured value, and does not claim any coverage improvement
+
+#### Scenario: Injected regression fails the gate
+
+- **WHEN** the versioned minimum is temporarily raised above the measured value and the gate is rerun
+- **THEN** the gate exits non-zero with an English diagnostic naming the failing module or aggregate counter, and restoring the minimum returns the gate to green
+
+### Requirement: Coverage metrics are reproducible through the ops entry point
+
+The unified dev/ops script SHALL offer a coverage command that triggers report generation, aggregates the per-module XML reports, prints an English summary of line and branch coverage, and fails when the gate condition is violated. The normal verification chain SHALL include this command.
+
+#### Scenario: Coverage command reports observable numbers
+
+- **WHEN** the coverage command is invoked
+- **THEN** it prints per-module and aggregate covered/total line counts, the resulting percentages, and the gate result in English, and exits zero when the gate passes
+
+#### Scenario: Verification chain includes coverage
+
+- **WHEN** the verification command runs
+- **THEN** the coverage command is executed as one of its steps and a coverage failure stops the chain
+
+### Requirement: Frozen repository constraints stay unchanged
+
+The change MUST NOT add a `tools/checks/check_*.py` script, MUST NOT change the unified check entry point's auto-discovery, MUST NOT change CI run steps, and MUST NOT change the frozen 16-check count, 8 review dimensions, frozen gate scripts, AOT authority text or dependency version lines. Coverage reports are build outputs and SHALL NOT be committed.
+
+#### Scenario: Gate inventory and frozen markers unchanged
+
+- **WHEN** the repository check suite, the native image configuration gate and `git diff --stat` are inspected
+- **THEN** the summary still reports `16 checks`, the native image gate still reports its frozen markers and 8 dimensions, and no file under `tools/checks/` or `.github/workflows/` carries a diff
+
+#### Scenario: Reports stay out of version control
+
+- **WHEN** a build produces coverage reports and `git status --short` is inspected
+- **THEN** no generated report file appears as a tracked or untracked repository change

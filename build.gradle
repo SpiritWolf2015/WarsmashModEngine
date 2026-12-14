@@ -31,6 +31,8 @@ allprojects {
         nativeBuildToolsVersion = '1.1.20'
         reachabilityMetadataVersion = '1.0.24'
         lwjglVersion = '3.3.6'
+        // 覆盖率可追踪指标：取当前最新稳定线，JDK 25 下实测可用
+        jacocoVersion = '0.8.16'
     }
 
     repositories {
@@ -52,6 +54,41 @@ allprojects {
                 details.useVersion rootProject.ext.lwjglVersion
                 details.because 'GraalVM Native Image requires LWJGL 3.3.3+'
             }
+        }
+    }
+
+    // 覆盖率作为可追踪指标：常规 check/build 产出 XML 报告并阻止 ratchet 倒退
+    plugins.withId('java') {
+        apply plugin: 'jacoco'
+        jacoco {
+            toolVersion = rootProject.ext.jacocoVersion
+        }
+        // 下限均低于首次实测行覆盖率，只阻止归零或大幅倒退，不声称覆盖率提升
+        def coverageMinimums = [core: 0.025, shared: 0.055, server: 0.25,
+                                jassparser: 0.025, fdfparser: 0.010]
+        tasks.named('jacocoTestReport') {
+            dependsOn tasks.named('test')
+            reports {
+                xml.required = true
+                csv.required = false
+                html.required = false
+            }
+        }
+        tasks.named('jacocoTestCoverageVerification') {
+            dependsOn tasks.named('test')
+            violationRules {
+                rule {
+                    element = 'BUNDLE'
+                    limit {
+                        counter = 'LINE'
+                        value = 'COVEREDRATIO'
+                        minimum = coverageMinimums.get(project.name, 0.0)
+                    }
+                }
+            }
+        }
+        tasks.named('check') {
+            dependsOn tasks.named('jacocoTestReport'), tasks.named('jacocoTestCoverageVerification')
         }
     }
 }

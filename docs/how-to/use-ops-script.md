@@ -1,6 +1,6 @@
 ---
 title: 使用一站式运维脚本
-last_updated: 2026-12-13
+last_updated: 2026-12-14
 status: complete
 ---
 
@@ -34,6 +34,7 @@ python tools/warsmash.py version
 | 构建 Native Image | `native` |
 | 跑仓库门禁 | `check` |
 | 跑 Java 格式门禁 | `java-format` |
+| 汇总覆盖率并执行门禁 | `coverage` |
 | 跑 OpenSpec 校验 | `openspec` |
 | 一次跑完校验与编译 | `verify` |
 | 清理生成物 | `clean` |

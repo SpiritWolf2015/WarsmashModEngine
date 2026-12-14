@@ -23,6 +23,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import xml.etree.ElementTree as ElementTree
 import zipfile
 from pathlib import Path
 
@@ -62,10 +63,14 @@ PLAY_ERROR_MARKERS = ("Exception in thread", "JassException", "NullPointerExcept
 PLAY_BASE_WIDTH = 1920
 PLAY_BASE_HEIGHT = 1080
 PLAY_INPUT_MARKERS = ("Selecting a unit", "CBehaviorMove - init path")
+# 覆盖率 ratchet：下限低于首次实测基线 3.57%，只阻止归零或大幅倒退
+COVERAGE_MODULES = ("core", "shared", "server", "jassparser", "fdfparser")
+COVERAGE_MIN = 0.030
+COVERAGE_REPORT_REL = "build/reports/jacoco/test/jacocoTestReport.xml"
 COMMAND_GROUPS = (
     ("build", ("build", "test", "runtime", "dist", "server-dist", "native", "gradle-version")),
     ("launch", ("run", "run-native", "play", "viewer", "debug", "server")),
-    ("checks", ("check", "java-format", "openspec", "verify")),
+    ("checks", ("check", "java-format", "coverage", "openspec", "verify")),
     ("cleanup", ("clean",)),
     ("inspect", ("doctor", "env", "status", "version", "commands", "help")),
 )
@@ -874,6 +879,60 @@ def cmd_check(args):
     return python_action(args, "tools/check_all.py", extra)
 
 
+def coverage_counters(path):
+    """读取单个 JaCoCo XML 的计数器，返回 {类型: (覆盖数, 总数)}。"""
+    root = ElementTree.parse(path).getroot()
+    counters = {}
+    for counter in root.findall("counter"):
+        covered = int(counter.get("covered"))
+        counters[counter.get("type")] = (covered, covered + int(counter.get("missed")))
+    return counters
+
+
+def cmd_coverage(args):
+    """汇总 JaCoCo XML 覆盖率，按 ratchet 下限给出英文诊断。"""
+    minimum = getattr(args, "min", None)
+    if minimum is None:
+        minimum = COVERAGE_MIN
+    code = gradle_action(args, ["jacocoTestReport"])
+    if code != 0:
+        return code
+    if args.dry_run:
+        return 0
+    totals = {"LINE": [0, 0], "BRANCH": [0, 0]}
+    missing = []
+    for module in COVERAGE_MODULES:
+        path = ROOT / module / COVERAGE_REPORT_REL
+        if not path.is_file():
+            missing.append(module)
+            continue
+        counters = coverage_counters(path)
+        for kind in totals:
+            covered, total = counters.get(kind, (0, 0))
+            totals[kind][0] += covered
+            totals[kind][1] += total
+        line_covered, line_total = counters.get("LINE", (0, 0))
+        branch_covered, branch_total = counters.get("BRANCH", (0, 0))
+        emit("COVERAGE: %s line %d/%d (%.2f%%), branch %d/%d (%.2f%%)"
+             % (module, line_covered, line_total, 100.0 * line_covered / line_total if line_total else 0.0,
+                branch_covered, branch_total, 100.0 * branch_covered / branch_total if branch_total else 0.0))
+    if missing:
+        emit("ERROR: coverage report missing for: " + ", ".join(missing))
+        return 2
+    line_covered, line_total = totals["LINE"]
+    branch_covered, branch_total = totals["BRANCH"]
+    ratio = line_covered / line_total if line_total else 0.0
+    emit("COVERAGE: TOTAL line %d/%d (%.2f%%), branch %d/%d (%.2f%%), minimum %.2f%%"
+         % (line_covered, line_total, 100.0 * ratio, branch_covered, branch_total,
+            100.0 * branch_covered / branch_total if branch_total else 0.0, 100.0 * minimum))
+    if ratio < minimum:
+        emit("ERROR: aggregate line coverage %.2f%% is below minimum %.2f%%"
+             % (100.0 * ratio, 100.0 * minimum))
+        return 2
+    emit("OK: coverage gate passed")
+    return 0
+
+
 def cmd_java_format(args):
     """运行 Java 源码增量格式门禁。"""
     base = args.base or os.environ.get("CHECK_JAVA_FORMAT_BASE") or "origin/main"
@@ -893,8 +952,8 @@ def cmd_openspec(args):
 
 
 def cmd_verify(args):
-    """依次执行 check、openspec 与 build，任一非零立即停止。"""
-    steps = [cmd_check, cmd_openspec]
+    """依次执行 check、openspec、coverage 与 build，任一非零立即停止。"""
+    steps = [cmd_check, cmd_openspec, cmd_coverage]
     if not args.skip_build:
         steps.append(cmd_build)
     for step in steps:
@@ -1040,6 +1099,10 @@ def build_parser():
     child.add_argument("--root", default=None, help="repository root to inspect")
     child = make_parser(sub, common, "java-format", cmd_java_format, "run the Java format gate")
     child.add_argument("--base", default=None, help="diff base for the incremental ratchet")
+    child = make_parser(sub, common, "coverage", cmd_coverage,
+                        "report unit-test coverage and enforce the ratchet gate")
+    child.add_argument("--min", type=float, default=None,
+                       help="override the aggregate line coverage minimum (diagnostic only)")
     make_parser(sub, common, "openspec", cmd_openspec, "run the OpenSpec strict validation")
     child = make_parser(sub, common, "verify", cmd_verify, "run check, openspec and build in order")
     child.add_argument("--skip-build", action="store_true", help="only run the two validation steps")
