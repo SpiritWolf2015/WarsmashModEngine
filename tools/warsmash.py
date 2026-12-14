@@ -63,9 +63,9 @@ PLAY_ERROR_MARKERS = ("Exception in thread", "JassException", "NullPointerExcept
 PLAY_BASE_WIDTH = 1920
 PLAY_BASE_HEIGHT = 1080
 PLAY_INPUT_MARKERS = ("Selecting a unit", "CBehaviorMove - init path")
-# 覆盖率 ratchet：下限低于首次实测基线 3.57%，只阻止归零或大幅倒退
+# 覆盖率 ratchet：下限为补测后实测总行 5.01% 约九折的保守棘轮，只阻止倒退
 COVERAGE_MODULES = ("core", "shared", "server", "jassparser", "fdfparser")
-COVERAGE_MIN = 0.030
+COVERAGE_MIN = 0.045
 COVERAGE_REPORT_REL = "build/reports/jacoco/test/jacocoTestReport.xml"
 COMMAND_GROUPS = (
     ("build", ("build", "test", "runtime", "dist", "server-dist", "native", "gradle-version")),

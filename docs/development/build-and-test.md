@@ -127,6 +127,8 @@ ini 的 `[DataSources]` 必须包含仓库根 `resources`，路径一律正斜�
 
 测试按被测模块放在各自 `test/` 下，覆盖：`units`（`DataTable` / `Element` 字段与继承）、`datasources`（`FolderDataSource` / `CompoundDataSource` 的路径归一与优先级）、`parsers/w3x`（W3E / W3I / DOO 解析的空流默认值）、`simulation`（订单状态机、`OrderIds`、`War3MapConfig`、`CSimulation` 固定种子 20 Hz 步进）、`jassparser`（`GlobalScope`、`JassNativeManager`、`DefaultNativeFunction`、类型 token）、`fdfparser`（`FrameDefinition` / `FrameClass`），以及 `MeleeUITouchDownPart9` 等已修拆分转写缺陷的定向回归。`core/test/com/etheller/warsmash/util/SplitPartContractTest.java` 是全仓源码级契约回归：递归扫描 `core/src` 下所有机械拆分 `*Part*.java`（当前 394 个），不再用 `CRITICAL_PART_NAMES` 白名单限制覆盖范围；对每个部件的「构造函数自赋值」（`this.X = X;` 且 X 不是构造参数）继续判定该字段是否在部件 `run()` 体内或以调用方 `<instance>.<field> =` 形式被显式补偿赋值，只有两处都无才算违规，同时断言 `run()` 局部变量不遮蔽同名字段。测试还用反射断言动画部件的帧参数字段、训练队列部件与本次修复部件的构造参数个数，以及 FDF 帧膨胀、Melee UI 更新与单位状态计算部件的上下文字段存在性；这正是多次「进游戏随便一玩就报错」的根因形态。可用「临时新增一个带未补偿自赋值的 Part 类」验证真红诊断点名文件与字段，移除后恢复绿。强依赖 `Gdx.input` / OpenGL 的 UI 与渲染层不做单测，由下述自动玩一局冒烟覆盖。
 
+`grow-unit-test-coverage` 起新增纯逻辑层回归单测：`util`（`ParseUtils` 小端无符号边界与定长数组往返、`Vector4` 链式修改与等价类、`RenderMathUtils` 数学与缓冲区工具的边界 / 端点断言、`MappedData` / `IniFile` / `SlkFile` 空流初值与键值往返）、`units/custom`（`War3ObjectDataChangeset` 空集合、字段往返与内存流序列化往返）、`com/hiveworkshop/json`（`JSONObject` 空集合默认值与序列化往返）、`com/hiveworkshop/rms/parsers/mdlx`（`MdlxExtent` / `MdlxSequence` 的内存字节数组读写往返与 MDL 输出等价类）。断言用内存字节数组与固定输入，不需要图形上下文或 X11；等价类断言暴露的 `Vector4.scl` w 分量缺陷按最小等价改写修复并单独本地提交。`assertThrows` 用 try/catch 替代，无 lambda 与匿名类，新测试文件同样纳入 H1/H2/H3/H4、2000/200 有效行与增量格式 ratchet。
+
 ```bash
 python tools/warsmash.py test --full                     # 五模块全部单测
 ./gradlew build                                          # 全项目编译 + 测试
@@ -137,14 +139,16 @@ python tools/warsmash.py test --full                     # 五模块全部单测
 
 ## 测试覆盖率
 
-覆盖率由 Gradle 内置 `jacoco` 插件（`jacocoVersion = '0.8.16'`，当前最新稳定线）采集：`./gradlew build` / `check` 会为有测试的 Java 模块生成 XML 报告到 `<module>/build/reports/jacoco/test/jacocoTestReport.xml`，并执行 `jacocoTestCoverageVerification` 的按模块行覆盖率下限（core 2.5%、shared 5.5%、server 25%、jassparser 2.5%、fdfparser 1.0%）；`desktop` 无测试源码，报告任务 SKIPPED 不算失败。`python tools/warsmash.py coverage` 汇总 5 个 XML、打印英文的逐模块与总行/分支覆盖率，并断言总行覆盖率不低于 3.0%（脚本常量 `COVERAGE_MIN`），`verify` 链也包含该命令；`--min` 只用于诊断注入，不改动版本化下限。
+覆盖率由 Gradle 内置 `jacoco` 插件（`jacocoVersion = '0.8.16'`，当前最新稳定线）采集：`./gradlew build` / `check` 会为有测试的 Java 模块生成 XML 报告到 `<module>/build/reports/jacoco/test/jacocoTestReport.xml`，并执行 `jacocoTestCoverageVerification` 的按模块行覆盖率下限（core 4.2%、shared 5.5%、server 25%、jassparser 2.5%、fdfparser 1.0%）；`desktop` 无测试源码，报告任务 SKIPPED 不算失败。`python tools/warsmash.py coverage` 汇总 5 个 XML、打印英文的逐模块与总行/分支覆盖率，并断言总行覆盖率不低于 4.5%（脚本常量 `COVERAGE_MIN`），`verify` 链也包含该命令；`--min` 只用于诊断注入，不改动版本化下限。
 
 ```bash
 python tools/warsmash.py coverage               # 汇总报告并执行 ratchet 门禁
 python tools/warsmash.py coverage --min 0.9     # 诊断注入：应失败并给出英文诊断
 ```
 
-首次实测基线（JDK 25 + JaCoCo 0.8.16）：总行 3.57%（4061/113616）、总分支 1.78%（808/45379）、指令 3.10%、方法 3.24%、类 5.97%；分模块行覆盖率 core 2.70%、shared 5.93%、server 29.26%、jassparser 3.08%、fdfparser 1.32%。分母包含 ANTLR 生成源码（`FDFParser` / `FDFLexer`）与 protoc 输出，因而数值结构性偏低；强依赖 `Gdx.input` / OpenGL 的 UI 与渲染层不做单测，由下述自动玩一局冒烟覆盖。**下限是 ratchet 式阈值，只阻止覆盖归零或大幅倒退，门禁通过不代表覆盖率达标，也不声称覆盖率提升**；提升覆盖率需另起变更补业务单测。报告落在各模块 `build/` 下，是构建产物、不入库；CI 的 `./gradlew build` 步骤会自动执行门禁，无需新增 CI 步骤或 `tools/checks/` 脚本，16 项检查数与 8 个评审维度不变。
+首次实测基线（JDK 25 + JaCoCo 0.8.16）：总行 3.57%（4061/113616）、总分支 1.78%（808/45379）、指令 3.10%、方法 3.24%、类 5.97%；分模块行覆盖率 core 2.70%、shared 5.93%、server 29.26%、jassparser 3.08%、fdfparser 1.32%。分母包含 ANTLR 生成源码（`FDFParser` / `FDFLexer`）与 protoc 输出，因而数值结构性偏低；强依赖 `Gdx.input` / OpenGL 的 UI 与渲染层不做单测，由下述自动玩一局冒烟覆盖。**下限是 ratchet 式阈值，只阻止倒退，门禁通过不代表覆盖率达标，也不把阈值提升写成质量达标结论**；覆盖率提升靠补业务单测逐步推进。报告落在各模块 `build/` 下，是构建产物、不入库；CI 的 `./gradlew build` 步骤会自动执行门禁，无需新增 CI 步骤或 `tools/checks/` 脚本，16 项检查数与 8 个评审维度不变。
+
+`grow-unit-test-coverage` 补测后实测：总行 5.01%（5695/113616）、总分支 3.03%（1374/45379），相对首次基线 +1.44 / +1.25 个百分点、多覆盖 1634 行；分模块行覆盖率 core 4.68%（3858/82441）、core 分支 2.59%（887/34222），shared 5.93%、server 29.26%、jassparser 3.08%、fdfparser 1.32% 未变。`RenderMathUtils` 由 0/410 行提升到 358/410 行、55/90 分支、37/39 方法；`parsers/jass`、`viewer5/handlers/mdx` 等 0% 大块仍在，且分母含 ANTLR / protoc 生成源码，故百分比抬升有限。阈值经人拍板按「约为实测值九折的保守棘轮」从 core 2.5% / 总行 3.0% 抬到 core 4.2% / 总行 4.5% 并重新实测通过，其余模块阈值不动；参照 Netty 63.15%（Codecov 2025-07）、Apache Commons Lang 96.9% 行 / 93.5% 分支（官方 JaCoCo 0.8.16）、Google 自愿分档 60% / 75% / 90% 与 Fowler「覆盖率作为质量数值指标无用」的共识，Linux 内核只提供 gcov/lcov 与 KCOV 工具而不公布整体覆盖率百分比，本项目的下限只是防倒退线、不是目标值，不据此声称质量达标。
 
 ## 自动玩一局自测
 
