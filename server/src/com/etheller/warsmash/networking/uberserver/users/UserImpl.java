@@ -21,6 +21,7 @@ public final class UserImpl implements User {
 		this.username = username;
 		this.passwordHash = passwordHash;
 		this.id = id;
+		this.userHash = userHash;
 		this.changeListener = changeListener;
 		this.userStats = new UserStats();
 		this.userRanking = new UserRanking();
