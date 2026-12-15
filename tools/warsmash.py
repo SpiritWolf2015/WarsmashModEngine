@@ -63,10 +63,21 @@ PLAY_ERROR_MARKERS = ("Exception in thread", "JassException", "NullPointerExcept
 PLAY_BASE_WIDTH = 1920
 PLAY_BASE_HEIGHT = 1080
 PLAY_INPUT_MARKERS = ("Selecting a unit", "CBehaviorMove - init path")
-# 覆盖率 ratchet：下限为补测后实测总行 5.01% 约九折的保守棘轮，只阻止倒退
+# 覆盖率 ratchet：下限为零覆盖补测后实测总行 5.81% 约九折的保守棘轮，只阻止倒退
 COVERAGE_MODULES = ("core", "shared", "server", "jassparser", "fdfparser")
-COVERAGE_MIN = 0.045
+COVERAGE_MIN = 0.052
 COVERAGE_REPORT_REL = "build/reports/jacoco/test/jacocoTestReport.xml"
+# 手写源码诊断视图的排除清单，与 java_source_common 的生成源码范围同口径
+GENERATED_COVERAGE_FILES = {
+    ("fdfparser", "com/etheller/warsmash/fdfparser"): (
+        "FDFParser.java", "FDFLexer.java", "FDFBaseVisitor.java", "FDFVisitor.java"),
+    ("jassparser", "net/warsmash/parsers/jass"): (
+        "SmashJassParser.java", "SmashJassLexer.java"),
+}
+GENERATED_COVERAGE_PACKAGES = {
+    ("shared", "com/etheller/warsmash/networking/proto"),
+    ("shared", "com/etheller/warsmash/networking/proto/lobby"),
+}
 COMMAND_GROUPS = (
     ("build", ("build", "test", "runtime", "dist", "server-dist", "native", "gradle-version")),
     ("launch", ("run", "run-native", "play", "viewer", "debug", "server")),
@@ -889,6 +900,53 @@ def coverage_counters(path):
     return counters
 
 
+def handwritten_counters(module, path):
+    """按手写源码口径汇总单个 JaCoCo XML 的行与分支计数器。"""
+    root = ElementTree.parse(path).getroot()
+    counters = {"LINE": [0, 0], "BRANCH": [0, 0]}
+    for package in root.findall("package"):
+        name = package.get("name")
+        if (module, name) in GENERATED_COVERAGE_PACKAGES:
+            continue
+        excluded = GENERATED_COVERAGE_FILES.get((module, name), ())
+        for source in package.findall("sourcefile"):
+            if source.get("name") in excluded:
+                continue
+            for counter in source.findall("counter"):
+                kind = counter.get("type")
+                if kind in counters:
+                    covered = int(counter.get("covered"))
+                    counters[kind][0] += covered
+                    counters[kind][1] += covered + int(counter.get("missed"))
+    return counters
+
+
+def report_handwritten_coverage():
+    """额外打印排除生成源码后的逐模块与总行/分支数值，不参与 ratchet 判定。"""
+    totals = {"LINE": [0, 0], "BRANCH": [0, 0]}
+    emit("COVERAGE: handwritten-source view (ANTLR, JFlex/Bison and protoc outputs excluded)")
+    for module in COVERAGE_MODULES:
+        path = ROOT / module / COVERAGE_REPORT_REL
+        if not path.is_file():
+            continue
+        counters = handwritten_counters(module, path)
+        for kind in totals:
+            totals[kind][0] += counters[kind][0]
+            totals[kind][1] += counters[kind][1]
+        line_covered, line_total = counters["LINE"]
+        branch_covered, branch_total = counters["BRANCH"]
+        emit("COVERAGE: %s handwritten line %d/%d (%.2f%%), branch %d/%d (%.2f%%)"
+             % (module, line_covered, line_total, 100.0 * line_covered / line_total if line_total else 0.0,
+                branch_covered, branch_total,
+                100.0 * branch_covered / branch_total if branch_total else 0.0))
+    line_covered, line_total = totals["LINE"]
+    branch_covered, branch_total = totals["BRANCH"]
+    emit("COVERAGE: TOTAL handwritten line %d/%d (%.2f%%), branch %d/%d (%.2f%%)"
+         % (line_covered, line_total, 100.0 * line_covered / line_total if line_total else 0.0,
+            branch_covered, branch_total,
+            100.0 * branch_covered / branch_total if branch_total else 0.0))
+
+
 def cmd_coverage(args):
     """汇总 JaCoCo XML 覆盖率，按 ratchet 下限给出英文诊断。"""
     minimum = getattr(args, "min", None)
@@ -925,6 +983,8 @@ def cmd_coverage(args):
     emit("COVERAGE: TOTAL line %d/%d (%.2f%%), branch %d/%d (%.2f%%), minimum %.2f%%"
          % (line_covered, line_total, 100.0 * ratio, branch_covered, branch_total,
             100.0 * branch_covered / branch_total if branch_total else 0.0, 100.0 * minimum))
+    if getattr(args, "exclude_generated", False):
+        report_handwritten_coverage()
     if ratio < minimum:
         emit("ERROR: aggregate line coverage %.2f%% is below minimum %.2f%%"
              % (100.0 * ratio, 100.0 * minimum))
@@ -1103,6 +1163,8 @@ def build_parser():
                         "report unit-test coverage and enforce the ratchet gate")
     child.add_argument("--min", type=float, default=None,
                        help="override the aggregate line coverage minimum (diagnostic only)")
+    child.add_argument("--exclude-generated", action="store_true",
+                       help="also report handwritten-source counts excluding generated sources")
     make_parser(sub, common, "openspec", cmd_openspec, "run the OpenSpec strict validation")
     child = make_parser(sub, common, "verify", cmd_verify, "run check, openspec and build in order")
     child.add_argument("--skip-build", action="store_true", help="only run the two validation steps")

@@ -1,6 +1,6 @@
 ---
 title: 构建与测试
-last_updated: 2026-12-14
+last_updated: 2026-12-15
 status: complete
 ---
 
@@ -129,6 +129,8 @@ ini 的 `[DataSources]` 必须包含仓库根 `resources`，路径一律正斜�
 
 `grow-unit-test-coverage` 起新增纯逻辑层回归单测：`util`（`ParseUtils` 小端无符号边界与定长数组往返、`Vector4` 链式修改与等价类、`RenderMathUtils` 数学与缓冲区工具的边界 / 端点断言、`MappedData` / `IniFile` / `SlkFile` 空流初值与键值往返）、`units/custom`（`War3ObjectDataChangeset` 空集合、字段往返与内存流序列化往返）、`com/hiveworkshop/json`（`JSONObject` 空集合默认值与序列化往返）、`com/hiveworkshop/rms/parsers/mdlx`（`MdlxExtent` / `MdlxSequence` 的内存字节数组读写往返与 MDL 输出等价类）。断言用内存字节数组与固定输入，不需要图形上下文或 X11；等价类断言暴露的 `Vector4.scl` w 分量缺陷按最小等价改写修复并单独本地提交。`assertThrows` 用 try/catch 替代，无 lambda 与匿名类，新测试文件同样纳入 H1/H2/H3/H4、2000/200 有效行与增量格式 ratchet。
 
+`cover-zero-coverage-logic-packages` 起以「排除 ANTLR / protoc 生成源码后的零覆盖手写包」为选点继续补测：`fdfparser` 的 FDF 字段与 visitor 分派、`jassparser` 的 JASS 算术符号 / 值类型 / 表达式节点、`core` 的 w3x 预置单位与运行时对象数据、`mpq` 哈希查找与标志位、CASC 存储引用与编码键、触发执行作用域、可变单位数据容器，以及 `shared` 的大厅槽位值对象。断言沿用内存字节数组、空输入与等价类，不需要图形上下文；等价类真红均确认为测试构造错误并按契约修正，本轮未发现生产缺陷。
+
 ```bash
 python tools/warsmash.py test --full                     # 五模块全部单测
 ./gradlew build                                          # 全项目编译 + 测试
@@ -139,7 +141,7 @@ python tools/warsmash.py test --full                     # 五模块全部单测
 
 ## 测试覆盖率
 
-覆盖率由 Gradle 内置 `jacoco` 插件（`jacocoVersion = '0.8.16'`，当前最新稳定线）采集：`./gradlew build` / `check` 会为有测试的 Java 模块生成 XML 报告到 `<module>/build/reports/jacoco/test/jacocoTestReport.xml`，并执行 `jacocoTestCoverageVerification` 的按模块行覆盖率下限（core 4.2%、shared 5.5%、server 25%、jassparser 2.5%、fdfparser 1.0%）；`desktop` 无测试源码，报告任务 SKIPPED 不算失败。`python tools/warsmash.py coverage` 汇总 5 个 XML、打印英文的逐模块与总行/分支覆盖率，并断言总行覆盖率不低于 4.5%（脚本常量 `COVERAGE_MIN`），`verify` 链也包含该命令；`--min` 只用于诊断注入，不改动版本化下限。
+覆盖率由 Gradle 内置 `jacoco` 插件（`jacocoVersion = '0.8.16'`，当前最新稳定线）采集：`./gradlew build` / `check` 会为有测试的 Java 模块生成 XML 报告到 `<module>/build/reports/jacoco/test/jacocoTestReport.xml`，并执行 `jacocoTestCoverageVerification` 的按模块行覆盖率下限（core 4.9%、shared 5.5%、server 25%、jassparser 2.5%、fdfparser 1.0%）；`desktop` 无测试源码，报告任务 SKIPPED 不算失败。`python tools/warsmash.py coverage` 汇总 5 个 XML、打印英文的逐模块与总行/分支覆盖率，并断言总行覆盖率不低于 5.2%（脚本常量 `COVERAGE_MIN`），`verify` 链也包含该命令；`--min` 只用于诊断注入，不改动版本化下限。
 
 ```bash
 python tools/warsmash.py coverage               # 汇总报告并执行 ratchet 门禁
@@ -149,6 +151,8 @@ python tools/warsmash.py coverage --min 0.9     # 诊断注入：应失败并给
 首次实测基线（JDK 25 + JaCoCo 0.8.16）：总行 3.57%（4061/113616）、总分支 1.78%（808/45379）、指令 3.10%、方法 3.24%、类 5.97%；分模块行覆盖率 core 2.70%、shared 5.93%、server 29.26%、jassparser 3.08%、fdfparser 1.32%。分母包含 ANTLR 生成源码（`FDFParser` / `FDFLexer`）与 protoc 输出，因而数值结构性偏低；强依赖 `Gdx.input` / OpenGL 的 UI 与渲染层不做单测，由下述自动玩一局冒烟覆盖。**下限是 ratchet 式阈值，只阻止倒退，门禁通过不代表覆盖率达标，也不把阈值提升写成质量达标结论**；覆盖率提升靠补业务单测逐步推进。报告落在各模块 `build/` 下，是构建产物、不入库；CI 的 `./gradlew build` 步骤会自动执行门禁，无需新增 CI 步骤或 `tools/checks/` 脚本，16 项检查数与 8 个评审维度不变。
 
 `grow-unit-test-coverage` 补测后实测：总行 5.01%（5695/113616）、总分支 3.03%（1374/45379），相对首次基线 +1.44 / +1.25 个百分点、多覆盖 1634 行；分模块行覆盖率 core 4.68%（3858/82441）、core 分支 2.59%（887/34222），shared 5.93%、server 29.26%、jassparser 3.08%、fdfparser 1.32% 未变。`RenderMathUtils` 由 0/410 行提升到 358/410 行、55/90 分支、37/39 方法；`parsers/jass`、`viewer5/handlers/mdx` 等 0% 大块仍在，且分母含 ANTLR / protoc 生成源码，故百分比抬升有限。阈值经人拍板按「约为实测值九折的保守棘轮」从 core 2.5% / 总行 3.0% 抬到 core 4.2% / 总行 4.5% 并重新实测通过，其余模块阈值不动；参照 Netty 63.15%（Codecov 2025-07）、Apache Commons Lang 96.9% 行 / 93.5% 分支（官方 JaCoCo 0.8.16）、Google 自愿分档 60% / 75% / 90% 与 Fowler「覆盖率作为质量数值指标无用」的共识，Linux 内核只提供 gcov/lcov 与 KCOV 工具而不公布整体覆盖率百分比，本项目的下限只是防倒退线、不是目标值，不据此声称质量达标。
+
+`python tools/warsmash.py coverage --exclude-generated` 增加可复现的「手写源码」诊断视图：按 JaCoCo XML 的 `<sourcefile>` 剔除 `fdfparser` 的 ANTLR 输出、`jassparser` 的 `SmashJassParser.java` / `SmashJassLexer.java` 与 `shared` 的两个 protoc 包，额外打印英文的逐模块与总行/分支数值；默认汇总、`COVERAGE_MIN` 门禁、`verify` 链与 `build.gradle` 的 JaCoCo 配置分母均不变。该视图实测排除 22376 行生成源码（其中 1044 行已覆盖）与 8974 个生成源码分支（其中 347 个已覆盖）：手写源码总行 6.09%（5555/91240）、总分支 3.22%（1171/36405），分模块行覆盖率 core 5.43%、shared 21.06%、server 29.26%、jassparser 5.21%、fdfparser 28.27%。含生成源码的同批实测为总行 5.81%（6599/113616）、总分支 3.35%（1518/45379），分模块 core 5.43%、shared 6.13%、server 29.26%、jassparser 4.35%、fdfparser 11.14%；相对上一轮 5.01% / 5.10% 行基线分别 +0.80 / +0.99 个百分点、多覆盖 1004 / 904 行。两套分母的差异来自生成源码自身约 4.67% 行 / 3.87% 分支覆盖，不是质量变化；`parsers/jass`、`viewer5/handlers/mdx` 等 0% 大块仍在。阈值经人拍板按实测约九折从 core 4.2% / 总行 4.5% 抬到 core 4.9% / 总行 5.2%，其余模块阈值不动，重新实测与 `./gradlew core:jacocoTestCoverageVerification --rerun` 均通过；门禁通过只说明未倒退，不把阈值提升写成覆盖率达标。
 
 ## 自动玩一局自测
 
