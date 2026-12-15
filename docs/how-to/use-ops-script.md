@@ -1,6 +1,6 @@
 ---
 title: 使用一站式运维脚本
-last_updated: 2026-12-14
+last_updated: 2026-12-15
 status: complete
 ---
 
@@ -102,11 +102,14 @@ python tools/warsmash.py clean --dry-run
 python tools/warsmash.py check          # 转发 python tools/check_all.py
 python tools/warsmash.py java-format    # Java 增量格式门禁
 python tools/warsmash.py openspec       # openspec validate --strict
-python tools/warsmash.py verify         # 校验 + build，任一失败即停
+python tools/warsmash.py coverage      # 汇总覆盖率并执行 ratchet 与变更行门禁
+python tools/warsmash.py verify         # check + openspec + coverage + build，任一失败即停
 python tools/warsmash.py status         # 本地只读 git status 与 log
 ```
 
-`check` 可加 `--root <路径>`；`java-format` 可加 `--base <基线>`，默认 `origin/main`。`verify` 依次执行 `check`、`openspec` 与 `build`，`verify --skip-build` 只跑前两者、不编译。
+`check` 可加 `--root <路径>`；`java-format` 可加 `--base <基线>`，默认 `origin/main`。`verify` 依次执行 `check`、`openspec`、`coverage` 与 `build`，`verify --skip-build` 只跑前三者、不编译；任一非零立即停止。`coverage` 可加 `--min <下限>`（总行下限的诊断注入）、`--exclude-generated`（额外打印排除 ANTLR / JFlex-Bison / protoc 生成源码后的手写源码数值）与 `--skip-changed-lines`（仅当次绕过变更行门禁，不改变版本化默认值）；`--dry-run` 只打印 Gradle 命令行，不读取 git diff 与 XML 报告。
+
+`coverage` 还执行**变更行覆盖率门禁**：以 `git merge-base origin/main HEAD` 解析基线，`git diff --unified=0 <基线> -- '*.java'` 的新增/修改行与 JaCoCo XML 的 `<line>` 表相交，只统计被插桩的生产代码变更行；生成源码、测试源码与非插桩行不计入分母。低于 80.0%（`CHANGED_LINE_MIN`）时给出英文 `ERROR:` 并点名文件与未覆盖行号、返回 2；基线不可解析、git 不可用、0 条可覆盖变更行或少于 20 条（`CHANGED_LINE_MIN_COVERABLE`）时输出英文 `SKIP:` 且不阻断，报告缺失仍为 `ERROR:`。该门禁与 `COVERAGE_MIN` 一样在本地 ops 链生效，CI 现有 run 步骤不执行 `warsmash.py coverage` / `verify`，进 CI 需另起人拍板变更；门禁通过不代表整体覆盖率达标。
 
 ## 使用约定
 

@@ -146,7 +146,10 @@ python tools/warsmash.py test --full                     # 五模块全部单测
 ```bash
 python tools/warsmash.py coverage               # 汇总报告并执行 ratchet 门禁
 python tools/warsmash.py coverage --min 0.9     # 诊断注入：应失败并给出英文诊断
+python tools/warsmash.py coverage --skip-changed-lines  # 仅当次绕过变更行门禁
 ```
+
+`add-changed-line-coverage-gate` 起 `python tools/warsmash.py coverage` 在既有汇总之后追加**变更行覆盖率门禁**：以 `git merge-base origin/main HEAD` 解析基线，用 `git diff --unified=0 <基线> -- '*.java'` 取新增/修改行号，与五个 JaCoCo XML 的 `<package>/<sourcefile>/<line nr ci mi>` 按 `<module>/src/<package>/<sourcefile>` 相交，只统计被插桩的生产代码变更行，`ci>0` 记已覆盖；生成源码按 `GENERATED_COVERAGE_FILES` / `GENERATED_COVERAGE_PACKAGES` 排除，测试源码与非插桩行天然不在表中。低于 80.0%（`CHANGED_LINE_MIN`，与 Sonar way New Code / Google Level 4 changelist 对齐，数值经人拍板）时输出英文 `ERROR:` 点名文件与未覆盖行号并返回 2，`verify` 链随之停止；可覆盖变更行少于 20 条（`CHANGED_LINE_MIN_COVERABLE`，类比 Sonar fudge factor）、0 条、基线不可解析或 git 不可用时输出英文 `SKIP:` 且不阻断，报告缺失沿用既有 `ERROR: coverage report missing for:`。`--skip-changed-lines` 仅当次诊断绕过，`--dry-run` 不读 git 与 XML，`--min` 与 `--exclude-generated` 行为不变。口径复现实测：相对 `origin/main` 为 0 条可覆盖变更行 → SKIP；相对 `60d63a58` 为 19 个变更 Java 文件中 3/3 条已覆盖（100%）但低于 20 条 → SKIP；临时注入 26 条未覆盖生产变更行时 0/26 → `ERROR:` 点名 416–441 行、退出码 2，移除后恢复绿。该门禁只统计行是否被触达、不判断断言质量，也不设「整体 80%」目标；两套既有分母（5.81% 含生成源码 / 6.09% 手写源码）、`COVERAGE_MIN` 与 `coverageMinimums` 均未改，CI 现有 run 步骤冻结、不执行 `warsmash.py coverage` / `verify`，进 CI 需另起人拍板变更；门禁通过不代表整体覆盖率达标。
 
 首次实测基线（JDK 25 + JaCoCo 0.8.16）：总行 3.57%（4061/113616）、总分支 1.78%（808/45379）、指令 3.10%、方法 3.24%、类 5.97%；分模块行覆盖率 core 2.70%、shared 5.93%、server 29.26%、jassparser 3.08%、fdfparser 1.32%。分母包含 ANTLR 生成源码（`FDFParser` / `FDFLexer`）与 protoc 输出，因而数值结构性偏低；强依赖 `Gdx.input` / OpenGL 的 UI 与渲染层不做单测，由下述自动玩一局冒烟覆盖。**下限是 ratchet 式阈值，只阻止倒退，门禁通过不代表覆盖率达标，也不把阈值提升写成质量达标结论**；覆盖率提升靠补业务单测逐步推进。报告落在各模块 `build/` 下，是构建产物、不入库；CI 的 `./gradlew build` 步骤会自动执行门禁，无需新增 CI 步骤或 `tools/checks/` 脚本，16 项检查数与 8 个评审维度不变。
 

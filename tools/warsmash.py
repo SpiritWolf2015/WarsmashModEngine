@@ -67,6 +67,9 @@ PLAY_INPUT_MARKERS = ("Selecting a unit", "CBehaviorMove - init path")
 COVERAGE_MODULES = ("core", "shared", "server", "jassparser", "fdfparser")
 COVERAGE_MIN = 0.052
 COVERAGE_REPORT_REL = "build/reports/jacoco/test/jacocoTestReport.xml"
+# 变更行门禁：下限与 Sonar way 新代码 / Google Level 4 changelist 对齐，小改动豁免类比 Sonar fudge factor
+CHANGED_LINE_MIN = 0.80
+CHANGED_LINE_MIN_COVERABLE = 20
 # 手写源码诊断视图的排除清单，与 java_source_common 的生成源码范围同口径
 GENERATED_COVERAGE_FILES = {
     ("fdfparser", "com/etheller/warsmash/fdfparser"): (
@@ -947,8 +950,115 @@ def report_handwritten_coverage():
             100.0 * branch_covered / branch_total if branch_total else 0.0))
 
 
+def changed_line_numbers(git_exe, base):
+    """解析 git diff 的新增/修改行号，返回 {相对路径: 行号集合}；无法读取时返回 None。"""
+    result = run_command([git_exe, "diff", "--unified=0", base, "--", "*.java"], quiet=True)
+    if result is None or result.returncode != 0:
+        return None
+    changed = {}
+    current = None
+    for line in result.stdout.splitlines():
+        if line.startswith("+++ b/"):
+            current = line[6:]
+            changed.setdefault(current, set())
+        elif line.startswith("@@") and current:
+            match = re.search(r"\+(\d+)(?:,(\d+))?", line)
+            if match:
+                start = int(match.group(1))
+                count = int(match.group(2) or 1)
+                changed[current].update(range(start, start + count))
+    return changed
+
+
+def coverage_line_table(module, path):
+    """汇总单个 JaCoCo XML 的插桩行，返回 {相对路径: {行号: (已覆盖指令, 未覆盖指令)}}。"""
+    table = {}
+    root = ElementTree.parse(path).getroot()
+    for package in root.findall("package"):
+        name = package.get("name")
+        if (module, name) in GENERATED_COVERAGE_PACKAGES:
+            continue
+        excluded = GENERATED_COVERAGE_FILES.get((module, name), ())
+        for source in package.findall("sourcefile"):
+            if source.get("name") in excluded:
+                continue
+            rel = "%s/src/%s/%s" % (module, name, source.get("name"))
+            table[rel] = {int(line.get("nr")): (int(line.get("ci")), int(line.get("mi")))
+                          for line in source.findall("line")}
+    return table
+
+
+def check_changed_line_gate(args):
+    """按变更行口径判定门禁，打印英文逐文件与总数诊断并返回脚本退出码。"""
+    if getattr(args, "skip_changed_lines", False):
+        emit("SKIP: changed-line gate bypassed for this invocation")
+        return 0
+    git_exe = shutil.which("git")
+    if git_exe is None:
+        emit("SKIP: changed-line gate cannot find git on PATH")
+        return 0
+    base_result = run_command([git_exe, "merge-base", "origin/main", "HEAD"], quiet=True)
+    if base_result is None or base_result.returncode != 0 or not base_result.stdout.strip():
+        emit("SKIP: changed-line gate cannot resolve merge-base origin/main HEAD")
+        return 0
+    changed = changed_line_numbers(git_exe, base_result.stdout.strip())
+    if changed is None:
+        emit("SKIP: changed-line gate cannot read git diff")
+        return 0
+    table = {}
+    for module in COVERAGE_MODULES:
+        table.update(coverage_line_table(module, ROOT / module / COVERAGE_REPORT_REL))
+    total = 0
+    covered = 0
+    per_file = []
+    uncovered = []
+    for rel in sorted(changed):
+        lines = table.get(rel)
+        if not lines:
+            continue
+        file_covered = 0
+        file_total = 0
+        file_uncovered = []
+        for number in sorted(changed[rel]):
+            if number not in lines:
+                continue
+            file_total += 1
+            if lines[number][0] > 0:
+                file_covered += 1
+            else:
+                file_uncovered.append(number)
+        if file_total:
+            per_file.append((rel, file_covered, file_total))
+            uncovered.append((rel, file_uncovered))
+            covered += file_covered
+            total += file_total
+    for rel, file_covered, file_total in per_file:
+        emit("COVERAGE: changed lines %s %d/%d (%.2f%%)"
+             % (rel, file_covered, file_total, 100.0 * file_covered / file_total))
+    emit("COVERAGE: changed lines TOTAL %d/%d (%.2f%%), minimum %.2f%%"
+         % (covered, total, 100.0 * covered / total if total else 0.0, 100.0 * CHANGED_LINE_MIN))
+    if total == 0:
+        emit("SKIP: changed-line gate has no instrumented changed lines")
+        return 0
+    if total < CHANGED_LINE_MIN_COVERABLE:
+        emit("SKIP: changed-line gate has %d instrumented changed lines, below small-change threshold %d"
+             % (total, CHANGED_LINE_MIN_COVERABLE))
+        return 0
+    ratio = covered / total
+    if ratio < CHANGED_LINE_MIN:
+        for rel, numbers in uncovered:
+            if numbers:
+                emit("ERROR: uncovered changed lines in %s: %s"
+                     % (rel, ", ".join(str(number) for number in numbers)))
+        emit("ERROR: changed-line coverage %.2f%% is below minimum %.2f%%"
+             % (100.0 * ratio, 100.0 * CHANGED_LINE_MIN))
+        return 2
+    emit("OK: changed-line gate passed")
+    return 0
+
+
 def cmd_coverage(args):
-    """汇总 JaCoCo XML 覆盖率，按 ratchet 下限给出英文诊断。"""
+    """汇总 JaCoCo XML 覆盖率，按 ratchet 下限与变更行下限给出英文诊断。"""
     minimum = getattr(args, "min", None)
     if minimum is None:
         minimum = COVERAGE_MIN
@@ -990,7 +1100,7 @@ def cmd_coverage(args):
              % (100.0 * ratio, 100.0 * minimum))
         return 2
     emit("OK: coverage gate passed")
-    return 0
+    return check_changed_line_gate(args)
 
 
 def cmd_java_format(args):
@@ -1165,6 +1275,8 @@ def build_parser():
                        help="override the aggregate line coverage minimum (diagnostic only)")
     child.add_argument("--exclude-generated", action="store_true",
                        help="also report handwritten-source counts excluding generated sources")
+    child.add_argument("--skip-changed-lines", action="store_true",
+                       help="bypass the changed-line gate for this invocation only (diagnostic)")
     make_parser(sub, common, "openspec", cmd_openspec, "run the OpenSpec strict validation")
     child = make_parser(sub, common, "verify", cmd_verify, "run check, openspec and build in order")
     child.add_argument("--skip-build", action="store_true", help="only run the two validation steps")
