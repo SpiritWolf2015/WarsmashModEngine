@@ -63,9 +63,9 @@ allprojects {
         jacoco {
             toolVersion = rootProject.ext.jacocoVersion
         }
-        // 下限为零覆盖补测后实测值（core 5.43%、总行 5.81%）约九折的保守棘轮，只阻止倒退，不声称覆盖率达标
+        // 下限为保守棘轮：core 取零覆盖补测实测 5.43% 约九折，fdfparser 取单模块收敛实测 83.07% 约九折；只阻止倒退
         def coverageMinimums = [core: 0.049, shared: 0.055, server: 0.25,
-                                jassparser: 0.025, fdfparser: 0.010]
+                                jassparser: 0.025, fdfparser: 0.750]
         tasks.named('jacocoTestReport') {
             dependsOn tasks.named('test')
             reports {

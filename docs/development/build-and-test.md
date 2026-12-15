@@ -131,6 +131,8 @@ ini 的 `[DataSources]` 必须包含仓库根 `resources`，路径一律正斜�
 
 `cover-zero-coverage-logic-packages` 起以「排除 ANTLR / protoc 生成源码后的零覆盖手写包」为选点继续补测：`fdfparser` 的 FDF 字段与 visitor 分派、`jassparser` 的 JASS 算术符号 / 值类型 / 表达式节点、`core` 的 w3x 预置单位与运行时对象数据、`mpq` 哈希查找与标志位、CASC 存储引用与编码键、触发执行作用域、可变单位数据容器，以及 `shared` 的大厅槽位值对象。断言沿用内存字节数组、空输入与等价类，不需要图形上下文；等价类真红均确认为测试构造错误并按契约修正，本轮未发现生产缺陷。
 
+`converge-fdfparser-coverage` 起按「收敛单个模块」选点补测：`fdfparser` 手写源码仅 626 行、零覆盖包只有一个（225 行），其主体是 ANTLR visitor，可用 `CharStreams.fromString` → `FDFLexer` → `CommonTokenStream` → `FDFParser` → 具名 visitor 的全内存链路断言语义，不需要图形上下文、X11、资产文件或 `CSimulation`。新增 7 个测试文件覆盖三批：解析链路（`FrameDefinitionVisitor` 的字符串表、模板继承、include、匿名子结构与各 `INHERITS` 形态；`FrameDefinitionFieldVisitor` 的标量/向量/字体/文本对齐/菜单项/锚点/setpoint 字段分派）、数据模型与 visitor（`Get*FieldVisitor` 的十种字段类型等价类、`FontFlags` / `ControlStyle` / `BackdropCornerFlags` 的 `|` 分隔解析、值类型与枚举）、CLI 与错误处理（`Main` 无参分支、`TestFDFParserBuilder` 的 IO 异常包装、`MainAnon901` 的语法错误诊断）。`FdfTestSupport` 与 `InMemoryFDFParserBuilder` 把 include 路径映射到内存文本；等价类真红确认为测试构造错误（`INHERITS "Base"` 后自身字段覆盖继承值）并按契约修正，本轮未发现生产缺陷。`Main` 与 `TestFDFParserBuilder` 的成功路径需真实 FDF 文件，按内存输入口径不补。
+
 ```bash
 python tools/warsmash.py test --full                     # 五模块全部单测
 ./gradlew build                                          # 全项目编译 + 测试
@@ -141,7 +143,7 @@ python tools/warsmash.py test --full                     # 五模块全部单测
 
 ## 测试覆盖率
 
-覆盖率由 Gradle 内置 `jacoco` 插件（`jacocoVersion = '0.8.16'`，当前最新稳定线）采集：`./gradlew build` / `check` 会为有测试的 Java 模块生成 XML 报告到 `<module>/build/reports/jacoco/test/jacocoTestReport.xml`，并执行 `jacocoTestCoverageVerification` 的按模块行覆盖率下限（core 4.9%、shared 5.5%、server 25%、jassparser 2.5%、fdfparser 1.0%）；`desktop` 无测试源码，报告任务 SKIPPED 不算失败。`python tools/warsmash.py coverage` 汇总 5 个 XML、打印英文的逐模块与总行/分支覆盖率，并断言总行覆盖率不低于 5.2%（脚本常量 `COVERAGE_MIN`），`verify` 链也包含该命令；`--min` 只用于诊断注入，不改动版本化下限。
+覆盖率由 Gradle 内置 `jacoco` 插件（`jacocoVersion = '0.8.16'`，当前最新稳定线）采集：`./gradlew build` / `check` 会为有测试的 Java 模块生成 XML 报告到 `<module>/build/reports/jacoco/test/jacocoTestReport.xml`，并执行 `jacocoTestCoverageVerification` 的按模块行覆盖率下限（core 4.9%、shared 5.5%、server 25%、jassparser 2.5%、fdfparser 75%）；`desktop` 无测试源码，报告任务 SKIPPED 不算失败。`python tools/warsmash.py coverage` 汇总 5 个 XML、打印英文的逐模块与总行/分支覆盖率，并断言总行覆盖率不低于 5.2%（脚本常量 `COVERAGE_MIN`），`verify` 链也包含该命令；`--min` 只用于诊断注入，不改动版本化下限。
 
 ```bash
 python tools/warsmash.py coverage               # 汇总报告并执行 ratchet 门禁
@@ -156,6 +158,8 @@ python tools/warsmash.py coverage --skip-changed-lines  # 仅当次绕过变更�
 `grow-unit-test-coverage` 补测后实测：总行 5.01%（5695/113616）、总分支 3.03%（1374/45379），相对首次基线 +1.44 / +1.25 个百分点、多覆盖 1634 行；分模块行覆盖率 core 4.68%（3858/82441）、core 分支 2.59%（887/34222），shared 5.93%、server 29.26%、jassparser 3.08%、fdfparser 1.32% 未变。`RenderMathUtils` 由 0/410 行提升到 358/410 行、55/90 分支、37/39 方法；`parsers/jass`、`viewer5/handlers/mdx` 等 0% 大块仍在，且分母含 ANTLR / protoc 生成源码，故百分比抬升有限。阈值经人拍板按「约为实测值九折的保守棘轮」从 core 2.5% / 总行 3.0% 抬到 core 4.2% / 总行 4.5% 并重新实测通过，其余模块阈值不动；参照 Netty 63.15%（Codecov 2025-07）、Apache Commons Lang 96.9% 行 / 93.5% 分支（官方 JaCoCo 0.8.16）、Google 自愿分档 60% / 75% / 90% 与 Fowler「覆盖率作为质量数值指标无用」的共识，Linux 内核只提供 gcov/lcov 与 KCOV 工具而不公布整体覆盖率百分比，本项目的下限只是防倒退线、不是目标值，不据此声称质量达标。
 
 `python tools/warsmash.py coverage --exclude-generated` 增加可复现的「手写源码」诊断视图：按 JaCoCo XML 的 `<sourcefile>` 剔除 `fdfparser` 的 ANTLR 输出、`jassparser` 的 `SmashJassParser.java` / `SmashJassLexer.java` 与 `shared` 的两个 protoc 包，额外打印英文的逐模块与总行/分支数值；默认汇总、`COVERAGE_MIN` 门禁、`verify` 链与 `build.gradle` 的 JaCoCo 配置分母均不变。该视图实测排除 22376 行生成源码（其中 1044 行已覆盖）与 8974 个生成源码分支（其中 347 个已覆盖）：手写源码总行 6.09%（5555/91240）、总分支 3.22%（1171/36405），分模块行覆盖率 core 5.43%、shared 21.06%、server 29.26%、jassparser 5.21%、fdfparser 28.27%。含生成源码的同批实测为总行 5.81%（6599/113616）、总分支 3.35%（1518/45379），分模块 core 5.43%、shared 6.13%、server 29.26%、jassparser 4.35%、fdfparser 11.14%；相对上一轮 5.01% / 5.10% 行基线分别 +0.80 / +0.99 个百分点、多覆盖 1004 / 904 行。两套分母的差异来自生成源码自身约 4.67% 行 / 3.87% 分支覆盖，不是质量变化；`parsers/jass`、`viewer5/handlers/mdx` 等 0% 大块仍在。阈值经人拍板按实测约九折从 core 4.2% / 总行 4.5% 抬到 core 4.9% / 总行 5.2%，其余模块阈值不动，重新实测与 `./gradlew core:jacocoTestCoverageVerification --rerun` 均通过；门禁通过只说明未倒退，不把阈值提升写成覆盖率达标。
+
+`converge-fdfparser-coverage` 收敛 `fdfparser` 后实测：含生成源码总行 6.81%（7742/113616）、总分支 3.75%（1703/45379）；手写源码总行 6.57%（5995/91240）、总分支 3.41%（1241/36405），相对上一轮 5.81% / 6.09% 行基线分别 +1.00 / +0.48 个百分点、多覆盖 1143 / 440 行。`fdfparser` 含生成源码行 83.07%（1320/1589）、分支 72.55%（185/255），手写源码行 98.56%（617/626）、分支 97.22%（70/72），即手写口径从 28.27% 提升到 98.56%；剩余 9 行需真实 FDF 文件的 CLI 成功路径，按内存输入契约不补。两套分母的差异来自 ANTLR 生成源码自身的行覆盖，不是质量变化；本轮只新增 `fdfparser/test/` 测试源码，不在 `<module>/src/<package>/<sourcefile>` 映射内，因此 `changed-line-coverage-gate` 的分母与 `SKIP` 结论不变。按模块下限 `coverageMinimums` 的 `fdfparser` 经人拍板按实测约九折从 1.0% 抬到 75%（该门禁分母是含生成源码的 1589 行），其余四个模块阈值不动，`./gradlew fdfparser:jacocoTestCoverageVerification --rerun` 与 `python tools/warsmash.py coverage` 重新实测通过；`COVERAGE_MIN` 与变更行门禁常量未改。门禁通过只说明未倒退，不把单模块收敛写成整体覆盖率达标；CI 现有 run 步骤冻结、不执行 `warsmash.py coverage` / `verify`，该门禁与既有 `COVERAGE_MIN` 同属本地 ops 链。
 
 ## 自动玩一局自测
 
