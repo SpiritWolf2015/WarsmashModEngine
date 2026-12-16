@@ -22,7 +22,7 @@ status: complete
 
 `MenuUI.java:1783`：`viewReplayButton.setEnabled(b && ENABLE_NOT_YET_IMPLEMENTED_BUTTONS)`，而该开关在 `MenuUI.java:118` 固定为 `false`。源码中没有任何 `.w3g`（War3 录像格式）解析器。
 
-网络层的 `cantReplay()` 是 UDP 丢包重传，与游戏录像无关，见 [帧同步实现](lockstep-simulation.md#传输层可靠有序-udp)。
+网络层的 `requestReplay()` / `sentFrames` 是 UDP 丢包重传，与游戏录像无关，见 [帧同步实现](lockstep-simulation.md#传输层可靠有序-udp)；旧实现的 `cantReplay()` 回调已随 v0.0.3 重构移除。
 
 ## 三、断线重连与追帧
 
@@ -30,8 +30,8 @@ status: complete
 
 `framesSkipped` 的实现路径：
 
-- 客户端 `War3MapViewer.java:1190` 在落后超过 3 个步长时上报并 `updateTime = 0`
-- 服务端 `WarsmashServer.java:243-255` 注释 `// dont care for now`，只用这个信号维持心跳
+- 客户端 `War3MapViewer.java:1176-1178` 在落后超过 3 个步长时上报并 `updateTime = 0`
+- 服务端 `WarsmashServer.java:211-223` 注释 `// 暂时不关心`，只用这个信号维持心跳
 - 因此"加速重连到最新进度"完全没有实现
 
 ## 四、战役：唯一有实质进展的一项

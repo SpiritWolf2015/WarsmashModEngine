@@ -51,7 +51,7 @@ if (allDone) {
 
 ## 三、心跳不解决问题
 
-`framesSkipped`（`WarsmashServer.java`）的注释是 `// dont care for now`，仅用于 3 秒间隔发一次心跳维持联系；客户端 `heartbeat()`（`WarsmashClient.java`）是空操作，只打印一行日志。心跳 envelope 由 `WarsmashServerWriter.heartbeat()` 构造，经有序层 handler 发送。
+`framesSkipped`（`WarsmashServer.java:211-223`）的注释是 `// 暂时不关心`，仅用于 3 秒间隔发一次心跳维持联系；客户端 `heartbeat()`（`WarsmashClient.java:152-159`）在应用层是空操作，中文注释说明由 UDP 有序层借心跳序号重新请求丢包。心跳 envelope 由 `WarsmashServerWriter.heartbeat()` 构造，经有序层 handler 发送。
 
 心跳只让有序层 handler 重传丢包（见 [帧同步实现](lockstep-simulation.md#传输层可靠有序-udp) 与 [网络消息协议](../reference/network-protocol.md)），**不参与回合推进判定**，也没有"心跳超时 → 判定掉线 → 移出等待集合"的逻辑。
 
