@@ -24,13 +24,13 @@
 ## 5. 两套分母实测、阈值拍板与文档
 
 - [x] 5.1 同时记录 `python tools/warsmash.py coverage` 与 `coverage --exclude-generated` 的逐模块与总行/分支数值，以及 `jassparser` 在两种口径下的行/分支变化；只报实测与相对结论，明确按模块分母 6879 行与手写分母 5735 行仍含 ANTLR 生成源码、稀释抬升，不虚构达标、不把门禁通过写成整体覆盖率达标。
-- [ ] 5.2 报出 `build.gradle` 中 `jassparser` 按模块下限（现 2.5%，分母 6879 行含生成源码）与抬升建议值请人拍板；拍板则同步 `coverageMinimums` 与 `docs/development/build-and-test.md` 并重新实测，未拍板则保持常量并在文档如实说明待拍板状态。
-- [ ] 5.3 更新 `docs/development/build-and-test.md` 的「测试现状」与「测试覆盖率」小节：第四个收敛模块、三批补测、两套分母实测与「分母差异不是质量变化」口径、ANTLR 生成源码稀释披露、变更行门禁分母不受影响、CI 不自动执行 ops 链门禁的披露，维护 `last_updated` 与四向 See also；验证 `python tools/checks/check_doc_links.py`、`check_encoding.py`、`check_script_conventions.py` 与 `python tools/check_all.py` 通过。
+- [x] 5.2 报出 `build.gradle` 中 `jassparser` 按模块下限（现 2.5%，分母 6879 行含生成源码）与抬升建议值请人拍板；拍板则同步 `coverageMinimums` 与 `docs/development/build-and-test.md` 并重新实测，未拍板则保持常量并在文档如实说明待拍板状态。
+- [x] 5.3 更新 `docs/development/build-and-test.md` 的「测试现状」与「测试覆盖率」小节：第四个收敛模块、三批补测、两套分母实测与「分母差异不是质量变化」口径、ANTLR 生成源码稀释披露、变更行门禁分母不受影响、CI 不自动执行 ops 链门禁的披露，维护 `last_updated` 与四向 See also；验证 `python tools/checks/check_doc_links.py`、`check_encoding.py`、`check_script_conventions.py` 与 `python tools/check_all.py` 通过。
 
 ## 6. 集成验收与本地提交
 
-- [ ] 6.1 运行 `python tools/check_all.py`、`python tools/warsmash.py check` / `verify`、`./gradlew build`、`openspec validate --strict converge-jassparser-coverage`、`check_java_format.py --base origin/main`、`check_commit_messages.py --base origin/main`，验证 16 checks 0 issues、build 成功、增量 ratchet 与提交信息门禁通过；核对 `git diff --stat` 不含 `tools/checks/`、`.github/workflows/`、AOT 元数据与依赖版本线。
-- [ ] 6.2 按项目流程做本地提交并报告本地提交 hash（明确未推送），验证 `git status --short` 干净；归档前复核本 change 的 delta 与主 specs 的一致性。
+- [x] 6.1 运行 `python tools/check_all.py`、`python tools/warsmash.py check` / `verify`、`./gradlew build`、`openspec validate --strict converge-jassparser-coverage`、`check_java_format.py --base origin/main`、`check_commit_messages.py --base origin/main`，验证 16 checks 0 issues、build 成功、增量 ratchet 与提交信息门禁通过；核对 `git diff --stat` 不含 `tools/checks/`、`.github/workflows/`、AOT 元数据与依赖版本线。
+- [x] 6.2 按项目流程做本地提交并报告本地提交 hash（明确未推送），验证 `git status --short` 干净；归档前复核本 change 的 delta 与主 specs 的一致性。
 
 ## Workflow follow-up
 
