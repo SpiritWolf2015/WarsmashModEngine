@@ -74,7 +74,7 @@ jobs:
           java-version: '25'
           distribution: 'graalvm-community'
           github-token: ${{ secrets.GITHUB_TOKEN }}
-      - uses: ilammy/msvc-dev-cmd@v1
+      - uses: step-security/msvc-dev-cmd@v1.13.1
       - name: Build native executable on Windows
         run: ./gradlew nativeCompile
       - uses: actions/upload-artifact@v7
