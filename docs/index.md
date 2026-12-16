@@ -29,6 +29,7 @@ last_updated: 2026-12-04
 ### 理解设计
 
 - [explanation 索引](explanation/README.md) — 架构、虚拟文件系统、渲染、JASS、UI、网络
+- [开局镜头链与单位朝向](explanation/opening-camera-and-unit-facing.md) — 六档真值 → 相机姿态、`CUnit.facing` → 呈现旋转，含移植文档 `[待核]` 项的源码核实结论
 - [帧同步实现](explanation/lockstep-simulation.md) — 回合 barrier、订单调度、可靠 UDP
 - [自研网络栈 vs Netty](explanation/network-vs-netty.md) — 区别、优缺点与选择原因
 - [游戏业务逻辑架构](explanation/game-logic-architecture.md) — Java 内核、JASS VM、地图数据三层分工

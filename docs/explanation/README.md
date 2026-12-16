@@ -10,6 +10,7 @@ last_updated: 2026-12-04
 - [架构总览](architecture.md) — 启动流程、屏幕切换、各层如何粘合
 - [虚拟文件系统](virtual-filesystem.md) — `DataSource` 叠加设计
 - [渲染管线](rendering-pipeline.md) — viewer5 渲染引擎
+- [开局镜头链与单位朝向](opening-camera-and-unit-facing.md) — 六档真值 → 四元数姿态 → 视图 / 投影矩阵、权威 `facing` → 呈现旋转，含移植文档 `[待核]` 项的源码核实结论
 - [游戏逻辑层](simulation.md) — `CSimulation` / `CUnit` / `rendersim`
 - [JASS 运行时](jass-runtime.md) — 解释器与触发器
 - [FDF UI 系统](ui-fdf.md) — 帧定义与渲染
