@@ -118,8 +118,8 @@ jobs:
         with:
           name: warsmash-server-native-linux
           path: |
-            server/build/native/nativeCompile/warsmash-game-server
-            server/build/native/nativeCompile/warsmash-lobby-server
+            server/build/native/nativeGameServerCompile/warsmash-game-server
+            server/build/native/nativeLobbyServerCompile/warsmash-lobby-server
 
   native-macos:
     runs-on: macos-latest
