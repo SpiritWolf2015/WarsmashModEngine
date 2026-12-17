@@ -2,7 +2,7 @@
 """机械校验 GraalVM Native Image AOT 产物的配置一致性。
 
 检查单一权威文本与引用、nativeCompile 接线与 --no-fallback、依赖版本线、
-可达性元数据与资源清单、三平台 CI job 与显式步骤、Git 边界未被削弱、
+可达性元数据与资源清单、两平台 CI job 与显式步骤、Git 边界未被削弱、
 既有 15 项门禁与 JVM 热更规范未被改动，以及新增配置的编码基线；
 并内嵌每个维度的真红/真绿自测。
 """
@@ -42,7 +42,7 @@ AUTHORITY_MARKERS = (
     (CODEBUDDY_REL, "第三类产物与去 JRE 分发", "third artifact statement"),
     (CODEBUDDY_REL, "产物属性（非源码规范变更）", "artifact property statement"),
     (CODEBUDDY_REL, "源码规范与既有 CI 检查冻结", "frozen rules statement"),
-    (CODEBUDDY_REL, "三平台构建", "cross-platform build statement"),
+    (CODEBUDDY_REL, "两平台构建", "cross-platform build statement"),
     (CODEBUDDY_REL, "元数据维护", "metadata maintenance statement"),
     (CODEBUDDY_REL, "验收与回退口径", "acceptance and rollback statement"),
     (CODEBUDDY_REL, GATE_REL, "gate reference"),
@@ -128,7 +128,7 @@ METADATA_MARKERS = (
     ("reachability-metadata.json", "java.nio.ByteBuffer", "LWJGL JNI ByteBuffer bridge methods"),
 )
 
-NATIVE_JOBS = ("native-windows", "native-linux", "native-macos")
+NATIVE_JOBS = ("native-windows", "native-linux")
 SERVER_BUILD_MARKERS = (
     (SERVER_BUILD_REL, "id 'org.graalvm.buildtools.native' version '1.1.20'", "server native plugin wiring"),
     (SERVER_BUILD_REL, "create('gameServer')", "game server binary"),
@@ -262,7 +262,7 @@ def _ci_steps(text):
 
 
 def _ci_errors(ci_text, guard):
-    """三平台 native job、显式步骤与 run 步骤检查（纯函数）。"""
+    """两平台 native job、显式步骤与 run 步骤检查（纯函数）。"""
     if ci_text is None:
         return ["%s: required file is missing" % CI_REL], []
     problems = []
@@ -506,8 +506,8 @@ def _self_test(texts, ci_text, guard, settings, metadata, config_bytes, normaliz
     expect_clean("CI config", ci_problems)
     expect_hit("CI config", _ci_errors((ci_text or "").replace(CI_STEP_NAME, ""), guard)[0],
                "explicit native image config gate step is missing")
-    expect_hit("CI config", _ci_errors((ci_text or "").replace("native-macos:", ""), guard)[0],
-               "native CI job native-macos is missing")
+    expect_hit("CI config", _ci_errors((ci_text or "").replace("native-linux:", ""), guard)[0],
+               "native CI job native-linux is missing")
 
     expect_clean("git boundary", _boundary_errors(guard, settings))
     weakened_settings = json.loads(json.dumps(settings)) if settings else {}

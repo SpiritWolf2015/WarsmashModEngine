@@ -59,7 +59,7 @@ context: |
     "GraalVM Native Image AOT 产物" in CODEBUDDY.md): nativeCompile produces a
     JRE-free executable with --no-fallback; desktop:runtime and desktop:dist remain
     unchanged as rollback artifacts; reachability metadata is versioned under
-    META-INF/native-image/...; each target platform needs its own CI job;
+    META-INF/native-image/...; each supported target platform (Windows, Linux) needs its own CI job;
     tools/checks/check_native_image_config.py is the 16th check discovered by check_all.py.
     Target state of the remove-gdx-svmhelper change (current files still describe
     the old state): after this change the gdx-svmhelper Feature MUST be removed,
@@ -85,7 +85,7 @@ rules:
     - State whether it affects supported War3 asset versions (1.22-1.32.10; no 1.33+ models, no Lua).
   design:
     - For changes touching Java source, confirm the hot-swap compatible Java 25 syntax subset (no records, sealed types, compact source files, module imports) and that H1/H2/H3/H4 stay hard gates.
-    - For changes touching the AOT artifact, confirm --no-fallback, the versioned reachability metadata, the per-platform CI jobs and the frozen JVM hot-swap source rules and existing 15 checks.
+    - For changes touching the AOT artifact, confirm --no-fallback, the versioned reachability metadata, the Windows and Linux CI jobs and the frozen JVM hot-swap source rules and existing 15 checks.
     - For AOT metadata strategy changes, confirm no third-party Feature depends on removed GraalVM internal APIs, that agent + metadataRepository coverage and versioned config are documented, that --no-fallback is treated as a frozen ineffective parameter only, and that gate marker/self-test extensions stay in the 16th gate with 8 dimensions, 16 checks and auto-discovery unchanged.
     - For simulation changes, explain how determinism and the 20 Hz fixed step are preserved.
     - For UI changes, explain which thread performs the state change.

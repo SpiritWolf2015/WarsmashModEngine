@@ -120,21 +120,3 @@ jobs:
           path: |
             server/build/native/nativeGameServerCompile/warsmash-game-server
             server/build/native/nativeLobbyServerCompile/warsmash-lobby-server
-
-  native-macos:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - uses: graalvm/setup-graalvm@v1
-        with:
-          java-version: '25'
-          distribution: 'graalvm-community'
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build native executable on macOS
-        run: ./gradlew nativeCompile
-      - uses: actions/upload-artifact@v7
-        with:
-          name: warsmash-native-macos
-          path: desktop/build/native/nativeCompile/warsmash

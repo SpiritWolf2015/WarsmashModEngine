@@ -105,7 +105,7 @@ ini 的 `[DataSources]` 必须包含仓库根 `resources`，路径一律正斜�
 
 `nativeCompile` 是并存的**第三类产物**：用 GraalVM Native Image 产出不带 JRE、不要求机器装有 JVM 的单可执行文件；`desktop:runtime`（jlink 镜像）与 `desktop:dist`（fat jar）**原样保留**作为回退，不替换、不废弃。单一权威为 `CODEBUDDY.md` 的「GraalVM Native Image AOT 产物」小节，许可复核见 [ADR 0003](../explanation/decisions/0003-graalvm-native-image.md)。
 
-- **平台要求**：Native Image 不支持交叉编译，构建机必须与目标平台一致；Windows 需 VS C++ 工具链，Linux 需 gcc/glibc，macOS 需对应 C 工具链，且 `JAVA_HOME` 指向匹配 JDK 25 的 GraalVM 25.x。CI 因此为每个目标平台各跑一条 native job。
+- **平台要求**：Native Image 不支持交叉编译，构建机必须与目标平台一致；Windows 需 VS C++ 工具链，Linux 需 gcc/glibc，且 `JAVA_HOME` 指向匹配 JDK 25 的 GraalVM 25.x。CI 因此为 Windows / Linux 各跑一条 native job；macOS hosted runner 长期无法获取，暂不提供 CI native job，本地仍可按对应 C 工具链自行构建。
 - **构建参数**：固定 `--no-fallback`（封闭世界无法闭合时构建失败，绝不产出仍依赖 JVM 的 fallback image）、`-O3`、`-H:+AddAllCharsets`；`jars/*.jar` 显式进 native-image classpath，`resources/Icon*.png`、log4j2 配置与按平台 `.*\.(so|dll|dylib)` 纳入资源。`-H:Preserve=all` 只作首版 spike 脚手架。`-O3` 在 GraalVM Community Edition 中与 `-O2` 等价，保留该参数是因为第 16 项门禁 `check_native_image_config.py` 静态校验 `desktop/build.gradle` 含 `'-O3'`，不构成 PGO 平替。
 - **元数据**：反射 / JNI / 资源 / ServiceLoader / 动态代理目标版本化登记在 `META-INF/native-image/...` 的 `reachability-metadata.json` 与资源清单；依赖线为 helper-free（不含 `gdx-svmhelper`），由 `graalvmNative.agent` 的 tracing agent 覆盖菜单 / 加载地图 / 联机 / 存档路径，与 `metadataRepository` 1.0.24 一起经 `config-merge-dir` 合并后逐项收缩 `-H:Preserve`。新增字段 / 类型可能需同步元数据，由 `check_native_image_config.py` 校验。
 - **运行时边界**：`WarsmashConstants` 等从 ini 赋值的类声明 `--initialize-at-run-time`；LWJGL 原生库随可执行文件分发并在应用启动前设 `org.lwjgl.librarypath`。

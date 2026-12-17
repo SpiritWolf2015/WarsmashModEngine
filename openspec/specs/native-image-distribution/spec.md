@@ -60,10 +60,10 @@ The native artifact SHALL ship its LWJGL/OpenGL/OpenAL shared libraries alongsid
 
 ### Requirement: Cross-platform native CI
 
-CI SHALL build the native executable on each target platform with a host matching the target, since cross-compilation is unsupported, and SHALL run the same configuration check entry point on the conventions job and through automatic discovery on the Windows verification job.
+CI SHALL build the native executable on each supported target platform (Windows and Linux) with a host matching the target, since cross-compilation is unsupported, and SHALL run the same configuration check entry point on the conventions job and through automatic discovery on the Windows verification job. The macOS hosted runner SHALL NOT be used for CI native builds.
 
 #### Scenario: Per-platform release build
-- **WHEN** a release is prepared for Windows, Linux and macOS
+- **WHEN** a release is prepared for Windows or Linux
 - **THEN** a separate native build runs on each matching runner with its own C toolchain
 
 #### Scenario: Explicit configuration step

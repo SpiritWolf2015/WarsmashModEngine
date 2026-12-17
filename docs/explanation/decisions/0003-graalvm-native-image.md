@@ -29,7 +29,7 @@ GraalVM for JDK 25 与 JDK 25 同步 GA，Native Build Tools 1.1.x 兼容 Gradle
 ## 后果
 
 - 正面：得到无需 JRE 的单可执行文件分发能力；jlink 与 fat jar 保留，回退路径明确；H1 一文件一主体与 H1/H2/H3/H4 恰好降低 AOT 静态分析的不确定性，无需改源码规范即可获益。
-- 负面：反射、JNI、资源与 ServiceLoader 元数据需持续维护，新增字段 / 类型可能要同步；三平台各自构建带来 CI 成本；native 产物上热更、Arthas、attach 诊断与 javaagent APM 不可用，只能重新发版；无 JIT 的峰值吞吐下降可能吃掉 50 ms 帧预算；静态链接运行时的许可边界带来法务复核义务。
+- 负面：反射、JNI、资源与 ServiceLoader 元数据需持续维护，新增字段 / 类型可能要同步；两平台各自构建带来 CI 成本，macOS 因 hosted runner 长期无法获取暂不纳入 CI；native 产物上热更、Arthas、attach 诊断与 javaagent APM 不可用，只能重新发版；无 JIT 的峰值吞吐下降可能吃掉 50 ms 帧预算；静态链接运行时的许可边界带来法务复核义务。
 - 上述能力缺失仅为**产物属性**，不改写 `java-hotswap-shape` 主规格 Purpose、ADR 0002 修订段、`CODEBUDDY.md` 既有小节与既有 15 项门禁 / CI 检查步骤。
 
 ## 备选方案
