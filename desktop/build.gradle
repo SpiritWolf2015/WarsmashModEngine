@@ -148,3 +148,15 @@ task copyNativeLibraries(type: Copy) {
 tasks.named('nativeCompile') {
     finalizedBy copyNativeLibraries
 }
+
+// 桌面无设备音频断言回归测试：沿用仓库版本化 JUnit 5 稳定线
+sourceSets.test.java.srcDirs = ["test/"]
+
+dependencies {
+    testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+test {
+    useJUnitPlatform()
+}

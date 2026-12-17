@@ -64,7 +64,7 @@ PLAY_BASE_WIDTH = 1920
 PLAY_BASE_HEIGHT = 1080
 PLAY_INPUT_MARKERS = ("Selecting a unit", "CBehaviorMove - init path")
 # 覆盖率 ratchet：下限为零覆盖补测后实测总行 5.81% 约九折的保守棘轮，只阻止倒退
-COVERAGE_MODULES = ("core", "shared", "server", "jassparser", "fdfparser")
+COVERAGE_MODULES = ("core", "shared", "server", "jassparser", "fdfparser", "desktop")
 COVERAGE_MIN = 0.052
 COVERAGE_REPORT_REL = "build/reports/jacoco/test/jacocoTestReport.xml"
 # 变更行门禁：下限与 Sonar way 新代码 / Google Level 4 changelist 对齐，小改动豁免类比 Sonar fudge factor
@@ -883,7 +883,7 @@ def cmd_test(args):
             return 2
         return gradle_action(args, ["core:test", "--tests", QUADTREE_TEST])
     return gradle_action(args, [":shared:test", ":server:test", ":core:test", ":jassparser:test",
-                               ":fdfparser:test"])
+                               ":fdfparser:test", ":desktop:test"])
 
 
 def cmd_check(args):
