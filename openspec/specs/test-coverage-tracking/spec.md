@@ -14,9 +14,14 @@ The normal build and check tasks SHALL produce a machine-readable XML coverage r
 - **WHEN** the standard build command runs on a clean checkout
 - **THEN** each module with tests has an XML report with non-zero covered lines and branch counters, and the build succeeds
 
+#### Scenario: Desktop module reports are produced
+
+- **WHEN** the desktop module has test sources and the build runs
+- **THEN** its XML report has non-zero covered lines and branch counters and is produced alongside the other five modules' reports
+
 #### Scenario: Module without tests is tolerated
 
-- **WHEN** the desktop module has no test sources and therefore no execution data
+- **WHEN** a Java module has no test sources and therefore no execution data
 - **THEN** report generation for that module is skipped, no error is raised, and the other modules' reports remain available
 
 ### Requirement: A ratchet-style gate blocks coverage regressions
@@ -79,3 +84,17 @@ The unified dev/ops script SHALL offer a diagnostic view of coverage that exclud
 
 - **WHEN** the handwritten-source view is produced
 - **THEN** the existing full-denominator summary, the aggregate minimum check and the verification chain result are unchanged and no threshold constant is rewritten
+
+### Requirement: Desktop coverage is included in the coverage command
+
+The coverage command SHALL include the desktop module in the per-module and aggregate summaries and in the handwritten-source diagnostic view, using the same report layout as the other modules.
+
+#### Scenario: Desktop appears in both denominator views
+
+- **WHEN** the coverage command runs with and without the handwritten-source diagnostic view
+- **THEN** both print an English desktop line/branch covered/total pair, and the aggregate counts are recomputed over all six modules
+
+#### Scenario: Denominator growth is not reported as a quality change
+
+- **WHEN** the aggregate percentage changes because the desktop denominator was added
+- **THEN** the command reports the measured covered/total counts, the versioned minimum is not rewritten, and the change is not presented as evidence of coverage growth
