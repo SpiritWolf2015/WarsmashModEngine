@@ -1,0 +1,28 @@
+# Proposal
+
+## Why
+
+`cover-core-remaining-value-and-archive-logic` 已归档，`core` 行覆盖 12.66%（10438/82441）、分支 9.12%（3120/34222）；六模块含生成源码总行 19.67%（23317/118563）、总分支 14.19%，手写源码总行 18.59%（17882/96187）、总分支 13.72%。按 VM 上各模块 JaCoCo XML 复核剩余洼地：`desktop` 的 3642 未覆盖行集中在需音频设备、窗口、显示上下文或真实文件/GUI 的包，FLAC 编解码三包仅剩 314 行 / 331 分支且高阶编码器需真实文件或显著拉长单测耗时；`shared` 15773 未覆盖行中绝大多数是 protoc 生成的 `proto` / `proto/lobby` 包（手写口径 82.31%）；`server` 165 行、`fdfparser` 269 行分别需 `users.db` 文件副作用、真实端口与 ANTLR 生成源码；`jassparser` 剩余约 590 手写未覆盖行在上批已深挖。
+
+`core` 内部仍是唯一有集中平台无关、低装配成本洼地的模块：排除 `parsers/jass`（10176 行）、`viewer5/handlers/w3x/ui`（6763 行）、`simulation`（6451 行）等按 `module-coverage-convergence` 主规格记为「高成本模块留待后续批次」的包后，`com/etheller/warsmash/viewer5/handlers/w3x/simulation/abilitybuilder/parser`、`com/etheller/warsmash/parsers/w3x/objectdata`、`com/hiveworkshop/blizzard/casc/{trash,storage,vfs}`、`mpq` / `mpq/compression`、`com/etheller/warsmash/units`、`com/etheller/warsmash/datasources` 等仍有约 2912 行 / 1812 个分支未覆盖，全部无 `com.badlogic` / `org.lwjgl` / `java.awt` / `javax.swing` 导入、无 `Gdx` / `CSimulation` 引用，且 `core/test/` 已建立 `AbilityBuilderParserContractTest` 与具名回调记录器、`Warcraft3MapObjectDataContractTest` / `Warcraft3MapRuntimeObjectDataTest`、`StorageContainerAndBankStreamTest` / `TVFSDecoderTest` / `PathNodeContractTest`、`CompressionContractTest`、`StandardObjectDataInMemoryTest` 与 `MemoryDataSource` 等内存装配基建。本批主选与前三批不同的组合：`abilitybuilder/parser` 的配置值对象（274 行、仅 4 个分支，纯顺序字段与构造）、`parsers/w3x/objectdata` 的对象数据容器（241 行 / 146 分支）、`units` 根包的 `StandardObjectData` 剩余 `getStandard*` 与 `WarcraftObject` 字段分支（约 258 行）、`mpq/compression` 的 `Compression` 解压分派（124 行 / 81 分支），辅以 CASC `trash` / `storage` / `vfs` 的内存可断言部分；主导洼地 `VirtualFileSystem`（173 行 / 101 分支）、`LocalDataFiles`（166 行 / 58 分支）、`Storage`（134 行 / 64 分支）需真实文件路径或内存 `Storage` 桩与合法 TVFS 二进制根内容，装配成本显著更高，按既有「无真实文件、无设备」口径不作为本批主选。这些类都可用固定内存字节数组、内存文本流与具名记录器逐项断言，是本轮可观察结果最明确、边际收益最高的下一批。
+
+## What Changes
+
+- 在 `core/test/` 新增断言型回归单测，覆盖 `AbilityBuilderConfiguration` / `AbilityBuilderParser` / `AbilityBuilderSpecialConfigFields` 等配置值对象的字段往返、默认值与分派，`Warcraft3MapObjectData` / `Warcraft3MapRuntimeObjectData` 的内存流容器与失败原因，`StandardObjectData` 剩余 `getStandard*` 变体、`WarcraftObject` / `DataTable` / `HashedGameObject` 剩余字段分支，`Compression` 的解压掩码分派与失败原因，以及 CASC `trash` / `storage` / `vfs` 可内存装配的值对象与路径分派；全部用内存字节数组、内存文本流与固定输入，不启动窗口、OpenGL 上下文、音频设备、真实端口或 `CSimulation` 对局，不加载正版 War3 资产与真实文件。
+- 复用 `core/build.gradle` 既有 JUnit 5 接线与 `core/test/` 内存装配基建，新增具名装配辅助类独立文件；不改生产 Java、不改 `tools/warsmash.py` 的模块清单与阈值常量、不改 `coverageMinimums`、CI 步骤与 16 项门禁。
+- 在 Debian 13 VM 实测 `./gradlew core:test`、`./gradlew build`、`python tools/check_all.py`、`python tools/warsmash.py coverage` 与 `coverage --exclude-generated`，记录六模块逐模块与两套分母的 covered/total 实测；只报实测值与相对结论，阈值抬升仍须人拍板，同步 `docs/development/build-and-test.md` 的测试现状与覆盖率小节。
+
+## Capabilities
+
+### New Capabilities
+
+- `core-config-objectdata-regression-tests`：用内存字节流与文本流验证 core 剩余 abilitybuilder 配置、对象数据容器、标准对象数据变体、MPQ 解压与 CASC 值对象分支的可观察结果和失败原因。
+
+### Modified Capabilities
+
+无。不改 `module-coverage-convergence`、`test-coverage-tracking` 与既有 `core-*-regression-tests` 的既有需求，六模块汇总口径、按模块下限与变更行门禁分母均不变。
+
+## Impact
+
+- 改动限于 `core/test/`、中文测试文档与本变更制品；预期不改生产 Java、构建接线、依赖版本线、门禁脚本、CI 步骤、AOT 元数据与版本化覆盖率阈值。
+- 不改变 20 Hz 锁步、随机数来源或渲染线程状态归属；不改变 War3 资产支持范围（1.22–1.32.10，不增加 1.33+ 模型或 Lua 支持）。新增测试源码同样纳入 H1/H2/H3/H4、2000/200 有效行、中文注释与增量格式 ratchet。
