@@ -1,1 +1,9 @@
+// 插件 marker 优先走 Maven Central 公共镜像，避免 CI 并发 job 触发 repo.maven.apache.org 429
+pluginManagement {
+    repositories {
+        maven { url = "https://maven-central.storage-download.googleapis.com/maven2/" }
+        gradlePluginPortal()
+    }
+}
+
 include 'desktop', 'core', 'server', 'shared', 'fdfparser', 'jassparser'

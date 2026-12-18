@@ -74,6 +74,8 @@ jobs:
           java-version: '25'
           distribution: 'graalvm-community'
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          # 缓存 Gradle wrapper 与依赖，避免并发 native job 冷解析触发 Maven Central 429
+          cache: gradle
       - uses: step-security/msvc-dev-cmd@v1.13.1
       - name: Build native executable on Windows
         run: ./gradlew nativeCompile
@@ -93,6 +95,7 @@ jobs:
           java-version: '25'
           distribution: 'graalvm-community'
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          cache: gradle
       - name: Build native executable on Linux
         run: ./gradlew nativeCompile
       - uses: actions/upload-artifact@v7
@@ -112,6 +115,7 @@ jobs:
           java-version: '25'
           distribution: 'graalvm-community'
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          cache: gradle
       - name: Build server native executables on Linux
         run: ./gradlew :server:nativeGameServerCompile :server:nativeLobbyServerCompile
       - uses: actions/upload-artifact@v7

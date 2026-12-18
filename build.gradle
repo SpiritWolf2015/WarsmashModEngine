@@ -4,8 +4,10 @@ buildscript {
                 flatDir {
                         dirs "$rootProject.projectDir/jars"
                 }
-        mavenCentral()
+        // Google 公共镜像与 Maven Central 内容一致，避免 CI 并发 job 触发 repo.maven.apache.org 429
+        maven { url = "https://maven-central.storage-download.googleapis.com/maven2/" }
         gradlePluginPortal()
+        mavenCentral()
         maven { url = "https://oss.sonatype.org/content/repositories/snapshots/" }
         google()
     }
@@ -37,6 +39,8 @@ allprojects {
 
     repositories {
         mavenLocal()
+        // 与 buildscript 同口径优先走 Maven Central 公共镜像，减少 CI 冷解析对单一主机的限流压力
+        maven { url = "https://maven-central.storage-download.googleapis.com/maven2/" }
         mavenCentral()
         google()
         gradlePluginPortal()
