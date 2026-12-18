@@ -71,7 +71,8 @@ jobs:
           fetch-depth: 0
       - uses: graalvm/setup-graalvm@v1
         with:
-          java-version: '25'
+          # 与根 build.gradle 的 graalVmVersion 对齐，固定到 GraalVM CE 25.6.5.1（graal-25.6.5.1）
+          version: '25.6.5.1'
           distribution: 'graalvm-community'
           github-token: ${{ secrets.GITHUB_TOKEN }}
           # 缓存 Gradle wrapper 与依赖，避免并发 native job 冷解析触发 Maven Central 429
@@ -92,7 +93,8 @@ jobs:
           fetch-depth: 0
       - uses: graalvm/setup-graalvm@v1
         with:
-          java-version: '25'
+          # 与根 build.gradle 的 graalVmVersion 对齐，固定到 GraalVM CE 25.6.5.1（graal-25.6.5.1）
+          version: '25.6.5.1'
           distribution: 'graalvm-community'
           github-token: ${{ secrets.GITHUB_TOKEN }}
           cache: gradle
@@ -112,7 +114,8 @@ jobs:
           fetch-depth: 0
       - uses: graalvm/setup-graalvm@v1
         with:
-          java-version: '25'
+          # 与根 build.gradle 的 graalVmVersion 对齐，固定到 GraalVM CE 25.6.5.1（graal-25.6.5.1）
+          version: '25.6.5.1'
           distribution: 'graalvm-community'
           github-token: ${{ secrets.GITHUB_TOKEN }}
           cache: gradle

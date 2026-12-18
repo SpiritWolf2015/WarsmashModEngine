@@ -132,7 +132,7 @@ graalvmNative {
                 '-H:IncludeResources=resources/Icon.*\\.png',
                 '-H:IncludeResources=log4j2.*\\.xml',
                 '-H:IncludeResources=.*\\.(so|dll|dylib)',
-                '--initialize-at-run-time=com.etheller.warsmash.util.WarsmashConstants,com.etheller.warsmash.datasources.CascDataSource,com.etheller.warsmash.datasources.MpqDataSource'
+                '--initialize-at-run-time=com.etheller.warsmash.util.WarsmashConstants,com.etheller.warsmash.datasources.CascDataSource,com.etheller.warsmash.datasources.MpqDataSource,org.apache.logging.log4j.core.appender.ConsoleAppender$Target'
             )
         }
     }
