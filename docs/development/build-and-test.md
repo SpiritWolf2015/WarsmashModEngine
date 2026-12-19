@@ -304,6 +304,23 @@ python tools/warsmash.py play --mode native --ini <ini 路径> \
 - 根目录 `jars/`（BLP 图像插件、Gson、DDS ImageIO 插件 `dds-1.0.0.jar` 等本地依赖）
 - 网络可访问 Maven 仓库（首次构建需下载依赖）
 - 仅 `nativeCompile` 另需：匹配 JDK 25 的 GraalVM 25.x 与本机 C 工具链（见上文「GraalVM Native Image AOT 产物」）
+- 图形会话：X11（Xorg 或 XWayland 提供的 X11 display）；纯 Wayland 会话不支持，详见下文「Linux 图形会话（X11 / Wayland）」
+
+## Linux 图形会话（X11 / Wayland）
+
+**结论**：Linux 侧只支持 X11（Xorg 会话，或 Wayland 会话里由 XWayland 提供的 X11 display）；没有原生 Wayland 支持，纯 Wayland 会话（无 XWayland、无 `DISPLAY`）无法创建窗口。
+
+三层依据：
+
+- **显示后端**：根 `build.gradle:116` 为 `desktop` 引入 `com.badlogicgames.gdx:gdx-backend-lwjgl:1.12.1`，根 `build.gradle:53-54` 明确它仍走 `org.lwjgl.lwjgl:lwjgl:2.9.3`（LWJGL 2）；LWJGL 2 的 Linux 窗口层是 Xlib/X11（GLX 上下文），没有 GLFW / Wayland 后端，渲染所需的 OpenGL 3.3 上下文也由该后端创建。
+- **AWT**：版本化元数据登记 `sun.awt.X11.XToolkit` / `sun.awt.X11.XErrorHandlerUtil`，native 产物带 `libawt_xawt.so`，`native-run-lib/libjawt.so` stub 补的也是 X11 libjawt 的 `SUNWprivate_1.1` 版本符号；JDK 25 的 AWT 在这里走 XAWT（X11）。
+- **运维脚本**：`tools/warsmash.py` 的 `native_environment()` 把 `DISPLAY` 默认设为 `:0`，`detect_xauthority()` 从 `/proc` 里 Xorg 的 `-auth` 参数探测 `XAUTHORITY`，`--display` 的说明是 "X11 display on Linux"；`play` 的截图与输入注入用 scrot / xdotool，均为 X11 工具。
+
+**XWayland 口径**：带 XWayland 的 Wayland 会话里应用仍以 X11 客户端运行，理论路径存在：`DISPLAY` / `XAUTHORITY` 需由 compositor 正确给出（必要时用 `--display` 显式指定），`detect_xauthority()` 依赖 `-auth` 参数；scrot / xdotool 只能作用于 XWayland 窗口，对原生 Wayland 窗口无效。仓库没有 Wayland / XWayland 会话的实测记录与门禁，只如实记录失败形态与兼容路径，不声称支持。
+
+**验收环境**：现有 Debian 13 XFCE VM 是 Xorg `:0`（SVGA3D，OpenGL 4.1 core），双路径冒烟与 `play` 均在该 X11 会话上完成。若要检查 Wayland 会话下的行为，可自备带 Wayland 会话的 VM（例如 2026-12-18 发布的 Linux Mint 27 "Adrien" Cinnamon 6.8，Wayland 已非实验性但 X11 仍是默认会话，需在登录界面手动切换）：先在该 VM 的 X11 会话跑通工具链、资产 ini 与 `run-native` 基线，再分别切到「Wayland + XWayland」与「纯 Wayland」记录 `DISPLAY` / `XAUTHORITY`、窗口创建与 `play` 断言的结果，不虚构通过结论。VirtualBox 的 3D 加速能否满足 OpenGL 3.3 需实测。
+
+**若要原生 Wayland**：需要换到 `gdx-backend-lwjgl3`（GLFW 系，GLFW 3.4+ 才支持 Wayland/X11 运行时平台选择）、处理 AWT/Java2D 的 X11 依赖，并把 `warsmash.py` 的 `DISPLAY` / `XAUTHORITY` / scrot / xdotool 换成 Wayland 等价物；这会连带改动 native 元数据、渲染线程状态所有权与 `CODEBUDDY.md` 的冻结口径，属于新产物线，当前仓库没有对应 change 或规格。平台矩阵见 [确定性与跨平台一致性](../explanation/determinism-and-platforms.md)，脚本用法见 [使用一站式运维脚本](../how-to/use-ops-script.md)。
 
 ## 生成代码
 
