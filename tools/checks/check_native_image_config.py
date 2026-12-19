@@ -126,6 +126,9 @@ METADATA_MARKERS = (
     ("reachability-metadata.json", "java.awt.image.Raster", "AWT Raster JNI fields"),
     ("reachability-metadata.json", "sampleModelTranslateX", "AWT Raster JNI field set"),
     ("reachability-metadata.json", "java.nio.ByteBuffer", "LWJGL JNI ByteBuffer bridge methods"),
+    ("reachability-metadata.json", "java.awt.GraphicsEnvironment", "Linux AWT GraphicsEnvironment JNI entry"),
+    ("reachability-metadata.json", "sun.awt.X11.XToolkit", "Linux X11 toolkit JNI entry"),
+    ("reachability-metadata.json", "sun/java2d/cmm/profiles", "Java2D color profile resources"),
 )
 
 NATIVE_JOBS = ("native-windows", "native-linux")
@@ -485,6 +488,11 @@ def _self_test(texts, ci_text, guard, settings, metadata, config_bytes, normaliz
     if key in weakened:
         weakened[key] = weakened[key].replace("java.nio.ByteBuffer", "")
     expect_hit("metadata manifests", _metadata_errors(weakened), "LWJGL JNI ByteBuffer bridge methods")
+    weakened = dict(metadata)
+    if key in weakened:
+        weakened[key] = weakened[key].replace("java.awt.GraphicsEnvironment", "")
+    expect_hit("metadata manifests", _metadata_errors(weakened),
+               "Linux AWT GraphicsEnvironment JNI entry")
 
     expect_clean("server native wiring", _server_errors(texts, ci_text, metadata))
     weakened = dict(texts)
