@@ -1,6 +1,6 @@
 ---
 title: 快速开始
-last_updated: 2026-12-08
+last_updated: 2026-12-19
 status: complete
 ---
 
@@ -10,12 +10,20 @@ status: complete
 
 ## 1. 前置条件
 
-- **JDK 17**（推荐 Eclipse Temurin JDK 17）。部分 Linux 发行版的 OpenJDK 17 被报告会导致崩溃。
+- **JDK 25**（推荐 Eclipse Temurin JDK 25），`JAVA_HOME` 必须指向它。
 - Git
-- Gradle 7.3.3 wrapper（仓库自带，无需单独安装）
+- Gradle 9.3.0 wrapper（仓库自带，无需单独安装）
+- Python 3（仅用标准库，供 `tools/warsmash.py` 一站式运维脚本使用）
 - 正版《魔兽争霸 III》资产
 
-项目以 JDK 25 编译运行，源码限于可热更 Java 25 语法子集（单一权威见 `CODEBUDDY.md` 的「Java 源码与架构原则」小节）。
+项目以 JDK 25 编译运行，源码限于**可热更 Java 25 语法子集**（单一权威见 `CODEBUDDY.md` 的「Java 源码与架构原则」小节，工具链口径见 [构建与测试](../development/build-and-test.md)）。
+
+克隆后可先核对环境：
+
+```bash
+./gradlew --version                 # 应显示 Gradle 9.3.0 与 Launcher JVM 25
+python tools/warsmash.py doctor     # 只读自检：JDK、wrapper、jars/、资产 ini
+```
 
 ## 2. 获取源码
 
@@ -69,16 +77,17 @@ GameVersion=1
 gradlew.bat desktop:runGame        # Windows
 ```
 
-默认全屏。窗口模式：
+默认全屏。窗口模式、自动加载地图与指定 ini 通过 `-Pargs` 传入：
 
 ```bash
-./gradlew desktop:runGame -Pargs="-window"
+./gradlew desktop:runGame -Pargs="-window -loadfile WorldEditTestMap.w3x -ini my.ini"
 ```
 
-也可以统一走一站式运维脚本，无需区分操作系统（完整用法见 [使用一站式运维脚本](../how-to/use-ops-script.md)）：
+参数全集见 [CLI 参数](../reference/cli-arguments.md)。也可以统一走一站式运维脚本，无需区分操作系统（完整用法见 [使用一站式运维脚本](../how-to/use-ops-script.md)）：
 
 ```bash
 python tools/warsmash.py run --window
+python tools/warsmash.py run --window --nolog --loadfile WorldEditTestMap.w3x --ini my.ini
 ```
 
 ## 5. 验证与下一步
@@ -92,6 +101,8 @@ python tools/warsmash.py run --window
 ## 常见问题
 
 **编译失败，提示找不到 jar** — 检查根目录的 `jars/` 是否存在。
+
+**编译报 Gradle / Java 版本相关错误** — 确认 `JAVA_HOME` 指向 JDK 25，并始终使用仓库自带的 `gradlew` / `gradlew.bat`（Gradle 9.3.0），不要换成系统全局 Gradle 或旧版 wrapper。
 
 **启动即崩溃，日志中有 OpenGL 错误** — 渲染需要 OpenGL 3.3 与实例化绘制、动态阴影、线框扩展，绑定代码在 `DesktopLauncher.loadExtensions()`。
 
