@@ -1,6 +1,6 @@
 ---
 title: 使用一站式运维脚本
-last_updated: 2026-12-15
+last_updated: 2026-12-19
 status: complete
 ---
 
@@ -51,9 +51,26 @@ python tools/warsmash.py run --window
 python tools/warsmash.py run --window --nolog --loadfile WorldEditTestMap.w3x --ini my.ini
 ```
 
-`--window`、`--nolog`、`--loadfile`、`--ini` 会被拼成单个 `-Pargs=` 属性传给 Gradle，再由 `desktop/build.gradle` 还原为 `DesktopLauncher` 参数；参数全集见 [CLI 参数](../reference/cli-arguments.md)。`--ini` 的值应是 `core/assets` 下不含空格的相对路径，路径统一用正斜杠。`viewer` 接受同样的选项。
+`--window`、`--nolog`、`--loadfile`、`--ini` 会被拼成单个 `-Pargs=` 属性传给 Gradle，再由 `desktop/build.gradle` 还原为 `DesktopLauncher` 参数；参数全集见 [CLI 参数](../reference/cli-arguments.md)。`run` / `viewer` 的 `--ini` 可以是 `core/assets` 下不含空格的相对文件名，也可以是**绝对路径**（统一正斜杠、不含空格与 shell 元字符）；`run-native` / `play` 的 `--ini` 相对 `core/assets` 或绝对路径，因其工作目录是 native 产物目录，**推荐绝对路径**且 ini 内 `[DataSources]` 也写绝对路径。`viewer` 接受同样的选项。
 
 游戏是前台进程，按 `Ctrl+C` 结束；`debug` 会开启 JDWP 5005 端口。
+
+## Linux 图形环境与绝对路径 ini
+
+Debian 13 VM 用 GraalVM CE 作 JVM 时，其 `libjawt.so` 不带 `SUNWprivate_1.1` 版本符号，HotSpot 路径（`run` / `desktop:runGame`）直接启动会报 `UnsatisfiedLinkError ... version SUNWprivate_1.1 not found`，连带 `NoClassDefFoundError: org.lwjgl.Sys`。仓库的 `native-run-lib/libjawt.so` 是带该版本符号的 stub，把它放进 `LD_LIBRARY_PATH` 可越过该阻断、启动引擎：
+
+```bash
+cd /srv/WarsmashModEngine
+LD_LIBRARY_PATH=/srv/WarsmashModEngine/native-run-lib:$LD_LIBRARY_PATH \
+  python3 tools/warsmash.py run --window --nolog --ini /srv/WarsmashModEngine/warsmash-linux.ini
+```
+
+要点：
+
+- Debian 13 只有 `python3`，没有 `python` 别名。
+- VM 的 Linux ini 在**仓库根**（`warsmash-linux.ini`），不在 `core/assets`；`run` 的 `-ini` 相对工作目录 `core/assets` 解析，所以这里必须传绝对路径，否则 `DesktopLauncher` 报 `FileNotFoundException: warsmash-linux.ini`。可用 `doctor --ini <路径>` 做只读自检。
+- `run-native` / `play` 由脚本的 `native_environment()` 自动把 `native-run-lib` 加入 `LD_LIBRARY_PATH` 并补齐 `DISPLAY` / `XAUTHORITY`，无需手动设置；完整可玩验证用 `play --mode native`（见 [构建与测试](../development/build-and-test.md)）。
+- Linux 下 native 二进制的版本化元数据必须包含 `java.awt.GraphicsEnvironment`、`sun.awt.X11.*` 等 `jniAccessible` 登记，否则会报 `NoClassDefFoundError: java/awt/GraphicsEnvironment`；补齐登记后需重新 `native` 构建，细节见 [构建与测试](../development/build-and-test.md)。
 
 ## 运行 Native Image 二进制
 

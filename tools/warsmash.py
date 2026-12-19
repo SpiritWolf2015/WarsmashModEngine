@@ -40,7 +40,8 @@ DEFAULT_INI = "warsmash.ini"
 QUADTREE_TEST = "com.etheller.warsmash.util.QuadtreeTest"
 OPENSPEC_HINT = "npm install -g @fission-ai/openspec@2.3.0"
 JDK_HINT = "set JAVA_HOME to a JDK 25 installation"
-ASSET_HINT = "prepare licensed War3 assets and pass --ini <path> (use forward slashes)"
+ASSET_HINT = ("prepare licensed War3 assets and pass --ini <path> "
+              "(absolute path or name under core/assets, forward slashes)")
 TOKEN_HINT = "use simple tokens without spaces, quotes or shell metacharacters"
 
 # 启动参数拼成单个 -Pargs= 元素，禁止会被 Windows 批处理二次解析的字符。
@@ -1221,16 +1222,19 @@ def build_parser():
     sub = parser.add_subparsers(dest="command")
 
     make_parser(sub, common, "build", cmd_build, "build the whole project")
-    child = make_parser(sub, common, "run", cmd_run, "launch the game")
+    child = make_parser(sub, common, "run", cmd_run,
+                        "launch the game (Linux GraalVM CE needs native-run-lib on LD_LIBRARY_PATH)")
     child.add_argument("--window", action="store_true", help="start in windowed mode")
     child.add_argument("--nolog", action="store_true", help="keep stdout on the console")
     child.add_argument("--loadfile", default=None, help="map or toc file to load at startup")
-    child.add_argument("--ini", default=None, help="ini file under core/assets")
+    child.add_argument("--ini", default=None,
+                       help="ini file under core/assets or absolute path (forward slashes, no spaces)")
     child = make_parser(sub, common, "run-native", cmd_run_native, "run the native executable")
     child.add_argument("--window", action="store_true", help="start in windowed mode")
     child.add_argument("--nolog", action="store_true", help="keep stdout on the console")
     child.add_argument("--loadfile", default=None, help="map or toc file to load at startup")
-    child.add_argument("--ini", default=None, help="ini path, relative to core/assets or absolute")
+    child.add_argument("--ini", default=None,
+                       help="ini path, relative to core/assets or absolute (absolute recommended)")
     child.add_argument("--display", default=None, help="X11 display on Linux")
     child.add_argument("--arg", action="append", default=None,
                        help="extra native argument, repeatable")
@@ -1241,7 +1245,8 @@ def build_parser():
     child.add_argument("--window", action="store_true", help="start in windowed mode")
     child.add_argument("--nolog", action="store_true", help="keep stdout on the console")
     child.add_argument("--loadfile", default=None, help="map or toc file to load at startup")
-    child.add_argument("--ini", default=None, help="ini path, relative to core/assets or absolute")
+    child.add_argument("--ini", default=None,
+                       help="ini path, relative to core/assets or absolute (absolute recommended)")
     child.add_argument("--display", default=None, help="X11 display on Linux")
     child.add_argument("--arg", action="append", default=None,
                        help="extra launch token, repeatable")
@@ -1254,7 +1259,8 @@ def build_parser():
     child.add_argument("--window", action="store_true", help="start in windowed mode")
     child.add_argument("--nolog", action="store_true", help="keep stdout on the console")
     child.add_argument("--loadfile", default=None, help="file to load at startup")
-    child.add_argument("--ini", default=None, help="ini file under core/assets")
+    child.add_argument("--ini", default=None,
+                       help="ini file under core/assets or absolute path (forward slashes, no spaces)")
     make_parser(sub, common, "debug", cmd_debug, "launch the game with a debugger")
     child = make_parser(sub, common, "server", cmd_server, "run WarsmashServer")
     child.add_argument("--arg", action="append", default=None,
@@ -1285,10 +1291,12 @@ def build_parser():
                        help="cleanup scope, defaults to build")
     child = make_parser(sub, common, "doctor", cmd_doctor, "report the local environment")
     child.add_argument("--verbose", action="store_true", help="also report release artifacts")
-    child.add_argument("--ini", default=None, help="ini file name under core/assets")
+    child.add_argument("--ini", default=None,
+                       help="ini file name under core/assets or absolute path")
     child = make_parser(sub, common, "env", cmd_doctor, "alias of doctor")
     child.add_argument("--verbose", action="store_true", help="also report release artifacts")
-    child.add_argument("--ini", default=None, help="ini file name under core/assets")
+    child.add_argument("--ini", default=None,
+                       help="ini file name under core/assets or absolute path")
     make_parser(sub, common, "status", cmd_status, "show local git status and recent commits")
     make_parser(sub, common, "gradle-version", cmd_gradle_version, "print the Gradle version")
     make_parser(sub, common, "version", cmd_version, "print the script version")

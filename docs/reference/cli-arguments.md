@@ -1,6 +1,6 @@
 ---
 title: CLI 参数
-last_updated: 2026-12-12
+last_updated: 2026-12-19
 status: complete
 ---
 
@@ -37,9 +37,9 @@ gradlew.bat desktop:runGame -Pargs="%*"
 python tools/warsmash.py run --window --nolog --loadfile WorldEditTestMap.w3x --ini my.ini
 ```
 
-脚本把 `-window -nolog -loadfile WorldEditTestMap.w3x -ini my.ini` 拼成**单个** `-Pargs=` 元素（Windows 下以列表形式传给 `gradlew.bat`，不经过 shell 解释），再由 `desktop/build.gradle` 的 `split()` 还原为 Java 参数；因此参数值不支持空格与 shell 元字符，路径统一用正斜杠。可用 `--dry-run` 只打印拼装结果。
+脚本把 `-window -nolog -loadfile WorldEditTestMap.w3x -ini my.ini` 拼成**单个** `-Pargs=` 元素（Windows 下以列表形式传给 `gradlew.bat`，不经过 shell 解释），再由 `desktop/build.gradle` 的 `split()` 还原为 Java 参数；因此参数值不支持空格与 shell 元字符，路径统一用正斜杠。可用 `--dry-run` 只打印拼装结果。`run` / `viewer` 的 `--ini` 既可以是 `core/assets` 下的相对文件名，也可以是绝对路径；Debian 13 VM 的 Linux ini 常放在仓库根，此时**必须传绝对路径**，否则 `DesktopLauncher` 相对工作目录 `core/assets` 会报 `FileNotFoundException`。
 
-`run-native` 直接启动 native 单可执行文件，参数以列表形式传给进程本身，不经 Gradle 属性拼装，因此不受上述 token 限制；`--ini` 相对 `core/assets` 解析或传绝对路径，完整用法见 [运行 Native Image 二进制](../how-to/use-ops-script.md#运行-native-image-二进制)。
+`run-native` 直接启动 native 单可执行文件，参数以列表形式传给进程本身，不经 Gradle 属性拼装，因此不受上述 token 限制；`--ini` 相对 `core/assets` 解析或传绝对路径，绝对路径可避免以产物目录为工作目录时的相对路径歧义，ini 内 `[DataSources]` 也应写绝对路径。完整用法见 [运行 Native Image 二进制](../how-to/use-ops-script.md#运行-native-image-二进制) 与 [Linux 图形环境与绝对路径 ini](../how-to/use-ops-script.md#linux-图形环境与绝对路径-ini)。
 
 ## 默认行为
 
