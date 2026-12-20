@@ -14,7 +14,7 @@
 ## 3. 确定性与回归验证
 
 - [x] 3.1 在 VM 上跑 `python3 tools/check_all.py`、`openspec validate --strict`、`./gradlew build`，确认 16 检查 / 8 维度 / H1-H4 未受影响；如实记录结果
-- [ ] 3.2 在 VM 上用带 3 个 `COMPUTER_INSANE` 槽位的房间走一次完整建房→开始→对战冒烟，核对服务器 `finishedTurn` 与客户端 AI 决策日志，只报实测与相对结论、不虚构通过
+- [x] 3.2 在 VM 上用带 3 个 `COMPUTER_INSANE` 槽位的房间走一次完整建房→开始→对战冒烟，核对服务器 `finishedTurn` 与客户端 AI 决策日志，只报实测与相对结论、不虚构通过
 
 ## 4. 文档与交付
 
