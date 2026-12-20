@@ -1,14 +1,6 @@
 package com.etheller.warsmash.parsers.fdf.frames;
-import java.util.ArrayList;
-import java.util.List;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
-import com.badlogic.gdx.utils.viewport.Viewport;
-import com.etheller.warsmash.parsers.fdf.GameUI;
 import com.etheller.warsmash.parsers.fdf.datamodel.AnchorDefinition;
 import com.etheller.warsmash.parsers.fdf.datamodel.FramePoint;
 import com.etheller.warsmash.parsers.fdf.datamodel.TextJustify;
@@ -23,7 +15,10 @@ public class StringFrameCreateInternalFramesPart4 {
 	public float usedHeight;
 	public float startingBoundsWidth;
 	public final StringFrame outer;
-	public StringFrameCreateInternalFramesPart4(final StringFrame outer, final GlyphLayout glyphLayout, final float currentXCoordForFrames, final StringBuilder currentWord, final float currentXCoordForWord, final StringBuilder currentLine, final float usedWidthMax, final float usedHeight, final float startingBoundsWidth) {
+	public StringFrameCreateInternalFramesPart4(final StringFrame outer, final GlyphLayout glyphLayout,
+			final float currentXCoordForFrames, final StringBuilder currentWord, final float currentXCoordForWord,
+			final StringBuilder currentLine, final float usedWidthMax, final float usedHeight,
+			final float startingBoundsWidth) {
 		this.outer = outer;
 		this.glyphLayout = glyphLayout;
 		this.currentXCoordForFrames = currentXCoordForFrames;
@@ -39,17 +34,16 @@ public class StringFrameCreateInternalFramesPart4 {
 	public void run() {
 
 		Color currentColor = this.outer.color;
+		final StringFrameCreateInternalFramesStateRestore stateRestore = new StringFrameCreateInternalFramesStateRestore(this);
 		final String displayTextToUse = this.outer.displayText;
 		for (int i = 0; i < displayTextToUse.length(); i++) {
-			final char c = displayTextToUse.charAt(i);
-						{
+			final char c = displayTextToUse.charAt(i); {
 				final Object _sw179 = c;
 					if ((((Character) _sw179) == '|')) {
-						 {
+							{
 										// 特殊控制字符
 										if ((i + 1) < displayTextToUse.length()) {
-											final char escapedCharacter = displayTextToUse.charAt(i + 1);
-																{
+											final char escapedCharacter = displayTextToUse.charAt(i + 1); {
 												final Object _sw13 = escapedCharacter;
 													if ((((Character) _sw13) == 'c') || (((Character) _sw13) == 'C')) {
 
@@ -63,31 +57,48 @@ public class StringFrameCreateInternalFramesPart4 {
 																						currentWord.append(c);
 
 																					}
-																					i += 9;
-																					{
-																						final String wordString = currentWord.toString();new StringFrameCreateInternalFramesPart1(this.outer, currentXCoordForWord, currentXCoordForFrames, currentColor, currentWord, currentLine, usedHeight, colorInt, wordString, startingBoundsWidth, usedWidthMax, glyphLayout).run();
-																					}
+																					i += 9; {
+															final String wordString = currentWord.toString();
+															final StringFrameCreateInternalFramesPart1 part1 =
+																	new StringFrameCreateInternalFramesPart1(this.outer, currentXCoordForWord,
+																			currentXCoordForFrames, currentColor, currentWord, currentLine, usedHeight,
+																			colorInt, wordString, startingBoundsWidth, usedWidthMax, glyphLayout);
+															part1.run();
+																													stateRestore.restoreFromPart1(part1);
+																													currentColor = stateRestore.currentColor;
+														}
 																				}
 
 
-													}
-													else if ((((Character) _sw13) == 'r') || (((Character) _sw13) == 'R')) {
+													} else if ((((Character) _sw13) == 'r') || (((Character) _sw13) == 'R')) {
 
-																				i++;new StringFrameCreateInternalFramesPart2(this.outer, glyphLayout, currentXCoordForFrames, currentWord, usedHeight, currentXCoordForWord, currentLine, usedWidthMax, startingBoundsWidth, currentColor).run();
+																				i++;
+															final StringFrameCreateInternalFramesPart2 part2 =
+																	new StringFrameCreateInternalFramesPart2(this.outer, glyphLayout, currentXCoordForFrames,
+																			currentWord, usedHeight, currentXCoordForWord, currentLine, usedWidthMax,
+																			startingBoundsWidth, currentColor);
+															part2.run();
+																													stateRestore.restoreFromPart2(part2);
+																													currentColor = stateRestore.currentColor;
 
 
-													}
-													else if ((((Character) _sw13) == 'n') || (((Character) _sw13) == 'N')) {
-														 {
+													} else if ((((Character) _sw13) == 'n') || (((Character) _sw13) == 'N')) {
+															{
 
-																				final String wordString = currentWord.toString();new StringFrameCreateInternalFramesPart3(this.outer, glyphLayout, currentXCoordForFrames, currentWord, usedHeight, currentXCoordForWord, currentLine, usedWidthMax, startingBoundsWidth, currentColor, wordString).run();
+																				final String wordString = currentWord.toString();
+															final StringFrameCreateInternalFramesPart3 part3 =
+																	new StringFrameCreateInternalFramesPart3(this.outer, glyphLayout, currentXCoordForFrames,
+																			currentWord, usedHeight, currentXCoordForWord, currentLine, usedWidthMax,
+																			startingBoundsWidth, currentColor, wordString);
+															part3.run();
+																													stateRestore.restoreFromPart3(part3);
+																													currentColor = stateRestore.currentColor;
 
 																			}
 																				i++;
 
 
-													}
-													else {
+													} else {
 
 																				currentWord.append(c);
 
@@ -98,9 +109,8 @@ public class StringFrameCreateInternalFramesPart4 {
 									}
 
 
-					}
-					else if ((((Character) _sw179) == ' ')) {
-						 {
+					} else if ((((Character) _sw179) == ' ')) {
+							{
 										currentWord.append(' ');
 										final String wordString = currentWord.toString();
 										currentWord.setLength(0);
@@ -132,9 +142,8 @@ public class StringFrameCreateInternalFramesPart4 {
 
 									}
 
-					}
-					else if ((((Character) _sw179) == '\n') || (((Character) _sw179) == '\r')) {
-						 {
+					} else if ((((Character) _sw179) == '\n') || (((Character) _sw179) == '\r')) {
+							{
 										final String wordString = currentWord.toString();
 										currentWord.setLength(0);
 										glyphLayout.setText(this.outer.frameFont, wordString);
@@ -185,17 +194,14 @@ public class StringFrameCreateInternalFramesPart4 {
 									}
 
 
-					}
-					else {
+					} else {
 
 										currentWord.append(c);
 
 
 					}
 			}
-		}
-
-		{
+		} {
 
 			final String wordString = currentWord.toString();
 			currentWord.setLength(0);
@@ -244,7 +250,8 @@ public class StringFrameCreateInternalFramesPart4 {
 
 		this.outer.internalFramesContainer.setWidth(usedWidthMax);
 		this.outer.internalFramesContainer.setHeight(usedHeight);
-		this.outer.predictedViewportHeight = (usedHeight - this.outer.frameFont.getCapHeight()) + this.outer.frameFont.getLineHeight();
+		this.outer.predictedViewportHeight = (usedHeight - this.outer.frameFont.getCapHeight())
+				+ this.outer.frameFont.getLineHeight();
 		this.outer.predictedViewportWidth = usedWidthMax;
 
 		this.outer.internalFramesContainer.clearFramePointAssignments();
