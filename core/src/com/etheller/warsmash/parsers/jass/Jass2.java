@@ -190,6 +190,33 @@ public class Jass2 {
 		return environment;
 	}
 
+	/** 把 melee AI 脚本解析进既有 JASS 程序，使 AI 线程由同一 20 Hz 队列驱动。 */
+	public static JassAIEnvironment loadAI(final CommonEnvironment commonEnvironment, final DataSource dataSource,
+			final War3MapConfig mapConfig, final String... files) {
+		final JassProgram jassProgramVisitor = commonEnvironment.jassProgramVisitor;
+		final boolean mainDeclaredBefore = jassProgramVisitor.getGlobals()
+				.getFunctionDefinitionByName("main") != null;
+		final JassAIEnvironment environment = new JassAIEnvironment(jassProgramVisitor, mapConfig);
+		for (final String file : files) {
+			final String aiFilePath = resolveAIScriptPath(dataSource, file);
+			if (aiFilePath == null) {
+				continue;
+			}
+			readJassFile(dataSource, jassProgramVisitor, aiFilePath);
+		}
+		try {
+			jassProgramVisitor.initialize();
+		}
+		catch (final Exception e) {
+			LOGGER.catching(e);
+			JassLog.report(e);
+		}
+		jassProgramVisitor.getJassNativeManager().checkUnregisteredNatives();
+		environment.setAIMainThreadDeclared(!mainDeclaredBefore
+				&& (jassProgramVisitor.getGlobals().getFunctionDefinitionByName("main") != null));
+		commonEnvironment.setAIEnvironment(environment);
+		return environment;
+	}
 
 		static void setupTriggerAPI(final JassProgram jassProgramVisitor, final HandleJassType triggerType,
 			final HandleJassType triggeractionType, final HandleJassType triggerconditionType,

@@ -8,7 +8,7 @@
 ## 2. 环境装配与 native 注册
 
 - [x] 2.1 在 `CommonEnvironment` 侧注册 melee AI 启动所需最小 native 集并委托 `JassAIEnvironment`；验证 `Declared natives without implementation` 诊断中不再点名这些启动 native
-- [ ] 2.2 在 melee 初始化（`config()` / `main()` 之后）装配 `JassAIEnvironment` 并调用其 `main()` 排队 `main` 线程；验证 `Initialization thread` 诊断出现 AI main 线程且地图仍可进入对战
+- [x] 2.2 在 melee 初始化（`config()` / `main()` 之后）装配 `JassAIEnvironment` 并调用其 `main()` 排队 `main` 线程；验证 `Initialization thread` 诊断出现 AI main 线程且地图仍可进入对战
 - [ ] 2.3 为 `COMPUTER_*` 槽位按 `AIDifficulty` 启动 AI 线程，`USER` 槽位不启动；验证同 seed 两次冒烟的 AI 决策序列一致、20 Hz 步进不变
 
 ## 3. 确定性与回归验证

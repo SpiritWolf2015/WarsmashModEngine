@@ -1,10 +1,5 @@
 package com.etheller.warsmash;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
-
 import java.io.IOException;
-import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.IntBuffer;
@@ -24,7 +19,6 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.etheller.warsmash.datasources.CascDataSourceDescriptor;
@@ -35,23 +29,16 @@ import com.etheller.warsmash.datasources.DataSourceDescriptor;
 import com.etheller.warsmash.datasources.FolderDataSourceDescriptor;
 import com.etheller.warsmash.datasources.MpqDataSourceDescriptor;
 import com.etheller.warsmash.datasources.SubdirDataSource;
-import com.etheller.warsmash.parsers.fdf.GameUI;
-import com.etheller.warsmash.parsers.jass.Jass2;
 import com.etheller.warsmash.parsers.jass.CommonEnvironment;
-import com.etheller.warsmash.parsers.jass.RootFrameListener;
+import com.etheller.warsmash.parsers.jass.Jass2;
+import com.etheller.warsmash.parsers.jass.JassAIEnvironment;
 import com.etheller.warsmash.units.DataTable;
 import com.etheller.warsmash.units.Element;
 import com.etheller.warsmash.util.ImageUtils;
 import com.etheller.warsmash.util.WarsmashConstants;
 import com.etheller.warsmash.util.WarsmashUtils;
-import com.etheller.warsmash.viewer5.Model;
 import com.etheller.warsmash.viewer5.ModelInstance;
-import com.etheller.warsmash.viewer5.ModelViewer;
-import com.etheller.warsmash.viewer5.PathSolver;
-import com.etheller.warsmash.viewer5.RenderBatch;
 import com.etheller.warsmash.viewer5.Scene;
-import com.etheller.warsmash.viewer5.TextureMapper;
-import com.etheller.warsmash.viewer5.handlers.ModelHandler;
 import com.etheller.warsmash.viewer5.handlers.mdx.MdxModel;
 import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
 import com.etheller.warsmash.viewer5.handlers.w3x.camera.CameraPreset;
@@ -60,6 +47,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CPlayerUnit
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.MeleeUI;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.WarsmashUI;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.toggle.MeleeToggleUI;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 	private static final Logger LOGGER = LogManager.getLogger(WarsmashGdxMapScreen.class);
@@ -98,10 +87,10 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 	}
 
 	/*
-	 * (non-Javadoc)
-	 *
-	 * @see com.badlogic.gdx.ApplicationAdapter#create()
-	 */
+		* (non-Javadoc)
+		*
+		* @see com.badlogic.gdx.ApplicationAdapter#create()
+		*/
 	@Override
 	public void show() {
 
@@ -146,7 +135,6 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 		}
 
 //		this.mainModel = (MdxModel) this.viewer.load("UI\\Glues\\MainMenu\\MainMenu3D_exp\\MainMenu3D_exp.mdx",
-
 		// libGDX 相关代码
 		final int width = Gdx.graphics.getWidth();
 		final int height = Gdx.graphics.getHeight();
@@ -162,8 +150,7 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 		if (width < ((height * 4) / 3)) {
 			aspect3By4Width = width;
 			aspect3By4Height = (width * 3) / 4;
-		}
-		else {
+		} else {
 			aspect3By4Width = (height * 4) / 3;
 			aspect3By4Height = height;
 		}
@@ -176,9 +163,8 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 		this.batch = new SpriteBatch();
 
 //		this.consoleUITexture = new Texture(new DataSourceFileHandle(this.viewer.dataSource, "AlphaUi.png"));
-
-		this.solidGreenTexture = ImageUtils.getAnyExtensionTexture(this.viewer.dataSource,
-				"ReplaceableTextures\\TeamColor\\TeamColor06.blp");
+		final String teamColorPath = "ReplaceableTextures\\TeamColor\\TeamColor06.blp";
+		this.solidGreenTexture = ImageUtils.getAnyExtensionTexture(this.viewer.dataSource, teamColorPath);
 
 		Gdx.input.setInputProcessor(this);
 
@@ -190,7 +176,8 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 				cameraRatesElement.getFieldFloatValue("Distance"), cameraRatesElement.getFieldFloatValue("Forward"),
 				cameraRatesElement.getFieldFloatValue("Strafe"));
 		final MeleeUI baseMeleeUI = new MeleeUI(this.viewer.mapMpq, this.uiViewport, this.uiScene, portraitScene,
-				cameraPresets, cameraRates, this.viewer, new WarsmashGdxMapScreenAnon201(this), this.uiOrderListener, new WarsmashGdxMapScreenRunnable1(this));
+				cameraPresets, cameraRates, this.viewer, new WarsmashGdxMapScreenAnon201(this), this.uiOrderListener,
+				new WarsmashGdxMapScreenRunnable1(this));
 		final MeleeToggleUI toggleUI = new MeleeToggleUI(baseMeleeUI, Arrays.asList(baseMeleeUI));
 		this.meleeUI = toggleUI;
 		this.viewer.getCommandErrorListener().setDelegate(this.meleeUI);
@@ -214,6 +201,9 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 		this.commonEnv = Jass2.loadCommon(this.viewer.mapMpq, this.uiViewport, this.uiScene, this.viewer, this.meleeUI,
 				WarsmashConstants.JASS_FILE_LIST);
 		this.commonEnv.main();
+		final JassAIEnvironment aiEnvironment = Jass2.loadAI(this.commonEnv, this.viewer.mapMpq,
+				this.viewer.getMapConfig(), WarsmashConstants.AI_FILE_LIST);
+		aiEnvironment.main();
 	}
 
 	public static DataSource parseDataSources(final DataTable warsmashIni) {
@@ -284,7 +274,7 @@ throw new RuntimeException("Unknown data source type: " + type);
 		Gdx.gl30.glActiveTexture(GL30.GL_TEXTURE0);
 	}
 
-	 void renderLibGDXContent() {
+		void renderLibGDXContent() {
 
 		Gdx.gl30.glClear(GL30.GL_DEPTH_BUFFER_BIT);
 		Gdx.gl30.glDisable(GL30.GL_SCISSOR_TEST);
@@ -316,7 +306,6 @@ throw new RuntimeException("Unknown data source type: " + type);
 	@Override
 	public void resize(final int width, final int height) {
 //		super.resize(width, height);
-
 		this.uiViewport.update(width, height);
 		this.uiCamera.position.set(this.uiViewport.getMinWorldWidth() / 2, this.uiViewport.getMinWorldHeight() / 2, 0);
 
@@ -399,11 +388,6 @@ throw new RuntimeException("Unknown data source type: " + type);
 	public boolean touchCancelled(final int screenX, final int screenY, final int pointer, final int button) {
 		return false;
 	}
-
-
-
-
-
 
 
 	@Override
