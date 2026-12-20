@@ -6,7 +6,6 @@ import com.etheller.warsmash.units.DataTable;
 import com.etheller.warsmash.units.Element;
 import com.etheller.warsmash.units.GameObject;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CRaceManager;
-
 import net.warsmash.uberserver.GamingNetwork;
 
 public class WarsmashConstants {
@@ -55,6 +54,8 @@ public class WarsmashConstants {
 	public static CRaceManager RACE_MANAGER;
 
 	public static String[] JASS_FILE_LIST = { "Scripts\\common.j", "Scripts\\Blizzard.j", "Scripts\\war3map.j" };
+	/* melee AI 脚本不并入 JASS_FILE_LIST，避免被 loadCommon 当成普通 JASS 装载 */
+	public static String[] AI_FILE_LIST = { "Scripts\\common.ai" };
 	public static final float GAME_SPEED_TIME_FACTOR = 0.5f;
 
 	public static final boolean SHOW_FPS = true;
@@ -87,8 +88,7 @@ public class WarsmashConstants {
 			RACE_MANAGER.addRace("Orc", 2, 2);
 			RACE_MANAGER.addRace("Undead", 3, 4);
 			RACE_MANAGER.addRace("NightElf", 4, 3);
-		}
-		else {
+		} else {
 			final String[] raceKeys = races.split(",");
 			for (final String raceKey : raceKeys) {
 				final Element raceElement = warsmashIni.get(raceKey);
