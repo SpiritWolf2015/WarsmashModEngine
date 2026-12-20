@@ -992,10 +992,11 @@ def native_diagnostics_errors(command_text, diagnostics_texts):
 def native_diagnostics_check():
     """构建成功后核对诊断报告与命令行记录，返回是否阻断。"""
     paths = []
-    for base in (NATIVE_DIR, NATIVE_DIR / "reports", NATIVE_DIR / "diagnostics",
+    for base in (NATIVE_DIR, NATIVE_DIR / "reports",
                  ROOT / "desktop" / "build" / "native" / "reports"):
         if base.is_dir():
-            for path in sorted(base.glob("*")):
+            candidates = list(base.glob("*")) + list(base.glob("*/*"))
+            for path in sorted(candidates):
                 if path.is_file() and path.suffix.lower() in NATIVE_DIAGNOSTICS_SUFFIXES:
                     paths.append(path)
     texts = []
@@ -1021,7 +1022,8 @@ def native_diagnostics_check():
 def cmd_native(args):
     """构建 GraalVM Native Image 单可执行文件，并在成功后核对诊断报告。"""
     emit("HINT: nativeCompile needs GraalVM 25.x and a matching C toolchain")
-    result = gradle_action(args, ["nativeCompile"])
+    extra = ["-PnativeDiagnostics"] if args.diagnostics else None
+    result = gradle_action(args, ["nativeCompile"], extra)
     if args.dry_run or result != 0:
         return result
     check = native_diagnostics_check()
@@ -1425,7 +1427,9 @@ def build_parser():
     make_parser(sub, common, "runtime", cmd_runtime, "build the jlink release image")
     make_parser(sub, common, "dist", cmd_dist, "build the desktop fat jar")
     make_parser(sub, common, "server-dist", cmd_server_dist, "build the server jar")
-    make_parser(sub, common, "native", cmd_native, "build the GraalVM native image")
+    child = make_parser(sub, common, "native", cmd_native, "build the GraalVM native image")
+    child.add_argument("--diagnostics", action="store_true",
+                       help="enable native-image diagnostics reports for post-build checks")
     child = make_parser(sub, common, "test", cmd_test, "run the configured unit tests")
     child.add_argument("--core", action="store_true", help="run the legacy QuadtreeTest instead")
     child = make_parser(sub, common, "check", cmd_check, "run the repository check suite")

@@ -172,13 +172,16 @@ graalvmNative {
             buildArgs.addAll(
                 '--no-fallback',
                 '-O3',
-                '--diagnostics-mode',
                 '-H:+AddAllCharsets',
                 '-H:IncludeResources=resources/Icon.*\\.png',
                 '-H:IncludeResources=log4j2.*\\.xml',
                 '-H:IncludeResources=.*\\.(so|dll|dylib)',
                 '--initialize-at-run-time=com.etheller.warsmash.util.WarsmashConstants,com.etheller.warsmash.datasources.CascDataSource,com.etheller.warsmash.datasources.MpqDataSource,org.apache.logging.log4j.core.appender.ConsoleAppender$Target'
             )
+            // 诊断报告只在显式要求时开启：默认构建不承担额外诊断开销
+            if (project.hasProperty("nativeDiagnostics")) {
+                buildArgs.add('--diagnostics-mode')
+            }
         }
     }
 }
