@@ -13,12 +13,12 @@
 
 ## 3. 确定性与回归验证
 
-- [ ] 3.1 在 VM 上跑 `python3 tools/check_all.py`、`openspec validate --strict`、`./gradlew build`，确认 16 检查 / 8 维度 / H1-H4 未受影响；如实记录结果
+- [x] 3.1 在 VM 上跑 `python3 tools/check_all.py`、`openspec validate --strict`、`./gradlew build`，确认 16 检查 / 8 维度 / H1-H4 未受影响；如实记录结果
 - [ ] 3.2 在 VM 上用带 3 个 `COMPUTER_INSANE` 槽位的房间走一次完整建房→开始→对战冒烟，核对服务器 `finishedTurn` 与客户端 AI 决策日志，只报实测与相对结论、不虚构通过
 
 ## 4. 文档与交付
 
-- [ ] 4.1 更新中文 `docs/` 的 AI 覆盖边界与未实现 native 兜底口径，保持四向 See also 与编码基线；验证 `check_doc_links.py` / `check_encoding.py` 通过
+- [x] 4.1 更新中文 `docs/` 的 AI 覆盖边界与未实现 native 兜底口径，保持四向 See also 与编码基线；验证 `check_doc_links.py` / `check_encoding.py` 通过
 - [ ] 4.2 核对 delta 规格与主规格一致性；每个实现步骤单独本地提交并报告 hash 且明确**未推送**，远端同步由程序员手动执行
 
 ## Workflow follow-up
