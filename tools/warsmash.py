@@ -64,6 +64,14 @@ PLAY_ERROR_MARKERS = ("Exception in thread", "JassException", "NullPointerExcept
 PLAY_BASE_WIDTH = 1920
 PLAY_BASE_HEIGHT = 1080
 PLAY_INPUT_MARKERS = ("Selecting a unit", "CBehaviorMove - init path")
+PLAY_MENU_MARKER = "WarsmashGdxMenuScreen - Loaded"
+PLAY_LOBBY_PORT = 6119
+PLAY_BATTLENET_POINT = (1365, 397)
+PLAY_NETWORK_ERROR_MARKERS = ("NoClassDefFoundError", "Exception in thread")
+# 构建期后处理守卫：必须从 ini 或运行时初始化的类，不得出现在构建期初始化清单里
+NATIVE_GUARD_CLASSES = ("io.netty.buffer.ByteBufAllocator",
+                        "com.etheller.warsmash.util.WarsmashConstants")
+NATIVE_DIAGNOSTICS_SUFFIXES = (".txt", ".csv", ".json", ".log", ".properties")
 # 覆盖率 ratchet：下限为零覆盖补测后实测总行 5.81% 约九折的保守棘轮，只阻止倒退
 COVERAGE_MODULES = ("core", "shared", "server", "jassparser", "fdfparser", "desktop")
 COVERAGE_MIN = 0.052
@@ -785,8 +793,105 @@ def play_report(log_path, shot_path, inputs_done):
     return 0
 
 
+def lobby_established():
+    """读取 /proc/net/tcp* 判断大厅端口是否有 ESTABLISHED 连接，不可读时返回 None。"""
+    found = False
+    port = "%04X" % PLAY_LOBBY_PORT
+    for name in ("/proc/net/tcp", "/proc/net/tcp6"):
+        path = Path(name)
+        if not path.is_file():
+            continue
+        try:
+            lines = path.read_text(encoding="utf-8", errors="replace").splitlines()[1:]
+        except OSError:
+            return None
+        found = True
+        for line in lines:
+            fields = line.split()
+            if len(fields) < 4 or fields[3] != "01":
+                continue
+            local = fields[1].split(":")[-1].upper()
+            remote = fields[2].split(":")[-1].upper()
+            if port in (local, remote):
+                return True
+    return False if found else None
+
+
+def play_lobby_report(log_path, shot_path, connected, inputs_done):
+    """联机入口场景的英文断言报告，返回退出码。"""
+    text = log_path.read_text(encoding="utf-8", errors="replace") if log_path.is_file() else ""
+    found = [marker for marker in PLAY_NETWORK_ERROR_MARKERS if marker in text]
+    if found:
+        for marker in found:
+            emit("ERROR: unexpected log marker: " + marker)
+        return 2
+    if connected is None:
+        emit("WARN: lobby connection state unavailable; skipping connection assertion")
+        emit("SKIP: lobby playtest assertions")
+        return 0
+    if not connected:
+        emit("ERROR: no established lobby connection on port %d" % PLAY_LOBBY_PORT)
+        return 2
+    if not inputs_done:
+        emit("WARN: scripted input skipped; no X11 automation tool available")
+        emit("SKIP: lobby playtest assertions")
+        return 0
+    emit("OK: lobby playtest log assertions passed")
+    emit("LOG: " + log_path.as_posix())
+    emit("SHOT: " + shot_path.as_posix())
+    return 0
+
+
+def play_lobby(args):
+    """联机入口场景：点击 Battle.net 入口，断言日志与大厅连接，收集日志与截图。"""
+    out_dir = Path(args.out) if args.out else Path(tempfile.gettempdir()) / "warsmash-play"
+    log_path = out_dir / "play.log"
+    shot_path = out_dir / "play.png"
+    argv = play_argv(args)
+    if argv is None:
+        return 2
+    if args.dry_run:
+        return dry_print(argv)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    env = native_environment(args) if args.mode == "native" else None
+    cwd = NATIVE_DIR if args.mode == "native" else ROOT
+    proc, handle = spawn_command(argv, cwd=cwd, env=env, log_path=log_path)
+    if proc is None:
+        return 2
+    loaded = wait_for_log_marker(log_path, PLAY_MENU_MARKER, args.wait)
+    inputs_done = False
+    connected = None
+    if loaded:
+        window = play_window_id()
+        if window is not None:
+            play_input(("windowactivate", "--sync", window))
+        scale_x, scale_y, offset_x, offset_y = play_scale()
+        x = str(int(offset_x + PLAY_BATTLENET_POINT[0] * scale_x))
+        y = str(int(offset_y + PLAY_BATTLENET_POINT[1] * scale_y))
+        inputs_done = play_input(("mousemove", x, y, "click", "1"))
+        time.sleep(min(max(1, args.steps), 10))
+        connected = lobby_established()
+        if not play_screenshot(shot_path):
+            emit("WARN: screenshot not captured; X11 tool unavailable")
+    else:
+        emit("ERROR: timed out waiting for menu load")
+    proc.terminate()
+    try:
+        proc.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait(timeout=10)
+    if handle is not None:
+        handle.close()
+    if not loaded:
+        return 2
+    return play_lobby_report(log_path, shot_path, connected, inputs_done)
+
+
 def cmd_play(args):
-    """按默认人工操作序列启动并自测一局，收集日志与截图后给出英文断言报告。"""
+    """按场景启动并自测一局，收集日志与截图后给出英文断言报告。"""
+    if args.scenario == "lobby":
+        return play_lobby(args)
     out_dir = Path(args.out) if args.out else Path(tempfile.gettempdir()) / "warsmash-play"
     log_path = out_dir / "play.log"
     shot_path = out_dir / "play.png"
@@ -867,10 +972,60 @@ def cmd_server_dist(args):
     return gradle_action(args, ["server:dist"])
 
 
+def native_diagnostics_errors(command_text, diagnostics_texts):
+    """按守卫规则解析构建命令行记录与诊断报告，返回英文诊断列表。"""
+    problems = []
+    for match in re.finditer(r"--exclude-config\s+[\"']?([^\s,\"']+),([^\s\"']+)", command_text):
+        jar, pattern = match.group(1), match.group(2)
+        if "netty" in jar and "native-image" in pattern and (
+                "properties" in pattern or "json" in pattern):
+            problems.append("excluded upstream configuration: %s,%s" % (jar, pattern))
+    text = "\n".join(diagnostics_texts)
+    for cls in NATIVE_GUARD_CLASSES:
+        for line in text.splitlines():
+            if cls in line and re.search(r"build[-_ ]?time|BUILD_TIME|initialized at build", line, re.I):
+                problems.append("runtime-initialization class initialized at build time: " + cls)
+                break
+    return problems
+
+
+def native_diagnostics_check():
+    """构建成功后核对诊断报告与命令行记录，返回是否阻断。"""
+    paths = []
+    for base in (NATIVE_DIR, NATIVE_DIR / "reports", NATIVE_DIR / "diagnostics",
+                 ROOT / "desktop" / "build" / "native" / "reports"):
+        if base.is_dir():
+            for path in sorted(base.glob("*")):
+                if path.is_file() and path.suffix.lower() in NATIVE_DIAGNOSTICS_SUFFIXES:
+                    paths.append(path)
+    texts = []
+    for path in paths:
+        try:
+            texts.append(path.read_text(encoding="utf-8", errors="replace"))
+        except OSError:
+            continue
+    if not texts:
+        emit("WARN: native diagnostics report not found; skipping build-time gap check")
+        emit("SKIP: native diagnostics post-processing")
+        return 0
+    problems = native_diagnostics_errors("\n".join(texts), texts)
+    if problems:
+        for problem in problems:
+            emit("ERROR: " + problem)
+        return 2
+    emit("OK: native diagnostics post-processing checked %d reports, %d guards"
+         % (len(texts), len(NATIVE_GUARD_CLASSES) + 1))
+    return 0
+
+
 def cmd_native(args):
-    """构建 GraalVM Native Image 单可执行文件。"""
+    """构建 GraalVM Native Image 单可执行文件，并在成功后核对诊断报告。"""
     emit("HINT: nativeCompile needs GraalVM 25.x and a matching C toolchain")
-    return gradle_action(args, ["nativeCompile"])
+    result = gradle_action(args, ["nativeCompile"])
+    if args.dry_run or result != 0:
+        return result
+    check = native_diagnostics_check()
+    return check if check else result
 
 
 def cmd_test(args):
@@ -1250,6 +1405,8 @@ def build_parser():
     child.add_argument("--display", default=None, help="X11 display on Linux")
     child.add_argument("--arg", action="append", default=None,
                        help="extra launch token, repeatable")
+    child.add_argument("--scenario", choices=("default", "lobby"), default="default",
+                       help="playthrough scenario: default map input or lobby entry")
     child.add_argument("--out", default=None, help="directory for the log and screenshot")
     child.add_argument("--wait", type=int, default=60,
                        help="seconds to wait for the map load marker")

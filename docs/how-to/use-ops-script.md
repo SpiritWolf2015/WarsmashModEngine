@@ -96,7 +96,9 @@ python tools/warsmash.py build --full          # 不加资源限制，隔离的 
 python tools/warsmash.py test --full           # 单测同样适用
 ```
 
-`--lite` 与 `--full` 互斥，只能选一个，不传默认 `--lite`。Debian 13 VM 已设为 4 核 CPU / 8 GiB 内存且与宿主机隔离，可放心用 `--full` 编译（例如 `python3 tools/warsmash.py native --full`）。资源限制的具体 Gradle 选项与作用范围见 [构建与测试](../development/build-and-test.md)。`run`、`run-native`、`play`、`viewer`、`debug`、`server` 等启动类命令不受影响，不会把游戏进程一起降到低优先级。`play` 额外接受 `--mode native|hotspot`、`--wait`（等待地图加载标记）、`--steps`（输入后运行时长）、`--out`（日志与截图目录），用法见 [构建与测试](../development/build-and-test.md)。
+`--lite` 与 `--full` 互斥，只能选一个，不传默认 `--lite`。Debian 13 VM 已设为 4 核 CPU / 8 GiB 内存且与宿主机隔离，可放心用 `--full` 编译（例如 `python3 tools/warsmash.py native --full`）。资源限制的具体 Gradle 选项与作用范围见 [构建与测试](../development/build-and-test.md)。`run`、`run-native`、`play`、`viewer`、`debug`、`server` 等启动类命令不受影响，不会把游戏进程一起降到低优先级。`play` 额外接受 `--mode native|hotspot`、`--scenario default|lobby`、`--wait`（等待加载标记）、`--steps`（输入后运行时长）、`--out`（日志与截图目录），用法见 [构建与测试](../development/build-and-test.md)。`--scenario lobby` 为联机入口场景：激活窗口后点击 Battle.net 按钮，断言日志无 `NoClassDefFoundError` / `Exception in thread` 且大厅 TCP 6119 有 ESTABLISHED 连接；无 X11 自动化工具或连接状态不可读时给出英文 WARN / SKIP，不伪装通过。
+
+`native` 在 `nativeCompile` 成功后还会做**构建期诊断后处理**：读取 `--diagnostics-mode` 产出的诊断报告与实际构建命令行记录，断言 `io.netty.buffer.ByteBufAllocator`、`WarsmashConstants` 等关键类不在构建期初始化、上游库自带的 `META-INF/native-image` 配置未被 `--exclude-config` 排除；命中缺口时给出英文 `ERROR:` 并返回非零，报告缺失或不可解析时给出英文 `WARN:` / `SKIP:` 且不阻断。`--dry-run` 只打印 Gradle 命令行、不触发解析。静态口径由第 16 项门禁的兼容矩阵、agent 路径覆盖清单与关键类白名单校验，详见 [构建与测试](../development/build-and-test.md)。
 
 首次构建前先跑 `doctor` 确认 JDK 25、Gradle wrapper、`jars/`、资产 ini 是否就绪；它会如实报出 `[DataSources]` 中不存在的路径，但不修改任何配置。`doctor --verbose` 额外报告三类发布产物。
 
