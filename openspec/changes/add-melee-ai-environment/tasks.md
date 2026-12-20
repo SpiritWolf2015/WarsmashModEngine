@@ -19,7 +19,7 @@
 ## 4. 文档与交付
 
 - [x] 4.1 更新中文 `docs/` 的 AI 覆盖边界与未实现 native 兜底口径，保持四向 See also 与编码基线；验证 `check_doc_links.py` / `check_encoding.py` 通过
-- [ ] 4.2 核对 delta 规格与主规格一致性；每个实现步骤单独本地提交并报告 hash 且明确**未推送**，远端同步由程序员手动执行
+- [x] 4.2 核对 delta 规格与主规格一致性；每个实现步骤单独本地提交并报告 hash 且明确**未推送**，远端同步由程序员手动执行
 
 ## Workflow follow-up
 
