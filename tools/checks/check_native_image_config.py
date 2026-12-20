@@ -67,6 +67,7 @@ BUILD_MARKERS = (
     (DESKTOP_BUILD_REL, "graalvmNative {", "native extension"),
     (DESKTOP_BUILD_REL, "'--no-fallback'", "no fallback argument"),
     (DESKTOP_BUILD_REL, "'-O3'", "optimization argument"),
+    (DESKTOP_BUILD_REL, "'--diagnostics-mode'", "diagnostics mode argument"),
     (DESKTOP_BUILD_REL, "'-H:+AddAllCharsets'", "charset argument"),
     (DESKTOP_BUILD_REL, "--initialize-at-run-time", "runtime initialization argument"),
     (DESKTOP_BUILD_REL, "-H:IncludeResources", "resource inclusion argument"),
@@ -183,6 +184,17 @@ GATE_DIMENSIONS = (
 )
 DENY_SAMPLES = ("Bash(git push*)", "Bash(git fetch*)", "Bash(git pull*)")
 
+# 依赖版本线 × 元数据仓库版本线的兼容矩阵：1.0.24 只含 Netty 4.1.x 旧元数据
+COMPATIBILITY_RULES = (
+    ("4.2.", "1.0.24",
+     ("io.netty:netty-common", "io.netty:netty-buffer",
+      "io.netty:netty-transport", "io.netty:netty-resolver")),
+)
+# tracing agent 声明应覆盖的四路径任务名
+AGENT_PATH_MARKERS = ("runGameMenu", "runGameMap", "runGameNetwork", "runGameSave")
+# 从 ini 运行时赋值的关键类：静态口径要求出现在 --initialize-at-run-time 清单
+RUNTIME_INIT_CLASSES = ("com.etheller.warsmash.util.WarsmashConstants",)
+
 
 def _read_text(root, rel, errors):
     """读取受检文本，缺失时登记英文诊断。"""
@@ -236,6 +248,38 @@ def _version_errors(root_build):
                 for marker in VERSION_MARKERS if marker not in root_build]
     if "svmHelperVersion" in root_build or "gdx-svmhelper" in root_build:
         problems.append("%s: helper dependency residue must be removed" % ROOT_BUILD_REL)
+    return problems
+
+
+def _gap_errors(texts):
+    """兼容矩阵、agent 路径覆盖与关键类白名单检查（纯函数）。"""
+    problems = []
+    root_build = texts.get(ROOT_BUILD_REL)
+    desktop_build = texts.get(DESKTOP_BUILD_REL)
+    if root_build is None or desktop_build is None:
+        problems.append("%s: required file is missing"
+                        % (ROOT_BUILD_REL if root_build is None else DESKTOP_BUILD_REL))
+        return problems
+    netty = re.search(r"nettyVersion = '([^']+)'", root_build)
+    repo = re.search(r"reachabilityMetadataVersion = '([^']+)'", root_build)
+    if netty is None or repo is None:
+        problems.append("%s: cannot read dependency compatibility version lines" % ROOT_BUILD_REL)
+    else:
+        matched = [rule for rule in COMPATIBILITY_RULES
+                   if netty.group(1).startswith(rule[0]) and repo.group(1) == rule[1]]
+        if not matched:
+            problems.append("%s: compatibility review required for Netty %s with metadata repository %s"
+                            % (ROOT_BUILD_REL, netty.group(1), repo.group(1)))
+        else:
+            for module in matched[0][2]:
+                if module not in desktop_build:
+                    problems.append("%s: missing Netty exclusion (%s)" % (DESKTOP_BUILD_REL, module))
+    for marker in AGENT_PATH_MARKERS:
+        if marker not in desktop_build:
+            problems.append("%s: missing tracing agent path (%s)" % (DESKTOP_BUILD_REL, marker))
+    for cls in RUNTIME_INIT_CLASSES:
+        if cls not in desktop_build:
+            problems.append("%s: missing runtime initialization class (%s)" % (DESKTOP_BUILD_REL, cls))
     return problems
 
 
@@ -446,12 +490,34 @@ def _self_test(texts, ci_text, guard, settings, metadata, config_bytes, normaliz
     weakened[DESKTOP_BUILD_REL] = (texts.get(DESKTOP_BUILD_REL) or "").replace(
         "excludedModules.addAll", "")
     expect_hit("build wiring", _build_errors(weakened), "Netty metadata repository exclusion")
+    weakened = dict(texts)
+    weakened[DESKTOP_BUILD_REL] = (texts.get(DESKTOP_BUILD_REL) or "").replace(
+        "'--diagnostics-mode'", "")
+    expect_hit("build wiring", _build_errors(weakened), "diagnostics mode argument")
 
     expect_clean("version lines", _version_errors(texts.get(ROOT_BUILD_REL)))
     expect_hit("version lines", _version_errors((texts.get(ROOT_BUILD_REL) or "").replace(
         VERSION_MARKERS[0], "")), "missing version line")
     injected = (texts.get(ROOT_BUILD_REL) or "") + "\n        svmHelperVersion = '2.0.1'\n"
     expect_hit("helper residue", _version_errors(injected), "helper dependency residue")
+
+    expect_clean("gap detection", _gap_errors(texts))
+    weakened = dict(texts)
+    weakened[DESKTOP_BUILD_REL] = (texts.get(DESKTOP_BUILD_REL) or "").replace(
+        "io.netty:netty-buffer", "")
+    expect_hit("gap detection", _gap_errors(weakened), "missing Netty exclusion")
+    weakened = dict(texts)
+    weakened[DESKTOP_BUILD_REL] = (texts.get(DESKTOP_BUILD_REL) or "").replace(
+        "runGameNetwork", "")
+    expect_hit("gap detection", _gap_errors(weakened), "missing tracing agent path")
+    weakened = dict(texts)
+    weakened[DESKTOP_BUILD_REL] = (texts.get(DESKTOP_BUILD_REL) or "").replace(
+        "com.etheller.warsmash.util.WarsmashConstants", "")
+    expect_hit("gap detection", _gap_errors(weakened), "missing runtime initialization class")
+    weakened = dict(texts)
+    weakened[ROOT_BUILD_REL] = (texts.get(ROOT_BUILD_REL) or "").replace(
+        "nettyVersion = '4.2.21.Final'", "nettyVersion = '4.3.0.Final'")
+    expect_hit("gap detection", _gap_errors(weakened), "compatibility review required")
 
     expect_clean("metadata manifests", _metadata_errors(metadata))
     weakened = dict(metadata)
@@ -577,6 +643,7 @@ def run(root):
     errors.extend(_text_errors(texts))
     errors.extend(_build_errors(texts))
     errors.extend(_version_errors(texts.get(ROOT_BUILD_REL)))
+    errors.extend(_gap_errors(texts))
     errors.extend(_metadata_errors(metadata))
     errors.extend(_server_errors(texts, texts.get(CI_REL), metadata))
     ci_problems, steps = _ci_errors(texts.get(CI_REL), guard)
@@ -589,19 +656,20 @@ def run(root):
     failures, cases = _self_test(texts, texts.get(CI_REL), guard, settings, metadata, config_bytes, normalize)
     errors.extend(failures)
 
+    gap_items = len(COMPATIBILITY_RULES) + len(AGENT_PATH_MARKERS) + len(RUNTIME_INIT_CLASSES)
     inspected = (len(AUTHORITY_MARKERS) + len(BUILD_MARKERS) + len(VERSION_MARKERS)
                  + len(METADATA_FILES) + len(METADATA_MARKERS) + len(NATIVE_JOBS)
                  + len(SERVER_BUILD_MARKERS) + len(SERVER_METADATA_MARKERS) + 1
                  + len(FROZEN_CHECKS) + len(FROZEN_MARKERS) + len(GATE_DIMENSIONS)
-                 + len(DENY_SAMPLES) + len(steps) + len(config_bytes) + cases)
+                 + len(DENY_SAMPLES) + len(steps) + len(config_bytes) + gap_items + cases)
     notes.append("%d native image items inspected: %d authority markers, %d build markers, %d version lines, "
                  "%d metadata files, %d metadata markers, %d native jobs, %d server build markers, "
                  "%d server metadata markers, %d server CI job, %d frozen checks, "
-                 "%d gate dimensions, %d CI run steps, %d encoding files, %d self-test cases"
+                 "%d gate dimensions, %d CI run steps, %d encoding files, %d gap detection items, %d self-test cases"
                  % (inspected, len(AUTHORITY_MARKERS), len(BUILD_MARKERS), len(VERSION_MARKERS),
                     len(METADATA_FILES), len(METADATA_MARKERS), len(NATIVE_JOBS),
                     len(SERVER_BUILD_MARKERS), len(SERVER_METADATA_MARKERS), 1, len(FROZEN_CHECKS),
-                    len(GATE_DIMENSIONS), len(steps), len(config_bytes), cases))
+                    len(GATE_DIMENSIONS), len(steps), len(config_bytes), gap_items, cases))
     return errors, notes
 
 
