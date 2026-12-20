@@ -1389,7 +1389,8 @@ def build_parser():
     common.set_defaults(full=False)
     parser = argparse.ArgumentParser(
         prog="warsmash.py",
-        description="Warsmash Mod Engine unified dev/ops entry (cross-platform Python).",
+        description="Warsmash Mod Engine unified dev/ops entry (cross-platform Python); "
+                    "game and lobby servers are launched through this script too.",
     )
     parser.add_argument("--dry-run", action="store_true", dest="global_dry_run",
                         help="print actions without executing them")
@@ -1438,8 +1439,10 @@ def build_parser():
     child.add_argument("--ini", default=None,
                        help="ini file under core/assets or absolute path (forward slashes, no spaces)")
     make_parser(sub, common, "debug", cmd_debug, "launch the game with a debugger")
-    make_parser(sub, common, "lobby", cmd_lobby, "run the uberserver lobby server")
-    child = make_parser(sub, common, "server", cmd_server, "run WarsmashServer")
+    make_parser(sub, common, "lobby", cmd_lobby,
+                "run the uberserver lobby server (forwards server:runLobby, TCP 6119)")
+    child = make_parser(sub, common, "server", cmd_server,
+                        "run the WarsmashServer game server (forwards server:run, UDP 6115)")
     child.add_argument("--arg", action="append", default=None,
                        help="extra launch token, repeatable")
     make_parser(sub, common, "runtime", cmd_runtime, "build the jlink release image")
