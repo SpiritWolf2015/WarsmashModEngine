@@ -2,8 +2,8 @@
 
 ## 1. AI 脚本清单与加载
 
-- [ ] 1.1 新增独立的 AI 脚本清单常量与 `DataSource` 路径/基名回退解析，缺脚本时给英文诊断且不阻断；验证 `./gradlew core:test` 与新增的路径解析单测通过
-- [ ] 1.2 补 `core/test` 下的 AI 脚本装载断言（命中、缺失、基名回退三种情形）；验证测试通过且 `check_java_format.py --base origin/main` 增量 ratchet 通过
+- [x] 1.1 新增独立的 AI 脚本清单常量与 `DataSource` 路径/基名回退解析，缺脚本时给英文诊断且不阻断；验证 `./gradlew core:test` 与新增的路径解析单测通过
+- [x] 1.2 补 `core/test` 下的 AI 脚本装载断言（命中、缺失、基名回退三种情形）；验证测试通过且 `check_java_format.py --base origin/main` 增量 ratchet 通过
 
 ## 2. 环境装配与 native 注册
 
