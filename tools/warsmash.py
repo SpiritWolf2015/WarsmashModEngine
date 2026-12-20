@@ -92,7 +92,7 @@ GENERATED_COVERAGE_PACKAGES = {
 }
 COMMAND_GROUPS = (
     ("build", ("build", "test", "runtime", "dist", "server-dist", "native", "gradle-version")),
-    ("launch", ("run", "run-native", "play", "viewer", "debug", "server")),
+    ("launch", ("run", "run-native", "play", "viewer", "debug", "server", "lobby")),
     ("checks", ("check", "java-format", "coverage", "openspec", "verify")),
     ("cleanup", ("clean",)),
     ("inspect", ("doctor", "env", "status", "version", "commands", "help")),
@@ -969,6 +969,11 @@ def cmd_server(args):
     return gradle_action(args, ["server:run"], extra, throttle=False)
 
 
+def cmd_lobby(args):
+    """运行 uberserver 大厅服务器 GamingNetworkServerMain。"""
+    return gradle_action(args, ["server:runLobby"], throttle=False)
+
+
 def cmd_runtime(args):
     """构建 jlink 发布镜像。"""
     return gradle_action(args, ["desktop:runtime"])
@@ -1433,6 +1438,7 @@ def build_parser():
     child.add_argument("--ini", default=None,
                        help="ini file under core/assets or absolute path (forward slashes, no spaces)")
     make_parser(sub, common, "debug", cmd_debug, "launch the game with a debugger")
+    make_parser(sub, common, "lobby", cmd_lobby, "run the uberserver lobby server")
     child = make_parser(sub, common, "server", cmd_server, "run WarsmashServer")
     child.add_argument("--arg", action="append", default=None,
                        help="extra launch token, repeatable")

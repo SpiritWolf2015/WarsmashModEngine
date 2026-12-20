@@ -22,21 +22,20 @@ v0.0.3 起两套服务器与客户端都走 Netty EventLoop（`NioDatagramChanne
 ## 启动对局服务器
 
 ```bash
-./gradlew server:run            # Linux / macOS
-gradlew.bat server:run          # Windows
+python tools/warsmash.py server
 ```
 
-注意：`server:run` 的 `mainClass` 在 `server/build.gradle` 中设置为 `com.etheller.warsmash.networking.WarsmashServer`（类源码位于 `shared` 模块）。启动后绑定 UDP 6115，标准输入输入 `start` 可调用 `startGame()`。
+`server` 子命令转发 `server:run`，其 `mainClass` 在 `server/build.gradle` 中设置为 `com.etheller.warsmash.networking.WarsmashServer`（类源码位于 `shared` 模块）。启动后绑定 UDP 6115，标准输入输入 `start` 可调用 `startGame()`；`--arg` 可重复追加启动 token。
 
 ## 大厅服务器
 
-大厅服务器主类是 `GamingNetworkServerMain`，在 IDE 中直接运行，或用 `server` 模块的 `dist` 任务打包后运行：
+用一站式运维脚本启动（转发 `server:runLobby`，主类 `GamingNetworkServerMain`），不必直接调用 Gradle 任务：
 
 ```bash
-./gradlew server:dist
+python tools/warsmash.py lobby
 ```
 
-`server` 模块的 `applicationName` 为 `warsmashgn`。大厅/账号服务器的会话与用户管理实现在该模块中；启动后绑定 TCP 6119 并等待连接关闭事件。
+`server` 模块的 `applicationName` 为 `warsmashgn`。大厅/账号服务器的会话与用户管理实现在该模块中；启动后绑定 TCP 6119 并等待连接关闭事件。`server:dist` 打包出的 fat jar 主类是对局服务器，若要从中启动大厅需显式指定 `GamingNetworkServerMain`，日常运行统一走上面的脚本入口。
 
 ## 容器启动
 

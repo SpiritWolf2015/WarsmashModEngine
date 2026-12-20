@@ -283,7 +283,7 @@ python tools/warsmash.py play --mode native --ini <ini 路径> \
   --loadfile <地图路径> --display :0 --out /tmp/autoplay --wait 60 --steps 30
 ```
 
-`--scenario lobby` 是联机入口场景：等 `WarsmashGdxMenuScreen - Loaded` 后激活窗口并点击 Battle.net 按钮，断言日志中 `NoClassDefFoundError` / `Exception in thread` 为 0 且大厅 TCP 6119 有 ESTABLISHED 连接（读 `/proc/net/tcp*`），日志与截图落 `--out`；无 xdotool 或连接状态不可读时给出英文 WARN / SKIP，不伪装通过。先在另一终端启动 `./gradlew server:runLobby`（TCP 6119）：
+`--scenario lobby` 是联机入口场景：等 `WarsmashGdxMenuScreen - Loaded` 后激活窗口并点击 Battle.net 按钮，断言日志中 `NoClassDefFoundError` / `Exception in thread` 为 0 且大厅 TCP 6119 有 ESTABLISHED 连接（读 `/proc/net/tcp*`），日志与截图落 `--out`；无 xdotool 或连接状态不可读时给出英文 WARN / SKIP，不伪装通过。先在另一终端启动 `python3 tools/warsmash.py lobby`（转发 `server:runLobby`，TCP 6119）：
 
 ```bash
 python tools/warsmash.py play --scenario lobby --mode native --window --nolog \

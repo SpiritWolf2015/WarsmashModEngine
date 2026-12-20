@@ -113,7 +113,7 @@ python3 tools/warsmash.py play --mode native \
 
 | 角色 | 命令 / 机制 | 端口 |
 |---|---|---|
-| 大厅服务器 | `./gradlew server:runLobby`（主类 `GamingNetworkServerMain`） | TCP 6119 |
+| 大厅服务器 | `python3 tools/warsmash.py lobby`（转发 `server:runLobby`，主类 `GamingNetworkServerMain`） | TCP 6119 |
 | 对局/战斗服务器 | 房主点「开始游戏」时由大厅**自动内嵌创建** `WarsmashServer`（`HostedGame.onStartGame()`，并按会话令牌映射槽位） | 动态 UDP 端口，由大厅下发 |
 | 独立旧式对局服务器 | `./gradlew server:run` 或 `python3 tools/warsmash.py server` | UDP 6115，stdin 输 `start` |
 
@@ -123,7 +123,7 @@ python3 tools/warsmash.py play --mode native \
 
 ```bash
 # 终端 1：大厅（进度条停在 91% 是前台 JavaExec 正常运行，不是卡住）
-./gradlew server:runLobby
+python3 tools/warsmash.py lobby
 
 # 终端 2：客户端（ini 的 [GamingNetwork] Server 已指向 127.0.0.1）
 python3 tools/warsmash.py run-native --window --nolog --ini /srv/WarsmashModEngine/warsmash-linux.ini

@@ -27,7 +27,8 @@ python tools/warsmash.py version
 | 按默认操作序列自测一局 | `play` |
 | 启动 MDX 模型查看器 | `viewer` |
 | 带调试器启动 | `debug` |
-| 运行联机服务器 | `server` |
+| 运行对局服务器 | `server` |
+| 启动大厅服务器 | `lobby` |
 | 跑单测 | `test` |
 | 产出 jlink 发布镜像 | `runtime` |
 | 打包 fat jar / 服务器 jar | `dist` / `server-dist` |
@@ -54,6 +55,14 @@ python tools/warsmash.py run --window --nolog --loadfile WorldEditTestMap.w3x --
 `--window`、`--nolog`、`--loadfile`、`--ini` 会被拼成单个 `-Pargs=` 属性传给 Gradle，再由 `desktop/build.gradle` 还原为 `DesktopLauncher` 参数；参数全集见 [CLI 参数](../reference/cli-arguments.md)。`run` / `viewer` 的 `--ini` 可以是 `core/assets` 下不含空格的相对文件名，也可以是**绝对路径**（统一正斜杠、不含空格与 shell 元字符）；`run-native` / `play` 的 `--ini` 相对 `core/assets` 或绝对路径，因其工作目录是 native 产物目录，**推荐绝对路径**且 ini 内 `[DataSources]` 也写绝对路径。`viewer` 接受同样的选项。
 
 游戏是前台进程，按 `Ctrl+C` 结束；`debug` 会开启 JDWP 5005 端口。
+
+`lobby` 启动 uberserver 大厅服务器（`GamingNetworkServerMain`，TCP 6119），不必直接调用 Gradle 任务：
+
+```bash
+python tools/warsmash.py lobby
+```
+
+它与 `server`（旧式对局服务器 `WarsmashServer`，UDP 6115）不是同一套；联机大厅链路只需 `lobby`，房主点「开始游戏」时大厅会自动内嵌对局服务器并下发地址。详见 [运行联机服务器](run-server.md)。
 
 ## Linux 图形环境与绝对路径 ini
 
@@ -96,7 +105,7 @@ python tools/warsmash.py build --full          # 不加资源限制，隔离的 
 python tools/warsmash.py test --full           # 单测同样适用
 ```
 
-`--lite` 与 `--full` 互斥，只能选一个，不传默认 `--lite`。Debian 13 VM 已设为 4 核 CPU / 8 GiB 内存且与宿主机隔离，可放心用 `--full` 编译（例如 `python3 tools/warsmash.py native --full`）。资源限制的具体 Gradle 选项与作用范围见 [构建与测试](../development/build-and-test.md)。`run`、`run-native`、`play`、`viewer`、`debug`、`server` 等启动类命令不受影响，不会把游戏进程一起降到低优先级。`play` 额外接受 `--mode native|hotspot`、`--scenario default|lobby`、`--wait`（等待加载标记）、`--steps`（输入后运行时长）、`--out`（日志与截图目录），用法见 [构建与测试](../development/build-and-test.md)。`--scenario lobby` 为联机入口场景：激活窗口后点击 Battle.net 按钮，断言日志无 `NoClassDefFoundError` / `Exception in thread` 且大厅 TCP 6119 有 ESTABLISHED 连接；无 X11 自动化工具或连接状态不可读时给出英文 WARN / SKIP，不伪装通过。
+`--lite` 与 `--full` 互斥，只能选一个，不传默认 `--lite`。Debian 13 VM 已设为 4 核 CPU / 8 GiB 内存且与宿主机隔离，可放心用 `--full` 编译（例如 `python3 tools/warsmash.py native --full`）。资源限制的具体 Gradle 选项与作用范围见 [构建与测试](../development/build-and-test.md)。`run`、`run-native`、`play`、`viewer`、`debug`、`server`、`lobby` 等启动类命令不受影响，不会把游戏进程一起降到低优先级。`play` 额外接受 `--mode native|hotspot`、`--scenario default|lobby`、`--wait`（等待加载标记）、`--steps`（输入后运行时长）、`--out`（日志与截图目录），用法见 [构建与测试](../development/build-and-test.md)。`--scenario lobby` 为联机入口场景：激活窗口后点击 Battle.net 按钮，断言日志无 `NoClassDefFoundError` / `Exception in thread` 且大厅 TCP 6119 有 ESTABLISHED 连接；无 X11 自动化工具或连接状态不可读时给出英文 WARN / SKIP，不伪装通过。
 
 `native` 在 `nativeCompile` 成功后还会做**构建期诊断后处理**：读取 `reports/` 下由 `--diagnostics` 开启 `--diagnostics-mode` 产出的诊断报告（或已有的诊断报告）与实际构建命令行记录，断言 `io.netty.buffer.ByteBufAllocator`、`WarsmashConstants` 等关键类不在构建期初始化、上游库自带的 `META-INF/native-image` 配置未被 `--exclude-config` 排除；命中缺口时给出英文 `ERROR:` 并返回非零，报告缺失或不可解析时给出英文 `WARN:` / `SKIP:` 且不阻断。`--diagnostics` 显式开启诊断报告（Debian 13 VM 上默认开启会拖慢并卡住编译阶段，故默认不启用），`--dry-run` 只打印 Gradle 命令行、不触发解析。静态口径由第 16 项门禁的兼容矩阵、agent 路径覆盖清单与关键类白名单校验，详见 [构建与测试](../development/build-and-test.md)。
 
