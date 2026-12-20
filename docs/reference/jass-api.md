@@ -15,7 +15,7 @@ JASS 运行时向地图脚本暴露的接口参考。本页说明 API 的来源�
 1. **脚本声明**：地图自带的 `common.j` / `blizzard.j` 通过 `JassNativeManager.registerNativeCode()` 注册签名。
 2. **Java 实现**：`core/src/com/etheller/warsmash/parsers/jass/Jass2.java` 通过 `JassNativeManager.createNative(name, code)` 绑定实现。
 
-`JassNativeManager` 位于 `jassparser/src/com/etheller/interpreter/ast/function/JassNativeManager.java`。`checkUnregisteredNatives()` 目前为空实现（TODO）。
+`JassNativeManager` 位于 `jassparser/src/com/etheller/interpreter/ast/function/JassNativeManager.java`。`checkUnregisteredNatives()` 按名称排序给出一次有界英文诊断，列出声明了但环境未提供实现的 native；这些条目由 `DefaultNativeFunction` 返回声明类型的零值，不阻断脚本加载。
 
 当前 `Jass2.java` 中约有 **1096** 处 `createNative(...)` 调用，这是 API 事实上的 authoritative 清单。
 
@@ -77,6 +77,16 @@ grep -oE 'createNative\("[^"]+"' core/src/com/etheller/warsmash/parsers/jass/Jas
 JASS 触发器通过 `Jass2` 接入 `CSimulation`。`JassNativeManager.registerNativeCode()` 把脚本声明解析为 `NativeJassFunction`，再由 `Scope.defineFunction()` 放入全局作用域。
 
 详见 [JASS 运行时](../explanation/jass-runtime.md) 与 [游戏逻辑层](../explanation/simulation.md)。
+
+## melee AI 脚本与 native 覆盖边界
+
+melee AI 脚本不并入 `WarsmashConstants.JASS_FILE_LIST`，而是由独立的 `WarsmashConstants.AI_FILE_LIST`（默认 `Scripts\common.ai`）供 `Jass2.loadAI(...)` 解析。`Jass2.resolveAIScriptPath(...)` 沿用现有路径与基名回退口径；脚本缺失时给出英文诊断且不阻断进入对局。
+
+`Jass2.loadAI(...)` 复用 `CommonEnvironment` 的 `JassProgram` 与 `GlobalScope`，因此 AI 线程由 `CSimulation` 的 20 Hz `runThreads()` 链驱动，随机源仍是 `simulation.getSeededRandom()`。`JassAIEnvironment` 在该程序上注册 `StartThread` 与 `Sleep`，`CommonEnvironment` 注册启动链路直接依赖的 `StartMeleeAI`、`StartCampaignAI`、`GetAIDifficulty`。`common.j` 的 "Computer AI interface" 段中 `CommandAI`、`PauseCompAI` 仍由 `DefaultNativeFunction` 兜底。
+
+`common.ai` 自身声明的 native 数量远大于本环境提供的实现，其余条目同样由 `DefaultNativeFunction` 返回零值，并出现在 `Declared natives without implementation in this environment` 诊断里。电脑槽位（`CMapControl.COMPUTER` 且 `CPlayerSlotState.PLAYING`）按 `AIDifficulty` 排队 `InitAI` 线程，USER 槽位不排队；1.27a 的 `common.ai` 没有 `main` 入口，装配时给出 `Optional initialization thread not declared: ai_main` 英文诊断而不阻断。
+
+因此本环境交付的是"AI 脚本加载、装配与确定性线程执行链"，**不等于** AI 决策行为与 War3 原版等价；补齐 race/campaign 脚本与查询、动作类 native 属于后续工作。
 
 ## See also
 

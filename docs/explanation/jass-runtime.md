@@ -34,13 +34,14 @@ ANTLR 生成配置使用 `-visitor -no-listener`，生成代码在 `build/genera
 
 ## 环境入口
 
-`Jass2` 提供三个重载：
+`Jass2` 提供四个入口：
 
 - `loadCommon(...)` — 通用游戏脚本环境
 - `loadConfig(...)` — 配置脚本环境
 - `loadJUI(...)` — UI 脚本环境（额外注册 framehandle 等 UI 类型）
+- `loadAI(...)` — melee AI 脚本环境，复用 `CommonEnvironment` 的 `JassProgram` 与 20 Hz 线程队列，见 [JASS API](../reference/jass-api.md#melee-ai-脚本与-native-覆盖边界)
 
-每个加载流程结束时调用 `checkUnregisteredNatives()`（目前是空实现 TODO）。
+每个加载流程结束时调用 `checkUnregisteredNatives()`，按名称排序给出一次有界英文诊断，列出声明了但环境未提供实现的 native。
 
 ## Native 注册机制
 
@@ -57,7 +58,7 @@ JASS 触发器在运行时操作 `CSimulation` 中的对象（`CUnit`、`CPlayer
 
 ## 已知事项
 
-- `checkUnregisteredNatives()` 目前为空实现，未注册的 native 不会在加载时报错。
+- `checkUnregisteredNatives()` 只报告缺口，不阻断加载：声明了但环境未提供实现的 native 由 `DefaultNativeFunction` 返回声明类型零值，完整口径见 [JASS API](../reference/jass-api.md#melee-ai-脚本与-native-覆盖边界)。
 - `REPORT_SYNTAX_ERRORS = true`。
 
 ## See also
