@@ -86,6 +86,22 @@ The local check entry point SHALL mechanically verify the authoritative AOT text
 - **WHEN** the check entry point runs the native image configuration check
 - **THEN** its self-test proves intact configuration passes and weakened configuration fails
 
+### Requirement: Extended configuration consistency checks
+
+The configuration gate SHALL additionally verify the dependency version and metadata repository compatibility matrix, the declared tracing agent path coverage against the four paths in the authoritative text, and a whitelist of classes that must be initialized at run time, while keeping the 16-check count, 8 gate dimensions, automatic discovery and existing CI steps unchanged.
+
+#### Scenario: Extended check weakened
+- **WHEN** a compatibility exclusion, a declared tracing path or a whitelist entry is removed
+- **THEN** the check fails with an English diagnostic naming the missing item and the suite exits non-zero
+
+#### Scenario: Declared path coverage falls short
+- **WHEN** the declared tracing agent instrumentation and merged configuration paths cover fewer than the four paths required by the authoritative text
+- **THEN** the check fails with an English diagnostic naming the uncovered paths and the suite exits non-zero
+
+#### Scenario: Extended check consistent
+- **WHEN** the compatibility matrix, path coverage and runtime-initialization whitelist are consistent with the authoritative text
+- **THEN** the check passes and reports the number of inspected items with the check count and gate dimensions unchanged
+
 ### Requirement: Dependency and license baseline
 
 New build tooling and libraries SHALL use their current latest stable release lines, with versions verified against the relevant release metadata and compatibility proven in the build. The AOT runtime license combination with AGPL-3.0 SHALL be reviewed under the project's ADR process and recorded in the license notices.
