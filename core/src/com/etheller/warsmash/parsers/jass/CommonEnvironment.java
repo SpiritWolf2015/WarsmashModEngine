@@ -200,6 +200,7 @@ public HandleJassType conditionfuncType;
 		Element skin;
 		final JassProgram jassProgramVisitor;
 		CSimulation simulation;
+		private JassAIEnvironment aiEnvironment;
 
 		CommonEnvironment(final JassProgram jassProgramVisitor, final DataSource dataSource,
 				final Viewport uiViewport, final Scene uiScene, final War3MapViewer war3MapViewer,
@@ -1788,6 +1789,10 @@ public HandleJassType conditionfuncType;
 			jassProgramVisitor.getJassNativeManager().createNative("FourCC", string2Rawcode);
 
 			registerRandomNatives(jassProgramVisitor, this.simulation);
+			jassProgramVisitor.getJassNativeManager().createNative("StartMeleeAI", new JassAIStartMeleeAI(this));
+			jassProgramVisitor.getJassNativeManager().createNative("StartCampaignAI", new JassAIStartCampaignAI(this));
+			jassProgramVisitor.getJassNativeManager().createNative("GetAIDifficulty",
+					new JassAIGetAIDifficulty(this, aidifficultyType));
 		}
 
 		static void registerAbilityUserDataHandleNatives(final JassProgram jassProgramVisitor,
@@ -1827,5 +1832,15 @@ public HandleJassType conditionfuncType;
 				throw new JassException(this.jassProgramVisitor.getGlobals(), "Exception on Line "
 						+ this.jassProgramVisitor.getGlobals().getLineNumber(), exc);
 			}
+		}
+
+		/** 装配完成后回填 melee AI 环境，供 AI 启动 native 委托。 */
+		public void setAIEnvironment(final JassAIEnvironment aiEnvironment) {
+			this.aiEnvironment = aiEnvironment;
+		}
+
+		/** 返回已装配的 melee AI 环境；未装配时为 null。 */
+		public JassAIEnvironment getAIEnvironment() {
+			return this.aiEnvironment;
 		}
 	}
