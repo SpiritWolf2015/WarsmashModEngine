@@ -77,6 +77,7 @@ BUILD_MARKERS = (
     (DESKTOP_BUILD_REL, "metadataCopy", "tracing agent merge"),
     (DESKTOP_BUILD_REL, "agent {", "tracing agent wiring"),
     (DESKTOP_BUILD_REL, "metadataCopy {", "agent merge wiring"),
+    (DESKTOP_BUILD_REL, "excludedModules.addAll", "Netty metadata repository exclusion"),
     (DESKTOP_BUILD_REL, "mergeWithExisting = true", "merge with existing config"),
     (ROOT_BUILD_REL, "resolutionStrategy.eachDependency", "LWJGL override rule"),
 )
@@ -441,6 +442,10 @@ def _self_test(texts, ci_text, guard, settings, metadata, config_bytes, normaliz
     weakened[DESKTOP_BUILD_REL] = (texts.get(DESKTOP_BUILD_REL) or "").replace(
         "mergeWithExisting = true", "")
     expect_hit("build wiring", _build_errors(weakened), "merge with existing config")
+    weakened = dict(texts)
+    weakened[DESKTOP_BUILD_REL] = (texts.get(DESKTOP_BUILD_REL) or "").replace(
+        "excludedModules.addAll", "")
+    expect_hit("build wiring", _build_errors(weakened), "Netty metadata repository exclusion")
 
     expect_clean("version lines", _version_errors(texts.get(ROOT_BUILD_REL)))
     expect_hit("version lines", _version_errors((texts.get(ROOT_BUILD_REL) or "").replace(

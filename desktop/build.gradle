@@ -104,6 +104,8 @@ graalvmNative {
     metadataRepository {
         enabled = true
         version = rootProject.ext.reachabilityMetadataVersion
+        // 1.0.24 只有 Netty 4.1.x 旧元数据，会 --exclude-config 掉 netty jar 自带的运行时初始化配置
+        excludedModules.addAll("io.netty:netty-common", "io.netty:netty-buffer", "io.netty:netty-transport", "io.netty:netty-resolver")
     }
 
     agent {
