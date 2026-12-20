@@ -862,15 +862,27 @@ def play_lobby(args):
     inputs_done = False
     connected = None
     if loaded:
+        # 菜单 Loaded 后 UI 帧还需要一点时间装配，过早点击会被忽略
+        time.sleep(5)
         window = play_window_id()
         if window is not None:
             play_input(("windowactivate", "--sync", window))
-        scale_x, scale_y, offset_x, offset_y = play_scale()
-        x = str(int(offset_x + PLAY_BATTLENET_POINT[0] * scale_x))
-        y = str(int(offset_y + PLAY_BATTLENET_POINT[1] * scale_y))
-        inputs_done = play_input(("mousemove", x, y, "click", "1"))
+            play_input(("windowraise", window))
+            time.sleep(1)
+        _, _, offset_x, offset_y = play_scale()
+        x = str(int(PLAY_BATTLENET_POINT[0] - offset_x))
+        y = str(int(PLAY_BATTLENET_POINT[1] - offset_y))
+        # 窗口相对坐标比屏幕坐标稳定：窗口管理器装饰与位置偏移由 --window 处理
+        click = (("mousemove", "--window", window, x, y, "click", "1")
+                 if window else ("mousemove", x, y, "click", "1"))
+        inputs_done = play_input(click)
         time.sleep(min(max(1, args.steps), 10))
         connected = lobby_established()
+        if connected is False:
+            # 再点一次并复核，避免 UI 装配或窗口焦点导致单次点击丢失
+            inputs_done = play_input(click) and inputs_done
+            time.sleep(5)
+            connected = lobby_established()
         if not play_screenshot(shot_path):
             emit("WARN: screenshot not captured; X11 tool unavailable")
     else:
