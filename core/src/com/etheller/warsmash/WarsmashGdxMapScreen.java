@@ -204,6 +204,7 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 		final JassAIEnvironment aiEnvironment = Jass2.loadAI(this.commonEnv, this.viewer.mapMpq,
 				this.viewer.getMapConfig(), WarsmashConstants.AI_FILE_LIST);
 		aiEnvironment.main();
+		aiEnvironment.startComputerPlayers();
 	}
 
 	public static DataSource parseDataSources(final DataTable warsmashIni) {

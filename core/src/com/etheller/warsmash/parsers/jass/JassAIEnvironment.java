@@ -1,7 +1,9 @@
 package com.etheller.warsmash.parsers.jass;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import com.etheller.interpreter.ast.debug.JassException;
@@ -67,12 +69,12 @@ public class JassAIEnvironment {
 
 	/** 由 StartMeleeAI 一类启动 native 委托，按槽位去重排队 AI 脚本线程。 */
 	public void startAI(final int playerIndex, final String script) {
-		if (!this.startedPlayers.add(playerIndex)) {
-			return;
-		}
 		final GlobalScope globals = this.jassProgramVisitor.getGlobals();
 		if (globals.getFunctionDefinitionByName(AI_ENTRY_FUNCTION) == null) {
 			InitializationDiagnostics.reportMissingThread(AI_ENTRY_FUNCTION);
+			return;
+		}
+		if (!this.startedPlayers.add(playerIndex)) {
 			return;
 		}
 		final AIDifficulty difficulty = getAIDifficulty(playerIndex);
@@ -86,5 +88,12 @@ public class JassAIEnvironment {
 	public AIDifficulty getAIDifficulty(final int playerIndex) {
 		final AIDifficulty difficulty = this.mapConfig.getPlayer(playerIndex).getAIDifficulty();
 		return (difficulty == null) ? AIDifficulty.NORMAL : difficulty;
+	}
+
+	/** 返回已排队 AI 线程的槽位索引，按升序，供诊断与确定性断言使用。 */
+	public List<Integer> getStartedPlayerIndices() {
+		final List<Integer> indices = new ArrayList<>(this.startedPlayers);
+		Collections.sort(indices);
+		return indices;
 	}
 }
