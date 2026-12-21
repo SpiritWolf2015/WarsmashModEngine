@@ -46,7 +46,7 @@ public class WarsmashConstants {
 	public static boolean LOAD_UNITS_FROM_WORLDEDIT_DATA = false;
 	public static boolean CRASH_ON_INCOMPATIBLE_132_FEATURES = false;
 	public static final boolean FIRE_DEATH_EVENTS_ON_REMOVEUNIT = false;
-	public static int INPUT_HOTKEY_MODE = 1;
+	public static int INPUT_HOTKEY_MODE = 0;
 	public static boolean PARSE_REIGN_OF_CHAOS_BETA_MODELS_INSTEAD = false;
 
 	public static boolean USE_NINE_ITEM_INVENTORY = true;

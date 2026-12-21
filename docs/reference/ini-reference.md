@@ -52,7 +52,7 @@ Path02="."
 | `EnableMusic` | 0 | 是否启用音乐 |
 | `LoadUnitsFromWorldEditData` | 0 | 从地图编辑器数据而非地图脚本加载单位；未充分测试，建议关闭 |
 | `CrashOnIncompatible132Features` | 0 | 目前无效果 |
-| `InputHotkeyMode` | 1 | `0`=地图编辑器/单位快捷键；`1`=强制 QWER/ASDF/ZXCV 网格 |
+| `InputHotkeyMode` | 0 | `0`=地图编辑器/单位快捷键；`1`=强制 QWER/ASDF/ZXCV 网格 |
 | `ParseReignOfChaosBetaModelsInstead` | 0 | 接受 RoC Beta 模型；仅影响 MDX 解析，普通用户不要开启 |
 
 ## `[GamingNetwork]`

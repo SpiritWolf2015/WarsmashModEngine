@@ -16,10 +16,10 @@ status: complete
 // Hotkey mode:
 //  0: hotkey data from the map editor or game units
 //  1: hotkey is forced to use QWER/ASDF/ZXCV grid
-InputHotkeyMode=1
+InputHotkeyMode=0
 ```
 
-`WarsmashConstants.java:53,82` 读取该值，默认 `1`（QWER 网格）。
+`WarsmashConstants.java:53,82` 读取该值，默认 `0`（War3 原生热键）。
 
 分发逻辑在 `MeleeUI.java:3999-4024` 的 `keyDown()`：
 
