@@ -1,6 +1,6 @@
 ---
 title: 快捷键系统
-last_updated: 2026-12-04
+last_updated: 2026-12-21
 status: complete
 ---
 
@@ -93,6 +93,14 @@ public int[][] commandCardGridHotkeys = {
 
 这些不在 `InputHotkeyMode` 的管理范围内。
 
+## 六、排查：按 B/A 没反应（默认模式变更说明）
+
+曾有玩家反馈：选中人族农民后按 B、A 不能弹出"建造国王祭坛"，但用鼠标点命令卡按钮可以完成。排查结论**不是代码回归**，而是当时的默认 `InputHotkeyMode=1`（QWER 网格）：B 不属于网格键位，A 落在网格 `[1][0]`，模式 1 的分派只看 `keycode == commandCardGridHotkeys[j][i]`，完全不读皮肤表里的 `Hotkey` 字段；鼠标点击走 `CommandCardIcon.touchDown/touchUp`，不经过该分派，所以仍然有效。键盘与鼠标最终都汇合到 `CommandCardIcon.onClick`。
+
+处理方式已落地：`core/assets/warsmash.ini` 的 `InputHotkeyMode` 与 `WarsmashConstants.INPUT_HOTKEY_MODE` 静态初始值改为 `0`，1.27a 资产中 `Units\CommandStrings.txt` 的 `[CmdBuildHuman] Hotkey=B` 因此重新参与判定。实测把 ini 改成 0 后按 A 立即触发原生"攻击"热键（命令卡进入目标选择态），证明原生热键链路完好；完整调用链与字段来源见 [快捷键分发链路源码分析](hotkey-source-analysis.md)。
+
+**使用自定义 ini 时**：`-ini` 指定的文件会覆盖默认值，若那份 ini 仍写着 `InputHotkeyMode=1`，B/A 依旧无效。核对 `WarsmashConstants.loadConstants` 读取的是当前生效 ini 的 `[Emulator]` 段，字段缺失时 `getFieldValue` 返回 `0`（即原生热键）。VM 验证用的 `warsmash-linux.ini` 也已同步设为 `0`。
+
 ## 代码索引
 
 | 主题 | 位置 |
@@ -109,4 +117,4 @@ public int[][] commandCardGridHotkeys = {
 - Tutorial → [加载测试地图](../getting-started/run-a-map.md)
 - How-to → [配置 Emulator 参数](../how-to/configure-emulator.md)
 - Reference → [ini 字段大全](../reference/ini-reference.md)
-- Explanation → [FDF UI 系统](ui-fdf.md)
+- Explanation → [快捷键分发链路源码分析](hotkey-source-analysis.md)
