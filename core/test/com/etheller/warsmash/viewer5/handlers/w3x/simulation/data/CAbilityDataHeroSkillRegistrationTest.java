@@ -24,6 +24,10 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.hu
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.paladin.CAbilityDivineShield;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.paladin.CAbilityHolyLight;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.paladin.CAbilityResurrect;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.firelord.CAbilitySummonLavaSpawn;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.firelord.CAbilitySummonVolcano;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.warden.CAbilitySummonSpiritOfVengeance;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.orc.shadowhunter.CAbilitySummonSerpentWard;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.CAbilityType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIds;
 import org.junit.jupiter.api.Test;
@@ -96,6 +100,35 @@ public class CAbilityDataHeroSkillRegistrationTest {
 		assertTrue(new CAbilityDataFactoryMassTeleport().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityMassTeleport);
 		assertTrue(new CAbilityDataFactoryThunderClap().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityThunderClap);
 		assertTrue(new CAbilityDataFactoryAvatar().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityAvatar);
+	}
+
+	@Test
+	public void summonFamilyRegistrationsResolveToTheirAbilities() {
+		final CAbilityData data = abilityData("AEsv", "ANlm", "ANvc", "AOwd");
+		final CAbility vengeance = data.createAbility(War3ID.fromString("AEsv"), HANDLE_ID);
+		assertTrue(vengeance instanceof CAbilitySummonSpiritOfVengeance);
+		assertEquals(OrderIds.spiritofvengeance, ((CAbilitySummonSpiritOfVengeance) vengeance).getBaseOrderId());
+		final CAbility lavaSpawn = data.createAbility(War3ID.fromString("ANlm"), HANDLE_ID);
+		assertTrue(lavaSpawn instanceof CAbilitySummonLavaSpawn);
+		assertEquals(OrderIds.lavamonster, ((CAbilitySummonLavaSpawn) lavaSpawn).getBaseOrderId());
+		final CAbility volcano = data.createAbility(War3ID.fromString("ANvc"), HANDLE_ID);
+		assertTrue(volcano instanceof CAbilitySummonVolcano);
+		assertEquals(OrderIds.volcano, ((CAbilitySummonVolcano) volcano).getBaseOrderId());
+		final CAbility serpentWard = data.createAbility(War3ID.fromString("AOwd"), HANDLE_ID);
+		assertTrue(serpentWard instanceof CAbilitySummonSerpentWard);
+		assertEquals(OrderIds.ward, ((CAbilitySummonSerpentWard) serpentWard).getBaseOrderId());
+	}
+
+	@Test
+	public void namedSummonConstructorsReturnTheirSpells() {
+		assertTrue(new CAbilityDataFactorySpiritOfVengeance().create(HANDLE_ID, CUSTOM_ALIAS)
+				instanceof CAbilitySummonSpiritOfVengeance);
+		assertTrue(new CAbilityDataFactoryLavaSpawn().create(HANDLE_ID, CUSTOM_ALIAS)
+				instanceof CAbilitySummonLavaSpawn);
+		assertTrue(new CAbilityDataFactoryVolcano().create(HANDLE_ID, CUSTOM_ALIAS)
+				instanceof CAbilitySummonVolcano);
+		assertTrue(new CAbilityDataFactorySerpentWard().create(HANDLE_ID, CUSTOM_ALIAS)
+				instanceof CAbilitySummonSerpentWard);
 	}
 
 	@Test

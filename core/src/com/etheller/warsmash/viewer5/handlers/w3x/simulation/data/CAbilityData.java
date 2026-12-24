@@ -111,6 +111,10 @@ public class CAbilityData {
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AOws"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityWarStomp()));
 
+		// 暗影猎手
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AOwd"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactorySerpentWard()));
+
 		// Burrow:
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Abun"), new CAbilityTypeDefinitionCargoHoldBurrow());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Astd"), new CAbilityTypeDefinitionStandDown());
@@ -132,6 +136,8 @@ public class CAbilityData {
 		// Warden
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEbl"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityBlink()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEsv"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactorySpiritOfVengeance()));
 
 		// ----Undead----
 		// 死亡骑士
@@ -160,6 +166,11 @@ public class CAbilityData {
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Ambt"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityMoonWell()));
 		// ----Neutral----
+		// 火焰领主：
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANlm"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryLavaSpawn()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANvc"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryVolcano()));
 		// 黑暗游侠：
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANch"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityCharm()));
