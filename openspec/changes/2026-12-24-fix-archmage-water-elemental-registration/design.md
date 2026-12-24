@@ -63,6 +63,16 @@
 
 无数据或配置迁移。实施顺序：四件套（1.x）→ 回归单测（2.x）→ 本机静态门禁与本地提交 → 同步 VM 并归一化 / 建基线（3.x）→ VM 编译、单测、集成验收（3.x / 4.x）→ `git diff --stat` 抽查、报告本地提交 hash 并明确**未推送** → 满足评审要求后归档并同步主 specs。回退策略：单测、制品、docs 分层提交，可分别 revert。
 
+## VM 验收记录（2026-12-24）
+
+按 D3 的同步口径把本机 HEAD `d618aee9` 完整同步到 Debian 13 XFCE VM，归一化 5184 / 5195 个含 CRLF 的文本文件后建最小 git 基线 `7c1b914`，`git update-ref refs/remotes/origin/main HEAD`。
+
+- 新增单测 `./gradlew :core:test --tests ...CAbilityDataHeroSkillRegistrationTest`：`BUILD SUCCESSFUL`，JUnit `tests=4 failures=0 errors=0 skipped=0`。
+- 真红核对：VM 副本临时移除 `AHwe` 注册行 → `4 tests completed, 2 failed`（`registeredHeroSkillResolvesToConstructibleAbilityType`、`registeredHeroSkillCreatesSummonWaterElementalAbility`）；还原后 `BUILD SUCCESSFUL`。这直接证明「恢复注册」是让断言转绿的原因，而非测试恒真。按 Goals 的边界，未做 native 冒烟或截图，不声称对战中召唤水元素已实测。
+- 六模块 `python3 tools/warsmash.py test --lite`：1163 tests / 0 failures / 0 errors / 0 skipped（`core` 752）。
+- `./gradlew build`：51 tasks，`BUILD SUCCESSFUL`。
+- `python3 tools/warsmash.py verify --skip-build`：`16 checks, 0 issues`、`openspec validate --all --strict` 80 passed / 0 failed、总行覆盖 30099/118593 (25.38%)、分支 8545/47763 (17.89%)、`OK: coverage gate passed`、变更行门禁 `SKIP: changed-line gate has no instrumented changed lines`。`check_java_format` 在 VM 上因 `origin/main = HEAD` 报 SKIP，与同步口径一致；本机侧该门禁对新增测试文件为 1 changed handwritten Java files inspected / 0 errors。
+
 ## Architecture Principles Compliance
 
 - **SRP**：注册表接线、能力构造、回归断言分别落在 `CAbilityData`、具名工厂、测试类，触及。

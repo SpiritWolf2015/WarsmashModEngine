@@ -13,15 +13,15 @@
 
 ## 3. VM 同步、编译与单测实测
 
-- [ ] 3.1 把本机 HEAD 同步到 Debian 13 XFCE VM：按 `git ls-files` 清单归一化 CRLF→LF（含 `gradlew`），在副本建最小 git 基线并 `git update-ref refs/remotes/origin/main HEAD`，核对 `git status` 与门禁不再全 SKIP。
-- [ ] 3.2 在 VM 上编译并运行新增单测（`python3 tools/warsmash.py test` 或 `:core:test --tests CAbilityDataHeroSkillRegistrationTest`），记录实际测试报告与通过 / 失败条数；另行核对「注册缺失会真红」的对照断言有效。
-- [ ] 3.3 在 VM 上跑 `./gradlew build` 与 `python3 tools/warsmash.py verify --skip-build`（check_all → openspec → coverage），报告 16 项门禁、`openspec validate --strict` 与覆盖率的实测输出，不虚构达标结论。
+- [x] 3.1 把本机 HEAD（`d618aee9`）同步到 Debian 13 XFCE VM：`git archive HEAD | ssh debian13 "tar -xf - -C /srv/WarsmashModEngine"` 后按 `git ls-files` 清单归一化 5184 / 5195 个含 CRLF 的文本文件（`gradlew` 由 CRLF 变 POSIX shell script / LF），在副本 `git add --pathspec-from-file` + `git commit` 建最小基线 `7c1b914` 并 `git update-ref refs/remotes/origin/main HEAD`；`git status --short` 只剩 VM 本地的 `warsmash-linux.ini` 与 `server/CommandLog.log`，门禁不再全 SKIP。
+- [x] 3.2 在 VM 上 `./gradlew :core:test --tests ...CAbilityDataHeroSkillRegistrationTest` 编译并运行新增单测：JUnit 报告 `tests=4 failures=0 errors=0 skipped=0`，四个方法全绿。`python3 tools/warsmash.py test --lite` 六模块全绿，汇总 1163 tests / 0 failures / 0 errors（`core` 752）。真红核对：在 VM 副本临时把 `AHwe` 注册行替换为注释后重跑，`4 tests completed, 2 failed`，失败的正是 `registeredHeroSkillResolvesToConstructibleAbilityType()` 与 `registeredHeroSkillCreatesSummonWaterElementalAbility()`；还原文件后再跑 `BUILD SUCCESSFUL`，证明断言对注册恢复敏感、修复确实生效。
+- [x] 3.3 在 VM 上 `./gradlew build`（51 tasks，7 executed，`BUILD SUCCESSFUL`）与 `python3 tools/warsmash.py verify --skip-build`（check_all → openspec → coverage，`EXIT=0`）：`Summary: 16 checks, 0 issues`（`check_java_format` 因 VM 基线 `origin/main = HEAD` 报 SKIP，按同步口径属预期），`openspec validate --all --strict` 80 passed / 0 failed，`COVERAGE: TOTAL line 30099/118593 (25.38%), branch 8545/47763 (17.89%), minimum 5.20%` + `OK: coverage gate passed`，`changed-line gate` 为 `SKIP: changed-line gate has no instrumented changed lines`。`check_all` 单独复核同样是 16 checks / 0 issues。
 
 ## 4. 集成验收与归档
 
-- [ ] 4.1 用 `git diff --stat` 抽查改动范围只含本 change 四件套、`core/test/` 新增测试与 `docs/development/build-and-test.md`，不含 `tools/checks/`、CI、AOT 元数据与依赖版本线。
-- [ ] 4.2 按项目流程做本地提交并报告本地提交 hash（明确**未推送**），验证 `check_java_format.py --base`、`check_commit_messages.py --base` 与 `git status --short` 干净。
-- [ ] 4.3 归档前复核本 change 的 delta 与主 specs 一致性，VM 实测结论写入 tasks / design 的验收记录。
+- [x] 4.1 `git diff --stat` 抽查：本 change 四件套、`core/test/.../CAbilityDataHeroSkillRegistrationTest.java` 与 `docs/development/build-and-test.md`，不含 `tools/checks/`、CI、AOT 元数据与依赖版本线。
+- [x] 4.2 本地提交 `d618aee9`「补充水元素注册修复的 openspec change 与回归单测」（修复代码本身为 `293d32cd`），明确**未推送**；`check_java_format.py --base origin/main`、`check_commit_messages.py --base origin/main`、`check_openspec.py` 与 `check_doc_links.py` 均通过。
+- [x] 4.3 归档前复核本 change 的 delta 与主 specs 一致性，VM 实测结论已写入 tasks 3.1–3.3 与 design 的验收记录段。
 
 ## Workflow follow-up
 
