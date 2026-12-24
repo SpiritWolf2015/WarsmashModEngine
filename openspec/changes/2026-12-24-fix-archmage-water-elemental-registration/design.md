@@ -43,7 +43,7 @@
 
 1. `getAbilityType('AHwe')` 非 null 且别名 / 代码 / 等级数固定——注册缺失时返回 null，会真红。
 2. `createAbility('AHwe', handleId)` 产出 `CAbilitySummonWaterElemental`——注册缺失时 `CAbilityData.createAbility()` 回退成 `CAbilityGenericDoNothing`，会真红；同时覆盖具名工厂的接线。
-3. 未注册代号（例如仍被注释的 `AHbz`）返回 null / `CAbilityGenericDoNothing`——证明断言对注册表内容敏感，而非恒真。
+3. 未注册代号（例如自定义 `A000`）返回 null / `CAbilityGenericDoNothing`——证明断言对注册表内容敏感，而非恒真；后续批次恢复其它技能注册时该对照代号保持不变。
 
 另直接调用 `CAbilityDataFactorySummonWaterElemental.create()` 断言返回类型与 `OrderIds.waterelemental`，隔离「工厂类本身」与「注册表接线」两个失败面。测试源码放在 `core/test/`，不进 `<module>/src` 硬门禁扫描范围，但仍须通过 `check_java_format.py` 增量 ratchet 与 `check_encoding.py` / `check_comment_language.py`；一文件一主体、中文职责注释、无 lambda / switch / 嵌套类型。
 

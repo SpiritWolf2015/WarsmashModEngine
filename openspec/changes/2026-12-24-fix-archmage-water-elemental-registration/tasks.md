@@ -7,7 +7,7 @@
 
 ## 2. 回归单测
 
-- [x] 2.1 在 `core/test/.../simulation/data/` 新增 `CAbilityDataHeroSkillRegistrationTest.java`：用 `FixedObjectData` + `Element` + `DataTable(StringBundle.EMPTY)` 内存装配，断言 `getAbilityType('AHwe')` 的别名 / 代码 / 等级数、`createAbility('AHwe', ...)` 产出 `CAbilitySummonWaterElemental`、具名工厂返回类型与 `OrderIds.waterelemental`，并用未注册代号 `AHbz` 作真红对照。
+- [x] 2.1 在 `core/test/.../simulation/data/` 新增 `CAbilityDataHeroSkillRegistrationTest.java`：用 `FixedObjectData` + `Element` + `DataTable(StringBundle.EMPTY)` 内存装配，断言 `getAbilityType('AHwe')` 的别名 / 代码 / 等级数、`createAbility('AHwe', ...)` 产出 `CAbilitySummonWaterElemental`、具名工厂返回类型与 `OrderIds.waterelemental`，并用自定义未注册代号 `A000` 作真红对照。
 - [x] 2.2 核对新增测试源码通过 `check_java_format.py --base origin/main` 增量 ratchet、`check_encoding.py`、`check_comment_language.py` 与一文件一主体，验证无 lambda / switch / 嵌套类型、中文职责注释与英文断言。
 - [x] 2.3 更新 `docs/development/build-and-test.md` 记录该回归单测与 VM 验收口径，维护 `last_updated` 与四向 See also，验证 `check_doc_links.py` 与 `python tools/check_all.py` 通过。
 

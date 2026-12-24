@@ -17,7 +17,7 @@ When `CAbilityData` is assembled from an in-memory `ObjectData` whose `GameObjec
 
 #### Scenario: Unregistered hero ability stays empty
 
-- **WHEN** a rawcode that has no entry in `codeToAbilityTypeDefinition` (such as the still-commented `AHbz`) is looked up on the same `CAbilityData`
+- **WHEN** a rawcode that has no entry in `codeToAbilityTypeDefinition` (such as the custom `A000` alias) is looked up on the same `CAbilityData`
 - **THEN** `getAbilityType()` returns null and `createAbility()` falls back to `CAbilityGenericDoNothing`, so tests that assert a concrete ability type fail rather than pass vacuously
 
 ### Requirement: Named ability constructors produce the concrete ability

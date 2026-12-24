@@ -15,35 +15,45 @@ import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbility;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbilityGenericDoNothing;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.CAbilitySpell;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.archmage.CAbilityBlizzard;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.archmage.CAbilityMassTeleport;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.archmage.CAbilitySummonWaterElemental;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.mountainking.CAbilityAvatar;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.mountainking.CAbilityThunderBolt;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.mountainking.CAbilityThunderClap;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.paladin.CAbilityDivineShield;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.paladin.CAbilityHolyLight;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.paladin.CAbilityResurrect;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.CAbilityType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIds;
 import org.junit.jupiter.api.Test;
 
-/** 职责：用内存对象数据验证大法师水元素技能的能力类型注册、具名工厂构造与未注册代号对照。 */
+/** 职责：用内存对象数据验证人族英雄技能的能力类型注册、具名工厂构造与未注册代号对照。 */
 public class CAbilityDataHeroSkillRegistrationTest {
 	private static final War3ID WATER_ELEMENTAL = War3ID.fromString("AHwe");
-	private static final War3ID BLIZZARD = War3ID.fromString("AHbz");
+	private static final War3ID CUSTOM_ALIAS = War3ID.fromString("A000");
 	private static final int HANDLE_ID = 4711;
 
-	private static CAbilityData abilityData() {
+	private static CAbilityData abilityData(final String... ids) {
 		final DataTable table = new DataTable(StringBundle.EMPTY);
-		final Element element = new Element("AHwe", table);
-		element.setField("levels", "3");
-		element.setField("code", "AHwe");
-		element.setField("Targs1", Arrays.asList("ground", "air"));
-		element.setField("UnitID1", "hfoo");
-		element.setField("DataA1", "1");
-		element.setField("Area1", "100");
-		element.setField("BuffID1", "B000");
 		final FixedObjectData objectData = new FixedObjectData(StringBundle.EMPTY);
-		objectData.put("AHwe", element);
+		for (final String id : ids) {
+			final Element element = new Element(id, table);
+			element.setField("levels", "3");
+			element.setField("code", id);
+			element.setField("Targs1", Arrays.asList("ground", "air"));
+			element.setField("UnitID1", "hfoo");
+			element.setField("DataA1", "1");
+			element.setField("Area1", "100");
+			element.setField("BuffID1", "B000");
+			objectData.put(id, element);
+		}
 		return new CAbilityData(objectData);
 	}
 
 	@Test
 	public void registeredHeroSkillResolvesToConstructibleAbilityType() {
-		final CAbilityType<?> type = abilityData().getAbilityType(WATER_ELEMENTAL);
+		final CAbilityType<?> type = abilityData("AHwe").getAbilityType(WATER_ELEMENTAL);
 		assertNotNull(type);
 		assertEquals(WATER_ELEMENTAL, type.getAlias());
 		assertEquals(WATER_ELEMENTAL, type.getCode());
@@ -52,7 +62,7 @@ public class CAbilityDataHeroSkillRegistrationTest {
 
 	@Test
 	public void registeredHeroSkillCreatesSummonWaterElementalAbility() {
-		final CAbility ability = abilityData().createAbility(WATER_ELEMENTAL, HANDLE_ID);
+		final CAbility ability = abilityData("AHwe").createAbility(WATER_ELEMENTAL, HANDLE_ID);
 		assertTrue(ability instanceof CAbilitySummonWaterElemental);
 		assertEquals(OrderIds.waterelemental, ((CAbilitySummonWaterElemental) ability).getBaseOrderId());
 	}
@@ -65,9 +75,33 @@ public class CAbilityDataHeroSkillRegistrationTest {
 	}
 
 	@Test
+	public void humanHeroSkillRegistrationsResolveToConcreteAbilities() {
+		final CAbilityData data = abilityData("AHhb", "AHds", "AHre", "AHbz", "AHmt", "AHtb", "AHtc", "AHav");
+		assertTrue(data.createAbility(War3ID.fromString("AHhb"), HANDLE_ID) instanceof CAbilityHolyLight);
+		assertTrue(data.createAbility(War3ID.fromString("AHds"), HANDLE_ID) instanceof CAbilityDivineShield);
+		assertTrue(data.createAbility(War3ID.fromString("AHre"), HANDLE_ID) instanceof CAbilityResurrect);
+		assertTrue(data.createAbility(War3ID.fromString("AHbz"), HANDLE_ID) instanceof CAbilityBlizzard);
+		assertTrue(data.createAbility(War3ID.fromString("AHmt"), HANDLE_ID) instanceof CAbilityMassTeleport);
+		assertTrue(data.createAbility(War3ID.fromString("AHtb"), HANDLE_ID) instanceof CAbilityThunderBolt);
+		assertTrue(data.createAbility(War3ID.fromString("AHtc"), HANDLE_ID) instanceof CAbilityThunderClap);
+		assertTrue(data.createAbility(War3ID.fromString("AHav"), HANDLE_ID) instanceof CAbilityAvatar);
+	}
+
+	@Test
+	public void namedHumanHeroConstructorsReturnConcreteSpells() {
+		assertTrue(new CAbilityDataFactoryHolyLight().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityHolyLight);
+		assertTrue(new CAbilityDataFactoryDivineShield().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityDivineShield);
+		assertTrue(new CAbilityDataFactoryResurrect().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityResurrect);
+		assertTrue(new CAbilityDataFactoryBlizzard().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityBlizzard);
+		assertTrue(new CAbilityDataFactoryMassTeleport().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityMassTeleport);
+		assertTrue(new CAbilityDataFactoryThunderClap().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityThunderClap);
+		assertTrue(new CAbilityDataFactoryAvatar().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityAvatar);
+	}
+
+	@Test
 	public void unregisteredHeroSkillStaysEmpty() {
-		final CAbilityData data = abilityData();
-		assertNull(data.getAbilityType(BLIZZARD));
-		assertTrue(data.createAbility(BLIZZARD, HANDLE_ID) instanceof CAbilityGenericDoNothing);
+		final CAbilityData data = abilityData("AHwe");
+		assertNull(data.getAbilityType(CUSTOM_ALIAS));
+		assertTrue(data.createAbility(CUSTOM_ALIAS, HANDLE_ID) instanceof CAbilityGenericDoNothing);
 	}
 }

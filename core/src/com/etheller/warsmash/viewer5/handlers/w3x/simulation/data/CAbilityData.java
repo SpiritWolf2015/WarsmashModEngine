@@ -73,30 +73,29 @@ public class CAbilityData {
 	private void registerCodes() {
 		// ----Human----
 		// Paladin:
-//		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHhb"),
-//				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityHolyLight(handleId, alias)));
-//		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHds"),
-//				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityDivineShield(handleId, alias)));
-//		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHre"),
-//				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityResurrect(handleId, alias)));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHhb"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryHolyLight()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHds"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryDivineShield()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHre"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryResurrect()));
 		// Archmage
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHwe"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactorySummonWaterElemental()));
-//		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHbz"),
-//				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityBlizzard(handleId, alias)));
-//		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHab"), new CAbilityTypeDefinitionSpellBase(
-//				(handleId, alias) -> new CAbilityBrilliance(handleId, alias, alias)));
-//		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHmt"),
-//				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityMassTeleport(handleId, alias)));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHbz"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryBlizzard()));
+		// AHab（辉煌光环）由 abilityBehaviors/auras.json 注册，不在此重复登记
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHmt"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryMassTeleport()));
 		// 山丘之王：
-//		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHtb"),
-//				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityThunderBolt(handleId, alias)));
-//		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHtc"),
-//				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityThunderClap(handleId, alias)));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHtb"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityThunderBolt()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHtc"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryThunderClap()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANfb"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityThunderBolt()));
-//		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHav"),
-//				new CAbilityTypeDefinitionSpellBase((handleId, alias) -> new CAbilityAvatar(handleId, alias)));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHav"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryAvatar()));
 		// 血魔法师：
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Apxf"), new CAbilityTypeDefinitionPhoenixFire());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHpx"),
