@@ -68,6 +68,17 @@
 
 无数据或配置迁移。顺序：子类与工厂（1.x）→ 注册行与单测（2.x）→ 本机门禁与本地提交 → VM 同步、编译、单测、整链验收（3.x）→ 报告本地提交 hash 并明确**未推送**。回退策略：子类、工厂、注册行、单测、制品分层提交，可分别 revert。
 
+## VM 验收记录（2026-12-24）
+
+按 D4 的同步口径把本机 HEAD `ca4f3b29` 同步到 Debian 13 XFCE VM，归一化 5209 / 5220 个含 CRLF 的文本文件后建最小 git 基线 `641aee9`，`git update-ref refs/remotes/origin/main HEAD`。
+
+- `:core:test --tests ...CAbilityDataHeroSkillRegistrationTest`：`BUILD SUCCESSFUL`，JUnit `tests=8 failures=0 errors=0 skipped=0`。
+- 真红核对：VM 副本临时移除 `AOwd` 注册行 → `tests=8 failures=1`（`summonFamilyRegistrationsResolveToTheirAbilities`）；还原后 `BUILD SUCCESSFUL`。按 Goals 的边界，未做 native 冒烟或截图，不声称这 4 个技能的召唤行为已与原版一致。
+- 六模块 `python3 tools/warsmash.py test --lite`：1167 tests / 0 failures / 0 errors / 0 skipped（`core` 756，比上一批 +2）。
+- `./gradlew build`：51 tasks，`BUILD SUCCESSFUL`。
+- `python3 tools/warsmash.py verify --skip-build`：`16 checks, 0 issues`、`openspec validate --all --strict` 82 passed / 0 failed、总行覆盖 30214/118639 (25.47%)、分支 8545/47763 (17.89%)、`OK: coverage gate passed`、变更行门禁 `SKIP: changed-line gate has no instrumented changed lines`。`check_java_format` 在 VM 上因 `origin/main = HEAD` 报 SKIP；本机侧对 17 个变更手写 Java 文件为 0 errors。
+- 剩余缺口：`heroAbilList` 中仍有 44 个 code 无任何注册，SLK 全部 code 中仍有 245 个缺失；它们大多需要新建专用 Java 实现，留待后续批次按字段布局逐批评估。
+
 ## Architecture Principles Compliance
 
 - **SRP**：每个子类只覆盖指令 id，每个工厂只构造一种能力，注册表只登记，测试只断言，触及。
