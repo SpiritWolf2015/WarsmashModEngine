@@ -13,9 +13,9 @@
 
 ## 3. 本机门禁、提交与 VM 实测
 
-- [ ] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、`check_encoding.py`、`check_doc_links.py` 与相关静态门禁，做本地提交并报告本地提交 hash（明确**未推送**）。
-- [ ] 3.2 按 VM 同步口径把本机 HEAD 同步到 Debian 13 XFCE VM，归一化 CRLF→LF 并更新最小 git 基线；在 VM 上编译并运行 `./gradlew :core:test --tests ...CAbilityDataHeroSkillRegistrationTest`，记录 JUnit 报告与真红 / 真绿对照。
-- [ ] 3.3 在 VM 上跑 `./gradlew build`、`python3 tools/warsmash.py test --lite` 与 `python3 tools/warsmash.py verify --skip-build`，报告 16 项门禁、openspec 严格校验、覆盖率与单测总数的实测输出，不虚构达标结论；把结果写回 tasks / design 的验收记录。
+- [x] 3.1 本机 `check_java_format.py --base origin/main`（9 changed handwritten Java files / 0 errors）、`check_openspec.py`（81 items）、`check_encoding.py`、`check_doc_links.py`、`check_comment_language.py`、`check_copyright.py`、`check_java_hotswap_shape.py`、`check_java_size.py`、`check_git_boundary.py`、`check_subagent_workflow.py`、`check_native_image_config.py`、`check_script_conventions.py`、`check_ini.py`、`check_proto.py`、`check_protocol.py`、`check_commit_messages.py` 全部 0 errors；本地提交 `ee22f17d`（明确**未推送**）。
+- [x] 3.2 按 VM 同步口径把本机 HEAD `ee22f17d` 同步到 Debian 13 XFCE VM：按 `git ls-files` 清单归一化 5196 / 5207 个含 CRLF 的文本文件，建最小基线 `a2ad5e5` 并 `update-ref`。`./gradlew :core:test --tests ...CAbilityDataHeroSkillRegistrationTest` 的 JUnit 报告 `tests=6 failures=0 errors=0 skipped=0`。真红核对：VM 副本临时移除 `AHbz` 注册行 → `6 tests completed, 1 failed`（`humanHeroSkillRegistrationsResolveToConcreteAbilities`），还原文件后 `BUILD SUCCESSFUL`，证明新增断言对批次 1 的注册敏感。
+- [x] 3.3 `python3 tools/warsmash.py test --lite`（六模块全绿，1165 tests / 0 failures / 0 errors，`core` 754）、`./gradlew build`（51 tasks，`BUILD SUCCESSFUL`）、`python3 tools/warsmash.py verify --skip-build`（`EXIT=0`）：`16 checks, 0 issues`、`openspec validate --all --strict` 81 passed / 0 failed、`COVERAGE: TOTAL line 30190/118615 (25.45%), branch 8545/47763 (17.89%)` + `OK: coverage gate passed`、变更行门禁 `SKIP: changed-line gate has no instrumented changed lines`。`check_java_format` 在 VM 上因 `origin/main = HEAD` 报 SKIP，与同步口径一致。
 
 ## Workflow follow-up
 
