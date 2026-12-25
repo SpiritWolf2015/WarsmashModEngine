@@ -50,6 +50,14 @@ W3AndroidEngine 用同一个 `CAbilityBlizzard` 类加三参构造（第三个�
 
 无数据或配置迁移。顺序：核心改动评审批次 → `CHarmfulAreas` 组(`AEsf` / `AUdd` / `ANrf`) → `AUan` 批次 → 每批本地提交并报告 hash（明确**未推送**）。
 
+## C 级实测结论
+
+核心改动批次把 D1 的「评审批次」落地为最小实现：`CHarmfulAreas` 只做有害区域的注册、武装、命中查询与过期清理，`Area` 拆成顶层 `CHarmfulArea`（符合 H1），不引入 W3AndroidEngine 的电脑玩家躲避 AI 与 `isRemovedFromGame` 依赖；`CSimulation` 只新增一个字段与访问器，不改既有仿真循环。因改动 `CSimulation.java`，按增量 ratchet 顺带收敛了该文件 23 条存量格式诊断（import 分组/未使用、`else` 同行、行宽、空格缩进、连续空行、孤立大括号），等价排版改写后单独整链验证无回归。
+
+技能批次 4 个全部按近似接线落地：`ANrf` 用 `CAbilityRainOfFire extends CAbilityBlizzard` 复用已验证的波次范围伤害，未动 `AHbz`；`AEsf` 与 `AUdd` 用 `CHarmfulAreas` + 具名枚举器 + `CStrikeRhythm` 实现各自节拍的范围伤害；`AUan` 以 `enumCorpsesInRange` 收集尸体后创建同类型单位并挂定时生命 buff。D1 中「补 CUnit 复活系列 API」与「抽取 CCreepCastAbility」经评审判定超出本批边界（会改 simulation 核心语义与野怪 AI），改为在类中文 Javadoc 留痕的省略项，未改 `CUnit`。
+
+VM 实测：17 tests / 0 failures；真红核对移除 `AEsf` 注册 → 17/1 failed，还原后绿；六模块 1176 tests / 0 failures；16 checks / 0 issues、openspec 86 passed、覆盖率 25.49% 通过。
+
 ## Architecture Principles Compliance
 
 - **SRP**：核心改动、基础设施、技能实现分层提交，触及。

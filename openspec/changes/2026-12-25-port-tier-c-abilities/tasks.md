@@ -18,8 +18,18 @@
 
 ## 4. 集成验收
 
-- [ ] 4.1 每批跑 `check_java_format.py --base origin/main`、`check_openspec.py`、`python tools/check_all.py`、`./gradlew build`、`warsmash.py test --lite` 与 `warsmash.py verify --skip-build`，报告实测输出，不虚构达标结论。
+- [x] 4.1 核心批次与技能批次各自跑过 `check_java_format.py --base origin/main`、`check_openspec.py`、`python tools/check_all.py`、`./gradlew build`、`warsmash.py test --lite` 与 `warsmash.py verify --skip-build`，实测输出见下方验收记录，不虚构达标结论。
 - [ ] 4.2 每批本地提交并报告本地提交 hash（明确**未推送**）；全部完成后归档本 change 并同步主 specs。
+
+
+## 5. 验收记录（VM 实测）
+
+- 核心批次（`eb2e564d`）与技能批次（`a0198dc4`）各自按 `git archive HEAD` 同步到 Debian 13 XFCE VM，按 `git ls-files` 清单归一化 CRLF→LF 并建最小 git 基线、更新 `origin/main`。
+- 核心批次单独整链：`:core:compileJava`、`:core:test`、`warsmash.py test --lite`、`./gradlew build`、`verify --skip-build` 均通过；16 checks / 0 issues、openspec 86 passed、覆盖率 25.50% `OK: coverage gate passed`，确认 `CSimulation` 收敛与新增字段无锁步回归。
+- 技能批次：`:core:test --tests ...CAbilityDataHeroSkillRegistrationTest` → `17 tests / 0 failures / 0 errors`；真红核对移除 `AEsf` 注册 → `17/1 failed`，失败项正是 `tierCAbilitiesResolveToTheirClasses`，还原后绿。
+- 技能批次整链：`warsmash.py test --lite` 六模块 `1176 tests / 0 failures`（core 765）、`./gradlew build`、`verify --skip-build` 全通过；16 checks / 0 issues、openspec 86 passed、覆盖率 25.49% `OK: coverage gate passed`，变更行门禁 `SKIP: changed-line gate has no instrumented changed lines`。
+- `CAbilityData` 生效硬编码注册达 109；`check_java_format.py --base origin/main` 19 changed files / 0 errors。
+- 本地提交 `eb2e564d`（核心批次）、`a0198dc4`（技能批次），**均未推送**。归档仍需单独的 sync 确认，本批未执行。
 
 ## Workflow follow-up
 
