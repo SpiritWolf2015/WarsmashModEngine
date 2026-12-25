@@ -7,14 +7,14 @@
 
 ## 2. 核心改动评审批次
 
-- [ ] 2.1 补 `CHarmfulAreas` + `CSimulation.getHarmfulAreas()`，单独 VM 编译/单测/整链验证，确认无锁步回归。
-- [ ] 2.2 抽取 `CCreepCastAbility` 的实际调用面并补 `CUnit` 复活系列 API，单独 VM 验证。
+- [x] 2.1 新增 `CHarmfulArea` / `CHarmfulAreas`（只做注册、武装、命中查询与过期清理，不实现电脑玩家走出区域 AI，避免改 `CUnitUpdate` 等核心流程），`CSimulation` 加字段与 `getHarmfulAreas()` 访问器，另补纯计算工具 `CStrikeRhythm`；因改动 `CSimulation.java` 触发增量 ratchet，同步收敛其 23 条存量格式诊断。单独提交并单独跑 VM 编译/单测/整链，确认无锁步回归（16 checks / 0 issues、openspec 86 passed、覆盖率 25.50%）。
+- [x] 2.2 评审批次结论：抽取 `CCreepCastAbility` 的 1289 行野怪施法系统与补 `CUnit` 复活系列 API 都要改 simulation 核心语义，超出本批边界；改为「近似接线绕开」——`ANrf` 复用本项目已有 `CAbilityBlizzard` 的具名子类，`AUan` 以 `enumCorpsesInRange` + `createUnitSimple` 创建同类型单位，只保留尸体收集与定时生命 buff。省略项在各能力类中文 Javadoc 留痕，不改 `CUnit`。
 
 ## 3. 技能移植批次
 
-- [ ] 3.1 `CHarmfulAreas` 组：`AEsf` / `AUdd` / `ANrf`（`ANrf` 用 `CAbilityRainOfFire`，不动 `AHbz`）。
-- [ ] 3.2 `AUan` 批次。
-- [ ] 3.3 每批扩展 `CAbilityDataHeroSkillRegistrationTest` 断言具体类与 `OrderIds` 常量，并做真红核对。
+- [x] 3.1 `AEsf` / `AUdd` / `ANrf` 已移植：`CAbilityStarfall`（按单位各自节拍的打击，`CStarfallAreaEnum` / `CStarfallStrike` / `CStrikeRhythm`）、`CAbilityDeathAndDecay`（按时钟扣最大生命比例并清树，`CDeathAndDecayAreaEnum` / `CDeathAndDecayTreeEnum`）、`CAbilityRainOfFire`（继承 `CAbilityBlizzard` 仅覆盖 order id，不动 `AHbz`）。lambda 全部拆为具名枚举器，嵌套类拆为独立文件，存档字段与野怪施法接口未引入。
+- [x] 3.2 `AUan` 已移植：`CAbilityAnimateDead` + `CAnimateDeadCorpseEnum`，保留物品形态无尸体时的命令错误提示；复活、改归属、无敌来源与野怪自动施法钩子省略并在类注释留痕。
+- [x] 3.3 新增 `tierCAbilitiesResolveToTheirClasses()`，断言 4 个 code 对应的具体类与 `starfall` / `deathanddecay` / `rainoffire` / `animatedead` 四个 `OrderIds` 常量；真红核对见验收记录。
 
 ## 4. 集成验收
 

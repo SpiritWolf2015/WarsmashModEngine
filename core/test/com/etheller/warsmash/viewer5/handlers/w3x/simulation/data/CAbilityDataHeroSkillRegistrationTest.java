@@ -33,6 +33,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.ne
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.brewmaster.CAbilityBreathOfFire;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.brewmaster.CAbilityDrunkenHaze;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.brewmaster.CAbilityStormEarthAndFire;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.firelord.CAbilityRainOfFire;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.firelord.CAbilitySummonLavaSpawn;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.firelord.CAbilitySummonVolcano;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.malganis.CAbilityDarkConversion;
@@ -40,6 +41,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.ne
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.tinker.CAbilityEngineeringUpgrade;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.keeper.CAbilityEntanglingRoots;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.keeper.CAbilityTranquility;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.moonpriestess.CAbilityStarfall;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.warden.CAbilityFanOfKnives;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.warden.CAbilitySummonSpiritOfVengeance;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.orc.blademaster.CAbilityMirrorImage;
@@ -47,6 +49,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.or
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.orc.shadowhunter.CAbilityBigBadVoodoo;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.orc.shadowhunter.CAbilitySummonSerpentWard;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.undead.cryptlord.CAbilityLocustSwarm;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.undead.deathknight.CAbilityAnimateDead;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.undead.lich.CAbilityDeathAndDecay;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.undead.lich.CAbilityFrostNova;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.CAbilityType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIds;
@@ -261,6 +265,23 @@ public class CAbilityDataHeroSkillRegistrationTest {
 		assertTrue(data.createAbility(War3ID.fromString("AOmi"), HANDLE_ID) instanceof CAbilityMirrorImage);
 		assertEquals(OrderIds.mirrorimage,
 				((CAbilityMirrorImage) data.createAbility(War3ID.fromString("AOmi"), HANDLE_ID)).getBaseOrderId());
+	}
+
+	@Test
+	public void tierCAbilitiesResolveToTheirClasses() {
+		final CAbilityData data = abilityData("AEsf", "AUdd", "ANrf", "AUan");
+		assertTrue(data.createAbility(War3ID.fromString("AEsf"), HANDLE_ID) instanceof CAbilityStarfall);
+		assertEquals(OrderIds.starfall,
+				((CAbilityStarfall) data.createAbility(War3ID.fromString("AEsf"), HANDLE_ID)).getBaseOrderId());
+		assertTrue(data.createAbility(War3ID.fromString("AUdd"), HANDLE_ID) instanceof CAbilityDeathAndDecay);
+		assertEquals(OrderIds.deathanddecay,
+				((CAbilityDeathAndDecay) data.createAbility(War3ID.fromString("AUdd"), HANDLE_ID)).getBaseOrderId());
+		assertTrue(data.createAbility(War3ID.fromString("ANrf"), HANDLE_ID) instanceof CAbilityRainOfFire);
+		assertEquals(OrderIds.rainoffire,
+				((CAbilityRainOfFire) data.createAbility(War3ID.fromString("ANrf"), HANDLE_ID)).getBaseOrderId());
+		assertTrue(data.createAbility(War3ID.fromString("AUan"), HANDLE_ID) instanceof CAbilityAnimateDead);
+		assertEquals(OrderIds.animatedead,
+				((CAbilityAnimateDead) data.createAbility(War3ID.fromString("AUan"), HANDLE_ID)).getBaseOrderId());
 	}
 
 	@Test

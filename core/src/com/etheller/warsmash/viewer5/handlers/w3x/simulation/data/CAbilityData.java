@@ -201,6 +201,15 @@ public class CAbilityData {
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryStormEarthAndFire()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AOmi"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryMirrorImage()));
+		// 按资产 SLK 移植的 C 级引导范围技能（近似接线，边界见各类注释）
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEsf"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryStarfall()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AUdd"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryDeathAndDecay()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANrf"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryRainOfFire()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AUan"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryAnimateDead()));
 		// ----Neutral----
 		// 阿克蒙德：
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANfd"),
