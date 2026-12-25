@@ -176,6 +176,9 @@ public class CAbilityData {
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Ambt"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityMoonWell()));
 		// ----Neutral----
+		// 阿克蒙德：
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANfd"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryFingerOfDeath()));
 		// 恐惧魔王 / 炼金术士：
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANdc"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryDarkConversion()));

@@ -8,11 +8,12 @@
 ## 2. 核心 API 与共享基础设施批次
 
 - [ ] 2.1 按 design 的核心 API 前置清单分批补齐并逐批 VM 编译/单测验证；不改 20 Hz 固定步长、种子随机与渲染线程状态所有权。
-- [ ] 2.2 补 `CAreaTargetVisibility` / `CBuffSpellArt` / `CSpellDamageFlags` / `CStrikeRhythm` / `CIllusions` / `CUnitPriorityLoopData` 与各 `CBuff*`，按本项目规范（TAB 缩进、一文件一主体、中文注释）重写。
+- [ ] 2.2 补 `CAreaTargetVisibility` / `CBuffSpellArt` / `CSpellDamageFlags` / `CStrikeRhythm` / `CIllusions` / `CUnitPriorityLoopData` 与各 `CBuff*`，按本项目规范（TAB 缩进、一文件一主体、中文注释）重写。首批已落 `CAreaTargetVisibility` 枚举（含类级与枚举值中文 Javadoc），其余待后续批次。
 
 ## 3. 技能移植批次
 
-- [ ] 3.1 无重型依赖组：`ANeg`(专用 definition 4 类)、`ANfd`(剥离存档)、`ANef`(剥离存档)、`AOmi`(需 `CIllusions`)。
+- [x] 3.1a `ANfd`（死亡之指）已移植：新增 `CAbilityFingerOfDeath` 与具名工厂、补 `ANfd` 注册，剥离 `Saved*` 存档耦合、把闪电名改为 `War3ID`、伤害改本项目布尔标志形式并省略魔免抗性覆写；扩展单测 `tierBFingerOfDeathResolvesToItsClass()`，VM `:core:compileJava` 编译探测通过。
+- [ ] 3.1b 无重型依赖组剩余：`ANeg`(专用 definition 4 类)、`ANef`(剥离存档)、`AOmi`(需 `CIllusions`)。
 - [ ] 3.2 `CAreaTargetVisibility` + `CBuffSpellArt` 组：`AEtq` / `AHdr` / `ANab` / `ANdh` / `ANhs` / `ANst` / `AOvd`。
 - [ ] 3.3 剩余组：`ANfl` / `AUls`（`AUls` 的 switch 改 if-else）。
 - [ ] 3.4 每批扩展 `CAbilityDataHeroSkillRegistrationTest` 断言具体类与 `OrderIds` 常量，并做真红核对。

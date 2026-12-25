@@ -25,6 +25,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.hu
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.paladin.CAbilityHolyLight;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.paladin.CAbilityResurrect;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.alchemist.CAbilityTransmute;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.archimonde.CAbilityFingerOfDeath;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.brewmaster.CAbilityBreathOfFire;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.firelord.CAbilitySummonLavaSpawn;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.firelord.CAbilitySummonVolcano;
@@ -184,6 +185,16 @@ public class CAbilityDataHeroSkillRegistrationTest {
 				instanceof CAbilityDarkConversion);
 		assertTrue(new CAbilityDataFactoryTransmute().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityTransmute);
 		assertTrue(new CAbilityDataFactoryFarSight().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityFarSight);
+	}
+
+	@Test
+	public void tierBFingerOfDeathResolvesToItsClass() {
+		final CAbilityData data = abilityData("ANfd");
+		final CAbility fingerOfDeath = data.createAbility(War3ID.fromString("ANfd"), HANDLE_ID);
+		assertTrue(fingerOfDeath instanceof CAbilityFingerOfDeath);
+		assertEquals(OrderIds.fingerofdeath, ((CAbilityFingerOfDeath) fingerOfDeath).getBaseOrderId());
+		assertTrue(new CAbilityDataFactoryFingerOfDeath().create(HANDLE_ID, CUSTOM_ALIAS)
+				instanceof CAbilityFingerOfDeath);
 	}
 
 	@Test
