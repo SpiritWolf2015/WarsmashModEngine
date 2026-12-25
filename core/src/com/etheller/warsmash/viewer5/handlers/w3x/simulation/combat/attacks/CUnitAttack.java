@@ -21,7 +21,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.repl
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.unit.NonStackingStatBuff;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.TextTagConfigType;
 
-/** 基于单位数据的战斗攻击基类。我很想按武器类型拆成子类，但后来发现混乱之治里的弩车在升级穿刺之箭后大概同时具备溅射距离与范围效果，说明这些行为并非互斥。之后我复查后认定，在混乱之治中穿刺之箭升级并不与 UnitWeapons.slk 的伤害溅射战斗设置交互，因为其中很多设置当时并不存在。因此我会尽量模拟这些攻击。
+/** 基于单位数据的战斗攻击基类。我很想按武器类型拆成子类，但后来发现混乱之治里的弩车在升级穿刺之箭后大概同时具备溅射距离与范围效果，说明这些行为并非互斥。之后我复查后认定，
+ * 在混乱之治中穿刺之箭升级并不与 UnitWeapons.slk 的伤害溅射战斗设置交互，因为其中很多设置当时并不存在。因此我会尽量模拟这些攻击。
  */
 public abstract class CUnitAttack {
 	private float animationBackswingPointBase;
@@ -53,8 +54,17 @@ public abstract class CUnitAttack {
 
 	private Map<String, List<NonStackingStatBuff>> nonStackingFlatBuffs = new HashMap<>();
 	private Map<String, List<NonStackingStatBuff>> nonStackingPctBuffs = new HashMap<>();
-	
+
 	protected CUnitAttackReplacementEffect attackReplacement = null;
+
+	/** 挂载或清除攻击替换效果；清除后 CUnitAttackMissile 回落到单位自身的投射物美术与速度。 */
+	public void setAttackReplacement(final CUnitAttackReplacementEffect attackReplacement) {
+		this.attackReplacement = attackReplacement;
+	}
+
+	public CUnitAttackReplacementEffect getAttackReplacement() {
+		return this.attackReplacement;
+	}
 
 	// calculate
 	private int totalBaseDamage;
@@ -125,8 +135,7 @@ public abstract class CUnitAttack {
 			for (final NonStackingStatBuff buff : this.nonStackingFlatBuffs.get(key)) {
 				if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
 					buffForKey += buff.getValue();
-				}
-				else {
+				} else {
 					buffForKey = Math.max(buffForKey, buff.getValue());
 				}
 			}
@@ -138,12 +147,10 @@ public abstract class CUnitAttack {
 			for (final NonStackingStatBuff buff : this.nonStackingPctBuffs.get(key)) {
 				if (buffForKey == null) {
 					buffForKey = buff.getValue();
-				}
-				else {
+				} else {
 					if (key.equals(NonStackingStatBuff.ALLOW_STACKING_KEY)) {
 						buffForKey += buff.getValue();
-					}
-					else {
+					} else {
 						buffForKey = Math.max(buffForKey, buff.getValue());
 					}
 				}
@@ -423,13 +430,17 @@ public abstract class CUnitAttack {
 				if (priority == CUnitAttackPreDamageListenerPriority.ATTACKREPLACEMENT && this.attackReplacement != null && this.attackReplacement.getPreDamageListeners() != null) {
 					for (CUnitAttackPreDamageListener listener : this.attackReplacement.getPreDamageListeners()) {
 						if (allowContinue.isAllowSamePriorityStacking()) {
-							allowContinue = listener.onAttack(simulation, attacker, target, weaponType, attackType, weaponType.getDamageType(), result);
+							allowContinue = listener.onAttack(
+									simulation, attacker, target,
+									weaponType, attackType, weaponType.getDamageType(), result);
 						}
 					}
 				} else {
 					for (CUnitAttackPreDamageListener listener : attacker.getPreDamageListenersForPriority(priority)) {
 						if (allowContinue.isAllowSamePriorityStacking()) {
-							allowContinue = listener.onAttack(simulation, attacker, target, weaponType, attackType, weaponType.getDamageType(), result);
+							allowContinue = listener.onAttack(
+									simulation, attacker, target,
+									weaponType, attackType, weaponType.getDamageType(), result);
 						}
 					}
 				}
@@ -438,12 +449,10 @@ public abstract class CUnitAttack {
 		if (result.isMiss()) {
 			if (this.weaponType == CWeaponType.ARTILLERY) {
 				result.setDamageMultiplier(simulation.getGameplayConstants().getMissDamageReduction());
-			}
-			else if (this.weaponType == CWeaponType.MSPLASH) {
+			} else if (this.weaponType == CWeaponType.MSPLASH) {
 				result.setDamageMultiplier(simulation.getGameplayConstants().getMissDamageReduction());
 				simulation.spawnTextTag(attacker, attacker.getPlayerIndex(), TextTagConfigType.CRITICAL_STRIKE, "miss");
-			}
-			else {
+			} else {
 				result.setBaseDamage(0);
 				result.setBonusDamage(0);
 				result.setDamageMultiplier(0);
@@ -457,8 +466,7 @@ public abstract class CUnitAttack {
 		if (!result.isMiss() && (result.getDamageMultiplier() != 1) && (result.getDamageMultiplier() != 0)) {
 			simulation.spawnTextTag(attacker, attacker.getPlayerIndex(), TextTagConfigType.CRITICAL_STRIKE,
 					Math.round(result.computeFinalDamage()));
-		}
-		else if (result.getBonusDamage() != 0) {
+		} else if (result.getBonusDamage() != 0) {
 			simulation.spawnTextTag(attacker, attacker.getPlayerIndex(), TextTagConfigType.BASH,
 					Math.round(result.getBonusDamage()));
 		}

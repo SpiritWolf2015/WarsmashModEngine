@@ -33,6 +33,11 @@
   `orbDamageBonuses.json` 移除（`ANbs` 为纠正上批的不精确接线，回归 todo 待其击杀召唤机制单独处理）；
   扩展两组单测断言，并确认 `CUnitAttackReplacementEffect` 仍是自动生成存根、投射物替换需单列核心批次。
 
+- [x] 2.8 第六批（投射物替换基建）：把 `CUnitAttackReplacementEffect` 从自动生成存根实现为可配置值对象
+  （投射物美术/速度/弧度/追踪标志与攻击前监听器），给 `CUnitAttack` 加 `setAttackReplacement` / `getAttackReplacement`，
+  顺带收敛其 10 条存量格式诊断；新增契约单测断言数值往返与 `CUnitAttackMissile` 的委托/清除回落。
+  同时用 1.27a `UI\WorldEditStrings.txt` 确认 Data 列语义并写入 design，明确挂载与资产通路留核心批次。
+
 ## 3. 集成验收
 
 - [x] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、`python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。

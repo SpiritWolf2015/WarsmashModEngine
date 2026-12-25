@@ -67,6 +67,23 @@ JSON 后加载覆盖 Java definition。因新增注册让 `registerCodes()` 到 
 （`[AHfa]` / `[ANba]` 的 `Missileart` / `Missilespeed` / `MissileHoming`），但
 `CUnitAttackReplacementEffect` 仍是自动生成存根、`CUnitAttack` 也没有挂载入口，需改核心类，单列后续核心批次。
 
+### D5 Data 列语义以 WorldEditStrings 为准，投射物替换分两步
+
+从 1.27a `UI\WorldEditStrings.txt`（UTF-8）查到的本地化语义：`HFA1`/`NBA1`/`IDAM` = 伤害奖励，
+`HCA1`/`POA1` = 额外伤害，`NBA2` = 召唤单位数量，`NBA3` = 召唤单位持续时间(秒)，`Nbau` = 召唤单位 UnitID；
+而 `FLK1` = 中等伤害范围、`LIT1` = 图像延迟、`SAL1` = 营救费用、`WAR1` = 践踏几率(%)、
+`SSK1` = 减少伤害几率(%)、`POI1` = 每秒伤害、`SPA1` = 蜘蛛容量、`EFK1` = 每个目标的伤害。
+这直接证明「单位攻击附带」族不能沿用第一批的 `addBonusDamageDealt(DataA)` 模板批量接线，
+必须逐个子族按语义选模板，是「不凭技能名猜 Data 列」的客观依据。
+
+投射物美术替换的渲染与判定基建本来就在（`CUnitAttackMissile` 的四个取值方法在 `attackReplacement != null`
+时委托、`War3MapViewerSimulationRenderController` 从 `unitAttack.getProjectileArt()` 取美术）。
+第六批把 `CUnitAttackReplacementEffect` 从存根实现为值对象并给 `CUnitAttack` 加了挂载入口，
+收敛了 10 条存量格式诊断；但还差两步才能生效：`Missileart` / `Missilespeed` / `MissileHoming` / `Missilearc`
+只在 `Units\*AbilityFunc.txt`（`AbilityData.slk` 95 列里没有），需要资产字段通路；
+`CAbilityAbilityBuilderGenericActive` 里的 `caster.addAttackReplacement(...)` 仍是注释，需要 `CUnit` 侧优先级挂载。
+这两步触及核心类与资产加载，单列后续核心批次，不在本批冒充已完整实现。
+
 ## Risks / Trade-offs
 
 - [JSON 配置语法错误在运行时才暴露] → 用 `AbilityBuilderParserUtil` 的解析器契约单测覆盖新增文件，并在 native 冒烟里观察启动日志。
