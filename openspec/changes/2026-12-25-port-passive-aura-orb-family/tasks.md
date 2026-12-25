@@ -14,9 +14,29 @@
 
 ## 3. 集成验收
 
-- [ ] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、`python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。
-- [ ] 3.2 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 单测 / 真红真绿 / `test --lite` / `./gradlew build` / `verify --skip-build`，报告 16 项门禁、openspec 与覆盖率实测输出。
-- [ ] 3.3 执行 native 冒烟：纯配置变化沿用现有 native binary（Java 未变则不必重编译），用 `play --mode native --loadfile` + 临时 ini 断言地图加载标记，记录日志与截图实测结果。
+- [x] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、`python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。
+- [x] 3.2 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 单测 / 真红真绿 / `test --lite` / `./gradlew build` / `verify --skip-build`，报告 16 项门禁、openspec 与覆盖率实测输出。
+- [x] 3.3 执行 native 冒烟：纯配置变化沿用现有 native binary（Java 未变则不必重编译），用 `play --mode native --loadfile` + 临时 ini 断言地图加载标记，记录日志与截图实测结果。
+
+
+## 4. 第一批验收记录（VM 实测）
+
+- 本机提交 `cd2e05c5`（change 四件套 + `orbDamageBonuses.json` + `OrbDamageBonusConfigurationTest` + 文档），**未推送**。
+- 按口径全量同步到 Debian 13 XFCE VM，归一化 5320 个文件并更新最小 git 基线。
+- `audit-abilities --asset-codes /tmp/alias_code.tsv`：接线前 `behavior_ids=94 / union=202 / todo=221`，接线后
+  `behavior_ids=98 / union=206 / todo=217`；`AIfb AIlb AIob AIzb` 四个 id 从 todo 消失。
+- `:core:test --tests ...OrbDamageBonusConfigurationTest` → `1 test / 0 failures`；真红核对把 `"dataField": "A"` 临时改成
+  `"B"`：首次因 Gradle `:core:test` 判 UP-TO-DATE 未生效，改用 `--rerun-tasks` 后 `1/1 failed`
+  （`orbDamageBonusConfigurationParsesWithDataDrivenDamage`），还原后绿。此为本族独有的「配置型真红需 `--rerun-tasks`」口径。
+- `CAbilityDataHeroSkillRegistrationTest` 18 tests / 0 failures；`test --lite` / `./gradlew build` / `verify --skip-build`
+  全通过；16 checks / 0 issues、openspec 88 passed、覆盖率 25.50% `OK: coverage gate passed`。
+- native 冒烟：本批未改 `core/src` 生产 Java，沿用上一批重编译的 native binary（未再次 `nativeCompile`）；
+  `play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m" --wait 120 --steps 8`
+  → `OK: playtest log assertions passed`、`PLAY_EXIT=0`，`WarsmashGdxMapScreen - Loaded` 命中 1 次、截图 1.40 MiB，
+  一条脚本输入 WARN（`CBehaviorMove - init path` 未观察到）。
+- 已知边界：native binary 的 cwd 是 `desktop/build/native/nativeCompile`，不含 `abilityBehaviors` 目录，
+  因此新增 JSON 配置在 native 冒烟中不加载；配置正确性由解析契约单测与审计覆盖，冒烟只验证启动与地图加载。
+  1.27a WAV 的 `sector adpcm reconstruction exception` 与 `Missing handler for ...wav` 沿用上一批记录，不阻断地图加载。
 
 ## Workflow follow-up
 
