@@ -66,6 +66,8 @@ public class CAbilityDataHeroSkillRegistrationTest {
 			element.setField("levels", "3");
 			element.setField("code", id);
 			element.setField("Targs1", Arrays.asList("ground", "air"));
+			element.setField("Targs2", Arrays.asList("ground", "air"));
+			element.setField("Targs3", Arrays.asList("ground", "air"));
 			element.setField("UnitID1", "hfoo");
 			element.setField("DataA1", "1");
 			element.setField("Area1", "100");
