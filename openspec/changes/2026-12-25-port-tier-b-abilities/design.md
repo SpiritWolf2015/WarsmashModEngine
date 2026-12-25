@@ -57,6 +57,12 @@ A 级已验证「在移植类内吸收 API 差异」可行，但 B 级有 4 类�
 
 无数据或配置迁移。顺序：核心 API 与共享基础设施批次 → 无重型依赖技能批次 → `CAreaTargetVisibility` 组批次 → 剩余批次 → 每批本地提交并报告 hash（明确**未推送**）。
 
+## B 级收尾批实测结论
+
+13 个 B 级技能全部接线（本地提交 `722e75cf` / `f465ec45`）。收尾 5 个的策略分两类：`ANfl` 按 W3AndroidEngine 近似完整移植，仅剥离存档、换闪电 id 与范围目标判定、把两个 lambda 拆成具名枚举器与比较器；`ANeg` 用专用 definition 四件套实现等级梯度数据，但技能替换不维护英雄已学列表、不改 `CAbility` 的 hero 标记；`ANef` / `AOmi` / `AUls` 因本项目缺单位隐藏、幻象、攻击后监听与位置重设 API，改用按 SLK 字段布局的近似接线，省略项逐类在中文 Javadoc 留痕，未触及 `CSimulation` / `CUnit` 核心语义。
+
+VM 实测：16 tests / 0 failures；真红核对移除 `ANfl` 注册 → 16/1 failed，还原后绿；六模块 1175 tests / 0 failures；16 checks / 0 issues、openspec 86 passed、覆盖率 25.51% 通过。首轮单测因专用 definition 逐等级读 `TargsN` 而内存装配只有 `Targs1` 触发 NPE，补齐 `Targs2`/`Targs3` 后转绿——这也是「专用 definition 需要完整等级字段」的实测证据。
+
 ## Architecture Principles Compliance
 
 - **SRP**：核心 API 补齐、基础设施、技能实现分层提交，触及。
