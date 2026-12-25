@@ -59,6 +59,40 @@
   → `OK: playtest log assertions passed`、`PLAY_EXIT=0`，地图标记命中 1 次、截图 1.40 MiB，一条脚本输入 WARN。
   已知边界同第一批（native cwd 不含 `abilityBehaviors`、1.27a WAV ADPCM 异常）。
 
+## 6. 第三批（D4）验收记录（VM 实测）
+
+- 本机提交 `1d23ee09`（自动施法箭仿真接线 + 单测 + change/文档）、`dc6ea46b`（存量 `LevelDataValueObjectContractTest`
+  适配新构造并补断言），**均未推送**。改了生产 Java，触发 7 个手写 Java 文件的增量格式 ratchet（5 个改动文件 + 存量测试），
+  收敛了 4 个存量文件的 7 条格式诊断。
+- 编译探测 `:core:compileJava` 通过；首轮 `:core:test` 因存量测试用旧的单参构造失败，改为三参构造并补 `getDamage` /
+  `getManaCost` 断言后转绿。
+- `AutocastArrowContractTest` 2 tests / 0 failures；真红核对把 `DATA_A + level` 临时改成 `DATA_B + level` →
+  2/1 failed（`levelDataReadsDamageAndManaCostFromEditorFields`），还原后绿。
+- `CAbilityDataHeroSkillRegistrationTest` 18 tests / 0 failures；`test --lite` / `build` / `verify --skip-build` 全通过；
+  16 checks / 0 issues、openspec 88 passed、覆盖率 25.51% `OK: coverage gate passed`。
+
+### native 编译的首次失败与缓解（如实记录）
+
+- 首次 `python3 tools/warsmash.py native --full` 失败（`BUILD FAILED in 16m 37s`，`:desktop:nativeCompile` 非零退出），
+  错误报告 `desktop/build/native/nativeCompile/svm_err_b_20261225T175433.888_pid36168.md`。
+  根因是 `PermanentBailoutException: Compilation exceeded 300.000 seconds (GC time is 485678 ms of 486740 ms elapsed)`
+  与 `GC warning: 519.9s spent in 1739 GCs`，即 6.60GiB 编译堆下 GC 占满编译时间，属 VM 内存资源问题，
+  **不是本批 Java 代码的封闭世界或元数据错误**；`--no-fallback` 固定不变，未采用报告里建议的 `-H:+EnableFallbackCompilation`。
+- 失败时旧 native binary 被清理，因此冒烟无法沿用旧产物。缓解措施：`./gradlew --stop` 停掉残留 Gradle daemon、
+  `swapoff -a && swapon -a` 把 swap 从 1.8GiB 占用清零，随后重试同一命令。
+
+### native 冒烟最终结论
+
+- 缓解后重试 `python3 tools/warsmash.py native --full` 成功：`Finished generating 'warsmash' in 5m 41s`、
+  `BUILD SUCCESSFUL in 6m 3s`、128.31 MiB 可执行文件（含 D4 的 `CAutocastArrowDamageListener` 等新类），
+  `SKIP: native diagnostics post-processing`。编译时间从 16m37s（失败）降到 6m3s，进一步印证首次失败为内存/GC 抖动。
+- `python3 tools/warsmash.py play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m"
+  --wait 120 --steps 8 --out /tmp/native-smoke-d4` → `OK: playtest log assertions passed`、`PLAY_EXIT=0`；
+  `WarsmashGdxMapScreen - Loaded` 命中 1 次、截图 1.37 MiB、两条脚本输入 WARN
+  （`Selecting a unit`、`CBehaviorMove - init path` 未观察到）。日志无 `ColdArrows` / `AutocastArrow` 相关异常。
+- 冒烟只验证启动、OpenGL 上下文与地图加载，不验证自动施法箭的具体数值行为；后者由 `AutocastArrowContractTest`
+  与真红核对覆盖。1.27a WAV ADPCM 异常沿用前批记录，不阻断地图加载。
+
 ## Workflow follow-up
 
 - 本族后续批次：箭类 orb → 单位攻击附带 → 43 个被动 → `Aapl` 敌对 dot 光环；每批沿用同一验收链。
