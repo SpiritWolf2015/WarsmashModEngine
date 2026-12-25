@@ -127,6 +127,27 @@
   --wait 120 --steps 8 --out /tmp/native-smoke-d5p4` → `OK: playtest log assertions passed`、`PLAY_EXIT=0`；
   地图标记命中 1 次、截图 231 KiB、两条脚本输入 WARN。冒烟只验证启动与地图加载，箭类数值行为由单测与真红覆盖。
 
+## 8. 第五批验收记录（VM 实测）
+
+- 本机提交 `bacbcf8f`（接线与纠正）、`55fd9120`（资产佐证与说明），**均未推送**。
+- 资产佐证：临时从 1.27a 四个 MPQ 提取 `Units\*AbilityFunc.txt`（不入库），`[ANba]` 段给出
+  `Orderon=blackarrowon` / `Orderoff=blackarrowoff` / `Order=blackarrow`、`Missileart` 与 `Missilespeed=1050`；
+  `[ANbs]` 段只有 `Order=blackarrow`（openwar3 归 item tier 的召唤效果），据此把 `ANba` 接 Java definition、
+  把 `ANbs` 从不精确的伤害模板移除并回归 todo。
+- 审计：`hardcoded=112 behavior_ids=98 jass_ids=11 union=209`、`done=112 alias=97 todo=214`；
+  todo 由 213 升到 214 是纠正不精确接线的诚实代价，不是回归。
+- `AutocastArrowContractTest` 4 tests / 0 failures；`OrbDamageBonusConfigurationTest` 1 test / 0 failures；
+  真红核对移除 `ANba` 注册 → 4/1 failed（`generalizedArrowCodesResolveToTheirDefinition`），还原后绿。
+- `CAbilityDataHeroSkillRegistrationTest` 18 tests / 0 failures；`test --lite` / `build` / `verify --skip-build` 全通过；
+  16 checks / 0 issues、openspec 88 passed、覆盖率 25.52% `OK: coverage gate passed`。
+
+### native 重编译与冒烟
+
+- 本批 `CAbilityData.java` 有生产 Java 改动，清资源后 `python3 tools/warsmash.py native --full`
+  → `BUILD SUCCESSFUL in 7m 41s`，`SKIP: native diagnostics post-processing`，无 GC 抖动复发。
+- `play --mode native --loadfile "(4)Legends.w3m"` → `OK: playtest log assertions passed`、`PLAY_EXIT=0`；
+  地图标记命中 1 次、截图 1.37 MiB、两条脚本输入 WARN。冒烟只验证启动与地图加载，箭类数值行为由单测与真红覆盖。
+
 ## Workflow follow-up
 
 - 本族后续批次：箭类 orb → 单位攻击附带 → 43 个被动 → `Aapl` 敌对 dot 光环；每批沿用同一验收链。
