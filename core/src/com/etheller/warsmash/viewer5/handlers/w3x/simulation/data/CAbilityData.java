@@ -117,6 +117,8 @@ public class CAbilityData {
 		// 暗影猎手
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AOwd"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactorySerpentWard()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AOvd"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryBigBadVoodoo()));
 
 		// Burrow:
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Abun"), new CAbilityTypeDefinitionCargoHoldBurrow());

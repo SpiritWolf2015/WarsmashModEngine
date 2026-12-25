@@ -34,6 +34,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.ni
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.warden.CAbilityFanOfKnives;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.warden.CAbilitySummonSpiritOfVengeance;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.orc.farseer.CAbilityFarSight;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.orc.shadowhunter.CAbilityBigBadVoodoo;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.orc.shadowhunter.CAbilitySummonSerpentWard;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.undead.lich.CAbilityFrostNova;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.CAbilityType;
@@ -195,6 +196,16 @@ public class CAbilityDataHeroSkillRegistrationTest {
 		assertEquals(OrderIds.fingerofdeath, ((CAbilityFingerOfDeath) fingerOfDeath).getBaseOrderId());
 		assertTrue(new CAbilityDataFactoryFingerOfDeath().create(HANDLE_ID, CUSTOM_ALIAS)
 				instanceof CAbilityFingerOfDeath);
+	}
+
+	@Test
+	public void tierBBigBadVoodooResolvesToItsClass() {
+		final CAbilityData data = abilityData("AOvd");
+		final CAbility voodoo = data.createAbility(War3ID.fromString("AOvd"), HANDLE_ID);
+		assertTrue(voodoo instanceof CAbilityBigBadVoodoo);
+		assertEquals(OrderIds.voodoo, ((CAbilityBigBadVoodoo) voodoo).getBaseOrderId());
+		assertTrue(new CAbilityDataFactoryBigBadVoodoo().create(HANDLE_ID, CUSTOM_ALIAS)
+				instanceof CAbilityBigBadVoodoo);
 	}
 
 	@Test
