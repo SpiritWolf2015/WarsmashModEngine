@@ -1,8 +1,4 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
-
 import java.awt.geom.Point2D;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
@@ -25,7 +21,6 @@ import com.etheller.interpreter.ast.scope.trigger.RemovableTriggerEvent;
 import com.etheller.interpreter.ast.scope.trigger.Trigger;
 import com.etheller.interpreter.ast.scope.trigger.TriggerBooleanExpression;
 import com.etheller.interpreter.ast.scope.variableevent.CLimitOp;
-import com.etheller.interpreter.ast.scope.variableevent.VariableEvent;
 import com.etheller.warsmash.parsers.jass.scope.CommonTriggerExecutionScope;
 import com.etheller.warsmash.units.DataTable;
 import com.etheller.warsmash.units.ObjectData;
@@ -34,6 +29,7 @@ import com.etheller.warsmash.util.WarsmashConstants;
 import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.SequenceUtils;
 import com.etheller.warsmash.viewer5.handlers.w3x.TextTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.environment.MovementType;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGrid;
 import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGridRemovablePathingMapInstance;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbility;
@@ -86,7 +82,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.SimulationRend
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.SimulationRenderController;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.TextTagConfigType;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.command.CommandErrorListener;
-import com.etheller.warsmash.viewer5.handlers.w3x.environment.MovementType;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 	private static final Logger LOGGER = LogManager.getLogger(CSimulation.class);
@@ -141,6 +138,7 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 	private boolean fogEnabled = true;
 	private final List<Runnable> postUpdateCallbacks = new ArrayList<>();
 	private final List<Runnable> runningPostUpdateCallbacks = new ArrayList<>();
+	private final CHarmfulAreas harmfulAreas = new CHarmfulAreas();
 
 	public CSimulation(final War3MapConfig config, final int mapVersion, final DataTable miscData,
 			final ObjectData parsedUnitData, final ObjectData parsedItemData, final ObjectData parsedDestructableData,
@@ -186,8 +184,7 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 				final CRaceManagerEntry raceEntry = WarsmashConstants.RACE_MANAGER
 						.get(seededRandom.nextInt(WarsmashConstants.RACE_MANAGER.getEntryCount()));
 				defaultRace = WarsmashConstants.RACE_MANAGER.getRace(raceEntry.getRaceId());
-			}
-			else {
+			} else {
 				for (int j = 0; j < WarsmashConstants.RACE_MANAGER.getEntryCount(); j++) {
 					final CRaceManagerEntry entry = WarsmashConstants.RACE_MANAGER.get(j);
 					final CRace race = WarsmashConstants.RACE_MANAGER.getRace(entry.getRaceId());
@@ -300,7 +297,8 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 	}
 
 	public CDestructable internalCreateDestructable(final War3ID typeId, final float x, final float y,
-			final PathingGridRemovablePathingMapInstance pathingInstance, final PathingGridRemovablePathingMapInstance pathingInstanceDeath) {
+			final PathingGridRemovablePathingMapInstance pathingInstance,
+			final PathingGridRemovablePathingMapInstance pathingInstanceDeath) {
 		final CDestructable dest = this.destructableData.create(this, typeId, x, y, this.handleIdAllocator,
 				pathingInstance, pathingInstanceDeath);
 		this.handleIdToDestructable.put(dest.getHandleId(), dest);
@@ -551,14 +549,12 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 			if (!this.falseTimeOfDay.tick()) {
 				this.falseTimeOfDay = null;
 			}
-		}
-		else {
+		} else {
 			if (this.nextGameTime != null) {
 				this.currentGameDayTimeElapsed = (this.nextGameTime / this.gameplayConstants.getGameDayHours())
 						* this.gameplayConstants.getGameDayLength();
 				this.nextGameTime = null;
-			}
-			else if (!this.timeOfDaySuspended) {
+			} else if (!this.timeOfDaySuspended) {
 				this.currentGameDayTimeElapsed = (this.currentGameDayTimeElapsed
 						+ WarsmashConstants.SIMULATION_STEP_TIME) % this.gameplayConstants.getGameDayLength();
 			}
@@ -738,6 +734,11 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 		return this.handleIdAllocator;
 	}
 
+	/** 返回持续伤害区域的登记与查询入口，供引导型范围技能共享。 */
+	public CHarmfulAreas getHarmfulAreas() {
+		return this.harmfulAreas;
+	}
+
 	public void unitTrainedEvent(final CUnit trainingUnit, final CUnit trainedUnit) {
 		this.simulationRenderController.spawnUnitReadySound(trainedUnit);
 	}
@@ -760,14 +761,13 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 				{
 			final Object _sw59 = resourceType;
 				if ((((Enum<?>) _sw59).name().equals("GOLD"))) {
-					 {
+					{
 								spawnTextTag(unit, playerIndex, TextTagConfigType.GOLD, amount);
 
 							}
 
-				}
-				else if ((((Enum<?>) _sw59).name().equals("LUMBER"))) {
-					 {
+				} else if ((((Enum<?>) _sw59).name().equals("LUMBER"))) {
+					{
 								spawnTextTag(unit, playerIndex, TextTagConfigType.LUMBER, amount);
 
 							}
@@ -1048,9 +1048,6 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 	}
 
 
-
-
-
 	public RemovableTriggerEvent registerEventPlayerDefeat(final GlobalScope globalScope, final Trigger whichTrigger,
 			final CPlayerJass whichPlayer) {
 		throw new UnsupportedOperationException("registerEventPlayerDefeat is NYI");
@@ -1062,13 +1059,11 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 	}
 
 	public void setAllItemTypeSlots(final int slots) {
-		LOGGER.error(
-				"Ignoring call to set all item type slots to: " + slots + " (marketplace is not yet implemented)");
+		LOGGER.error( "Ignoring call to set all item type slots to: " + slots + " (marketplace is not yet implemented)");
 	}
 
 	public void setAllUnitTypeSlots(final int slots) {
-		LOGGER.error(
-				"Ignoring call to set all unit type slots to: " + slots + " (marketplace is not yet implemented)");
+		LOGGER.error( "Ignoring call to set all unit type slots to: " + slots + " (marketplace is not yet implemented)");
 	}
 
 	public void setTimeOfDaySuspended(final boolean flag) {
@@ -1173,46 +1168,37 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 
 	@Override
 	public byte getFogStateFromSettings(byte mask) {
-		final CFogState state = CFogState.getByMask(mask);
-				{
+		final CFogState state = CFogState.getByMask(mask); {
 			final Object _sw58 = state;
 				if ((((Enum<?>) _sw58).name().equals("MASKED"))) {
 
 								if (this.fogMaskEnabled) {
 									if (this.fogEnabled) {
 										return CFogState.MASKED.getMask();
-									}
-									else {
+									} else {
 										return CFogState.MASKED.getMask();
 									}
-								}
-								else if (this.fogEnabled) {
+								} else if (this.fogEnabled) {
 									return CFogState.FOGGED.getMask();
-								}
-								else {
+								} else {
 									return CFogState.VISIBLE.getMask();
 								}
 
-				}
-				else if ((((Enum<?>) _sw58).name().equals("FOGGED"))) {
+				} else if ((((Enum<?>) _sw58).name().equals("FOGGED"))) {
 
 								if (this.fogMaskEnabled) {
 									if (this.fogEnabled) {
 										return CFogState.FOGGED.getMask();
-									}
-									else {
+									} else {
 										return CFogState.VISIBLE.getMask();
 									}
-								}
-								else if (this.fogEnabled) {
+								} else if (this.fogEnabled) {
 									return CFogState.FOGGED.getMask();
-								}
-								else {
+								} else {
 									return CFogState.VISIBLE.getMask();
 								}
 
-				}
-				else if ((((Enum<?>) _sw58).name().equals("VISIBLE"))) {
+				} else if ((((Enum<?>) _sw58).name().equals("VISIBLE"))) {
 
 								return state.getMask();
 
