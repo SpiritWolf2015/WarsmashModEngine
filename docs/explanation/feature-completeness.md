@@ -1,6 +1,6 @@
 ---
 title: 功能完成度
-last_updated: 2026-12-04
+last_updated: 2026-12-25
 status: complete
 ---
 
@@ -53,6 +53,8 @@ status: complete
 ## 五、整体判断
 
 **已实现（核心）**：单位 / 技能 / 行为 / 寻路 / 投射物 / 迷雾 / 昼夜的 Java 模拟内核、JASS VM 与触发器、20Hz 确定性锁步、虚拟文件系统、MPQ/CASC/SLK/WTS 加载、FDF UI、大厅协议。分别见 [游戏逻辑架构](game-logic-architecture.md)、[帧同步实现](lockstep-simulation.md)、[资源加载管线](asset-pipeline.md)、[网络架构](networking.md)。
+
+技能注册是抽样式覆盖而非全量表：硬编码、ability builder JSON 与未启用的 JASS 脚本链三条路径共装配约 200 个 code，1.27a `AbilityData.slk` 有 420 个不同 code，其中未注册的技能在对战里会退化为空壳或弹出 `NOTEXTERN` 黄色警告。逐批补齐的口径与近似边界见 [单位技能的注册链路与覆盖现状](ability-registration.md)。
 
 **未实现（周边）**：录像、断线重连与追帧、存档、内置战役内容，以及其他被 `ENABLE_NOT_YET_IMPLEMENTED_BUTTONS` 关掉的入口（局域网按钮、选项、制作人员名单等）。战网账号面板（改邮箱 / 改密码 / 找回密码 / 邮箱绑定）同样如此：FDF 帧定义未提供对应面板，`BattleNetUI` 构造期跳过这些缺失面板、不实现其业务，菜单构建不再因空面板中断。
 

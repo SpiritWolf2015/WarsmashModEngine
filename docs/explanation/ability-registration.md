@@ -1,0 +1,60 @@
+---
+title: 单位技能的注册链路与覆盖现状
+last_updated: 2026-12-25
+---
+
+# 单位技能的注册链路与覆盖现状
+
+本文解释「一个技能代号为什么能用 / 不能用」：引擎在 `CAbilityData` 里维护一张以四字符 `code` 为键的能力类型定义表，技能能否被学习或施放取决于这张表，而不是等级、技能点或图标。同时记录 2026-12 这批按 1.27a 资产清单分批补齐注册后的覆盖口径与近似边界。
+
+## 一、三条注册路径
+
+`CAbilityData.getAbilityType(alias)` 先从对象数据取 `readSLKTag("code")`，再用得到的 `code` 查 `codeToAbilityTypeDefinition`。因此「技能表」的口径是 **code 而不是 alias**：同一 code 的多个别名（技能等级、地图自定义变体）共用一条定义。定义表由三条路径装配：
+
+| 路径 | 入口 | 当前规模 | 状态 |
+|---|---|---|---|
+| Java 硬编码 | `CAbilityData.registerCodes()` | 109 个 code | 生效，每条用 `new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryXxx())` 或专用 definition |
+| ability builder JSON | `core/assets/abilityBehaviors/*.json`，由 `loadAbilityBuilderFiles()` 读 `new File("abilityBehaviors")` | 94 个去重 id | 运行时生效：`desktop/build.gradle` 把 run 任务工作目录设为 `core/assets` |
+| JASS 能力脚本 | `resources/Scripts/Abilities/**/*.j` 的 `RegisterAbilityStructType` | 11 个 code | **未生效**：`WarsmashConstants.JASS_FILE_LIST` 默认只有 `common.j` / `Blizzard.j` / `war3map.j`，`abilitiesDefaults.j` 的 `abilities_main` 线程不加载，`CommonEnvironment.main()` 走 `reportMissingThread` 跳过 |
+
+桌面运行时工作目录是 `core/assets`，所以 JSON 路径的优先级与硬编码几乎不重叠（交集仅 1 个）；JASS 脚本链若启用，其 `registerJassType` 会把同名 code id 覆盖成 `CAbilityTypeJassDefinition`，替换刚接回的 Java 实现，且该路径从未做运行时验证，所以本轮明确不启用它。
+
+## 二、未注册时表现不同
+
+- **英雄学习技能**：`CAbilityHero.innerCheckCanUse` 把 `abilityType == null` 当作 `useOk()` 放行，按钮可点；点击后 `learnSkill` 落到 else 分支报 `NOTEXTERN: Ability is not yet programmed, unable to learn!`，经 `MeleeUI` 显示为黄色世界帧文字。`NOTEXTERN` 前缀表示本地化字符串表没有这个 key，直接把引擎自造的英文调试串显示出来。
+- **兵种 / 建筑 / 物品技能**：`CAbilityData.createAbility()` 回退为 `CAbilityGenericDoNothing`，`innerCheckCanUse` 返回 `notAnActiveAbility()`、所有 `checkCanTarget` 返回 `orderIdNotAccepted()`；命令卡上的技能是空壳，不弹学习警告。订单路径另有 `NOTEXTERN: No such ability`。
+
+所以「1 级大法师学不了水元素」这类现象不是技能点不足，而是 `AHwe` 在三条路径上都没命中注册。
+
+## 三、不是「去 lambda」改坏的
+
+本仓库 fork 前的原始项目（git HEAD `f9e0aeed`，2025-12-08）里，`AHwe` 以及 `AHhb AHds AHre AHbz AHab AHmt AHtb AHtc AHav` 共 9 行的注册**本来就是注释**，且 `JASS_FILE_LIST` 同样是默认三个脚本、`abilityBehaviors` 同样是 15 个 JSON。也就是说上游跑同一场景会弹出一模一样的 `NOTEXTERN` 警告。
+
+本仓库把原项目 `CAbilityTypeDefinitionSpellBase` 内的嵌套 `public static interface AbilityConstructor` 拆成同包顶层 `AbilityConstructor.java`，把 `(handleId, alias) -> new CAbilityX(...)` 改为具名 `CAbilityDataFactoryXxx implements AbilityConstructor`，是为满足 H2「禁 lambda 与方法引用」的热更形状规范。逐条比对结论：原项目生效注册 72 个 code 在本仓库**0 丢失、0 目标类错配**，72 个目标类全部一致；`CAbilityHero` 的 `learnSkill` / `innerCheckCanUse` / `checkBeforeQueue` 忽略空白后无差异。因此这批注册补齐是在修上游遗留缺口，不是补自身改造的回归。
+
+另一条 fork 线 W3AndroidEngine（v0.6.163）保留 lambda 与嵌套接口，硬编码注册 199 个、酒馆英雄与物品/单位技能的专用 Java 实现明显更多；它是本轮选点的主要参考，但源码不能照搬，必须按 H1/H2 与一文件一主体改写。
+
+## 四、本轮补齐的范围
+
+资产侧的客观输入来自 1.27a 正版 MPQ：在 Debian 13 VM 上用仓库自带的 `core/src/mpq/` 读取器提取 `Units\AbilityData.slk` / `Units\UnitAbilities.slk`，合并得到 801 个 alias / 420 个不同 code，`heroAbilList` 涉及 102 个 code。仓库内不写入任何 SLK 或临时脚本。
+
+按「有 Java 实现或可复用工厂」的判据分批接线，每批都建 OpenSpec change 四件套、扩展 `CAbilityDataHeroSkillRegistrationTest`、并在 VM 上全量编译与跑整链：
+
+1. 恢复 `AHwe` 与被注释的 8 个人族英雄技能注册；`AHab` / `Acoi` 已由 JSON 覆盖，不重复登记。
+2. 按 SLK 的 `UnitID1` / `DataA1` 字段布局与 `OrderIds` 常量，接线 4 个召唤系英雄技能（`AEsv` / `ANlm` / `ANvc` / `AOwd`），以及 3 个无目标 AoE 技能。
+3. 以 W3AndroidEngine 的 21 个已实现英雄技能为目标，分 A / B / C 三级移植：A 级 4 个基础设施齐备的、B 级 13 个需共享基础设施或剥离存档的、C 级 4 个需核心 API 评审的。
+
+C 级的核心批次只给 `CSimulation` 加 `CHarmfulAreas` 字段与 `getHarmfulAreas()` 访问器、补 `CStrikeRhythm` 纯计算节拍工具，不改仿真主循环；`CCreepCastAbility` 的 1289 行野怪施法系统、`CUnit` 复活/无敌系列 API 与电脑玩家「走出有害区域」AI 经评审判定超出边界，改为近似绕开并在各能力类中文 Javadoc 逐条留痕。全部新增类都有类级中文 Javadoc，符合 `docs/development/java-code-format.md` 的「必要注释」要求。
+
+## 五、近似边界与验证口径
+
+本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。
+
+验证按 Debian 13 VM 同步口径执行：`git archive HEAD` 全量同步、按 `git ls-files` 清单归一化 CRLF→LF、建最小 git 基线，然后 `:core:compileJava` 编译探测 → `:core:test --tests ...CAbilityDataHeroSkillRegistrationTest`（最终 17 tests / 0 failures，另有「移除某行注册即真红、还原即真绿」的对照）→ `warsmash.py test --lite`（六模块 1176 tests / 0 failures）→ `./gradlew build` → `warsmash.py verify --skip-build`（16 checks / 0 issues、openspec 86 passed、覆盖率门禁通过）。回归单测只用 `FixedObjectData` / `Element` / `DataTable` 内存装配，不需要正版资产、OpenGL 上下文或运行中的 `CSimulation`。
+
+## See also
+
+- Tutorial → [快速开始](../getting-started/quickstart.md)
+- How-to → [加载测试地图](../getting-started/run-a-map.md)
+- Reference → [版本支持矩阵](../reference/supported-versions.md)
+- Explanation → [游戏业务逻辑架构](game-logic-architecture.md)

@@ -1,6 +1,6 @@
 ---
 title: Warsmash Mod Engine 文档
-last_updated: 2026-12-04
+last_updated: 2026-12-25
 ---
 
 # Warsmash Mod Engine 文档
@@ -33,6 +33,7 @@ last_updated: 2026-12-04
 - [帧同步实现](explanation/lockstep-simulation.md) — 回合 barrier、订单调度、可靠 UDP
 - [自研网络栈 vs Netty](explanation/network-vs-netty.md) — 区别、优缺点与选择原因
 - [游戏业务逻辑架构](explanation/game-logic-architecture.md) — Java 内核、JASS VM、地图数据三层分工
+- [单位技能的注册链路与覆盖现状](explanation/ability-registration.md) — 三条注册路径、未注册时的黄色 `NOTEXTERN` 警告来源与分批接线边界
 - [资源加载管线](explanation/asset-pipeline.md) — MPQ/CASC 直接读取与内存解析，无导出中间文件
 - [线程模型](explanation/thread-model.md) — 单线程状态、postRunnable 回投与网络线程 I/O
 - [确定性与跨平台一致性](explanation/determinism-and-platforms.md) — 无定点数、浮点风险与平台支持矩阵

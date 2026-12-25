@@ -1,6 +1,6 @@
 ---
 title: 设计原理
-last_updated: 2026-12-04
+last_updated: 2026-12-25
 ---
 
 # 设计原理（Explanation）
@@ -12,6 +12,7 @@ last_updated: 2026-12-04
 - [渲染管线](rendering-pipeline.md) — viewer5 渲染引擎
 - [开局镜头链与单位朝向](opening-camera-and-unit-facing.md) — 六档真值 → 四元数姿态 → 视图 / 投影矩阵、权威 `facing` → 呈现旋转，含移植文档 `[待核]` 项的源码核实结论
 - [游戏逻辑层](simulation.md) — `CSimulation` / `CUnit` / `rendersim`
+- [单位技能的注册链路与覆盖现状](ability-registration.md) — 三条注册路径、`code` 查表口径、未注册表现与近似移植边界
 - [JASS 运行时](jass-runtime.md) — 解释器与触发器
 - [FDF UI 系统](ui-fdf.md) — 帧定义与渲染
 - [网络架构](networking.md) — 底层通道与大厅协议
