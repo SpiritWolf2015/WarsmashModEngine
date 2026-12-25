@@ -12,6 +12,9 @@
 - [x] 2.2 扩展 `AbilityBuilderParserContractTest`，断言新文件可解析、id 集合与模板类型正确、伤害值来自数据字段而非字面量。
 - [x] 2.3 跑 `warsmash.py audit-abilities --asset-codes` 记录 todo 前后变化，并同步 `docs/explanation/ability-registration.md` 的族进度。
 
+- [x] 2.4 第二批（箭类）：依 `Hca1`/`Hfa1`/`Nba1`/`Poa1` 的 `data=1` `unreal` 语义，把 `AHfa` / `AEpa` / `ANba` / `ANbs`
+  加入同一 `PASSIVE` 配置（DataA 伤害量），扩展解析契约单测断言到 8 个 id；自动施法开关、法力消耗与投射物替换留后续 Java 基建批次。
+
 ## 3. 集成验收
 
 - [x] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、`python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。

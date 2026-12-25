@@ -50,6 +50,14 @@
 `:core:test` 定向单测 + 真红/真绿 + `test --lite` / `build` / `verify --skip-build` →
 必要时重编译 native binary 并跑 `play --mode native --loadfile`（临时 ini 指向 1.27a 资产）→ 记录实测。
 
+### D4 自动施法箭的完整行为分两步
+
+`CAbilityColdArrows`（`AHca` 已注册）目前只承载命令卡上的自动施法开关，`isAutoCastActive()` 未被仿真攻击链读取；
+`CUnitAttack` 的 `ATTACKREPLACEMENT` 与 `CUnit.addPreDamageListener` 是现成的接入点。本族前两批按 `AbilityMetaData`
+已确认的 DataA 语义接上「攻击附带伤害」，属于完整行为中的数值部分；自动施法开关键、每箭法力消耗与投射物美术替换
+需要改 `CAbilityColdArrows` / `CAbilityTypeColdArrows`（触及生产 Java 与增量格式 ratchet），单列后续 Java 基建批次
+并单独重编译 native binary 冒烟，不在本批冒充已完整实现。
+
 ## Risks / Trade-offs
 
 - [JSON 配置语法错误在运行时才暴露] → 用 `AbilityBuilderParserUtil` 的解析器契约单测覆盖新增文件，并在 native 冒烟里观察启动日志。
