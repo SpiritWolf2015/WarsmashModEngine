@@ -29,8 +29,10 @@ public class LevelDataValueObjectContractTest {
 	@Test
 	public void targetSetAndSpellBaseFieldsRoundTrip() {
 		final EnumSet<CTargetType> targets = targets();
-		final CAbilityTypeColdArrowsLevelData coldArrows = new CAbilityTypeColdArrowsLevelData(targets);
+		final CAbilityTypeColdArrowsLevelData coldArrows = new CAbilityTypeColdArrowsLevelData(targets, 25f, 10);
 		assertSame(targets, coldArrows.getTargetsAllowed());
+		assertEquals(25f, coldArrows.getDamage());
+		assertEquals(10, coldArrows.getManaCost());
 		final CAbilitySpellBaseTypeLevelData spell = new CAbilitySpellBaseTypeLevelData(targets, 50, 600f, 8f, 0.5f);
 		assertEquals(50, spell.getManaCost());
 		assertEquals(600f, spell.getCastRange(), 0.0001f);
