@@ -32,16 +32,21 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.ne
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.beastmaster.CAbilityStampede;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.brewmaster.CAbilityBreathOfFire;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.brewmaster.CAbilityDrunkenHaze;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.brewmaster.CAbilityStormEarthAndFire;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.firelord.CAbilitySummonLavaSpawn;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.firelord.CAbilitySummonVolcano;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.malganis.CAbilityDarkConversion;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.seawitch.CAbilityForkedLightning;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.tinker.CAbilityEngineeringUpgrade;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.keeper.CAbilityEntanglingRoots;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.keeper.CAbilityTranquility;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.warden.CAbilityFanOfKnives;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.warden.CAbilitySummonSpiritOfVengeance;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.orc.blademaster.CAbilityMirrorImage;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.orc.farseer.CAbilityFarSight;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.orc.shadowhunter.CAbilityBigBadVoodoo;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.orc.shadowhunter.CAbilitySummonSerpentWard;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.undead.cryptlord.CAbilityLocustSwarm;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.undead.lich.CAbilityFrostNova;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.CAbilityType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIds;
@@ -235,6 +240,25 @@ public class CAbilityDataHeroSkillRegistrationTest {
 		assertTrue(data.createAbility(War3ID.fromString("ANst"), HANDLE_ID) instanceof CAbilityStampede);
 		assertEquals(OrderIds.stampede,
 				((CAbilityStampede) data.createAbility(War3ID.fromString("ANst"), HANDLE_ID)).getBaseOrderId());
+	}
+
+	@Test
+	public void tierBRemainingAbilitiesResolveToTheirClasses() {
+		final CAbilityData data = abilityData("ANfl", "AUls", "ANeg", "ANef", "AOmi");
+		assertTrue(data.createAbility(War3ID.fromString("ANfl"), HANDLE_ID) instanceof CAbilityForkedLightning);
+		assertEquals(OrderIds.forkedlightning,
+				((CAbilityForkedLightning) data.createAbility(War3ID.fromString("ANfl"), HANDLE_ID)).getBaseOrderId());
+		assertTrue(data.createAbility(War3ID.fromString("AUls"), HANDLE_ID) instanceof CAbilityLocustSwarm);
+		assertEquals(OrderIds.locustswarm,
+				((CAbilityLocustSwarm) data.createAbility(War3ID.fromString("AUls"), HANDLE_ID)).getBaseOrderId());
+		assertNotNull(data.getAbilityType(War3ID.fromString("ANeg")));
+		assertTrue(data.createAbility(War3ID.fromString("ANeg"), HANDLE_ID) instanceof CAbilityEngineeringUpgrade);
+		assertTrue(data.createAbility(War3ID.fromString("ANef"), HANDLE_ID) instanceof CAbilityStormEarthAndFire);
+		assertEquals(OrderIds.elementalfury,
+				((CAbilityStormEarthAndFire) data.createAbility(War3ID.fromString("ANef"), HANDLE_ID)).getBaseOrderId());
+		assertTrue(data.createAbility(War3ID.fromString("AOmi"), HANDLE_ID) instanceof CAbilityMirrorImage);
+		assertEquals(OrderIds.mirrorimage,
+				((CAbilityMirrorImage) data.createAbility(War3ID.fromString("AOmi"), HANDLE_ID)).getBaseOrderId());
 	}
 
 	@Test

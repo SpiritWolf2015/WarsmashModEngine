@@ -23,6 +23,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.def
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.definitions.impl.CAbilityTypeDefinitionChannelTest;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.definitions.impl.CAbilityTypeDefinitionColdArrows;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.definitions.impl.CAbilityTypeDefinitionDrop;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.definitions.impl.CAbilityTypeDefinitionEngineeringUpgrade;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.definitions.impl.CAbilityTypeDefinitionGoldMine;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.definitions.impl.CAbilityTypeDefinitionGoldMineOverlayed;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.definitions.impl.CAbilityTypeDefinitionHarvest;
@@ -190,6 +191,16 @@ public class CAbilityData {
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryHealingSpray()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANst"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryStampede()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANfl"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryForkedLightning()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AUls"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryLocustSwarm()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANeg"),
+				new CAbilityTypeDefinitionEngineeringUpgrade());
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANef"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryStormEarthAndFire()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AOmi"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryMirrorImage()));
 		// ----Neutral----
 		// 阿克蒙德：
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANfd"),

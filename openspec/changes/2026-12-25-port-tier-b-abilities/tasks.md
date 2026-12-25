@@ -13,10 +13,10 @@
 ## 3. 技能移植批次
 
 - [x] 3.1a `ANfd`（死亡之指）已移植：新增 `CAbilityFingerOfDeath` 与具名工厂、补 `ANfd` 注册，剥离 `Saved*` 存档耦合、把闪电名改为 `War3ID`、伤害改本项目布尔标志形式并省略魔免抗性覆写；扩展单测 `tierBFingerOfDeathResolvesToItsClass()`，VM `:core:compileJava` 编译探测通过。
-- [ ] 3.1b 无重型依赖组剩余：`ANeg`(专用 definition 4 类)、`ANef`(剥离存档)、`AOmi`(需 `CIllusions`)。
+- [x] 3.1b `ANeg` / `ANef` / `AOmi` 已移植：`ANeg` 补 `CAbilityTypeDefinitionEngineeringUpgrade` / `CAbilityTypeEngineeringUpgrade` / `CAbilityTypeEngineeringUpgradeLevelData` / `CAbilityEngineeringUpgrade` 四个类，注册用专用 definition；技能替换不维护英雄已学列表、不迁移英雄标记，后加入技能不自动替换，`resolve` / `onAbilityAdded` 保留为静态方法供后续接线。`ANef` 近似召唤三个元素精灵并挂 `CBuffTimedLife`，省略施法者隐藏与归位；`AOmi` 近似创建同类型镜像单位并挂 `CBuffTimedLife`，省略幻象属性/技能/物品复制与投射物。省略项均在类中文 Javadoc 留痕。
 - [x] 3.2a `AOvd`（巫毒狂舞）已移植：新增 `CAbilityBigBadVoodoo` / `CBuffBigBadVoodoo` / `CVoodooAreaEnum` / 具名工厂与 `AOvd` 注册；lambda 改为具名枚举器、`canBeAreaTargetedBy` 用本项目 `canBeTargetedBy` + `isHidden` 近似、去掉 W3AndroidEngine 独有的 `CPausedTickingBuff` / `isDispellable`，用新补的 `CTimer.ceilSteps` 与 `wholeSteps`；扩展单测 `tierBBigBadVoodooResolvesToItsClass()`，VM 编译探测通过。
 - [x] 3.2b `CAreaTargetVisibility` 组 6 个技能已批量接线：`AEtq` / `AHdr` / `ANab` / `ANdh` / `ANhs` / `ANst`，共用 `CAreaSpellEffectEnum` 范围结算器，各一个能力类与具名工厂、6 行注册、单测 `tierBAreaGroupResolvesToTheirClasses()`；均为按 SLK 字段布局的近似移植，省略的机制在各类中文 Javadoc 中留痕。
-- [ ] 3.3 剩余组：`ANfl` / `AUls`（`AUls` 的 switch 改 if-else）。
+- [x] 3.3 `ANfl` / `AUls` 已移植：`ANfl` 从 W3AndroidEngine 近似完整移植，剥离 `Saved*` 存档耦合、闪电名改 `getLightningId` 的 `War3ID`、`canBeAreaTargetedBy` 用本项目非指向性目标判定近似，两个 lambda 分别拆为具名 `CForkedLightningTargetCollector` 与 `CForkedLightningDistanceComparator`；`AUls` 以引导期间按 `DataB` 间隔的范围波次伤害与 `DataD` 系数回传治疗近似，省略蝗虫单位、逐口撕咬、攻击后监听与 switch 状态机，改为具名 `CLocustSwarmWaveEnum`。省略项均在类中文 Javadoc 留痕。
 - [ ] 3.4 每批扩展 `CAbilityDataHeroSkillRegistrationTest` 断言具体类与 `OrderIds` 常量，并做真红核对。
 
 ## 4. 集成验收
