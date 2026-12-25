@@ -55,8 +55,11 @@
 `CAbilityColdArrows`（`AHca` 已注册）目前只承载命令卡上的自动施法开关，`isAutoCastActive()` 未被仿真攻击链读取；
 `CUnitAttack` 的 `ATTACKREPLACEMENT` 与 `CUnit.addPreDamageListener` 是现成的接入点。本族前两批按 `AbilityMetaData`
 已确认的 DataA 语义接上「攻击附带伤害」，属于完整行为中的数值部分；自动施法开关键、每箭法力消耗与投射物美术替换
-需要改 `CAbilityColdArrows` / `CAbilityTypeColdArrows`（触及生产 Java 与增量格式 ratchet），单列后续 Java 基建批次
-并单独重编译 native binary 冒烟，不在本批冒充已完整实现。
+已在第三批（D4）落地：新增 `CAutocastArrowDamageListener` 并接入 `CUnit.addPreDamageListener(STACKING)`，
+`CAbilityTypeColdArrowsLevelData` / `CAbilityTypeDefinitionColdArrows` / `CAbilityTypeColdArrows.setLevel` 把
+DataA 伤害与 Cost 法力按等级传入能力。该批改了生产 Java，单独重编译 native binary 并冒烟。
+仍留后续批次的是投射物美术替换与 `CAbilityColdArrows` 中硬编码的 `coldarrows` / `coldarrowstarg` order id 泛化
+（泛化后才能把同一套行为接到其它箭类 code）。
 
 ## Risks / Trade-offs
 

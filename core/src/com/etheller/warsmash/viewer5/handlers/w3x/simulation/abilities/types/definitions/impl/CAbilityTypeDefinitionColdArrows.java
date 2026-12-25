@@ -8,11 +8,15 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.CAb
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.impl.CAbilityTypeColdArrows;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.impl.CAbilityTypeColdArrowsLevelData;
 
+/** 职责：自动施法箭的能力类型定义，逐等级读取 DataA 额外伤害、Cost 法力消耗与目标类型。 */
 public class CAbilityTypeDefinitionColdArrows extends AbstractCAbilityTypeDefinition<CAbilityTypeColdArrowsLevelData> {
 
+	/** 按等级从能力编辑器数据读取数值；字段语义依据 1.27a AbilityMetaData 的 Hca1 与 amcs(Cost)。 */
 	@Override
 	protected CAbilityTypeColdArrowsLevelData createLevelData(final GameObject abilityEditorData, final int level) {
-		return new CAbilityTypeColdArrowsLevelData(getTargetsAllowed(abilityEditorData, level));
+		return new CAbilityTypeColdArrowsLevelData(getTargetsAllowed(abilityEditorData, level),
+				abilityEditorData.getFieldAsFloat(DATA_A + level, 0),
+				abilityEditorData.getFieldAsInteger(MANA_COST + level, 0));
 	}
 
 	@Override

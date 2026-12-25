@@ -15,6 +15,11 @@
 - [x] 2.4 第二批（箭类）：依 `Hca1`/`Hfa1`/`Nba1`/`Poa1` 的 `data=1` `unreal` 语义，把 `AHfa` / `AEpa` / `ANba` / `ANbs`
   加入同一 `PASSIVE` 配置（DataA 伤害量），扩展解析契约单测断言到 8 个 id；自动施法开关、法力消耗与投射物替换留后续 Java 基建批次。
 
+- [x] 2.5 第三批（D4 自动施法箭 Java 基建）：`CAbilityTypeColdArrowsLevelData` 加 DataA 伤害与 Cost 法力字段；
+  `CAbilityTypeDefinitionColdArrows` 逐等级读取；`CAbilityTypeColdArrows.setLevel` 把数值交给能力；
+  `CAbilityColdArrows.onAdd/onRemove` 挂载/移除新建的 `CAutocastArrowDamageListener`（STACKING 优先级），
+  开关打开且法力足够时才附加伤害并扣法力；顺带收敛 4 个存量文件的 7 条格式诊断；新增 `AutocastArrowContractTest`。
+
 ## 3. 集成验收
 
 - [x] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、`python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。
