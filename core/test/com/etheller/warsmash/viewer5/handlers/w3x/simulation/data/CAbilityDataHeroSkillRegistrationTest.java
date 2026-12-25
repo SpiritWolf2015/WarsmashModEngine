@@ -24,10 +24,13 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.hu
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.paladin.CAbilityDivineShield;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.paladin.CAbilityHolyLight;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.paladin.CAbilityResurrect;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.brewmaster.CAbilityBreathOfFire;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.firelord.CAbilitySummonLavaSpawn;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.firelord.CAbilitySummonVolcano;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.warden.CAbilityFanOfKnives;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.warden.CAbilitySummonSpiritOfVengeance;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.orc.shadowhunter.CAbilitySummonSerpentWard;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.undead.lich.CAbilityFrostNova;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.CAbilityType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIds;
 import org.junit.jupiter.api.Test;
@@ -129,6 +132,27 @@ public class CAbilityDataHeroSkillRegistrationTest {
 				instanceof CAbilitySummonVolcano);
 		assertTrue(new CAbilityDataFactorySerpentWard().create(HANDLE_ID, CUSTOM_ALIAS)
 				instanceof CAbilitySummonSerpentWard);
+	}
+
+	@Test
+	public void areaDamageRegistrationsResolveToTheirAbilities() {
+		final CAbilityData data = abilityData("AUfn", "ANbf", "AEfk");
+		final CAbility frostNova = data.createAbility(War3ID.fromString("AUfn"), HANDLE_ID);
+		assertTrue(frostNova instanceof CAbilityFrostNova);
+		assertEquals(OrderIds.frostnova, ((CAbilityFrostNova) frostNova).getBaseOrderId());
+		final CAbility breathOfFire = data.createAbility(War3ID.fromString("ANbf"), HANDLE_ID);
+		assertTrue(breathOfFire instanceof CAbilityBreathOfFire);
+		assertEquals(OrderIds.breathoffire, ((CAbilityBreathOfFire) breathOfFire).getBaseOrderId());
+		final CAbility fanOfKnives = data.createAbility(War3ID.fromString("AEfk"), HANDLE_ID);
+		assertTrue(fanOfKnives instanceof CAbilityFanOfKnives);
+		assertEquals(OrderIds.fanofknives, ((CAbilityFanOfKnives) fanOfKnives).getBaseOrderId());
+	}
+
+	@Test
+	public void namedAreaDamageConstructorsReturnTheirSpells() {
+		assertTrue(new CAbilityDataFactoryFrostNova().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityFrostNova);
+		assertTrue(new CAbilityDataFactoryBreathOfFire().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityBreathOfFire);
+		assertTrue(new CAbilityDataFactoryFanOfKnives().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityFanOfKnives);
 	}
 
 	@Test

@@ -138,8 +138,13 @@ public class CAbilityData {
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityBlink()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEsv"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactorySpiritOfVengeance()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEfk"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryFanOfKnives()));
 
 		// ----Undead----
+		// 巫妖
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AUfn"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryFrostNova()));
 		// 死亡骑士
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AUdc"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityDeathCoil()));
@@ -166,6 +171,9 @@ public class CAbilityData {
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Ambt"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityMoonWell()));
 		// ----Neutral----
+		// 熊猫酒仙：
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANbf"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryBreathOfFire()));
 		// 火焰领主：
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANlm"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryLavaSpawn()));
