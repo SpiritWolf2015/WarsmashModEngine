@@ -37,6 +37,8 @@ tools:
 - 转写文件前 30 行版权声明必须保留；AGPL-3.0 边界不破。
 - UTF-8 无 BOM、LF、末尾换行、无行尾空格。
 
+- 新增顶层类型必须有类级中文 Javadoc，重要 public/protected 方法须有 Javadoc，近似行为边界须在注释中留痕；见 `docs/development/java-code-format.md` 的「必要注释」。
+
 ## 禁止
 
 - 禁止 `git add` / `commit` / `push` / `fetch` / `pull` / `clone` 及任何远端同步。

@@ -36,6 +36,8 @@ tools:
 - 不得把「已实现」写成「已验证跨平台」；不得在文档里写本机真实路径作为仓库内固定值。
 - 提交信息描述中文；一个改动一个 commit，由 leader 单点执行。
 
+- 新增顶层类型必须有类级中文 Javadoc，重要 public/protected 方法须有 Javadoc，近似行为边界须在注释中留痕；见 `docs/development/java-code-format.md` 的「必要注释」。
+
 ## 禁止
 
 - 禁止 `git add` / `commit` / `push` / `fetch` / `pull` / `clone` 及任何远端同步。

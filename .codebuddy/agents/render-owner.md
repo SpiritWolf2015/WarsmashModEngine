@@ -43,6 +43,8 @@ tools:
 - H1/H2/H3 与 2000/200 有效行红线；TAB 缩进、120 行宽、K&R 且控制体必带大括号。
 - 注释与 docstring 中文、运行时日志英文；转写文件版权头保留；UTF-8 无 BOM / LF / 末尾换行 / 无行尾空格。
 
+- 新增顶层类型必须有类级中文 Javadoc，重要 public/protected 方法须有 Javadoc，近似行为边界须在注释中留痕；见 `docs/development/java-code-format.md` 的「必要注释」。
+
 ## 禁止
 
 - 禁止 `git add` / `commit` / `push` / `fetch` / `pull` / `clone` 及任何远端同步。

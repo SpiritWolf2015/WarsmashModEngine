@@ -12,6 +12,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.def
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIds;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.enumtypes.CEffectType;
 
+/** 职责：丛林守护者「缠绕根须」，对单体挂上定身并每秒造成伤害的 buff。 */
 public class CAbilityEntanglingRoots extends CAbilityTargetSpellBase {
 	private float damagePerSecond;
 	private War3ID buffId;

@@ -9,6 +9,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CAttackType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.enumtypes.CDamageType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.enumtypes.CWeaponSoundTypeJass;
 
+/** 职责：缠绕根须的定身 buff，按仿真步长周期结算每秒伤害；伤害口径改用本项目的 damage 布尔标志形式。 */
 public class CBuffRoots extends CBuffStun {
 	private static final int TICKS_PER_SECOND = (int) StrictMath
 			.round(1 / WarsmashConstants.SIMULATION_STEP_TIME);
@@ -23,6 +24,7 @@ public class CBuffRoots extends CBuffStun {
 		this.damagePerSecond = damagePerSecond;
 	}
 
+	/** 按仿真步长每秒结算一次伤害，首次伤害在根须生效时立即产生。 */
 	@Override
 	public void onTick(final CSimulation game, final CUnit unit) {
 		final int tick = game.getGameTurnTick();

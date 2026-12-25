@@ -10,6 +10,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.enumtypes.C
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.unit.StateModBuff;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.unit.StateModBuffType;
 
+/** 职责：黑暗转化的定时 buff，定身目标并在时限到达后把单位改为新类型；省略原版的召唤事件与暂停计时补偿。 */
 public class CBuffDarkConversion extends CBuffTimed {
 	private final StateModBuff stunBuff = new StateModBuff(StateModBuffType.STUN, 1);
 	private final float duration;
@@ -30,6 +31,7 @@ public class CBuffDarkConversion extends CBuffTimed {
 		unit.computeUnitState(game, StateModBuffType.STUN);
 	}
 
+	/** 时限到达且目标存活时把单位改为新类型；本项目无召唤事件与暂停补偿，属近似移植。 */
 	@Override
 	protected void onBuffRemove(final CSimulation game, final CUnit unit) {
 		final CUnitType newType = game.getUnitData().getUnitType(this.convertedUnitId);

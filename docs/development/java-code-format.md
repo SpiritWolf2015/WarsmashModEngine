@@ -1,6 +1,6 @@
 ---
 title: Java 代码格式规范
-last_updated: 2026-12-06
+last_updated: 2026-12-25
 status: complete
 ---
 
@@ -13,7 +13,7 @@ status: complete
 - 范围：各模块 `<module>/src/**/*.java` 的手写源码；`build/generated-src`、其它构建产物以及带生成器头的第三方生成源码（ANTLR/Bison/JFlex/protobuf 输出、`SmashJassParser.java`、`SmashJassLexer.java`）排除。手写源码注释里出现 "auto-generated" 字样不构成豁免。
 - 门禁是**增量 ratchet**：只检查相对基线 `origin/main` 有变更的手写 Java 文件，存量文件的既有缺陷不追溯整改，也不做一次性「格式基线 commit」。
 - 原则：**改动到哪个文件就收敛哪个文件**。修改一个存量文件时，顺手把该文件的下列规则全部补齐；不得因为存量缺陷普遍而把新缺陷带进变更文件。
-- 结构性命名完整性与 Javadoc 缺失（`MissingJavadocMethod` / `JavadocVariable` 一类）只作为 review 要求，不进门禁，避免与「只查变更文件」冲突。
+- 结构性命名完整性（`MissingJavadocMethod` / `JavadocVariable` 一类）只作为 review 要求，不进门禁，避免与「只查变更文件」冲突；但**必要注释是强制 review 要求**，新增手写 Java 源码必须遵守下文「必要注释」，不得因门禁不检查而省略。
 
 ## 缩进
 
@@ -49,6 +49,18 @@ status: complete
 ## 注释排版
 
 - Javadoc 与行注释紧贴其描述的元素，中间不留空行；自然语言注释用简体中文（见 [代码风格](code-style.md) 第 6 条与 `check_comment_language.py`）。
+
+## 必要注释
+
+本节是新增/改写手写 Java 源码的**强制 review 要求**，与「注释语言」「注释排版」并列，不进机械门禁（沿用「结构性 Javadoc 完整性不进门禁」的口径，避免与增量 ratchet 冲突），由 subagent 角色定义、PR review 与提交前自查落实。
+
+- **每个新增顶层类型必须有类级 Javadoc**，用简体中文一段话说明该类型的职责、行为约束或与其它类型的分工；单行 `/** 职责：……。 */` 即可，勿写「这是一个类」这类无信息量文字。
+- **重要的 public / protected 方法（含构造器）应有 Javadoc**，说明用途、参数含义或副作用；`@Override` 方法、不言自明的 getter/setter、以及类级 Javadoc 已完整覆盖其行为的短方法可省略（与 Checkstyle `JavadocMethod` 的 `allowedAnnotations=Override`、Google Java Style Guide §7.3.1/§7.3.2 口径一致）。
+- **实现注释解释「为什么」而非复述「是什么」**：仅在存在非显然的约束、近似行为边界、确定性/线程归属理由、字段单位或时序假设时补注释；禁止为凑数给每个字段/分支写重复标签。
+- **近似行为必须留痕**：移植或复用其它实现时，若省略了原实现的语义（如召唤事件、反隐等级、暂停补偿），应在类级或方法级 Javadoc 中写明边界，不得让阅读者误以为行为已对齐。
+- **与其它规则的关系**：注释语言仍由 `check_comment_language.py` 全量检查，注释紧贴元素仍由 `check_java_format.py` 的 `FMT_COMMENT_GAP` 检查；版权头规则见「注意事项」，转写文件前 30 行版权声明保留。
+
+参考口径（2026-12-25 检索）：Netty [Developer guide](https://netty.io/wiki/developer-guide.html) 的 checkstyle/inspection profile 与「不引入新检查器警告」清单、Netty 提交 `e2d9665` 为 `LineBasedFrameDecoder` 等类补 Javadoc 说明「仅兼容 UTF-8/ASCII」这一隐含契约的做法、[Google Java Style Guide §7.3](https://google.github.io/styleguide/javaguide.html) 的「至少每个 public 类及 public/protected 成员有 Javadoc」与 §7.3.4「说明类或成员目的时用 Javadoc」、AOSP 面向贡献者的 Java 代码样式指南的「每个类和重要公开方法至少一句话说明用途」，以及 Checkstyle `JavadocType` / `JavadocMethod` 的默认豁免。本项目的中文注释、TAB 缩进与一文件一主体等硬约束优先于上述风格指南。
 
 ## 门禁口径
 

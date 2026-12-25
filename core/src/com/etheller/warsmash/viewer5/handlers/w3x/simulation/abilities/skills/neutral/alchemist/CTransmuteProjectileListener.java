@@ -7,6 +7,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.projectile.CAbilityProjectileListener;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.projectile.CProjectile;
 
+/** 职责：转化技能的投射物监听器，仅在命中存活单位时触发转化结算。 */
 public class CTransmuteProjectileListener implements CAbilityProjectileListener {
 	private final CAbilityTransmute outer;
 	private final CUnit caster;

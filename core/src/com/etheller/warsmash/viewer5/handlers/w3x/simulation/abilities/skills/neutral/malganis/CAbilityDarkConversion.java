@@ -15,6 +15,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIds;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityTargetCheckReceiver;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.CommandStringErrorKeys;
 
+/** 职责：恐惧魔王「黑暗转化」，按 DataA 的种族限定选取目标并挂上转化 buff；本项目缺召唤事件与食物计数，属近似移植。 */
 public class CAbilityDarkConversion extends CAbilityTargetSpellBase {
 	private String targetRace;
 	private War3ID convertedUnitId;

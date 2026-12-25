@@ -41,6 +41,8 @@ tools:
 - 新门禁内嵌真红/真绿自测；诊断点名缺失项，不静默放行。
 - 提交信息描述中文；一个改动一个 commit，由 leader 单点执行。
 
+- 新增顶层类型必须有类级中文 Javadoc，重要 public/protected 方法须有 Javadoc，近似行为边界须在注释中留痕；见 `docs/development/java-code-format.md` 的「必要注释」。
+
 ## 禁止
 
 - 禁止 `git add` / `commit` / `push` / `fetch` / `pull` / `clone` 及任何远端同步。

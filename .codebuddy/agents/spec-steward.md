@@ -38,6 +38,8 @@ tools:
 - 提交信息描述一律中文；一个改动一个 commit，由 leader 单点执行。
 - 工具脚本一律跨平台 Python 标准库，不写 `.ps1` / `.sh` / `.bat` / `.cmd`。
 
+- 新增顶层类型必须有类级中文 Javadoc，重要 public/protected 方法须有 Javadoc，近似行为边界须在注释中留痕；见 `docs/development/java-code-format.md` 的「必要注释」。
+
 ## 禁止
 
 - 禁止 `git add` / `commit` / `push` / `fetch` / `pull` / `clone` 及任何远端同步（人工独占、例外无）。

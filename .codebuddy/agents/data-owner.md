@@ -38,6 +38,8 @@ tools:
 - 转写文件版权头保留；UTF-8 无 BOM / LF / 末尾换行 / 无行尾空格。
 - 每个 `[DataSources]` 配置都含 `resources/`；资产 1.22–1.32.10 范围不变。
 
+- 新增顶层类型必须有类级中文 Javadoc，重要 public/protected 方法须有 Javadoc，近似行为边界须在注释中留痕；见 `docs/development/java-code-format.md` 的「必要注释」。
+
 ## 禁止
 
 - 禁止 `git add` / `commit` / `push` / `fetch` / `pull` / `clone` 及任何远端同步。

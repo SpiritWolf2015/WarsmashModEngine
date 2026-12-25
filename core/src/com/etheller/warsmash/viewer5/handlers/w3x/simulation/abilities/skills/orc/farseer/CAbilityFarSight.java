@@ -12,6 +12,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.vision.CTim
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.enumtypes.CEffectType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.enumtypes.CFogState;
 
+/** 职责：先知「透视」，点目标揭示视野；本项目视野修饰器无反隐等级参数，省略原版反隐效果，属近似移植。 */
 public class CAbilityFarSight extends CAbilityPointTargetSpellBase {
 	private float areaOfEffect;
 

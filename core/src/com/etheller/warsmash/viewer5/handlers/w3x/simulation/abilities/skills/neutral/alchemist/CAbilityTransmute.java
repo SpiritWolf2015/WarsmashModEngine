@@ -17,6 +17,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityTargetC
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.CommandStringErrorKeys;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.ResourceType;
 
+/** 职责：炼金术士「转化」，投射物命中后击杀目标并按 SLK 系数返还金币与木材；移植时省略了原版的等级上限判定之外的存档序列化。 */
 public class CAbilityTransmute extends CAbilityTargetSpellBase {
 	private float goldFactor;
 	private float lumberFactor;
@@ -70,6 +71,7 @@ public class CAbilityTransmute extends CAbilityTargetSpellBase {
 		return false;
 	}
 
+	/** 按 SLK 系数把目标单位的造价折算为金币与木材返还给施法者，并在击杀前播放特效；不产生赏金与经验。 */
 	public void transmute(final CSimulation simulation, final CUnit caster, final CUnit unit) {
 		final int gold = (int) (unit.getUnitType().getGoldCost() * this.goldFactor);
 		final int lumber = (int) (unit.getUnitType().getLumberCost() * this.lumberFactor);
