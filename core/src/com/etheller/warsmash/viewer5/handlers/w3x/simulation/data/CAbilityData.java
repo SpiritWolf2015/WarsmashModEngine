@@ -1,4 +1,5 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.data;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -336,6 +337,11 @@ public class CAbilityData {
 	public void registerAbilityBuilderDefinition(final War3ID war3id,
 			final CAbilityTypeDefinition definition) {
 		this.codeToAbilityTypeDefinition.put(war3id, definition);
+	}
+
+	/** 返回按基 code 登记的能力类型定义的只读视图，供审计与回归单测取用；不暴露可写入口，不改变既有分派语义。 */
+	public Map<War3ID, CAbilityTypeDefinition> getRegisteredCodeDefinitions() {
+		return Collections.unmodifiableMap(this.codeToAbilityTypeDefinition);
 	}
 
 	public CAbilityType<?> getAbilityType(final War3ID alias) {

@@ -95,7 +95,7 @@ COMMAND_GROUPS = (
     ("launch", ("run", "run-native", "play", "viewer", "debug", "server", "lobby")),
     ("checks", ("check", "java-format", "coverage", "openspec", "verify")),
     ("cleanup", ("clean",)),
-    ("inspect", ("doctor", "env", "status", "version", "commands", "help")),
+    ("inspect", ("doctor", "env", "status", "audit-abilities", "version", "commands", "help")),
 )
 
 
@@ -1318,6 +1318,76 @@ def cmd_doctor(args):
     return doctor(args.verbose, args.ini or DEFAULT_INI)
 
 
+def cmd_audit_abilities(args):
+    """只读审计基 code 的注册状态，输出 done/alias/partial/todo 英文清单。"""
+    registry = ROOT / "core/src/com/etheller/warsmash/viewer5/handlers/w3x/simulation/data/CAbilityData.java"
+    behaviors = ROOT / "core/assets/abilityBehaviors"
+    scripts = ROOT / "resources/Scripts/Abilities"
+    if not registry.is_file():
+        emit("ERROR: ability registry not found: " + registry.as_posix())
+        return 2
+    hardcoded = set()
+    for line in registry.read_text(encoding="utf-8", errors="replace").splitlines():
+        if line.lstrip().startswith("//"):
+            continue
+        match = re.search(r'put\(War3ID\.fromString\("([A-Za-z0-9]{4})"\)', line)
+        if match:
+            hardcoded.add(match.group(1))
+    behavior_ids = set()
+    for path in sorted(behaviors.glob("*.json")):
+        behavior_ids.update(re.findall(r'"id"\s*:\s*"([A-Za-z0-9_]+)"',
+                                       path.read_text(encoding="utf-8", errors="replace")))
+    jass_ids = set()
+    for path in sorted(scripts.rglob("*.j")):
+        jass_ids.update(re.findall(r"RegisterAbilityStructType\('([A-Za-z0-9_]+)'",
+                                   path.read_text(encoding="utf-8", errors="replace")))
+    # 资产清单可给出「alias<TAB>code」两列或每行一个 code，均为只读输入。
+    asset_codes = set()
+    inherited_rows = 0
+    if args.asset_codes:
+        source = Path(args.asset_codes)
+        if not source.is_file():
+            emit("ERROR: asset code list not found: " + source.as_posix())
+            return 2
+        for line in source.read_text(encoding="utf-8", errors="replace").splitlines():
+            parts = [part.strip() for part in line.split("\t") if part.strip()]
+            if not parts:
+                continue
+            code = parts[-1]
+            if re.fullmatch(r"[A-Za-z0-9]{4}", code):
+                asset_codes.add(code)
+                if len(parts) > 1 and parts[0] != code:
+                    inherited_rows += 1
+    implemented = hardcoded | behavior_ids
+    done = hardcoded
+    alias = behavior_ids - hardcoded
+    partial = jass_ids - implemented
+    todo = asset_codes - implemented - jass_ids
+    emit("AUDIT: hardcoded=%d behavior_ids=%d jass_ids=%d union=%d"
+         % (len(hardcoded), len(behavior_ids), len(jass_ids), len(implemented | jass_ids)))
+    if args.asset_codes:
+        emit("ASSET: rows_with_alias=%d distinct_codes=%d" % (inherited_rows, len(asset_codes)))
+    emit("STATUS: done=%d alias=%d partial=%d todo=%d" % (len(done), len(alias), len(partial), len(todo)))
+    if partial:
+        emit("PARTIAL (script chain disabled): " + " ".join(sorted(partial)))
+    if todo:
+        emit("TODO: " + " ".join(sorted(todo)))
+    if args.verbose:
+        for code in sorted(implemented | jass_ids | asset_codes):
+            if code in done:
+                status = "done"
+            elif code in alias:
+                status = "alias"
+            elif code in partial:
+                status = "partial"
+            else:
+                status = "todo"
+            emit("CODE: %s %s" % (code, status))
+    if args.dry_run:
+        emit("DRY-RUN: read-only audit, no repository files written")
+    return 0
+
+
 def cmd_status(args):
     """显示本地只读 git 状态与最近提交。"""
     if args.dry_run:
@@ -1479,6 +1549,11 @@ def build_parser():
     child.add_argument("--verbose", action="store_true", help="also report release artifacts")
     child.add_argument("--ini", default=None,
                        help="ini file name under core/assets or absolute path")
+    child = make_parser(sub, common, "audit-abilities", cmd_audit_abilities,
+                        "report read-only ability code dispatch status")
+    child.add_argument("--asset-codes", default=None,
+                       help="read-only asset list with one code or alias<TAB>code per line")
+    child.add_argument("--verbose", action="store_true", help="print the status of every code")
     make_parser(sub, common, "status", cmd_status, "show local git status and recent commits")
     make_parser(sub, common, "gradle-version", cmd_gradle_version, "print the Gradle version")
     make_parser(sub, common, "version", cmd_version, "print the script version")

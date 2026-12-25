@@ -196,7 +196,14 @@ python tools/warsmash.py test --full                     # 六模块全部单测
 ./gradlew build                                          # 全项目编译 + 测试
 ./gradlew core:test --tests com.etheller.warsmash.util.QuadtreeTest
 ./gradlew core:test --tests com.etheller.warsmash.viewer5.handlers.w3x.simulation.data.CAbilityDataHeroSkillRegistrationTest
+python tools/warsmash.py audit-abilities --asset-codes <alias-code.tsv>
+python tools/warsmash.py native
+python tools/warsmash.py play --mode native --window --ini <abs-path-to-temporary.ini>
 ```
+
+`audit-abilities` 是只读的能力注册审计子命令（`done / alias / partial / todo` 状态清单，不写仓库文件、不新增门禁脚本）；
+`play --mode native` 是脚本化试玩并断言日志中 `WarsmashGdxMapScreen - Loaded` 标记的 native 冒烟入口，
+需要 X11 图形环境与指向正版资产的临时 ini（仓库默认 ini 路径无效），临时 ini 与冒烟日志不入库。
 
 `shared/build.gradle` 里 `compileJava.dependsOn "generateProto"` 保证 protoc 生成源码先于编译。新增 `<module>/test/**/*.java` 会被 `java_source_files()` 纳入 H1/H2/H3/H4、2000/200 有效行、中文注释与增量格式 ratchet，因此测试类统一一文件一主体、无 lambda 与匿名类、`assertThrows` 用 try/catch 替代、TAB 缩进、固定种子与内存字节数组，不触碰渲染线程与 `Gdx.input`。
 

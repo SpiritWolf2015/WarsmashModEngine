@@ -46,11 +46,25 @@ last_updated: 2026-12-25
 
 C 级的核心批次只给 `CSimulation` 加 `CHarmfulAreas` 字段与 `getHarmfulAreas()` 访问器、补 `CStrikeRhythm` 纯计算节拍工具，不改仿真主循环；`CCreepCastAbility` 的 1289 行野怪施法系统、`CUnit` 复活/无敌系列 API 与电脑玩家「走出有害区域」AI 经评审判定超出边界，改为近似绕开并在各能力类中文 Javadoc 逐条留痕。全部新增类都有类级中文 Javadoc，符合 `docs/development/java-code-format.md` 的「必要注释」要求。
 
+## 五、可审计地基与状态机
+
+参考 openwar3 的 `docs/abilities-audit.md` 后，本项目把已有 `code` 分派骨架升级为可审计地基：`tools/warsmash.py audit-abilities`
+是只读子命令，解析硬编码 `codeToAbilityTypeDefinition`、`abilityBehaviors` JSON id、JASS 脚本注册，并可用 `--asset-codes`
+传入「alias / code」资产清单，输出 `done / alias / partial / todo` 四类状态与缺口 code 列表。判定口径：命中硬编码定义为
+`done`，仅命中 JSON 定义为 `alias`，只在未启用的 JASS 脚本链里为 `partial`，资产引用但三路径皆无为 `todo`。它不写仓库文件、
+不新增 `check_*.py`（16 项检查数与 8 维度属冻结口径），由验收链显式调用而不是自动发现。`CAbilityData` 另提供
+`getRegisteredCodeDefinitions()` 只读视图供审计与回归单测取用，不改变 `getAbilityType()` 语义。
+
+以 1.27a `AbilityData.slk` 的 800 行 / 420 个不同 code 为输入时，当前清单为：硬编码 109、JSON 94、JASS 11，
+三路径并集 202，资产清单中尚有 221 个 code 未接线。这份清单是后续按机制族分批替换近似接线与补完技能的客观输入。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。
 
 验证按 Debian 13 VM 同步口径执行：`git archive HEAD` 全量同步、按 `git ls-files` 清单归一化 CRLF→LF、建最小 git 基线，然后 `:core:compileJava` 编译探测 → `:core:test --tests ...CAbilityDataHeroSkillRegistrationTest`（最终 17 tests / 0 failures，另有「移除某行注册即真红、还原即真绿」的对照）→ `warsmash.py test --lite`（六模块 1176 tests / 0 failures）→ `./gradlew build` → `warsmash.py verify --skip-build`（16 checks / 0 issues、openspec 86 passed、覆盖率门禁通过）。回归单测只用 `FixedObjectData` / `Element` / `DataTable` 内存装配，不需要正版资产、OpenGL 上下文或运行中的 `CSimulation`。
+
+后续批次的验收链另加 native 冒烟：在 Debian 13 VM 上生成临时 ini 指向 1.27a 资产，必要时重新 `nativeCompile`，用 `python3 tools/warsmash.py play --mode native` 断言地图加载标记并留英文报告；冒烟只报实测，不设数值阈值、不虚构通过结论。
 
 ## See also
 

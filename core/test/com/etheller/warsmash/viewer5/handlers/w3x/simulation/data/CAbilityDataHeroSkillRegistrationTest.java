@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Arrays;
+import java.util.Map;
 
 import com.etheller.warsmash.units.DataTable;
 import com.etheller.warsmash.units.Element;
@@ -53,6 +54,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.un
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.undead.lich.CAbilityDeathAndDecay;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.undead.lich.CAbilityFrostNova;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.CAbilityType;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.definitions.CAbilityTypeDefinition;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIds;
 import org.junit.jupiter.api.Test;
 
@@ -282,6 +284,34 @@ public class CAbilityDataHeroSkillRegistrationTest {
 		assertTrue(data.createAbility(War3ID.fromString("AUan"), HANDLE_ID) instanceof CAbilityAnimateDead);
 		assertEquals(OrderIds.animatedead,
 				((CAbilityAnimateDead) data.createAbility(War3ID.fromString("AUan"), HANDLE_ID)).getBaseOrderId());
+	}
+
+	@Test
+	public void registeredCodeViewIsReadOnlyAndDispatchStaysOnCode() {
+		final CAbilityData data = abilityData("AHwe");
+		final Map<War3ID, CAbilityTypeDefinition> definitions = data.getRegisteredCodeDefinitions();
+		assertNotNull(definitions.get(War3ID.fromString("AHwe")));
+		boolean unmodifiable = false;
+		try {
+			definitions.clear();
+		} catch (final UnsupportedOperationException expected) {
+			unmodifiable = true;
+		}
+		assertTrue(unmodifiable);
+		final DataTable table = new DataTable(StringBundle.EMPTY);
+		final FixedObjectData objectData = new FixedObjectData(StringBundle.EMPTY);
+		final Element element = new Element("A001", table);
+		element.setField("levels", "3");
+		element.setField("code", "AHwe");
+		element.setField("Targs1", Arrays.asList("ground", "air"));
+		objectData.put("A001", element);
+		final CAbilityData aliasData = new CAbilityData(objectData);
+		final CAbilityType<?> type = aliasData.getAbilityType(War3ID.fromString("A001"));
+		assertNotNull(type);
+		assertEquals(War3ID.fromString("A001"), type.getAlias());
+		assertEquals(War3ID.fromString("AHwe"), type.getCode());
+		assertTrue(aliasData.createAbility(War3ID.fromString("A001"), HANDLE_ID)
+				instanceof CAbilitySummonWaterElemental);
 	}
 
 	@Test
