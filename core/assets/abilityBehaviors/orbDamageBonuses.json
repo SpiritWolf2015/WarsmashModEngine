@@ -1,0 +1,48 @@
+{
+  "abilityList": [
+    {
+      "ids": [
+        {
+          "id": "AIfb"
+        },
+        {
+          "id": "AIlb"
+        },
+        {
+          "id": "AIob"
+        },
+        {
+          "id": "AIzb"
+        }
+      ],
+      "type": "PASSIVE",
+      "onAddAbility": [
+        {
+          "type": "createAttackPreDamageListener",
+          "actions": [
+            {
+              "type": "addBonusDamageDealt",
+              "value": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              }
+            }
+          ]
+        },
+        {
+          "type": "addAttackPreDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "priority": {
+            "type": "rawPriority",
+            "priority": "STACKING"
+          },
+          "listener": {
+            "type": "getLastCreatedAttackPreDamageListener"
+          }
+        }
+      ]
+    }
+  ]
+}

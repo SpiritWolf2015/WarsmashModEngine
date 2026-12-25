@@ -1,0 +1,70 @@
+# Design
+
+## Context
+
+`warsmash.py audit-abilities --asset-codes /tmp/alias_code.tsv` 给出 221 个 todo code。按 openwar3 的机制分类，
+「被动 / 光环 / orb」族占 66 个。本项目已有的对应基建：
+
+| openwar3 机制 | 本项目等价物 | 现状 |
+|---|---|---|
+| `AURA_BUFFS` 14 键 | `auras.json` 的 `AURA_STATS` 模板 + `CAbilityAbilityBuilderStatAuraTemplate` / `CBuffAuraBase` | 16 个 id，覆盖 13/14 键，仅缺 `Aapl`（敌对 dot 光环） |
+| `ORB_ABILITIES` 24 键 | `CAbilityColdArrows`（`AHca` 已注册）、`CUnitAttackPreDamageListener` / `ABAttackPreDamageListener` | 仅 `AHca` 接线，其余 22 个在 todo |
+| 被动路径 | `generalPassives.json` 的 `PASSIVE` 配置（`createAttackPreDamageListener`、`createEvasionListener`、`createDamageTakenModificationListener`）、`NonStackingStatBuff` | 21 个 id，仍有 43 个被动在 todo |
+
+`AbilityBuilderParserUtil.loadAbilityBuilderFiles()` 遍历 `new File("abilityBehaviors")` 下所有文件并交给
+`CAbilityDataAbilityBuilderFileListener` 注册 `codeToAbilityTypeDefinition`，因此新增配置无需改 Java 注册代码。
+
+## Goals / Non-Goals
+
+**Goals:**
+
+- 用现有 `PASSIVE` 模板按 `AbilityMetaData.slk` 的字段语义，为一批攻击附带类 code 接上由 SLK 数值驱动的完整行为。
+- 建立本族的可观测进度：每批 `audit-abilities` 记录 todo 下降，单测断言配置可解析。
+- 沿用 VM 全量同步 + 真红/真绿 + 整链 + native 冒烟的验收链。
+
+**Non-Goals:**
+
+- 不重造光环/被动系统，不改 `CUnit` / `CSimulation` 核心。
+- 不在本 change 一次做完 66 个 code；按子族（物品法球 → 箭类 → 单位攻击附带 → 被动 → `Aapl` dot 光环）分批。
+- 不做近似接线冒充完整行为；字段语义未确认的 code 留到后续批次，不凭技能名猜 Data 列。
+- 不新增 `tools/checks/check_*.py`、不改冻结门禁数量。
+
+## Decisions
+
+### D1 数据驱动优先于具名 Java 类
+
+`generalPassives.json` 的 `AHbh` / `AOcr` / `ANdb` 已经证明 `PASSIVE` + `addAttackPreDamageListener` 能按
+`getAbilityDataAsFloat` 精确表达暴击 / 重击 / 闪避，且由仿真种子随机驱动。照此模板接线比每个 code 写一个 Java 类
+更贴近 openwar3 的「数值全部由数据驱动」，也符合本项目 H1/H2 与一文件一主体约束。
+
+### D2 字段语义以 AbilityMetaData.slk 为准
+
+1.27a `Units\AbilityMetaData.slk` 的 `Idam` 行给出 `field=Data`、`data=1`、`repeat=4`、`type=unreal`，
+`useSpecific` 含 `AIfb,AIzb,AIob,AIll,AIlb,AIsb,AIpb` 等物品法球，即 DataA 是「攻击附带伤害量」。
+`Idic` 行 `useSpecific=AIcb,AIlb,AIpb` 是另一列。接线只使用能确认语义的字段，避免 openwar3 文档里
+「读错 Data 列导致 0.25 伤害」那类问题。
+
+### D3 分批与验收
+
+每批：新增/扩展 `abilityBehaviors` 配置 → 单测断言解析与 id 集合 → 本机门禁与提交 → VM 全量同步 →
+`:core:test` 定向单测 + 真红/真绿 + `test --lite` / `build` / `verify --skip-build` →
+必要时重编译 native binary 并跑 `play --mode native --loadfile`（临时 ini 指向 1.27a 资产）→ 记录实测。
+
+## Risks / Trade-offs
+
+- [JSON 配置语法错误在运行时才暴露] → 用 `AbilityBuilderParserUtil` 的解析器契约单测覆盖新增文件，并在 native 冒烟里观察启动日志。
+- [字段语义误读导致数值错误] → 只接 `Idam` 已确认的 DataA 语义，其余子族逐批核对 AbilityMetaData。
+- [native 重编译耗时] → 仅在 Java 源码变化时重编译；纯 JSON 配置变化沿用现有 binary 并在验收记录里说明。
+
+## Migration Plan
+
+无数据或配置迁移。顺序：本族第一批（物品法球）→ 箭类 → 单位攻击附带 → 被动 → `Aapl` dot 光环 →
+归档本 change 并同步知识库文档，之后进入 D5 的下一族。
+
+## Architecture Principles Compliance
+
+- **SRP**：配置、解析契约单测、文档各自独立，触及。
+- **OCP**：以新增 `abilityBehaviors` 配置扩展注册，不改 `CAbilityData` 或仿真流程，触及。
+- **LSP** / **DIP** / **ISP**：不改接口契约、依赖方向或接口拆分，未触及。
+- **LoD** / **CARP**：配置只经既有 abilitybuilder 链路生效，以组合复用，触及。
+- 以上原则均不用于放宽 Java 源码门禁、20 Hz 锁步确定性、渲染线程状态所有权或各文件版权头；冲突时按项目硬约束优先。

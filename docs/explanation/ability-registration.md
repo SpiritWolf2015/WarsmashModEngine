@@ -58,6 +58,12 @@ C 级的核心批次只给 `CSimulation` 加 `CHarmfulAreas` 字段与 `getHarmf
 以 1.27a `AbilityData.slk` 的 800 行 / 420 个不同 code 为输入时，当前清单为：硬编码 109、JSON 94、JASS 11，
 三路径并集 202，资产清单中尚有 221 个 code 未接线。这份清单是后续按机制族分批替换近似接线与补完技能的客观输入。
 
+按 D5 的族顺序，首个「被动 / 光环 / orb」族已建 change 并落地第一批：该族基建（ `auras.json` 的 `AURA_STATS` 模板、
+`generalPassives.json` 的 `PASSIVE` 攻击监听模板、`NonStackingStatBuff`、`CAbilityColdArrows`）本来就在，
+66 个 todo 中光环仅剩 1、orb 22、被动 43。第一批依据 1.27a `AbilityMetaData.slk` 的 `Idam` 行（DataA = 攻击附带伤害量）
+新增 `orbDamageBonuses.json`，为 `AIfb` / `AIlb` / `AIob` / `AIzb` 四个物品法球接上由 SLK 数值驱动的 `PASSIVE` 行为，
+todo 由 221 降至 217。字段语义未确认的 code 不凭技能名猜测，留本族后续批次。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。
