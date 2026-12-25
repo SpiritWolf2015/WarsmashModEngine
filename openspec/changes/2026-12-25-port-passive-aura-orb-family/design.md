@@ -58,8 +58,10 @@
 已在第三批（D4）落地：新增 `CAutocastArrowDamageListener` 并接入 `CUnit.addPreDamageListener(STACKING)`，
 `CAbilityTypeColdArrowsLevelData` / `CAbilityTypeDefinitionColdArrows` / `CAbilityTypeColdArrows.setLevel` 把
 DataA 伤害与 Cost 法力按等级传入能力。该批改了生产 Java，单独重编译 native binary 并冒烟。
-仍留后续批次的是投射物美术替换与 `CAbilityColdArrows` 中硬编码的 `coldarrows` / `coldarrowstarg` order id 泛化
-（泛化后才能把同一套行为接到其它箭类 code）。
+第四批已完成指令 id 泛化：三个类的构造接收自动施法开关与带目标攻击的指令 id，
+`AHfa`(flamingarrows 组) 与 `AEpa`(poisonarrows 组) 各用一组 id 登记；两者从 `orbDamageBonuses.json` 移除以避免
+JSON 后加载覆盖 Java definition。因新增注册让 `registerCodes()` 到 205 有效行，抽出 `registerAutocastArrowCodes()`。
+仍留后续批次的是投射物美术替换（`CUnitAttack.attackReplacement` 路径）与 `ANba` / `ANbs` 的 blackarrow 指令组语义核对。
 
 ## Risks / Trade-offs
 

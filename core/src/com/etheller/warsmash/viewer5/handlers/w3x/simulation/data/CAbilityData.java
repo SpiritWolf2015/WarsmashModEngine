@@ -55,6 +55,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.def
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.jass.CAbilityTypeJassDefinition;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.parser.AbilityBuilderConfiguration;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.parser.AbilityBuilderParserUtil;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIds;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -251,7 +252,7 @@ public class CAbilityData {
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANsw"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilitySummonHawk()));
 
-		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHca"), new CAbilityTypeDefinitionColdArrows());
+		registerAutocastArrowCodes();
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Agld"), new CAbilityTypeDefinitionGoldMine());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Agl2"), new CAbilityTypeDefinitionGoldMineOverlayed());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Abgm"), new CAbilityTypeDefinitionBlightedGoldMine());
@@ -326,6 +327,17 @@ public class CAbilityData {
 
 	}
 
+
+	/** 单独登记自动施法箭族，避免 registerCodes() 超过 200 有效行红线；不同箭类由各自的指令 id 区分。 */
+	private void registerAutocastArrowCodes() {
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHca"), new CAbilityTypeDefinitionColdArrows());
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHfa"),
+				new CAbilityTypeDefinitionColdArrows(OrderIds.flamingarrows, OrderIds.unflamingarrows,
+						OrderIds.flamingarrowstarg));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEpa"),
+				new CAbilityTypeDefinitionColdArrows(OrderIds.poisonarrows, OrderIds.unpoisonarrows,
+						OrderIds.poisonarrowstarg));
+	}
 	public void registerJassType(final War3ID war3id, final CAbilityTypeJassDefinition whichAbilityType) {
 		this.codeToAbilityTypeDefinition.put(war3id, whichAbilityType);
 	}

@@ -20,6 +20,13 @@
   `CAbilityColdArrows.onAdd/onRemove` 挂载/移除新建的 `CAutocastArrowDamageListener`（STACKING 优先级），
   开关打开且法力足够时才附加伤害并扣法力；顺带收敛 4 个存量文件的 7 条格式诊断；新增 `AutocastArrowContractTest`。
 
+- [x] 2.6 第四批（指令 id 泛化）：`CAbilityTypeDefinitionColdArrows` / `CAbilityTypeColdArrows` / `CAbilityColdArrows`
+  构造接收自动施法开关与带目标攻击的三组指令 id，无参 definition 沿用 `AHca` 既有路径；
+  在 `CAbilityData` 新建 `registerAutocastArrowCodes()` 登记 `AHfa`（flamingarrows 组）与 `AEpa`（poisonarrows 组），
+  同时把两者从 `orbDamageBonuses.json` 移除以避免 JSON 后加载覆盖 Java definition；
+  因新增注册使 `registerCodes()` 达 205 有效行，抽出箭类注册方法使其回到 200 有效行红线内；
+  扩展 `AutocastArrowContractTest` 断言不同箭 code 的指令 id 互不串用。
+
 ## 3. 集成验收
 
 - [x] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、`python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。

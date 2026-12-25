@@ -35,13 +35,11 @@ public class OrbDamageBonusConfigurationTest {
 		for (final AbilityBuilderDupe dupe : parser.getIds()) {
 			ids.add(dupe.getId());
 		}
-		assertEquals(8, ids.size());
+		assertEquals(6, ids.size());
 		assertTrue(ids.contains("AIfb"));
 		assertTrue(ids.contains("AIlb"));
 		assertTrue(ids.contains("AIob"));
 		assertTrue(ids.contains("AIzb"));
-		assertTrue(ids.contains("AHfa"));
-		assertTrue(ids.contains("AEpa"));
 		assertTrue(ids.contains("ANba"));
 		assertTrue(ids.contains("ANbs"));
 		assertNotNull(parser.getOnAddAbility());

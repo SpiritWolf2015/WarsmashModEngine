@@ -13,20 +13,27 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CBehavior
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CBehaviorAttackListener;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUnitAttack;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitAttackPreDamageListenerPriority;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIds;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityActivationReceiver;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityTargetCheckReceiver;
 
 /** 职责：自动施法箭能力，承载命令卡开关并在仿真攻击链上按等级数值附加每箭伤害与法力消耗。
- * 数值由 CAbilityTypeColdArrows.setLevel 从 DataA / Cost 字段传入，不在此类硬编码。 */
+ * 数值由 CAbilityTypeColdArrows.setLevel 从 DataA / Cost 字段传入；自动施法开关与带目标攻击的指令 id
+ * 由 CAbilityTypeDefinitionColdArrows 按技能传入，使同一套行为可服务不同箭类 code。 */
 public class CAbilityColdArrows extends AbstractGenericAliasedAbility {
 	private boolean autoCastActive;
 	private float damage;
 	private int manaCost;
 	private CAutocastArrowDamageListener listener;
+	private final int autoCastOnOrderId;
+	private final int autoCastOffOrderId;
+	private final int targetOrderId;
 
-	public CAbilityColdArrows(final War3ID rawcode, final War3ID code, final int handleId) {
+	public CAbilityColdArrows(final War3ID rawcode, final War3ID code, final int handleId,
+			final int autoCastOnOrderId, final int autoCastOffOrderId, final int targetOrderId) {
 		super(handleId, code, rawcode);
+		this.autoCastOnOrderId = autoCastOnOrderId;
+		this.autoCastOffOrderId = autoCastOffOrderId;
+		this.targetOrderId = targetOrderId;
 	}
 
 	/** 设置该等级的每箭额外伤害与法力消耗，升级时由能力类型调用，保证数值随技能等级变化。 */
@@ -52,7 +59,7 @@ public class CAbilityColdArrows extends AbstractGenericAliasedAbility {
 	@Override
 	public void checkCanTarget(final CSimulation game, final CUnit unit, final int orderId, final CWidget target,
 			final AbilityTargetCheckReceiver<CWidget> receiver) {
-		if (orderId == OrderIds.coldarrowstarg) {
+		if (orderId == this.targetOrderId) {
 			receiver.targetOk(target);
 		} else {
 			receiver.orderIdNotAccepted();
@@ -68,7 +75,7 @@ public class CAbilityColdArrows extends AbstractGenericAliasedAbility {
 	@Override
 	public void checkCanTargetNoTarget(final CSimulation game, final CUnit unit, final int orderId,
 			final AbilityTargetCheckReceiver<Void> receiver) {
-		if ((orderId == OrderIds.coldarrows) || (orderId == OrderIds.uncoldarrows)) {
+		if ((orderId == this.autoCastOnOrderId) || (orderId == this.autoCastOffOrderId)) {
 			receiver.targetOk(null);
 		} else {
 			receiver.orderIdNotAccepted();
@@ -107,7 +114,7 @@ public class CAbilityColdArrows extends AbstractGenericAliasedAbility {
 	@Override
 	public boolean checkBeforeQueue(final CSimulation game, final CUnit caster, final int orderId,
 			final AbilityTarget target) {
-		if ((orderId == OrderIds.coldarrows) || (orderId == OrderIds.uncoldarrows)) {
+		if ((orderId == this.autoCastOnOrderId) || (orderId == this.autoCastOffOrderId)) {
 			this.autoCastActive = !this.autoCastActive;
 			return false;
 		} else {
@@ -120,7 +127,7 @@ public class CAbilityColdArrows extends AbstractGenericAliasedAbility {
 		CBehavior behavior = null;
 		for (final CUnitAttack attack : caster.getCurrentAttacks()) {
 			if (target.canBeTargetedBy(game, caster, attack.getTargetsAllowed())) {
-				behavior = caster.getAttackBehavior().reset(game, OrderIds.coldarrowstarg, attack, target, false,
+				behavior = caster.getAttackBehavior().reset(game, this.targetOrderId, attack, target, false,
 						CBehaviorAttackListener.DO_NOTHING);
 				break;
 			}

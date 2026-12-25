@@ -49,7 +49,8 @@ public class AutocastArrowContractTest {
 	@Test
 	public void arrowDataRoundTripsAndAutocastToggles() {
 		final CAbilityColdArrows ability = new CAbilityColdArrows(War3ID.fromString("AHca"),
-				War3ID.fromString("AHca"), 4711);
+				War3ID.fromString("AHca"), 4711, OrderIds.coldarrows, OrderIds.uncoldarrows,
+				OrderIds.coldarrowstarg);
 		assertEquals(0f, ability.getArrowDamage());
 		assertEquals(0, ability.getArrowManaCost());
 		ability.setArrowData(25f, 10);
@@ -61,5 +62,21 @@ public class AutocastArrowContractTest {
 		ability.checkBeforeQueue(null, null, OrderIds.uncoldarrows, null);
 		assertFalse(ability.isAutoCastActive());
 		assertTrue(ability.checkBeforeQueue(null, null, OrderIds.coldarrowstarg, null));
+	}
+	@Test
+	public void generalizedOrderIdsDriveOtherArrowCodes() {
+		final CAbilityColdArrows searing = new CAbilityColdArrows(War3ID.fromString("AHfa"),
+				War3ID.fromString("AHfa"), 4712, OrderIds.flamingarrows, OrderIds.unflamingarrows,
+				OrderIds.flamingarrowstarg);
+		assertFalse(searing.isAutoCastActive());
+		assertFalse(searing.checkBeforeQueue(null, null, OrderIds.flamingarrows, null));
+		assertTrue(searing.isAutoCastActive());
+		assertTrue(searing.checkBeforeQueue(null, null, OrderIds.coldarrows, null));
+		assertTrue(searing.isAutoCastActive());
+		final CAbilityColdArrows poison = new CAbilityColdArrows(War3ID.fromString("AEpa"),
+				War3ID.fromString("AEpa"), 4713, OrderIds.poisonarrows, OrderIds.unpoisonarrows,
+				OrderIds.poisonarrowstarg);
+		assertFalse(poison.checkBeforeQueue(null, null, OrderIds.poisonarrows, null));
+		assertTrue(poison.isAutoCastActive());
 	}
 }
