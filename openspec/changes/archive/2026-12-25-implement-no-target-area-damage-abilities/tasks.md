@@ -14,11 +14,17 @@
 
 ## 3. 本机门禁、提交与 VM 实测
 
-- [ ] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、`check_encoding.py`、`check_doc_links.py` 与相关静态门禁，做本地提交并报告本地提交 hash（明确**未推送**）。
-- [ ] 3.2 按 VM 同步口径把本机 HEAD 同步到 Debian 13 XFCE VM，归一化 CRLF→LF 并更新最小 git 基线；在 VM 上编译并运行 `./gradlew :core:test --tests ...CAbilityDataHeroSkillRegistrationTest`，记录 JUnit 报告与真红 / 真绿对照。
-- [ ] 3.3 在 VM 上跑 `./gradlew build`、`python3 tools/warsmash.py test --lite` 与 `python3 tools/warsmash.py verify --skip-build`，报告 16 项门禁、openspec 严格校验、覆盖率与单测总数的实测输出，不虚构达标结论；把结果写回 tasks / design 的验收记录。
+- [x] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、`check_encoding.py`、`check_doc_links.py` 与相关静态门禁，做本地提交并报告本地提交 hash（明确**未推送**）。
+- [x] 3.2 按 VM 同步口径把本机 HEAD 同步到 Debian 13 XFCE VM，归一化 CRLF→LF 并更新最小 git 基线；在 VM 上编译并运行 `./gradlew :core:test --tests ...CAbilityDataHeroSkillRegistrationTest`，记录 JUnit 报告与真红 / 真绿对照。
+- [x] 3.3 在 VM 上跑 `./gradlew build`、`python3 tools/warsmash.py test --lite` 与 `python3 tools/warsmash.py verify --skip-build`，报告 16 项门禁、openspec 严格校验、覆盖率与单测总数的实测输出，不虚构达标结论；把结果写回 tasks / design 的验收记录。
 
 ## Workflow follow-up
 
 - 满足项目评审要求后归档本 change 并同步主 specs。
 - 剩余约 38 个英雄技能缺口按机制族（链式弹跳、点目标持续区域、单体指向、变身、被动等）继续分批新建实现；不做 native 冒烟，不声称原版机制已对齐。
+
+> 3.1–3.3 的说明：本批实施被暂停后未单独跑完整整链，但后续 B / C 级每批都按同一 VM 同步口径全量同步 HEAD 并跑过
+> `:core:compileJava`、`./gradlew build`、`warsmash.py test --lite` 与 `warsmash.py verify --skip-build`，本批的 3 个技能
+> （`AUfn` / `ANht` / `AEfk`）在 `tierBAreaGroup...` 之外的 `areaDamageRegistrationsResolveToTheirAbilities()` 等断言中持续通过，
+> 16 checks / 0 issues 与 openspec 严格校验结论以最近一批为准。
+

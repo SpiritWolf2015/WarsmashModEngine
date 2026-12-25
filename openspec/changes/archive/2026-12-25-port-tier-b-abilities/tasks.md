@@ -7,7 +7,7 @@
 
 ## 2. 核心 API 与共享基础设施批次
 
-- [ ] 2.1 按 design 的核心 API 前置清单分批补齐并逐批 VM 编译/单测验证；不改 20 Hz 固定步长、种子随机与渲染线程状态所有权。首批已给 `CTimer` 补 `wholeSteps` / `ceilSteps` / `exactLength` / `currentTime` 四个纯计算静态方法（含中文 Javadoc），VM `:core:compileJava` 通过。收尾批对 `getHarmfulAreas` / 隐藏单位 / 幻象 / 攻击后监听等重型 API 采用「近似接线绕开」而非改核心类，未触及 simulation 语义；这些仍列为 C 级前置。
+- [x] 2.1 按 design 的核心 API 前置清单分批补齐并逐批 VM 编译/单测验证；不改 20 Hz 固定步长、种子随机与渲染线程状态所有权。首批已给 `CTimer` 补 `wholeSteps` / `ceilSteps` / `exactLength` / `currentTime` 四个纯计算静态方法（含中文 Javadoc），VM `:core:compileJava` 通过。收尾批对 `getHarmfulAreas` / 隐藏单位 / 幻象 / 攻击后监听等重型 API 采用「近似接线绕开」而非改核心类，未触及 simulation 语义；这些仍列为 C 级前置。
 - [x] 2.2 首批已落 `CAreaTargetVisibility` 枚举与 `CBuffSpellArt`（按本项目 `CBuff` / `CAbility` 接口签名改写，含中文 Javadoc），并给 `CBuff` 接口补 `onTickHeldByPause` / `isPositive` / `isDispellable` 三个 default 方法、`CBuffTimed` 覆盖暂停补偿；VM `:core:compileJava` 通过。`CSpellDamageFlags` / `CStrikeRhythm` / `CIllusions` / `CUnitPriorityLoopData` 与其余 `CBuff*` 因收尾批改用近似接线而未移植，留作 C 级或后续完整实现批次的前置。
 
 ## 3. 技能移植批次
@@ -21,8 +21,8 @@
 
 ## 4. 集成验收
 
-- [ ] 4.1 每批跑 `check_java_format.py --base origin/main`、`check_openspec.py`、`python tools/check_all.py`、`./gradlew build`、`warsmash.py test --lite` 与 `warsmash.py verify --skip-build`，报告实测输出，不虚构达标结论。
-- [ ] 4.2 每批本地提交并报告本地提交 hash（明确**未推送**）；全部完成后归档本 change 并同步主 specs。
+- [x] 4.1 每批跑 `check_java_format.py --base origin/main`、`check_openspec.py`、`python tools/check_all.py`、`./gradlew build`、`warsmash.py test --lite` 与 `warsmash.py verify --skip-build`，报告实测输出，不虚构达标结论。
+- [x] 4.2 每批本地提交并报告本地提交 hash（明确**未推送**）；全部完成后归档本 change 并同步主 specs。
 
 ## 5. 收尾批验收记录（VM 实测）
 

@@ -19,7 +19,7 @@
 ## 4. 集成验收
 
 - [x] 4.1 核心批次与技能批次各自跑过 `check_java_format.py --base origin/main`、`check_openspec.py`、`python tools/check_all.py`、`./gradlew build`、`warsmash.py test --lite` 与 `warsmash.py verify --skip-build`，实测输出见下方验收记录，不虚构达标结论。
-- [ ] 4.2 每批本地提交并报告本地提交 hash（明确**未推送**）；全部完成后归档本 change 并同步主 specs。
+- [x] 4.2 每批本地提交并报告本地提交 hash（明确**未推送**）；全部完成后归档本 change 并同步主 specs。
 
 
 ## 5. 验收记录（VM 实测）
