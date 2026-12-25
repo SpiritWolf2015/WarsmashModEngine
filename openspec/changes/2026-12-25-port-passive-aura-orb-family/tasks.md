@@ -41,6 +41,19 @@
   因此新增 JSON 配置在 native 冒烟中不加载；配置正确性由解析契约单测与审计覆盖，冒烟只验证启动与地图加载。
   1.27a WAV 的 `sector adpcm reconstruction exception` 与 `Missing handler for ...wav` 沿用上一批记录，不阻断地图加载。
 
+## 5. 第二批验收记录（VM 实测）
+
+- 本机提交 `b7fb73c0`（扩展 `orbDamageBonuses.json` 到 8 个 id、单测断言、change 与文档），**未推送**。
+- `audit-abilities --asset-codes`：接线前 `behavior_ids=98 / union=206 / todo=217`，接线后
+  `behavior_ids=102 / union=210 / todo=213`；`AHfa AEpa ANba ANbs` 四个 id 从 todo 消失。
+- `OrbDamageBonusConfigurationTest --rerun-tasks` → 1 test / 0 failures；真红核对临时移除 `AHfa` id →
+  1/1 failed（`orbDamageBonusConfigurationParsesWithDataDrivenDamage`），还原后绿；沿用「配置型真红需 `--rerun-tasks`」口径。
+- `CAbilityDataHeroSkillRegistrationTest` 18 tests / 0 failures；`test --lite` / `build` / `verify --skip-build` 全通过；
+  16 checks / 0 issues、openspec 88 passed、覆盖率 25.50% `OK: coverage gate passed`。
+- native 冒烟：本批未改 `core/src` 生产 Java，沿用现有 native binary；`play --mode native --loadfile "(4)Legends.w3m"`
+  → `OK: playtest log assertions passed`、`PLAY_EXIT=0`，地图标记命中 1 次、截图 1.40 MiB，一条脚本输入 WARN。
+  已知边界同第一批（native cwd 不含 `abilityBehaviors`、1.27a WAV ADPCM 异常）。
+
 ## Workflow follow-up
 
 - 本族后续批次：箭类 orb → 单位攻击附带 → 43 个被动 → `Aapl` 敌对 dot 光环；每批沿用同一验收链。
