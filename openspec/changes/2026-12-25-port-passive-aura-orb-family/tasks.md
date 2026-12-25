@@ -100,6 +100,27 @@
 - 冒烟只验证启动、OpenGL 上下文与地图加载，不验证自动施法箭的具体数值行为；后者由 `AutocastArrowContractTest`
   与真红核对覆盖。1.27a WAV ADPCM 异常沿用前批记录，不阻断地图加载。
 
+## 7. 第四批（指令 id 泛化）验收记录（VM 实测）
+
+- 本机提交 `60bb711d`（泛化与接线）、`b7b07a3f`（注册契约断言），**均未推送**。
+- 规模红线：新增注册使 `registerCodes()` 到 205 有效行，抽出 `registerAutocastArrowCodes()`（含 `AHca` / `AHfa` / `AEpa`
+  三行及续行）后回到 200 有效行以内；`check_java_size.py` 0 errors。
+- 审计：`hardcoded=111 behavior_ids=100 jass_ids=11 union=210`、`done=111 alias=99 todo=213`；
+  `AHfa` / `AEpa` 由 JSON alias 转为 Java definition，为避免 JSON 后加载覆盖已从 `orbDamageBonuses.json` 移除。
+- `AutocastArrowContractTest` 4 tests / 0 failures；真红核对临时移除 `AHfa` 注册 → 4/1 failed
+  （`generalizedArrowCodesResolveToTheirDefinition`），还原后绿。
+- `CAbilityDataHeroSkillRegistrationTest` 18 tests / 0 failures；`test --lite` / `build` / `verify --skip-build` 全通过；
+  16 checks / 0 issues、openspec 88 passed、覆盖率 25.52% `OK: coverage gate passed`。
+
+### native 重编译与冒烟
+
+- 本批改了生产 Java，按 D4 经验先 `./gradlew --stop` + `swapoff -a && swapon -a` 清资源，
+  再 `python3 tools/warsmash.py native --full` → `Finished generating 'warsmash' in 5m 48s`、
+  `BUILD SUCCESSFUL in 6m`，`SKIP: native diagnostics post-processing`，无 GC 抖动复发。
+- `python3 tools/warsmash.py play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m"
+  --wait 120 --steps 8 --out /tmp/native-smoke-d5p4` → `OK: playtest log assertions passed`、`PLAY_EXIT=0`；
+  地图标记命中 1 次、截图 231 KiB、两条脚本输入 WARN。冒烟只验证启动与地图加载，箭类数值行为由单测与真红覆盖。
+
 ## Workflow follow-up
 
 - 本族后续批次：箭类 orb → 单位攻击附带 → 43 个被动 → `Aapl` 敌对 dot 光环；每批沿用同一验收链。
