@@ -27,6 +27,12 @@
   因新增注册使 `registerCodes()` 达 205 有效行，抽出箭类注册方法使其回到 200 有效行红线内；
   扩展 `AutocastArrowContractTest` 断言不同箭 code 的指令 id 互不串用。
 
+- [x] 2.7 第五批（blackarrow 组与精度纠正）：从 1.27a `Units\NeutralAbilityFunc.txt` 的 `[ANba]` 段确认
+  `Orderon=blackarrowon` / `Orderoff=blackarrowoff` / `Order=blackarrow`，把 `ANba` 接入泛化 definition；
+  依据 `[ANbs]` 只有 `Order=blackarrow` 且 openwar3 将其归为 item tier 的召唤效果，把 `ANba` / `ANbs` 从
+  `orbDamageBonuses.json` 移除（`ANbs` 为纠正上批的不精确接线，回归 todo 待其击杀召唤机制单独处理）；
+  扩展两组单测断言，并确认 `CUnitAttackReplacementEffect` 仍是自动生成存根、投射物替换需单列核心批次。
+
 ## 3. 集成验收
 
 - [x] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、`python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。

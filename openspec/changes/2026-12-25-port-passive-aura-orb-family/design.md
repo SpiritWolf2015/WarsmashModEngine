@@ -61,7 +61,11 @@ DataA 伤害与 Cost 法力按等级传入能力。该批改了生产 Java，单
 第四批已完成指令 id 泛化：三个类的构造接收自动施法开关与带目标攻击的指令 id，
 `AHfa`(flamingarrows 组) 与 `AEpa`(poisonarrows 组) 各用一组 id 登记；两者从 `orbDamageBonuses.json` 移除以避免
 JSON 后加载覆盖 Java definition。因新增注册让 `registerCodes()` 到 205 有效行，抽出 `registerAutocastArrowCodes()`。
-仍留后续批次的是投射物美术替换（`CUnitAttack.attackReplacement` 路径）与 `ANba` / `ANbs` 的 blackarrow 指令组语义核对。
+第五批已从 1.27a `Units\NeutralAbilityFunc.txt` 的 `[ANba]` 段确认 blackarrow 指令组并接线；`[ANbs]` 只有
+`Order=blackarrow` 且 openwar3 归为 item tier 的「击杀召唤黑暗之奴」效果，因此从上批的伤害模板中移除、回归 todo，
+待其专属机制处理（这是纠正不精确接线，todo 由 213 升至 214）。投射物美术替换的数据源已确认
+（`[AHfa]` / `[ANba]` 的 `Missileart` / `Missilespeed` / `MissileHoming`），但
+`CUnitAttackReplacementEffect` 仍是自动生成存根、`CUnitAttack` 也没有挂载入口，需改核心类，单列后续核心批次。
 
 ## Risks / Trade-offs
 

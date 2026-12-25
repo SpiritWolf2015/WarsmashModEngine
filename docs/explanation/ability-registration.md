@@ -62,7 +62,7 @@ C 级的核心批次只给 `CSimulation` 加 `CHarmfulAreas` 字段与 `getHarmf
 `generalPassives.json` 的 `PASSIVE` 攻击监听模板、`NonStackingStatBuff`、`CAbilityColdArrows`）本来就在，
 66 个 todo 中光环仅剩 1、orb 22、被动 43。第一批依据 1.27a `AbilityMetaData.slk` 的 `Idam` 行（DataA = 攻击附带伤害量）
 新增 `orbDamageBonuses.json`，为 `AIfb` / `AIlb` / `AIob` / `AIzb` 四个物品法球接上由 SLK 数值驱动的 `PASSIVE` 行为，
-todo 由 221 降至 217。字段语义未确认的 code 不凭技能名猜测，留本族后续批次。第二批又按 `Hca1`/`Hfa1`/`Nba1`/`Poa1` 的 `data=1` 语义把 `AHfa` / `AEpa` / `ANba` / `ANbs` 接入同一模板（todo 217 → 213）；自动施法开关、法力消耗与投射物替换需改 `CAbilityColdArrows` 生产 Java，单列后续批次。第三批（D4）已把自动施法箭的仿真接线补上：`CAutocastArrowDamageListener` 经 `CUnit.addPreDamageListener` 在开关打开且法力足够时附加 DataA 伤害并扣 Cost 法力，等级数值由 `CAbilityTypeColdArrows.setLevel` 传入；order id 泛化已在第四批完成（同一套行为按 flamingarrows / poisonarrows 指令组服务 `AHfa` / `AEpa`）；投射物美术替换与 blackarrow 指令组语义核对仍待后续。
+todo 由 221 降至 217。字段语义未确认的 code 不凭技能名猜测，留本族后续批次。第二批又按 `Hca1`/`Hfa1`/`Nba1`/`Poa1` 的 `data=1` 语义把 `AHfa` / `AEpa` / `ANba` / `ANbs` 接入同一模板（todo 217 → 213）；自动施法开关、法力消耗与投射物替换需改 `CAbilityColdArrows` 生产 Java，单列后续批次。第三批（D4）已把自动施法箭的仿真接线补上：`CAutocastArrowDamageListener` 经 `CUnit.addPreDamageListener` 在开关打开且法力足够时附加 DataA 伤害并扣 Cost 法力，等级数值由 `CAbilityTypeColdArrows.setLevel` 传入；order id 泛化已在第四批完成（同一套行为按 flamingarrows / poisonarrows 指令组服务 `AHfa` / `AEpa`）；blackarrow 指令组已由 1.27a `AbilityFunc.txt` 佐证并接线 `ANba`；`ANbs` 经核对属于击杀召唤效果而非伤害箭，已从不精确接线中移除、回归待办；投射物美术替换因 `CUnitAttackReplacementEffect` 仍是存根而单列核心批次。
 
 ## 五、近似边界与验证口径
 
