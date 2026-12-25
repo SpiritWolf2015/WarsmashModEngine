@@ -13,6 +13,7 @@ import com.etheller.warsmash.units.FixedObjectData;
 import com.etheller.warsmash.util.StringBundle;
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.CAbilityType;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.impl.CAbilityTypeColdArrows;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.impl.CAbilityTypeColdArrowsLevelData;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.data.CAbilityData;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIds;
@@ -36,7 +37,7 @@ public class AutocastArrowContractTest {
 		element.setField("Cost1", "10");
 		objectData.put("AHca", element);
 		final CAbilityType<?> type = new CAbilityData(objectData).getAbilityType(War3ID.fromString("AHca"));
-		assertTrue(type instanceof com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.impl.CAbilityTypeColdArrows);
+		assertTrue(type instanceof CAbilityTypeColdArrows);
 		assertEquals(War3ID.fromString("AHca"), type.getAlias());
 		assertEquals(3, type.getLevelCount());
 		final Method accessor = CAbilityType.class.getDeclaredMethod("getLevelData", int.class);
@@ -78,5 +79,24 @@ public class AutocastArrowContractTest {
 				OrderIds.poisonarrowstarg);
 		assertFalse(poison.checkBeforeQueue(null, null, OrderIds.poisonarrows, null));
 		assertTrue(poison.isAutoCastActive());
+	}
+	@Test
+	public void generalizedArrowCodesResolveToTheirDefinition() {
+		final DataTable table = new DataTable(StringBundle.EMPTY);
+		final FixedObjectData objectData = new FixedObjectData(StringBundle.EMPTY);
+		for (final String code : new String[] { "AHfa", "AEpa" }) {
+			final Element element = new Element(code, table);
+			element.setField("levels", "3");
+			element.setField("code", code);
+			for (int level = 1; level <= 3; level++) {
+				element.setField("Targs" + level, Arrays.asList("ground", "air"));
+			}
+			element.setField("DataA1", "25");
+			element.setField("Cost1", "10");
+			objectData.put(code, element);
+		}
+		final CAbilityData data = new CAbilityData(objectData);
+		assertTrue(data.getAbilityType(War3ID.fromString("AHfa")) instanceof CAbilityTypeColdArrows);
+		assertTrue(data.getAbilityType(War3ID.fromString("AEpa")) instanceof CAbilityTypeColdArrows);
 	}
 }
