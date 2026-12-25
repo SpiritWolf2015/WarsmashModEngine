@@ -304,6 +304,12 @@ public class CAbilityDataHeroSkillRegistrationTest {
 		element.setField("levels", "3");
 		element.setField("code", "AHwe");
 		element.setField("Targs1", Arrays.asList("ground", "air"));
+		element.setField("Targs2", Arrays.asList("ground", "air"));
+		element.setField("Targs3", Arrays.asList("ground", "air"));
+		element.setField("UnitID1", "hfoo");
+		element.setField("DataA1", "1");
+		element.setField("Area1", "100");
+		element.setField("BuffID1", "B000");
 		objectData.put("A001", element);
 		final CAbilityData aliasData = new CAbilityData(objectData);
 		final CAbilityType<?> type = aliasData.getAbilityType(War3ID.fromString("A001"));
