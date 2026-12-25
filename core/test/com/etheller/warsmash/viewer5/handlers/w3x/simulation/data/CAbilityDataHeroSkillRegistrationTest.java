@@ -18,19 +18,25 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.CA
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.archmage.CAbilityBlizzard;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.archmage.CAbilityMassTeleport;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.archmage.CAbilitySummonWaterElemental;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.bloodmage.CAbilitySiphonMana;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.mountainking.CAbilityAvatar;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.mountainking.CAbilityThunderBolt;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.mountainking.CAbilityThunderClap;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.paladin.CAbilityDivineShield;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.paladin.CAbilityHolyLight;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.paladin.CAbilityResurrect;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.alchemist.CAbilityAcidBomb;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.alchemist.CAbilityHealingSpray;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.alchemist.CAbilityTransmute;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.archimonde.CAbilityFingerOfDeath;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.beastmaster.CAbilityStampede;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.brewmaster.CAbilityBreathOfFire;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.brewmaster.CAbilityDrunkenHaze;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.firelord.CAbilitySummonLavaSpawn;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.firelord.CAbilitySummonVolcano;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.malganis.CAbilityDarkConversion;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.keeper.CAbilityEntanglingRoots;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.keeper.CAbilityTranquility;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.warden.CAbilityFanOfKnives;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.warden.CAbilitySummonSpiritOfVengeance;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.orc.farseer.CAbilityFarSight;
@@ -206,6 +212,29 @@ public class CAbilityDataHeroSkillRegistrationTest {
 		assertEquals(OrderIds.voodoo, ((CAbilityBigBadVoodoo) voodoo).getBaseOrderId());
 		assertTrue(new CAbilityDataFactoryBigBadVoodoo().create(HANDLE_ID, CUSTOM_ALIAS)
 				instanceof CAbilityBigBadVoodoo);
+	}
+
+	@Test
+	public void tierBAreaGroupResolvesToTheirClasses() {
+		final CAbilityData data = abilityData("AEtq", "AHdr", "ANab", "ANdh", "ANhs", "ANst");
+		assertTrue(data.createAbility(War3ID.fromString("AEtq"), HANDLE_ID) instanceof CAbilityTranquility);
+		assertEquals(OrderIds.tranquility,
+				((CAbilityTranquility) data.createAbility(War3ID.fromString("AEtq"), HANDLE_ID)).getBaseOrderId());
+		assertTrue(data.createAbility(War3ID.fromString("AHdr"), HANDLE_ID) instanceof CAbilitySiphonMana);
+		assertEquals(OrderIds.drain,
+				((CAbilitySiphonMana) data.createAbility(War3ID.fromString("AHdr"), HANDLE_ID)).getBaseOrderId());
+		assertTrue(data.createAbility(War3ID.fromString("ANab"), HANDLE_ID) instanceof CAbilityAcidBomb);
+		assertEquals(OrderIds.acidbomb,
+				((CAbilityAcidBomb) data.createAbility(War3ID.fromString("ANab"), HANDLE_ID)).getBaseOrderId());
+		assertTrue(data.createAbility(War3ID.fromString("ANdh"), HANDLE_ID) instanceof CAbilityDrunkenHaze);
+		assertEquals(OrderIds.drunkenhaze,
+				((CAbilityDrunkenHaze) data.createAbility(War3ID.fromString("ANdh"), HANDLE_ID)).getBaseOrderId());
+		assertTrue(data.createAbility(War3ID.fromString("ANhs"), HANDLE_ID) instanceof CAbilityHealingSpray);
+		assertEquals(OrderIds.healingspray,
+				((CAbilityHealingSpray) data.createAbility(War3ID.fromString("ANhs"), HANDLE_ID)).getBaseOrderId());
+		assertTrue(data.createAbility(War3ID.fromString("ANst"), HANDLE_ID) instanceof CAbilityStampede);
+		assertEquals(OrderIds.stampede,
+				((CAbilityStampede) data.createAbility(War3ID.fromString("ANst"), HANDLE_ID)).getBaseOrderId());
 	}
 
 	@Test

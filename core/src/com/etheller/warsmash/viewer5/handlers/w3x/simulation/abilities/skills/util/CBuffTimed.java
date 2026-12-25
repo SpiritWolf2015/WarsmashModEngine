@@ -49,6 +49,12 @@ public abstract class CBuffTimed extends AbstractCBuff {
 		}
 	}
 
+	/** 暂停期间把过期 tick 顺延一步，保持 buff 的剩余时长，供移植技能的暂停补偿使用。 */
+	@Override
+	public void onTickHeldByPause(final CSimulation game, final CUnit unit) {
+		this.expireTick++;
+	}
+
 	@Override
 	public void onDeath(final CSimulation game, final CUnit cUnit) {
 		cUnit.remove(game, this);

@@ -177,6 +177,19 @@ public class CAbilityData {
 		// 月亮井
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Ambt"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityMoonWell()));
+		// 按资产 SLK 移植的 B 级范围技能（近似接线，边界见各类注释）
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEtq"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryTranquility()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AHdr"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactorySiphonMana()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANab"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryAcidBomb()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANdh"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryDrunkenHaze()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANhs"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryHealingSpray()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANst"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryStampede()));
 		// ----Neutral----
 		// 阿克蒙德：
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANfd"),
