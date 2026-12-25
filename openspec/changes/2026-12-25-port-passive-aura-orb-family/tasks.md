@@ -153,6 +153,26 @@
 - `play --mode native --loadfile "(4)Legends.w3m"` → `OK: playtest log assertions passed`、`PLAY_EXIT=0`；
   地图标记命中 1 次、截图 1.37 MiB、两条脚本输入 WARN。冒烟只验证启动与地图加载，箭类数值行为由单测与真红覆盖。
 
+## 9. 第六批验收记录（VM 实测）
+
+- 本机提交 `9662808c`（值对象、挂载入口、契约单测、change 与文档），**未推送**。
+- 资产佐证：临时提取 1.27a `UI\WorldEditStrings.txt`（UTF-8）与 `Units\*AbilityFunc.txt`（不入库），
+  得到 D5 的 Data 列语义表；确认 `AbilityData.slk` 95 列中无投射物字段，`Missileart` 只在 AbilityFunc。
+- 收敛 `CUnitAttack.java` 的 10 条存量格式诊断；首轮脚本拆 `onAttack` 调用多出一个右括号，
+  `:core:compileJava` 报 `';' expected` 后修正；测试续行以字符串字面量开头触发 `FMT_INDENT`，改为以数值开头。
+- `CUnitAttackReplacementEffectContractTest` 1 test / 0 failures；真红核对把 `getProjectileArt()` 临时改为
+  `return null` → 1/1 failed（`replacementCarriesProjectileValuesAndDelegatesOnAttack`），还原后绿。
+- `CAbilityDataHeroSkillRegistrationTest` 18 tests / 0 failures；`test --lite` / `build` / `verify --skip-build` 全通过；
+  16 checks / 0 issues、openspec 88 passed、覆盖率 25.53% `OK: coverage gate passed`。
+- 审计不变：`hardcoded=112 behavior_ids=98 jass_ids=11 union=209`、`todo=214`（本批为基建，不新增接线 code）。
+
+### native 重编译与冒烟
+
+- 本批改了生产 Java，清资源后 `python3 tools/warsmash.py native --full` → `BUILD SUCCESSFUL in 7m 10s`，
+  `SKIP: native diagnostics post-processing`，无 GC 抖动复发。
+- `play --mode native --loadfile "(4)Legends.w3m"` → `OK: playtest log assertions passed`、`PLAY_EXIT=0`；
+  地图标记命中 1 次、截图 232 KiB、两条脚本输入 WARN。冒烟只验证启动与地图加载，替换值对象由单测与真红覆盖。
+
 ## Workflow follow-up
 
 - 本族后续批次：箭类 orb → 单位攻击附带 → 43 个被动 → `Aapl` 敌对 dot 光环；每批沿用同一验收链。
