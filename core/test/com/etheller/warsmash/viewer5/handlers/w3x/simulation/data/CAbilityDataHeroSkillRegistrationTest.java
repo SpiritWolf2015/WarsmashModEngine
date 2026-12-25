@@ -24,11 +24,15 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.hu
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.paladin.CAbilityDivineShield;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.paladin.CAbilityHolyLight;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.paladin.CAbilityResurrect;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.alchemist.CAbilityTransmute;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.brewmaster.CAbilityBreathOfFire;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.firelord.CAbilitySummonLavaSpawn;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.firelord.CAbilitySummonVolcano;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.neutral.malganis.CAbilityDarkConversion;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.keeper.CAbilityEntanglingRoots;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.warden.CAbilityFanOfKnives;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.nightelf.warden.CAbilitySummonSpiritOfVengeance;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.orc.farseer.CAbilityFarSight;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.orc.shadowhunter.CAbilitySummonSerpentWard;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.undead.lich.CAbilityFrostNova;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.CAbilityType;
@@ -153,6 +157,33 @@ public class CAbilityDataHeroSkillRegistrationTest {
 		assertTrue(new CAbilityDataFactoryFrostNova().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityFrostNova);
 		assertTrue(new CAbilityDataFactoryBreathOfFire().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityBreathOfFire);
 		assertTrue(new CAbilityDataFactoryFanOfKnives().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityFanOfKnives);
+	}
+
+	@Test
+	public void portedTierAAbilitiesResolveToTheirClasses() {
+		final CAbilityData data = abilityData("AEer", "ANdc", "ANtm", "AOfs");
+		final CAbility roots = data.createAbility(War3ID.fromString("AEer"), HANDLE_ID);
+		assertTrue(roots instanceof CAbilityEntanglingRoots);
+		assertEquals(OrderIds.entanglingroots, ((CAbilityEntanglingRoots) roots).getBaseOrderId());
+		final CAbility conversion = data.createAbility(War3ID.fromString("ANdc"), HANDLE_ID);
+		assertTrue(conversion instanceof CAbilityDarkConversion);
+		assertEquals(OrderIds.darkconversion, ((CAbilityDarkConversion) conversion).getBaseOrderId());
+		final CAbility transmute = data.createAbility(War3ID.fromString("ANtm"), HANDLE_ID);
+		assertTrue(transmute instanceof CAbilityTransmute);
+		assertEquals(OrderIds.transmute, ((CAbilityTransmute) transmute).getBaseOrderId());
+		final CAbility farSight = data.createAbility(War3ID.fromString("AOfs"), HANDLE_ID);
+		assertTrue(farSight instanceof CAbilityFarSight);
+		assertEquals(OrderIds.farsight, ((CAbilityFarSight) farSight).getBaseOrderId());
+	}
+
+	@Test
+	public void namedTierAConstructorsReturnTheirSpells() {
+		assertTrue(new CAbilityDataFactoryEntanglingRoots().create(HANDLE_ID, CUSTOM_ALIAS)
+				instanceof CAbilityEntanglingRoots);
+		assertTrue(new CAbilityDataFactoryDarkConversion().create(HANDLE_ID, CUSTOM_ALIAS)
+				instanceof CAbilityDarkConversion);
+		assertTrue(new CAbilityDataFactoryTransmute().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityTransmute);
+		assertTrue(new CAbilityDataFactoryFarSight().create(HANDLE_ID, CUSTOM_ALIAS) instanceof CAbilityFarSight);
 	}
 
 	@Test

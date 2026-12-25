@@ -102,6 +102,9 @@ public class CAbilityData {
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilitySummonPhoenix()));
 
 		// ----Orc----
+		// 先知
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AOfs"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryFarSight()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AOsf"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityFeralSpirit()));
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AOcl"),
@@ -123,6 +126,8 @@ public class CAbilityData {
 		// Keeper
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEfn"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityForceOfNature()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEer"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryEntanglingRoots()));
 
 		// 恶魔猎手：
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEim"), new CAbilityTypeDefinitionImmolation());
@@ -171,6 +176,11 @@ public class CAbilityData {
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Ambt"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilityMoonWell()));
 		// ----Neutral----
+		// 恐惧魔王 / 炼金术士：
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANdc"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryDarkConversion()));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANtm"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryTransmute()));
 		// 熊猫酒仙：
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANbf"),
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryBreathOfFire()));
