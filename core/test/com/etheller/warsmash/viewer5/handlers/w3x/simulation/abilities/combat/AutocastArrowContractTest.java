@@ -79,12 +79,19 @@ public class AutocastArrowContractTest {
 				OrderIds.poisonarrowstarg);
 		assertFalse(poison.checkBeforeQueue(null, null, OrderIds.poisonarrows, null));
 		assertTrue(poison.isAutoCastActive());
+		final CAbilityColdArrows black = new CAbilityColdArrows(War3ID.fromString("ANba"),
+				War3ID.fromString("ANba"), 4714, OrderIds.blackarrowon, OrderIds.blackarrowoff,
+				OrderIds.blackarrow);
+		assertFalse(black.checkBeforeQueue(null, null, OrderIds.blackarrowon, null));
+		assertTrue(black.isAutoCastActive());
+		assertTrue(black.checkBeforeQueue(null, null, OrderIds.poisonarrows, null));
+		assertTrue(black.isAutoCastActive());
 	}
 	@Test
 	public void generalizedArrowCodesResolveToTheirDefinition() {
 		final DataTable table = new DataTable(StringBundle.EMPTY);
 		final FixedObjectData objectData = new FixedObjectData(StringBundle.EMPTY);
-		for (final String code : new String[] { "AHfa", "AEpa" }) {
+		for (final String code : new String[] { "AHfa", "AEpa", "ANba" }) {
 			final Element element = new Element(code, table);
 			element.setField("levels", "3");
 			element.setField("code", code);
@@ -98,5 +105,6 @@ public class AutocastArrowContractTest {
 		final CAbilityData data = new CAbilityData(objectData);
 		assertTrue(data.getAbilityType(War3ID.fromString("AHfa")) instanceof CAbilityTypeColdArrows);
 		assertTrue(data.getAbilityType(War3ID.fromString("AEpa")) instanceof CAbilityTypeColdArrows);
+		assertTrue(data.getAbilityType(War3ID.fromString("ANba")) instanceof CAbilityTypeColdArrows);
 	}
 }

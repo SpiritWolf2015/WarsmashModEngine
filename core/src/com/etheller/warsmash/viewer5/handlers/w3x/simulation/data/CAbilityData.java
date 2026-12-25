@@ -337,6 +337,9 @@ public class CAbilityData {
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("AEpa"),
 				new CAbilityTypeDefinitionColdArrows(OrderIds.poisonarrows, OrderIds.unpoisonarrows,
 						OrderIds.poisonarrowstarg));
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANba"),
+				new CAbilityTypeDefinitionColdArrows(OrderIds.blackarrowon, OrderIds.blackarrowoff,
+						OrderIds.blackarrow));
 	}
 	public void registerJassType(final War3ID war3id, final CAbilityTypeJassDefinition whichAbilityType) {
 		this.codeToAbilityTypeDefinition.put(war3id, whichAbilityType);
