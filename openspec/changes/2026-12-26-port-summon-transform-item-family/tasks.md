@@ -57,16 +57,35 @@
   形态单位与时长来自数据字段而非字面量。
 - [x] 5.3 跑 `warsmash.py audit-abilities --asset-codes` 记录 todo 144 → 140，并同步
   `docs/explanation/ability-registration.md` 的族进度。
-- [ ] 5.4 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、
+- [x] 5.4 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、
   `python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。
-- [ ] 5.5 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 定向单测 / 真红真绿 /
+- [x] 5.5 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 定向单测 / 真红真绿 /
   `test --lite` / `./gradlew build` / `verify --skip-build`，报告 16 项门禁、openspec 与覆盖率实测输出。
-- [ ] 5.6 执行 native 冒烟：纯配置变化沿用现有 native binary，用
+- [x] 5.6 执行 native 冒烟：纯配置变化沿用现有 native binary，用
   `play --mode native --loadfile` + 临时 ini 断言地图加载标记，记录日志与截图实测结果。
 
 ## 6. 第二批验收记录（VM 实测）
 
-（待实测后补记。）
+- 本机提交 `867badba`（`morphAbilities.json` + `MorphAbilitiesConfigurationTest` + design D7 + 文档与任务），**未推送**。
+  本机 `check_java_format.py --base origin/main` 检查 1 个变更 Java 文件通过，
+  `python tools/check_all.py` 16 checks / 0 issues，`openspec validate --all --strict` 89 passed。
+- 按口径全量同步到 Debian 13 XFCE VM：基线 `6f6ba87`，归一化 5346/5357 个文件、无孤立删除；
+  `python3 tools/check_all.py` 16 checks / 0 issues。
+- 审计：`hardcoded=113 behavior_ids=165 jass_ids=11 union=277`、
+  `done=113 alias=164 todo=140`（第一批结束 144 → 140）；`ANcr` `ANrg` `AOhx` `Aply` 四个 id 从 todo 消失。
+- `MorphAbilitiesConfigurationTest --rerun-tasks` → 1 test / 0 failures；真红把 `getAbilityUnitId`
+  全局替换成 `getAbilityDataAsID` → `There were failing tests`，还原后 BUILD SUCCESSFUL
+  （沿用「配置型真红需 `--rerun-tasks`」口径）。
+- `test --lite` / `./gradlew build` / `verify --skip-build` 全通过；
+  覆盖率 25.62% `OK: coverage gate passed`（第一批结束 25.61%），changed-line 门 0/0 SKIP；
+  `openspec validate --all --strict` 89 passed / 0 failed。
+- native 冒烟：本批未改 `core/src` 生产 Java，沿用第十一批重编译的 native binary（未再次 `nativeCompile`）；
+  `play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m"`
+  `--wait 120 --steps 8 --out /tmp/native-smoke-summon-p2` → `OK: playtest log assertions passed`、`PLAY_EXIT=0`，
+  两条脚本输入 WARN（`Selecting a unit`、`CBehaviorMove - init path` 未观察到）；
+  日志 `/tmp/native-smoke-summon-p2/play.log`、截图 `/tmp/native-smoke-summon-p2/play.png`。
+  已知边界：native binary 的 cwd 是 `desktop/build/native/nativeCompile`，不含 `abilityBehaviors` 目录，
+  新增 JSON 配置在 native 冒烟中不加载；配置正确性由解析契约单测与真红核对覆盖，冒烟只验证启动与地图加载。
 
 ## Workflow follow-up
 
