@@ -20,12 +20,33 @@
 
 ## 3. 集成验收
 
-- [ ] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、
+- [x] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、
   `python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。
-- [ ] 3.2 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 单测 / 真红真绿 /
+- [x] 3.2 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 单测 / 真红真绿 /
   `test --lite` / `./gradlew build` / `verify --skip-build`，报告 16 项门禁、openspec 与覆盖率实测输出。
-- [ ] 3.3 执行 native 冒烟：纯配置变化沿用现有 native binary（Java 未变则不必重编译），
+- [x] 3.3 执行 native 冒烟：纯配置变化沿用现有 native binary（Java 未变则不必重编译），
   用 `play --mode native --loadfile` + 临时 ini 断言地图加载标记，记录日志与截图实测结果。
+
+## 4. 第一批验收记录（VM 实测）
+
+- 本机提交 `bf295cb4`（change 四件套 + `summonedWards.json` + `SummonedWardsConfigurationTest` + 文档），**未推送**。
+  本机 `check_java_format.py --base origin/main` 检查 1 个变更 Java 文件通过，
+  `python tools/check_all.py` 16 checks / 0 issues，`openspec validate --all --strict` 89 passed。
+- 按口径全量同步到 Debian 13 XFCE VM：基线 `cfa4bdd`，归一化 5344/5355 个文件、无孤立删除；
+  `python3 tools/check_all.py` 16 checks / 0 issues。
+- 审计：`hardcoded=113 behavior_ids=161 jass_ids=11 union=273`、`done=113 alias=160 todo=144`
+  （上族结束 149 → 144）；`Aeye Ahwd Asta ANto AIsh` 五个 id 从 todo 消失。
+- `SummonedWardsConfigurationTest --rerun-tasks` → 1 test / 0 failures；真红把 `getAbilityUnitId`
+  全局替换成 `getAbilityDataAsID` → `There were failing tests`，还原后 BUILD SUCCESSFUL
+  （沿用「配置型真红需 `--rerun-tasks`」口径）。
+- `test --lite` / `./gradlew build` / `verify --skip-build` 全通过；
+  覆盖率 25.61% `OK: coverage gate passed`（上族结束 25.60%）。
+- native 冒烟：本批未改 `core/src` 生产 Java，沿用第十一批重编译的 native binary（未再次 `nativeCompile`）；
+  `play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m"`
+  `--wait 120 --steps 8 --out /tmp/native-smoke-summon-p1` → `OK: playtest log assertions passed`、`PLAY_EXIT=0`，
+  一条脚本输入 WARN（`CBehaviorMove - init path` 未观察到）。
+  已知边界：native binary 的 cwd 是 `desktop/build/native/nativeCompile`，不含 `abilityBehaviors` 目录，
+  新增 JSON 配置在 native 冒烟中不加载；配置正确性由解析契约单测与真红核对覆盖，冒烟只验证启动与地图加载。
 
 ## Workflow follow-up
 
