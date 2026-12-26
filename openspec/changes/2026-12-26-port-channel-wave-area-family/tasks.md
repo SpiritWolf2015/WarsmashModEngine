@@ -61,15 +61,32 @@
   时长来自 `getAbilityDuration` / `getAbilityCastTime`、范围与伤害来自数据字段而非字面量。
 - [x] 5.3 跑 `warsmash.py audit-abilities --asset-codes` 记录 todo 85 → 76，并同步
   `docs/explanation/ability-registration.md` 的族进度。
-- [ ] 5.4 本机跑 `check_java_format.py --base origin/main`、`check_all.py`，做本地提交并报告 hash（明确**未推送**）。
-- [ ] 5.5 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 定向单测 / 真红真绿 /
+- [x] 5.4 本机跑 `check_java_format.py --base origin/main`、`check_all.py`，做本地提交并报告 hash（明确**未推送**）。
+- [x] 5.5 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 定向单测 / 真红真绿 /
   `test --lite` / `./gradlew build` / `verify --skip-build`，报告 16 项门禁、openspec 与覆盖率实测输出。
-- [ ] 5.6 执行 native 冒烟：纯配置变化沿用现有 native binary，用
+- [x] 5.6 执行 native 冒烟：纯配置变化沿用现有 native binary，用
   `play --mode native --loadfile` + 临时 ini 断言地图加载标记，记录日志与截图实测结果。
 
 ## 6. 第二批验收记录（VM 实测）
 
-（待实测后补记。）
+- 本机提交 `dc2b407f`（`channelAbilities.json` + `ChannelAbilitiesConfigurationTest` + design D7 + 文档与任务），**未推送**。
+  本机 `check_java_format.py --base origin/main` 检查 1 个变更 Java 文件通过（首轮
+  `FMT_INDENT: space indentation`、续行缩进已按 TAB 修正），`python tools/check_all.py` 16 checks / 0 issues。
+- 按口径全量同步到 Debian 13 XFCE VM：基线 `5afc113`，归一化 5360/5371 个文件、无孤立删除；
+  `python3 tools/check_all.py` 16 checks / 0 issues。
+- 审计：`hardcoded=113 behavior_ids=229 jass_ids=11 union=341`、
+  `done=113 alias=228 todo=76`（第一批结束 85 → 76）；9 个引导 id 从 todo 消失。
+- `ChannelAbilitiesConfigurationTest --rerun-tasks` → 1 test / 0 failures；真红把 `getAbilityCastTime`
+  全局替换成 `getAbilityDuration` → `There were failing tests`，还原后 BUILD SUCCESSFUL。
+- `test --lite` / `./gradlew build` / `verify --skip-build` 全通过；
+  覆盖率 25.64% `OK: coverage gate passed`，changed-line 门 0/0 SKIP；
+  `openspec validate --all --strict` 90 passed / 0 failed。
+- native 冒烟：本批未改 `core/src` 生产 Java，沿用第十一批重编译的 native binary（未再次 `nativeCompile`）；
+  `play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m"`
+  `--wait 120 --steps 8 --out /tmp/native-smoke-channel-p2` → `OK: playtest log assertions passed`、`PLAY_EXIT=0`，
+  一条脚本输入 WARN（`CBehaviorMove - init path` 未观察到）；
+  日志 `/tmp/native-smoke-channel-p2/play.log`、截图 `/tmp/native-smoke-channel-p2/play.png`。
+  沿用既有 native cwd 边界：新增 JSON 配置在 native 冒烟中不加载，冒烟只验证启动与地图加载。
 
 ## Workflow follow-up
 
