@@ -283,6 +283,27 @@
 - 冒烟只验证启动、OpenGL 上下文与地图加载；`ANbs` 的字段数值、攻击附带伤害与标记值对象由
   `BlackArrowSummonContractTest` 与两次真红核对覆盖，不声称对战中的击杀召唤已与原版对齐。
 
+## 12. 第九批验收记录（VM 实测）
+
+- 本机提交 `0116225c`（语义表 D8 + `unitAttackModifiers.json` + `UnitAttackModifierConfigurationTest` + change/文档），
+  **未推送**。`check_java_format.py --base origin/main`、`check_openspec.py`、`python tools/check_all.py`
+  （16 checks / 0 issues）与 `openspec validate ... --strict` 通过。
+- 按口径全量同步到 Debian 13 XFCE VM：基线 `49fd72f`，归一化 5332/5343 个文件、无孤立删除；
+  `python3 tools/check_all.py` 16 checks / 0 issues。
+- 审计：`hardcoded=113 behavior_ids=109 jass_ids=11 union=221`、`done=113 alias=108 todo=196`
+  （上批 207 → 196）；11 个 id 从 todo 消失：`Apoi Apo2 Aven Aspo AIpb AIsb Afak ANia ANic Afra Afrb`。
+- `UnitAttackModifierConfigurationTest --rerun-tasks` → 1 test / 0 failures；
+  `CAbilityDataHeroSkillRegistrationTest` 通过。真红核对首次只替换首个 `"dataField": "A"` 未触发
+  （多条目文件里其余条目仍有 A），改为全局替换 A→B 后 `--rerun-tasks` 报 `There were failing tests`，
+  还原再跑 BUILD SUCCESSFUL；沿用「配置型真红需 `--rerun-tasks`」并补记「多条目配置需全局替换」口径。
+- `test --lite` / `./gradlew build` / `verify --skip-build` 全通过；覆盖率 25.60% `OK: coverage gate passed`
+  （上批 25.58%），openspec 88 passed。
+- native 冒烟：本批未改 `core/src` 生产 Java，沿用现有 native binary（未重编译）；
+  `play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m"`
+  `--wait 120 --steps 8 --out /tmp/native-smoke-p9` → `OK: playtest log assertions passed`、`PLAY_EXIT=0`，
+  两条脚本输入 WARN。已知边界：native cwd 不含 `abilityBehaviors`，新增 JSON 不在冒烟中加载；
+  配置正确性由解析契约单测与真红核对覆盖，冒烟只验证启动与地图加载。
+
 ## Workflow follow-up
 
 - 本族后续批次：`Aapl` 敌对 dot 光环（含 `ANpi` / `Apig` / `Atdg` 同机制）→ 归档；
