@@ -217,6 +217,13 @@ native 冒烟」「未确认语义不凭技能名猜测」五条契约；族内 
 占位数由 97 降至 42，`behavior_ids=305`、`todo=0` 不变；
 建造/售卖/运输/被动数值等机制仍未复刻，design D7 明确记录骨架边界，不冒充行为实现。
 
+第五批按同一口径把最后 42 个占位（`itemAbilityActives.json` / `unitStateAbilities.json` /
+`remainingAreaAbilities.json`）对齐为限时状态骨架，新建 `precisionAlignedBatch5.json`。
+至此 `abilityBehaviors` 中无动作 `PASSIVE` 占位 id 由 115 降至 0，
+`audit-abilities` 复核 `behavior_ids=305`、`todo=0` 不变，115 个 code 全部有行为配置且无重复注册。
+骨架仅复刻按 `Dur1` 挂限时 buff，各机制精度边界逐条记在已归档各族 design 与本族 design，
+不声称行为已与原版对齐。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。

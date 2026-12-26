@@ -169,6 +169,26 @@
   `--wait 120 --steps 8 --out /tmp/native-smoke-precision-p4` → `OK: playtest log assertions passed`、`PLAY_EXIT=0`，
   两条脚本输入 WARN；日志 `/tmp/native-smoke-precision-p4/play.log`、截图 `/tmp/native-smoke-precision-p4/play.png`。
 
+## 11. 第五批：占位清零（42 个骨架）
+
+- [x] 11.1 按 `targs1` 粗分目标形状，把 `itemAbilityActives.json`（21 个）、
+  `unitStateAbilities.json`（11 个）、`remainingAreaAbilities.json`（10 个）占位条目的
+  42 个 id 原子移除，新建 `precisionAlignedBatch5.json` 接 `getAbilityDuration` 驱动的
+  限时状态骨架（design D8），并同步更新 3 个单测的条目数与占位索引断言。
+- [x] 11.2 新增 `PrecisionAlignedBatch5ConfigurationTest`，断言 2 条目、42 个 id、
+  时长来自 `getAbilityDuration`、无 `PASSIVE` 占位、42 个 id 不在原占位文件中。
+- [x] 11.3 只读统计占位数 42 → 0、跑 `warsmash.py audit-abilities --asset-codes` 确认
+  `behavior_ids=305`、`todo=0`，并同步 `docs/explanation/ability-registration.md`。
+- [ ] 11.4 本机跑 `check_java_format.py --base origin/main`、`check_all.py`，做本地提交并报告 hash（明确**未推送**）。
+- [ ] 11.5 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 定向单测 / 真红真绿 /
+  `test --lite` / `./gradlew build` / `verify --skip-build`，报告 16 项门禁、openspec 与覆盖率实测输出。
+- [ ] 11.6 执行 native 冒烟：纯配置变化沿用现有 native binary，用
+  `play --mode native --loadfile` + 临时 ini 断言地图加载标记，记录日志与截图实测结果。
+
+## 12. 第五批验收记录（VM 实测）
+
+（待实测后补记。）
+
 ## Workflow follow-up
 
 - 后续精度批次按 design D1/D3 的台账与模板可用性推进剩余 109 个占位。

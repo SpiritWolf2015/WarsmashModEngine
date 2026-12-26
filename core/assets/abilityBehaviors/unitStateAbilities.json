@@ -268,44 +268,6 @@
           }
         }
       ]
-    },
-    {
-      "ids": [
-        {
-          "id": "AAns"
-        },
-        {
-          "id": "ACdv"
-        },
-        {
-          "id": "ANpr"
-        },
-        {
-          "id": "Aabs"
-        },
-        {
-          "id": "Acmg"
-        },
-        {
-          "id": "Adev"
-        },
-        {
-          "id": "Agra"
-        },
-        {
-          "id": "Ansp"
-        },
-        {
-          "id": "Aspb"
-        },
-        {
-          "id": "Aste"
-        },
-        {
-          "id": "Auns"
-        }
-      ],
-      "type": "PASSIVE"
     }
   ]
 }

@@ -2,7 +2,6 @@ package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.par
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.file.Files;
@@ -31,15 +30,11 @@ public class RemainingAreaAbilitiesConfigurationTest {
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
-		assertEquals(3, file.getAbilityList().size());
+		assertEquals(2, file.getAbilityList().size());
 		assertEquals(List.of("AOhw"), idsOf(file.getAbilityList().get(0)));
 		assertEquals(List.of("Advc"), idsOf(file.getAbilityList().get(1)));
 		assertEquals(AbilityBuilderType.NORMAL_POINTTARGET, file.getAbilityList().get(0).getType());
 		assertEquals(AbilityBuilderType.NORMAL_POINTTARGET, file.getAbilityList().get(1).getType());
-		assertEquals(AbilityBuilderType.PASSIVE, file.getAbilityList().get(2).getType());
-		assertEquals(10, file.getAbilityList().get(2).getIds().size());
-		assertNull(file.getAbilityList().get(2).getOnEndCasting(), "placeholder must not claim behavior actions");
-		assertNull(file.getAbilityList().get(2).getOnAddAbility(), "placeholder must not claim passive behavior");
 		final List<String> ranges = new ArrayList<>();
 		final List<String> values = new ArrayList<>();
 		collectFieldTypes(JsonParser.parseString(json), "range", ranges);

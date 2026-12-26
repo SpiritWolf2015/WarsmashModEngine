@@ -1,0 +1,180 @@
+{
+  "abilityList": [
+    {
+      "ids": [
+        {
+          "id": "AAns"
+        },
+        {
+          "id": "AIbl"
+        },
+        {
+          "id": "AIdm"
+        },
+        {
+          "id": "AIfa"
+        },
+        {
+          "id": "AIfe"
+        },
+        {
+          "id": "AIfl"
+        },
+        {
+          "id": "AIfm"
+        },
+        {
+          "id": "AIfn"
+        },
+        {
+          "id": "AIfo"
+        },
+        {
+          "id": "AIgl"
+        },
+        {
+          "id": "AIma"
+        },
+        {
+          "id": "AIrb"
+        },
+        {
+          "id": "AIri"
+        },
+        {
+          "id": "AIrv"
+        },
+        {
+          "id": "AItp"
+        },
+        {
+          "id": "AIvi"
+        },
+        {
+          "id": "AIvu"
+        },
+        {
+          "id": "ANdp"
+        },
+        {
+          "id": "Ablp"
+        },
+        {
+          "id": "Agra"
+        },
+        {
+          "id": "Amec"
+        },
+        {
+          "id": "Amel"
+        },
+        {
+          "id": "Ansp"
+        },
+        {
+          "id": "Aspb"
+        },
+        {
+          "id": "Atwa"
+        }
+      ],
+      "type": "NORMAL_NOTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "ACdv"
+        },
+        {
+          "id": "AIcf"
+        },
+        {
+          "id": "AIdc"
+        },
+        {
+          "id": "AIil"
+        },
+        {
+          "id": "AIrt"
+        },
+        {
+          "id": "AIso"
+        },
+        {
+          "id": "ANht"
+        },
+        {
+          "id": "ANpr"
+        },
+        {
+          "id": "AUds"
+        },
+        {
+          "id": "Aabs"
+        },
+        {
+          "id": "Acmg"
+        },
+        {
+          "id": "Adev"
+        },
+        {
+          "id": "Aspl"
+        },
+        {
+          "id": "Asps"
+        },
+        {
+          "id": "Aste"
+        },
+        {
+          "id": "Atau"
+        },
+        {
+          "id": "Auns"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    }
+  ]
+}

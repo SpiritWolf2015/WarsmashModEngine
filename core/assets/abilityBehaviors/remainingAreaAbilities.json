@@ -132,41 +132,6 @@
           }
         }
       ]
-    },
-    {
-      "ids": [
-        {
-          "id": "ANdp"
-        },
-        {
-          "id": "ANht"
-        },
-        {
-          "id": "AUds"
-        },
-        {
-          "id": "Ablp"
-        },
-        {
-          "id": "Amec"
-        },
-        {
-          "id": "Amel"
-        },
-        {
-          "id": "Aspl"
-        },
-        {
-          "id": "Asps"
-        },
-        {
-          "id": "Atau"
-        },
-        {
-          "id": "Atwa"
-        }
-      ],
-      "type": "PASSIVE"
     }
   ]
 }

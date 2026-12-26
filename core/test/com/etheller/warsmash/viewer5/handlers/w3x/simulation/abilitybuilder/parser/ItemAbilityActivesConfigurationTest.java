@@ -2,7 +2,6 @@ package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.par
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.file.Files;
@@ -30,7 +29,7 @@ public class ItemAbilityActivesConfigurationTest {
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
-		assertEquals(12, file.getAbilityList().size());
+		assertEquals(11, file.getAbilityList().size());
 		assertEquals(List.of("AIhe"), idsOf(file.getAbilityList().get(0)));
 		assertEquals(List.of("AIre"), idsOf(file.getAbilityList().get(1)));
 		assertEquals(List.of("AIha"), idsOf(file.getAbilityList().get(2)));
@@ -49,9 +48,6 @@ public class ItemAbilityActivesConfigurationTest {
 		assertEquals(1, file.getAbilityList().get(6).getStatBuffsFromDataFields().size());
 		assertEquals(2, file.getAbilityList().get(8).getStatBuffsFromDataFields().size());
 		assertEquals(2, file.getAbilityList().get(10).getOnEndCasting().size());
-		assertEquals(21, file.getAbilityList().get(11).getIds().size());
-		assertEquals(AbilityBuilderType.PASSIVE, file.getAbilityList().get(11).getType());
-		assertNull(file.getAbilityList().get(11).getOnEndCasting(), "placeholder must not claim behavior actions");
 	}
 
 	private static List<String> idsOf(final AbilityBuilderParser parser) {

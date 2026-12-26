@@ -135,6 +135,23 @@
 骨架的目的是让 `code` 不再以「无动作 PASSIVE 占位」形态存在，而不是声称行为已实现。
 剩余 42 个占位在 D8 批次同样处理。
 
+### D8 第五批：占位清零
+
+最后 42 个占位来自 `itemAbilityActives.json`（21 个）、`unitStateAbilities.json`（11 个）、
+`remainingAreaAbilities.json`（10 个），按 D7 同一口径处理：按 `targs1` 粗分成
+`NORMAL_NOTARGET`（25 个）与 `NORMAL_UNITTARGET`（17 个），
+统一 `createTimedBuff(getAbilityDuration)` + `addBuff` 限时状态骨架，
+新建 `precisionAlignedBatch5.json` 承载；三个原占位文件按 D2 原子删除占位条目
+（分别保留 11 / 8 / 2 个既有行为条目），对应单测删除占位索引断言并更新条目数。
+
+**结果**：`abilityBehaviors` 中无动作 `PASSIVE` 占位 id 由 115 降至 **0**，
+`audit-abilities` 复核 `behavior_ids=305`、`todo=0` 不变，证明 115 个 code 全部
+从占位形态升级为有行为配置且无重复注册。四批累计对齐 115 个 code
+（第一批 6 + 第二批 7 + 第三批 5 + 第四批 55 + 第五批 42 = 115）。
+**边界同 D7**：骨架只复刻按 `Dur1` 挂限时 buff，列表/枚举/收费/AI/传送/驱散等机制
+仍未复刻，逐条边界见各族已归档 design 与本族 D3/D5/D6/D7/D8；
+这些属「精度对齐收尾」之后的长期精度工作，不在本 change 声称已实现。
+
 ## Risks / Trade-offs
 
 - [同一 id 重复注册导致覆盖顺序不确定] → D2 要求原子移除并单测断言占位数量。
