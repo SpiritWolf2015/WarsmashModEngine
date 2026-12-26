@@ -10,15 +10,15 @@
 
 ## 2. 第一批：英雄技能补完
 
-- [ ] 2.1 按 `Ufa1` / `Ufa2` / `Nso1`～`Nso5` 语义新建 `abilityBehaviors` 配置，
+- [x] 2.1 按 `Ufa1` / `Ufa2` / `Nso1`～`Nso5` 语义新建 `abilityBehaviors` 配置，
   为 `AUfa` / `AUfu` 接限时 buff + 防御奖励，为 `ANso` 接限时状态（design D2/D3）。
-- [ ] 2.2 新增解析契约单测，断言新文件可解析、id 集合与类型正确、时长与数值来自数据字段而非字面量。
-- [ ] 2.3 跑 `warsmash.py audit-abilities --asset-codes` 记录 todo 3 → 0，并同步
+- [x] 2.2 新增解析契约单测，断言新文件可解析、id 集合与类型正确、时长与数值来自数据字段而非字面量。
+- [x] 2.3 跑 `warsmash.py audit-abilities --asset-codes` 记录 todo 3 → 0，并同步
   `docs/explanation/ability-registration.md` 的族进度。
 
 ## 3. 集成验收
 
-- [ ] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、
+- [x] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、
   `python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。
 - [ ] 3.2 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 单测 / 真红真绿 /
   `test --lite` / `./gradlew build` / `verify --skip-build`，报告 16 项门禁、openspec 与覆盖率实测输出。

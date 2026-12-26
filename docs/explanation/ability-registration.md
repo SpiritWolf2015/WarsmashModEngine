@@ -173,6 +173,14 @@ todo 由 104 降至 92，本族 55 个 code 至此全部有定义；重复命中
 native 冒烟」「未确认语义不凭技能名猜测」五条契约；族内 todo 由 59 降至 3。
 后续按 D5 族顺序进入「英雄技能补完」族。
 
+按 D5 族顺序进入「英雄技能补完」族：最后 3 个 todo 全是 `hero=1` 的英雄技能。按 `Ufa1` 装甲持续时间 /
+`Ufa2` 装甲奖励 / `Nso1`～`Nso5` 攻击数量与减益语义新建 `heroAbilityCompletion.json`：
+`AUfa` / `AUfu` 用 `createTimedBuff(getAbilityDataAsFloat A)` + `addDefenseBonus(B)` / `removeDefenseBonus(B)`
+接 Frost Armor，`ANso` 用 `createTimedBuff(getAbilityDuration)` 接 Soul Burn 限时状态
+（`Nso1`～`Nso5` 的精确结算留「精度对齐收尾」族）。todo 由 3 降至 0，
+以 1.27a 资产清单为输入的 420 个 code 至此全部有定义；自动施法开关、攻速/移速削减与
+各族已登记的近似边界仍待精度对齐。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。

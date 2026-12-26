@@ -1,0 +1,99 @@
+{
+  "abilityList": [
+    {
+      "ids": [
+        {
+          "id": "AUfa"
+        },
+        {
+          "id": "AUfu"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDataAsFloat",
+            "dataField": "A"
+          },
+          "onAddActions": [
+            {
+              "type": "addDefenseBonus",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "defenseValue": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "B"
+              },
+              "percentage": {
+                "type": "rawBoolean",
+                "value": "false"
+              }
+            }
+          ],
+          "onRemoveActions": [
+            {
+              "type": "removeDefenseBonus",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "defenseValue": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "B"
+              },
+              "percentage": {
+                "type": "rawBoolean",
+                "value": "false"
+              }
+            }
+          ]
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "ANso"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration",
+            "target": {
+              "type": "getAbilityTargetedUnit"
+            }
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    }
+  ]
+}
