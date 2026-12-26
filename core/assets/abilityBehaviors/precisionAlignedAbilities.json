@@ -1,0 +1,212 @@
+{
+  "abilityList": [
+    {
+      "ids": [
+        {
+          "id": "Apts"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedLifeBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          },
+          "explode": {
+            "type": "rawBoolean",
+            "value": "false"
+          }
+        },
+        {
+          "type": "createUnit",
+          "id": {
+            "type": "getAbilityUnitId"
+          },
+          "loc": {
+            "type": "getTargetedLocation"
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getLastCreatedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Aphx"
+        }
+      ],
+      "type": "NORMAL_NOTARGET",
+      "displayFields": {
+        "toggleable": {
+          "type": "rawBoolean",
+          "value": "true"
+        },
+        "castToggleOff": {
+          "type": "rawBoolean",
+          "value": "true"
+        },
+        "alternateUnitId": {
+          "type": "getAbilityUnitId"
+        }
+      },
+      "onBeginCasting": [
+        {
+          "type": "transformUnitInstant",
+          "unit": {
+            "type": "getCastingUnit"
+          },
+          "baseUnitId": {
+            "type": "getAbilityDataAsID",
+            "dataField": "A"
+          },
+          "alternateUnitId": {
+            "type": "getAbilityUnitId"
+          },
+          "permanent": {
+            "type": "i2b",
+            "value": {
+              "type": "i&",
+              "value1": {
+                "type": "getAbilityDataAsInteger",
+                "dataField": "B"
+              },
+              "value2": {
+                "type": "rawInteger",
+                "value": 8
+              }
+            }
+          },
+          "requiresPayment": {
+            "type": "i2b",
+            "value": {
+              "type": "i&",
+              "value1": {
+                "type": "getAbilityDataAsInteger",
+                "dataField": "B"
+              },
+              "value2": {
+                "type": "rawInteger",
+                "value": 16
+              }
+            }
+          },
+          "transformTime": {
+            "type": "getAbilityDuration"
+          },
+          "duration": {
+            "type": "getAbilityHeroDuration"
+          },
+          "buffId": {
+            "type": "getFirstBuffId"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Aexh"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "for",
+          "times": {
+            "type": "getAbilityDataAsInteger",
+            "dataField": "A"
+          },
+          "actions": [
+            {
+              "type": "createUnit",
+              "id": {
+                "type": "getAbilityUnitId"
+              },
+              "loc": {
+                "type": "getTargetedLocation"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AIwb"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "ANsa"
+        }
+      ],
+      "type": "TEMPLATE",
+      "templateFields": {
+        "templateType": "PASSIVE_STATS",
+        "statBuffsFromDataFields": [
+          {
+            "type": "HPGEN",
+            "dataField": "E"
+          }
+        ]
+      }
+    },
+    {
+      "ids": [
+        {
+          "id": "Absk"
+        }
+      ],
+      "type": "TEMPLATE",
+      "templateFields": {
+        "templateType": "PASSIVE_STATS",
+        "statBuffsFromDataFields": [
+          {
+            "type": "MVSPD",
+            "dataField": "A"
+          },
+          {
+            "type": "ATKSPD",
+            "dataField": "B"
+          }
+        ]
+      }
+    }
+  ]
+}

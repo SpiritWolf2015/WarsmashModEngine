@@ -187,6 +187,16 @@ native 冒烟」「未确认语义不凭技能名猜测」五条契约；族内 
 六个机制族（被动/光环/orb → 召唤/变形/物品 → 引导/波次/区域 → 建筑/单位能力 → 英雄技能补完）
 至此全部完成，audit 的 todo 由 221 降至 0；最后一族「精度对齐收尾」处理各批已登记的近似边界。
 
+按 D5 族顺序进入「精度对齐收尾」族：todo 虽为 0，但前六族为遵守「不凭技能名猜 Data 列」
+留下 115 个无动作 `PASSIVE` 占位注册，其中 58 个有 `useSpecific` 语义行。第一批按只读台账口径
+从 4 个已归档族配置的占位条目原子移除 `Apts` / `Aphx` / `Aexh` / `AIwb` / `ANsa` / `Absk`，
+新建 `precisionAlignedAbilities.json` 接由 `hwdu` / `Emeu` / `Eme1` / `Eme2` / `exhu` / `exh1` /
+`Ens1` / `Nsa5` / `bsk1` / `bsk2` 语义驱动的 `createTimedLifeBuff` + `createUnit`、
+`transformUnitInstant`、`for` + `createUnit`、限时 buff 与 `PASSIVE_STATS` 配置，
+并同步更新 4 个解析契约单测的占位数量断言。占位数由 115 降至 109，
+`audit-abilities` 复核 `behavior_ids=305`、`todo=0`，无重复注册；
+其余 109 个占位（含 52 个有语义行但形状未确认者）与各族近似边界留后续精度批次。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。

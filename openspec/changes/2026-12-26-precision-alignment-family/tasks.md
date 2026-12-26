@@ -10,17 +10,17 @@
 
 ## 2. 第一批：6 个语义明确的占位对齐
 
-- [ ] 2.1 从 4 个已归档族配置的占位条目原子移除 `Apts` / `Aphx` / `Aexh` / `AIwb` / `ANsa` / `Absk`，
+- [x] 2.1 从 4 个已归档族配置的占位条目原子移除 `Apts` / `Aphx` / `Aexh` / `AIwb` / `ANsa` / `Absk`，
   新建 `core/assets/abilityBehaviors/precisionAlignedAbilities.json` 接数据驱动行为（design D3），
   并同步更新 4 个受影响解析契约单测的占位数量断言。
-- [ ] 2.2 新增 `PrecisionAlignedAbilitiesConfigurationTest`，断言新文件可解析、id 集合与模板类型正确、
-  单位类型/数量/时长/数值来自数据字段而非字面量。
-- [ ] 2.3 只读统计占位数前后变化、跑 `warsmash.py audit-abilities --asset-codes` 确认 todo 仍为 0，
+- [x] 2.2 新增 `PrecisionAlignedAbilitiesConfigurationTest`，断言新文件可解析、id 集合与模板类型正确、
+  单位类型/数量/时长/数值来自数据字段而非字面量，且 6 个 id 不在任何占位条目中。
+- [x] 2.3 只读统计占位数前后变化、跑 `warsmash.py audit-abilities --asset-codes` 确认 todo 仍为 0，
   并同步 `docs/explanation/ability-registration.md`。
 
 ## 3. 集成验收
 
-- [ ] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、
+- [x] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、
   `python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。
 - [ ] 3.2 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 单测 / 真红真绿 /
   `test --lite` / `./gradlew build` / `verify --skip-build`，报告 16 项门禁、openspec 与覆盖率实测输出。

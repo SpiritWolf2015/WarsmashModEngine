@@ -52,7 +52,7 @@ public class DataDrivenPassivesConfigurationTest {
 		assertTrue(allIds.contains("Awar"));
 		assertTrue(allIds.contains("Assk"));
 		assertNull(file.getAbilityList().get(12).getOnAddAbility());
-		assertEquals(29, file.getAbilityList().get(12).getIds().size());
+		assertEquals(26, file.getAbilityList().get(12).getIds().size());
 	}
 
 	private static List<String> idsOf(final AbilityBuilderParser parser) {

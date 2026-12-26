@@ -1,0 +1,73 @@
+package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.parser;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.core.AbilityBuilderGsonBuilder;
+import com.google.gson.Gson;
+
+import org.junit.jupiter.api.Test;
+
+/** 职责：验证精度对齐配置的解析契约、id 集合与数据字段来源，以及占位不重复注册。 */
+public class PrecisionAlignedAbilitiesConfigurationTest {
+
+	@Test
+	public void precisionAlignedAbilitiesParseWithDataDrivenFields() throws Exception {
+		final Path config = Path.of("assets", "abilityBehaviors", "precisionAlignedAbilities.json");
+		assertTrue(Files.isRegularFile(config), "configuration file must exist");
+		final String json = Files.readString(config);
+		assertTrue(json.contains("getAbilityUnitId"), "unit types must come from the UnitID1 field");
+		assertTrue(json.contains("getAbilityDataAsInteger"), "counts must come from confirmed Data fields");
+		assertTrue(json.contains("getAbilityDuration"), "durations must come from the ability duration");
+		final Gson gson = AbilityBuilderGsonBuilder.create();
+		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
+		assertNotNull(file.getAbilityList());
+		assertEquals(6, file.getAbilityList().size());
+		assertEquals(List.of("Apts"), idsOf(file.getAbilityList().get(0)));
+		assertEquals(List.of("Aphx"), idsOf(file.getAbilityList().get(1)));
+		assertEquals(List.of("Aexh"), idsOf(file.getAbilityList().get(2)));
+		assertEquals(List.of("AIwb"), idsOf(file.getAbilityList().get(3)));
+		assertEquals(List.of("ANsa"), idsOf(file.getAbilityList().get(4)));
+		assertEquals(List.of("Absk"), idsOf(file.getAbilityList().get(5)));
+		assertEquals(AbilityBuilderType.NORMAL_POINTTARGET, file.getAbilityList().get(0).getType());
+		assertEquals(AbilityBuilderType.NORMAL_NOTARGET, file.getAbilityList().get(1).getType());
+		assertEquals(AbilityBuilderType.TEMPLATE, file.getAbilityList().get(4).getType());
+		assertEquals(AbilityBuilderTemplateType.PASSIVE_STATS, file.getAbilityList().get(4).getTemplateType());
+		assertEquals(2, file.getAbilityList().get(5).getStatBuffsFromDataFields().size());
+		final Set<String> placeholderIds = new HashSet<>();
+		final List<String> placeholderFiles = new ArrayList<>();
+		placeholderFiles.add("dataDrivenPassives.json");
+		placeholderFiles.add("itemAbilityActives.json");
+		placeholderFiles.add("unitStateAbilities.json");
+		placeholderFiles.add("remainingAreaAbilities.json");
+		for (final String name : placeholderFiles) {
+			final Path otherPath = Path.of("assets", "abilityBehaviors", name);
+			final AbilityBuilderFile other = gson.fromJson(Files.readString(otherPath), AbilityBuilderFile.class);
+			for (final AbilityBuilderParser parser : other.getAbilityList()) {
+				if ((parser.getType() == AbilityBuilderType.PASSIVE) && (parser.getOnAddAbility() == null)
+						&& (parser.getOnEndCasting() == null)) {
+					placeholderIds.addAll(idsOf(parser));
+				}
+			}
+		}
+		for (final String id : List.of("Apts", "Aphx", "Aexh", "AIwb", "ANsa", "Absk")) {
+			assertTrue(!placeholderIds.contains(id), "aligned id must be removed from placeholders: " + id);
+		}
+	}
+
+	private static List<String> idsOf(final AbilityBuilderParser parser) {
+		final List<String> ids = new ArrayList<>();
+		for (final AbilityBuilderDupe dupe : parser.getIds()) {
+			ids.add(dupe.getId());
+		}
+		return ids;
+	}
+}
