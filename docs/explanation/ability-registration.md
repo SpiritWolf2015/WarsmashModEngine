@@ -181,6 +181,12 @@ native 冒烟」「未确认语义不凭技能名猜测」五条契约；族内 
 以 1.27a 资产清单为输入的 420 个 code 至此全部有定义；自动施法开关、攻速/移速削减与
 各族已登记的近似边界仍待精度对齐。
 
+本族 change `2026-12-26-port-hero-ability-completion-family` 已归档，主规格
+`hero-ability-completion-family` 固化了「英雄技能读确认字段」「该批清零 audit todo」「沿用 VM 全量同步 +
+真红真绿 + 整链 + native 冒烟」「未确认语义不凭技能名猜测」四条契约。按 D5 族顺序，
+六个机制族（被动/光环/orb → 召唤/变形/物品 → 引导/波次/区域 → 建筑/单位能力 → 英雄技能补完）
+至此全部完成，audit 的 todo 由 221 降至 0；最后一族「精度对齐收尾」处理各批已登记的近似边界。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。
