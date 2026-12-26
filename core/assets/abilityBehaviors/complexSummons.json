@@ -1,0 +1,392 @@
+{
+  "abilityList": [
+    {
+      "ids": [
+        {
+          "id": "AIan"
+        },
+        {
+          "id": "AIrs"
+        },
+        {
+          "id": "ACad"
+        }
+      ],
+      "type": "NORMAL_NOTARGET",
+      "onEndCasting": [
+        {
+          "type": "if",
+          "condition": {
+            "type": "matchingCorpseExistsInRangeOfUnit",
+            "originUnit": {
+              "type": "getCastingUnit"
+            },
+            "range": {
+              "type": "getAbilityArea"
+            },
+            "conditions": [
+              {
+                "type": "isUnitValidTarget",
+                "target": {
+                  "type": "getMatchingUnit"
+                }
+              }
+            ]
+          },
+          "thenActions": [
+            {
+              "type": "for",
+              "times": {
+                "type": "getAbilityDataAsInteger",
+                "dataField": "A"
+              },
+              "actions": [
+                {
+                  "type": "resurrect",
+                  "target": {
+                    "type": "getNearestCorpseInRangeOfUnit",
+                    "originUnit": {
+                      "type": "getCastingUnit"
+                    },
+                    "range": {
+                      "type": "getAbilityArea"
+                    },
+                    "conditions": [
+                      {
+                        "type": "isUnitValidTarget",
+                        "target": {
+                          "type": "getMatchingUnit"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "elseActions": []
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Aps2"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onBeginCasting": [
+        {
+          "type": "beginChanneling"
+        }
+      ],
+      "onEndChannel": [
+        {
+          "type": "finishChanneling"
+        }
+      ],
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration",
+            "target": {
+              "type": "getAbilityTargetedUnit"
+            }
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "ANdo"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedLifeBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDataAsFloat",
+            "dataField": "C"
+          }
+        },
+        {
+          "type": "for",
+          "times": {
+            "type": "getAbilityDataAsInteger",
+            "dataField": "B"
+          },
+          "actions": [
+            {
+              "type": "createUnit",
+              "id": {
+                "type": "getAbilityUnitId"
+              },
+              "loc": {
+                "type": "getUnitLocation",
+                "unit": {
+                  "type": "getAbilityTargetedUnit"
+                }
+              }
+            },
+            {
+              "type": "addBuff",
+              "target": {
+                "type": "getLastCreatedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedBuff"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "ANin"
+        },
+        {
+          "id": "AUin"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedLifeBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDataAsFloat",
+            "dataField": "B"
+          }
+        },
+        {
+          "type": "createUnit",
+          "id": {
+            "type": "getAbilityUnitId"
+          },
+          "loc": {
+            "type": "getTargetedLocation"
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getLastCreatedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "ANpa"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedLifeBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityCastTime"
+          }
+        },
+        {
+          "type": "for",
+          "times": {
+            "type": "getAbilityDataAsInteger",
+            "dataField": "E"
+          },
+          "actions": [
+            {
+              "type": "createUnit",
+              "id": {
+                "type": "getAbilityUnitId"
+              },
+              "loc": {
+                "type": "getUnitLocation",
+                "unit": {
+                  "type": "getAbilityTargetedUnit"
+                }
+              }
+            },
+            {
+              "type": "addBuff",
+              "target": {
+                "type": "getLastCreatedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedBuff"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "ANsl"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedLifeBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          }
+        },
+        {
+          "type": "createUnit",
+          "id": {
+            "type": "getAbilityUnitId"
+          },
+          "loc": {
+            "type": "getUnitLocation",
+            "unit": {
+              "type": "getAbilityTargetedUnit"
+            }
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getLastCreatedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "ANwm"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedLifeBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          }
+        },
+        {
+          "type": "for",
+          "times": {
+            "type": "getAbilityDataAsInteger",
+            "dataField": "A"
+          },
+          "actions": [
+            {
+              "type": "createUnit",
+              "id": {
+                "type": "getAbilityUnitId"
+              },
+              "loc": {
+                "type": "getTargetedLocation"
+              }
+            },
+            {
+              "type": "addBuff",
+              "target": {
+                "type": "getLastCreatedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedBuff"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Abtl"
+        }
+      ],
+      "type": "NORMAL_NOTARGET",
+      "onEndCasting": [
+        {
+          "type": "createUnit",
+          "id": {
+            "type": "getAbilityUnitId"
+          },
+          "loc": {
+            "type": "getUnitLocation",
+            "unit": {
+              "type": "getCastingUnit"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Agyd"
+        }
+      ],
+      "type": "NORMAL_NOTARGET",
+      "onEndCasting": [
+        {
+          "type": "for",
+          "times": {
+            "type": "getAbilityDataAsInteger",
+            "dataField": "A"
+          },
+          "actions": [
+            {
+              "type": "createUnit",
+              "id": {
+                "type": "getAbilityUnitId"
+              },
+              "loc": {
+                "type": "getUnitLocation",
+                "unit": {
+                  "type": "getCastingUnit"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -113,6 +113,14 @@ todo 由 221 降至 217。字段语义未确认的 code 不凭技能名猜测，
 `PASSIVE` 占位注册**，不读 Data 列、不冒充行为。`AIan` / `AIrs` 属复活/尸体形状，留引导/复活批次。
 todo 由 140 降至 104；限时消耗品被接成常驻数值 buff、引诱延迟/间隔与 AoE 边界仍属近似边界。
 
+第四批按 `Cad1` / `Hre1` / `Hre2` / `Ndou` / `Ndo2` / `Ndo3` / `Uin2` / `Uin4` / `ipmu` /
+`Npa5` / `Npa6` / `Nsl1` / `Hwe1` / `Hwe2` / `Btl1` / `Gydu` / `Gyd1` 语义新建
+`complexSummons.json`：`AIan` / `AIrs` / `ACad` 用尸体范围守卫 + `for` + `resurrect` 接复活，
+`Aps2` 用 `beginChanneling` / `finishChanneling` 接引导，其余 8 个用 `createTimedLifeBuff` +
+`for` + `createUnit(getAbilityUnitId)` 接由 `UnitID1` / Data 列 / `Dur1` / `Cast1` 驱动的复杂召唤。
+todo 由 104 降至 92，本族 55 个 code 至此全部有定义；重复命中最近尸体、占据单位与各类
+伤害/碰撞/装载细节仍属近似边界。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。

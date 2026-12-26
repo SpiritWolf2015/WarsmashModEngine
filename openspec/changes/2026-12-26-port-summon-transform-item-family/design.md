@@ -143,6 +143,29 @@ buff 取 `getFirstBuffId`；再用 `isTransformingToAlternate` 切开关状态�
 `Irec`/`Itpm`/`Itp2`（`AIrt`/`AItp`）等虽有语义行，但对应的范围/驱散/传送/引导链缺可用
 abilitybuilder 形状，全部留精度批次。
 
+### D9 第四批引导/复活等复杂召唤的语义表与边界
+
+按 D1 口径核对剩余 10 个本族 todo 与 2 个相邻形状 code 的字段，新建 `complexSummons.json`：
+
+| code 组 | 元数据行 / 语义 | 接线形状 |
+|---|---|---|
+| `AIan` / `AIrs` / `ACad` | `Cad1` / `Hre1` 召唤尸体数量（DataA）、`Area1=900`、`Hre2` 复活单位无敌 | `NORMAL_NOTARGET` + `matchingCorpseExistsInRangeOfUnit` 守卫 + `for(getAbilityDataAsInteger A)` + `resurrect(getNearestCorpseInRangeOfUnit)` |
+| `Aps2` | `Dur1`/`HeroDur1=4.5`、`Bpos`/`Bpoc`，Possession (Channeling) | `NORMAL_UNITTARGET` + `beginChanneling` / `finishChanneling` + `createTimedBuff(getAbilityDuration, getFirstBuffId)` |
+| `ANdo` | `Ndou` 召唤单位类型（`nba2`）、`Ndo2` 召唤单位数量（DataB）、`Ndo3` 召唤单位持续时间（DataC=120） | `createTimedLifeBuff(getAbilityDataAsFloat C)` + `for(B)` + `createUnit(getAbilityUnitId)` |
+| `ANin` / `AUin` | `Uin4` 召唤单位（`ninf`）、`Uin2` 持续时间（DataB） | `createTimedLifeBuff(getAbilityDataAsFloat B)` + `createUnit(getAbilityUnitId, getTargetedLocation)` |
+| `ANpa` | `ipmu` 单位类型（`ncfs`）、`Npa5` 召唤单位计算（DataE）、`Npa6` 召唤单位的持续时间（Cast1=90） | `createTimedLifeBuff(getAbilityCastTime)` + `for(E)` + `createUnit` |
+| `ANsl` | `Nsl1` 单位保护（`nzom`）、`Dur1=3` | `createTimedLifeBuff(getAbilityDuration)` + `createUnit` |
+| `ANwm` | `Hwe1` 召唤单位类型（`ncfs`）、`Hwe2` 召唤单位计算（DataA=2）、`Dur1=60` | `createTimedLifeBuff(getAbilityDuration)` + `for(A)` + `createUnit` |
+| `Abtl` | `Btl1` 允许单位类型（`opeo`）、`Btl2` 临时占有单位（DataB） | `createUnit(getAbilityUnitId, getUnitLocation(getCastingUnit))` |
+| `Agyd` | `Gydu` 尸体单位类型（`ugho`）、`Gyd1` 最大尸体数（DataA=5） | `for(A)` + `createUnit` |
+
+**已知边界（不冒充完整实现）**：`resurrect` 的 `getNearestCorpseInRangeOfUnit` 在同一批循环里
+会重复命中最近尸体，实际复活数量不等于 `DataA`；`Hre2` 无敌、`Uan3` 继承升级、`BUan`
+限时单位、`targs1` 尸体校验与复活特效均未复刻。`Aps2` 只接引导开关与限时 buff，
+占据单位（Possession）本身未复刻；`ANdo` 的 `Ndo1` 每秒伤害、`ANpa` 的 `Poi1` 寄生伤害、
+`ANin`/`AUin` 的 `Uin1` 伤害与 `Uin3` 碰撞延迟、`Abtl` 的运输装载与 `Agyd` 的
+`Gyd2`/`Gyd3` 范围同样留精度批次。全部数值来自已确认的 `useSpecific` 字段行，不凭技能名猜 Data 列。
+
 ## Risks / Trade-offs
 
 - [JSON 配置语法错误在运行时才暴露] → 用 `AbilityBuilderParserUtil` 的解析器契约单测覆盖新增文件，并在 native 冒烟里观察启动日志。

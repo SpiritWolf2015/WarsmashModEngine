@@ -125,7 +125,28 @@
   日志 `/tmp/native-smoke-summon-p3/play.log`、截图 `/tmp/native-smoke-summon-p3/play.png`。
   沿用第一批的 native cwd 边界：新增 JSON 配置在 native 冒烟中不加载，冒烟只验证启动与地图加载。
 
+## 9. 第四批：引导/复活等复杂召唤
+
+- [x] 9.1 按 `Cad1` / `Hre1` / `Ndou` / `Ndo2` / `Ndo3` / `Uin2` / `Uin4` / `ipmu` / `Npa5` /
+  `Npa6` / `Nsl1` / `Hwe1` / `Hwe2` / `Btl1` / `Gydu` / `Gyd1` 语义新建
+  `core/assets/abilityBehaviors/complexSummons.json`，为 12 个 code 接复活、引导与复杂召唤（design D9）。
+- [x] 9.2 新增 `ComplexSummonsConfigurationTest`，断言新文件可解析、id 集合与类型正确、
+  尸体数量/单位类型/持续时间来自数据字段而非字面量、引导与复活动作存在。
+- [x] 9.3 跑 `warsmash.py audit-abilities --asset-codes` 记录 todo 104 → 92，并同步
+  `docs/explanation/ability-registration.md` 的族进度。
+- [ ] 9.4 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、
+  `python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。
+- [ ] 9.5 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 定向单测 / 真红真绿 /
+  `test --lite` / `./gradlew build` / `verify --skip-build`，报告 16 项门禁、openspec 与覆盖率实测输出。
+- [ ] 9.6 执行 native 冒烟：纯配置变化沿用现有 native binary，用
+  `play --mode native --loadfile` + 临时 ini 断言地图加载标记，记录日志与截图实测结果。
+
+## 10. 第四批验收记录（VM 实测）
+
+（待实测后补记。）
+
 ## Workflow follow-up
 
-- 本族后续批次：变形子族 → 物品子族 → 引导/复活等复杂召唤；每批沿用同一验收链。
+- 本族四批（守卫/召唤 → 变形 → 物品 → 引导/复活等复杂召唤）均沿用同一验收链，
+  55 个本族 code 至此全部有定义；精度边界逐条记在各批 design 的「已知边界」与知识库文档。
 - 本族完成后归档 change 并同步知识库文档，然后进入 D5 下一族（引导/波次/区域）。
