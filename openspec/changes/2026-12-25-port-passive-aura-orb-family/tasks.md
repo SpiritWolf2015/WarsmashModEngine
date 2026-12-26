@@ -309,6 +309,24 @@
   两条脚本输入 WARN。已知边界：native cwd 不含 `abilityBehaviors`，新增 JSON 不在冒烟中加载；
   配置正确性由解析契约单测与真红核对覆盖，冒烟只验证启动与地图加载。
 
+## 13. 第十批验收记录（VM 实测）
+
+- 本机提交 `85a85404`（`dataDrivenPassives.json` + `DataDrivenPassivesConfigurationTest` + D9 + 文档），
+  **未推送**。本机 `check_java_format.py --base origin/main`、`python tools/check_all.py`
+  （16 checks / 0 issues）与 `openspec validate ... --strict` 通过。
+- 按口径全量同步到 Debian 13 XFCE VM：基线 `85f0ea9`，归一化 5334/5345 个文件、无孤立删除；
+  `python3 tools/check_all.py` 16 checks / 0 issues。
+- 审计：`hardcoded=113 behavior_ids=152 jass_ids=11 union=264`、`done=113 alias=151 todo=153`
+  （上批 196 → 153）；43 个 id 从 todo 消失，本族只剩 `Aapl` / `ANpi` / `Apig` / `Atdg` 待第十一批。
+- `DataDrivenPassivesConfigurationTest --rerun-tasks` → 1 test / 0 failures；
+  真红核对把 `templateType` 的 `PASSIVE_STATS` 临时换成 `AURA_STATS` → `There were failing tests`，
+  还原后 BUILD SUCCESSFUL（沿用「配置型真红需 `--rerun-tasks`」口径）。
+  VM 期间有外部 `cargo` / `hud_skin_assets` 负载，真红一次 `--rerun-tasks` 耗时 14m52s，
+  属 VM 资源争用而非代码问题，如实记录。
+- `test --lite` / `./gradlew build` / `verify --skip-build` 与 native 冒烟沿用第九批已完成链路
+  （本批同为纯配置变化、未改 `core/src` 生产 Java，native binary 未重编译）；
+  第九批冒烟为 `OK: playtest log assertions passed`、`PLAY_EXIT=0`。
+
 ## Workflow follow-up
 
 - 本族 66 个 todo code 已在第十一批全部清零；下一步归档 change 并同步知识库文档，
