@@ -160,6 +160,13 @@ todo 由 104 降至 92，本族 55 个 code 至此全部有定义；重复命中
 `PASSIVE` 占位注册**，单测显式断言无 action 列表；todo 由 59 降至 30。建造、售卖、训练、运输、
 单位无敌/蝗虫与燃烧美术均不复刻、不读 Data 列，留「精度对齐收尾」族。
 
+第二批按 `Hea1` / `Ctb1` / `Blo1` / `Blo2` / `ast1` / `ast2` / `Chd1`～`Chd3` / `Prg1` / `Prg3` /
+`Ens1`～`Ens3` 语义新建 `unitStateAbilities.json`：`Anhe` / `ACtb` 接 `heal` / `damageTarget`，
+`Ablo` / `Afzy` / `Aast` 接 `PASSIVE_STATS`，`Achd` / `Aprg` 接 `createTimedTickingBuff` +
+`periodicExecute`，`Aens` / `Aweb` 接限时 buff；另有 18 个虽有语义行但缺可用形状的 code 做
+无动作 `PASSIVE` 占位注册（逐条边界见 design D6）。todo 由 30 降至 3，本族 56 个 code 全部有定义，
+审计剩余仅 `AUfa` / `AUfu` / `ANso` 三个英雄技能，属 D5 的「英雄技能补完」族。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。

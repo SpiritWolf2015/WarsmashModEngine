@@ -1,0 +1,332 @@
+{
+  "abilityList": [
+    {
+      "ids": [
+        {
+          "id": "Anhe"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "heal",
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "amount": {
+            "type": "getAbilityDataAsFloat",
+            "dataField": "A"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "ACtb"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "damageTarget",
+          "source": {
+            "type": "getCastingUnit"
+          },
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "damageType": {
+            "type": "getDamageTypeFromString",
+            "id": {
+              "type": "rawString",
+              "value": "MAGIC"
+            }
+          },
+          "damage": {
+            "type": "getAbilityDataAsFloat",
+            "dataField": "A"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Ablo"
+        }
+      ],
+      "type": "TEMPLATE",
+      "templateFields": {
+        "templateType": "PASSIVE_STATS",
+        "statBuffsFromDataFields": [
+          {
+            "type": "ATKSPD",
+            "dataField": "A"
+          },
+          {
+            "type": "MVSPD",
+            "dataField": "B"
+          }
+        ]
+      }
+    },
+    {
+      "ids": [
+        {
+          "id": "Afzy"
+        }
+      ],
+      "type": "TEMPLATE",
+      "templateFields": {
+        "templateType": "PASSIVE_STATS",
+        "statBuffsFromDataFields": [
+          {
+            "type": "ATKSPD",
+            "dataField": "A"
+          }
+        ]
+      }
+    },
+    {
+      "ids": [
+        {
+          "id": "Aast"
+        }
+      ],
+      "type": "TEMPLATE",
+      "templateFields": {
+        "templateType": "PASSIVE_STATS",
+        "statBuffsFromDataFields": [
+          {
+            "type": "HPGEN",
+            "dataField": "A"
+          },
+          {
+            "type": "MPGEN",
+            "dataField": "B"
+          }
+        ]
+      }
+    },
+    {
+      "ids": [
+        {
+          "id": "Achd"
+        }
+      ],
+      "type": "NORMAL_NOTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedTickingBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          },
+          "onTickActions": [
+            {
+              "type": "periodicExecute",
+              "delaySeconds": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              },
+              "unique": {
+                "type": "rawString",
+                "value": "cargoHoldDeath"
+              },
+              "periodicActions": [
+                {
+                  "type": "damageTarget",
+                  "source": {
+                    "type": "getBuffCastingUnit"
+                  },
+                  "target": {
+                    "type": "getBuffedUnit"
+                  },
+                  "damageType": {
+                    "type": "getDamageTypeFromString",
+                    "id": {
+                      "type": "rawString",
+                      "value": "MAGIC"
+                    }
+                  },
+                  "damage": {
+                    "type": "getAbilityDataAsFloat",
+                    "dataField": "C"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Aprg"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedTickingBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          },
+          "onTickActions": [
+            {
+              "type": "periodicExecute",
+              "delaySeconds": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              },
+              "unique": {
+                "type": "rawString",
+                "value": "purgeDot"
+              },
+              "periodicActions": [
+                {
+                  "type": "damageTarget",
+                  "source": {
+                    "type": "getBuffCastingUnit"
+                  },
+                  "target": {
+                    "type": "getBuffedUnit"
+                  },
+                  "damageType": {
+                    "type": "getDamageTypeFromString",
+                    "id": {
+                      "type": "rawString",
+                      "value": "MAGIC"
+                    }
+                  },
+                  "damage": {
+                    "type": "getAbilityDataAsFloat",
+                    "dataField": "C"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Aens"
+        },
+        {
+          "id": "Aweb"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration",
+            "target": {
+              "type": "getAbilityTargetedUnit"
+            }
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AAns"
+        },
+        {
+          "id": "ACdv"
+        },
+        {
+          "id": "ANmr"
+        },
+        {
+          "id": "ANpr"
+        },
+        {
+          "id": "ANsa"
+        },
+        {
+          "id": "Aabs"
+        },
+        {
+          "id": "Aadm"
+        },
+        {
+          "id": "Acmg"
+        },
+        {
+          "id": "Acri"
+        },
+        {
+          "id": "Acyc"
+        },
+        {
+          "id": "Adev"
+        },
+        {
+          "id": "Aesn"
+        },
+        {
+          "id": "Agra"
+        },
+        {
+          "id": "Ansp"
+        },
+        {
+          "id": "Aspb"
+        },
+        {
+          "id": "Aste"
+        },
+        {
+          "id": "Auco"
+        },
+        {
+          "id": "Auns"
+        }
+      ],
+      "type": "PASSIVE"
+    }
+  ]
+}

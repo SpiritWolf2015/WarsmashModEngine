@@ -74,6 +74,37 @@
 命令卡不再是空壳；建造、售卖、训练、运输、单位无敌/蝗虫、视野、燃烧美术与英雄重训均不复刻，
 不读取任何 Data 列。这些留「精度对齐收尾」族。
 
+### D6 第二批单位状态法术的语义表与边界
+
+按 D1/D3 口径核对 27 个 code。能纯配置接线且语义已确认的 9 个：
+
+| code 组 | 元数据行 / 语义 | 接线形状 |
+|---|---|---|
+| `Anhe` | `Hea1` 生命值取得(A) | `NORMAL_UNITTARGET` + `heal(getAbilityDataAsFloat A)` |
+| `ACtb` | `Ctb1` 伤害(A) | `NORMAL_UNITTARGET` + `damageTarget(A)` |
+| `Ablo` | `Blo1` 攻击速度增加(A)、`Blo2` 移动速度增加(B) | `TEMPLATE` `PASSIVE_STATS` + `ATKSPD(A)` + `MVSPD(B)` |
+| `Afzy` | `Blo1` 攻击速度增加(A)、`Blo3` 换算系数(C) | `PASSIVE_STATS` + `ATKSPD(A)` |
+| `Aast` | `ast1` 生命回复因素(A)、`ast2` 魔法回复因素(B) | `PASSIVE_STATS` + `HPGEN(A)` + `MPGEN(B)` |
+| `Achd` | `Chd1` 移动升级频率(A)、`Chd2` 攻击升级频率(B)、`Chd3` 召唤单位伤害(C) | `createTimedTickingBuff(getAbilityDuration)` + `periodicExecute(A)` + `damageTarget(C)` |
+| `Aprg` | `Prg3` 召唤单位伤害(C)、`Prg1`/`Prg2` 升级频率 | 同周期形状，间隔取 `Prg1`(A) |
+| `Aens` / `Aweb` | `Ens1` 坠落持续时间(A)、`Ens2` 高度(B)、`Ens3` 近战范围(C) | `createTimedBuff(getAbilityDuration)` + `addBuff` |
+
+其余 18 个虽有语义行但缺可用形状，按 D2 口径做**无动作 `PASSIVE` 占位注册**，不读 Data 列：
+`AAns`(`Ndt1`/`Ndt2`/`Ans5`/`Ans6` 收费与顺序 id)、`ACdv`/`Adev`(`Dev1` 野怪等级上限)、
+`ANmr`(`Nmr1` 每秒魔法消耗)、`ANpr`/`ANsa`(`Nsa1`～`Nsa5` 建造类型与回复)、
+`Aabs`(`abs1`/`abs2` 吸收上限)、`Aadm`(`Adm1`/`Adm2` 驱散)、`Acmg`(`Cmg2`/`Cmg3` 控制魔法)、
+`Acri`(`Cri1`～`Cri3` 减益)、`Acyc`(`cyc1` 可驱散)、`Aesn`(`Esn1`～`Esn4` 视野)、
+`Agra`(`gra1`～`gra5` 攻击索引)、`Ansp`(`Nsp1`～`Nsp3` 收费与侦察)、
+`Aspb`(`spb1` 法术列表为逗号分隔)、`Aste`(`Udp1`～`Udp5` 生命魔法转换)、
+`Auco`(`Dda1`～`Dda4`/`Uco5`/`Uco6` 不稳定化合物)、`Auns`(`Sal1`/`Sal2` 营救费用)。
+
+**已知边界（不冒充完整实现）**：`PASSIVE_STATS` 把限时状态接成常驻数值 buff；
+`Achd`/`Aprg` 的周期伤害近似为对 buff 单位结算，未复刻升级频率与暂停时长；
+`Aens`/`Aweb` 的坠落/高度/近战范围、驱散、法术书、视野、营救与转换机制均未复刻；
+18 个占位 code 只保证 `code` 有定义、命令卡不再是空壳。全部留「精度对齐收尾」族。
+本族 56 个 code 至此全部有定义，audit 的 todo 由 59 降至 3（仅剩 `AUfa`/`AUfu`/`ANso`
+三个英雄技能，属「英雄技能补完」族）。
+
 ## Risks / Trade-offs
 
 - [JSON 配置语法错误在运行时才暴露] → 用 `AbilityBuilderParserUtil` 的解析器契约单测覆盖新增文件，并在 native 冒烟里观察启动日志。

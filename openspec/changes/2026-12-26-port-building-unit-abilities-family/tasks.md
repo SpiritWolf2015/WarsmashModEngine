@@ -45,6 +45,25 @@
   日志 `/tmp/native-smoke-building-p1/play.log`、截图 `/tmp/native-smoke-building-p1/play.png`。
   沿用既有 native cwd 边界：新增 JSON 配置在 native 冒烟中不加载，冒烟只验证启动与地图加载。
 
+## 5. 第二批：单位状态法术
+
+- [x] 5.1 按 `Hea1` / `Ctb1` / `Blo1` / `Blo2` / `ast1` / `ast2` / `Chd1`～`Chd3` /
+  `Prg1` / `Prg3` / `Ens1`～`Ens3` 语义新建 `core/assets/abilityBehaviors/unitStateAbilities.json`，
+  为 9 个 code 接数据驱动配置，为 18 个缺形状的 code 做无动作 `PASSIVE` 占位注册（design D6）。
+- [x] 5.2 新增 `UnitStateAbilitiesConfigurationTest`，断言新文件可解析、id 集合与模板类型正确、
+  占位条目无动作、数值与时长来自数据字段而非字面量。
+- [x] 5.3 跑 `warsmash.py audit-abilities --asset-codes` 记录 todo 30 → 3，并同步
+  `docs/explanation/ability-registration.md` 的族进度。
+- [ ] 5.4 本机跑 `check_java_format.py --base origin/main`、`check_all.py`，做本地提交并报告 hash（明确**未推送**）。
+- [ ] 5.5 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 定向单测 / 真红真绿 /
+  `test --lite` / `./gradlew build` / `verify --skip-build`，报告 16 项门禁、openspec 与覆盖率实测输出。
+- [ ] 5.6 执行 native 冒烟：纯配置变化沿用现有 native binary，用
+  `play --mode native --loadfile` + 临时 ini 断言地图加载标记，记录日志与截图实测结果。
+
+## 6. 第二批验收记录（VM 实测）
+
+（待实测后补记。）
+
 ## Workflow follow-up
 
 - 本族后续批次：单位状态法术子族；每批沿用同一验收链。
