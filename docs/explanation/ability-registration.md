@@ -1,6 +1,6 @@
 ---
 title: 单位技能的注册链路与覆盖现状
-last_updated: 2026-12-25
+last_updated: 2026-12-26
 ---
 
 # 单位技能的注册链路与覆盖现状
@@ -62,7 +62,7 @@ C 级的核心批次只给 `CSimulation` 加 `CHarmfulAreas` 字段与 `getHarmf
 `generalPassives.json` 的 `PASSIVE` 攻击监听模板、`NonStackingStatBuff`、`CAbilityColdArrows`）本来就在，
 66 个 todo 中光环仅剩 1、orb 22、被动 43。第一批依据 1.27a `AbilityMetaData.slk` 的 `Idam` 行（DataA = 攻击附带伤害量）
 新增 `orbDamageBonuses.json`，为 `AIfb` / `AIlb` / `AIob` / `AIzb` 四个物品法球接上由 SLK 数值驱动的 `PASSIVE` 行为，
-todo 由 221 降至 217。字段语义未确认的 code 不凭技能名猜测，留本族后续批次。第二批又按 `Hca1`/`Hfa1`/`Nba1`/`Poa1` 的 `data=1` 语义把 `AHfa` / `AEpa` / `ANba` / `ANbs` 接入同一模板（todo 217 → 213）；自动施法开关、法力消耗与投射物替换需改 `CAbilityColdArrows` 生产 Java，单列后续批次。第三批（D4）已把自动施法箭的仿真接线补上：`CAutocastArrowDamageListener` 经 `CUnit.addPreDamageListener` 在开关打开且法力足够时附加 DataA 伤害并扣 Cost 法力，等级数值由 `CAbilityTypeColdArrows.setLevel` 传入；order id 泛化已在第四批完成（同一套行为按 flamingarrows / poisonarrows 指令组服务 `AHfa` / `AEpa`）；blackarrow 指令组已由 1.27a `AbilityFunc.txt` 佐证并接线 `ANba`；`ANbs` 经核对属于击杀召唤效果而非伤害箭，已从不精确接线中移除、回归待办；投射物替换的 `CUnitAttackReplacementEffect` 值对象与 `CUnitAttack` 挂载入口已补齐，但 `Missileart` 等字段只在 `AbilityFunc.txt` 且 `CUnit` 侧优先级挂载仍缺，故资产通路单列核心批次；同时用 `WorldEditStrings.txt` 确认了各 Data 列的本地化语义，避免凭技能名猜字段。
+todo 由 221 降至 217。字段语义未确认的 code 不凭技能名猜测，留本族后续批次。第二批又按 `Hca1`/`Hfa1`/`Nba1`/`Poa1` 的 `data=1` 语义把 `AHfa` / `AEpa` / `ANba` / `ANbs` 接入同一模板（todo 217 → 213）；自动施法开关、法力消耗与投射物替换需改 `CAbilityColdArrows` 生产 Java，单列后续批次。第三批（D4）已把自动施法箭的仿真接线补上：`CAutocastArrowDamageListener` 经 `CUnit.addPreDamageListener` 在开关打开且法力足够时附加 DataA 伤害并扣 Cost 法力，等级数值由 `CAbilityTypeColdArrows.setLevel` 传入；order id 泛化已在第四批完成（同一套行为按 flamingarrows / poisonarrows 指令组服务 `AHfa` / `AEpa`）；blackarrow 指令组已由 1.27a `AbilityFunc.txt` 佐证并接线 `ANba`；`ANbs` 经核对属于击杀召唤效果而非伤害箭，已从不精确接线中移除、回归待办；投射物替换的 `CUnitAttackReplacementEffect` 值对象与 `CUnitAttack` 挂载入口已补齐，但 `Missileart` 等字段只在 `AbilityFunc.txt` 且 `CUnit` 侧优先级挂载仍缺，故资产通路单列核心批次；同时用 `WorldEditStrings.txt` 确认了各 Data 列的本地化语义，避免凭技能名猜字段。第七批补上核心接缝：`AbilityFields` 增 `Missileart` / `Missilearc`，`CAbilityTypeDefinitionColdArrows` 由合并后的能力编辑器对象（ `Units\*AbilityFunc.txt` 的 `Profile` 表）装配投射物替换值对象，`CUnitAttackReplacementState` 按枚举声明顺序裁决唯一生效效果，`CUnit` 增加 `addAttackReplacement` / `removeAttackReplacement` 并在攻击集合变化后重挂载；`CAbilityColdArrows` 只在自动施法开关打开时按 `AUTOCAST` 优先级挂载，替换值对象的监听器留空以免与 `CAutocastArrowDamageListener` 重复结算。`CAbilityAbilityBuilderGenericActive` 的 `ATTACKREPLACEMENT` 分支仍缺配置来源、`chargeResources()` 仍未被攻击链读取，留单位攻击附带子族处理。
 
 ## 五、近似边界与验证口径
 

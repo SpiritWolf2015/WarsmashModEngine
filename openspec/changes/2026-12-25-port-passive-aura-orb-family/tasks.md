@@ -38,6 +38,14 @@
   顺带收敛其 10 条存量格式诊断；新增契约单测断言数值往返与 `CUnitAttackMissile` 的委托/清除回落。
   同时用 1.27a `UI\WorldEditStrings.txt` 确认 Data 列语义并写入 design，明确挂载与资产通路留核心批次。
 
+- [x] 2.9 第七批（资产字段通路 + 核心优先级挂载）：`AbilityFields` 补 `Missileart` / `Missilearc` 常量；
+  `CAbilityTypeDefinitionColdArrows` 从合并后的能力编辑器对象读取 `Missileart` / `Missilearc` / `Missilespeed` /
+  `MissileHoming`（`Units\*AbilityFunc.txt` 的 Profile 表）装配替换值对象，经 `CAbilityTypeColdArrows` 交给能力；
+  `CAbilityColdArrows` 在自动施法开关切换与能力移除时按 `AUTOCAST` 优先级挂载或清除；新增
+  `CUnitAttackReplacementState` 按枚举声明顺序裁决唯一生效效果，`CUnit` 增加 `addAttackReplacement` /
+  `removeAttackReplacement` 与攻击集合变化后的重挂载。扩展 `AutocastArrowContractTest` 断言资产字段到替换值对象的
+  数值通路，新增 `CUnitAttackReplacementStateContractTest` 断言优先级覆盖与回落。
+
 ## 3. 集成验收
 
 - [x] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、`python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。

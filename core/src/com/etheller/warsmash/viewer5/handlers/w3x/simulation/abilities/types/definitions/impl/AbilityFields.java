@@ -28,6 +28,8 @@ public interface AbilityFields {
 
 	public static final String PROJECTILE_SPEED = "Missilespeed"; // 由 'amsp' 替换而来
 	public static final String PROJECTILE_HOMING_ENABLED = "MissileHoming"; // 由 'amho' 替换而来
+	public static final String PROJECTILE_ART = "Missileart"; // 由 'amat' 替换而来
+	public static final String PROJECTILE_ARC = "Missilearc"; // 由 'amac' 替换而来
 
 	public static final String LIGHTNING = "LightningEffect"; // 由 'alig' 替换而来
 	public static final String REQUIRED_LEVEL = "reqLevel"; // 由 'arlv' 替换而来

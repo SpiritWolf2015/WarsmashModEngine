@@ -2,6 +2,7 @@ package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.combat;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.lang.reflect.Method;
@@ -12,9 +13,11 @@ import com.etheller.warsmash.units.Element;
 import com.etheller.warsmash.units.FixedObjectData;
 import com.etheller.warsmash.util.StringBundle;
 import com.etheller.warsmash.util.War3ID;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbility;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.CAbilityType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.impl.CAbilityTypeColdArrows;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.types.impl.CAbilityTypeColdArrowsLevelData;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.replacement.CUnitAttackReplacementEffect;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.data.CAbilityData;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIds;
 
@@ -87,6 +90,32 @@ public class AutocastArrowContractTest {
 		assertTrue(black.checkBeforeQueue(null, null, OrderIds.poisonarrows, null));
 		assertTrue(black.isAutoCastActive());
 	}
+	@Test
+	public void abilityFuncProjectileFieldsDriveAttackReplacement() {
+		final DataTable table = new DataTable(StringBundle.EMPTY);
+		final FixedObjectData objectData = new FixedObjectData(StringBundle.EMPTY);
+		final Element element = new Element("AHca", table);
+		element.setField("levels", "3");
+		element.setField("code", "AHca");
+		for (int level = 1; level <= 3; level++) {
+			element.setField("Targs" + level, Arrays.asList("ground", "air"));
+		}
+		element.setField("Missileart", "Abilities\\Weapons\\ColdArrow\\ColdArrowMissile.mdl");
+		element.setField("Missilearc", "0.15");
+		element.setField("Missilespeed", "1500");
+		element.setField("MissileHoming", "0");
+		objectData.put("AHca", element);
+		final CAbilityType<?> type = new CAbilityData(objectData).getAbilityType(War3ID.fromString("AHca"));
+		final CAbility ability = type.createAbility(4715);
+		assertTrue(ability instanceof CAbilityColdArrows);
+		final CUnitAttackReplacementEffect replacement = ((CAbilityColdArrows) ability).getAttackReplacement();
+		assertEquals("Abilities\\Weapons\\ColdArrow\\ColdArrowMissile.mdl", replacement.getProjectileArt());
+		assertEquals(0.15f, replacement.getProjectileArc());
+		assertEquals(1500, replacement.getProjectileSpeed());
+		assertFalse(replacement.isProjectileHomingEnabled());
+		assertNull(replacement.getPreDamageListeners());
+	}
+
 	@Test
 	public void generalizedArrowCodesResolveToTheirDefinition() {
 		final DataTable table = new DataTable(StringBundle.EMPTY);

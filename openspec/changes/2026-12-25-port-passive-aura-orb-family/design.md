@@ -24,7 +24,7 @@
 
 **Non-Goals:**
 
-- 不重造光环/被动系统，不改 `CUnit` / `CSimulation` 核心。
+- 不重造光环/被动系统，不改 `CSimulation` 核心；`CUnit` 只增加攻击替换的优先级挂载入口，不改既有仿真流程。
 - 不在本 change 一次做完 66 个 code；按子族（物品法球 → 箭类 → 单位攻击附带 → 被动 → `Aapl` dot 光环）分批。
 - 不做近似接线冒充完整行为；字段语义未确认的 code 留到后续批次，不凭技能名猜 Data 列。
 - 不新增 `tools/checks/check_*.py`、不改冻结门禁数量。
@@ -79,10 +79,28 @@ JSON 后加载覆盖 Java definition。因新增注册让 `registerCodes()` 到 
 投射物美术替换的渲染与判定基建本来就在（`CUnitAttackMissile` 的四个取值方法在 `attackReplacement != null`
 时委托、`War3MapViewerSimulationRenderController` 从 `unitAttack.getProjectileArt()` 取美术）。
 第六批把 `CUnitAttackReplacementEffect` 从存根实现为值对象并给 `CUnitAttack` 加了挂载入口，
-收敛了 10 条存量格式诊断；但还差两步才能生效：`Missileart` / `Missilespeed` / `MissileHoming` / `Missilearc`
-只在 `Units\*AbilityFunc.txt`（`AbilityData.slk` 95 列里没有），需要资产字段通路；
-`CAbilityAbilityBuilderGenericActive` 里的 `caster.addAttackReplacement(...)` 仍是注释，需要 `CUnit` 侧优先级挂载。
-这两步触及核心类与资产加载，单列后续核心批次，不在本批冒充已完整实现。
+收敛了 10 条存量格式诊断；第七批补齐余下两步：资产字段通路与 `CUnit` 侧优先级挂载（见 D6）。
+
+### D6 投射物字段通路与优先级挂载的接缝
+
+`StandardObjectData.getStandardAbilities()` 把 `Units\*AbilityFunc.txt` 读成 `Profile` 表，与 `AbilityData.slk`
+一起并入 `WarcraftData`；`WarcraftObject` 按表顺序解析字段，`CollapsedObjectData.apply` 的 `inheritFrom` 让自定义
+alias 继承基 code 的 Profile 字段。因此 `CAbilityTypeDefinitionColdArrows` 可以像 abilitybuilder 的
+`ABActionCreateLocationTargetedProjectile` 读 `AbilityFields.PROJECTILE_SPEED` 那样，直接从
+`abilityEditorData` 读 `Missileart` / `Missilearc` / `Missilespeed` / `MissileHoming` 装配替换值对象。
+1.27a 资产实测：`[AHca]` 有 `Missilearc=0.15`，`[AHfa]` / `[AEpa]` / `[ANba]` 有 `MissileHoming=1`，四个箭 code
+都有 `Missileart` 与 `Missilespeed`；四个箭 code 均无投射物字段缺失，因此不做空字符串美术的额外兜底。
+
+`CUnit` 侧的优先级映射放在新建的 `CUnitAttackReplacementState`，按枚举声明顺序裁决唯一生效效果，
+不依赖 `CUnitAttackReplacementPriority.getPriority()` 这个可变数值，保证 20 Hz 锁步确定性；
+`CUnit.addAttackReplacement` / `removeAttackReplacement` 在变更后把生效效果挂到 `getCurrentAttacks()` 的每个
+`CUnitAttack`，`setUnitSpecificCurrentAttacks()` 在攻击集合变化后重新挂载。替换值对象的 `preDamageListeners`
+留空，使 `CUnitAttack.runPreDamageListeners` 仍走单位自身的监听器链，不会与 `CAutocastArrowDamageListener`
+（STACKING 优先级）重复结算伤害。
+
+**已知边界（不冒充完整实现）**：`CAbilityAbilityBuilderGenericActive` 的 `ATTACKREPLACEMENT` 分支仍是注释，
+因为 abilitybuilder 配置没有提供替换效果来源；`CUnitAttackReplacementEffect.chargeResources()` 仍未被攻击链读取，
+每箭法力由 `CAutocastArrowDamageListener` 结算。这两处留到单位攻击附带子族按配置语义处理。
 
 ## Risks / Trade-offs
 

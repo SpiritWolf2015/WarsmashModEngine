@@ -71,6 +71,9 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.list
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitDeathReplacementStacking;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitDefaultLifestealListener;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitDefaultThornsListener;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.replacement.CUnitAttackReplacementEffect;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.replacement.CUnitAttackReplacementPriority;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.replacement.CUnitAttackReplacementState;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.projectile.CAttackProjectile;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.projectile.CProjectile;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.projectile.listeners.CUnitAbilityProjReactionListener;
@@ -240,6 +243,7 @@ public class CUnit extends CWidget {
 
 	private final Map<CUnitAttackPreDamageListenerPriority,
 		List<CUnitAttackPreDamageListener>> preDamageListeners = new HashMap<>();
+	private final CUnitAttackReplacementState attackReplacementState = new CUnitAttackReplacementState();
 	private final List<CUnitAttackPostDamageListener> postDamageListeners = new ArrayList<>();
 	final List<CUnitAttackDamageTakenModificationListener> damageTakenModificationListeners = new ArrayList<>();
 	final List<CUnitAttackFinalDamageTakenModificationListener> finalDamageTakenModificationListeners = new ArrayList<>();
@@ -1843,6 +1847,7 @@ CUnitQueueSacrificingUnitPart2 _s45h18 = _s45h._s45h18;
 
 	public void setUnitSpecificCurrentAttacks(final List<CUnitAttack> unitSpecificCurrentAttacks) {
 		this.unitSpecificCurrentAttacks = unitSpecificCurrentAttacks;new CUnitSetUnitSpecificCurrentAttacksPart1(this).run();
+		applyAttackReplacementToCurrentAttacks();
 	}
 
 	public List<CUnitAttack> getUnitSpecificAttacks() {
@@ -2207,6 +2212,26 @@ new CUnitMethodsPart12(this).run(game);
 		final List<CUnitAttackPreDamageListener> list = this.preDamageListeners.get(priority);
 		if (list != null) {
 			list.remove(listener);
+		}
+	}
+
+	/** 按优先级登记攻击替换效果并重新挂到当前攻击集合；效果值由调用方从资产字段装配。 */
+	public void addAttackReplacement(final CUnitAttackReplacementEffect effect,
+			final CUnitAttackReplacementPriority priority) {
+		this.attackReplacementState.set(priority, effect);
+		applyAttackReplacementToCurrentAttacks();
+	}
+
+	/** 移除某优先级的攻击替换效果，由剩余优先级中的最高者接管，无剩余则回落单位原始投射物。 */
+	public void removeAttackReplacement(final CUnitAttackReplacementPriority priority) {
+		this.attackReplacementState.remove(priority);
+		applyAttackReplacementToCurrentAttacks();
+	}
+
+	/** 攻击集合变化后重新挂载生效效果，确保变形或切换武器后替换仍然有效。 */
+	void applyAttackReplacementToCurrentAttacks() {
+		for (final CUnitAttack attack : getCurrentAttacks()) {
+			attack.setAttackReplacement(this.attackReplacementState.getEffective());
 		}
 	}
 

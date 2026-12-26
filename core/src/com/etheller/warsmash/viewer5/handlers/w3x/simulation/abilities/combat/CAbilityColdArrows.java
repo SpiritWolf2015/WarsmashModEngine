@@ -13,6 +13,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CBehavior
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CBehaviorAttackListener;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUnitAttack;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.listeners.CUnitAttackPreDamageListenerPriority;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.replacement.CUnitAttackReplacementEffect;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.replacement.CUnitAttackReplacementPriority;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityActivationReceiver;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityTargetCheckReceiver;
 
@@ -24,6 +26,7 @@ public class CAbilityColdArrows extends AbstractGenericAliasedAbility {
 	private float damage;
 	private int manaCost;
 	private CAutocastArrowDamageListener listener;
+	private CUnitAttackReplacementEffect attackReplacement;
 	private final int autoCastOnOrderId;
 	private final int autoCastOffOrderId;
 	private final int targetOrderId;
@@ -48,6 +51,27 @@ public class CAbilityColdArrows extends AbstractGenericAliasedAbility {
 
 	public int getArrowManaCost() {
 		return this.manaCost;
+	}
+
+	/** 设置由能力类型从 AbilityFunc 投射物字段装配的替换值对象；只在自动施法开关打开时挂到单位。 */
+	public void setAttackReplacement(final CUnitAttackReplacementEffect attackReplacement) {
+		this.attackReplacement = attackReplacement;
+	}
+
+	public CUnitAttackReplacementEffect getAttackReplacement() {
+		return this.attackReplacement;
+	}
+
+	/** 开关切换后按 AUTOCAST 优先级挂载或清除替换；命令卡契约测试可传入空单位，此时只切换开关状态。 */
+	private void applyAttackReplacement(final CUnit unit) {
+		if (unit == null) {
+			return;
+		}
+		if (this.autoCastActive && (this.attackReplacement != null)) {
+			unit.addAttackReplacement(this.attackReplacement, CUnitAttackReplacementPriority.AUTOCAST);
+		} else {
+			unit.removeAttackReplacement(CUnitAttackReplacementPriority.AUTOCAST);
+		}
 	}
 
 	@Override
@@ -105,6 +129,7 @@ public class CAbilityColdArrows extends AbstractGenericAliasedAbility {
 			unit.removePreDamageListener(CUnitAttackPreDamageListenerPriority.STACKING, this.listener);
 			this.listener = null;
 		}
+		unit.removeAttackReplacement(CUnitAttackReplacementPriority.AUTOCAST);
 	}
 
 	@Override
@@ -116,6 +141,7 @@ public class CAbilityColdArrows extends AbstractGenericAliasedAbility {
 			final AbilityTarget target) {
 		if ((orderId == this.autoCastOnOrderId) || (orderId == this.autoCastOffOrderId)) {
 			this.autoCastActive = !this.autoCastActive;
+			applyAttackReplacement(caster);
 			return false;
 		} else {
 			return true;
