@@ -88,6 +88,9 @@ todo 由 221 降至 217。字段语义未确认的 code 不凭技能名猜测，
 疾病随目标走出云继续，但伤害归属、不可驱散与灾祸守卫召唤仍属近似边界。
 至此本族 66 个 todo code 全部有定义，audit 的 todo 由 221 降至 149（其余属其他机制族）。
 
+本族 change `2026-12-25-port-passive-aura-orb-family` 已归档，主规格 `passive-aura-orb-family`
+  固化了语义表驱动的字段口径、分批审计与敌对 dot 光环契约；后续按 D5 族顺序进入召唤/变形/物品族。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。
