@@ -1,0 +1,589 @@
+{
+  "abilityList": [
+    {
+      "ids": [
+        {
+          "id": "Arel"
+        }
+      ],
+      "type": "TEMPLATE",
+      "templateFields": {
+        "templateType": "PASSIVE_STATS",
+        "statBuffsFromDataFields": [
+          {
+            "type": "HPGEN",
+            "dataField": "A"
+          }
+        ]
+      }
+    },
+    {
+      "ids": [
+        {
+          "id": "Acor"
+        },
+        {
+          "id": "Aliq"
+        }
+      ],
+      "type": "PASSIVE",
+      "onAddAbility": [
+        {
+          "type": "createAttackPostDamageListener",
+          "actions": [
+            {
+              "type": "createTimedTickingBuff",
+              "buffId": {
+                "type": "getFirstBuffId"
+              },
+              "duration": {
+                "type": "getAbilityDuration",
+                "target": {
+                  "type": "getAttackedUnit"
+                }
+              },
+              "onTickActions": [
+                {
+                  "type": "periodicExecute",
+                  "delaySeconds": {
+                    "type": "rawFloat",
+                    "value": "1"
+                  },
+                  "unique": {
+                    "type": "rawString",
+                    "value": "passiveDot"
+                  },
+                  "periodicActions": [
+                    {
+                      "type": "damageTarget",
+                      "source": {
+                        "type": "getBuffCastingUnit"
+                      },
+                      "target": {
+                        "type": "getBuffedUnit"
+                      },
+                      "damageType": {
+                        "type": "getDamageTypeFromString",
+                        "id": {
+                          "type": "rawString",
+                          "value": "MAGIC"
+                        }
+                      },
+                      "damage": {
+                        "type": "getAbilityDataAsFloat",
+                        "dataField": "A"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "addBuff",
+              "target": {
+                "type": "getAttackedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedBuff"
+              }
+            }
+          ]
+        },
+        {
+          "type": "storeValueLocally",
+          "key": {
+            "type": "rawString",
+            "value": "dotListener"
+          },
+          "valueToStore": {
+            "type": "getLastCreatedAttackPostDamageListener"
+          }
+        },
+        {
+          "type": "addAttackPostDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "listener": {
+            "type": "getLastCreatedAttackPostDamageListener"
+          }
+        }
+      ],
+      "onRemoveAbility": [
+        {
+          "type": "removeAttackPostDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "listener": {
+            "type": "getStoredAttackPostDamageListenerByKey",
+            "key": {
+              "type": "rawString",
+              "value": "dotListener"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Awar"
+        }
+      ],
+      "type": "PASSIVE",
+      "onAddAbility": [
+        {
+          "type": "createAttackPreDamageListener",
+          "actions": [
+            {
+              "type": "addBonusDamageDealt",
+              "value": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "B"
+              }
+            }
+          ]
+        },
+        {
+          "type": "addAttackPreDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "priority": {
+            "type": "rawPriority",
+            "priority": "STACKING"
+          },
+          "listener": {
+            "type": "getLastCreatedAttackPreDamageListener"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "ANca"
+        }
+      ],
+      "type": "PASSIVE",
+      "onAddAbility": [
+        {
+          "type": "createAttackPreDamageListener",
+          "actions": [
+            {
+              "type": "addBonusDamageDealt",
+              "value": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              }
+            }
+          ]
+        },
+        {
+          "type": "addAttackPreDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "priority": {
+            "type": "rawPriority",
+            "priority": "STACKING"
+          },
+          "listener": {
+            "type": "getLastCreatedAttackPreDamageListener"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Aroc"
+        }
+      ],
+      "type": "PASSIVE",
+      "onAddAbility": [
+        {
+          "type": "createAttackPreDamageListener",
+          "actions": [
+            {
+              "type": "addBonusDamageDealt",
+              "value": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              }
+            }
+          ]
+        },
+        {
+          "type": "addAttackPreDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "priority": {
+            "type": "rawPriority",
+            "priority": "STACKING"
+          },
+          "listener": {
+            "type": "getLastCreatedAttackPreDamageListener"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Aflk"
+        },
+        {
+          "id": "Afsh"
+        }
+      ],
+      "type": "PASSIVE",
+      "onAddAbility": [
+        {
+          "type": "createAttackPreDamageListener",
+          "actions": [
+            {
+              "type": "addBonusDamageDealt",
+              "value": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "C"
+              }
+            }
+          ]
+        },
+        {
+          "type": "addAttackPreDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "priority": {
+            "type": "rawPriority",
+            "priority": "STACKING"
+          },
+          "listener": {
+            "type": "getLastCreatedAttackPreDamageListener"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Adda"
+        }
+      ],
+      "type": "PASSIVE",
+      "onAddAbility": [
+        {
+          "type": "createAttackPreDamageListener",
+          "actions": [
+            {
+              "type": "addBonusDamageDealt",
+              "value": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "B"
+              }
+            }
+          ]
+        },
+        {
+          "type": "addAttackPreDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "priority": {
+            "type": "rawPriority",
+            "priority": "STACKING"
+          },
+          "listener": {
+            "type": "getLastCreatedAttackPreDamageListener"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Abof"
+        }
+      ],
+      "type": "PASSIVE",
+      "onAddAbility": [
+        {
+          "type": "createAttackPreDamageListener",
+          "actions": [
+            {
+              "type": "addBonusDamageDealt",
+              "value": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              }
+            }
+          ]
+        },
+        {
+          "type": "addAttackPreDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "priority": {
+            "type": "rawPriority",
+            "priority": "STACKING"
+          },
+          "listener": {
+            "type": "getLastCreatedAttackPreDamageListener"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "ANde"
+        }
+      ],
+      "type": "PASSIVE",
+      "onAddAbility": [
+        {
+          "type": "createAttackPreDamageListener",
+          "actions": [
+            {
+              "type": "addBonusDamageDealt",
+              "value": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "B"
+              }
+            }
+          ]
+        },
+        {
+          "type": "addAttackPreDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "priority": {
+            "type": "rawPriority",
+            "priority": "STACKING"
+          },
+          "listener": {
+            "type": "getLastCreatedAttackPreDamageListener"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Afbk"
+        }
+      ],
+      "type": "PASSIVE",
+      "onAddAbility": [
+        {
+          "type": "createAttackPreDamageListener",
+          "actions": [
+            {
+              "type": "addBonusDamageDealt",
+              "value": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "B"
+              }
+            }
+          ]
+        },
+        {
+          "type": "addAttackPreDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "priority": {
+            "type": "rawPriority",
+            "priority": "STACKING"
+          },
+          "listener": {
+            "type": "getLastCreatedAttackPreDamageListener"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AIcb"
+        }
+      ],
+      "type": "PASSIVE",
+      "onAddAbility": [
+        {
+          "type": "createAttackPostDamageListener",
+          "actions": [
+            {
+              "type": "addDefenseBonus",
+              "targetUnit": {
+                "type": "getAttackedUnit"
+              },
+              "defenseValue": {
+                "type": "negativeFloat",
+                "value": {
+                  "type": "getAbilityDataAsFloat",
+                  "dataField": "B"
+                }
+              },
+              "percentage": {
+                "type": "rawBoolean",
+                "value": "false"
+              }
+            }
+          ]
+        },
+        {
+          "type": "addAttackPostDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "listener": {
+            "type": "getLastCreatedAttackPostDamageListener"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AIlp"
+        }
+      ],
+      "type": "PASSIVE",
+      "onAddAbility": [
+        {
+          "type": "createAttackPostDamageListener",
+          "actions": [
+            {
+              "type": "damageTarget",
+              "source": {
+                "type": "getAttackingUnit"
+              },
+              "target": {
+                "type": "getAttackedUnit"
+              },
+              "damageType": {
+                "type": "getDamageTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "MAGIC"
+                }
+              },
+              "damage": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "C"
+              }
+            }
+          ]
+        },
+        {
+          "type": "addAttackPostDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "listener": {
+            "type": "getLastCreatedAttackPostDamageListener"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AIaa"
+        },
+        {
+          "id": "AIsi"
+        },
+        {
+          "id": "Aamk"
+        },
+        {
+          "id": "Achl"
+        },
+        {
+          "id": "Aexh"
+        },
+        {
+          "id": "Afio"
+        },
+        {
+          "id": "Afir"
+        },
+        {
+          "id": "Afrz"
+        },
+        {
+          "id": "Agyb"
+        },
+        {
+          "id": "Aimp"
+        },
+        {
+          "id": "Alit"
+        },
+        {
+          "id": "Amgl"
+        },
+        {
+          "id": "Amin"
+        },
+        {
+          "id": "Amtc"
+        },
+        {
+          "id": "Aphx"
+        },
+        {
+          "id": "Apts"
+        },
+        {
+          "id": "Arng"
+        },
+        {
+          "id": "Asal"
+        },
+        {
+          "id": "Asla"
+        },
+        {
+          "id": "Asod"
+        },
+        {
+          "id": "Asou"
+        },
+        {
+          "id": "Aspa"
+        },
+        {
+          "id": "Aspd"
+        },
+        {
+          "id": "Assk"
+        },
+        {
+          "id": "Assp"
+        },
+        {
+          "id": "Asth"
+        },
+        {
+          "id": "Atsp"
+        },
+        {
+          "id": "Attu"
+        },
+        {
+          "id": "Awan"
+        }
+      ],
+      "type": "PASSIVE"
+    }
+  ]
+}

@@ -74,6 +74,13 @@ todo 由 221 降至 217。字段语义未确认的 code 不凭技能名猜测，
 冰霜的 gameplay constant 减速幅度、燃灰的堆叠与死亡爆炸、`AIcb` 减甲 / `Afbk` 燃烧魔法 / `AIlp` Purge 所需的目标判据
 仍属近似边界，不冒充完整行为。
 
+第十批按同一字段语义表把 openwar3 `target: passive` 中剩余的 43 个 code 与 `AIcb` / `Afbk` / `AIlp`
+分组接进 `dataDrivenPassives.json`：`Arel` 用 `PASSIVE_STATS` 的 `HPGEN`，`Acor` / `Aliq` 用每秒伤害驱动
+的 ticking buff，八组攻击附带数值由 `War2` / `nca1` / `Efk1` / `flk3` / `Dda2` / `Hfs1` / `Nde2` / `fbk2`
+列取值，`AIcb` 的 `Iarp` 装甲惩罚与 `AIlp` 的 `Prg3` 召唤单位伤害接数值部分；
+其余 29 个属于召唤 / 变形 / 物品 / 建筑 / AI 机制的 code 只做无动作 `PASSIVE` 占位注册，
+留 D5 下一族，不冒充行为实现。几率列、范围列、英雄/召唤物判据与限时移除均属近似边界。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。

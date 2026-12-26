@@ -60,6 +60,12 @@
   数值全部由 `getAbilityDataAsFloat A` / `getAbilityDuration` / `getFirstBuffId` 驱动；
   新增 `UnitAttackModifierConfigurationTest` 断言四个子族的 id 集合、解析类型与数据字段来源。
 
+- [x] 2.12 第十批（43 个被动按语义表分组接线）：新建 `dataDrivenPassives.json`，按 D9 把
+  43 个被动与 `AIcb` / `Afbk` / `AIlp` 分成属性回复、攻击附带 dot、攻击附带数值部分、
+  减甲/召唤物伤害数值部分与占位注册五类；数值由 `getAbilityDataAsFloat` / `getAbilityDuration` 驱动，
+  占位条目无动作并留下一族边界。新增 `DataDrivenPassivesConfigurationTest` 断言条目数、
+  43 个不重复 id、模板类型、字段来源与占位条目为空动作；`ANpi` / `Apig` / `Atdg` 留 `AURA` 模板批次。
+
 ## 3. 集成验收
 
 - [x] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、`python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。
@@ -279,6 +285,6 @@
 
 ## Workflow follow-up
 
-- 本族后续批次：剩余 3 个 orb（`AIcb` / `Afbk` / `AIlp`）按语义表补基建 → 43 个被动 → `Aapl` 敌对 dot 光环；
+- 本族后续批次：`Aapl` 敌对 dot 光环（含 `ANpi` / `Apig` / `Atdg` 同机制）→ 归档；
   每批沿用同一验收链。
 - 本族完成后归档 change 并同步知识库文档，然后进入 D5 下一族（召唤/变形/物品）。

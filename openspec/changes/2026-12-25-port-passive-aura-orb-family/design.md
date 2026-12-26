@@ -140,6 +140,32 @@ alias 继承基 code 的 Profile 字段。因此 `CAbilityTypeDefinitionColdArro
 冰霜只挂 buff 不减速；燃灰只接 DataA 数值；orb 优先级阶梯仍由 `CUnitAttackReplacementState`
 的 `AUTOCAST` 挂载路径承接，配置里的监听器是 STACKING 附加数值链，不与自动施法箭重复结算。
 
+### D9 43 个被动与剩余 orb 的语义分组
+
+第十批沿用 D8 的语义表口径，把 openwar3 `target: passive` 中剩余的 43 个 todo code 与
+D8 未接的 `AIcb` / `Afbk` / `AIlp` 按 `AbilityMetaData.csv` 的语义列分组，
+新建 `dataDrivenPassives.json`（13 个条目、43 个去重 id）：
+
+- 属性回复：`Arel`（`Ihpr` 每秒生命值回复 A）用 `PASSIVE_STATS` 的 `HPGEN` 模板。
+- 攻击附带 dot：`Acor`（`Cor1` 每秒伤害）、`Aliq`（`liq1` 额外每秒伤害）用
+  `createAttackPostDamageListener` + `createTimedTickingBuff` + `periodicExecute`，时长取 `getAbilityDuration`。
+- 攻击附带数值部分：`Awar`(`War2` 施加伤害 B)、`ANca`(`nca1` 分布式伤害因素 A)、
+  `Aroc`(`Efk1` 每个目标的伤害 A)、`Aflk`/`Afsh`(`flk3` 全体伤害数量 C)、
+  `Adda`(`Dda2` 全体伤害数量 B)、`Abof`(`Hfs1` 施加全体伤害 A)、
+  `ANde`(`Nde2` 攻击乘数(建筑物) B)、`Afbk`(`fbk2` 伤害值-单位(%) B)
+  接 `addBonusDamageDealt` 的 STACKING 链；几率列（`War1`）、范围列（`War3`/`War4`）、
+  最大目标数（`Efk3`）、溅射环（`flk1..5`）与英雄/召唤物判据留边界，不冒充完整 AoE 行为。
+- 剩余 orb：`AIcb` 用 `Iarp`（装甲惩罚 B）接 `addDefenseBonus` 负值；
+  `AIlp` 用 `Prg3`（召唤单位伤害 C）接 `damageTarget` 数值部分；两者的限时移除与召唤物判据留边界。
+- 占位注册：其余 29 个 code 的语义属于召唤 / 变形 / 物品 / 建筑 / AI 类
+  （`Asod`/`Aspd`/`Assp` 死亡召唤、`Aphx` 变形、`Apts` 守卫、`Aexh` 尸体、`Awan` 游荡等），
+  仅提供无动作的 `PASSIVE` 定义让 `createAbility()` 不再回退 `CAbilityGenericDoNothing`，
+  不声称其行为已实现，留给 D5 的下一族。
+- `ANpi` / `Apig` / `Atdg` 与 `Aapl` 同属敌对 dot 光环，需 `AURA` 模板的 `Area` 范围修复，留第十一批。
+
+`DataDrivenPassivesConfigurationTest` 断言 13 个条目、43 个不重复 id、模板类型与字段来源；
+占位条目显式断言 `onAddAbility` 为空，避免把注册误读成行为实现。
+
 ## Risks / Trade-offs
 
 - [JSON 配置语法错误在运行时才暴露] → 用 `AbilityBuilderParserUtil` 的解析器契约单测覆盖新增文件，并在 native 冒烟里观察启动日志。
