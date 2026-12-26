@@ -1,0 +1,187 @@
+{
+  "abilityList": [
+    {
+      "ids": [
+        {
+          "id": "AOhw"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+          "location": {
+            "type": "getTargetedLocation"
+          },
+          "range": {
+            "type": "getAbilityArea"
+          },
+          "condition": {
+            "type": "isUnitValidTarget",
+            "target": {
+              "type": "getMatchingUnit"
+            }
+          },
+          "iterationActions": [
+            {
+              "type": "heal",
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "amount": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Advc"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onBeginCasting": [
+        {
+          "type": "storeValueLocally",
+          "key": {
+            "type": "rawString",
+            "value": "targetLoc"
+          },
+          "valueToStore": {
+            "type": "getTargetedLocation"
+          }
+        }
+      ],
+      "onEndCasting": [
+        {
+          "type": "createTimedTickingBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          },
+          "onTickActions": [
+            {
+              "type": "periodicExecute",
+              "delaySeconds": {
+                "type": "rawFloat",
+                "value": "1"
+              },
+              "unique": {
+                "type": "rawString",
+                "value": "devourWave"
+              },
+              "periodicActions": [
+                {
+                  "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+                  "location": {
+                    "type": "getStoredLocationByKey",
+                    "key": {
+                      "type": "rawString",
+                      "value": "targetLoc"
+                    }
+                  },
+                  "range": {
+                    "type": "getAbilityArea"
+                  },
+                  "condition": {
+                    "type": "isUnitValidTarget",
+                    "target": {
+                      "type": "getMatchingUnit"
+                    }
+                  },
+                  "iterationActions": [
+                    {
+                      "type": "damageTarget",
+                      "source": {
+                        "type": "getBuffCastingUnit"
+                      },
+                      "target": {
+                        "type": "getEnumUnit"
+                      },
+                      "damageType": {
+                        "type": "getDamageTypeFromString",
+                        "id": {
+                          "type": "rawString",
+                          "value": "MAGIC"
+                        }
+                      },
+                      "damage": {
+                        "type": "getAbilityDataAsFloat",
+                        "dataField": "B"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "ANdp"
+        },
+        {
+          "id": "ANht"
+        },
+        {
+          "id": "AUds"
+        },
+        {
+          "id": "Ablp"
+        },
+        {
+          "id": "Absk"
+        },
+        {
+          "id": "Adch"
+        },
+        {
+          "id": "Adis"
+        },
+        {
+          "id": "Afla"
+        },
+        {
+          "id": "Amec"
+        },
+        {
+          "id": "Amel"
+        },
+        {
+          "id": "Andt"
+        },
+        {
+          "id": "Aspl"
+        },
+        {
+          "id": "Asps"
+        },
+        {
+          "id": "Atau"
+        },
+        {
+          "id": "Atwa"
+        }
+      ],
+      "type": "PASSIVE"
+    }
+  ]
+}

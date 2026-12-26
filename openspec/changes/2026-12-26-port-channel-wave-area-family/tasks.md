@@ -88,6 +88,25 @@
   日志 `/tmp/native-smoke-channel-p2/play.log`、截图 `/tmp/native-smoke-channel-p2/play.png`。
   沿用既有 native cwd 边界：新增 JSON 配置在 native 冒烟中不加载，冒烟只验证启动与地图加载。
 
+## 7. 第三批：剩余区域/波次收尾
+
+- [x] 7.1 按 `Ocl1` / `Ocl2` / `Ocl3` / `Dev2` / `Dev3` 语义新建
+  `core/assets/abilityBehaviors/remainingAreaAbilities.json`，为 `AOhw` / `Advc` 接数据驱动配置，
+  为 15 个未确认形状的 code 做无动作 `PASSIVE` 占位注册（design D8）。
+- [x] 7.2 新增 `RemainingAreaAbilitiesConfigurationTest`，断言新文件可解析、id 集合与类型正确、
+  占位条目无动作、范围与数值来自数据字段而非字面量。
+- [x] 7.3 跑 `warsmash.py audit-abilities --asset-codes` 记录 todo 76 → 59，并同步
+  `docs/explanation/ability-registration.md` 的族进度。
+- [ ] 7.4 本机跑 `check_java_format.py --base origin/main`、`check_all.py`，做本地提交并报告 hash（明确**未推送**）。
+- [ ] 7.5 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 定向单测 / 真红真绿 /
+  `test --lite` / `./gradlew build` / `verify --skip-build`，报告 16 项门禁、openspec 与覆盖率实测输出。
+- [ ] 7.6 执行 native 冒烟：纯配置变化沿用现有 native binary，用
+  `play --mode native --loadfile` + 临时 ini 断言地图加载标记，记录日志与截图实测结果。
+
+## 8. 第三批验收记录（VM 实测）
+
+（待实测后补记。）
+
 ## Workflow follow-up
 
 - 本族后续批次：引导子族 → 精度对齐批次；每批沿用同一验收链。

@@ -116,6 +116,38 @@ condition=isUnitValidTarget(getMatchingUnit))` + `iterationActions` 能精确表
 `ANrc` 的 `Nrc1` 技能 id 列表与 `Nrc2` 数量、`Aclf` 的云雾攻速/失误调整、`ANsu` 的潜没变形、
 `Aams` 的护盾吸收与 `Auhf` 的攻速奖励均未复刻；引导中断时的闪电束/特效清理同样留精度批次。
 
+### D8 第三批收尾：数据驱动与占位注册的分界
+
+按 D1 口径核对最后 17 个 code。能纯配置接线且语义已确认的 2 个：
+
+| code | 元数据行 / 语义 | 接线形状 |
+|---|---|---|
+| `AOhw` | `Ocl1` 每个目标的伤害(A)、`Ocl2` 目标攻击数量(B)、`Ocl3` 每个目标伤害减少(C)、`Area1=500` | `NORMAL_POINTTARGET` + `iterate(getAbilityArea)` + `heal(getAbilityDataAsFloat A)` |
+| `Advc` | `Dev2` 每秒伤害(B)、`Dev3` 最大野生生物等级(C)、`Area1=250` | `createTimedTickingBuff(getAbilityDuration)` + `periodicExecute` + `iterate(getAbilityArea)` + `damageTarget(B)` |
+
+其余 15 个虽有语义行但缺可用的 abilitybuilder 形状，按第十批与物品族既有口径做**无动作
+`PASSIVE` 占位注册**，不读取任何 Data 列、不冒充行为实现：
+
+| code 组 | 已确认语义行 | 缺失的形状 |
+|---|---|---|
+| `ANdp` | `Ndp1` 产出单位(A 为逗号分隔列表)、`Ndp2`/`Ndp3` 最小/最大单位数 | 列表拆分与随机产出 |
+| `ANht` | `Roa1`～`Roa7` 攻防与恢复调整 | 敌对光环的属性结算 |
+| `AUds` | `Uds1` 最大单位、`Uds2` 魔法施放延迟、`Hmt3` 使用传送群 | 友军单位传送链 |
+| `Ablp` | `Bli1` 扩张数量、`Bli2` 建造荒芜之地 | 地形/荒芜之地写入 |
+| `Absk` | `bsk1`～`bsk3` 攻速/移速/受伤加成 | 自身狂暴状态机 |
+| `Adch` / `Adis` | `Adm1` 魔法损失、`Adm2` 召唤单位伤害 | 驱散与召唤物判据 |
+| `Afla` | `Fla1` 侦察类型、`Fla2` 效果延迟、`Fla3` 闪耀计算 | 视野修改器与延迟特效 |
+| `Amec` | `mec1` 创建单位数量 | 无 `UnitID1` 的机械小动物 |
+| `Andt` | `Ndt1`/`Ndt2` 金木消耗、`Ndt3` 侦察类型 | 收费与侦察链 |
+| `Aspl` | `spl1` 分布式伤害因素、`spl2` 最大目标数 | 灵魂链伤害分摊 |
+| `Atau` | `Tau1`～`Tau3` 挑衅判据 | 嘲讽 AI 行为 |
+| `Amel` / `Asps` / `Atwa` | 无 `useSpecific` 语义行 | 形状完全未确认 |
+
+**已知边界（不冒充完整实现）**：`AOhw` 的 `Ocl2` 跳跃次数与 `Ocl3` 伤害衰减未复刻（改为范围内
+一次性恢复，且语义名「每个目标的伤害」按治疗波取 `heal`）；`Advc` 的 `Dev3` 野怪等级上限、
+装载/运输状态与波次美术未复刻；15 个占位 code 只保证 `code` 有定义、命令卡不再是空壳，
+不声称其行为已实现。全部留 D5 的「建筑/单位能力」与「精度对齐收尾」族。
+
 ## Risks / Trade-offs
 
 - [JSON 配置语法错误在运行时才暴露] → 用 `AbilityBuilderParserUtil` 的解析器契约单测覆盖新增文件，并在 native 冒烟里观察启动日志。

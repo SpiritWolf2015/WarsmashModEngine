@@ -142,6 +142,13 @@ todo 由 104 降至 92，本族 55 个 code 至此全部有定义；重复命中
 `createTimedTickingBuff` + `periodicExecute`。todo 由 85 降至 76；占据单位、护盾吸收与
 每点魔法值伤害的精确结算仍属近似边界。
 
+第三批按 `Ocl1` / `Ocl2` / `Ocl3` / `Dev2` / `Dev3` 语义新建 `remainingAreaAbilities.json`：
+`AOhw` 用 `getAbilityArea` + `heal(getAbilityDataAsFloat A)` 接范围恢复，`Advc` 用
+`createTimedTickingBuff` + `periodicExecute` + `damageTarget(B)` 接周期范围伤害；
+另有 15 个虽有语义行但缺可用 abilitybuilder 形状的 code 沿用既有口径做**无动作 `PASSIVE` 占位注册**，
+不读 Data 列、不冒充行为实现（逐条边界见 design D8）。todo 由 76 降至 59，
+本族 33 个 code 至此全部有定义；跳跃链、灵魂链分摊与传送/荒芜之地等机制留后续族。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。
