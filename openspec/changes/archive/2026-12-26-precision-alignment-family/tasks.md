@@ -206,6 +206,16 @@
   一条脚本输入 WARN（`CBehaviorMove - init path` 未观察到）；
   日志 `/tmp/native-smoke-precision-p5/play.log`、截图 `/tmp/native-smoke-precision-p5/play.png`。
 
+### 归档后 VM 复核
+
+- 归档后按口径全量同步到 VM（基线 `0ee1627`，删除 5 个孤立文件、归一化 5393/5404）；
+  同步时主动用 `find <旧 change 目录> -depth -type d -empty -delete` 清理残留空目录树，
+  复核 `LEFT=none`。VM 上 `python3 tools/check_all.py` 16 checks / 0 issues、
+  `openspec validate --all --strict` 93 passed / 0 failed、
+  `verify --skip-build` 覆盖率 25.65% `OK: coverage gate passed`；
+  `audit-abilities` 复核 `todo=0`、无动作占位 0，工作区干净。本机归档提交后
+  `16 checks / 0 issues`、93 passed。
+
 ## Workflow follow-up
 
 - 后续精度批次按 design D1/D3 的台账与模板可用性推进剩余 109 个占位。
