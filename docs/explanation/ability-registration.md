@@ -224,6 +224,13 @@ native 冒烟」「未确认语义不凭技能名猜测」五条契约；族内 
 骨架仅复刻按 `Dur1` 挂限时 buff，各机制精度边界逐条记在已归档各族 design 与本族 design，
 不声称行为已与原版对齐。
 
+本族 change `2026-12-26-precision-alignment-family` 已归档，主规格
+`precision-alignment-family` 固化了「原子移除占位 id 且不重复注册」「对齐配置读确认字段」
+「每批 audit todo 保持 0 且占位数下降」「沿用 VM 全量同步 + 真红真绿 + 整链 + native 冒烟」
+「未确认语义不凭技能名猜测」五条契约。D5 全部七族至此完成：
+audit 的 todo 由 221 降至 0，无动作占位由 115 降至 0；各机制精度边界逐条记在
+已归档各族 design 与本族 design，属长期精度工作，不声称行为与原版对齐。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。
