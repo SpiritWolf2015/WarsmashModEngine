@@ -121,6 +121,11 @@ todo 由 140 降至 104；限时消耗品被接成常驻数值 buff、引诱延�
 todo 由 104 降至 92，本族 55 个 code 至此全部有定义；重复命中最近尸体、占据单位与各类
 伤害/碰撞/装载细节仍属近似边界。
 
+本族 change `2026-12-26-port-summon-transform-item-family` 已归档，主规格
+`summon-transform-item-family` 固化了「按确认的 `UnitID` / `data` 字段接线」「每批 audit todo 下降」
+「沿用 VM 全量同步 + 真红真绿 + 整链 + native 冒烟」「未确认语义不凭技能名猜测」四条契约；
+族内 todo 由 149 降至 92（其余属其他机制族）。后续按 D5 族顺序进入「引导 / 波次 / 区域」族。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。
