@@ -118,6 +118,28 @@ alias 继承基 code 的 Profile 字段。因此 `CAbilityTypeDefinitionColdArro
 未复刻；召唤特效、尸体类型与目标类型 `targs1` 的完整校验也未复刻，中文 Javadoc 已写明近似边界。
 `ANba`（英雄黑暗之箭）仍走 `CAbilityColdArrows` 的自动施法箭数值链，其击杀召唤标记尚未合并到同一标记模型。
 
+### D8 单位攻击附带子族的语义表与逐子族接线
+
+第九批用 1.27a `Units\AbilityMetaData.csv` 的 `useSpecific` / `data` / `displayName` 三列与
+`UI\WorldEditStrings.txt`（UTF-8）的本地化名，交叉 `Units\AbilityData.csv` 的 `DataA1` / `Dur1` / `BuffID1`，
+为 14 个剩余 orb code 建出字段语义表，按语义选模板而不是按技能名猜 Data 列：
+
+| 子族 | code | 元数据行 / Data 列语义 | 本批接线 |
+|---|---|---|---|
+| 毒攻击附带 | `Apoi` `Apo2` `Aven` `Aspo` | `Poi1`/`Spo1` = 每秒伤害(A)，`Poi2`/`Spo2`/`Poi3`/`Spo3` = 攻速/移速因素(B/C)，`Dur1`/`HeroDur1` = 持续，`BuffID1` = 毒 buff | `PASSIVE` + `createAttackPostDamageListener` + `createTimedTickingBuff`，`periodicExecute` 每 1 秒由 `getAbilityDataAsFloat A` 结算 `SLOW_POISON` 伤害，时长取 `getAbilityDuration`（英雄走 HeroDur1），buff id 取 `getFirstBuffId` |
+| 伤害奖励法球 | `AIpb` `AIsb` `Afak` | `Idam` / `fak1` = 伤害奖励(A) | `PASSIVE` + `addBonusDamageDealt(getAbilityDataAsFloat A)`，`STACKING` 优先级 |
+| 燃灰数值 | `ANia` `ANic` | `Nic1` = 奖励攻击伤害乘数(A) | 同上接数值部分；`Nic2`..`Nic6` 的堆叠层数、死亡爆炸与范围留边界 |
+| 冰霜攻击 | `Afra` `Afrb` | 无 Data 列，只有 `BuffID1=Bfro` 与 `Dur1`/`HeroDur1` | 攻击后按 `getAbilityDuration` 挂 `createTimedBuff`；减速幅度来自 `MiscGame.txt` 的 gameplay constant 而非技能字段，未复刻 |
+
+`openwar3` 的 `runOrbPart` / `applyPoison` 印证了毒族的 A 列语义与「两组家族 B/C 顺序相反」；
+`AIcb`(减甲 `Iarp`=B)、`Afbk`(魔法消耗 `fbk1`=A、伤害率 `fbk2`=B)、`AIlp`(Purge `Prg*`)、
+以及 `AIsb` 的 `Iob2..4` 几率 / `UnitID1` 效果技能与 `Afak` 的 `fak2..5` 溅射环，
+都需要目标类型判据或新基建，本批不冒充完整行为，按语义表留后续批次。
+
+**已知边界**：毒 dot 未复刻「非致命」、不可驱散与 `stackFlags` 的按攻击者叠加；
+冰霜只挂 buff 不减速；燃灰只接 DataA 数值；orb 优先级阶梯仍由 `CUnitAttackReplacementState`
+的 `AUTOCAST` 挂载路径承接，配置里的监听器是 STACKING 附加数值链，不与自动施法箭重复结算。
+
 ## Risks / Trade-offs
 
 - [JSON 配置语法错误在运行时才暴露] → 用 `AbilityBuilderParserUtil` 的解析器契约单测覆盖新增文件，并在 native 冒烟里观察启动日志。

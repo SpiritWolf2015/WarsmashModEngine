@@ -53,6 +53,13 @@
   `registerOrbEffectCodes()`。新增 `BlackArrowSummonContractTest` 断言资产字段通路、附带伤害与标记值对象，
   并在 `CAbilityDataHeroSkillRegistrationTest` 增 `ANbs` 注册断言。
 
+- [x] 2.11 第九批（单位攻击附带按语义表逐子族接线）：用 1.27a `AbilityMetaData.csv` 的
+  `useSpecific` / `data` / `displayName` 与 `WorldEditStrings.txt` 建字段语义表（D8），新建
+  `unitAttackModifiers.json` 按四个子族接上 `Apoi` / `Apo2` / `Aven` / `Aspo`（毒 dot）、
+  `AIpb` / `AIsb` / `Afak`（伤害奖励）、`ANia` / `ANic`（燃灰数值）、`Afra` / `Afrb`（冰霜 buff），
+  数值全部由 `getAbilityDataAsFloat A` / `getAbilityDuration` / `getFirstBuffId` 驱动；
+  新增 `UnitAttackModifierConfigurationTest` 断言四个子族的 id 集合、解析类型与数据字段来源。
+
 ## 3. 集成验收
 
 - [x] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、`python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。
@@ -272,6 +279,6 @@
 
 ## Workflow follow-up
 
-- 本族后续批次：单位攻击附带按 `WorldEditStrings.txt` 语义表逐子族接线 → 43 个被动 → `Aapl` 敌对 dot 光环；
+- 本族后续批次：剩余 3 个 orb（`AIcb` / `Afbk` / `AIlp`）按语义表补基建 → 43 个被动 → `Aapl` 敌对 dot 光环；
   每批沿用同一验收链。
 - 本族完成后归档 change 并同步知识库文档，然后进入 D5 下一族（召唤/变形/物品）。

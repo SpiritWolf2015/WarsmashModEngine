@@ -1,0 +1,270 @@
+{
+  "abilityList": [
+    {
+      "ids": [
+        {
+          "id": "Apoi"
+        },
+        {
+          "id": "Apo2"
+        },
+        {
+          "id": "Aven"
+        },
+        {
+          "id": "Aspo"
+        }
+      ],
+      "type": "PASSIVE",
+      "onAddAbility": [
+        {
+          "type": "createAttackPostDamageListener",
+          "actions": [
+            {
+              "type": "createTimedTickingBuff",
+              "buffId": {
+                "type": "getFirstBuffId"
+              },
+              "duration": {
+                "type": "getAbilityDuration",
+                "target": {
+                  "type": "getAttackedUnit"
+                }
+              },
+              "onTickActions": [
+                {
+                  "type": "periodicExecute",
+                  "delaySeconds": {
+                    "type": "rawFloat",
+                    "value": "1"
+                  },
+                  "unique": {
+                    "type": "rawString",
+                    "value": "poison"
+                  },
+                  "periodicActions": [
+                    {
+                      "type": "damageTarget",
+                      "source": {
+                        "type": "getBuffCastingUnit"
+                      },
+                      "target": {
+                        "type": "getBuffedUnit"
+                      },
+                      "damageType": {
+                        "type": "getDamageTypeFromString",
+                        "id": {
+                          "type": "rawString",
+                          "value": "SLOW_POISON"
+                        }
+                      },
+                      "damage": {
+                        "type": "getAbilityDataAsFloat",
+                        "dataField": "A"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "addBuff",
+              "target": {
+                "type": "getAttackedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedBuff"
+              }
+            }
+          ]
+        },
+        {
+          "type": "storeValueLocally",
+          "key": {
+            "type": "rawString",
+            "value": "poisonListener"
+          },
+          "valueToStore": {
+            "type": "getLastCreatedAttackPostDamageListener"
+          }
+        },
+        {
+          "type": "addAttackPostDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "listener": {
+            "type": "getLastCreatedAttackPostDamageListener"
+          }
+        }
+      ],
+      "onRemoveAbility": [
+        {
+          "type": "removeAttackPostDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "listener": {
+            "type": "getStoredAttackPostDamageListenerByKey",
+            "key": {
+              "type": "rawString",
+              "value": "poisonListener"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AIpb"
+        },
+        {
+          "id": "AIsb"
+        },
+        {
+          "id": "Afak"
+        }
+      ],
+      "type": "PASSIVE",
+      "onAddAbility": [
+        {
+          "type": "createAttackPreDamageListener",
+          "actions": [
+            {
+              "type": "addBonusDamageDealt",
+              "value": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              }
+            }
+          ]
+        },
+        {
+          "type": "addAttackPreDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "priority": {
+            "type": "rawPriority",
+            "priority": "STACKING"
+          },
+          "listener": {
+            "type": "getLastCreatedAttackPreDamageListener"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "ANia"
+        },
+        {
+          "id": "ANic"
+        }
+      ],
+      "type": "PASSIVE",
+      "onAddAbility": [
+        {
+          "type": "createAttackPreDamageListener",
+          "actions": [
+            {
+              "type": "addBonusDamageDealt",
+              "value": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              }
+            }
+          ]
+        },
+        {
+          "type": "addAttackPreDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "priority": {
+            "type": "rawPriority",
+            "priority": "STACKING"
+          },
+          "listener": {
+            "type": "getLastCreatedAttackPreDamageListener"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Afra"
+        },
+        {
+          "id": "Afrb"
+        }
+      ],
+      "type": "PASSIVE",
+      "onAddAbility": [
+        {
+          "type": "createAttackPostDamageListener",
+          "actions": [
+            {
+              "type": "createTimedBuff",
+              "buffId": {
+                "type": "getFirstBuffId"
+              },
+              "duration": {
+                "type": "getAbilityDuration",
+                "target": {
+                  "type": "getAttackedUnit"
+                }
+              }
+            },
+            {
+              "type": "addBuff",
+              "target": {
+                "type": "getAttackedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedBuff"
+              }
+            }
+          ]
+        },
+        {
+          "type": "storeValueLocally",
+          "key": {
+            "type": "rawString",
+            "value": "frostListener"
+          },
+          "valueToStore": {
+            "type": "getLastCreatedAttackPostDamageListener"
+          }
+        },
+        {
+          "type": "addAttackPostDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "listener": {
+            "type": "getLastCreatedAttackPostDamageListener"
+          }
+        }
+      ],
+      "onRemoveAbility": [
+        {
+          "type": "removeAttackPostDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "listener": {
+            "type": "getStoredAttackPostDamageListenerByKey",
+            "key": {
+              "type": "rawString",
+              "value": "frostListener"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

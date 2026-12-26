@@ -64,6 +64,16 @@ C 级的核心批次只给 `CSimulation` 加 `CHarmfulAreas` 字段与 `getHarmf
 新增 `orbDamageBonuses.json`，为 `AIfb` / `AIlb` / `AIob` / `AIzb` 四个物品法球接上由 SLK 数值驱动的 `PASSIVE` 行为，
 todo 由 221 降至 217。字段语义未确认的 code 不凭技能名猜测，留本族后续批次。第二批又按 `Hca1`/`Hfa1`/`Nba1`/`Poa1` 的 `data=1` 语义把 `AHfa` / `AEpa` / `ANba` / `ANbs` 接入同一模板（todo 217 → 213）；自动施法开关、法力消耗与投射物替换需改 `CAbilityColdArrows` 生产 Java，单列后续批次。第三批（D4）已把自动施法箭的仿真接线补上：`CAutocastArrowDamageListener` 经 `CUnit.addPreDamageListener` 在开关打开且法力足够时附加 DataA 伤害并扣 Cost 法力，等级数值由 `CAbilityTypeColdArrows.setLevel` 传入；order id 泛化已在第四批完成（同一套行为按 flamingarrows / poisonarrows 指令组服务 `AHfa` / `AEpa`）；blackarrow 指令组已由 1.27a `AbilityFunc.txt` 佐证并接线 `ANba`；`ANbs` 经核对属于击杀召唤效果而非伤害箭，已从不精确接线中移除、回归待办；投射物替换的 `CUnitAttackReplacementEffect` 值对象与 `CUnitAttack` 挂载入口已补齐，但 `Missileart` 等字段只在 `AbilityFunc.txt` 且 `CUnit` 侧优先级挂载仍缺，故资产通路单列核心批次；同时用 `WorldEditStrings.txt` 确认了各 Data 列的本地化语义，避免凭技能名猜字段。第七批补上核心接缝：`AbilityFields` 增 `Missileart` / `Missilearc`，`CAbilityTypeDefinitionColdArrows` 由合并后的能力编辑器对象（ `Units\*AbilityFunc.txt` 的 `Profile` 表）装配投射物替换值对象，`CUnitAttackReplacementState` 按枚举声明顺序裁决唯一生效效果，`CUnit` 增加 `addAttackReplacement` / `removeAttackReplacement` 并在攻击集合变化后重挂载；`CAbilityColdArrows` 只在自动施法开关打开时按 `AUTOCAST` 优先级挂载，替换值对象的监听器留空以免与 `CAutocastArrowDamageListener` 重复结算。`CAbilityAbilityBuilderGenericActive` 的 `ATTACKREPLACEMENT` 分支仍缺配置来源、`chargeResources()` 仍未被攻击链读取，留单位攻击附带子族处理。第八批把第五批纠正后回归待办的 `ANbs` 接成击杀召唤：`CAbilityBlackArrowSummon` 从 `DataA1` / `DataB1` / `DataC1` / `UnitID1` / `BuffID1` / `Dur1` 读数值，`CBlackArrowAttackListener` 负责攻击前附加伤害与攻击后标记，`CBuffBlackArrowMark` 在目标死亡时按数量、持续时间与 `UnitID1` 召唤黑暗之奴并归属放箭者；「抗性皮肤」「6 级野怪」等免疫判据与 `ANba` 的标记合并仍属近似边界。
 
+第九批按 1.27a `Units\AbilityMetaData.csv` 的 `useSpecific` / `data` / `displayName` 交叉
+`UI\WorldEditStrings.txt` 与 `Units\AbilityData.csv` 建出字段语义表（design D8），把「单位攻击附带」子族
+逐子族接线：新建 `unitAttackModifiers.json`，为 `Apoi` / `Apo2` / `Aven` / `Aspo` 用
+`createAttackPostDamageListener` + `createTimedTickingBuff` + `periodicExecute` 接上由 `Poi1` / `Spo1`（DataA
+每秒伤害）与 `Dur1` / `HeroDur1` 驱动的毒 dot；为 `AIpb` / `AIsb` / `Afak`（`Idam` / `fak1` 伤害奖励）与
+`ANia` / `ANic`（`Nic1` 奖励攻击伤害乘数）接上 `addBonusDamageDealt(getAbilityDataAsFloat A)`；
+为 `Afra` / `Afrb`（`BuffID1=Bfro`）按 `getAbilityDuration` 挂限时冰霜 buff。毒的「非致命」/不可驱散/按攻击者叠加、
+冰霜的 gameplay constant 减速幅度、燃灰的堆叠与死亡爆炸、`AIcb` 减甲 / `Afbk` 燃烧魔法 / `AIlp` Purge 所需的目标判据
+仍属近似边界，不冒充完整行为。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。
