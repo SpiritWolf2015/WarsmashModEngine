@@ -1,0 +1,107 @@
+# Design
+
+## Context
+
+`warsmash.py audit-abilities --asset-codes /tmp/alias_code.tsv` 给出 149 个 todo code。按
+1.27a `Units\AbilityMetaData.csv` 的 `useSpecific` 语义列与 `UI\WorldEditStrings.txt` 的本地化名分类，
+「召唤 / 变形 / 物品」族占 55 个，本项目已有的对应基建：
+
+| 子族 | 判据 | 本项目等价物 | 现状 |
+|---|---|---|---|
+| 召唤 | 元数据有 `UnitID` 语义列（`hwdu` / `Stau` / `Ntou` / `Osf1` / `Uin4`） | `RaiseDead.json` 的 `NORMAL_AUTOTARGET` + `createUnit` + `createTimedLifeBuff` + `for` | 4 个 id，18 个 todo |
+| 变形 | `Emeu` / `Eme1` / `morphFlags`，或 Hex / Polymorph 类 | `Transformations.json` 的 `NORMAL_NOTARGET` + `alternateUnitId` | 9 个 id，4 个 todo |
+| 物品 | `AI*` 开头的物品能力 code | `itemSimple.json` 与各 `*Actives.json` | 39 个 todo |
+
+`AbilityBuilderParserUtil.loadAbilityBuilderFiles()` 遍历 `new File("abilityBehaviors")` 下所有文件并交给
+`CAbilityDataAbilityBuilderFileListener` 注册 `codeToAbilityTypeDefinition`，因此新增配置无需改 Java 注册代码。
+
+## Goals / Non-Goals
+
+**Goals:**
+
+- 用现有 abilitybuilder 模板按 `AbilityMetaData` 确认的字段语义，为召唤/变形/物品子族接上由 SLK 数值驱动的行为。
+- 建立本族的可观测进度：每批 `audit-abilities` 记录 todo 下降，单测断言配置可解析。
+- 沿用 VM 全量同步 + 真红/真绿 + 整链 + native 冒烟的验收链。
+
+**Non-Goals:**
+
+- 不重造召唤/变形系统，不改 `CSimulation` 核心；不改 `CAbilityData.getAbilityType()` 语义。
+- 不在本 change 一次做完 55 个 code；按子族（守卫/召唤 → 变形 → 物品 → 引导/复活等）分批。
+- 不做近似接线冒充完整行为；字段语义未确认的 code 留到后续批次，不凭技能名猜 Data 列。
+- 不新增 `tools/checks/check_*.py`、不改冻结门禁数量。
+
+## Decisions
+
+### D1 字段语义以 AbilityMetaData + WorldEditStrings 为准
+
+沿用上族的语义表口径：`AbilityMetaData.csv` 的 `useSpecific` 给出字段行适用的 code 列表，
+`data` 给出 Data 列索引（1 = DataA），`displayName` 经 `WorldEditStrings.txt` 得到本地化名，
+`field` 区分 `Data` / `UnitID`；再交叉 `AbilityData.csv` 的 `UnitID1` / `Dur1` / `DataA1` 实际数值。
+例如 `hwdu` = 守卫单位类型、`Stau` = 守卫单位类型、`Ntou` = 召唤单位类型、
+`Osf2` = 召唤单位数量（DataB）、`Uin4` = 召唤单位。接线只使用能确认语义的字段。
+
+### D2 召唤子族复用 RaiseDead 的数据驱动模板
+
+`RaiseDead.json` 已证明 `createTimedLifeBuff(buffId=getFirstBuffId, duration=getAbilityDuration)` +
+`for(times=getAbilityDataAsInteger A)` + `createUnit(id=getAbilityDataAsID C, loc=...)` +
+`addBuff(target=getLastCreatedUnit, buff=getLastCreatedBuff)` 能精确表达「按数量召唤限时单位」。
+守卫/召唤子族改用 `NORMAL_POINTTARGET` + `getTargetedLocation`，单位类型取 `getAbilityUnitId`
+（`UnitID1` 列），数量取 `getAbilityDataAsInteger`，限时生命取 `getAbilityDuration`（自动区分
+`Dur1` / `HeroDur1`），全部数据驱动、无硬编码数值。
+
+### D3 变形子族沿用 Transformations 模板
+
+`Transformations.json` 的 `displayFields.alternateUnitId = getAbilityUnitId` 与
+`NORMAL_NOTARGET` + `onBeginCasting` 已覆盖 9 个变形 code；待变样子族核对
+`Emeu` / `Eme1` / `morphFlags` 语义后再决定是否可纯配置接线，需要新基建的单列批次。
+
+### D4 物品子族按能力形状分批
+
+39 个 `AI*` todo 横跨点目标 / 单位目标 / 无目标 / 被动，机制包括消耗品、卷轴、法球、光环与变身，
+不能用一个模板批量接线；按 `KNOWN_ABILITIES` 的 target 与元数据语义逐子族处理。
+
+### D5 分批与验收
+
+每批：新增/扩展 `abilityBehaviors` 配置 → 单测断言解析与 id 集合 → 本机门禁与提交 → VM 全量同步 →
+`:core:test` 定向单测 + 真红/真绿 + `test --lite` / `build` / `verify --skip-build` →
+必要时重编译 native binary 并跑 `play --mode native --loadfile`（临时 ini 指向 1.27a 资产）→ 记录实测。
+纯配置变化沿用现有 native binary 并在验收记录里说明。
+
+### D6 第一批守卫/召唤子族的语义表与边界
+
+按 D1 口径从 1.27a `AbilityMetaData.csv` / `AbilityData.csv` 得到第一批五个 code 的字段：
+
+| code | 元数据行 / 语义 | `UnitID1` / `Dur1` / 数量 |
+|---|---|---|
+| `Aeye` | `hwdu` 守卫单位类型 | `oeye` / 600s / 无数量列 |
+| `Ahwd` | `hwdu` 守卫单位类型 | `ohwd` / 30s / 无数量列 |
+| `Asta` | `Stau` 守卫单位类型，`Sta1` 激活延迟、`Sta2` 侦察范围、`Sta3` 爆炸范围、`Sta4` 眩晕持续时间 | `otot` / 150s / 无数量列 |
+| `ANto` | `Ntou` 召唤单位类型 | `ntor` / 40s / 无数量列 |
+| `AIsh` | `Osf1` 召唤单位、`Osf2` 召唤单位数量（DataB） | `otbk` / 60s / `DataB1=2` |
+
+前四个共用一个 `NORMAL_POINTTARGET` 条目，`AIsh` 用 `for(times=getAbilityDataAsInteger B)` 表达数量；
+`createUnit` 的位置取 `getTargetedLocation`、单位类型取 `getAbilityUnitId`（逐等级读 `UnitID1`），
+`createTimedLifeBuff` 的时长取 `getAbilityDuration`（英雄自动走 `HeroDur1`）、buff id 取 `getFirstBuffId`。
+
+**已知边界（不冒充完整实现）**：`Asta` 的激活延迟/侦察/爆炸/眩晕、`ANto` 龙卷风的移动与建筑伤害光环、
+`Aeye` 的视野与反隐、`Ahwd` 的治疗光环均未复刻；召唤特效、`targs1` 目标校验与守卫触发 AI 也未复刻。
+`createUnit` 的 `playerIndex` 省略，归属施法者玩家；`explode` 固定为 false。这些留后续精度批次。
+
+## Risks / Trade-offs
+
+- [JSON 配置语法错误在运行时才暴露] → 用 `AbilityBuilderParserUtil` 的解析器契约单测覆盖新增文件，并在 native 冒烟里观察启动日志。
+- [字段语义误读导致数值错误] → 只接 `useSpecific` 已确认的字段行，其余子族逐批核对。
+- [native 重编译耗时] → 仅在 Java 源码变化时重编译；纯 JSON 配置变化沿用现有 binary。
+
+## Migration Plan
+
+无数据或配置迁移。顺序：本族第一批（守卫/召唤）→ 变形 → 物品 → 更复杂的召唤/复活子族 →
+归档本 change 并同步知识库文档，之后进入 D5 的下一族（引导/波次/区域）。
+
+## Architecture Principles Compliance
+
+- **SRP**：配置、解析契约单测、文档各自独立，触及。
+- **OCP**：以新增 `abilityBehaviors` 配置扩展注册，不改 `CAbilityData` 或仿真流程，触及。
+- **LSP** / **DIP** / **ISP**：不改接口契约、依赖方向或接口拆分，未触及。
+- **LoD** / **CARP**：配置只经既有 abilitybuilder 链路生效，以组合复用，触及。
+- 以上原则均不用于放宽 Java 源码门禁、20 Hz 锁步确定性、渲染线程状态所有权或各文件版权头。

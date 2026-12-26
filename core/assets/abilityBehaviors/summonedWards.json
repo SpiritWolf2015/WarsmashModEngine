@@ -1,0 +1,104 @@
+{
+  "abilityList": [
+    {
+      "ids": [
+        {
+          "id": "Aeye"
+        },
+        {
+          "id": "Ahwd"
+        },
+        {
+          "id": "Asta"
+        },
+        {
+          "id": "ANto"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedLifeBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          },
+          "explode": {
+            "type": "rawBoolean",
+            "value": "false"
+          }
+        },
+        {
+          "type": "createUnit",
+          "id": {
+            "type": "getAbilityUnitId"
+          },
+          "loc": {
+            "type": "getTargetedLocation"
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getLastCreatedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AIsh"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedLifeBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          },
+          "explode": {
+            "type": "rawBoolean",
+            "value": "false"
+          }
+        },
+        {
+          "type": "for",
+          "times": {
+            "type": "getAbilityDataAsInteger",
+            "dataField": "B"
+          },
+          "actions": [
+            {
+              "type": "createUnit",
+              "id": {
+                "type": "getAbilityUnitId"
+              },
+              "loc": {
+                "type": "getTargetedLocation"
+              }
+            },
+            {
+              "type": "addBuff",
+              "target": {
+                "type": "getLastCreatedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedBuff"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

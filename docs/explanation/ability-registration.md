@@ -91,6 +91,12 @@ todo 由 221 降至 217。字段语义未确认的 code 不凭技能名猜测，
 本族 change `2026-12-25-port-passive-aura-orb-family` 已归档，主规格 `passive-aura-orb-family`
   固化了语义表驱动的字段口径、分批审计与敌对 dot 光环契约；后续按 D5 族顺序进入召唤/变形/物品族。
 
+按 D5 族顺序进入「召唤 / 变形 / 物品」族：149 个 todo 中该族 55 个（召唤 18 / 变形 4 / 物品 39，含重叠），
+基建 `RaiseDead.json` 的 `createUnit` / `createTimedLifeBuff` 模板、`Transformations.json` 的变形模板与
+`itemSimple.json` 本来就在。第一批按 `AbilityMetaData.csv` 的 `hwdu` / `Stau` / `Ntou` / `Osf1` / `Osf2`
+语义表新建 `summonedWards.json`，为 `Aeye` / `Ahwd` / `Asta` / `ANto` / `AIsh` 接上由 `getAbilityUnitId`、
+`getAbilityDataAsInteger` 与 `getAbilityDuration` 驱动的 `NORMAL_POINTTARGET` 召唤配置，todo 由 149 降至 144；
+陷阱激活/眩晕、龙卷风建筑伤害光环、守卫视野与治疗光环仍属近似边界。
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。
