@@ -253,6 +253,7 @@ public class CAbilityData {
 				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactory_CAbilitySummonHawk()));
 
 		registerAutocastArrowCodes();
+		registerOrbEffectCodes();
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Agld"), new CAbilityTypeDefinitionGoldMine());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Agl2"), new CAbilityTypeDefinitionGoldMineOverlayed());
 		this.codeToAbilityTypeDefinition.put(War3ID.fromString("Abgm"), new CAbilityTypeDefinitionBlightedGoldMine());
@@ -341,6 +342,13 @@ public class CAbilityData {
 				new CAbilityTypeDefinitionColdArrows(OrderIds.blackarrowon, OrderIds.blackarrowoff,
 						OrderIds.blackarrow));
 	}
+
+	/** 单独登记法球效果族，避免 registerCodes() 超过 200 有效行红线；ANbs 为黑暗之球的击杀召唤被动。 */
+	private void registerOrbEffectCodes() {
+		this.codeToAbilityTypeDefinition.put(War3ID.fromString("ANbs"),
+				new CAbilityTypeDefinitionSpellBase(new CAbilityDataFactoryBlackArrowSummon()));
+	}
+
 	public void registerJassType(final War3ID war3id, final CAbilityTypeJassDefinition whichAbilityType) {
 		this.codeToAbilityTypeDefinition.put(war3id, whichAbilityType);
 	}

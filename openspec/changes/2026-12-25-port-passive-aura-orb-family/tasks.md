@@ -46,6 +46,13 @@
   `removeAttackReplacement` 与攻击集合变化后的重挂载。扩展 `AutocastArrowContractTest` 断言资产字段到替换值对象的
   数值通路，新增 `CUnitAttackReplacementStateContractTest` 断言优先级覆盖与回落。
 
+- [x] 2.10 第八批（`ANbs` 击杀召唤）：按 1.27a 字段语义与 openwar3 的 `blackArrow` 标记模型，新增
+  `CAbilityBlackArrowSummon`（`CAbilityPassiveSpellBase` 被动）、`CBlackArrowAttackListener`（攻击前 DataA 伤害 +
+  攻击后标记/召唤）、`CBuffBlackArrowMark`（限时标记，死亡时在尸体位置召唤），以及具名工厂
+  `CAbilityDataFactoryBlackArrowSummon`；`registerCodes()` 已满 199 有效行，故把注册放进新建的
+  `registerOrbEffectCodes()`。新增 `BlackArrowSummonContractTest` 断言资产字段通路、附带伤害与标记值对象，
+  并在 `CAbilityDataHeroSkillRegistrationTest` 增 `ANbs` 注册断言。
+
 ## 3. 集成验收
 
 - [x] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、`python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。
@@ -219,6 +226,6 @@
 
 ## Workflow follow-up
 
-- 本族后续批次：`ANbs` 击杀召唤（`NBA2` / `NBA3` / `Nbau` 字段已确认）→ 单位攻击附带按 `WorldEditStrings.txt`
-  语义表逐子族接线 → 43 个被动 → `Aapl` 敌对 dot 光环；每批沿用同一验收链。
+- 本族后续批次：单位攻击附带按 `WorldEditStrings.txt` 语义表逐子族接线 → 43 个被动 → `Aapl` 敌对 dot 光环；
+  每批沿用同一验收链。
 - 本族完成后归档 change 并同步知识库文档，然后进入 D5 下一族（召唤/变形/物品）。

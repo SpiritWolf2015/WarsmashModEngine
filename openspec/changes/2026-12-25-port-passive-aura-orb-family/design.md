@@ -102,6 +102,22 @@ alias 继承基 code 的 Profile 字段。因此 `CAbilityTypeDefinitionColdArro
 因为 abilitybuilder 配置没有提供替换效果来源；`CUnitAttackReplacementEffect.chargeResources()` 仍未被攻击链读取，
 每箭法力由 `CAutocastArrowDamageListener` 结算。这两处留到单位攻击附带子族按配置语义处理。
 
+### D7 `ANbs` 击杀召唤的字段语义与近似边界
+
+1.27a `AbilityData.slk` / `AbilityMetaData.slk` 的 `Nba1` / `NBA2` / `NBA3` / `Nbau` 对应
+`DataA1`「伤害奖励」、`DataB1`「召唤单位数量」、`DataC1`「召唤单位持续时间(秒)」、`UnitID1`「召唤单位 UnitID」；
+`openwar3` 的 `runOrbPart` / `orbDeathEffects` 也用同一组字段（`dataOf(lvl, 0/1/2)` 与 `lvl.summon`）。
+因此本批用 `CAbilityPassiveSpellBase.populateData` 逐等级读取这四列与 `BuffID1` / `Dur1`，
+不在 Java 里硬编码数值；`ANbs` 从第五批纠正后回归的 todo 中移除。
+
+机制上采用「攻击前监听器加 DataA 伤害 + 攻击后监听器挂限时标记」，标记的 `CBuffTimed` 在 `onDeath` 里
+用 `CSimulation.createUnitSimple` 与 `CBuffTimedLife` 召唤 `UnitID1` 共 `DataB1` 个、持续 `DataC1` 秒，
+归属放箭者；命中即死的那一箭直接走同一条召唤路径。目标排除建筑、英雄、召唤物与魔法免疫单位。
+
+**已知边界**：`openwar3` 的 `blackArrowTakes` 还排除「抗性皮肤」「6 级野怪」，本项目没有对应接口，
+未复刻；召唤特效、尸体类型与目标类型 `targs1` 的完整校验也未复刻，中文 Javadoc 已写明近似边界。
+`ANba`（英雄黑暗之箭）仍走 `CAbilityColdArrows` 的自动施法箭数值链，其击杀召唤标记尚未合并到同一标记模型。
+
 ## Risks / Trade-offs
 
 - [JSON 配置语法错误在运行时才暴露] → 用 `AbilityBuilderParserUtil` 的解析器契约单测覆盖新增文件，并在 native 冒烟里观察启动日志。

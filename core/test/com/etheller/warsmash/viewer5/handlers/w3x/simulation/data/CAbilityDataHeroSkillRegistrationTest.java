@@ -15,6 +15,7 @@ import com.etheller.warsmash.util.StringBundle;
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbility;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbilityGenericDoNothing;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.combat.CAbilityBlackArrowSummon;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.CAbilitySpell;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.archmage.CAbilityBlizzard;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.skills.human.archmage.CAbilityMassTeleport;
@@ -320,8 +321,15 @@ public class CAbilityDataHeroSkillRegistrationTest {
 				instanceof CAbilitySummonWaterElemental);
 	}
 
-	@Test
-	public void unregisteredHeroSkillStaysEmpty() {
+		@Test
+		public void blackArrowSummonRegistrationResolvesToItsClass() {
+				final CAbilityData data = abilityData("ANbs");
+				assertTrue(data.createAbility(War3ID.fromString("ANbs"), HANDLE_ID)
+						instanceof CAbilityBlackArrowSummon);
+		}
+
+		@Test
+		public void unregisteredHeroSkillStaysEmpty() {
 		final CAbilityData data = abilityData("AHwe");
 		assertNull(data.getAbilityType(CUSTOM_ALIAS));
 		assertTrue(data.createAbility(CUSTOM_ALIAS, HANDLE_ID) instanceof CAbilityGenericDoNothing);
