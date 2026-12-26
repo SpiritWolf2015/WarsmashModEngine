@@ -135,6 +135,13 @@ todo 由 104 降至 92，本族 55 个 code 至此全部有定义；重复命中
 `periodicExecute` 驱动的周期波次（目标点经 `storeValueLocally` 传入 tick）；todo 由 92 降至 85。
 `AOhw` 的治疗波跳跃链、波次美术与行进命中判定仍属近似边界，留第二批。
 
+第二批按 `Pos1` / `Rej1` / `Rej2` / `mfl1` / `Nrc1` / `Nrc2` / `Nsi1`～`Nsi4` / `Ams1`～`Ams4` /
+`Uhf1` / `Uhf2` 语义新建 `channelAbilities.json`：`Apos` / `Arpb` 用 `getAbilityCastTime` 驱动引导时长，
+其余 7 个用 `getAbilityDuration`，全部挂 `beginChanneling` / `finishChanneling`；
+`Arpb` 另接由 `getAbilityArea` + `heal(A)` / `addMp(B)` 驱动的范围恢复，`Amfl` 接
+`createTimedTickingBuff` + `periodicExecute`。todo 由 85 降至 76；占据单位、护盾吸收与
+每点魔法值伤害的精确结算仍属近似边界。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。

@@ -1,0 +1,304 @@
+{
+  "abilityList": [
+    {
+      "ids": [
+        {
+          "id": "Apos"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onBeginCasting": [
+        {
+          "type": "beginChanneling"
+        }
+      ],
+      "onEndChannel": [
+        {
+          "type": "finishChanneling"
+        }
+      ],
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityCastTime"
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Arpb"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onBeginCasting": [
+        {
+          "type": "beginChanneling"
+        }
+      ],
+      "onEndChannel": [
+        {
+          "type": "finishChanneling"
+        }
+      ],
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityCastTime"
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        },
+        {
+          "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+          "location": {
+            "type": "getTargetedLocation"
+          },
+          "range": {
+            "type": "getAbilityArea"
+          },
+          "condition": {
+            "type": "isUnitValidTarget",
+            "target": {
+              "type": "getMatchingUnit"
+            }
+          },
+          "iterationActions": [
+            {
+              "type": "heal",
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "amount": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              }
+            },
+            {
+              "type": "addMp",
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "amount": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "B"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Amfl"
+        }
+      ],
+      "type": "NORMAL_NOTARGET",
+      "onBeginCasting": [
+        {
+          "type": "beginChanneling"
+        }
+      ],
+      "onEndChannel": [
+        {
+          "type": "finishChanneling"
+        }
+      ],
+      "onEndCasting": [
+        {
+          "type": "createTimedTickingBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          },
+          "onTickActions": [
+            {
+              "type": "periodicExecute",
+              "delaySeconds": {
+                "type": "getAbilityCastTime"
+              },
+              "unique": {
+                "type": "rawString",
+                "value": "manaFlare"
+              },
+              "periodicActions": [
+                {
+                  "type": "iterateUnitsInRangeOfUnitMatchingCondition",
+                  "originUnit": {
+                    "type": "getBuffedUnit"
+                  },
+                  "range": {
+                    "type": "getAbilityArea"
+                  },
+                  "condition": {
+                    "type": "isUnitValidTarget",
+                    "target": {
+                      "type": "getMatchingUnit"
+                    }
+                  },
+                  "iterationActions": [
+                    {
+                      "type": "damageTarget",
+                      "source": {
+                        "type": "getBuffCastingUnit"
+                      },
+                      "target": {
+                        "type": "getEnumUnit"
+                      },
+                      "damageType": {
+                        "type": "getDamageTypeFromString",
+                        "id": {
+                          "type": "rawString",
+                          "value": "MAGIC"
+                        }
+                      },
+                      "damage": {
+                        "type": "getAbilityDataAsFloat",
+                        "dataField": "A"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "ANrc"
+        },
+        {
+          "id": "Aclf"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onBeginCasting": [
+        {
+          "type": "beginChanneling"
+        },
+        {
+          "type": "storeValueLocally",
+          "key": {
+            "type": "rawString",
+            "value": "targetLoc"
+          },
+          "valueToStore": {
+            "type": "getTargetedLocation"
+          }
+        }
+      ],
+      "onEndChannel": [
+        {
+          "type": "finishChanneling"
+        }
+      ],
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "ANsu"
+        },
+        {
+          "id": "Aams"
+        },
+        {
+          "id": "Apsh"
+        },
+        {
+          "id": "Auhf"
+        }
+      ],
+      "type": "NORMAL_NOTARGET",
+      "onBeginCasting": [
+        {
+          "type": "beginChanneling"
+        }
+      ],
+      "onEndChannel": [
+        {
+          "type": "finishChanneling"
+        }
+      ],
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    }
+  ]
+}

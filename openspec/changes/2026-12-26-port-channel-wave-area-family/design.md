@@ -96,6 +96,26 @@ condition=isUnitValidTarget(getMatchingUnit))` + `iterationActions` 能精确表
 均未复刻；召唤特效、`Area1` 之外的范围列与英雄/召唤物判据同样留精度批次。
 `periodicExecute` 的间隔在语义未确认时用已确认的间隔列，不用字面量猜秒数。
 
+### D7 第二批引导子族的语义表与边界
+
+按 D1/D4 口径核对 9 个引导 code 的字段：
+
+| code 组 | 元数据行 / 语义 | `Cast1` / `Dur1` / `Area1` / 接线形状 |
+|---|---|---|
+| `Apos` | `Pos1` 最大野生生物等级(A)、`Pos3`/`Pos4` 无敌/魔免判据 | 1 / 0 / 空 / `NORMAL_UNITTARGET` + `beginChanneling`/`finishChanneling` + `createTimedBuff(getAbilityCastTime)` |
+| `Arpb` | `Rej1` 生命值取得(A)、`Rej2` 魔法点取得(B)、`Rpb5`/`Rpb6` 单位上限 | 6 / 1 / 700 / `NORMAL_POINTTARGET` + 引导动作 + `iterate` + `heal(A)` + `addMp(B)` |
+| `Amfl` | `mfl1` 单位-每点魔法值伤害(A)、`mfl5` 伤害魔法施放时间间隔(E) | 0.75 / 30 / 750 / `NORMAL_NOTARGET` + `createTimedTickingBuff(getAbilityDuration)` + `periodicExecute(getAbilityCastTime)` |
+| `ANrc` / `Aclf` | `Nrc1` 创造单位技能(A)、`Nrc2` 创建单位数量(B)、`Nsi1`～`Nsi4` 云雾调整 | 0 / 1、30 / 900、300 / `NORMAL_POINTTARGET` + 引导动作 + `createTimedBuff(getAbilityDuration)` |
+| `ANsu` / `Aams` / `Apsh` / `Auhf` | `Ams1`～`Ams4` 护盾、`Uhf1`/`Uhf2` 攻速与每秒伤害 | 0 / 0.67、90、1.5、45 / 空 / `NORMAL_NOTARGET` + 引导动作 + `createTimedBuff(getAbilityDuration)` |
+
+`Cast1>0` 的 `Apos` / `Arpb` 用 `getAbilityCastTime`，其余用 `getAbilityDuration`；范围与伤害仍取
+`getAbilityArea` / `getAbilityDataAsFloat`，无硬编码半径或伤害值。
+
+**已知边界（不冒充完整实现）**：`Amfl` 的 `mfl1`「每点魔法值伤害」被近似成固定 DataA 伤害，
+`mfl3`/`mfl4` 最大伤害与 `mfl5` 间隔未复刻；`Apos` 的占据单位、`Arpb` 的 `Rpb5`/`Rpb6` 单位上限、
+`ANrc` 的 `Nrc1` 技能 id 列表与 `Nrc2` 数量、`Aclf` 的云雾攻速/失误调整、`ANsu` 的潜没变形、
+`Aams` 的护盾吸收与 `Auhf` 的攻速奖励均未复刻；引导中断时的闪电束/特效清理同样留精度批次。
+
 ## Risks / Trade-offs
 
 - [JSON 配置语法错误在运行时才暴露] → 用 `AbilityBuilderParserUtil` 的解析器契约单测覆盖新增文件，并在 native 冒烟里观察启动日志。
