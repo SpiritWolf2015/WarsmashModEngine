@@ -163,6 +163,16 @@
   日志 `/tmp/native-smoke-summon-p4/play.log`、截图 `/tmp/native-smoke-summon-p4/play.png`。
   沿用第一批的 native cwd 边界：新增 JSON 配置在 native 冒烟中不加载，冒烟只验证启动与地图加载。
 
+### 归档后 VM 复核
+
+- 归档后按口径全量同步到 VM（基线 `5c6edb5`，删除 5 个孤立文件、归一化 5351/5362）；
+  同步时主动用 `find <旧 change 目录> -depth -type d -empty -delete` 清理残留空目录树
+  （上族曾因该残留被 openspec CLI 当作活动 change 报 `Change must have at least one delta`），
+  复核 `LEFT=none`。VM 上 `python3 tools/check_all.py` 16 checks / 0 issues、
+  `openspec validate --all --strict` 89 passed / 0 failed、
+  `verify --skip-build` 覆盖率 25.64% `OK: coverage gate passed`；
+  `audit-abilities` 复核 `todo=92`，工作区干净。本机归档提交后 `16 checks / 0 issues`、89 passed。
+
 ## Workflow follow-up
 
 - 本族四批（守卫/召唤 → 变形 → 物品 → 引导/复活等复杂召唤）均沿用同一验收链，
