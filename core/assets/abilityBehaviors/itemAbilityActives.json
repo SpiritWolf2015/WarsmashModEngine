@@ -1,0 +1,403 @@
+{
+  "abilityList": [
+    {
+      "ids": [
+        {
+          "id": "AIhe"
+        }
+      ],
+      "type": "NORMAL_NOTARGET",
+      "onEndCasting": [
+        {
+          "type": "heal",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "amount": {
+            "type": "getAbilityDataAsFloat",
+            "dataField": "A"
+          },
+          "isPercent": {
+            "type": "rawBoolean",
+            "value": "false"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AIre"
+        }
+      ],
+      "type": "NORMAL_NOTARGET",
+      "onEndCasting": [
+        {
+          "type": "heal",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "amount": {
+            "type": "getAbilityDataAsFloat",
+            "dataField": "A"
+          }
+        },
+        {
+          "type": "addMp",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "amount": {
+            "type": "getAbilityDataAsFloat",
+            "dataField": "B"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AIha"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+          "location": {
+            "type": "getTargetedLocation"
+          },
+          "range": {
+            "type": "getAbilityArea"
+          },
+          "condition": {
+            "type": "isUnitValidTarget",
+            "target": {
+              "type": "getMatchingUnit"
+            }
+          },
+          "iterationActions": [
+            {
+              "type": "heal",
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "amount": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AImr"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+          "location": {
+            "type": "getTargetedLocation"
+          },
+          "range": {
+            "type": "getAbilityArea"
+          },
+          "condition": {
+            "type": "isUnitValidTarget",
+            "target": {
+              "type": "getMatchingUnit"
+            }
+          },
+          "iterationActions": [
+            {
+              "type": "addMp",
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "amount": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AIra"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+          "location": {
+            "type": "getTargetedLocation"
+          },
+          "range": {
+            "type": "getAbilityArea"
+          },
+          "condition": {
+            "type": "isUnitValidTarget",
+            "target": {
+              "type": "getMatchingUnit"
+            }
+          },
+          "iterationActions": [
+            {
+              "type": "heal",
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "amount": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              }
+            },
+            {
+              "type": "addMp",
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "amount": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "B"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AIlu"
+        }
+      ],
+      "type": "NORMAL_NOTARGET",
+      "onEndCasting": [
+        {
+          "type": "giveResourcesToPlayer",
+          "player": {
+            "type": "getOwnerOfUnit",
+            "unit": {
+              "type": "getCastingUnit"
+            }
+          },
+          "lumber": {
+            "type": "getAbilityDataAsInteger",
+            "dataField": "A"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AIsa"
+        },
+        {
+          "id": "AIsp"
+        }
+      ],
+      "type": "TEMPLATE",
+      "templateFields": {
+        "templateType": "PASSIVE_STATS",
+        "statBuffsFromDataFields": [
+          {
+            "type": "MVSPD",
+            "dataField": "A",
+            "percentageOverride": false
+          }
+        ]
+      }
+    },
+    {
+      "ids": [
+        {
+          "id": "AIda"
+        }
+      ],
+      "type": "TEMPLATE",
+      "templateFields": {
+        "templateType": "PASSIVE_STATS",
+        "statBuffsFromDataFields": [
+          {
+            "type": "DEF",
+            "dataField": "A"
+          }
+        ]
+      }
+    },
+    {
+      "ids": [
+        {
+          "id": "AIpv"
+        }
+      ],
+      "type": "TEMPLATE",
+      "templateFields": {
+        "templateType": "PASSIVE_STATS",
+        "statBuffsFromDataFields": [
+          {
+            "type": "ATK",
+            "dataField": "A"
+          },
+          {
+            "type": "HPSTEAL",
+            "dataField": "B"
+          }
+        ]
+      }
+    },
+    {
+      "ids": [
+        {
+          "id": "AIpm"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "createUnit",
+          "id": {
+            "type": "getAbilityUnitId"
+          },
+          "loc": {
+            "type": "getTargetedLocation"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AImo"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedLifeBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          }
+        },
+        {
+          "type": "for",
+          "times": {
+            "type": "getAbilityDataAsInteger",
+            "dataField": "A"
+          },
+          "actions": [
+            {
+              "type": "createUnit",
+              "id": {
+                "type": "getAbilityUnitId"
+              },
+              "loc": {
+                "type": "getTargetedLocation"
+              }
+            },
+            {
+              "type": "addBuff",
+              "target": {
+                "type": "getLastCreatedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedBuff"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AIbl"
+        },
+        {
+          "id": "AIcf"
+        },
+        {
+          "id": "AIdc"
+        },
+        {
+          "id": "AIdi"
+        },
+        {
+          "id": "AIdm"
+        },
+        {
+          "id": "AIfa"
+        },
+        {
+          "id": "AIfe"
+        },
+        {
+          "id": "AIfl"
+        },
+        {
+          "id": "AIfm"
+        },
+        {
+          "id": "AIfn"
+        },
+        {
+          "id": "AIfo"
+        },
+        {
+          "id": "AIgl"
+        },
+        {
+          "id": "AIil"
+        },
+        {
+          "id": "AIma"
+        },
+        {
+          "id": "AIrb"
+        },
+        {
+          "id": "AIri"
+        },
+        {
+          "id": "AIrt"
+        },
+        {
+          "id": "AIrv"
+        },
+        {
+          "id": "AIso"
+        },
+        {
+          "id": "AIta"
+        },
+        {
+          "id": "AItp"
+        },
+        {
+          "id": "AIvi"
+        },
+        {
+          "id": "AIvu"
+        },
+        {
+          "id": "AIwb"
+        }
+      ],
+      "type": "PASSIVE"
+    }
+  ]
+}

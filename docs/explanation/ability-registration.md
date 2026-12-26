@@ -106,6 +106,13 @@ todo 由 221 降至 217。字段语义未确认的 code 不凭技能名猜测，
 `getAbilityDataAsID` 对非 4 字符串会抛异常，故只按 `BOhx` 与 `Dur1`/`HeroDur1` 挂限时 buff 占位，
 不冒充随机小动物形态。todo 由 144 降至 140；变形奖励列、特效与高度插值仍属近似边界。
 
+第三批按 `Ihpg` / `Ihps` / `Imps` / `Impg` / `Ilum` / `Ispi` / `Idef` / `ipv1` / `ipv2` / `ipmu` /
+`imou` / `imo1` 等语义行新建 `itemAbilityActives.json`：恢复类用 `heal` / `addMp` + 范围迭代，
+`AIlu` 用 `giveResourcesToPlayer`，数值类用 `PASSIVE_STATS`，`AIpm` / `AImo` 用 `createUnit` +
+`createTimedLifeBuff` / `for`；另有 24 个语义或形状未确认的 `AI*` code 沿用第十批口径做**无动作
+`PASSIVE` 占位注册**，不读 Data 列、不冒充行为。`AIan` / `AIrs` 属复活/尸体形状，留引导/复活批次。
+todo 由 140 降至 104；限时消耗品被接成常驻数值 buff、引诱延迟/间隔与 AoE 边界仍属近似边界。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。

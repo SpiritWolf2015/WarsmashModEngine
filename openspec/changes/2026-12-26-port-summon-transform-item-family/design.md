@@ -111,6 +111,38 @@ buff 取 `getFirstBuffId`；再用 `isTransformingToAlternate` 切开关状态�
 不读取候选列表。`ANcr` 的移动/攻速奖励、`ANrg` 的力量/防御奖励（信息面板列）、变形特效、
 `Eme3`/`Eme4` 高度与着陆插值、金币/木材/人口费用显示字段均未复刻；留精度批次。
 
+### D8 第三批物品子族的语义表与边界
+
+按 D1 口径核对 38 个剩余 `AI*` todo 的 `useSpecific` / `data` / `displayName` 与 `AbilityData.csv` 数值，
+能纯配置接线且语义已确认的 12 个 code 分组如下：
+
+| code 组 | 元数据行 / 语义 | 接线形状 |
+|---|---|---|
+| `AIhe` | `Ihpg` 生命值取得（DataA） | `NORMAL_NOTARGET` + `heal(getAbilityDataAsFloat A)` |
+| `AIre` | `Ihps` 生命值回复（DataA）、`Imps` 魔法点回复（DataB） | 同上 + `addMp(B)` |
+| `AIha` | `Ihpg` 生命值取得（DataA） | `NORMAL_POINTTARGET` + `iterateUnitsInRangeOfLocationMatchingCondition`（`getAbilityArea`）+ `heal(A)` |
+| `AImr` | `Impg` 魔法点取得（DataA） | 同范围迭代 + `addMp(A)` |
+| `AIra` | `Ihps` / `Imps`（DataA / DataB） | 同范围迭代 + `heal(A)` + `addMp(B)` |
+| `AIlu` | `Ilum` 获得木材（DataA） | `NORMAL_NOTARGET` + `giveResourcesToPlayer(lumber=getAbilityDataAsInteger A)` |
+| `AIsa` / `AIsp` | `Ispi` 移动速度增加（DataA） | `TEMPLATE` `PASSIVE_STATS` + `MVSPD(A)` |
+| `AIda` | `Idef` 防御奖励（DataA） | `TEMPLATE` `PASSIVE_STATS` + `DEF(A)` |
+| `AIpv` | `ipv1` 伤害奖励（DataA）、`ipv2` 生命偷取数量（DataB） | `TEMPLATE` `PASSIVE_STATS` + `ATK(A)` + `HPSTEAL(B)` |
+| `AIpm` | `ipmu` 单位类型（`UnitID1=nglm`） | `NORMAL_POINTTARGET` + `createUnit(getAbilityUnitId, getTargetedLocation)` |
+| `AImo` | `imou` 引诱单位类型（`UnitID1=nlur`）、`imo1` 诱惑数量（DataA）、`Dur1=60` | `createTimedLifeBuff(getAbilityDuration)` + `for(getAbilityDataAsInteger A)` + `createUnit` |
+
+其余 24 个 `AI*` code 的字段语义与能力形状尚未确认（`AIbl` 的 `Ibl1` 是「每个玩家种族」的
+逗号分隔 `UnitID1` 列表，现有 `getAbilityUnitId` 只能取 4 字符串、会退化成 `War3ID.NONE`），
+按第十批的既有口径做**无动作 `PASSIVE` 占位注册**，不读取任何 Data 列、不冒充行为实现。
+`AIan` / `AIrs` 属于「复活/尸体」形状，需 `resurrect` 与尸体筛选链，刻意留到第四批。
+
+**已知边界（不冒充完整实现）**：`PASSIVE_STATS` 把限时消耗品接成常驻数值 buff（`AIsp` 的
+`Dur1=45`、`AIsa` 的 AoE 范围、`AIpv` 的 `ipv3` 原始值判定未复刻）；`AImo` 的 `imo2` 激活延迟、
+`imo3` 引诱间隔与 `Area1` 引诱范围未复刻；`AIpm` 无 `Dur1`，因此不挂限时生命。
+`Icfd`/`Icfm`（`AIcf` 火焰披风）、`Idim`/`Idid`（`AIdi`）、`idc1`～`idc3`（`AIdc`）、
+`Idet`（`AIta`）、`Det1`（`AIrv`）、`Ifa1`/`Idel`（`AIfa`）、`Ens1`～`Ens3`（`AIwb`）、
+`Irec`/`Itpm`/`Itp2`（`AIrt`/`AItp`）等虽有语义行，但对应的范围/驱散/传送/引导链缺可用
+abilitybuilder 形状，全部留精度批次。
+
 ## Risks / Trade-offs
 
 - [JSON 配置语法错误在运行时才暴露] → 用 `AbilityBuilderParserUtil` 的解析器契约单测覆盖新增文件，并在 native 冒烟里观察启动日志。
