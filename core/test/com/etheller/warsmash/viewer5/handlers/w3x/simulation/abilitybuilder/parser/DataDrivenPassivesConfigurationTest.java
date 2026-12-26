@@ -2,7 +2,6 @@ package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.par
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.file.Files;
@@ -31,7 +30,7 @@ public class DataDrivenPassivesConfigurationTest {
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
-		assertEquals(13, file.getAbilityList().size());
+		assertEquals(12, file.getAbilityList().size());
 		assertEquals(List.of("Arel"), idsOf(file.getAbilityList().get(0)));
 		assertEquals(AbilityBuilderType.TEMPLATE, file.getAbilityList().get(0).getType());
 		assertEquals(AbilityBuilderTemplateType.PASSIVE_STATS, file.getAbilityList().get(0).getTemplateType());
@@ -46,13 +45,11 @@ public class DataDrivenPassivesConfigurationTest {
 				assertTrue(allIds.add(id), "no code may be declared twice");
 			}
 		}
-		assertEquals(40, allIds.size());
+		assertEquals(14, allIds.size());
 		assertTrue(allIds.contains("AIcb"));
 		assertTrue(allIds.contains("Afbk"));
 		assertTrue(allIds.contains("Awar"));
-		assertTrue(allIds.contains("Assk"));
-		assertNull(file.getAbilityList().get(12).getOnAddAbility());
-		assertEquals(26, file.getAbilityList().get(12).getIds().size());
+		assertTrue(!allIds.contains("Assk"));
 	}
 
 	private static List<String> idsOf(final AbilityBuilderParser parser) {

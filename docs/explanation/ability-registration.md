@@ -210,6 +210,13 @@ native 冒烟」「未确认语义不凭技能名猜测」五条契约；族内 
 `Acyc` 接限时 buff；五个 id 从 `unitStateAbilities.json` 的占位条目原子移除。
 占位数由 102 降至 97（有语义行 45 → 40），`behavior_ids=305`、`todo=0` 不变，无重复注册。
 
+第四批按 `targs1` 粗分目标形状，把 `buildingUnitPlaceholders.json` 与
+`dataDrivenPassives.json` 占位条目中的 55 个 id 全部对齐为**限时状态骨架**
+（`createTimedBuff(getAbilityDuration)` + `addBuff`，无硬编码数值），新建
+`precisionAlignedBatch4.json` 承载，并同步更新两个原占位文件的单测断言。
+占位数由 97 降至 42，`behavior_ids=305`、`todo=0` 不变；
+建造/售卖/运输/被动数值等机制仍未复刻，design D7 明确记录骨架边界，不冒充行为实现。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。

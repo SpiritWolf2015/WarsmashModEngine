@@ -1,0 +1,219 @@
+{
+  "abilityList": [
+    {
+      "ids": [
+        {
+          "id": "ACsp"
+        },
+        {
+          "id": "AEbu"
+        },
+        {
+          "id": "AGbu"
+        },
+        {
+          "id": "AHbu"
+        },
+        {
+          "id": "AHer"
+        },
+        {
+          "id": "AIaa"
+        },
+        {
+          "id": "AIsi"
+        },
+        {
+          "id": "ANbu"
+        },
+        {
+          "id": "AObu"
+        },
+        {
+          "id": "AUbu"
+        },
+        {
+          "id": "Aami"
+        },
+        {
+          "id": "Aamk"
+        },
+        {
+          "id": "Aatk"
+        },
+        {
+          "id": "Aawa"
+        },
+        {
+          "id": "Achl"
+        },
+        {
+          "id": "Afih"
+        },
+        {
+          "id": "Afin"
+        },
+        {
+          "id": "Afio"
+        },
+        {
+          "id": "Afir"
+        },
+        {
+          "id": "Afiu"
+        },
+        {
+          "id": "Agyb"
+        },
+        {
+          "id": "Aimp"
+        },
+        {
+          "id": "Alit"
+        },
+        {
+          "id": "Aloc"
+        },
+        {
+          "id": "Amed"
+        },
+        {
+          "id": "Amgl"
+        },
+        {
+          "id": "Amin"
+        },
+        {
+          "id": "Amov"
+        },
+        {
+          "id": "Amtc"
+        },
+        {
+          "id": "Arbr"
+        },
+        {
+          "id": "Aret"
+        },
+        {
+          "id": "Arev"
+        },
+        {
+          "id": "Arng"
+        },
+        {
+          "id": "Asid"
+        },
+        {
+          "id": "Asla"
+        },
+        {
+          "id": "Asod"
+        },
+        {
+          "id": "Asou"
+        },
+        {
+          "id": "Aspd"
+        },
+        {
+          "id": "Assp"
+        },
+        {
+          "id": "Asth"
+        },
+        {
+          "id": "Asud"
+        },
+        {
+          "id": "Atdp"
+        },
+        {
+          "id": "Atol"
+        },
+        {
+          "id": "Attu"
+        },
+        {
+          "id": "Ault"
+        },
+        {
+          "id": "Awan"
+        }
+      ],
+      "type": "NORMAL_NOTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Aalr"
+        },
+        {
+          "id": "Afrz"
+        },
+        {
+          "id": "Asal"
+        },
+        {
+          "id": "Ashs"
+        },
+        {
+          "id": "Aspa"
+        },
+        {
+          "id": "Aspi"
+        },
+        {
+          "id": "Assk"
+        },
+        {
+          "id": "Atlp"
+        },
+        {
+          "id": "Atsp"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    }
+  ]
+}

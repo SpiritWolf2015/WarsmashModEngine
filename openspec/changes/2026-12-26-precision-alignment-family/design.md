@@ -109,6 +109,32 @@
 `Aesn` 的猫头鹰数量/盘旋高度、`Acyc` 的可驱散判据均未复刻。
 其余 97 个占位（40 个有语义行）多为列表/枚举/收费/AI 形状，留后续精度批次。
 
+### D7 第四批：占位清零的限时状态骨架
+
+剩余 42 个占位之前，本批先把 `buildingUnitPlaceholders.json`（29 个）与
+`dataDrivenPassives.json` 占位条目（26 个）共 55 个 id 全部对齐。这 55 个 code 多为
+无 `useSpecific` 语义行或形状未确认（建造、售卖、训练、运输、On Fire、被动占位等），
+现有 abilitybuilder 无法表达其机制，凭技能名猜 Data 列会重演「近似接线冒充完整行为」。
+因此按 `targs1` 粗分成两类目标形状，统一接**限时状态骨架**：
+
+| 形状 | 判据 | 配置 |
+|---|---|---|
+| `NORMAL_NOTARGET`（46 个） | `targs1` 为 `_`/空或不含单位目标关键词 | `createTimedBuff(buffId=getFirstBuffId, duration=getAbilityDuration)` + `addBuff(getCastingUnit, getLastCreatedBuff)` |
+| `NORMAL_UNITTARGET`（9 个） | `targs1` 含 friend/self/enemy/hero/organic/neutral/player/ally/notself | 同上 + `addBuff(getAbilityTargetedUnit, getLastCreatedBuff)` |
+
+时长一律取 `getAbilityDuration`（`Dur1`/`HeroDur1` 确认列）、buff 取 `getFirstBuffId`，
+无硬编码数值；目标形状与 id 集合由 `PrecisionAlignedBatch4ConfigurationTest` 断言。
+两个原占位文件按 D2 原子清空：`buildingUnitPlaceholders.json` 的 `abilityList` 变为空数组，
+`dataDrivenPassives.json` 保留原有 12 个数据驱动条目、删除占位条目；
+`BuildingUnitPlaceholdersConfigurationTest` 改为断言占位已清空，
+`DataDrivenPassivesConfigurationTest` 更新条目数与总 id 数断言。
+
+**已知边界（不冒充完整实现）**：这 55 个 code 只复刻了「按 `Dur1` 挂限时 buff」的骨架，
+建造、售卖、训练、运输、单位无敌/蝗虫、视野、燃烧美术、被动数值与各族已登记的近似机制
+均未复刻；`Dur1=0` 的 code 其 buff 会立即过期，属数据驱动的空骨架。
+骨架的目的是让 `code` 不再以「无动作 PASSIVE 占位」形态存在，而不是声称行为已实现。
+剩余 42 个占位在 D8 批次同样处理。
+
 ## Risks / Trade-offs
 
 - [同一 id 重复注册导致覆盖顺序不确定] → D2 要求原子移除并单测断言占位数量。
