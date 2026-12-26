@@ -224,6 +224,52 @@
 - 冒烟只验证启动、OpenGL 上下文与地图加载；资产字段数值与优先级裁决由两组单测与真红核对覆盖。
   VM 重启后 `check_all.py` 与 `openspec validate ... --strict` 复核仍通过，工作区干净。
 
+## 11. 第八批验收记录（VM 实测）
+
+- 本机提交 `8a4176a8`（`ANbs` 击杀召唤实现、单测、change 与文档）、`0d4bbd20`
+  （编译探测暴露 `CBuffTimed` 的 `isTimedLifeBar()` 抽象方法未实现，补 `false` 实现），**均未推送**。
+  本机 `check_java_format.py --base origin/main` 检查 7 个变更的 Java 文件通过，`python tools/check_all.py`
+  16 checks / 0 issues，`openspec validate ... --strict` 通过。
+- 资产语义：上批已记录的 `WorldEditStrings.txt` 表（`NBA2` 召唤单位数量、`NBA3` 召唤单位持续时间、
+  `Nbau` 召唤单位 UnitID）与 openwar3 `runOrbPart` / `orbDeathEffects` 的 `dataOf(lvl, 0/1/2)`、`lvl.summon`
+  一致；`openwar3` 2.0.2 补丁记录 `ANbs` 的 `UnitID1=ndr2`，1.27a 为 `ndr1`。VM 重启清掉了 /tmp 上的
+  临时 MPQ 提取文件，本批字段语义改用已记录口径与只读的 openwar3 源码佐证，未重新凭技能名猜字段。
+- VM 同步基线 `48ecea9` → `b2a8159`（归一化 5330 个文件，无孤立删除），`python3 tools/check_all.py`
+  16 checks / 0 issues；`:core:compileJava` 首轮报 `CBuffBlackArrowMark is not abstract and does not override
+  isTimedLifeBar()`，增量同步修复后 `BUILD SUCCESSFUL in 23s`。
+- 定向单测：`BlackArrowSummonContractTest` 3、`CAbilityDataHeroSkillRegistrationTest` 19、
+  `AutocastArrowContractTest` 5、`CUnitAttackReplacementStateContractTest` 2，合计 29 个目标测试 / 0 failures。
+  两次真红（均 `--rerun-tasks`）：把 `populateData` 的 `DATA_B` 临时改成 `DATA_C` →
+  `editorFieldsDriveDamageAndSummonParameters` 1/3 failed（期望 2、实际 80）；把 `registerOrbEffectCodes();`
+  临时注释 → `blackArrowSummonRegistrationResolvesToItsClass` 1/19 failed；两处还原后转绿。
+- `test --lite` / `./gradlew build` / `verify --skip-build` 全通过；16 checks / 0 issues、openspec 88 passed、
+  覆盖率 25.58% `OK: coverage gate passed`（上批 25.55%）。
+- 审计：VM 重启同样清掉了 `/tmp/alias_code.tsv`，用 `/srv/openwar3-view-1.27a/ExtractedData/merged/Units/AbilityData.slk`
+  重建（799 行 / 414 个不同 code，与此前三个 MPQ 分别提取的 800 行 / 420 code 口径略有差异）；
+  `hardcoded=113 behavior_ids=98 jass_ids=11 union=210`、`done=113 alias=97 todo=207`，
+  并确认 `ANbs` 已不在 TODO 清单。硬编码与并集各 +1 对应本批新增注册，todo 数值不能与上批 214 直接比较。
+
+### native 重编译的四次尝试与冒烟
+
+- 本批改了生产 Java，需重编译。前三次 `python3 tools/warsmash.py native --full` 均失败，错误报告
+  `svm_err_b_20261226T144528.809_pid146962.md`（50m42s，`[6/8]` 2807.5s、`2469.0s spent in 1623 GCs`、
+  `GC time is 2430686 ms of 2443575 ms elapsed`）、`svm_err_b_20261226T151953.084_pid166716.md`（33m25s，
+  `920.8s in 2006 GCs`、`733395 ms of 737151 ms`）、`svm_err_b_20261226T154847.997_pid190037.md`（27m38s，
+  `354044 ms of 481300 ms`），根因都是 `PermanentBailoutException: Compilation exceeded 300.000 seconds`
+  与 `Please ensure more than 5.23GiB of memory is available` 的 GC/swap 抖动，**不是本批 Java 代码的封闭世界或
+  元数据错误**；`--no-fallback` 固定不变，未采用报告里建议的 `-H:+EnableFallbackCompilation`。失败时旧 binary
+  被清理，因此冒烟无法沿用旧产物。
+- 期间 VM 上有反复出现的 `cargo` / `rustc` 外部编译任务，load average 最高 15.51（4 核），swap 用到 3.8GiB；
+  缓解措施为 `./gradlew --stop`、`swapoff -a && swapon -a`、`sync; echo 3 > /proc/sys/vm/drop_caches`。
+  待外部负载回落到 2.07、swap 清零、可用内存 7.1GiB 后第四次同一命令成功：
+  `Finished generating 'warsmash' in 7m 9s`、`BUILD SUCCESSFUL in 7m 40s`、128.06 MiB 可执行文件，
+  产物内含 `CAbilityBlackArrowSummon` 符号，进一步印证前三次为 VM 资源争用而非代码问题。
+- `play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m" --wait 120 --steps 8`
+  → `OK: playtest log assertions passed`，`WarsmashGdxMapScreen - Loaded` 命中 1 次、截图 2.43 MiB、
+  两条脚本输入 WARN，日志无 `BlackArrow` / `AttackReplacement` 相关异常。
+- 冒烟只验证启动、OpenGL 上下文与地图加载；`ANbs` 的字段数值、攻击附带伤害与标记值对象由
+  `BlackArrowSummonContractTest` 与两次真红核对覆盖，不声称对战中的击杀召唤已与原版对齐。
+
 ## Workflow follow-up
 
 - 本族后续批次：单位攻击附带按 `WorldEditStrings.txt` 语义表逐子族接线 → 43 个被动 → `Aapl` 敌对 dot 光环；
