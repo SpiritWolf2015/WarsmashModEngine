@@ -33,6 +33,12 @@ public class CBuffBlackArrowMark extends CBuffTimed {
 	protected void onBuffRemove(final CSimulation game, final CUnit unit) {
 	}
 
+	/** 标记不是限时生命条，不占用单位的生命条显示。 */
+	@Override
+	public boolean isTimedLifeBar() {
+		return false;
+	}
+
 	/** 单位死亡时先召唤再移除标记；标记的存在期即死亡召唤的生效期。 */
 	@Override
 	public void onDeath(final CSimulation game, final CUnit cUnit) {
