@@ -10,14 +10,14 @@
 
 ## 2. 第一批：建筑/单位通用能力
 
-- [ ] 2.1 按 design D5 的 29 个 id 清单新建 `abilityBehaviors` 配置，做无动作 `PASSIVE` 占位注册。
-- [ ] 2.2 新增解析契约单测，断言新文件可解析、id 集合与类型正确、占位条目无任何 action 列表。
-- [ ] 2.3 跑 `warsmash.py audit-abilities --asset-codes` 记录 todo 前后变化，并同步
+- [x] 2.1 按 design D5 的 29 个 id 清单新建 `abilityBehaviors` 配置，做无动作 `PASSIVE` 占位注册。
+- [x] 2.2 新增解析契约单测，断言新文件可解析、id 集合与类型正确、占位条目无任何 action 列表。
+- [x] 2.3 跑 `warsmash.py audit-abilities --asset-codes` 记录 todo 前后变化，并同步
   `docs/explanation/ability-registration.md` 的族进度。
 
 ## 3. 集成验收
 
-- [ ] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、
+- [x] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、
   `python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。
 - [ ] 3.2 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 单测 / 真红真绿 /
   `test --lite` / `./gradlew build` / `verify --skip-build`，报告 16 项门禁、openspec 与覆盖率实测输出。

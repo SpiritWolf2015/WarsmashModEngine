@@ -1,0 +1,96 @@
+{
+  "abilityList": [
+    {
+      "ids": [
+        {
+          "id": "ACsp"
+        },
+        {
+          "id": "AEbu"
+        },
+        {
+          "id": "AGbu"
+        },
+        {
+          "id": "AHbu"
+        },
+        {
+          "id": "AHer"
+        },
+        {
+          "id": "ANbu"
+        },
+        {
+          "id": "AObu"
+        },
+        {
+          "id": "AUbu"
+        },
+        {
+          "id": "Aalr"
+        },
+        {
+          "id": "Aami"
+        },
+        {
+          "id": "Aatk"
+        },
+        {
+          "id": "Aawa"
+        },
+        {
+          "id": "Afih"
+        },
+        {
+          "id": "Afin"
+        },
+        {
+          "id": "Afiu"
+        },
+        {
+          "id": "Aloc"
+        },
+        {
+          "id": "Amed"
+        },
+        {
+          "id": "Amov"
+        },
+        {
+          "id": "Arbr"
+        },
+        {
+          "id": "Aret"
+        },
+        {
+          "id": "Arev"
+        },
+        {
+          "id": "Ashs"
+        },
+        {
+          "id": "Asid"
+        },
+        {
+          "id": "Aspi"
+        },
+        {
+          "id": "Asud"
+        },
+        {
+          "id": "Atdp"
+        },
+        {
+          "id": "Atlp"
+        },
+        {
+          "id": "Atol"
+        },
+        {
+          "id": "Ault"
+        }
+      ],
+      "type": "PASSIVE"
+    }
+  ]
+}
