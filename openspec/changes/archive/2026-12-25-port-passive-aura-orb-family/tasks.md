@@ -368,6 +368,14 @@
   日志无 `AuraTemplate` / `HostileDot` 相关异常；冒烟只验证启动、OpenGL 上下文与地图加载，
   `Aapl` 光环的数值与周期行为由 `HostileDotAuraConfigurationTest` 与真红核对覆盖。
 
+### 归档后 VM 复核
+
+- 归档后按口径全量同步到 VM（基线 `6dd816d`，删除 5 个孤立文件、归一化 5337/5348）；
+  首次复核 `check_openspec` 报 `Change must have at least one delta. No deltas found`，
+  根因是 git archive 只删文件不删目录，VM 残留 `openspec/changes/<change>/specs/<capability>/` 空目录树
+  被 openspec CLI 当作活动 change；删除空目录后 `python3 tools/check_all.py` 16 checks / 0 issues、
+  `openspec validate --all --strict` 88 passed，工作区干净。
+
 ## Workflow follow-up
 
 - 本族 66 个 todo code 已在第十一批全部清零；下一步归档 change 并同步知识库文档，
