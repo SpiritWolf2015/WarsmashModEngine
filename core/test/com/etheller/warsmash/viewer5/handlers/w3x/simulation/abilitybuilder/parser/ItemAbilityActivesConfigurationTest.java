@@ -49,7 +49,7 @@ public class ItemAbilityActivesConfigurationTest {
 		assertEquals(1, file.getAbilityList().get(6).getStatBuffsFromDataFields().size());
 		assertEquals(2, file.getAbilityList().get(8).getStatBuffsFromDataFields().size());
 		assertEquals(2, file.getAbilityList().get(10).getOnEndCasting().size());
-		assertEquals(23, file.getAbilityList().get(11).getIds().size());
+		assertEquals(21, file.getAbilityList().get(11).getIds().size());
 		assertEquals(AbilityBuilderType.PASSIVE, file.getAbilityList().get(11).getType());
 		assertNull(file.getAbilityList().get(11).getOnEndCasting(), "placeholder must not claim behavior actions");
 	}

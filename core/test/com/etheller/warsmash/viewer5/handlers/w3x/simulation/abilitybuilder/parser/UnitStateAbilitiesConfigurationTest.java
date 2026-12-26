@@ -44,7 +44,7 @@ public class UnitStateAbilitiesConfigurationTest {
 		assertEquals(AbilityBuilderType.TEMPLATE, file.getAbilityList().get(2).getType());
 		assertEquals(AbilityBuilderTemplateType.PASSIVE_STATS, file.getAbilityList().get(2).getTemplateType());
 		assertEquals(2, file.getAbilityList().get(2).getStatBuffsFromDataFields().size());
-		assertEquals(17, file.getAbilityList().get(8).getIds().size());
+		assertEquals(16, file.getAbilityList().get(8).getIds().size());
 		assertEquals(AbilityBuilderType.PASSIVE, file.getAbilityList().get(8).getType());
 		assertNull(file.getAbilityList().get(8).getOnAddAbility(), "placeholder must not claim passive behavior");
 		assertNull(file.getAbilityList().get(8).getOnEndCasting(), "placeholder must not claim cast behavior");

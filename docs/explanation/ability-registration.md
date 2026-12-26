@@ -197,6 +197,13 @@ native 冒烟」「未确认语义不凭技能名猜测」五条契约；族内 
 `audit-abilities` 复核 `behavior_ids=305`、`todo=0`，无重复注册；
 其余 109 个占位（含 52 个有语义行但形状未确认者）与各族近似边界留后续精度批次。
 
+第二批按 `Idet` / `Fla1`～`Fla3` / `Ndt1`～`Ndt3` / `Idid` / `Adm2` / `Dda2` / `Dda3`
+语义把 `AIta` / `Afla` / `Andt` 接 `createLocationVisionModifier`（半径取 `getAbilityArea`、
+时长取 `getAbilityDuration`），把 `AIdi` / `Adch` / `Adis` 与 `Auco` 接范围迭代 + `damageTarget`；
+七个 id 从 3 个已归档族配置的占位条目原子移除，并同步更新 3 个单测断言。
+占位数由 109 降至 102（有语义行 52 → 45），`behavior_ids=305`、`todo=0` 不变，无重复注册。
+侦察类型枚举、驱散判据与召唤物伤害上限仍属近似边界，留后续精度批次。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。

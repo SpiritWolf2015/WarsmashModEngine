@@ -207,6 +207,141 @@
           }
         ]
       }
+    },
+    {
+      "ids": [
+        {
+          "id": "AIta"
+        },
+        {
+          "id": "Afla"
+        },
+        {
+          "id": "Andt"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "createLocationVisionModifier",
+          "location": {
+            "type": "getTargetedLocation"
+          },
+          "radius": {
+            "type": "getAbilityArea"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          },
+          "player": {
+            "type": "getOwnerOfUnit",
+            "unit": {
+              "type": "getCastingUnit"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AIdi"
+        },
+        {
+          "id": "Adch"
+        },
+        {
+          "id": "Adis"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+          "location": {
+            "type": "getTargetedLocation"
+          },
+          "range": {
+            "type": "getAbilityArea"
+          },
+          "condition": {
+            "type": "isUnitValidTarget",
+            "target": {
+              "type": "getMatchingUnit"
+            }
+          },
+          "iterationActions": [
+            {
+              "type": "damageTarget",
+              "source": {
+                "type": "getCastingUnit"
+              },
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "damageType": {
+                "type": "getDamageTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "MAGIC"
+                }
+              },
+              "damage": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "B"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Auco"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+          "location": {
+            "type": "getTargetedLocation"
+          },
+          "range": {
+            "type": "getAbilityDataAsFloat",
+            "dataField": "C"
+          },
+          "condition": {
+            "type": "isUnitValidTarget",
+            "target": {
+              "type": "getMatchingUnit"
+            }
+          },
+          "iterationActions": [
+            {
+              "type": "damageTarget",
+              "source": {
+                "type": "getCastingUnit"
+              },
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "damageType": {
+                "type": "getDamageTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "MAGIC"
+                }
+              },
+              "damage": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "B"
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -37,7 +37,7 @@ public class RemainingAreaAbilitiesConfigurationTest {
 		assertEquals(AbilityBuilderType.NORMAL_POINTTARGET, file.getAbilityList().get(0).getType());
 		assertEquals(AbilityBuilderType.NORMAL_POINTTARGET, file.getAbilityList().get(1).getType());
 		assertEquals(AbilityBuilderType.PASSIVE, file.getAbilityList().get(2).getType());
-		assertEquals(14, file.getAbilityList().get(2).getIds().size());
+		assertEquals(10, file.getAbilityList().get(2).getIds().size());
 		assertNull(file.getAbilityList().get(2).getOnEndCasting(), "placeholder must not claim behavior actions");
 		assertNull(file.getAbilityList().get(2).getOnAddAbility(), "placeholder must not claim passive behavior");
 		final List<String> ranges = new ArrayList<>();

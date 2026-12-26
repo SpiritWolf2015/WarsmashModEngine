@@ -30,13 +30,16 @@ public class PrecisionAlignedAbilitiesConfigurationTest {
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
-		assertEquals(6, file.getAbilityList().size());
+		assertEquals(9, file.getAbilityList().size());
 		assertEquals(List.of("Apts"), idsOf(file.getAbilityList().get(0)));
 		assertEquals(List.of("Aphx"), idsOf(file.getAbilityList().get(1)));
 		assertEquals(List.of("Aexh"), idsOf(file.getAbilityList().get(2)));
 		assertEquals(List.of("AIwb"), idsOf(file.getAbilityList().get(3)));
 		assertEquals(List.of("ANsa"), idsOf(file.getAbilityList().get(4)));
 		assertEquals(List.of("Absk"), idsOf(file.getAbilityList().get(5)));
+		assertEquals(List.of("AIta", "Afla", "Andt"), idsOf(file.getAbilityList().get(6)));
+		assertEquals(List.of("AIdi", "Adch", "Adis"), idsOf(file.getAbilityList().get(7)));
+		assertEquals(List.of("Auco"), idsOf(file.getAbilityList().get(8)));
 		assertEquals(AbilityBuilderType.NORMAL_POINTTARGET, file.getAbilityList().get(0).getType());
 		assertEquals(AbilityBuilderType.NORMAL_NOTARGET, file.getAbilityList().get(1).getType());
 		assertEquals(AbilityBuilderType.TEMPLATE, file.getAbilityList().get(4).getType());
@@ -58,7 +61,9 @@ public class PrecisionAlignedAbilitiesConfigurationTest {
 				}
 			}
 		}
-		for (final String id : List.of("Apts", "Aphx", "Aexh", "AIwb", "ANsa", "Absk")) {
+		final List<String> aligned = new ArrayList<>(List.of("Apts", "Aphx", "Aexh", "AIwb", "ANsa", "Absk"));
+		aligned.addAll(List.of("AIta", "Afla", "Andt", "AIdi", "Adch", "Adis", "Auco"));
+		for (final String id : aligned) {
 			assertTrue(!placeholderIds.contains(id), "aligned id must be removed from placeholders: " + id);
 		}
 	}

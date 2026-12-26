@@ -68,6 +68,27 @@
 `play --mode native --loadfile`（临时 ini 指向 1.27a 资产）→ 记录实测。
 纯配置变化沿用现有 native binary。
 
+### D5 第二批：视野与范围伤害组
+
+按 D1/D2 口径从剩余 109 个占位（52 个有语义行）中再选 7 个形状明确者：
+
+| code 组 | 元数据行 / 语义 | 接线形状 |
+|---|---|---|
+| `AIta` / `Afla` / `Andt` | `Idet` 侦察范围、`Fla1`～`Fla3` 闪耀、`Ndt1`～`Ndt3` 收费与侦察；`Area1`=900/1800/900、`Dur1`=15/15/6 | `NORMAL_POINTTARGET` + `createLocationVisionModifier(radius=getAbilityArea, duration=getAbilityDuration, player=getOwnerOfUnit(getCastingUnit))` |
+| `AIdi` / `Adch` / `Adis` | `Idid` / `Adm2` 对召唤单位的伤害(B)、`Area1`=200/200/250 | `NORMAL_POINTTARGET` + `iterate(getAbilityArea)` + `damageTarget(getAbilityDataAsFloat B)` |
+| `Auco` | `Dda3` 部分伤害范围(C)、`Dda2` 全体伤害数量(B) | `NORMAL_POINTTARGET` + `iterate(getAbilityDataAsFloat C)` + `damageTarget(getAbilityDataAsFloat B)` |
+
+七个 id 分别从 `itemAbilityActives.json`（`AIta` / `AIdi`）、
+`remainingAreaAbilities.json`（`Afla` / `Andt` / `Adch` / `Adis`）、
+`unitStateAbilities.json`（`Auco`）的占位条目原子移除；占位数由 109 降至 102，
+有语义行的占位由 52 降至 45。
+
+**已知边界（不冒充完整实现）**：视野组的侦察类型枚举、效果延迟与金木消耗未复刻；
+范围伤害组的「对召唤单位的伤害」判据、驱散效果与 `Uco5`/`Uco6` 上限未复刻；
+`Auco` 的 `Dda2` 语义名是「伤害数量」而用作伤害值，属按确认列的近似结算。
+其余 102 个占位（含 45 个有语义行但形状未确认者，如 `Acri` 减益、`ANht` 敌对光环、
+`AIcf` 火焰披风、`AIbl` 种族列表、`Aspb` 法术书列表）留后续精度批次。
+
 ## Risks / Trade-offs
 
 - [同一 id 重复注册导致覆盖顺序不确定] → D2 要求原子移除并单测断言占位数量。
