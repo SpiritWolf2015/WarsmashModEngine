@@ -144,15 +144,30 @@
   时长来自 `getAbilityDuration`、无 `PASSIVE` 占位、55 个 id 不在原占位文件中。
 - [x] 9.3 只读统计占位数 97 → 42、跑 `warsmash.py audit-abilities --asset-codes` 确认
   `behavior_ids=305`、`todo=0`，并同步 `docs/explanation/ability-registration.md`。
-- [ ] 9.4 本机跑 `check_java_format.py --base origin/main`、`check_all.py`，做本地提交并报告 hash（明确**未推送**）。
-- [ ] 9.5 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 定向单测 / 真红真绿 /
+- [x] 9.4 本机跑 `check_java_format.py --base origin/main`、`check_all.py`，做本地提交并报告 hash（明确**未推送**）。
+- [x] 9.5 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 定向单测 / 真红真绿 /
   `test --lite` / `./gradlew build` / `verify --skip-build`，报告 16 项门禁、openspec 与覆盖率实测输出。
-- [ ] 9.6 执行 native 冒烟：纯配置变化沿用现有 native binary，用
+- [x] 9.6 执行 native 冒烟：纯配置变化沿用现有 native binary，用
   `play --mode native --loadfile` + 临时 ini 断言地图加载标记，记录日志与截图实测结果。
 
 ## 10. 第四批验收记录（VM 实测）
 
-（待实测后补记。）
+- 本机提交 `46710e8d`（`precisionAlignedBatch4.json` + `PrecisionAlignedBatch4ConfigurationTest` +
+  2 个原占位文件原子清空 + 2 个单测断言重写 + design D7 + 文档与任务），**未推送**。
+  本机 `check_java_format.py --base origin/main` 检查 3 个变更 Java 文件通过，
+  `python tools/check_all.py` 16 checks / 0 issues，`openspec validate <change> --strict` 有效。
+- 只读台账：占位 id 由 97 降至 42；`audit-abilities` 复核
+  `hardcoded=113 behavior_ids=305 jass_ids=11 union=417`、`todo=0`（`behavior_ids` 不变，无重复注册）。
+- 按口径全量同步到 Debian 13 XFCE VM：基线 `1f759ac`，归一化 5390/5401 个文件、无孤立删除；
+  `python3 tools/check_all.py` 16 checks / 0 issues。
+- `PrecisionAlignedBatch4ConfigurationTest --rerun-tasks` → 1 test / 0 failures；真红把
+  `getAbilityDuration` 全局替换成 `getAbilityCastTime` → `There were failing tests`，还原后 BUILD SUCCESSFUL。
+- `test --lite` / `./gradlew build` / `verify --skip-build` 全通过；
+  覆盖率 25.65% `OK: coverage gate passed`，`openspec validate --all --strict` 93 passed / 0 failed。
+- native 冒烟：沿用现有 native binary（未再次 `nativeCompile`）；
+  `play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m"`
+  `--wait 120 --steps 8 --out /tmp/native-smoke-precision-p4` → `OK: playtest log assertions passed`、`PLAY_EXIT=0`，
+  两条脚本输入 WARN；日志 `/tmp/native-smoke-precision-p4/play.log`、截图 `/tmp/native-smoke-precision-p4/play.png`。
 
 ## Workflow follow-up
 
