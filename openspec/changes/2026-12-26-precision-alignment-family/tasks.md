@@ -22,14 +22,39 @@
 
 - [x] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、
   `python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。
-- [ ] 3.2 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 单测 / 真红真绿 /
+- [x] 3.2 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 单测 / 真红真绿 /
   `test --lite` / `./gradlew build` / `verify --skip-build`，报告 16 项门禁、openspec 与覆盖率实测输出。
-- [ ] 3.3 执行 native 冒烟：纯配置变化沿用现有 native binary（Java 未变则不必重编译），
+- [x] 3.3 执行 native 冒烟：纯配置变化沿用现有 native binary（Java 未变则不必重编译），
   用 `play --mode native --loadfile` + 临时 ini 断言地图加载标记，记录日志与截图实测结果。
 
 ## 4. 第一批验收记录（VM 实测）
 
-（待实测后补记。）
+- 本机提交 `4bb733e3`（`precisionAlignedAbilities.json` + `PrecisionAlignedAbilitiesConfigurationTest` +
+  4 个已归档族配置的原子移除 + 4 个单测断言更新 + 文档与任务），**未推送**；
+  另有修复提交 `d1650177`（见下）。本机 `check_java_format.py --base origin/main` 检查
+  5 个变更 Java 文件通过（首轮 `FMT_INDENT: space indentation`，改为局部列表后通过），
+  `python tools/check_all.py` 16 checks / 0 issues。
+- 只读台账：`PASSIVE` 占位 id 由 115 降至 109；`audit-abilities` 复核
+  `hardcoded=113 behavior_ids=305 jass_ids=11 union=417`、`done=113 alias=304 todo=0`
+  （`behavior_ids` 不变，证明无重复注册）。
+- 按口径全量同步到 Debian 13 XFCE VM：基线 `1aba120`，归一化 5388/5399 个文件、无孤立删除；
+  `python3 tools/check_all.py` 16 checks / 0 issues。
+- `PrecisionAlignedAbilitiesConfigurationTest --rerun-tasks` → 1 test / 0 failures；真红把
+  `getAbilityUnitId` 全局替换成 `getAbilityDataAsID` → BUILD FAILED（`There were failing tests`），
+  还原后 BUILD SUCCESSFUL。
+- **整链首次失败与修复（如实记录）**：`test --lite` 首次报
+  `DataDrivenPassivesConfigurationTest > dataDrivenPassivesParseWithSemanticFields() FAILED`，
+  根因是该单测还断言了占位文件的总 id 数 `assertEquals(43, allIds.size())`，
+  移除 3 个占位 id 后应为 40。修复提交 `d1650177` 同步到 VM（scp 单文件 + 归一化 + 基线 `8ee264b`），
+  重跑 `test --lite` / `./gradlew build` / `verify --skip-build` 全通过。
+- 最终 `16 checks / 0 issues`、覆盖率 25.64% `OK: coverage gate passed`、changed-line 门 0/0 SKIP；
+  `openspec validate --all --strict` 93 passed / 0 failed。
+- native 冒烟：本批未改 `core/src` 生产 Java，沿用第十一批重编译的 native binary（未再次 `nativeCompile`）；
+  `play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m"`
+  `--wait 120 --steps 8 --out /tmp/native-smoke-precision-p1` → `OK: playtest log assertions passed`、`PLAY_EXIT=0`，
+  两条脚本输入 WARN（`Selecting a unit`、`CBehaviorMove - init path` 未观察到）；
+  日志 `/tmp/native-smoke-precision-p1/play.log`、截图 `/tmp/native-smoke-precision-p1/play.png`。
+  沿用既有 native cwd 边界：新增 JSON 配置在 native 冒烟中不加载，冒烟只验证启动与地图加载。
 
 ## Workflow follow-up
 
