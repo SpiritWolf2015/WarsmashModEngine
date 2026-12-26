@@ -327,6 +327,36 @@
   （本批同为纯配置变化、未改 `core/src` 生产 Java，native binary 未重编译）；
   第九批冒烟为 `OK: playtest log assertions passed`、`PLAY_EXIT=0`。
 
+## 14. 第十一批验收记录（VM 实测）
+
+- 本机提交 `e69642be`（`AURA` 模板范围修复、`hostileDotAuras.json`、
+  `HostileDotAuraConfigurationTest`、D10 与文档）、`fbcf2f60`（delta 规格补语义表与敌对光环契约），**均未推送**。
+  本机 `check_java_format.py --base origin/main` 检查 3 个变更 Java 文件通过（顺带收敛
+  `CAbilityAbilityBuilderAuraTemplate` 的 4 条存量格式诊断），`python tools/check_all.py`
+  16 checks / 0 issues，`openspec validate --all --strict` 88 passed。
+- 按口径全量同步到 Debian 13 XFCE VM：基线 `c7fe42b`，归一化 5336/5347 个文件、无孤立删除；
+  `python3 tools/check_all.py` 16 checks / 0 issues；`:core:compileJava` BUILD SUCCESSFUL in 3s。
+- 审计：`hardcoded=113 behavior_ids=156 jass_ids=11 union=268`、`done=113 alias=155 todo=149`
+  （上批 153 → 149）；`Aapl` / `ANpi` / `Apig` / `Atdg` 从 todo 消失，
+  本族 66 个 todo code 全部清零，剩余 149 个属其他机制族。
+- `HostileDotAuraConfigurationTest --rerun-tasks` → 1 test / 0 failures；
+  真红把 `templateType` 的 `AURA` 全局换成 `AURA_STATS` → `There were failing tests`，还原后绿。
+- `test --lite` / `./gradlew build` / `verify --skip-build` 全通过；
+  覆盖率 25.60% `OK: coverage gate passed`，openspec 88 passed。
+
+### native 重编译（如实记录资源抖动）
+
+- 本批改了 `core/src` 生产 Java（`CAbilityAbilityBuilderAuraTemplate`），需重编译。
+  首次清资源后 `python3 tools/warsmash.py native --full` 失败（`BUILD FAILED in 35m 40s`），
+  错误报告 `svm_err_b_20261226T174137.841_pid270320.md`：`[6/8] Compiling methods` 1974.7s、
+  `GC warning: 1060.1s spent in 1836 GCs ... Please ensure more than 5.16GiB of memory is available`，
+  与第八批前三次同型的 VM GC/swap 抖动，**不是本批 Java 代码的封闭世界或元数据错误**
+  （`[2/8] Performing analysis` 正常，18,938 types / 94,921 methods reachable）；
+  `--no-fallback` 固定不变，未采用报告建议的 `-H:+EnableFallbackCompilation`。
+  失败期间 VM 有外部 `rustc` / `rust-lld` 负载（load average 一度 19.39、swap 3.4GiB）。
+- 缓解：`./gradlew --stop`、`swapoff -a && swapon -a`、`sync; echo 3 > /proc/sys/vm/drop_caches`，
+  待负载回落后重试同一命令；native 冒烟在该重编译产出有效 binary 后执行，结果续记于下。
+
 ## Workflow follow-up
 
 - 本族 66 个 todo code 已在第十一批全部清零；下一步归档 change 并同步知识库文档，
