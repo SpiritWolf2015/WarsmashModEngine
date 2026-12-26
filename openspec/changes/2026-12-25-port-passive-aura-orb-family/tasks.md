@@ -181,7 +181,44 @@
 - `play --mode native --loadfile "(4)Legends.w3m"` → `OK: playtest log assertions passed`、`PLAY_EXIT=0`；
   地图标记命中 1 次、截图 232 KiB、两条脚本输入 WARN。冒烟只验证启动与地图加载，替换值对象由单测与真红覆盖。
 
+## 10. 第七批验收记录（VM 实测）
+
+- 本机提交 `8f179182`（资产字段通路、优先级状态、`CUnit` 挂载入口、两组单测、change 与文档），**未推送**。
+  本机 `check_java_format.py --base origin/main` 检查 8 个变更的 Java 文件通过，`python tools/check_all.py` 16 checks / 0 issues，
+  `openspec validate ... --strict` 通过。为避开自动生成拆分部件的 141 条存量格式诊断，攻击集合变化后的重挂载放在
+  `CUnit.setUnitSpecificCurrentAttacks()` 而不是改 `CUnitSetUnitSpecificCurrentAttacksPart1`。
+- 资产佐证：临时提取的 1.27a `Units\*AbilityFunc.txt` 显示 `[AHca]` 有 `Missileart` / `Missilearc=0.15` / `Missilespeed=1500`，
+  `[AHfa]` / `[AEpa]` / `[ANba]` 有 `Missileart` / `Missilespeed` / `MissileHoming=1`；四个箭 code 均无投射物字段缺失。
+- VM 同步基线 `dfcd764`（归一化 5325 个文件，无孤立删除），`python3 tools/check_all.py` 16 checks / 0 issues；
+  `:core:compileJava` 通过。
+- 定向单测：`AutocastArrowContractTest` 5、`CUnitAttackReplacementStateContractTest` 2、
+  `CUnitAttackReplacementEffectContractTest` 1、`CAbilityDataHeroSkillRegistrationTest` 18，共 26 tests / 0 failures。
+  两次真红（均 `--rerun-tasks`）：把 `AbilityFields.PROJECTILE_ART` 临时改成 `"MissileartX"` →
+  `abilityFuncProjectileFieldsDriveAttackReplacement` 1/5 failed（美术值变空串）；把
+  `CUnitAttackReplacementState.recomputeEffective()` 临时排除 `AUTOCAST` →
+  `highestDeclaredPriorityWinsAndFallsBackOnRemoval` 1/2 failed；两处还原后 26 tests 全绿。
+- `test --lite` / `./gradlew build` / `verify --skip-build` 全通过；16 checks / 0 issues、openspec 88 passed、
+  覆盖率 25.55% `OK: coverage gate passed`（上批 25.53%）。VM 副本的 `origin/main` 已指向同步基线，
+  因此 VM 侧格式 ratchet 输出 `SKIP: no Java file changed relative to origin/main`，增量检查由本机一侧承担。
+- 审计不变：`hardcoded=112 behavior_ids=98 jass_ids=11 union=209`、`done=112 alias=97 todo=214`
+  （本批为核心基建，不新增接线 code）。
+
+### native 重编译、VM 重启与冒烟
+
+- 清资源后 `python3 tools/warsmash.py native --full`：daemon 日志记录 `Finished generating 'warsmash' in 8m 0s`、
+  128.19 MiB 可执行文件；产物内含 `CUnitAttackReplacementState` 符号，`41.7s (8.6% of total time) in 3636 GCs`，
+  无 GC 抖动复发。编译刚结束后 VM 意外重启，SSH 会话被断开，包装脚本未回传 `BUILD SUCCESSFUL`；
+  重启后重跑同一命令 → `:desktop:nativeCompile UP-TO-DATE`、`BUILD SUCCESSFUL in 26s`，确认产物有效。
+- 首次 `play --mode native --loadfile "(4)Legends.w3m"` 报 `ERROR: timed out waiting for map load`，
+  日志为 `FileNotFoundException: /tmp/warsmash-native-smoke.ini`：VM 重启清空了 tmpfs 上的临时 ini，
+  与 native 产物无关。按原内容重建 663 字节 ini 后重跑 → `OK: playtest log assertions passed`，
+  `WarsmashGdxMapScreen - Loaded` 命中 1 次、截图 1.84 MiB、两条脚本输入 WARN
+  （`Selecting a unit`、`CBehaviorMove - init path` 未观察到），日志无 `ColdArrows` / `AttackReplacement` 相关异常。
+- 冒烟只验证启动、OpenGL 上下文与地图加载；资产字段数值与优先级裁决由两组单测与真红核对覆盖。
+  VM 重启后 `check_all.py` 与 `openspec validate ... --strict` 复核仍通过，工作区干净。
+
 ## Workflow follow-up
 
-- 本族后续批次：箭类 orb → 单位攻击附带 → 43 个被动 → `Aapl` 敌对 dot 光环；每批沿用同一验收链。
+- 本族后续批次：`ANbs` 击杀召唤（`NBA2` / `NBA3` / `Nbau` 字段已确认）→ 单位攻击附带按 `WorldEditStrings.txt`
+  语义表逐子族接线 → 43 个被动 → `Aapl` 敌对 dot 光环；每批沿用同一验收链。
 - 本族完成后归档 change 并同步知识库文档，然后进入 D5 下一族（召唤/变形/物品）。

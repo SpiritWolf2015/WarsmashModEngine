@@ -1,6 +1,6 @@
 ---
 title: 构建与测试
-last_updated: 2026-12-25
+last_updated: 2026-12-26
 status: complete
 ---
 
@@ -203,7 +203,7 @@ python tools/warsmash.py play --mode native --window --loadfile <map.w3m> --ini 
 
 `audit-abilities` 是只读的能力注册审计子命令（`done / alias / partial / todo` 状态清单，不写仓库文件、不新增门禁脚本）；
 `play --mode native` 是脚本化试玩并断言日志中 `WarsmashGdxMapScreen - Loaded` 标记的 native 冒烟入口，
-需要 X11 图形环境与指向正版资产的临时 ini（仓库默认 ini 路径无效），临时 ini 与冒烟日志不入库。必须显式给 `--loadfile` 加载地图：不带地图时游戏停在菜单，日志只有 `WarsmashGdxMenuScreen - Loaded`，等不到 `WarsmashGdxMapScreen - Loaded` 标记而超时。
+需要 X11 图形环境与指向正版资产的临时 ini（仓库默认 ini 路径无效），临时 ini 与冒烟日志不入库。必须显式给 `--loadfile` 加载地图：不带地图时游戏停在菜单，日志只有 `WarsmashGdxMenuScreen - Loaded`，等不到 `WarsmashGdxMapScreen - Loaded` 标记而超时。临时 ini 常放在 VM 的 `/tmp`，若 VM 重启会因 tmpfs 清空而报 `FileNotFoundException`，重新生成同一份 ini 再跑即可；该失败只影响启动配置，不是 native 产物的封闭世界问题。
 
 `shared/build.gradle` 里 `compileJava.dependsOn "generateProto"` 保证 protoc 生成源码先于编译。新增 `<module>/test/**/*.java` 会被 `java_source_files()` 纳入 H1/H2/H3/H4、2000/200 有效行、中文注释与增量格式 ratchet，因此测试类统一一文件一主体、无 lambda 与匿名类、`assertThrows` 用 try/catch 替代、TAB 缩进、固定种子与内存字节数组，不触碰渲染线程与 `Gdx.input`。
 
