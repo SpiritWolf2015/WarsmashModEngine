@@ -83,6 +83,14 @@ condition=isUnitValidTarget(getMatchingUnit))` + `iterationActions` 能精确表
 | `Adtn` | `Dtn1` 魔法损失(每单位)(A)、`Dtn2` 对召唤单位的伤害(B) | 300 / 0 / 范围迭代 + `damageTarget(B)` |
 | `Advm` | `dvm1`～`dvm6`，其中 `dvm5` 召唤单位伤害(E) | 200 / 0 / 范围迭代 + `damageTarget(E)` |
 
+第一批实际落地 7 个 code（`ACbf` / `ACtc` / `Adtn` / `Advm` 用范围迭代 + `damageTarget`，
+`AOeq` / `Alsh` / `ANmo` 用 `createTimedTickingBuff` + `periodicExecute`）：
+`AOhw` 的 `Ocl1` 语义名是「每个目标的伤害」而能力是治疗波，`Ocl2` 目标数量与 `Ocl3` 伤害衰减
+需要跳跃链，逐条确认后留第二批引导/波次批次，不凭技能名猜 `heal` 形状。
+周期条目在 `onBeginCasting` 用 `storeValueLocally` 存 `getTargetedLocation`，tick 内用
+`getStoredLocationByKey` 定位，使波次围绕目标点而非施法者；`AOeq` / `Alsh` 的间隔按元数据
+「每秒」取 `rawFloat 1`，`ANmo` 的间隔取 `Esf2`（DataB）确认列。
+
 **已知边界（不冒充完整实现）**：波次的美术/投射物、`launchWave` 的行进命中判定、`fireSalvo` 的燃烧地面、
 引导的打断与闪电束、目标上限与伤害衰减、建筑专用伤害判据、按地形/单位的过滤以及 `targs1` 精细校验
 均未复刻；召唤特效、`Area1` 之外的范围列与英雄/召唤物判据同样留精度批次。

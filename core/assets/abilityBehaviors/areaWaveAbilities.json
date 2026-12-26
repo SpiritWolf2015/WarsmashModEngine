@@ -1,0 +1,436 @@
+{
+  "abilityList": [
+    {
+      "ids": [
+        {
+          "id": "ACbf"
+        },
+        {
+          "id": "ACtc"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+          "location": {
+            "type": "getTargetedLocation"
+          },
+          "range": {
+            "type": "getAbilityArea"
+          },
+          "condition": {
+            "type": "isUnitValidTarget",
+            "target": {
+              "type": "getMatchingUnit"
+            }
+          },
+          "iterationActions": [
+            {
+              "type": "damageTarget",
+              "source": {
+                "type": "getCastingUnit"
+              },
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "damageType": {
+                "type": "getDamageTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "MAGIC"
+                }
+              },
+              "damage": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Adtn"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+          "location": {
+            "type": "getTargetedLocation"
+          },
+          "range": {
+            "type": "getAbilityArea"
+          },
+          "condition": {
+            "type": "isUnitValidTarget",
+            "target": {
+              "type": "getMatchingUnit"
+            }
+          },
+          "iterationActions": [
+            {
+              "type": "damageTarget",
+              "source": {
+                "type": "getCastingUnit"
+              },
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "damageType": {
+                "type": "getDamageTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "MAGIC"
+                }
+              },
+              "damage": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "B"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Advm"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+          "location": {
+            "type": "getTargetedLocation"
+          },
+          "range": {
+            "type": "getAbilityArea"
+          },
+          "condition": {
+            "type": "isUnitValidTarget",
+            "target": {
+              "type": "getMatchingUnit"
+            }
+          },
+          "iterationActions": [
+            {
+              "type": "damageTarget",
+              "source": {
+                "type": "getCastingUnit"
+              },
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "damageType": {
+                "type": "getDamageTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "MAGIC"
+                }
+              },
+              "damage": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "E"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AOeq"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onBeginCasting": [
+        {
+          "type": "storeValueLocally",
+          "key": {
+            "type": "rawString",
+            "value": "targetLoc"
+          },
+          "valueToStore": {
+            "type": "getTargetedLocation"
+          }
+        }
+      ],
+      "onEndCasting": [
+        {
+          "type": "createTimedTickingBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          },
+          "onTickActions": [
+            {
+              "type": "periodicExecute",
+              "delaySeconds": {
+                "type": "rawFloat",
+                "value": "1"
+              },
+              "unique": {
+                "type": "rawString",
+                "value": "earthquakeWave"
+              },
+              "periodicActions": [
+                {
+                  "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+                  "location": {
+                    "type": "getStoredLocationByKey",
+                    "key": {
+                      "type": "rawString",
+                      "value": "targetLoc"
+                    }
+                  },
+                  "range": {
+                    "type": "getAbilityArea"
+                  },
+                  "condition": {
+                    "type": "isUnitValidTarget",
+                    "target": {
+                      "type": "getMatchingUnit"
+                    }
+                  },
+                  "iterationActions": [
+                    {
+                      "type": "damageTarget",
+                      "source": {
+                        "type": "getBuffCastingUnit"
+                      },
+                      "target": {
+                        "type": "getEnumUnit"
+                      },
+                      "damageType": {
+                        "type": "getDamageTypeFromString",
+                        "id": {
+                          "type": "rawString",
+                          "value": "MAGIC"
+                        }
+                      },
+                      "damage": {
+                        "type": "getAbilityDataAsFloat",
+                        "dataField": "B"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Alsh"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onBeginCasting": [
+        {
+          "type": "storeValueLocally",
+          "key": {
+            "type": "rawString",
+            "value": "targetLoc"
+          },
+          "valueToStore": {
+            "type": "getTargetedLocation"
+          }
+        }
+      ],
+      "onEndCasting": [
+        {
+          "type": "createTimedTickingBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          },
+          "onTickActions": [
+            {
+              "type": "periodicExecute",
+              "delaySeconds": {
+                "type": "rawFloat",
+                "value": "1"
+              },
+              "unique": {
+                "type": "rawString",
+                "value": "lightningShieldWave"
+              },
+              "periodicActions": [
+                {
+                  "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+                  "location": {
+                    "type": "getStoredLocationByKey",
+                    "key": {
+                      "type": "rawString",
+                      "value": "targetLoc"
+                    }
+                  },
+                  "range": {
+                    "type": "getAbilityArea"
+                  },
+                  "condition": {
+                    "type": "isUnitValidTarget",
+                    "target": {
+                      "type": "getMatchingUnit"
+                    }
+                  },
+                  "iterationActions": [
+                    {
+                      "type": "damageTarget",
+                      "source": {
+                        "type": "getBuffCastingUnit"
+                      },
+                      "target": {
+                        "type": "getEnumUnit"
+                      },
+                      "damageType": {
+                        "type": "getDamageTypeFromString",
+                        "id": {
+                          "type": "rawString",
+                          "value": "MAGIC"
+                        }
+                      },
+                      "damage": {
+                        "type": "getAbilityDataAsFloat",
+                        "dataField": "A"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "ANmo"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onBeginCasting": [
+        {
+          "type": "storeValueLocally",
+          "key": {
+            "type": "rawString",
+            "value": "targetLoc"
+          },
+          "valueToStore": {
+            "type": "getTargetedLocation"
+          }
+        }
+      ],
+      "onEndCasting": [
+        {
+          "type": "createTimedTickingBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          },
+          "onTickActions": [
+            {
+              "type": "periodicExecute",
+              "delaySeconds": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "B"
+              },
+              "unique": {
+                "type": "rawString",
+                "value": "monsoonWave"
+              },
+              "periodicActions": [
+                {
+                  "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+                  "location": {
+                    "type": "getStoredLocationByKey",
+                    "key": {
+                      "type": "rawString",
+                      "value": "targetLoc"
+                    }
+                  },
+                  "range": {
+                    "type": "getAbilityArea"
+                  },
+                  "condition": {
+                    "type": "isUnitValidTarget",
+                    "target": {
+                      "type": "getMatchingUnit"
+                    }
+                  },
+                  "iterationActions": [
+                    {
+                      "type": "damageTarget",
+                      "source": {
+                        "type": "getBuffCastingUnit"
+                      },
+                      "target": {
+                        "type": "getEnumUnit"
+                      },
+                      "damageType": {
+                        "type": "getDamageTypeFromString",
+                        "id": {
+                          "type": "rawString",
+                          "value": "MAGIC"
+                        }
+                      },
+                      "damage": {
+                        "type": "getAbilityDataAsFloat",
+                        "dataField": "A"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    }
+  ]
+}

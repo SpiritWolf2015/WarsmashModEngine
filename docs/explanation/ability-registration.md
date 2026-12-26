@@ -126,6 +126,15 @@ todo 由 104 降至 92，本族 55 个 code 至此全部有定义；重复命中
 「沿用 VM 全量同步 + 真红真绿 + 整链 + native 冒烟」「未确认语义不凭技能名猜测」四条契约；
 族内 todo 由 149 降至 92（其余属其他机制族）。后续按 D5 族顺序进入「引导 / 波次 / 区域」族。
 
+按 D5 族顺序进入「引导 / 波次 / 区域」族：92 个 todo 中该族 33 个（区域 26 个 `Area1` 非空、
+引导/波次 11 个 handler 关键词、3 个 `Cast1>0`，含重叠），基建 `createTimedTickingBuff` +
+`periodicExecute`、范围迭代与 `beginChanneling` / `finishChanneling` 本来就在。
+第一批按 `Ucs1` / `Ctc1` / `Dtn2` / `dvm5` / `Oeq2` / `Lsh1` / `Esf1` / `Esf2` 语义新建
+`areaWaveAbilities.json`，为 `ACbf` / `ACtc` / `Adtn` / `Advm` 接由 `getAbilityArea` +
+`getAbilityDataAsFloat` 驱动的范围伤害，为 `AOeq` / `Alsh` / `ANmo` 接由 `getAbilityDuration` +
+`periodicExecute` 驱动的周期波次（目标点经 `storeValueLocally` 传入 tick）；todo 由 92 降至 85。
+`AOhw` 的治疗波跳跃链、波次美术与行进命中判定仍属近似边界，留第二批。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。

@@ -11,11 +11,11 @@
 
 ## 2. 第一批：区域/波次子族
 
-- [ ] 2.1 按 design D6 的字段语义表新建 `abilityBehaviors` 配置，为第一批 code 接上由
+- [x] 2.1 按 design D6 的字段语义表新建 `abilityBehaviors` 配置，为第一批 code 接上由
   `getAbilityArea` / `getAbilityDataAsFloat` / `getAbilityDataAsInteger` / `getAbilityDuration`
   驱动的 `NORMAL_POINTTARGET` 范围迭代与周期结算。
-- [ ] 2.2 新增解析契约单测，断言新文件可解析、id 集合与类型正确、范围与伤害来自数据字段而非字面量。
-- [ ] 2.3 跑 `warsmash.py audit-abilities --asset-codes` 记录 todo 前后变化，并同步
+- [x] 2.2 新增解析契约单测，断言新文件可解析、id 集合与类型正确、范围与伤害来自数据字段而非字面量。
+- [x] 2.3 跑 `warsmash.py audit-abilities --asset-codes` 记录 todo 前后变化，并同步
   `docs/explanation/ability-registration.md` 的族进度。
 
 ## 3. 集成验收
