@@ -1,0 +1,151 @@
+{
+  "abilityList": [
+    {
+      "ids": [
+        {
+          "id": "Aapl"
+        }
+      ],
+      "type": "TEMPLATE",
+      "templateFields": {
+        "templateType": "AURA",
+        "addToAuraActions": [
+          {
+            "type": "createTimedTickingBuff",
+            "buffId": {
+              "type": "getFirstBuffId"
+            },
+            "duration": {
+              "type": "getAbilityDataAsFloat",
+              "dataField": "A"
+            },
+            "onTickActions": [
+              {
+                "type": "periodicExecute",
+                "delaySeconds": {
+                  "type": "rawFloat",
+                  "value": "1"
+                },
+                "unique": {
+                  "type": "rawString",
+                  "value": "hostileAuraDot"
+                },
+                "periodicActions": [
+                  {
+                    "type": "damageTarget",
+                    "source": {
+                      "type": "getBuffCastingUnit"
+                    },
+                    "target": {
+                      "type": "getBuffedUnit"
+                    },
+                    "damageType": {
+                      "type": "getDamageTypeFromString",
+                      "id": {
+                        "type": "rawString",
+                        "value": "MAGIC"
+                      }
+                    },
+                    "damage": {
+                      "type": "getAbilityDataAsFloat",
+                      "dataField": "B"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "addBuff",
+            "target": {
+              "type": "getCastingUnit"
+            },
+            "buff": {
+              "type": "getLastCreatedBuff"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ids": [
+        {
+          "id": "ANpi"
+        },
+        {
+          "id": "Apig"
+        }
+      ],
+      "type": "TEMPLATE",
+      "templateFields": {
+        "templateType": "AURA",
+        "addToAuraActions": [
+          {
+            "type": "createTimedTickingBuff",
+            "buffId": {
+              "type": "getFirstBuffId"
+            },
+            "duration": {
+              "type": "getAbilityDuration"
+            },
+            "onTickActions": [
+              {
+                "type": "periodicExecute",
+                "delaySeconds": {
+                  "type": "rawFloat",
+                  "value": "1"
+                },
+                "unique": {
+                  "type": "rawString",
+                  "value": "hostileAuraDot"
+                },
+                "periodicActions": [
+                  {
+                    "type": "damageTarget",
+                    "source": {
+                      "type": "getBuffCastingUnit"
+                    },
+                    "target": {
+                      "type": "getBuffedUnit"
+                    },
+                    "damageType": {
+                      "type": "getDamageTypeFromString",
+                      "id": {
+                        "type": "rawString",
+                        "value": "MAGIC"
+                      }
+                    },
+                    "damage": {
+                      "type": "getAbilityDataAsFloat",
+                      "dataField": "A"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "addBuff",
+            "target": {
+              "type": "getCastingUnit"
+            },
+            "buff": {
+              "type": "getLastCreatedBuff"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ids": [
+        {
+          "id": "Atdg"
+        }
+      ],
+      "type": "TEMPLATE",
+      "templateFields": {
+        "templateType": "AURA"
+      }
+    }
+  ]
+}

@@ -166,6 +166,31 @@ D8 未接的 `AIcb` / `Afbk` / `AIlp` 按 `AbilityMetaData.csv` 的语义列分�
 `DataDrivenPassivesConfigurationTest` 断言 13 个条目、43 个不重复 id、模板类型与字段来源；
 占位条目显式断言 `onAddAbility` 为空，避免把注册误读成行为实现。
 
+### D10 `Aapl` 敌对 dot 光环与 `AURA` 模板基建修复
+
+1.27a 语义表给出 `Aapl`（疾病云雾）：`Apl1`(A) 光环持续时间 120、`Apl2`(B) 每秒伤害 1、
+`Apl3`(C) 灾祸守卫持续时间、`Aplu` 灾祸守卫单位类型(uplg)，`Area1=176`、
+`targs1=ground,enemy,organic,neutral`（敌对）、`BuffID1=Bapl`。
+`openwar3` 的 `AURA_BUFFS` 注释也明确它是唯一敌对光环，疾病 buff 持续 A 秒，
+所以目标走出云后仍掉血、且不可驱散。
+
+本项目 `CAbilityAbilityBuilderAuraTemplate` 是唯一带 `addToAuraActions` 的模板，但存在两处基建缺口：
+范围取 `getCastRange()`（Aapl 的 `Rng1` 为空、`Area1` 才是光环范围），且进入/离开光环时
+无条件 `unit.add(game, buff)` / `remove`，而该 `buff` 字段从未初始化。第十一批把范围改为 `getArea()`、
+为 null buff 加守卫，并顺带收敛该文件的 4 条存量格式诊断（未使用 import、常量命名、两处行尾空白）。
+这不改变既有 `AURA_STATS` 模板与 16 项门禁，也没有其他在库配置使用 `AURA` 模板。
+
+新建 `hostileDotAuras.json`，三个条目用 `AURA` 模板的 `addToAuraActions`：
+`Aapl` 挂 `createTimedTickingBuff`（时长 `Apl1` A、每 1 秒由 `periodicExecute` 结算 `Apl2` B 魔法伤害）；
+`ANpi` / `Apig`（永久献祭，`Eim1` A = 每个间隔时间的伤害、`Dur1`=1 秒）共用同一 tick 形状，
+时长取 `getAbilityDuration`；`Atdg` 的持续期不由 `Dur1` 提供，仅做 `AURA` 占位注册。
+不写 `removeFromAuraActions`，使 dot 随目标走出云继续，符合疾病语义。
+
+**已知边界**：dot 伤害归属记为受影响单位自身（`getBuffCastingUnit` 在 `addToAuraActions` 的
+上下文里是被光环命中的单位），不是光环拥有者；不可驱散、灾祸守卫召唤、`Atdg` 的
+中等/小范围分级（Tdg2..5）与 `ANpi` 的每秒魔法消耗（Eim2）/魔法缓冲（Eim3）未复刻。
+冒烟只验证启动与地图加载，不声称对战中的光环数值已与原版对齐。
+
 ## Risks / Trade-offs
 
 - [JSON 配置语法错误在运行时才暴露] → 用 `AbilityBuilderParserUtil` 的解析器契约单测覆盖新增文件，并在 native 冒烟里观察启动日志。

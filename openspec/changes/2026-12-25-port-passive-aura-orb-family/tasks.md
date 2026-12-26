@@ -66,6 +66,11 @@
   占位条目无动作并留下一族边界。新增 `DataDrivenPassivesConfigurationTest` 断言条目数、
   43 个不重复 id、模板类型、字段来源与占位条目为空动作；`ANpi` / `Apig` / `Atdg` 留 `AURA` 模板批次。
 
+- [x] 2.13 第十一批（`Aapl` 敌对 dot 光环）：修 `CAbilityAbilityBuilderAuraTemplate` 的范围来源为
+  `getArea()`、为 null buff 加守卫并收敛 4 条存量格式诊断；新建 `hostileDotAuras.json`
+  按 `Apl1` / `Apl2` 与 `Eim1` 语义接 `Aapl` / `ANpi` / `Apig`，`Atdg` 占位注册；
+  新增 `HostileDotAuraConfigurationTest` 断言 AURA 模板契约、id 集合、字段来源与动作列表。
+
 ## 3. 集成验收
 
 - [x] 3.1 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、`python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。
@@ -306,6 +311,7 @@
 
 ## Workflow follow-up
 
-- 本族后续批次：`Aapl` 敌对 dot 光环（含 `ANpi` / `Apig` / `Atdg` 同机制）→ 归档；
+- 本族 66 个 todo code 已在第十一批全部清零；下一步归档 change 并同步知识库文档，
+  然后进入 D5 下一族（召唤/变形/物品）。
   每批沿用同一验收链。
 - 本族完成后归档 change 并同步知识库文档，然后进入 D5 下一族（召唤/变形/物品）。
