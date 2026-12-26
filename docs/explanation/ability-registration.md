@@ -204,6 +204,12 @@ native 冒烟」「未确认语义不凭技能名猜测」五条契约；族内 
 占位数由 109 降至 102（有语义行 52 → 45），`behavior_ids=305`、`todo=0` 不变，无重复注册。
 侦察类型枚举、驱散判据与召唤物伤害上限仍属近似边界，留后续精度批次。
 
+第三批按 `Cri1` / `Nmr1` / `Adm2` / `Esn1` / `cyc1` 语义把 `Acri` 接
+`createNonStackingStatBuff(negativeFloat(A))`、`ANmr` 接 `createTimedTickingBuff` +
+`subtractMp(A)`、`Aadm` 接 `damageTarget(B)`、`Aesn` 接 `createLocationVisionModifier`、
+`Acyc` 接限时 buff；五个 id 从 `unitStateAbilities.json` 的占位条目原子移除。
+占位数由 102 降至 97（有语义行 45 → 40），`behavior_ids=305`、`todo=0` 不变，无重复注册。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。

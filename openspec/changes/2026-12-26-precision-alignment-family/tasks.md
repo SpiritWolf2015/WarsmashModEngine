@@ -98,6 +98,23 @@
   日志 `/tmp/native-smoke-precision-p2/play.log`、截图 `/tmp/native-smoke-precision-p2/play.png`。
   沿用既有 native cwd 边界：新增 JSON 配置在 native 冒烟中不加载，冒烟只验证启动与地图加载。
 
+## 7. 第三批：单位减益与侦察组
+
+- [x] 7.1 按 `Cri1` / `Nmr1` / `Adm2` / `Esn1` / `cyc1` 语义把 `Acri` / `ANmr` / `Aadm` /
+  `Aesn` / `Acyc` 从 `unitStateAbilities.json` 的占位条目原子移除，追加到
+  `precisionAlignedAbilities.json`（design D6），并同步更新 2 个单测的断言。
+- [x] 7.2 只读统计占位数前后变化、跑 `warsmash.py audit-abilities --asset-codes` 确认 todo 仍为 0，
+  并同步 `docs/explanation/ability-registration.md`。
+- [ ] 7.3 本机跑 `check_java_format.py --base origin/main`、`check_all.py`，做本地提交并报告 hash（明确**未推送**）。
+- [ ] 7.4 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 定向单测 / 真红真绿 /
+  `test --lite` / `./gradlew build` / `verify --skip-build`，报告 16 项门禁、openspec 与覆盖率实测输出。
+- [ ] 7.5 执行 native 冒烟：纯配置变化沿用现有 native binary，用
+  `play --mode native --loadfile` + 临时 ini 断言地图加载标记，记录日志与截图实测结果。
+
+## 8. 第三批验收记录（VM 实测）
+
+（待实测后补记。）
+
 ## Workflow follow-up
 
 - 后续精度批次按 design D1/D3 的台账与模板可用性推进剩余 109 个占位。

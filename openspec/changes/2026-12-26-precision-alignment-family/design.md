@@ -89,6 +89,26 @@
 其余 102 个占位（含 45 个有语义行但形状未确认者，如 `Acri` 减益、`ANht` 敌对光环、
 `AIcf` 火焰披风、`AIbl` 种族列表、`Aspb` 法术书列表）留后续精度批次。
 
+### D6 第三批：单位减益与侦察组
+
+按 D1/D2 口径从剩余 102 个占位（45 个有语义行）中再选 5 个形状明确者，全部来自
+`unitStateAbilities.json` 的占位条目：
+
+| code | 元数据行 / 语义 | 接线形状 |
+|---|---|---|
+| `Acri` | `Cri1` 移动速度减少(A)、`Cri2` 攻速减少(B)、`Cri3` 伤害减少(C)、`Dur1=60` | `NORMAL_UNITTARGET` + `createTimedBuff(getAbilityDuration)` + `createNonStackingStatBuff(MVSPD, negativeFloat(A))` |
+| `ANmr` | `Nmr1` 每秒魔法消耗(A)、`Dur1=30` | `createTimedTickingBuff(getAbilityDuration)` + `periodicExecute` + `subtractMp(A)` |
+| `Aadm` | `Adm1` 魔法损失(A)、`Adm2` 召唤单位伤害(B) | `NORMAL_UNITTARGET` + `damageTarget(B)` |
+| `Aesn` | `Esn1` 飞行视野范围(A)、`Esn2`～`Esn4` 盘旋/猫头鹰数量 | `NORMAL_POINTTARGET` + `createLocationVisionModifier(radius=getAbilityDataAsFloat A, duration=getAbilityDuration)` |
+| `Acyc` | `cyc1` 可以被驱散(A)、`Dur1=20` | `NORMAL_UNITTARGET` + `createTimedBuff(getAbilityDuration)` + `addBuff` |
+
+占位数由 102 降至 97，有语义行的占位由 45 降至 40。
+
+**已知边界（不冒充完整实现）**：`Acri` 只接了 `Cri1` 移速减少，`Cri2`/`Cri3` 与 stat buff 的
+限时移除未复刻；`ANmr` 的驱散与魔法损失上限、`Aadm` 的召唤物判据与驱散效果、
+`Aesn` 的猫头鹰数量/盘旋高度、`Acyc` 的可驱散判据均未复刻。
+其余 97 个占位（40 个有语义行）多为列表/枚举/收费/AI 形状，留后续精度批次。
+
 ## Risks / Trade-offs
 
 - [同一 id 重复注册导致覆盖顺序不确定] → D2 要求原子移除并单测断言占位数量。

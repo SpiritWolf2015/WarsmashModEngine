@@ -342,6 +342,206 @@
           ]
         }
       ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Acri"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          },
+          "onAddActions": [
+            {
+              "type": "createNonStackingStatBuff",
+              "buffType": {
+                "type": "getNonStackingStatBuffTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "MVSPD"
+                }
+              },
+              "stackingKey": {
+                "type": "rawString",
+                "value": "cripple"
+              },
+              "value": {
+                "type": "negativeFloat",
+                "value": {
+                  "type": "getAbilityDataAsFloat",
+                  "dataField": "A"
+                }
+              }
+            },
+            {
+              "type": "addNonStackingStatBuff",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedNonStackingStatBuff"
+              }
+            }
+          ]
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "ANmr"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedTickingBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          },
+          "onTickActions": [
+            {
+              "type": "periodicExecute",
+              "delaySeconds": {
+                "type": "rawFloat",
+                "value": "1"
+              },
+              "unique": {
+                "type": "rawString",
+                "value": "mindRot"
+              },
+              "periodicActions": [
+                {
+                  "type": "subtractMp",
+                  "target": {
+                    "type": "getBuffedUnit"
+                  },
+                  "amount": {
+                    "type": "getAbilityDataAsFloat",
+                    "dataField": "A"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Aadm"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "damageTarget",
+          "source": {
+            "type": "getCastingUnit"
+          },
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "damageType": {
+            "type": "getDamageTypeFromString",
+            "id": {
+              "type": "rawString",
+              "value": "MAGIC"
+            }
+          },
+          "damage": {
+            "type": "getAbilityDataAsFloat",
+            "dataField": "B"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Aesn"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "createLocationVisionModifier",
+          "location": {
+            "type": "getTargetedLocation"
+          },
+          "radius": {
+            "type": "getAbilityDataAsFloat",
+            "dataField": "A"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          },
+          "player": {
+            "type": "getOwnerOfUnit",
+            "unit": {
+              "type": "getCastingUnit"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Acyc"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
     }
   ]
 }
