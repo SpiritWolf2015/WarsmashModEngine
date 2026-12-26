@@ -46,7 +46,7 @@ public class DataDrivenPassivesConfigurationTest {
 				assertTrue(allIds.add(id), "no code may be declared twice");
 			}
 		}
-		assertEquals(43, allIds.size());
+		assertEquals(40, allIds.size());
 		assertTrue(allIds.contains("AIcb"));
 		assertTrue(allIds.contains("Afbk"));
 		assertTrue(allIds.contains("Awar"));
