@@ -48,6 +48,26 @@
   已知边界：native binary 的 cwd 是 `desktop/build/native/nativeCompile`，不含 `abilityBehaviors` 目录，
   新增 JSON 配置在 native 冒烟中不加载；配置正确性由解析契约单测与真红核对覆盖，冒烟只验证启动与地图加载。
 
+## 5. 第二批：变形子族
+
+- [x] 5.1 按 `Emeu` / `Eme1` / `Eme2` / `Eme3` / `Eme4` / `Ply1`～`Ply5` 语义新建
+  `core/assets/abilityBehaviors/morphAbilities.json`，为 `ANcr` / `ANrg` / `Aply` 接
+  `transformUnitInstant` 的数据驱动变形，为 `AOhx` 接时限 buff 占位并写明候选列表边界（design D7）。
+- [x] 5.2 新增 `MorphAbilitiesConfigurationTest`，断言新文件可解析、id 集合与类型正确、
+  形态单位与时长来自数据字段而非字面量。
+- [x] 5.3 跑 `warsmash.py audit-abilities --asset-codes` 记录 todo 144 → 140，并同步
+  `docs/explanation/ability-registration.md` 的族进度。
+- [ ] 5.4 本机跑 `check_java_format.py --base origin/main`、`check_openspec.py`、
+  `python tools/check_all.py`，做本地提交并报告 hash（明确**未推送**）。
+- [ ] 5.5 按 VM 同步口径全量同步到 Debian 13 XFCE VM，跑编译 / 定向单测 / 真红真绿 /
+  `test --lite` / `./gradlew build` / `verify --skip-build`，报告 16 项门禁、openspec 与覆盖率实测输出。
+- [ ] 5.6 执行 native 冒烟：纯配置变化沿用现有 native binary，用
+  `play --mode native --loadfile` + 临时 ini 断言地图加载标记，记录日志与截图实测结果。
+
+## 6. 第二批验收记录（VM 实测）
+
+（待实测后补记。）
+
 ## Workflow follow-up
 
 - 本族后续批次：变形子族 → 物品子族 → 引导/复活等复杂召唤；每批沿用同一验收链。

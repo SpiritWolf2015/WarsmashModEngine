@@ -87,6 +87,30 @@
 `Aeye` 的视野与反隐、`Ahwd` 的治疗光环均未复刻；召唤特效、`targs1` 目标校验与守卫触发 AI 也未复刻。
 `createUnit` 的 `playerIndex` 省略，归属施法者玩家；`explode` 固定为 false。这些留后续精度批次。
 
+### D7 第二批变形子族的语义表与边界
+
+按 D1 口径核对 1.27a `AbilityMetaData.csv` 与 `AbilityData.csv`，变形子族 4 个 todo 的字段：
+
+| code | 元数据行 / 语义 | `UnitID1` / `DataA1` / `DataB1` / `Dur1` / `HeroDur1` |
+|---|---|---|
+| `ANcr` | `Emeu` 交替形态单位、`Eme1` 普通形态单位、`Eme2` 变形旗帜、`Eme3`/`Eme4` 高度/着陆时长 | `Nalm` / `Nalc` / `1` / `0.35` / `15` |
+| `ANrg` | 同上 | `Nrob` / `Ntin` / `1` / `1.5` / `0` |
+| `Aply` | `Ply1` 最大野生生物等级、`Ply2` 变形单位-地面、`Ply3`/`Ply4`/`Ply5` 空中/两栖/水中 | 空 / `5` / `nshe` / `60` / `60` |
+| `AOhx` | 同 `Ply*` 行 | 空 / `99` / `npig,nsea,...` 候选列表 / `15` / `4` |
+
+`ANcr` / `ANrg` 用 `NORMAL_NOTARGET` + `transformUnitInstant`：交替形态取 `getAbilityUnitId`（`Emeu`），
+普通形态取 `getAbilityDataAsID A`（`Eme1`），`permanent` / `requiresPayment` 由 `Eme2` 的位标志
+（`i&` 8 / 16）驱动，变形时间取 `getAbilityDuration`、强制变回时间取 `getAbilityHeroDuration`、
+buff 取 `getFirstBuffId`；再用 `isTransformingToAlternate` 切开关状态。`Aply` 用 `NORMAL_UNITTARGET`
++ `transformUnitInstant`，地面形态取 `getAbilityDataAsID B`（`Ply2` 确认为 `nshe`），时长取
+`getAbilityDuration`。
+
+**已知边界（不冒充完整实现）**：`AOhx` 的 `Ply2`/`Ply3`/`Ply4`/`Ply5` 都是逗号分隔的候选单位列表，
+现有 abilitybuilder 没有字符串拆分回调，`getAbilityDataAsID` 对非 4 字符串会抛
+`IllegalArgumentException`；因此该 code 只按 `BOhx` + `Dur1`/`HeroDur1` 挂限时 buff 作占位接线，
+不读取候选列表。`ANcr` 的移动/攻速奖励、`ANrg` 的力量/防御奖励（信息面板列）、变形特效、
+`Eme3`/`Eme4` 高度与着陆插值、金币/木材/人口费用显示字段均未复刻；留精度批次。
+
 ## Risks / Trade-offs
 
 - [JSON 配置语法错误在运行时才暴露] → 用 `AbilityBuilderParserUtil` 的解析器契约单测覆盖新增文件，并在 native 冒烟里观察启动日志。

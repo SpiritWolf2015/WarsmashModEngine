@@ -1,0 +1,157 @@
+{
+  "abilityList": [
+    {
+      "ids": [
+        {
+          "id": "ANcr"
+        },
+        {
+          "id": "ANrg"
+        }
+      ],
+      "type": "NORMAL_NOTARGET",
+      "displayFields": {
+        "toggleable": {
+          "type": "rawBoolean",
+          "value": "true"
+        },
+        "castToggleOff": {
+          "type": "rawBoolean",
+          "value": "true"
+        },
+        "alternateUnitId": {
+          "type": "getAbilityUnitId"
+        }
+      },
+      "onBeginCasting": [
+        {
+          "type": "transformUnitInstant",
+          "unit": {
+            "type": "getCastingUnit"
+          },
+          "baseUnitId": {
+            "type": "getAbilityDataAsID",
+            "dataField": "A"
+          },
+          "alternateUnitId": {
+            "type": "getAbilityUnitId"
+          },
+          "permanent": {
+            "type": "i2b",
+            "value": {
+              "type": "i&",
+              "value1": {
+                "type": "getAbilityDataAsInteger",
+                "dataField": "B"
+              },
+              "value2": {
+                "type": "rawInteger",
+                "value": 8
+              }
+            }
+          },
+          "requiresPayment": {
+            "type": "i2b",
+            "value": {
+              "type": "i&",
+              "value1": {
+                "type": "getAbilityDataAsInteger",
+                "dataField": "B"
+              },
+              "value2": {
+                "type": "rawInteger",
+                "value": 16
+              }
+            }
+          },
+          "transformTime": {
+            "type": "getAbilityDuration"
+          },
+          "duration": {
+            "type": "getAbilityHeroDuration"
+          },
+          "buffId": {
+            "type": "getFirstBuffId"
+          }
+        },
+        {
+          "type": "if",
+          "condition": {
+            "type": "isTransformingToAlternate"
+          },
+          "thenActions": [
+            {
+              "type": "activateToggledAbility"
+            }
+          ],
+          "elseActions": [
+            {
+              "type": "deactivateToggledAbility"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Aply"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "transformUnitInstant",
+          "unit": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "alternateUnitId": {
+            "type": "getAbilityDataAsID",
+            "dataField": "B"
+          },
+          "permanent": {
+            "type": "rawBoolean",
+            "value": "false"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          },
+          "buffId": {
+            "type": "getFirstBuffId"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AOhx"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration",
+            "target": {
+              "type": "getAbilityTargetedUnit"
+            }
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    }
+  ]
+}
