@@ -354,8 +354,19 @@
   （`[2/8] Performing analysis` 正常，18,938 types / 94,921 methods reachable）；
   `--no-fallback` 固定不变，未采用报告建议的 `-H:+EnableFallbackCompilation`。
   失败期间 VM 有外部 `rustc` / `rust-lld` 负载（load average 一度 19.39、swap 3.4GiB）。
-- 缓解：`./gradlew --stop`、`swapoff -a && swapon -a`、`sync; echo 3 > /proc/sys/vm/drop_caches`，
-  待负载回落后重试同一命令；native 冒烟在该重编译产出有效 binary 后执行，结果续记于下。
+- 第二次重试在外部 `rustc` 负载（load average 9.24–15.14、swap 3.1GiB）下推进 1h4m 仍停在
+  `[5/8] Inlining methods` 后的编译阶段、无错误报告也无 binary，按 PID 终止该次编译并再次清资源；
+  这是主动止损而非伪装通过，如实记录。
+- 缓解措施沿用 `./gradlew --stop`、`swapoff -a && swapon -a`、`sync; echo 3 > /proc/sys/vm/drop_caches`。
+  待负载回落到 2.82、swap 清零、可用内存 7.26GiB 后第三次同一命令成功：
+  `Finished generating 'warsmash' in 5m 42s`、`BUILD SUCCESSFUL in 6m 6s`、128.19MiB 可执行文件，
+  `SKIP: native diagnostics post-processing`；编译时间从 35m40s（失败）/1h4m（止损）降到 6m6s，
+  进一步印证前两次为 VM 资源争用而非本批 Java 代码的封闭世界或元数据错误。
+- `play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m"`
+  `--wait 120 --steps 8 --out /tmp/native-smoke-p11` → `OK: playtest log assertions passed`、`PLAY_EXIT=0`，
+  两条脚本输入 WARN（`Selecting a unit`、`CBehaviorMove - init path` 未观察到）。
+  日志无 `AuraTemplate` / `HostileDot` 相关异常；冒烟只验证启动、OpenGL 上下文与地图加载，
+  `Aapl` 光环的数值与周期行为由 `HostileDotAuraConfigurationTest` 与真红核对覆盖。
 
 ## Workflow follow-up
 
