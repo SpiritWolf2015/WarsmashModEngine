@@ -147,3 +147,25 @@
 - [x] 5.1 复核 16 项门禁 / 8 评审维度 / CI 步骤 / AOT 元数据 / 依赖版本线 /
   热更语法子集与 2000 与 200 有效行红线未改，无新增 `tools/checks/check_*.py`，
   共享行未越界；复核完成后独立归档本 change 并同步主规格。
+
+### 归档结论与 VM 复核（2026-12-27）
+
+- `openspec archive 2026-12-27-ability-precision-continuation --yes` 同步
+  `openspec/specs/ability-precision-continuation/spec.md`（4 条 ADDED Requirements），
+  change 移入 `openspec/changes/archive/`，`openspec list` 报 `No active changes found`。
+- 实现发现（已修）：本 change 的 spec delta 未写 `## Purpose`，
+  `openspec archive` 生成的主规格 Purpose 为 `TBD - created by archiving ...` 占位符，
+  `check_openspec.py` 与 `openspec validate --all --strict` 报
+  `overview:5: Purpose section is still a placeholder`（16 checks 1 issues / 99 passed 1 failed）。
+  按 CLI 提示直接编辑主规格 Purpose 为真实描述后恢复 16 checks 0 issues / 100 passed；
+  后续 capability 的 delta 应显式写 `## Purpose`。
+- VM 复核：按 `git ls-tree -r --name-only HEAD` 与 `git ls-files` 差集删除 12 个孤立
+  文件并删除残留空目录，归一化 5448 个文件，最小 git 基线 `cd2db2a`；
+  `python3 tools/check_all.py` 16 checks / 0 issues、
+  `openspec validate --all --strict` 100 passed。
+- 本地提交（提交时**均未推送**，由程序员手动同步）：
+  `205bc6d5`（四件套）、`142385a7`（首批）、`c1a0d9b7`（首批记录）、
+  `3195ec70`（第二批边界与归档复核）、归档提交、`7aa75026`（Purpose 修复）。
+- 剩余边界：124 个 code / 310 行缺口中绝大多数需新增 abilitybuilder
+  action / condition / 模板形状或拆分共享 id 条目才能表达，
+  按本 change 的 Non-Goals 与 D3 不虚构接线；续作需另立 change 先补最小 Java 形状。
