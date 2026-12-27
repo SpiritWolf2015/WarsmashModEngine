@@ -27,6 +27,7 @@ public class PrecisionAlignedAbilitiesConfigurationTest {
 		assertTrue(json.contains("getAbilityUnitId"), "unit types must come from the UnitID1 field");
 		assertTrue(json.contains("getAbilityDataAsInteger"), "counts must come from confirmed Data fields");
 		assertTrue(json.contains("getAbilityDuration"), "durations must come from the ability duration");assertTrue(json.contains("crippleAtkspd"), "cripple must apply the confirmed Cri2 attack speed penalty");assertTrue(json.contains("crippleDamage"), "cripple must apply the confirmed Cri3 damage penalty");
+		assertEquals(3, json.split("\"type\": \"subtractMp\"", -1).length - 1, "mana loss uses subtractMp");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
@@ -50,6 +51,7 @@ public class PrecisionAlignedAbilitiesConfigurationTest {
 		assertEquals(AbilityBuilderType.TEMPLATE, file.getAbilityList().get(4).getType());
 		assertEquals(AbilityBuilderTemplateType.PASSIVE_STATS, file.getAbilityList().get(4).getTemplateType());
 		assertEquals(2, file.getAbilityList().get(5).getStatBuffsFromDataFields().size());
+		assertEquals(2, file.getAbilityList().get(11).getOnEndCasting().size());
 		final Set<String> placeholderIds = new HashSet<>();
 		final List<String> placeholderFiles = new ArrayList<>();
 		placeholderFiles.add("dataDrivenPassives.json");

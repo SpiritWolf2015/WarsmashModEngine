@@ -290,6 +290,16 @@
                 "type": "getAbilityDataAsFloat",
                 "dataField": "B"
               }
+            },
+            {
+              "type": "subtractMp",
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "amount": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              }
             }
           ]
         }
@@ -542,6 +552,16 @@
           "damage": {
             "type": "getAbilityDataAsFloat",
             "dataField": "B"
+          }
+        },
+        {
+          "type": "subtractMp",
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "amount": {
+            "type": "getAbilityDataAsFloat",
+            "dataField": "A"
           }
         }
       ]
