@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change 2026-12-27-ability-precision-continuation. Update Purpose after archive.
+Defines the continuation contract for landing confirmed AbilityMetaData semantic rows onto existing abilitybuilder shapes after the ability completion milestone, with an exclusive file set and the milestone's single verification chain.
 
 ## Requirements
 
