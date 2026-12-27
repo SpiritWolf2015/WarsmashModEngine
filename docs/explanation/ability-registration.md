@@ -259,9 +259,16 @@ P1 `2026-12-27-ability-skeleton-clearance` 第一批按 1.27a `Units\AbilityMeta
 
 只读复算：`112 + 210 + 92 = 414`，`behavior_ids=305`、`todo=0` 不变；
 `audit-abilities --asset-codes` 输出 `hardcoded=113 behavior_ids=305 jass_ids=11 union=417`。
-92 个剩余骨架中 35 个有 `useSpecific` 语义行、57 个连语义行也没有，按数据纪律保持骨架并登记边界，
-不凭技能名猜列、不发明数值。2026-12-27 人拍板把里程碑 D5 归档条件由「台账不再有骨架」修订为
-「骨架收敛到数据纪律允许的最小集」，后续批次只升级语义行与模板形状都确认的 code，不虚构清零。
+
+第二批按 `Iaa1`（攻击修改，DataA）把 `AIaa` 接 `PASSIVE_STATS` + `ATK`，
+按 `Roa1`（伤害增加 %）、`Roa2`（防御增加）、`Roa3`（生命值恢复速度）、`Roa4`（魔法再生）
+把 `ANht` 接 `AURA_STATS` + `ATK` / `DEF` / `HPGEN` / `MPGEN`，数值全部经 `dataField` 读取。
+台账进一步收敛到 `112 + 212 + 90 = 414`，36 个物品骨架子集降为 33，`behavior_ids=305`、`todo=0` 不变。
+
+剩余 90 个骨架中 33 个有 `useSpecific` 语义行但缺既有模板形状、57 个连语义行也没有，
+按数据纪律保持骨架并逐条登记边界，不凭技能名猜列、不发明数值。
+2026-12-27 人拍板把里程碑 D5 归档条件由「台账不再有骨架」修订为
+「骨架收敛到数据纪律允许的最小集」，这 90 个即该最小集；后续只升级语义行与模板形状都确认的 code，不虚构清零。
 
 ## See also
 

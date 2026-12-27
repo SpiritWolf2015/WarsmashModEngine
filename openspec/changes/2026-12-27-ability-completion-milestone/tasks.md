@@ -53,7 +53,10 @@
   `precisionAlignedBatch4.json` / `precisionAlignedBatch5.json` 与两个批次单测；
   因 D1 骨架集合取两批次文件全部 id，新增 P1 独占的 `precisionAlignedSkeletonClearance.json`
   与 `PrecisionAlignedSkeletonClearanceConfigurationTest` 承接升级 id（不与其它组相交）；
-  四件套已就绪（`2026-12-27-ability-skeleton-clearance`），实施中。
+  四件套已就绪（`2026-12-27-ability-skeleton-clearance`）。**已完成**：两批共升级 7 个 code，
+  台账收敛到 `112 / 212 / 90`（36 个物品骨架子集 33），剩余 90 个为数据纪律允许的最小骨架集；
+  本地提交 `457e321d` / `583f0236` / `3769f4e0` / `3814f328` / `bd4229d1` / `2814c857`，
+  **均未推送**；逐项实测见该 change 的 `tasks.md` 第 4 节。
 - P2 `ability-item-passive-precision` — 85 个近似接线，物品 / 被动 / 光环 / orb / 攻击修正组；
   四件套已就绪（`2026-12-27-ability-item-passive-precision`），待实施。
 - P3 `ability-summon-morph-precision` — 55 个近似接线，召唤 / 变形 / 尸体 / 语义精度组；
@@ -89,6 +92,14 @@ P2/P3/P4 文件集合互不相交，可并行开工；P5 因横跨同批文件�
 VM 全量同步后三个定向单测 3 tests / 0 failures、真红真绿、`test --lite` / `./gradlew build` /
 `verify --skip-build`（覆盖率 25.65% 门禁通过）与 native 冒烟 `OK: playtest log assertions passed` 全通过。
 本地提交 `457e321d` / `583f0236` / `3769f4e0` / `3814f328`，**均未推送**；逐项实测见 P1 `tasks.md` 第 4 节。
+
+**P1 第二批（2026-12-27）**：`AIaa` / `ANht` 两个有确认语义行的 code 接
+`PASSIVE_STATS` + `ATK` 与 `AURA_STATS` + `ATK` / `DEF` / `HPGEN` / `MPGEN` 模板，
+台账由 `112 / 210 / 92` 收敛到 `112 / 212 / 90`，36 个物品骨架子集降为 33。
+本机 16 checks / 0 issues、openspec 99 passed；VM 全量同步后三个定向单测 3 tests / 0 failures、
+真红真绿、整链（覆盖率 25.65% 门禁通过）与 native 冒烟 `OK: playtest log assertions passed` 全通过。
+本地提交 `2814c857`，**未推送**。剩余 90 个骨架 = 33 个有语义行但缺模板形状 + 57 个无语义行，
+即 D5 修订后「数据纪律允许的最小骨架集」，逐条边界登记在 P1 design D6 与知识库对照篇。
 
 **已拍板口径（2026-12-27）**：剩余 92 个骨架中 35 个有 `useSpecific` 语义行、57 个连语义行也没有。
 按 D3/D6 的数据纪律（不凭技能名猜列、不发明数值、不据参考项目 handler 存在性反推列含义），

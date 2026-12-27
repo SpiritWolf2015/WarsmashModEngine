@@ -82,9 +82,36 @@
 - 越界发现：无；共享行、其它派生文件集合、16 项门禁 / 8 评审维度 / CI 步骤 / AOT 元数据 /
   依赖版本线 / 热更语法子集与 2000 与 200 有效行红线均未改。
 
+### 第二批（2026-12-27，本机与 VM 实测）
+
+- 本机提交 `2814c857`（`AIaa` / `ANht` 移出批次文件 + 追加两条模板条目 + 三个单测断言更新），
+  **未推送**；`check_java_format.py --base origin/main` 检查 3 个变更 Java 文件通过、
+  `check_all.py` 16 checks / 0 issues、`openspec validate --strict` valid。
+- 台账（414 口径）：骨架 92 → **90**、近似接线 210 → **212**、Java 硬编码 **112**，总和恒为 414；
+  36 个物品骨架子集 34 → **33**（`AIaa` 属该子集）；`behavior_ids=305`、`todo=0` 不变。
+- 本批语义来源行：`AIaa` 用 `Iaa1`（攻击修改，DataA）接 `PASSIVE_STATS` + `ATK`(A)；
+  `ANht` 用 `Roa1`（伤害增加 %，A）、`Roa2`（防御增加，B）、`Roa3`（生命值恢复速度，C）、
+  `Roa4`（魔法再生，D）接 `AURA_STATS` + `ATK`(percentageOverride true) / `DEF` / `HPGEN` / `MPGEN`。
+  数值全部经 `dataField` 读取；`Roa5`–`Roa7`（喜欢进攻 / 喜欢友好 / 最多单位）无对应既有 action，登记为边界。
+  FX 绑定 id 数仍为 45（P5 范围）。
+- VM 全量同步：归一化 5435 个文件、无孤立删除，基线 `4eb82b2`；
+  `python3 tools/check_all.py` 16 checks / 0 issues、`openspec validate --all --strict` 99 passed。
+- 三个定向单测 `--rerun-tasks` → `3 tests / 0 failures`；真红把 `AURA_STATS` 临时替换为
+  `PASSIVE_STATS` → BUILD FAILED（新单测 `AURA_STATS` 断言失败），还原后 BUILD SUCCESSFUL。
+- 整链：`test --lite`（11m44s）/ `./gradlew build`（2m47s）/ `verify --skip-build` 全通过，
+  覆盖率 TOTAL 25.65% `OK: coverage gate passed`，changed-line 门 0/0 SKIP。
+- native 冒烟：纯配置变化沿用现有 native binary（未重新 `nativeCompile`）；
+  `play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m" --wait 120 --steps 8 --out /tmp/native-smoke-p1-batch2`
+  → `OK: playtest log assertions passed`；两条脚本输入 WARN 与第一批一致；日志与截图不入库。
+- 收敛结论（人拍板口径）：两批共 7 个 code 可严格升级，剩余 90 个骨架 =
+  **33 个有确认语义行但缺既有模板形状 + 57 个连语义行也没有**，即「数据纪律允许的最小骨架集」。
+  逐条边界见 design D6、知识库对照篇与 `docs/explanation/ability-registration.md` 第六节；
+  不据 openwar3 handler 存在性反推列含义、不发明数值、不虚构清零。
+- 越界发现：无；共享行、其它派生文件集合与全部冻结边界均未改。
+
 ## 5. 回写里程碑与归档
 
-- [ ] 5.1 归档前在 `openspec/changes/2026-12-27-ability-completion-milestone/tasks.md` 的派生清单把
+- [x] 5.1 归档前在 `openspec/changes/2026-12-27-ability-completion-milestone/tasks.md` 的派生清单把
   `P1 ability-skeleton-clearance` 条目标记为完成并填本地提交 hash（明确**未推送**），
   里程碑保持活动状态直到派生清单全部完成。
 - [ ] 5.2 复核 16 项门禁 / 8 评审维度 / CI 步骤 / AOT 元数据 / 依赖版本线 / 热更语法子集与

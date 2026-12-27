@@ -98,12 +98,13 @@ token: comparison
 FX 绑定 id 数变化，不把「有渲染器」当作表现完成。本项目注册链路与分批接线过程见
 [单位技能的注册链路与覆盖现状](../../explanation/ability-registration.md)。
 
-`[取舍]` P1 第一批（2026-12-27）就地记一笔：因里程碑 D1 的骨架集合取
+`[取舍]` P1 两批（2026-12-27）就地记一笔：因里程碑 D1 的骨架集合取
 `precisionAlignedBatch4.json` / `precisionAlignedBatch5.json` 的**全部 id**，升级 id 必须离开这两个文件
-才能让骨架计数下降；据此把 5 个有 `useSpecific` 语义行的 code 迁入 P1 独占
-`precisionAlignedSkeletonClearance.json`，三分台账由 `112/205/97` 变为 `112/210/92`，总和仍为 414。
-剩余 92 个骨架中 57 个连语义行也没有，属数据纪律下的参考缺口，保持骨架并登记边界，
-不据 openwar3 的 handler 存在性反推 `Data` 列含义、不发明数值，也不冒充里程碑已清零。
+才能让骨架计数下降；据此把 7 个有 `useSpecific` 语义行的 code 迁入 P1 独占
+`precisionAlignedSkeletonClearance.json`，三分台账由 `112/205/97` 收敛到 `112/212/90`，总和仍为 414。
+剩余 90 个骨架中 33 个有确认语义行但缺既有模板形状、57 个连语义行也没有，属数据纪律下的参考缺口，
+保持骨架并登记边界，不据 openwar3 的 handler 存在性反推 `Data` 列含义、不发明数值。
+2026-12-27 人拍板把里程碑 D5 归档条件修订为「骨架收敛到数据纪律允许的最小集」，这 90 个即该最小集。
 
 ## 9. 源码定位
 
