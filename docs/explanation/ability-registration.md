@@ -231,6 +231,11 @@ native 冒烟」「未确认语义不凭技能名猜测」五条契约；族内 
 audit 的 todo 由 221 降至 0，无动作占位由 115 降至 0；各机制精度边界逐条记在
 已归档各族 design 与本族 design，属长期精度工作，不声称行为与原版对齐。
 
+地基 change `2026-12-25-ability-code-dispatch-foundation` 随后归档，主规格
+`ability-code-dispatch-audit` 固化了「只读 `audit-abilities` 清单」「code 分派与 alias 继承不变」
+「每批验收含 native 冒烟」「近似接线按机制族逐族替换」四条契约。至此 OpenSpec 活动 change 清零，
+审计地基与七族主规格共同构成当前能力注册的事实来源；各机制精度边界仍属长期工作。
+
 ## 五、近似边界与验证口径
 
 本轮是**按 SLK 字段布局的近似接线**：`populateData` 读对应 `Data*` / `Area` 字段，`doEffect` 做范围结算或召唤；原版的投射物、引导、buff、幻象属性复制、技能替换梯度、有害区域躲避 AI 等机制或省略或简化。每个类的中文 Javadoc 都写明省略项，**不做 native 冒烟，不声称对战行为已与原版对齐**。W3AndroidEngine 也没有的 20 个 `heroAbilList` code 与 SLK 里其余未注册 code 仍不在本轮范围。
