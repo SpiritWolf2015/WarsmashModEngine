@@ -1,0 +1,56 @@
+# Tasks
+
+## 1. 前置只读核算
+
+- [x] 1.1 只读分析 openwar3 的 `src/data/abilities.ts`、`src/sim/spells.ts`、`src/sim/world.ts`、
+  `docs/abilities-audit.md`、`docs/spell-fx.md`、`OpenWar3_PLAN.md` 与 `AGENTS.md`，
+  确认 414 个 distinct base code、约 200 个 handler、五套 FX 机制与「study, don't lift」来源纪律。
+- [x] 1.2 用 Python 标准库交叉 414 个 code 与本项目 `CAbilityData.java`、
+  `core/assets/abilityBehaviors/*.json`，算出互斥三分台账 112 / 205 / 97 与 36 个物品骨架子集，
+  并按 29 个配置文件统计 205 个近似接线的唯一归属。
+- [x] 1.3 新建 `docs/explanation/openwar3-source-analysis.md` 与
+  `docs/explanation/ability-completeness-vs-openwar3.md`，更新 `docs/explanation/README.md`、
+  `docs/index.md` 与 `docs/explanation/feature-completeness.md` 的过时口径，跑 `check_doc_links.py`。
+
+## 2. 里程碑制品
+
+- [x] 2.1 新建本里程碑 change 四件套，登记 414 code 台账口径（design D1）、
+  派生契约（D2）、不相交分组 manifest（D3）、统一验收链（D4）、完成判据（D5）与许可边界（D6）。
+- [x] 2.2 在 `specs/ability-completion-milestone/spec.md` 写入 6 条 ADDED Requirements，
+  覆盖台账互斥、派生挂靠、文件集合不相交、验收链、表现绑定独立计数与冻结边界。
+
+## 3. 集成验收
+
+- [x] 3.1 本机跑 `python tools/checks/check_doc_links.py`、
+  `python tools/check_openspec.py`、`python tools/check_all.py`、
+  `openspec validate 2026-12-27-ability-completion-milestone --strict` 与
+  `openspec validate --all --strict`，做本地提交并报告 hash（明确**未推送**）。
+
+## 4. 验收记录（本机实测）
+
+- 只读核算：`audit-abilities --asset-codes /tmp/alias_code.tsv` 为
+  `hardcoded=113 behavior_ids=305 jass_ids=11 union=417`、
+  `ASSET rows_with_alias=410 distinct_codes=414`、
+  `STATUS done=113 alias=304 partial=0 todo=0`；openwar3 审计 799 行去重 414 code，双向差集为空。
+- 互斥台账：`112 Java 硬编码 + 205 字段近似接线 + 97 限时状态骨架 = 414`；
+  97 骨架中 36 个为物品能力骨架、3 个为英雄能力骨架；205 分布在 29 个配置文件、无重复归属。
+- 表现绑定：302 个配置 id 中 45 个带任意 FX 动作，`createLightningEffect` 只覆盖 1 个 id。
+- 本 change 无 Java / 配置改动，按 D4 的边界不做 VM 整链与 native 冒烟；
+  这两项是派生的具体实现 change 的验收链，不虚构其结论。
+
+## Workflow follow-up
+
+以下为实现 change 的派生清单，**不属于本 change 的 tracked 任务**。每个 change 的 proposal 必须写
+`Milestone: 2026-12-27-ability-completion-milestone`，design 声明 code 集合与文件集合，
+tasks 沿用 D4 验收链，归档前把本清单对应条目标记为完成并填本地提交 hash（明确未推送）：
+
+- P1 `ability-skeleton-clearance` — 97 个骨架（含 36 个物品骨架），独占
+  `precisionAlignedBatch4.json` / `precisionAlignedBatch5.json` 与两个批次单测，待创建。
+- P2 `ability-item-passive-precision` — 85 个近似接线，物品 / 被动 / 光环 / orb / 攻击修正组，待创建。
+- P3 `ability-summon-morph-precision` — 55 个近似接线，召唤 / 变形 / 尸体 / 语义精度组，待创建。
+- P4 `ability-channel-unit-precision` — 65 个近似接线，引导 / 区域 / 单位主动组，待创建。
+- P5 `ability-spell-presentation-binding` — 五套表现机制绑定，串行于 P2/P3/P4 之后，待创建。
+- P6 里程碑收尾 — 台账收敛复核、同步主规格、知识库同步、VM 复核、归档本里程碑，待执行。
+
+P2/P3/P4 文件集合互不相交，可并行开工；P5 因横跨同批文件必须串行收尾；
+活动 change 数、16 项门禁与 8 评审维度在派生过程中保持不变。
