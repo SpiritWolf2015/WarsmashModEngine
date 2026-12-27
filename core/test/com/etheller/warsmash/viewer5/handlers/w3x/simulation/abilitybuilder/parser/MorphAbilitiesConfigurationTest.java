@@ -39,7 +39,7 @@ public class MorphAbilitiesConfigurationTest {
 		assertNotNull(file.getAbilityList().get(0).getDisplayFields());
 		assertEquals(2, file.getAbilityList().get(0).getOnBeginCasting().size());
 		assertEquals(1, file.getAbilityList().get(1).getOnEndCasting().size());
-		assertEquals(2, file.getAbilityList().get(2).getOnEndCasting().size());
+		assertEquals(1, file.getAbilityList().get(2).getOnEndCasting().size());
 	}
 
 	private static List<String> idsOf(final AbilityBuilderParser parser) {

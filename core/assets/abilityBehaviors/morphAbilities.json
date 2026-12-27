@@ -131,24 +131,23 @@
       "type": "NORMAL_UNITTARGET",
       "onEndCasting": [
         {
-          "type": "createTimedBuff",
-          "buffId": {
-            "type": "getFirstBuffId"
-          },
-          "duration": {
-            "type": "getAbilityDuration",
-            "target": {
-              "type": "getAbilityTargetedUnit"
-            }
-          }
-        },
-        {
-          "type": "addBuff",
-          "target": {
+          "type": "transformUnitInstant",
+          "unit": {
             "type": "getAbilityTargetedUnit"
           },
-          "buff": {
-            "type": "getLastCreatedBuff"
+          "alternateUnitId": {
+            "type": "getAbilityDataAsID",
+            "dataField": "B"
+          },
+          "permanent": {
+            "type": "rawBoolean",
+            "value": "false"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          },
+          "buffId": {
+            "type": "getFirstBuffId"
           }
         }
       ]
