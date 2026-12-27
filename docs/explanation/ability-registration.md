@@ -260,7 +260,8 @@ P1 `2026-12-27-ability-skeleton-clearance` 第一批按 1.27a `Units\AbilityMeta
 只读复算：`112 + 210 + 92 = 414`，`behavior_ids=305`、`todo=0` 不变；
 `audit-abilities --asset-codes` 输出 `hardcoded=113 behavior_ids=305 jass_ids=11 union=417`。
 92 个剩余骨架中 35 个有 `useSpecific` 语义行、57 个连语义行也没有，按数据纪律保持骨架并登记边界，
-不凭技能名猜列、不发明数值；这一项与里程碑 D5「台账不再有骨架」的归档条件存在差距，如实保留、不虚构清零。
+不凭技能名猜列、不发明数值。2026-12-27 人拍板把里程碑 D5 归档条件由「台账不再有骨架」修订为
+「骨架收敛到数据纪律允许的最小集」，后续批次只升级语义行与模板形状都确认的 code，不虚构清零。
 
 ## See also
 
