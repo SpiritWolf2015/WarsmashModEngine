@@ -101,12 +101,82 @@
   `play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m" --wait 120 --steps 8 --out /tmp/native-smoke-p5-batch1`
   → `OK: playtest log assertions passed`；一条脚本输入 WARN（`CBehaviorMove - init path`），
   与既有批次的 WARN 属同类；日志与截图不入库。
-- 剩余边界（D3 五套机制）：`buff art`（`Targetart` / `Effectart` / `Specialart` 与
-  `Buffart` / `Bufftip` / `Buffubertip` 的信息面板 Status 行）、`lightning`
-  （`LightningEffect` 与 `createLightningEffect`，基线只 1 个 id）、
-  `ubersplats`（`UberSplatData.slk`）、`sound`（`createSoundEffectOnUnit`）
-  四套均未完成读取与分发，需要新增最小 Java 回调与分发接缝并重新 `nativeCompile`，
-  本批不虚构其结论；知识库对照篇的结论刷新留到 P5 后续批次统一就地更新。
+- 剩余边界核对修正（第二批只读核查，更正首批记录）：首批所记「四套机制需新增最小
+  Java 回调与分发接缝并重新 `nativeCompile`」**不准确**。只读核查确认
+  `AbilityDataUI` / `AbilityDataUIAbilityDataUIPart1` 已读取 `LightningEffect` /
+  `TargetArt` / `EffectArt` / `SpecialArt` / `Buffart` / `Bufftip` / `Buffubertip` /
+  `Effectsound` 等 Profile 字段；`War3MapViewer.getLightningEffectList()` 按能力 alias
+  分发 `LightningEffect`，`ABTimedBuff.onBuffAdd()` 在 `artType != null` 时经
+  `CUnit.addNonStackingFx()` 分发 buff art 且总是经 `unitSoundEffectEvent()` /
+  `unitLoopSoundEffectEvent()` 分发 sound，`Terrain` 已读 `Splats\UberSplatData.slk`。
+  即五套机制的读取与分发底座已存在，真实缺口是逐能力的配置绑定数、`artType` 槽位选择
+  与 ubersplat 调用点；第二批据此改为配置绑定，不再虚构 Java 缺口。
+  首批仍待完成的 `ubersplats` 调用点与知识库对照篇结论刷新留到后续批次如实登记。
+- 越界发现：无；共享行、门禁 / CI / AOT 元数据 / 依赖版本线 / 热更语法子集与
+  2000/200 有效行红线均未改，未新增 `tools/checks/check_*.py`。
+
+### 第二批 lightning 与 buff art / sound 绑定（2026-12-27）
+
+- 本机提交 `61d44bec`（四个配置文件 + 两个解析契约单测断言），**未推送**。
+- 资产依据（1.27a `Units\*AbilityFunc.txt` 的 Profile 行，只读解析）：
+  25 个能力带 `LightningEffect` 行，其中 4 个落在 302 个配置 id 里
+  （`AOhw` / `Alit` / `Amls` / `Aspl`）；`Amls` 已有 `createLightningEffect`，
+  `Alit`（`precisionAlignedBatch4.json` 42 个 id 共享骨架条目）与
+  `Aspl`（`precisionAlignedBatch5.json` 15 个 id 共享骨架条目）因共享条目中
+  其余 code 无 `LightningEffect` 行、会让 `getLightningEffectList()` 空列表越界，
+  按 D6 不机械接线并登记边界；仅 `AOhw` 为独立 `NORMAL_POINTTARGET` 条目可接线。
+  `Targetart` 行在配置 id 中有 65 个，本批只挑 `createTimedBuff` 为纯
+  `buffId` + `duration`（无 `onAddActions` 等额外字段）且不在骨架共享条目里的
+  `Arpb` / `Ahea` / `Arpl` / `Arpm` 四个 code。
+- 机制清单（D3 的「机制 → 字段名 → 读取来源 → 分发目标 → 绑定的配置 id 数」）：
+  - `lightning` → `LightningEffect` → `getAlias` 经 `AbilityDataUI` 的
+    `LIGHTNING_EFFECTS` / `War3MapViewer.getLightningEffectList()` 读资产 Profile 行
+    → `createLightningEffect(origin=getCastingUnit, target=getEnumUnit)` → 1 个 code
+    （`AOhw`，在 `iterationActions` 内），既有 `Amls` 合计 2 个 id。
+  - `buff art` → `Targetart` → `getFirstBuffId` 读 `BuffID1`，
+    新补 `"artType": "TARGET"` 槽位 → `ABTimedBuff.onBuffAdd()` 的
+    `CUnit.addNonStackingFx()` → 4 个 code（连既有 `AUim` 共 5 个带 `artType`）。
+  - `sound` → `Effectsound` / `Effectsoundlooped` → 同一 `getFirstBuffId`
+    → `ABTimedBuff.onBuffAdd()` 的 `unitSoundEffectEvent()` /
+    `unitLoopSoundEffectEvent()` → 既有 `createTimedBuff` 覆盖 127 个 id，
+    本批未改其读取与分发，只如实计入机制覆盖。
+  - `ubersplats` → `UberSplatData.slk` 已由 `Terrain` 读取，但 abilitybuilder 侧
+    无调用点，本批无绑定、登记为剩余边界。
+  - `effect models` 沿用首批 8 个 code，本批未改。
+  所有 art 值从资产数据行读取、不写成字面量；`artType` 是 `CEffectType` 槽位枚举，
+  按 `Targetart` 行选 `TARGET`，不凭技能名猜列、不发明数值。
+- 进度尺：带表现类动作的配置 id 按本组口径由 50 增至 51，
+  `createLightningEffect` 由 1 个 id 增至 2 个，带 `artType` 的 id 由 1 增至 5；
+  里程碑权威基线 45 的口径差异如实保留。三分台账 `112 / 212 / 90 = 414`、
+  `behavior_ids=305`、`todo=0` 均不变；`audit-abilities --asset-codes` 为
+  `hardcoded=113 behavior_ids=305 jass_ids=11 union=417`、
+  `ASSET rows_with_alias=410 distinct_codes=414`、
+  `STATUS done=113 alias=304 partial=0 todo=0`。
+- 本机：`check_java_format.py --base origin/main` 检查 2 个变更 Java 文件通过、
+  `check_all.py` 16 checks / 0 issues、`openspec validate <change> --strict` valid、
+  `validate --all --strict` 99 passed。
+- VM 全量同步：归一化 5440 个文件、无目录移动与孤立删除，
+  最小 git 基线 `9c3cf1b`（VM 负载较高，同步与归一化耗时 5m4s，如实记录）；
+  `python3 tools/check_all.py` 16 checks / 0 issues、
+  `openspec validate --all --strict` 99 passed。
+- 定向单测：`RemainingAreaAbilitiesConfigurationTest` /
+  `ChannelAbilitiesConfigurationTest` / `AreaWaveAbilitiesConfigurationTest` /
+  `PrecisionAlignedAbilitiesConfigurationTest` 四个类 `--rerun-tasks`
+  → `4 tests / 0 failures`（7m44s，VM 负载导致全量重编译变慢）；
+  真红把 `remainingAreaAbilities.json` 的 `createLightningEffect` 注入为
+  `createLightningEffectX` → BUILD FAILED（58s），从 VM 备份还原后
+  四个类 `--rerun-tasks` BUILD SUCCESSFUL（48s）。
+- 整链：`test --lite`（32s）/ `./gradlew build`（7s）/ `verify --skip-build` 全通过，
+  覆盖率 TOTAL 25.65%（line 30739/119823）`OK: coverage gate passed`，
+  changed-line 门 0/0 SKIP。
+- native 冒烟：本组为纯配置变化，沿用现有 native binary（未重新 `nativeCompile`）；
+  `play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m" --wait 120 --steps 8 --out /tmp/native-smoke-p5-batch2`
+  → `OK: playtest log assertions passed`；两条脚本输入 WARN 与既有批次一致；
+  日志与截图不入库。
+- 剩余边界：`ubersplats` 调用点、`Effectart` / `Specialart` 槽位选择、
+  `Buffart` / `Bufftip` / `Buffubertip` 的信息面板 Status 行逐能力绑定、
+  共享骨架条目的逐 code 分发，以及知识库对照篇结论刷新，均留后续批次；
+  不把渲染底座存在性或机制覆盖数当成逐 code 表现已接线。
 - 越界发现：无；共享行、门禁 / CI / AOT 元数据 / 依赖版本线 / 热更语法子集与
   2000/200 有效行红线均未改，未新增 `tools/checks/check_*.py`。
 

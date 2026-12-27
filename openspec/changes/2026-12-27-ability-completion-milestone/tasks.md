@@ -78,8 +78,10 @@
 - P5 `ability-spell-presentation-binding` — 五套表现机制绑定，串行于 P2/P3/P4 之后。
   四件套已就绪（`2026-12-27-ability-spell-presentation-binding`），**首批已实施**：
   按 `EfctID1` 用 `getFirstEffectId` 给 8 个 code 接 effect models 一组；
-  本地提交 `8de2055b`，**未推送**；`buff art` / `lightning` / `ubersplats` / `sound`
-  四套仍待实施（需新增最小 Java 回调与分发），逐项实测与边界见该 change `tasks.md` 第 5 节。
+  本地提交 `8de2055b`，**未推送**；**第二批已实施**：按 `*AbilityFunc.txt` 的
+  `LightningEffect` / `Targetart` 行给 `AOhw` 接 `createLightningEffect`、
+  给 4 个 code 补 `artType`，本地提交 `61d44bec`，**未推送**。
+  逐项实测与边界见该 change `tasks.md` 第 5 节。
 - P6 里程碑收尾 — 台账收敛复核、同步主规格、知识库同步、VM 复核、归档本里程碑，待执行。
 
 P2/P3/P4 文件集合互不相交，可并行开工；P5 因横跨同批文件必须串行收尾；
@@ -216,7 +218,32 @@ P2/P3/P4 归档后按 D3 串行开工 P5，首批只做 effect models 一组：
 整链（覆盖率 25.65% 门禁通过、全量 797 tests / 0 failures）与
 native 冒烟 `OK: playtest log assertions passed` 全通过；逐项实测见 P5 `tasks.md` 第 5 节。
 
-`buff art`（含 buff 行三 art 与信息面板 Status 行）、`lightning`、`ubersplats`、
-`sound` 四套机制在 abilitybuilder 中无既有读取回调与分发接缝，需新增最小 Java
-并重新 `nativeCompile`，本批按 D3 登记为剩余边界，不虚构完成结论；
-P5 未归档、里程碑保持活动，P6 收尾仍待执行。
+首批曾把 `buff art` / `lightning` / `ubersplats` / `sound` 四套登记为
+「需新增最小 Java 并重新 `nativeCompile`」，第二批只读核查已更正该结论：
+`AbilityDataUI`、`War3MapViewer.getLightningEffectList()`、`ABTimedBuff.onBuffAdd()`
+与 `Terrain` 已具备 art 字段读取与分发底座，真实缺口是配置绑定数、槽位选择与
+ubersplat 调用点。P5 未归档、里程碑保持活动，P6 收尾仍待执行。
+
+### P5 第二批 lightning 与 buff art / sound 绑定（2026-12-27，本机与 VM 实测）
+
+按 1.27a `Units\*AbilityFunc.txt` 的 Profile 行只读解析：25 个能力带
+`LightningEffect` 行、其中 4 个落在配置 id 里，`Targetart` 行在配置 id 中有 65 个。
+只挑独立或语义一致条目、纯 `createTimedBuff` 动作、无共享骨架越界风险的确定性点：
+`AOhw` 在 `iterationActions` 接 `createLightningEffect(getAlias)`（art 由
+`AbilityDataUI` 按能力 alias 读 `LightningEffect` 行）；`Arpb` / `Ahea` /
+`Arpl` / `Arpm` 的 `createTimedBuff` 补 `"artType": "TARGET"`，经
+`CUnit.addNonStackingFx()` 分发 `Targetart`；sound 由 `ABTimedBuff.onBuffAdd()`
+对既有 127 个 `createTimedBuff` id 自动分发，如实计入机制覆盖。
+`Alit` / `Aspl` 因与无 `LightningEffect` 行的骨架 id 共享条目，登记为边界。
+进度尺：带表现类动作的配置 id 按本组口径由 50 增至 51，
+`createLightningEffect` 由 1 个 id 增至 2 个、带 `artType` 的 id 由 1 增至 5；
+三分台账 `112 / 212 / 90 = 414`、`behavior_ids=305`、`todo=0` 均不变。
+
+本地提交 `61d44bec`，**未推送**。本机 16 checks / 0 issues、
+`validate --all --strict` 99 passed；VM 全量同步（归一化 5440 文件、基线 `9c3cf1b`，
+VM 负载较高耗时 5m4s）后四个定向单测 4 tests / 0 failures（7m44s）、
+`createLightningEffectX` 真红 BUILD FAILED 与还原后绿、整链（覆盖率 25.65%
+门禁通过）与 native 冒烟 `OK: playtest log assertions passed` 全通过；
+逐项实测见 P5 `tasks.md` 第 5 节。
+`ubersplats` 调用点、`Effectart` / `Specialart` 槽位、信息面板 Status 行逐能力绑定
+与知识库对照篇刷新仍登记为剩余边界，不虚构完成结论。

@@ -290,6 +290,23 @@ buff art / lightning / ubersplats / sound 四套机制与 buff 行
 `LightningEffect`、`UberSplatData.slk` 尚无既有读取回调与分发接缝，
 按该 change 的 D3 登记为剩余边界，不把渲染底座存在性当成表现已接线。
 
+第二批只读核查更正了上述边界：`AbilityDataUI` / `AbilityDataUIAbilityDataUIPart1`
+已读取 `LightningEffect` / `TargetArt` / `EffectArt` / `SpecialArt` / `Buffart` /
+`Bufftip` / `Buffubertip` / `Effectsound` 等 Profile 字段，
+`War3MapViewer.getLightningEffectList()` 按能力 alias 分发闪电，
+`ABTimedBuff.onBuffAdd()` 在 `artType != null` 时经 `CUnit.addNonStackingFx()`
+分发 buff art 且总是经 `unitSoundEffectEvent()` 分发声音，
+`Terrain` 已读 `Splats\UberSplatData.slk`。五套机制的读取与分发底座已存在，
+真实缺口是逐能力的配置绑定数、`artType` 槽位选择与 ubersplat 调用点。
+据此第二批按 `Units\*AbilityFunc.txt` 的 `LightningEffect` / `Targetart` 行，
+给 `AOhw` 接 `createLightningEffect(getAlias)`，给 `Arpb` / `Ahea` /
+`Arpl` / `Arpm` 的纯 `createTimedBuff` 补 `"artType": "TARGET"`；
+带表现类动作的 id 按本组口径由 50 增至 51，`createLightningEffect` 由 1 个 id
+增至 2 个、带 `artType` 的 id 由 1 增至 5，`createTimedBuff` 的 127 个 id
+已由既有逻辑自动分发声音。三分台账 `112 + 212 + 90 = 414` 不变。
+共享骨架条目、`Effectart` / `Specialart` 槽位与 ubersplat 调用点仍按数据纪律
+登记为剩余边界，不凭技能名猜列、不发明数值。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)
