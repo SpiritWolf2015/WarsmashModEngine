@@ -129,3 +129,21 @@ P3 独占 `heroAbilityCompletion.json` 与对应单测、P4 独占 `unitStateAbi
 一次整链（`test --lite` / `build` / `verify --skip-build`，覆盖率 25.65% 门禁通过）
 与一次 native 冒烟 `OK: playtest log assertions passed`；逐项实测分别记在三份 `tasks.md` 第 4 节。
 三组文件集合互不相交、无越界发现，16 项门禁 / 8 维度 / CI / AOT 元数据 / 依赖版本线均未改。
+
+### P2/P3/P4 缺口清单后续批次（2026-12-27，本机与 VM 实测）
+
+按「语义行字段 vs 配置已用 `dataField`」缺口清单继续推进，只挑语义行明确、
+既有形状可复用且同文件有先例的确定性升级点：
+P2 `AIpv`（`ipv3` → `percentageBooleanField C`）与 `AUav`（`Uav1` → `percentageOverride true`），
+P3 `AOhx`（`Ply` → 对齐 `Aply` 的 `transformUnitInstant`），
+P4 `Adtn`（`Dtn1` → 补 `subtractMp(A)`）。布尔标志字段已用
+`percentageBooleanField` / `targetMeleeField` 等读取者不算缺口；
+无对应既有 action 或 stat buff 类型者逐条登记为剩余边界，不凭技能名猜列、不发明数值。
+台账 `112 / 212 / 90 = 414` 不变，`behavior_ids=305`、`todo=0`、FX 绑定 45 不变。
+
+本地提交 `bc9db5dd`、`bcff64c5`、`5b3b5230`、`b3f7f73d`（恢复 `auras.json` 原紧凑格式、
+只保留局部插入），**均未推送**；新增 P2 独占 `AurasConfigurationTest` 并同步 P2 design D2 与 spec。
+本机 16 checks / 0 issues、`validate --all --strict` 99 passed；
+VM 全量同步（归一化 5437 文件、基线 `36c5335`）后四个定向单测 4 tests / 0 failures、
+四处共享真红 BUILD FAILED 与还原后绿、整链（覆盖率 25.65% 门禁通过）与
+native 冒烟 `OK: playtest log assertions passed` 全通过；逐项实测分别记在三份 `tasks.md` 第 4 节。

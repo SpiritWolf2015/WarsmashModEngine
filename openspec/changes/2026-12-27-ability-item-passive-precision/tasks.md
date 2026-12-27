@@ -72,6 +72,45 @@
   不把字段近似接线冒充完整行为、不凭技能名猜列、不发明数值。
 - 越界发现：无；共享行、其它派生文件集合与全部冻结边界均未改。
 
+### 后续批次（2026-12-27，本机与 VM 实测）
+
+- 本机提交 `bc9db5dd`（`AIpv` / `AUav` 补百分比标志 + 新增 `AurasConfigurationTest` +
+  design D2 / spec 文件集合同步）、`b3f7f73d`（恢复 `auras.json` 原紧凑格式，只保留 `AUav` 局部插入），
+  **均未推送**。首次提交因 `json.dumps` 重写把 `auras.json` 整体重排（417 行 diff），
+  已用 `git show` 恢复原格式并精确插入，相对基线净 diff 为 2 行，如实记录。
+- 语义来源行：`AIpv` 的 `ipv3`（数量是原始值，DataC）→ `HPSTEAL(B)` 加
+  `percentageBooleanField: "C"`（C=0 即 flat，与语义一致）；
+  `AUav` 的 `Uav1`（攻击伤害偷取(%)，DataA）→ `HPSTEAL(A)` 加 `percentageOverride: true`。
+  两项均为既有 `StatBuffFromDataField` 标志，数值仍经 `dataField` 读取。
+- 实现发现：`auras.json` 此前无专属解析契约单测，按已归档族做法新增 P2 独占
+  `AurasConfigurationTest`（断言 `AUav` 的模板类型、stat buff 数与 `isPercentageOverride`），
+  并同步 design D2 与 spec 的文件集合，不与其它派生组相交。
+
+- 台账（414 口径）：本批仍为字段精度升级，`112 / 212 / 90 = 414` 不变，
+  36 个物品骨架子集 33、`behavior_ids=305`、`todo=0`、FX 绑定 45 均不变；
+  `audit-abilities --asset-codes` 为 `hardcoded=113 behavior_ids=305 jass_ids=11 union=417`。
+- 本机：`check_java_format.py --base origin/main` 检查 4 个变更 Java 文件通过、
+  `check_all.py` 16 checks / 0 issues、三个 `openspec validate <change> --strict` 均 valid、
+  `validate --all --strict` 99 passed。
+- VM 全量同步：归一化 5437 个文件、无孤立删除，最小 git 基线 `36c5335`；
+  `python3 tools/check_all.py` 16 checks / 0 issues、`openspec validate --all --strict` 99 passed。
+  三组按 D3 的不相交文件集合共享一次 VM 全量同步、一次整链与一次 native 冒烟，如实记录。
+- 四个定向单测 `--rerun-tasks` → `4 tests / 0 failures`；共享真红同时注入四处
+  （`percentageBooleanField C`→`B`、`AUav` 的 `percentageOverride true`→`false`、
+  `AOhx` 追加一个 `addBuff`、`subtractMp`→`subtractMpX`）→ BUILD FAILED，
+  从本机 scp 还原四文件并归一化后 `--rerun-tasks` BUILD SUCCESSFUL。
+- 整链：`test --lite` / `./gradlew build` / `verify --skip-build` 全通过，
+  覆盖率 TOTAL 25.65%（line 30735/119823）`OK: coverage gate passed`，changed-line 门 0/0 SKIP。
+- native 冒烟：纯配置变化沿用现有 native binary（未重新 `nativeCompile`）；
+  `play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m" --wait 120 --steps 8 --out /tmp/native-smoke-p234-batch2`
+  → `OK: playtest log assertions passed`；脚本输入 WARN 与既有批次一致；日志与截图不入库。
+- 缺口清单推进口径：按「语义行字段 vs 配置已用 `dataField`」清单只挑语义行明确、
+  既有形状可复用且同文件有先例的确定性升级点；布尔标志字段已用
+  `percentageBooleanField` / `flatBooleanField` / `targetMeleeField` / `targetRangeField`
+  读取者不算缺口，无对应既有 action 或 stat buff 类型者逐条登记为剩余边界，
+  不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
+- 越界发现：无；共享行、其它派生文件集合与全部冻结边界均未改。
+
 ## 5. 回写里程碑与归档
 
 - [ ] 5.1 归档前在 `openspec/changes/2026-12-27-ability-completion-milestone/tasks.md` 的派生清单把
