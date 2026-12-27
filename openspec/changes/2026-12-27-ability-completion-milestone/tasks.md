@@ -81,7 +81,9 @@
   本地提交 `8de2055b`，**未推送**；**第二批已实施**：按 `*AbilityFunc.txt` 的
   `LightningEffect` / `Targetart` 行给 `AOhw` 接 `createLightningEffect`、
   给 4 个 code 补 `artType`，本地提交 `61d44bec`，**未推送**。
-  逐项实测与边界见该 change `tasks.md` 第 5 节。
+  逐项实测与边界见该 change `tasks.md` 第 5 节。**已完成**：两批绑定与收尾复核、
+  知识库对照篇就地刷新，派生清单条目标记完成并独立归档、同步主规格；
+  `ubersplats` 调用点等剩余边界如实登记，续作另立 change。
 - P6 里程碑收尾 — 台账收敛复核、同步主规格、知识库同步、VM 复核、归档本里程碑，待执行。
 
 P2/P3/P4 文件集合互不相交，可并行开工；P5 因横跨同批文件必须串行收尾；

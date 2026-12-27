@@ -78,13 +78,23 @@ token: comparison
 - `[已核]` 画面表现：本项目基础设施齐备（`UberSplat.java`、`LightningEffectModel.java`、
   `RenderSpellEffect.java`、`BuffBarIcon.java`、`AbilityDataUI.java`、`CEffectType`，
   `CSimulation` 提供 `spawnSpellEffectOnPoint()` / `createLightning()`），
-  但 302 个配置 id 中只有 **45** 个带任意 FX / 表现类动作，
-  `createLightningEffect` 只 1 个 id，投射物动作 1–2 个 id，
-  `damageTarget` 32 个、`createUnit` 21 个，而 `createTimedBuff` 覆盖 136 个（含 97 骨架）。
+  302 个配置 id 中带任意 FX / 表现类动作的里程碑基线为 **45** 个；
+  P5 首批按 `EfctID1` 接 8 个 code、第二批按 `LightningEffect` / `Targetart` 接 5 个 code 后，
+  按可复算口径（动作 type 含 `Effect` / `Lightning` / `Splat` / `Sound` / `Art`）
+  为 42→50→51，`createLightningEffect` 由 1 个 id 增至 2 个、
+  带 `artType` 的 id 由 1 增至 5；权威基线 45 与本组口径差异如实保留，不虚构对齐结论。
+  投射物动作 1–2 个 id，`damageTarget` 32 个、`createUnit` 21 个，
+  `createTimedBuff` 覆盖 127 个 id（其 `onBuffAdd` 自动分发 sound）。
 - `[已核]` 对照 openwar3 `docs/spell-fx.md:23,32,243,292,299` 的五套机制，
-  本项目缺的是能力到 art 数据行的绑定体系：buff 行 `Targetart` / `Effectart` / `Specialart`
-  三种语义、`Buffart` / `Bufftip` / `Buffubertip` 驱动的信息面板 Status 行、
-  `LightningEffect` 与 `UberSplatData.slk` 的分发，都没有逐能力落地。
+  本项目的读取与分发底座已存在：`AbilityDataUI` / `AbilityDataUIAbilityDataUIPart1`
+  读取 `LightningEffect` / `TargetArt` / `EffectArt` / `SpecialArt` / `Buffart` /
+  `Bufftip` / `Buffubertip` / `Effectsound` 等 Profile 字段，
+  `War3MapViewer.getLightningEffectList()` 分发 lightning，
+  `ABTimedBuff.onBuffAdd()` 经 `CUnit.addNonStackingFx()` 分发 buff art 并总是经
+  `unitSoundEffectEvent()` / `unitLoopSoundEffectEvent()` 分发 sound，
+  `Terrain` 已读 `Splats\UberSplatData.slk`。缺的是逐能力的配置绑定数、
+  `CEffectType` 槽位选择与 ubersplat 调用点，**不是**读取与分发接缝
+  （此条更正了 P5 首批验收记录中「需新增最小 Java」的推断）。
 - `[已核]` 坑点：以配置文件全集而非 414 个资产 code 统计会得 207 个近似接线；
   以审计表首行而非任一 `I` 行统计会得 34 个物品骨架。验收记录必须写明统计口径。
 - `【待确认】` 剩余精度边界（列表 / 枚举 / 收费 / AI / 传送 / 驱散等机制）属长期精度工作，
@@ -105,6 +115,16 @@ FX 绑定 id 数变化，不把「有渲染器」当作表现完成。本项目�
 剩余 90 个骨架中 33 个有确认语义行但缺既有模板形状、57 个连语义行也没有，属数据纪律下的参考缺口，
 保持骨架并登记边界，不据 openwar3 的 handler 存在性反推 `Data` 列含义、不发明数值。
 2026-12-27 人拍板把里程碑 D5 归档条件修订为「骨架收敛到数据纪律允许的最小集」，这 90 个即该最小集。
+
+`[已核]` P5 两批（2026-12-27）就地记一笔：首批按 `AbilityData.csv` 的 `EfctID1`
+用 `getFirstEffectId` 给 `AOeq` / `ANmo` / `ANrc`+`Aclf` / `AIta`+`Afla`+`Andt` / `Aesn`
+接 `createTemporarySpellEffectOnUnit`；第二批按 `Units\*AbilityFunc.txt` 的
+`LightningEffect` / `Targetart` Profile 行给 `AOhw` 接 `createLightningEffect(getAlias)`、
+给 `Arpb` / `Ahea` / `Arpl` / `Arpm` 的纯 `createTimedBuff` 补 `"artType": "TARGET"`。
+候选来自资产字段行与配置 id 的交集，`Alit` / `Aspl` 等与无对应 art 行的骨架 id
+共享条目者按数据纪律不机械接线。两批均不改三分台账 `112 / 212 / 90 = 414`，
+只以配置 id 的 FX 绑定数与机制清单为进度尺；逐项实测与剩余边界见
+`openspec/changes/2026-12-27-ability-spell-presentation-binding/tasks.md` 第 5 节。
 
 ## 9. 源码定位
 

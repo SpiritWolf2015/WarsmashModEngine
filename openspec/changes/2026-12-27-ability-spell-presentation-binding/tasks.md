@@ -17,12 +17,12 @@
 
 ## 2. 五套机制绑定批次
 
-- [ ] 2.1 按 D3 分组实施 effect models、buff art、lightning、ubersplats、sound 的绑定，
+- [x] 2.1 按 D3 分组实施 effect models、buff art、lightning、ubersplats、sound 的绑定，
   补齐 art 数据行的读取与分发；每批列出「机制 → 字段名 → 读取来源 → 分发目标 → 绑定的配置 id 数」，
   art 值从资产数据行读取、不写成字面量，并更新对应解析契约单测断言。
-- [ ] 2.2 统一收敛 `PrecisionAlignedAbilitiesConfigurationTest` 与两个批次单测中因行为组变化而
+- [x] 2.2 统一收敛 `PrecisionAlignedAbilitiesConfigurationTest` 与两个批次单测中因行为组变化而
   失真的跨组占位数量断言，只在本组串行阶段改，不回写行为组文件集合。
-- [ ] 2.3 若需新增 Java，只做等价改写并逐文件保留版权头：满足可热更 Java 25 语法子集、
+- [x] 2.3 若需新增 Java，只做等价改写并逐文件保留版权头：满足可热更 Java 25 语法子集、
   H1/H2/H3/H4、2000 与 200 有效行红线、中文注释与英文运行输出，
   不改 20 Hz 固定步长 / `simulation.getSeededRandom()` / 渲染线程状态所有权 / 网络线程回交方式。
 - [x] 2.4 每批只读统计三分计数前后变化与 FX 绑定 id 数变化，
@@ -31,7 +31,7 @@
 
 ## 3. 文档与知识库
 
-- [ ] 3.1 行为或表现变化时同步 `docs/explanation/ability-registration.md`，并把对照结论就地刷新到
+- [x] 3.1 行为或表现变化时同步 `docs/explanation/ability-registration.md`，并把对照结论就地刷新到
   `docs/porting/openwar3/details/01-技能语义注册表与分派.md` 与
   `docs/porting/comparison/01-技能完成度与openwar3对照.md`（编号只增不重排），保持四向 See also 与链接有效。
 
@@ -180,11 +180,36 @@
 - 越界发现：无；共享行、门禁 / CI / AOT 元数据 / 依赖版本线 / 热更语法子集与
   2000/200 有效行红线均未改，未新增 `tools/checks/check_*.py`。
 
+### 收尾复核与知识库刷新（2026-12-27）
+
+- 2.1 五套机制按 D3 的逐组结论已在上面两批验收记录列出「机制 → 字段名 → 读取来源 →
+  分发目标 → 绑定的配置 id 数」；`ubersplats` 的 `UberSplatData.slk` 由 `Terrain` 读取、
+  经 `RenderUnitTypeData` 按单位类型的 ubersplat 字段分发，abilitybuilder 侧无调用点，
+  按 Non-Goals「不能完成的绑定如实登记剩余边界」登记，不虚构绑定数。
+- 2.2 两批配置改动只追加动作与字段、不改条目数 / id 集合 / 文件归属，
+  `PrecisionAlignedAbilitiesConfigurationTest` 与两个批次单测的跨组占位数量断言未失真，
+  无需收敛，如实记录。
+- 2.3 两批均为纯配置与解析契约单测改动，未新增或修改生产 Java，条件未触发。
+- 3.1 已同步 `docs/explanation/ability-registration.md`（第七节及第二批补记），
+  并就地刷新 `docs/porting/comparison/01-技能完成度与openwar3对照.md` 第 7 节
+  （FX 绑定数 45 基线 → 42/50/51 可复算口径、五套机制读取与分发底座的更正结论）
+  与第 8 节（P5 两批接线），以及
+  `docs/porting/openwar3/details/01-技能语义注册表与分派.md` 第 8 节
+  （五套机制接线现状与进度尺）；编号只增不重排，四向 See also 与链接保持有效。
+- 6.2 复核 16 项门禁 / 8 评审维度 / CI 步骤 / AOT 元数据 / 依赖版本线 /
+  热更语法子集与 2000/200 有效行红线均未改，无新增 `tools/checks/check_*.py`，
+  共享行未越界；`python tools/check_all.py` 16 checks / 0 issues、
+  `openspec validate --all --strict` 99 passed。
+- 剩余边界（`ubersplats` 调用点、`Effectart` / `Specialart` 槽位、
+  `Buffart` / `Bufftip` / `Buffubertip` 的信息面板 Status 行逐能力绑定、
+  共享骨架条目的逐 code 分发）不因本 change 归档而消失，续作另立 change 处理；
+  本 change 的完成判据按里程碑 D5 为派生清单条目完成、台账可复算与边界如实登记。
+
 ## 6. 回写里程碑与归档
 
-- [ ] 6.1 归档前在 `openspec/changes/2026-12-27-ability-completion-milestone/tasks.md` 的派生清单把
+- [x] 6.1 归档前在 `openspec/changes/2026-12-27-ability-completion-milestone/tasks.md` 的派生清单把
   `P5 ability-spell-presentation-binding` 条目标记为完成并填本地提交 hash（明确**未推送**），
   里程碑保持活动状态直到 P6 收尾完成。
-- [ ] 6.2 复核 16 项门禁 / 8 评审维度 / CI 步骤 / AOT 元数据 / 依赖版本线 / 热更语法子集与
+- [x] 6.2 复核 16 项门禁 / 8 评审维度 / CI 步骤 / AOT 元数据 / 依赖版本线 / 热更语法子集与
   2000 与 200 有效行红线未改，无新增 `tools/checks/check_*.py`，共享行未越界；
   复核完成后独立归档本 change 并同步主规格。
