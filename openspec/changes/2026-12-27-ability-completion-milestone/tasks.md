@@ -51,7 +51,9 @@
 
 - P1 `ability-skeleton-clearance` — 97 个骨架（含 36 个物品骨架），独占
   `precisionAlignedBatch4.json` / `precisionAlignedBatch5.json` 与两个批次单测；
-  四件套已就绪（`2026-12-27-ability-skeleton-clearance`），待实施。
+  因 D1 骨架集合取两批次文件全部 id，新增 P1 独占的 `precisionAlignedSkeletonClearance.json`
+  与 `PrecisionAlignedSkeletonClearanceConfigurationTest` 承接升级 id（不与其它组相交）；
+  四件套已就绪（`2026-12-27-ability-skeleton-clearance`），实施中。
 - P2 `ability-item-passive-precision` — 85 个近似接线，物品 / 被动 / 光环 / orb / 攻击修正组；
   四件套已就绪（`2026-12-27-ability-item-passive-precision`），待实施。
 - P3 `ability-summon-morph-precision` — 55 个近似接线，召唤 / 变形 / 尸体 / 语义精度组；

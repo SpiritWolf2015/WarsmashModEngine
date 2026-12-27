@@ -53,9 +53,15 @@ Assp Aste Asth Asud Atau Atdp Atlp Atol Atsp Attu Atwa Ault Auns Awan`
 
 | 类别 | 文件 |
 |---|---|
-| 配置 | `core/assets/abilityBehaviors/precisionAlignedBatch4.json`、`core/assets/abilityBehaviors/precisionAlignedBatch5.json` |
-| 解析契约单测 | `PrecisionAlignedBatch4ConfigurationTest.java`、`PrecisionAlignedBatch5ConfigurationTest.java` |
+| 配置 | `core/assets/abilityBehaviors/precisionAlignedBatch4.json`、`core/assets/abilityBehaviors/precisionAlignedBatch5.json`，以及 P1 独占的新建 `core/assets/abilityBehaviors/precisionAlignedSkeletonClearance.json` |
+| 解析契约单测 | `PrecisionAlignedBatch4ConfigurationTest.java`、`PrecisionAlignedBatch5ConfigurationTest.java`，以及 P1 独占的新建 `PrecisionAlignedSkeletonClearanceConfigurationTest.java` |
 | 文档 | `docs/explanation/ability-registration.md`（行为变化时按 config.yaml 的 tasks 规则同步） |
+
+**实现发现（第一批，已就地登记）**：里程碑 D1 把骨架集合定义为两个批次文件的**全部 id**，
+因此「在同文件内追加数据驱动条目」不会让骨架计数下降、等于另改台账口径。
+按已归档 `precision-alignment-family` 的既有做法修正为「从批次文件原子移除 id → 在 P1 独占的新配置里接线 →
+更新两个批次单测的 id 数断言并新增对应解析契约单测」；新配置与新单测只属 P1，不与 P2/P3/P4 文件集合相交，
+也不改 D1 的 414 口径与分类优先级。
 
 两个批次单测会只读引用 `buildingUnitPlaceholders.json`、`dataDrivenPassives.json`、
 `itemAbilityActives.json`、`remainingAreaAbilities.json`、`unitStateAbilities.json` 的占位数量断言；
@@ -68,7 +74,8 @@ P1 **不改这些被引用文件**，其断言若因其它派生组变化而需�
 再以 `AbilityData.csv` / `UI\WorldEditStrings.txt` 取等级数值；沿用既有 abilitybuilder 模板与
 `getAbilityUnitId` / `getAbilityDataAsFloat` / `getAbilityDataAsInteger` / `getAbilityDuration` /
 `getAbilityHeroDuration` 等数据回调，不改解析器、不新增 action 类型。
-升级按既有族验证过的「从骨架条目原子移除 id → 在同一文件内追加数据驱动条目 → 更新该批次单测断言」形状进行，
+升级按既有族验证过的「从骨架条目原子移除 id → 在 P1 独占的新配置里追加数据驱动条目 →
+更新该批次单测断言并补新配置单测」形状进行（`id` 必须**离开**两个批次文件，D1 的骨架计数才会下降），
 避免同一 id 在两个文件重复注册造成 `loadAbilityBuilderFiles()` 覆盖顺序不确定。
 无确认语义行、无对应回调或模板形状不足者保持骨架，在验收记录逐条登记为剩余边界，不冒充完整实现。
 

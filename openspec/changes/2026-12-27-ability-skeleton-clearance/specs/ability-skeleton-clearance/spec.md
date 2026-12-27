@@ -28,7 +28,7 @@ A landed code MUST have its behaviour justified by a named `useSpecific` row of 
 
 ### Requirement: The skeleton group owns a disjoint file set
 
-The change SHALL confine its edits to `precisionAlignedBatch4.json`, `precisionAlignedBatch5.json` and the two matching batch configuration contract tests. It MUST NOT edit the files of the P2, P3, P4 or P5 groups, and it MUST remain independently validatable with `openspec validate --strict` and independently archivable.
+The change SHALL confine its edits to `precisionAlignedBatch4.json`, `precisionAlignedBatch5.json`, the P1-owned `precisionAlignedSkeletonClearance.json`, the two matching batch configuration contract tests and the P1-owned `PrecisionAlignedSkeletonClearanceConfigurationTest`. It MUST NOT edit the files of the P2, P3, P4 or P5 groups, and it MUST remain independently validatable with `openspec validate --strict` and independently archivable.
 
 #### Scenario: Two derived groups are compared
 
