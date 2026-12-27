@@ -75,8 +75,11 @@
   剩余缺口逐条登记为形状缺口；本地提交 `1dafd251` / `5b3b5230`，连同记录提交
   `ae5ef580` / `60ef41b9` / `b56063c4`，**均未推送**（后由程序员手动推送）；
   逐项实测见该 change `tasks.md` 第 4 节。已独立归档并同步主规格。
-- P5 `ability-spell-presentation-binding` — 五套表现机制绑定，串行于 P2/P3/P4 之后；
-  四件套已就绪（`2026-12-27-ability-spell-presentation-binding`），待实施。
+- P5 `ability-spell-presentation-binding` — 五套表现机制绑定，串行于 P2/P3/P4 之后。
+  四件套已就绪（`2026-12-27-ability-spell-presentation-binding`），**首批已实施**：
+  按 `EfctID1` 用 `getFirstEffectId` 给 8 个 code 接 effect models 一组；
+  本地提交 `8de2055b`，**未推送**；`buff art` / `lightning` / `ubersplats` / `sound`
+  四套仍待实施（需新增最小 Java 回调与分发），逐项实测与边界见该 change `tasks.md` 第 5 节。
 - P6 里程碑收尾 — 台账收敛复核、同步主规格、知识库同步、VM 复核、归档本里程碑，待执行。
 
 P2/P3/P4 文件集合互不相交，可并行开工；P5 因横跨同批文件必须串行收尾；
@@ -193,3 +196,27 @@ native 冒烟 `OK: playtest log assertions passed` 全通过；逐项实测分�
 P2 / P3 / P4 的精度批次与边界登记至此完成，派生清单三条标记完成并独立归档，
 各自同步主规格；16 项门禁 / 8 维度 / CI / AOT 元数据 / 依赖版本线 / 热更语法子集
 与 2000/200 有效行红线均未改，无越界发现。P5 表现绑定按 D3 在三者完成后串行开工。
+
+### P5 首批 effect models 绑定（2026-12-27，本机与 VM 实测）
+
+P2/P3/P4 归档后按 D3 串行开工 P5，首批只做 effect models 一组：
+按 1.27a `AbilityData.csv` 的 `EfctID1` 列，给 `AOeq` / `ANmo` / `ANrc` / `Aclf` /
+`AIta` / `Afla` / `Andt` / `Aesn` 八个 code 所在的五个 `onEndCasting` 条目补
+`createTemporarySpellEffectOnUnit`，`id` 用既有 `getFirstEffectId` 从资产效果行读取，
+不写成字面量；三个解析契约单测同步补断言。只读复算：302 个配置 id 不变，
+带表现类动作的 id 按本组口径由 42 增至 50（里程碑权威基线 45 的口径差异如实保留），
+`audit-abilities` 的 `behavior_ids=305` / `todo=0`、三分台账 `112 / 212 / 90 = 414` 均不变。
+
+本地提交 `8de2055b`，**未推送**；前置 `3700572a` 为记录文案校正。本机
+`check_java_format.py --base origin/main` 检查 3 个变更 Java 文件通过、
+16 checks / 0 issues、`validate --all --strict` 99 passed；VM 全量同步因含三次归档
+目录移动，按 `git ls-tree` 与 `git ls-files` 差集删除 22 个孤立文件与残留空目录、
+归一化 5440 文件、基线 `1439a7c`；三个定向单测 3 tests / 0 failures、
+`getFirstEffectId`→`getFirstEffectIdX` 真红 BUILD FAILED 与还原后绿、
+整链（覆盖率 25.65% 门禁通过、全量 797 tests / 0 failures）与
+native 冒烟 `OK: playtest log assertions passed` 全通过；逐项实测见 P5 `tasks.md` 第 5 节。
+
+`buff art`（含 buff 行三 art 与信息面板 Status 行）、`lightning`、`ubersplats`、
+`sound` 四套机制在 abilitybuilder 中无既有读取回调与分发接缝，需新增最小 Java
+并重新 `nativeCompile`，本批按 D3 登记为剩余边界，不虚构完成结论；
+P5 未归档、里程碑保持活动，P6 收尾仍待执行。

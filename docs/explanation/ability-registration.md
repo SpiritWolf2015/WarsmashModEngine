@@ -270,6 +270,26 @@ P1 `2026-12-27-ability-skeleton-clearance` 第一批按 1.27a `Units\AbilityMeta
 2026-12-27 人拍板把里程碑 D5 归档条件由「台账不再有骨架」修订为
 「骨架收敛到数据纪律允许的最小集」，这 90 个即该最小集；后续只升级语义行与模板形状都确认的 code，不虚构清零。
 
+## 七、技能补完里程碑 P5 首批表现绑定（2026-12-27）
+
+`2026-12-27-ability-spell-presentation-binding` 串行于 P2/P3/P4 归档后开工，首批只做
+effect models 一组：按 1.27a `AbilityData.csv` 的 `EfctID1` 列，给 `AOeq` / `ANmo` /
+`ANrc` / `Aclf` / `AIta` / `Afla` / `Andt` / `Aesn` 八个 code 所在的五个
+`onEndCasting` 条目补 `createTemporarySpellEffectOnUnit`，`id` 一律用既有
+`getFirstEffectId` 回调从资产效果行读取，不写成字面量；
+`AreaWaveAbilitiesConfigurationTest` / `ChannelAbilitiesConfigurationTest` /
+`PrecisionAlignedAbilitiesConfigurationTest` 同步补断言。
+只读复算：配置 id 302 不变，带表现类动作的 id 按本组可复算口径
+（动作 type 含 `Effect` / `Lightning` / `Splat` / `Sound` / `Art`）由 42 增至 50，
+`createTemporarySpellEffectOnUnit` 动作出现次数 26→31；里程碑权威基线 45 的口径差异
+如实保留，不虚构对齐结论。`audit-abilities --asset-codes` 仍为
+`hardcoded=113 behavior_ids=305 jass_ids=11 union=417`，
+三分台账 `112 + 212 + 90 = 414` 不变。
+buff art / lightning / ubersplats / sound 四套机制与 buff 行
+`Targetart` / `Effectart` / `Specialart`、`Buffart` / `Bufftip` / `Buffubertip`、
+`LightningEffect`、`UberSplatData.slk` 尚无既有读取回调与分发接缝，
+按该 change 的 D3 登记为剩余边界，不把渲染底座存在性当成表现已接线。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)
