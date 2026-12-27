@@ -37,6 +37,20 @@
 - 实测日志：`LwjglGraphics: created OpenGL 3.3+ core profile (GLES 3.0) context`、`WarsmashGdxMapScreen - Loaded` 命中 1 次、截图 `/tmp/native-smoke-map/play.png` 1.37 MiB、日志 1797 行；两条脚本输入标记 WARN（`Selecting a unit`、`CBehaviorMove - init path` 未观察到）。
 - 已知资产侧边界（不阻断地图加载）：1.27a WAV 的 `sector adpcm reconstruction exception` 与多条 `Missing handler for ...wav`，属音频解压兼容问题，如实记录不虚构通过结论。
 
+## 6. 归档后复核（VM 实测）
+
+- 主规格 `ability-code-dispatch-audit` 由本 change 的 delta 同步新建，4 条契约与 7 个 scenario 逐字一致，
+  Purpose 逐字复制、无 delta 段头、LF 行尾；`openspec validate --specs` 93 passed。
+- 本 change 在后续七族完成后归档；归档时活动 change 清零，`docs/explanation/ability-registration.md`
+  补记地基主规格与事实来源口径。
+- 按 VM 同步口径全量同步归档提交：删除 5 个孤立文件、归一化 5394/5405，
+  `find openspec/changes/2026-12-25-ability-code-dispatch-foundation -depth -type d -empty -delete`
+  后 `LEFT=none`；VM 基线 `17fd281`。
+- VM 复核：`python3 tools/check_all.py` 16 checks / 0 issues、`openspec validate --all --strict` 93 passed、
+  `verify --skip-build` 覆盖率 25.65% 门禁通过、`audit-abilities` 实测
+  `hardcoded=113 behavior_ids=305 jass_ids=11 union=417`、
+  `STATUS done=113 alias=304 partial=0 todo=0`、`openspec list` 活动 change 数为 0。
+
 ## Workflow follow-up
 
 - 后续按机制族逐族新建 change 替换 100+ 个近似接线：被动/光环/orb → 召唤/变形/物品 → 引导/波次/区域 → 建筑/单位能力 → 英雄技能补完 → 精度对齐收尾。
