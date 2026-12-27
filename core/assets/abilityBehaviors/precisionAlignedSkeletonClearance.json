@@ -131,6 +131,53 @@
           ]
         }
       ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AIaa"
+        }
+      ],
+      "type": "TEMPLATE",
+      "templateFields": {
+        "templateType": "PASSIVE_STATS",
+        "statBuffsFromDataFields": [
+          {
+            "type": "ATK",
+            "dataField": "A"
+          }
+        ]
+      }
+    },
+    {
+      "ids": [
+        {
+          "id": "ANht"
+        }
+      ],
+      "type": "TEMPLATE",
+      "templateFields": {
+        "templateType": "AURA_STATS",
+        "statBuffsFromDataFields": [
+          {
+            "type": "ATK",
+            "dataField": "A",
+            "percentageOverride": true
+          },
+          {
+            "type": "DEF",
+            "dataField": "B"
+          },
+          {
+            "type": "HPGEN",
+            "dataField": "C"
+          },
+          {
+            "type": "MPGEN",
+            "dataField": "D"
+          }
+        ]
+      }
     }
   ]
 }

@@ -36,8 +36,9 @@ public class PrecisionAlignedBatch4ConfigurationTest {
 			assertEquals(2, parser.getOnEndCasting().size());
 			ids.addAll(idsOf(parser));
 		}
-		assertEquals(52, ids.size());
+		assertEquals(51, ids.size());
 		assertTrue(!ids.contains("Asod"), "Asod must leave the skeleton file");
+		assertTrue(!ids.contains("AIaa"), "AIaa must leave the skeleton file");
 		assertTrue(ids.contains("AEbu"));
 		assertTrue(ids.contains("Awan"));
 		final Set<String> placeholderIds = new HashSet<>();

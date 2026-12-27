@@ -36,9 +36,10 @@ public class PrecisionAlignedBatch5ConfigurationTest {
 			assertEquals(2, parser.getOnEndCasting().size());
 			ids.addAll(idsOf(parser));
 		}
-		assertEquals(40, ids.size());
+		assertEquals(39, ids.size());
 		assertTrue(!ids.contains("AIbl"), "AIbl must leave the skeleton file");
 		assertTrue(!ids.contains("AIcf"), "AIcf must leave the skeleton file");
+		assertTrue(!ids.contains("ANht"), "ANht must leave the skeleton file");
 		assertTrue(ids.contains("Aabs"));
 		assertTrue(ids.contains("Atwa"));
 		final Set<String> placeholderIds = new HashSet<>();

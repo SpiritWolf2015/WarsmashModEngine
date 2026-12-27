@@ -24,8 +24,11 @@ public class PrecisionAlignedSkeletonClearanceConfigurationTest {
 		final Path config = Path.of("assets", "abilityBehaviors", "precisionAlignedSkeletonClearance.json");
 		assertTrue(Files.isRegularFile(config), "configuration file must exist");
 		final String json = Files.readString(config);
-		assertTrue(!json.contains("PASSIVE"), "no no-action placeholder may remain");
+		assertTrue(!json.contains("\"type\": \"PASSIVE\""), "no no-action placeholder may remain");
 		assertTrue(!json.contains("createTimedBuff"), "cleared ids must not use timed-state skeletons");
+		assertTrue(json.contains("PASSIVE_STATS"), "AIaa must use the passive stats template");
+		assertTrue(json.contains("AURA_STATS"), "ANht must use the aura stats template");
+		assertTrue(json.contains("statBuffsFromDataFields"), "stat buffs must come from data fields");
 		assertTrue(json.contains("getAbilityDataAsInteger"), "unit count must come from a data field");
 		assertTrue(json.contains("getAbilityDataAsID"), "unit type must come from a data field");
 		assertTrue(json.contains("getAbilityUnitId"), "summoned unit type must come from the ability data");
@@ -35,18 +38,19 @@ public class PrecisionAlignedSkeletonClearanceConfigurationTest {
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
-		assertEquals(3, file.getAbilityList().size());
+		assertEquals(5, file.getAbilityList().size());
 		final List<String> ids = new ArrayList<>();
 		for (final AbilityBuilderParser parser : file.getAbilityList()) {
-			assertNotNull(parser.getOnEndCasting());
 			ids.addAll(idsOf(parser));
 		}
-		assertEquals(5, ids.size());
+		assertEquals(7, ids.size());
 		assertTrue(ids.contains("Asod"));
 		assertTrue(ids.contains("Aspd"));
 		assertTrue(ids.contains("Assp"));
 		assertTrue(ids.contains("AIbl"));
 		assertTrue(ids.contains("AIcf"));
+		assertTrue(ids.contains("AIaa"));
+		assertTrue(ids.contains("ANht"));
 		final Set<String> skeletonIds = new HashSet<>();
 		final List<String> sources = new ArrayList<>();
 		sources.add("precisionAlignedBatch4.json");
