@@ -107,8 +107,43 @@
 - 越界发现：无；共享行、门禁 / CI / AOT 元数据 / 依赖版本线 / 热更语法子集与
   2000/200 有效行红线均未改，未新增 `tools/checks/check_*.py`。
 
+### 第二批只读复核与剩余边界（2026-12-27）
+
+按「语义行字段 vs 配置已用 `dataField`」清单对 D2 三个文件逐 code 复核剩余缺口，
+结论如下（均按 D3 登记为形状缺口或共享条目边界，不接线）：
+
+- `hostileDotAuras.json`：`Atdg` 的 `Tdg2` / `Tdg4`（伤害范围）与
+  `Tdg3` / `Tdg5`（中等 / 较小的每秒伤害值）需要按距离分发的条件形状，
+  `ANpi` / `Apig` 的 `Eim3 魔法缓冲要求` 是阈值判定，
+  `Aapl` 的 `Apl3 灾祸守卫持续时间` 无对应既有形状；该文件可用形状仅
+  `createTimedTickingBuff` / `periodicExecute` / `damageTarget` / `subtractMp` / `addBuff`。
+- `dataDrivenPassives.json`：`AIlp` 的 `Prg1` / `Prg2`（升级频率）、
+  `Prg4` / `Prg5`（暂停持续时间）无既有形状；
+  `Acor` / `Aliq` 共享条目的 `liq2 移动速度减少` / `liq3 攻击速度减少`
+  虽可对应 `MVSPD` / `ATKSPD` 的 `createNonStackingStatBuff` 形状，
+  但同一条目还含只有 `Cor1` 语义行的 `Acor`，按数据纪律不按 code 分别接线；
+  `AIcb` 的 `Idic 伤害奖励率` 属 pre-damage listener 语义而条目用 post-damage，
+  `Iob5 允许攻击索引` 无既有形状；`Awar` / `Abof` / `Adda` / `Afbk` / `ANde` /
+  `Aroc` / `Aflk` / `Afsh` 的范围 / 数量 / 几率 / 间隔类字段同样无对应形状。
+- `unitStateAbilities.json`：`Aprg` 的 `Prg2` / `Prg4` / `Prg5`、
+  `Achd` 的 `Chd2`、两者共享的 `Blo3 换算系数`、
+  `Aens` / `Aweb` 共享条目的 `Ens1`~`Ens3`（坠落 / 高度 / 近战范围）
+  均无对应既有 action / stat buff 类型。
+- 全量复算：124 个 code / 310 行缺口，其中绝大多数需新增 abilitybuilder
+  action / condition / 模板形状才能表达，或落在共享 id 条目上无法按 code 分发；
+  本 change 的 Non-Goals 明确不新增生产 Java 与不拆分共享条目，
+  故不再虚构第二批接线，续作需另立 change 先补最小 Java 形状。
+
+### 归档复核（5.1）
+
+复核 16 项门禁 / 8 评审维度 / CI 步骤 / AOT 元数据 / 依赖版本线 /
+热更语法子集与 2000 / 200 有效行红线均未改，无新增 `tools/checks/check_*.py`，
+共享行未越界，未启用 `abilities_main`，资产 SLK / 临时 ini / native 日志不入库；
+远端同步仍归程序员手动。`python tools/check_all.py` 16 checks / 0 issues、
+`openspec validate --all --strict` 100 passed。
+
 ## 5. 归档
 
-- [ ] 5.1 复核 16 项门禁 / 8 评审维度 / CI 步骤 / AOT 元数据 / 依赖版本线 /
+- [x] 5.1 复核 16 项门禁 / 8 评审维度 / CI 步骤 / AOT 元数据 / 依赖版本线 /
   热更语法子集与 2000 与 200 有效行红线未改，无新增 `tools/checks/check_*.py`，
   共享行未越界；复核完成后独立归档本 change 并同步主规格。
