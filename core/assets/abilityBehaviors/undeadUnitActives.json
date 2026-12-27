@@ -480,7 +480,8 @@
 							},
 							"duration": {
 								"type": "getAbilityDuration"
-							}
+							},
+							"artType": "TARGET"
 						},{
 							"type": "addBuff",
 							"target": {
@@ -698,7 +699,8 @@
 							},
 							"duration": {
 								"type": "getAbilityDuration"
-							}
+							},
+							"artType": "TARGET"
 						},{
 							"type": "addBuff",
 							"target": {

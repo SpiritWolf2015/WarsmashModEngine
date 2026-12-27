@@ -32,6 +32,18 @@
                 "type": "getAbilityDataAsFloat",
                 "dataField": "A"
               }
+            },
+            {
+              "type": "createLightningEffect",
+              "origin": {
+                "type": "getCastingUnit"
+              },
+              "id": {
+                "type": "getAlias"
+              },
+              "target": {
+                "type": "getEnumUnit"
+              }
             }
           ]
         }

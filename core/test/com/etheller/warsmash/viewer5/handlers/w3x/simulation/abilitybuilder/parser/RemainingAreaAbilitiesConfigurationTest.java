@@ -27,6 +27,8 @@ public class RemainingAreaAbilitiesConfigurationTest {
 		final String json = Files.readString(config);
 		assertTrue(json.contains("getAbilityArea"), "radius must come from the confirmed Area field");
 		assertTrue(json.contains("getAbilityDataAsFloat"), "values must come from confirmed Data fields");
+		assertTrue(json.contains("createLightningEffect"), "lightning art must use the existing lightning action");
+		assertTrue(json.contains("getAlias"), "lightning art must be read from the LightningEffect asset row");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());

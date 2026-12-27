@@ -714,7 +714,8 @@
 					},
 					"duration": {
 						"type": "getAbilityCooldown"
-					}
+					},
+					"artType": "TARGET"
 				},{
 					"type": "addBuff",
 					"target": {

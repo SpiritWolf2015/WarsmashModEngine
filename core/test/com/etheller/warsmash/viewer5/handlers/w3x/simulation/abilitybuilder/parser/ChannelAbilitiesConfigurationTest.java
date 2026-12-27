@@ -30,6 +30,7 @@ public class ChannelAbilitiesConfigurationTest {
 		assertTrue(json.contains("getAbilityDuration"), "duration must come from the ability duration");
 		assertTrue(json.contains("getAbilityCastTime"), "cast-time channels must use the confirmed Cast field");
 		assertTrue(json.contains("getFirstEffectId"), "effect models must come from the EfctID1 asset row");
+		assertTrue(json.contains("\"artType\": \"TARGET\""), "buff target art must use the TargetArt slot");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
