@@ -84,7 +84,9 @@
   逐项实测与边界见该 change `tasks.md` 第 5 节。**已完成**：两批绑定与收尾复核、
   知识库对照篇就地刷新，派生清单条目标记完成并独立归档、同步主规格；
   `ubersplats` 调用点等剩余边界如实登记，续作另立 change。
-- P6 里程碑收尾 — 台账收敛复核、同步主规格、知识库同步、VM 复核、归档本里程碑，待执行。
+- P6 里程碑收尾 — 台账收敛复核、同步主规格、知识库同步、VM 复核、归档本里程碑。
+  **已完成**：收敛复核、知识库对照篇就地刷新、VM 复核与独立归档（同步主规格），
+  逐项实测见末尾「P6 里程碑收尾」节。
 
 P2/P3/P4 文件集合互不相交，可并行开工；P5 因横跨同批文件必须串行收尾；
 16 项门禁与 8 评审维度在派生过程中保持不变。
@@ -248,4 +250,31 @@ VM 负载较高耗时 5m4s）后四个定向单测 4 tests / 0 failures（7m44s�
 门禁通过）与 native 冒烟 `OK: playtest log assertions passed` 全通过；
 逐项实测见 P5 `tasks.md` 第 5 节。
 `ubersplats` 调用点、`Effectart` / `Specialart` 槽位、信息面板 Status 行逐能力绑定
-与知识库对照篇刷新仍登记为剩余边界，不虚构完成结论。
+仍登记为剩余边界（续作另立 change）；知识库对照篇刷新已在 P5 收尾完成，不虚构完成结论。
+
+## P6 里程碑收尾（2026-12-27，本机与 VM 实测）
+
+- 完成判据按 D5 逐条复核：**三分台账收敛** —— `112 Java 硬编码 +
+  212 字段近似接线 + 90 限时状态骨架 = 414`，P1 已收敛到数据纪律允许的最小骨架集
+  （33 个有语义行但缺模板形状、57 个连语义行也没有），P2/P3/P4 的精度批次与
+  P5 的表现绑定均不改 code 归属；`audit-abilities --asset-codes` 为
+  `hardcoded=113 behavior_ids=305 jass_ids=11 union=417`、
+  `ASSET rows_with_alias=410 distinct_codes=414`、
+  `STATUS done=113 alias=304 partial=0 todo=0`，`behavior_ids=305` 与 `todo=0` 不变。
+  **表现绑定计数可核验** —— 里程碑权威基线 45 / 302 个配置 id，P5 两批后按本组
+  可复算口径为 51 / 302；只读复算 `core/assets/abilityBehaviors/*.json` 共 33 个文件，
+  `createTemporarySpellEffectOnUnit` 31 个动作、`createTimedBuff` 36 个动作
+  （127 个 id 自动分发 sound）、`createTimedArtBuff` 4 个、`createLightningEffect` 2 个 id；
+  权威基线 45 与本组口径差异如实保留。
+  **派生清单全部完成** —— P1（已归档）、P2 / P3 / P4（第四批精度升级与形状缺口登记后
+  独立归档）、P5（两批表现绑定、边界更正、知识库刷新后独立归档），
+  五份主规格均已由 `openspec archive` 同步；里程碑本 change 由 `openspec list` 报 ✓ Complete。
+- 知识库同步：`docs/porting/comparison/01-技能完成度与openwar3对照.md` 第 7 节与第 8 节、
+  `docs/porting/openwar3/details/01-技能语义注册表与分派.md` 第 8 节就地刷新
+  （编号只增不重排、四向 See also 与链接有效），`docs/explanation/ability-registration.md`
+  第七节同步表现绑定口径；`python tools/checks/check_doc_links.py` 由 `check_all.py` 覆盖通过。
+- 冻结边界复核：16 项门禁 / 8 评审维度 / CI 步骤 / AOT 元数据 / 依赖版本线 /
+  热更语法子集与 2000/200 有效行红线均未改，无新增 `tools/checks/check_*.py`，
+  共享行未越界，未启用 `abilities_main`，资产 SLK / 临时 ini / native 日志不入库；
+  远端同步仍归程序员手动。
+- VM 复核与归档结论见下段实测。
