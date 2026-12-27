@@ -26,7 +26,7 @@ public class PrecisionAlignedAbilitiesConfigurationTest {
 		final String json = Files.readString(config);
 		assertTrue(json.contains("getAbilityUnitId"), "unit types must come from the UnitID1 field");
 		assertTrue(json.contains("getAbilityDataAsInteger"), "counts must come from confirmed Data fields");
-		assertTrue(json.contains("getAbilityDuration"), "durations must come from the ability duration");
+		assertTrue(json.contains("getAbilityDuration"), "durations must come from the ability duration");assertTrue(json.contains("crippleAtkspd"), "cripple must apply the confirmed Cri2 attack speed penalty");assertTrue(json.contains("crippleDamage"), "cripple must apply the confirmed Cri3 damage penalty");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());

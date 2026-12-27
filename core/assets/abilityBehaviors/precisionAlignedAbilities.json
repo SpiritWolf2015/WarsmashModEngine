@@ -389,6 +389,66 @@
               "buff": {
                 "type": "getLastCreatedNonStackingStatBuff"
               }
+            },
+            {
+              "type": "createNonStackingStatBuff",
+              "buffType": {
+                "type": "getNonStackingStatBuffTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "ATKSPD"
+                }
+              },
+              "stackingKey": {
+                "type": "rawString",
+                "value": "crippleAtkspd"
+              },
+              "value": {
+                "type": "negativeFloat",
+                "value": {
+                  "type": "getAbilityDataAsFloat",
+                  "dataField": "B"
+                }
+              }
+            },
+            {
+              "type": "addNonStackingStatBuff",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedNonStackingStatBuff"
+              }
+            },
+            {
+              "type": "createNonStackingStatBuff",
+              "buffType": {
+                "type": "getNonStackingStatBuffTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "ALLATK"
+                }
+              },
+              "stackingKey": {
+                "type": "rawString",
+                "value": "crippleDamage"
+              },
+              "value": {
+                "type": "negativeFloat",
+                "value": {
+                  "type": "getAbilityDataAsFloat",
+                  "dataField": "C"
+                }
+              }
+            },
+            {
+              "type": "addNonStackingStatBuff",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedNonStackingStatBuff"
+              }
             }
           ]
         },
