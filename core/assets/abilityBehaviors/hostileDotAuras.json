@@ -119,6 +119,16 @@
                       "type": "getAbilityDataAsFloat",
                       "dataField": "A"
                     }
+                  },
+                  {
+                    "type": "subtractMp",
+                    "target": {
+                      "type": "getBuffCastingUnit"
+                    },
+                    "amount": {
+                      "type": "getAbilityDataAsFloat",
+                      "dataField": "B"
+                    }
                   }
                 ]
               }

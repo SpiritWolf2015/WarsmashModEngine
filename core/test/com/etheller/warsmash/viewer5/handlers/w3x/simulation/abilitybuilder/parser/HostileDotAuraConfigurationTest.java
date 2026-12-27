@@ -24,6 +24,7 @@ public class HostileDotAuraConfigurationTest {
 		assertTrue(Files.isRegularFile(config), "configuration file must exist");
 		final String json = Files.readString(config);
 		assertTrue(json.contains("periodicExecute"), "the aura dot must tick on the simulation clock");
+		assertTrue(json.contains("subtractMp"), "the Eim2 mana per second must be applied to the aura owner");
 		assertTrue(json.contains("getAbilityDataAsFloat"), "damage and duration must come from ability data");
 		assertTrue(json.contains("\"dataField\": \"A\""), "the aura duration field must be named");
 		assertTrue(json.contains("\"dataField\": \"B\""), "the damage per second field must be named");
