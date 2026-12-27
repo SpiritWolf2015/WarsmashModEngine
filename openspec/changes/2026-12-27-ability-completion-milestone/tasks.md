@@ -79,3 +79,18 @@ P2/P3/P4 文件集合互不相交，可并行开工；P5 因横跨同批文件�
 - 本轮未改生产 Java、未改 `abilityBehaviors` 配置、未改门禁 / CI / AOT 元数据 / 依赖版本线；
   按 D4 的边界不做 VM 整链与 native 冒烟，这两项是各派生实现 change 的验收链，不虚构其结论。
 - 归档前各派生 change 仍须把本清单对应条目标记为完成并填本地提交 hash（明确未推送）。
+
+### P1 第一批进度（2026-12-27，本机与 VM 实测）
+
+`2026-12-27-ability-skeleton-clearance` 第一批按 D3 把 5 个有 `useSpecific` 语义行的 code
+（`Asod` / `Aspd` / `Assp` / `AIbl` / `AIcf`）迁出骨架文件，三分台账由 `112 / 205 / 97` 变为
+`112 / 210 / 92`（总和 414），36 个物品骨架子集降为 34；`behavior_ids=305`、`todo=0` 不变。
+本机 `check_all.py` 16 checks / 0 issues、`openspec validate --all --strict` 99 passed；
+VM 全量同步后三个定向单测 3 tests / 0 failures、真红真绿、`test --lite` / `./gradlew build` /
+`verify --skip-build`（覆盖率 25.65% 门禁通过）与 native 冒烟 `OK: playtest log assertions passed` 全通过。
+本地提交 `457e321d` / `583f0236` / `3769f4e0` / `3814f328`，**均未推送**；逐项实测见 P1 `tasks.md` 第 4 节。
+
+**待拍板口径**：剩余 92 个骨架中 35 个有 `useSpecific` 语义行、57 个连语义行也没有。
+按 D3/D6 的数据纪律（不凭技能名猜列、不发明数值、不据参考项目 handler 存在性反推列含义），
+57 个只能保持骨架；这与本里程碑 D5「台账不再有骨架」的归档条件冲突。
+改动活动里程碑的归档口径属规格解锁，须人拍板后重走规格门，不拿沉默当授权。
