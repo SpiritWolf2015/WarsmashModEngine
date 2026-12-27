@@ -29,6 +29,7 @@ public class ChannelAbilitiesConfigurationTest {
 		assertTrue(json.contains("finishChanneling"), "channel must finish with the existing action");
 		assertTrue(json.contains("getAbilityDuration"), "duration must come from the ability duration");
 		assertTrue(json.contains("getAbilityCastTime"), "cast-time channels must use the confirmed Cast field");
+		assertTrue(json.contains("getFirstEffectId"), "effect models must come from the EfctID1 asset row");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
@@ -41,6 +42,7 @@ public class ChannelAbilitiesConfigurationTest {
 		assertEquals(AbilityBuilderType.NORMAL_UNITTARGET, file.getAbilityList().get(0).getType());
 		assertEquals(AbilityBuilderType.NORMAL_POINTTARGET, file.getAbilityList().get(1).getType());
 		assertEquals(AbilityBuilderType.NORMAL_NOTARGET, file.getAbilityList().get(2).getType());
+		assertEquals(3, file.getAbilityList().get(3).getOnEndCasting().size());
 		for (final AbilityBuilderParser parser : file.getAbilityList()) {
 			assertNotNull(parser.getOnBeginCasting());
 			assertTrue(!parser.getOnBeginCasting().isEmpty());

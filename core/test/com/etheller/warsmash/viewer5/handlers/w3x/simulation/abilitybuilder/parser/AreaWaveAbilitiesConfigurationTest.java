@@ -30,6 +30,7 @@ public class AreaWaveAbilitiesConfigurationTest {
 		assertTrue(json.contains("getAbilityDuration"), "wave duration must come from the ability duration");
 		assertTrue(json.contains("createTimedTickingBuff"), "waves must use the existing ticking buff template");
 		assertTrue(json.contains("subtractMp"), "death and decay must apply the confirmed per-unit mana loss");
+		assertTrue(json.contains("getFirstEffectId"), "effect models must come from the EfctID1 asset row");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
@@ -45,6 +46,8 @@ public class AreaWaveAbilitiesConfigurationTest {
 			assertNotNull(parser.getOnEndCasting());
 			assertTrue(!parser.getOnEndCasting().isEmpty());
 		}
+		assertEquals(3, file.getAbilityList().get(3).getOnEndCasting().size());
+		assertEquals(3, file.getAbilityList().get(5).getOnEndCasting().size());
 		final List<String> ranges = new ArrayList<>();
 		final List<String> damages = new ArrayList<>();
 		final List<String> durations = new ArrayList<>();

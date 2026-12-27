@@ -28,6 +28,7 @@ public class PrecisionAlignedAbilitiesConfigurationTest {
 		assertTrue(json.contains("getAbilityDataAsInteger"), "counts must come from confirmed Data fields");
 		assertTrue(json.contains("getAbilityDuration"), "durations must come from the ability duration");assertTrue(json.contains("crippleAtkspd"), "cripple must apply the confirmed Cri2 attack speed penalty");assertTrue(json.contains("crippleDamage"), "cripple must apply the confirmed Cri3 damage penalty");
 		assertEquals(3, json.split("\"type\": \"subtractMp\"", -1).length - 1, "mana loss uses subtractMp");
+		assertEquals(2, json.split("\"type\": \"getFirstEffectId\"", -1).length - 1, "effect art reads EfctID1");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());

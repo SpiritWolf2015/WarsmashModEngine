@@ -250,6 +250,16 @@
           "buff": {
             "type": "getLastCreatedBuff"
           }
+        },
+        {
+          "type": "createTemporarySpellEffectOnUnit",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "id": {
+            "type": "getFirstEffectId"
+          },
+          "effectType": "CASTER"
         }
       ]
     },
