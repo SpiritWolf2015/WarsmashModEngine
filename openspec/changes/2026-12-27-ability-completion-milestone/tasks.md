@@ -147,3 +147,20 @@ P4 `Adtn`（`Dtn1` → 补 `subtractMp(A)`）。布尔标志字段已用
 VM 全量同步（归一化 5437 文件、基线 `36c5335`）后四个定向单测 4 tests / 0 failures、
 四处共享真红 BUILD FAILED 与还原后绿、整链（覆盖率 25.65% 门禁通过）与
 native 冒烟 `OK: playtest log assertions passed` 全通过；逐项实测分别记在三份 `tasks.md` 第 4 节。
+
+### 点名缺口批次（2026-12-27，本机与 VM 实测）
+
+按人点名的三项继续推进缺口清单：
+P2 `ANpi`/`Apig` 按 `Eim2`（每秒魔法消耗）在 `periodicExecute` 的 `periodicActions` 补
+`subtractMp(getAbilityDataAsFloat B)`；P3 `Acri` 按 `Cri2`/`Cri3` 补 `ATKSPD` 与 `ALLATK`
+两组减值 stat buff（`onAddActions` 2→6）；P4 `Achd` 经只读复核判定 `Chd2`（攻击升级频率）
+无对应既有形状、与 A 并列为升级频率而非周期间隔，按 D6 登记为形状缺口且**不改配置**
+（`ANmo` 的 `Esf3` 同理）。
+`Eim3`（魔法缓冲要求）属阈值判定，无既有条件形状，亦登记边界。
+台账 `112 / 212 / 90 = 414` 不变，`behavior_ids=305`、`todo=0`、FX 绑定 45 不变。
+
+本地提交 `1ca31d58`、`3d238d6d`，**均未推送**。本机 16 checks / 0 issues、
+`validate --all --strict` 99 passed；VM 全量同步（归一化 5437 文件、基线 `b56c04f`）后
+三个定向单测 3 tests / 0 failures（`--rerun-tasks` 因 VM 负载 10.55 耗时 19m58s，如实记录）、
+两处真红 BUILD FAILED 与还原后绿、整链（覆盖率 25.65% 门禁通过）与
+native 冒烟 `OK: playtest log assertions passed` 全通过；逐项实测分别记在三份 `tasks.md` 第 4 节。

@@ -111,6 +111,38 @@
   不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
 - 越界发现：无；共享行、其它派生文件集合与全部冻结边界均未改。
 
+### 点名缺口批次：ANpi/Apig（2026-12-27，本机与 VM 实测）
+
+- 本机提交 `1ca31d58`（`hostileDotAuras.json` 补 `subtractMp` + `HostileDotAuraConfigurationTest` 断言），**未推送**。
+- 语义来源行：`ANpi` / `Apig`（Permanent Immolation）共享 `Eim1`（每个间隔时间的伤害，DataA=10）、
+  `Eim2`（每秒魔法消耗，DataB=0）、`Eim3`（魔法缓冲要求，DataC=0）。
+  `hostileDotAuras.json` 的 `AURA` 模板条目在 `createTimedTickingBuff` +
+  `periodicExecute(delaySeconds=1)` 的 `periodicActions` 里，由单个 `damageTarget(A)` 补为
+  `damageTarget(A)` + `subtractMp(getBuffCastingUnit, getAbilityDataAsFloat B)`，
+  与 `Eim2` 的每秒扣魔语义直接对应，沿用 `ANmr` 的既有 `subtractMp` 形状。
+  `Eim3 魔法缓冲要求` 是阈值判定，无既有条件形状，登记为剩余边界。
+
+- 台账（414 口径）：本批仍为字段精度升级，`112 / 212 / 90 = 414` 不变，
+  36 个物品骨架子集 33、`behavior_ids=305`、`todo=0`、FX 绑定 45 均不变；
+  `audit-abilities --asset-codes` 为 `hardcoded=113 behavior_ids=305 jass_ids=11 union=417`。
+- 本机：`check_java_format.py --base origin/main` 检查 2 个变更 Java 文件通过、
+  `check_all.py` 16 checks / 0 issues、三个 `openspec validate <change> --strict` 均 valid、
+  `validate --all --strict` 99 passed。
+- VM 全量同步：归一化 5437 个文件、无孤立删除，最小 git 基线 `b56c04f`；
+  `python3 tools/check_all.py` 16 checks / 0 issues、`openspec validate --all --strict` 99 passed。
+- 三个定向单测 `--rerun-tasks` → `3 tests / 0 failures`，耗时 19m58s
+  （VM 负载 average 10.55 导致 `:core:compileTestJava` 全量重编译显著变慢，如实记录不设阈值）；
+  两处共享真红（`subtractMp`→`subtractMpX`、`crippleAtkspd`→`crippleSpeedX`）→ BUILD FAILED（9s），
+  从本机 scp 还原两文件并归一化后 BUILD SUCCESSFUL（4s）。
+- 整链：`test --lite`（29s）/ `./gradlew build`（13s）/ `verify --skip-build` 全通过，
+  覆盖率 TOTAL 25.65%（line 30735/119823）`OK: coverage gate passed`，changed-line 门 0/0 SKIP。
+- native 冒烟：纯配置变化沿用现有 native binary（未重新 `nativeCompile`）；
+  `play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m" --wait 120 --steps 8 --out /tmp/native-smoke-p234-batch3`
+  → `OK: playtest log assertions passed`；两条脚本输入 WARN 与既有批次一致；日志与截图不入库。
+- 缺口清单推进口径：只把语义行与既有形状直接对应者接线；无对应 action / stat buff 类型者
+  逐条复核并登记为形状缺口，不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
+- 越界发现：无；共享行、其它派生文件集合与全部冻结边界均未改。
+
 ## 5. 回写里程碑与归档
 
 - [ ] 5.1 归档前在 `openspec/changes/2026-12-27-ability-completion-milestone/tasks.md` 的派生清单把
