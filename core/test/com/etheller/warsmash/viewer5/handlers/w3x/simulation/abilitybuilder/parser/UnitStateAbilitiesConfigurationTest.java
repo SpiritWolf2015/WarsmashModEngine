@@ -27,6 +27,7 @@ public class UnitStateAbilitiesConfigurationTest {
 		final String json = Files.readString(config);
 		assertTrue(json.contains("getAbilityDataAsFloat"), "values must come from confirmed Data fields");
 		assertTrue(json.contains("getAbilityDuration"), "duration must come from the ability duration");
+		assertTrue(json.contains("subtractMp"), "the Prg6 mana loss must use the existing subtractMp action");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());

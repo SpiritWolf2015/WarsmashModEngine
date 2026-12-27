@@ -154,7 +154,62 @@
       ],
       "type": "TEMPLATE",
       "templateFields": {
-        "templateType": "AURA"
+        "templateType": "AURA",
+        "addToAuraActions": [
+          {
+            "type": "createTimedTickingBuff",
+            "buffId": {
+              "type": "getFirstBuffId"
+            },
+            "duration": {
+              "type": "getAbilityDuration"
+            },
+            "onTickActions": [
+              {
+                "type": "periodicExecute",
+                "delaySeconds": {
+                  "type": "rawFloat",
+                  "value": "1"
+                },
+                "unique": {
+                  "type": "rawString",
+                  "value": "thornsAuraDot"
+                },
+                "periodicActions": [
+                  {
+                    "type": "damageTarget",
+                    "source": {
+                      "type": "getBuffCastingUnit"
+                    },
+                    "target": {
+                      "type": "getBuffedUnit"
+                    },
+                    "damageType": {
+                      "type": "getDamageTypeFromString",
+                      "id": {
+                        "type": "rawString",
+                        "value": "MAGIC"
+                      }
+                    },
+                    "damage": {
+                      "type": "getAbilityDataAsFloat",
+                      "dataField": "A"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "addBuff",
+            "target": {
+              "type": "getCastingUnit"
+            },
+            "buff": {
+              "type": "getLastCreatedBuff"
+            }
+          }
+        ]
       }
     }
   ]

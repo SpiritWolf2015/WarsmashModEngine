@@ -2,7 +2,6 @@ package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.par
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.file.Files;
@@ -41,7 +40,7 @@ public class HostileDotAuraConfigurationTest {
 		assertEquals(List.of("Atdg"), idsOf(file.getAbilityList().get(2)));
 		assertEquals(2, file.getAbilityList().get(0).getAddToAuraActions().size());
 		assertEquals(2, file.getAbilityList().get(1).getAddToAuraActions().size());
-		assertNull(file.getAbilityList().get(2).getAddToAuraActions());
+		assertEquals(2, file.getAbilityList().get(2).getAddToAuraActions().size());
 	}
 
 	private static List<String> idsOf(final AbilityBuilderParser parser) {

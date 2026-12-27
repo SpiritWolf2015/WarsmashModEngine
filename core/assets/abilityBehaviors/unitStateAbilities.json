@@ -223,6 +223,16 @@
                     "type": "getAbilityDataAsFloat",
                     "dataField": "C"
                   }
+                },
+                {
+                  "type": "subtractMp",
+                  "target": {
+                    "type": "getBuffedUnit"
+                  },
+                  "amount": {
+                    "type": "getAbilityDataAsFloat",
+                    "dataField": "F"
+                  }
                 }
               ]
             }

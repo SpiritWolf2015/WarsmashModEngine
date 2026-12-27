@@ -27,6 +27,7 @@ public class DataDrivenPassivesConfigurationTest {
 		assertTrue(json.contains("getAbilityDataAsFloat"), "values must come from the ability data fields");
 		assertTrue(json.contains("PASSIVE_STATS"), "the regen group must use the stat template");
 		assertTrue(json.contains("periodicExecute"), "the dot group must tick on the simulation clock");
+		assertTrue(json.contains("subtractMp"), "the Prg6 mana loss must use the existing subtractMp action");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());

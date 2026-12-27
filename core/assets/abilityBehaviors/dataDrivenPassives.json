@@ -479,6 +479,16 @@
                 "type": "getAbilityDataAsFloat",
                 "dataField": "C"
               }
+            },
+            {
+              "type": "subtractMp",
+              "target": {
+                "type": "getAttackedUnit"
+              },
+              "amount": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "F"
+              }
             }
           ]
         },
