@@ -135,3 +135,22 @@
   `docs/explanation/ability-registration.md` 与 `docs/porting/comparison/01-技能完成度与openwar3对照.md`；
   注册链路文档第六节与对照篇第八节的收敛结论已同步。
 - 归档与 `openspec/specs/` delta 同步在复核后由 leader 单点执行；远端同步仍归程序员手动。
+
+## 6. 归档后复核（本机与 VM 实测）
+
+- 主规格 `ability-skeleton-clearance` 由本 change 的 delta 同步新建，5 条契约与 5 个 scenario 逐字一致，
+  Purpose 逐字复制、无 delta 段头、LF 行尾；`openspec validate --specs` 94 passed。
+- `openspec archive 2026-12-27-ability-skeleton-clearance -y` 输出 `+ 5 added`，
+  change 移入 `openspec/changes/archive/`；本机 `python tools/check_all.py` 16 checks / 0 issues
+  （归档移动未暂存时首轮报 5 条 `tracked file missing from working tree`，`git add -A` 后归零，如实记录）、
+  `openspec validate --all --strict` 99 passed；活动 change 由 6 降至 5。
+- 本地提交 `a1b54d3f`，**未推送**。
+- 按 VM 同步口径全量同步归档提交：删除 5 个孤立文件、归一化 5436 个文件，
+  `find openspec/changes/2026-12-27-ability-skeleton-clearance -depth -type d -empty -delete` 后 `LEFT=none`，
+  `git add --pathspec-from-file` + `git add -u` 建最小 git 基线 `4b41701`。
+- VM 复核：`python3 tools/check_all.py` 16 checks / 0 issues、
+  `openspec validate --all --strict` 99 passed、`openspec validate --specs` 94 passed、
+  `verify --skip-build` 覆盖率 25.65% `OK: coverage gate passed`（changed-line 0/0 SKIP）、
+  `audit-abilities --asset-codes` 为 `hardcoded=113 behavior_ids=305 jass_ids=11 union=417` /
+  `STATUS done=113 alias=304 partial=0 todo=0`；`openspec list` 活动 change 为 5 个且本 change 已不在其中，
+  无残留空目录。
