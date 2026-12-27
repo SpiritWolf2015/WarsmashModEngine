@@ -260,7 +260,8 @@
           },
           {
             "type": "HPSTEAL",
-            "dataField": "B"
+            "dataField": "B",
+            "percentageBooleanField": "C"
           }
         ]
       }

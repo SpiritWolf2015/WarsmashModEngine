@@ -28,7 +28,7 @@ A landed code MUST have its behaviour justified by a named `useSpecific` row of 
 
 ### Requirement: The group owns a disjoint file set
 
-The change SHALL confine its edits to the eight configuration files and five matching configuration contract tests listed in its design. It MUST NOT edit the files of the P1, P3, P4 or P5 groups, and it MUST remain independently validatable with `openspec validate --strict` and independently archivable.
+The change SHALL confine its edits to the eight configuration files and six matching configuration contract tests listed in its design, including the P2-owned `AurasConfigurationTest`. It MUST NOT edit the files of the P1, P3, P4 or P5 groups, and it MUST remain independently validatable with `openspec validate --strict` and independently archivable.
 
 #### Scenario: Two derived groups are compared
 

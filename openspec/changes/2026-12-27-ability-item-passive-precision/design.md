@@ -51,10 +51,14 @@
 | 类别 | 文件 |
 |---|---|
 | 配置（8） | `generalPassives.json`、`auras.json`、`dataDrivenPassives.json`、`itemAbilityActives.json`、`unitAttackModifiers.json`、`hostileDotAuras.json`、`orbDamageBonuses.json`、`itemSimple.json`（均在 `core/assets/abilityBehaviors/`） |
-| 解析契约单测（5） | `DataDrivenPassivesConfigurationTest.java`、`ItemAbilityActivesConfigurationTest.java`、`UnitAttackModifierConfigurationTest.java`、`HostileDotAuraConfigurationTest.java`、`OrbDamageBonusConfigurationTest.java` |
+| 解析契约单测（6） | `DataDrivenPassivesConfigurationTest.java`、`ItemAbilityActivesConfigurationTest.java`、`UnitAttackModifierConfigurationTest.java`、`HostileDotAuraConfigurationTest.java`、`OrbDamageBonusConfigurationTest.java`，以及 P2 独占的新建 `AurasConfigurationTest.java` |
 | 文档 | `docs/explanation/ability-registration.md`（行为变化时按 config.yaml 的 tasks 规则同步） |
 
-`generalPassives.json` / `auras.json` / `itemSimple.json` 无专属解析契约单测，其形状由既有
+**实现发现（后续批次，已就地登记）**：按缺口清单推进 `auras.json` 的 `AUav` 时，该文件此前无专属
+解析契约单测；按已归档族的既有做法新增 P2 独占 `AurasConfigurationTest`，只属 P2 文件集合，
+不与其它派生组相交，也不改 D1 的 414 口径与里程碑 manifest 的分组判据。
+
+`generalPassives.json` / `itemSimple.json` 无专属解析契约单测，其形状由既有
 `warsmash.py audit-abilities` 只读统计与定向单测覆盖，不新增跨组单测文件。
 `PrecisionAlignedBatch5ConfigurationTest.java` 会只读引用 `itemAbilityActives.json` 的占位数量断言，
 属 P1 独占单测，P2 **不改它**；若其断言因本组配置变化需同步，留到 P5 串行收尾或如实登记为边界。

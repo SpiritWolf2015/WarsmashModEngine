@@ -51,6 +51,7 @@ public class ItemAbilityActivesConfigurationTest {
 		assertEquals(3, file.getAbilityList().get(7).getStatBuffsFromDataFields().size());
 		assertTrue(json.contains("\"type\": \"MAXHP\""), "item defense must read the confirmed Ihp2 field");
 		assertTrue(json.contains("\"type\": \"MAXMP\""), "item defense must read the confirmed Imp2 field");
+		assertTrue(json.contains("\"percentageBooleanField\": \"C\""), "vampirism must read the confirmed ipv3 flag");
 	}
 
 	private static List<String> idsOf(final AbilityBuilderParser parser) {
