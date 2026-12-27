@@ -57,6 +57,8 @@
   台账收敛到 `112 / 212 / 90`（36 个物品骨架子集 33），剩余 90 个为数据纪律允许的最小骨架集；
   本地提交 `457e321d` / `583f0236` / `3769f4e0` / `3814f328` / `bd4229d1` / `2814c857`，
   **均未推送**；逐项实测见该 change 的 `tasks.md` 第 4 节。
+  **已独立归档**：`openspec archive 2026-12-27-ability-skeleton-clearance` 同步新建主规格
+  `ability-skeleton-clearance`（5 条契约 / 5 个 scenario），change 移入 `openspec/changes/archive/`。
 - P2 `ability-item-passive-precision` — 85 个近似接线，物品 / 被动 / 光环 / orb / 攻击修正组；
   四件套已就绪（`2026-12-27-ability-item-passive-precision`），待实施。
 - P3 `ability-summon-morph-precision` — 55 个近似接线，召唤 / 变形 / 尸体 / 语义精度组；

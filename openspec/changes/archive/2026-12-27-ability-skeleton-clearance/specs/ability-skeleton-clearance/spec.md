@@ -8,7 +8,7 @@ Defines the contract for clearing the 97 timed-state skeletons declared by the a
 
 ### Requirement: Skeleton clearance uses the 414-code ledger without redefining it
 
-The change SHALL take the 97 ids of `precisionAlignedBatch4.json` and `precisionAlignedBatch5.json` as its only input code set, SHALL treat the 36 item-ability skeletons as a subset of those 97, and SHALL report the before/after counts of all three milestone states so that they always sum to 414.
+The change SHALL take the 97 ids of `precisionAlignedBatch4.json` and `precisionAlignedBatch5.json` as its input code set, SHALL treat the 36 item-ability skeletons as a subset of those 97, SHALL converge the skeleton count to the minimum set permitted by the data discipline (confirmed semantic row plus an existing template shape), and SHALL report the before/after counts of all three milestone states so that they always sum to 414.
 
 #### Scenario: The ledger is recomputed after a batch
 
@@ -18,12 +18,12 @@ The change SHALL take the 97 ids of `precisionAlignedBatch4.json` and `precision
 
 ### Requirement: A cleared skeleton reads a confirmed semantic row
 
-A landed code MUST have its behaviour justified by a named `useSpecific` row of 1.27a `AbilityMetaData.csv`, and MUST read its values through existing abilitybuilder data callbacks rather than literals. A code without a confirmed semantic row SHALL remain a skeleton and be recorded as an explicit boundary.
+A landed code MUST have its behaviour justified by a named `useSpecific` row of 1.27a `AbilityMetaData.csv`, and MUST read its values through existing abilitybuilder data callbacks rather than literals. A code without a confirmed semantic row, or whose semantic row has no matching existing template or action shape, SHALL remain a skeleton and be recorded as an explicit boundary.
 
 #### Scenario: A skeleton configuration is inspected
 
-- **WHEN** an upgraded entry in a skeleton batch file is parsed
-- **THEN** its values come from `getAbilityUnitId`, `getAbilityDataAsFloat`, `getAbilityDataAsInteger`, `getAbilityDuration` or `getAbilityHeroDuration`, and the batch record names the semantic row for each landed code
+- **WHEN** an upgraded entry in the P1-owned configuration is parsed
+- **THEN** its values come from `getAbilityUnitId`, `getAbilityDataAsFloat`, `getAbilityDataAsInteger`, `getAbilityDataAsID`, `getAbilityArea`, `getAbilityDuration` or `getAbilityHeroDuration`, and the batch record names the semantic row for each landed code
 - **AND** no id is registered in more than one `abilityBehaviors` file
 
 ### Requirement: The skeleton group owns a disjoint file set

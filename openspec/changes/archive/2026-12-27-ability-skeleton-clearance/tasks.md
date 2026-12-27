@@ -114,6 +114,24 @@
 - [x] 5.1 归档前在 `openspec/changes/2026-12-27-ability-completion-milestone/tasks.md` 的派生清单把
   `P1 ability-skeleton-clearance` 条目标记为完成并填本地提交 hash（明确**未推送**），
   里程碑保持活动状态直到派生清单全部完成。
-- [ ] 5.2 复核 16 项门禁 / 8 评审维度 / CI 步骤 / AOT 元数据 / 依赖版本线 / 热更语法子集与
+- [x] 5.2 复核 16 项门禁 / 8 评审维度 / CI 步骤 / AOT 元数据 / 依赖版本线 / 热更语法子集与
   2000 与 200 有效行红线未改，无新增 `tools/checks/check_*.py`，共享行未越界；
   复核完成后独立归档本 change 并同步主规格。
+
+### 5.2 归档复核（2026-12-27）
+
+- 以立项前基线 `76c8e714` 复核 `git diff --stat 76c8e714..HEAD`：共享行
+  （`CODEBUDDY.md`、根 `build.gradle`、`settings.gradle`、`.github/workflows/ci.yml`、`tools/check_all.py`）
+  与 `tools/checks/`、`desktop/build.gradle`、`server/build.gradle`、`gradle/`、`.codebuddy/`、
+  `openspec/config.yaml` 均无 diff；生产 Java 变更 0，`tools/checks/check_*.py` 仍为 16 个。
+- `python tools/check_all.py` 16 checks / 0 issues（含 `check_native_image_config.py` 的
+  15 frozen checks / 8 gate dimensions 与 `check_subagent_workflow.py` 的 8 review dimensions 自测）、
+  `openspec validate 2026-12-27-ability-skeleton-clearance --strict` valid、
+  `openspec validate --specs` 93 passed / 0 failed；`openspec list` 本 change 为 11/11 tasks。
+- 归档前修订自身 delta 使主规格反映最终行为：把「收敛到数据纪律允许的最小骨架集」与
+  「有语义行但缺模板形状也保持骨架」写入 requirement，并补齐实际使用的 `getAbilityDataAsID` /
+  `getAbilityArea` 回调；Purpose 与 5 条 requirement / 5 条 scenario 结构不变。
+- 变更摘要：3 个 `abilityBehaviors` 配置、3 个解析契约单测、5 个 change 四件套与里程碑清单、
+  `docs/explanation/ability-registration.md` 与 `docs/porting/comparison/01-技能完成度与openwar3对照.md`；
+  注册链路文档第六节与对照篇第八节的收敛结论已同步。
+- 归档与 `openspec/specs/` delta 同步在复核后由 leader 单点执行；远端同步仍归程序员手动。
