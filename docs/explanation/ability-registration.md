@@ -1,6 +1,6 @@
 ---
 title: 单位技能的注册链路与覆盖现状
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 ---
 
 # 单位技能的注册链路与覆盖现状
@@ -243,6 +243,24 @@ audit 的 todo 由 221 降至 0，无动作占位由 115 降至 0；各机制精
 验证按 Debian 13 VM 同步口径执行：`git archive HEAD` 全量同步、按 `git ls-files` 清单归一化 CRLF→LF、建最小 git 基线，然后 `:core:compileJava` 编译探测 → `:core:test --tests ...CAbilityDataHeroSkillRegistrationTest`（最终 17 tests / 0 failures，另有「移除某行注册即真红、还原即真绿」的对照）→ `warsmash.py test --lite`（六模块 1176 tests / 0 failures）→ `./gradlew build` → `warsmash.py verify --skip-build`（16 checks / 0 issues、openspec 86 passed、覆盖率门禁通过）。回归单测只用 `FixedObjectData` / `Element` / `DataTable` 内存装配，不需要正版资产、OpenGL 上下文或运行中的 `CSimulation`。
 
 后续批次的验收链另加 native 冒烟：在 Debian 13 VM 上生成临时 ini 指向 1.27a 资产，必要时重新 `nativeCompile`，用 `python3 tools/warsmash.py play --mode native` 断言地图加载标记并留英文报告；冒烟只报实测，不设数值阈值、不虚构通过结论。
+
+## 六、技能补完里程碑 P1 第一批骨架清零（2026-12-27）
+
+里程碑 `2026-12-27-ability-completion-milestone` 以 414 个资产 code 为唯一口径给出互斥三分台账
+（`112 Java 硬编码 + 205 字段近似接线 + 97 限时状态骨架 = 414`），并把具体实现派生到 P1–P5 五个 change。
+P1 `2026-12-27-ability-skeleton-clearance` 第一批按 1.27a `Units\AbilityMetaData.csv` 的 `useSpecific` 语义行，
+把 `Asod` / `Aspd` / `Assp`（`Sod1` 单位数量、`Sod2` 单位类型）、`AIbl`（`Ibl1` 创建单位）、
+`AIcf`（`Icfd` 每个持续时间的伤害）五个 code 从两个批次骨架文件原子移除，新建
+`precisionAlignedSkeletonClearance.json` 接 `for` + `createUnit(getAbilityDataAsID)`、
+`createTimedLifeBuff` + `createUnit(getAbilityUnitId)`、
+`iterateUnitsInRangeOfLocationMatchingCondition` + `damageTarget(getAbilityDataAsFloat)` 三种既有形状，
+并补 `PrecisionAlignedSkeletonClearanceConfigurationTest`、更新两个批次单测的 id 数断言。
+因里程碑 D1 的骨架集合取两个批次文件的**全部 id**，升级 id 必须离开这两个文件，骨架计数才会下降。
+
+只读复算：`112 + 210 + 92 = 414`，`behavior_ids=305`、`todo=0` 不变；
+`audit-abilities --asset-codes` 输出 `hardcoded=113 behavior_ids=305 jass_ids=11 union=417`。
+92 个剩余骨架中 35 个有 `useSpecific` 语义行、57 个连语义行也没有，按数据纪律保持骨架并登记边界，
+不凭技能名猜列、不发明数值；这一项与里程碑 D5「台账不再有骨架」的归档条件存在差距，如实保留、不虚构清零。
 
 ## See also
 
