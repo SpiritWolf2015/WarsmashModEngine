@@ -73,16 +73,48 @@
       "type": "NORMAL_UNITTARGET",
       "onEndCasting": [
         {
-          "type": "createTimedBuff",
+          "type": "createTimedTickingBuff",
           "buffId": {
             "type": "getFirstBuffId"
           },
           "duration": {
-            "type": "getAbilityDuration",
-            "target": {
-              "type": "getAbilityTargetedUnit"
+            "type": "getAbilityDuration"
+          },
+          "onTickActions": [
+            {
+              "type": "periodicExecute",
+              "delaySeconds": {
+                "type": "rawFloat",
+                "value": "1"
+              },
+              "unique": {
+                "type": "rawString",
+                "value": "soulBurn"
+              },
+              "periodicActions": [
+                {
+                  "type": "damageTarget",
+                  "source": {
+                    "type": "getCastingUnit"
+                  },
+                  "target": {
+                    "type": "getBuffedUnit"
+                  },
+                  "damageType": {
+                    "type": "getDamageTypeFromString",
+                    "id": {
+                      "type": "rawString",
+                      "value": "MAGIC"
+                    }
+                  },
+                  "damage": {
+                    "type": "getAbilityDataAsFloat",
+                    "dataField": "A"
+                  }
+                }
+              ]
             }
-          }
+          ]
         },
         {
           "type": "addBuff",

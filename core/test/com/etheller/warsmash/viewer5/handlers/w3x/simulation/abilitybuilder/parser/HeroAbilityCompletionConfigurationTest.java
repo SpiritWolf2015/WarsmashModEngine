@@ -28,6 +28,8 @@ public class HeroAbilityCompletionConfigurationTest {
 		assertTrue(json.contains("getAbilityDataAsFloat"), "duration and armor must come from confirmed Data fields");
 		assertTrue(json.contains("getAbilityDuration"), "hero duration must come from the ability duration");
 		assertTrue(json.contains("addDefenseBonus"), "frost armor must use the existing defense bonus action");
+		assertTrue(json.contains("createTimedTickingBuff"), "soul burn must use the confirmed ticking buff shape");
+		assertTrue(json.contains("soulBurn"), "soul burn periodic damage must have its own unique key");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
