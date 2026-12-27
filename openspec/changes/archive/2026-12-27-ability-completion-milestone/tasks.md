@@ -277,4 +277,21 @@ VM 负载较高耗时 5m4s）后四个定向单测 4 tests / 0 failures（7m44s�
   热更语法子集与 2000/200 有效行红线均未改，无新增 `tools/checks/check_*.py`，
   共享行未越界，未启用 `abilities_main`，资产 SLK / 临时 ini / native 日志不入库；
   远端同步仍归程序员手动。
-- VM 复核与归档结论见下段实测。
+- VM 复核（2026-12-27 实测）：按 `git ls-tree -r --name-only HEAD` 与 `git ls-files`
+  差集删除 17 个孤立文件并删除残留空目录，归一化 5442 个文件，
+  最小 git 基线 `1730a79`；`python3 tools/check_all.py` 16 checks / 0 issues、
+  `openspec validate --all --strict` 99 passed（`No active changes found` 后按主规格校验），
+  `warsmash.py verify --skip-build` 覆盖率 TOTAL 25.65%（line 30739/119823）
+  `OK: coverage gate passed`、changed-line 门 0/0 SKIP；
+  `play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m" --wait 120 --steps 8 --out /tmp/native-smoke-p6`
+  → `OK: playtest log assertions passed`（沿用现有 native binary，本组无生产 Java 改动），
+  一条脚本输入 WARN 与既有批次一致，日志与截图不入库。
+- 归档结论：`openspec archive 2026-12-27-ability-completion-milestone --yes` 同步
+  `openspec/specs/ability-completion-milestone/spec.md`（6 条 ADDED Requirements），
+  change 移入 `openspec/changes/archive/`，`openspec list` 报 `No active changes found`；
+  P1 / P2 / P3 / P4 / P5 五份派生主规格与里程碑主规格均已入库。
+  本轮本地提交 `b6741d7f` / `a669334c`，提交时**未推送**，由程序员手动同步。
+- 剩余边界（不因里程碑归档而消失）：`ubersplats` 调用点、`Effectart` / `Specialart`
+  槽位、`Buffart` / `Bufftip` / `Buffubertip` 的信息面板 Status 行逐能力绑定、
+  共享骨架条目的逐 code 分发，以及 205 个字段近似接线中无既有形状的语义字段；
+  续作按里程碑 D2 的派生契约另立 change，不据本归档声称与原版行为逐帧一致。
