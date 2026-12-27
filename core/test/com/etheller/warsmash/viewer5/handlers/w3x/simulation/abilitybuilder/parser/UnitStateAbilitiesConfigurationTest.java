@@ -43,6 +43,7 @@ public class UnitStateAbilitiesConfigurationTest {
 		assertEquals(AbilityBuilderType.TEMPLATE, file.getAbilityList().get(2).getType());
 		assertEquals(AbilityBuilderTemplateType.PASSIVE_STATS, file.getAbilityList().get(2).getTemplateType());
 		assertEquals(2, file.getAbilityList().get(2).getStatBuffsFromDataFields().size());
+		assertEquals(2, file.getAbilityList().get(3).getStatBuffsFromDataFields().size());
 		final List<String> values = new ArrayList<>();
 		final List<String> durations = new ArrayList<>();
 		collectFieldTypes(JsonParser.parseString(json), "amount", values);
