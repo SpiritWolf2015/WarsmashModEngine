@@ -92,6 +92,16 @@
                 "type": "getAbilityDataAsFloat",
                 "dataField": "B"
               }
+            },
+            {
+              "type": "subtractMp",
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "amount": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              }
             }
           ]
         }

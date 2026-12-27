@@ -29,6 +29,7 @@ public class AreaWaveAbilitiesConfigurationTest {
 		assertTrue(json.contains("getAbilityDataAsFloat"), "damage must come from a confirmed Data field");
 		assertTrue(json.contains("getAbilityDuration"), "wave duration must come from the ability duration");
 		assertTrue(json.contains("createTimedTickingBuff"), "waves must use the existing ticking buff template");
+		assertTrue(json.contains("subtractMp"), "death and decay must apply the confirmed per-unit mana loss");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
