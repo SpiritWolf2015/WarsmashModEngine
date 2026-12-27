@@ -50,12 +50,30 @@
 归档前把本清单对应条目标记为完成并填本地提交 hash（明确未推送）：
 
 - P1 `ability-skeleton-clearance` — 97 个骨架（含 36 个物品骨架），独占
-  `precisionAlignedBatch4.json` / `precisionAlignedBatch5.json` 与两个批次单测，待创建。
-- P2 `ability-item-passive-precision` — 85 个近似接线，物品 / 被动 / 光环 / orb / 攻击修正组，待创建。
-- P3 `ability-summon-morph-precision` — 55 个近似接线，召唤 / 变形 / 尸体 / 语义精度组，待创建。
-- P4 `ability-channel-unit-precision` — 65 个近似接线，引导 / 区域 / 单位主动组，待创建。
-- P5 `ability-spell-presentation-binding` — 五套表现机制绑定，串行于 P2/P3/P4 之后，待创建。
+  `precisionAlignedBatch4.json` / `precisionAlignedBatch5.json` 与两个批次单测；
+  四件套已就绪（`2026-12-27-ability-skeleton-clearance`），待实施。
+- P2 `ability-item-passive-precision` — 85 个近似接线，物品 / 被动 / 光环 / orb / 攻击修正组；
+  四件套已就绪（`2026-12-27-ability-item-passive-precision`），待实施。
+- P3 `ability-summon-morph-precision` — 55 个近似接线，召唤 / 变形 / 尸体 / 语义精度组；
+  四件套已就绪（`2026-12-27-ability-summon-morph-precision`），待实施。
+- P4 `ability-channel-unit-precision` — 65 个近似接线，引导 / 区域 / 单位主动组；
+  四件套已就绪（`2026-12-27-ability-channel-unit-precision`），待实施。
+- P5 `ability-spell-presentation-binding` — 五套表现机制绑定，串行于 P2/P3/P4 之后；
+  四件套已就绪（`2026-12-27-ability-spell-presentation-binding`），待实施。
 - P6 里程碑收尾 — 台账收敛复核、同步主规格、知识库同步、VM 复核、归档本里程碑，待执行。
 
 P2/P3/P4 文件集合互不相交，可并行开工；P5 因横跨同批文件必须串行收尾；
-活动 change 数、16 项门禁与 8 评审维度在派生过程中保持不变。
+16 项门禁与 8 评审维度在派生过程中保持不变。
+
+## 提案铺开记录（2026-12-27，本机实测）
+
+- 五个派生 change 四件套一次铺开，均为**只规划、不改代码**：proposal 均带
+  `Milestone: 2026-12-27-ability-completion-milestone` 引用段，design 均声明 code 集合、不相交文件集合、
+  语义来源与矩阵 T2 的「参考项目对照」小节（逐条带 `openwar3/相对路径:行号` 锚），tasks 均沿用 D4 验收链。
+- code 集合按 D1 的 414 口径复算并与 D3 manifest 逐项对齐：P1 97、P2 85、P3 55、P4 65，
+  其中 P2/P3/P4 合计 205；`Bmil` / `ushd` 两个非资产 id 按口径排除；36 个物品骨架仍为 97 的子集。
+- `openspec validate <change> --strict` 五个均 valid，`openspec validate --all --strict` 99 passed / 0 failed，
+  `python tools/check_all.py` 16 checks / 0 issues；活动 change 由 1 增至 6（里程碑保持活动且 Complete 状态不变）。
+- 本轮未改生产 Java、未改 `abilityBehaviors` 配置、未改门禁 / CI / AOT 元数据 / 依赖版本线；
+  按 D4 的边界不做 VM 整链与 native 冒烟，这两项是各派生实现 change 的验收链，不虚构其结论。
+- 归档前各派生 change 仍须把本清单对应条目标记为完成并填本地提交 hash（明确未推送）。
