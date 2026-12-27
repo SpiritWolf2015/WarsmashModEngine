@@ -18,7 +18,12 @@ last_updated: 2026-12-05
 | Reference | "某个事实是什么" | `reference/` |
 | Explanation | "为什么这样设计" | `explanation/` |
 
-另有 `development/`（贡献者指南）与 `explanation/decisions/`（ADR）两个特殊分区。
+另有 `development/`（贡献者指南）、`explanation/decisions/`（ADR）与
+`references/` / `porting/`（参考项目事实层与推导层知识库）四个特殊分区。
+后两者的写作约定见 [参考项目知识库索引](../porting/00-索引.md)：仍守 front matter、
+四向页脚与编码基线，另加 `status` / `owner` / `token` 三字段、九段结构、
+`[已核]` / `[待核]` / `[取舍]` 状态标记与 `token/相对路径:行号` 锚；
+参考项目矩阵以 [只读参考项目清单与任务矩阵](../references/UPSTREAM.md) 为唯一权威。
 
 ## 硬性规则
 

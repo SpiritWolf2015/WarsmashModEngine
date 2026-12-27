@@ -3,8 +3,9 @@
 ## Context
 
 只读分析的两个输入已经固化在知识库：openwar3 的结构与规模见
-`docs/explanation/openwar3-source-analysis.md`，本项目与它的逐项对比见
-`docs/explanation/ability-completeness-vs-openwar3.md`。可核验的静态事实：
+`docs/porting/openwar3/details/01-技能语义注册表与分派.md`，本项目与它的逐项对比见
+`docs/porting/comparison/01-技能完成度与openwar3对照.md`；参考项目矩阵见
+`docs/references/UPSTREAM.md`。可核验的静态事实：
 
 - openwar3 `docs/abilities-audit.md` 的 799 行能力数据去重出 **414 个 distinct base code**，
   与本项目 `audit-abilities --asset-codes /tmp/alias_code.tsv` 的 `distinct_codes=414` 完全一致（双向差集为空）。
@@ -57,7 +58,10 @@
 
 每个派生 change 的 proposal 必须有 `Milestone: 2026-12-27-ability-completion-milestone` 引用段，
 design 声明本批 code 集合、文件集合与语义来源（`AbilityMetaData.csv` 的 `useSpecific` 行），
-tasks 沿用 D4 验收链；归档前在本里程碑 `tasks.md` 的派生清单把对应条目标记为完成并填本地提交 hash。
+并按 `docs/references/UPSTREAM.md` 矩阵 T2 写「参考项目对照」小节、逐条带
+`openwar3/相对路径:行号` 锚（借鉴什么 / 不借鉴什么 / 许可理由），
+结论落到 `docs/porting/openwar3/` 对应篇目；tasks 沿用 D4 验收链；
+归档前在本里程碑 `tasks.md` 的派生清单把对应条目标记为完成并填本地提交 hash。
 里程碑保持**活动**状态直到派生清单全部完成，最后才同步主规格并归档。
 派生 change 不得另立台账或另定验收口径。
 
@@ -118,7 +122,8 @@ openwar3 为 MIT，其 `AGENTS.md:144` 写「Warsmash: study, don't lift」，`O
 
 无数据或配置迁移。顺序：本里程碑四件套与两篇知识库文档 → P1 骨架清零 → P2/P3/P4 并行或依次实现 →
 P5 表现绑定串行收尾 → P6 台账收敛复核、同步主规格、归档本里程碑并同步
-`docs/explanation/ability-registration.md` 与 `docs/explanation/ability-completeness-vs-openwar3.md`。
+`docs/explanation/ability-registration.md`、`docs/porting/comparison/01-技能完成度与openwar3对照.md`
+与 `docs/references/UPSTREAM.md`。
 
 ## Architecture Principles Compliance
 

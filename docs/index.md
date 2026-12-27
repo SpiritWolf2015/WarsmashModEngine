@@ -45,9 +45,14 @@ last_updated: 2026-12-27
 - [快捷键分发链路源码分析](explanation/hotkey-source-analysis.md) — 按键到命令卡的调用链、热键数据来源与 B/A 失效案例
 - [自定义 RPG 地图支持](explanation/custom-maps.md) — Dota/3C 类地图的格式支持、JASS 兼容性限制与版本约束
 - [参考 RTS 项目的帧同步实现](explanation/reference-rts-sync.md) — ConcordRTS 悲观 barrier 与 vera20k 乐观 MaxAhead 对比
-- [参考项目 openwar3 源码的只读分析](explanation/openwar3-source-analysis.md) — 能力数据链、逐 code handler 分派与五套画面表现机制
-- [本项目与 openwar3 的技能完成度对比](explanation/ability-completeness-vs-openwar3.md) — 414 个 code 的落地形态台账与剩余缺口
+- [技能完成度与 openwar3 对照](porting/comparison/01-技能完成度与openwar3对照.md) — 414 个 code 的落地形态台账与剩余缺口
 - [架构决策记录](explanation/decisions/README.md) — 为什么做这些技术选择
+
+### 查参考项目与只读推导
+
+- [只读参考项目清单与任务矩阵](references/UPSTREAM.md) — ConcordRTS / vera20k / openwar3 的固定定位、许可证与按任务类型的强制参考矩阵
+- [参考项目知识库索引](porting/00-索引.md) — 按 token 分目录的推导层知识库、写作约定与状态标记
+- [openwar3 技能语义注册表与分派](porting/openwar3/details/01-技能语义注册表与分派.md) — 逐 code handler、`SpellApi` 与五套画面表现机制
 
 ### 参与开发
 

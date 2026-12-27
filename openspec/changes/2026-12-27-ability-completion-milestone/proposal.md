@@ -4,8 +4,8 @@
 
 D5 七族与地基 change 全部归档后，`audit-abilities` 的 `todo=0`、无动作 `PASSIVE` 占位为 0，
 但那只证明**注册覆盖**。对参考项目 openwar3 的只读源码分析（见
-`docs/explanation/openwar3-source-analysis.md`）与逐项对比
-（`docs/explanation/ability-completeness-vs-openwar3.md`）显示：同一份 414 个 base code 的输入下，
+`docs/porting/openwar3/details/01-技能语义注册表与分派.md`）与逐项对比
+（`docs/porting/comparison/01-技能完成度与openwar3对照.md`）显示：同一份 414 个 base code 的输入下，
 本项目只有 112 个是 Java 硬编码行为，**205 个仅是字段近似接线、97 个仅是限时状态骨架
 （其中 36 个是物品能力骨架，属 97 的子集而非额外一组）**；302 个配置 id 中只有 45 个带任意
 画面表现动作，而 openwar3 用逐 code `SPELL_HANDLERS` + `SpellApi` 与五套 FX 机制承载同一批能力。

@@ -8,9 +8,12 @@
 - [x] 1.2 用 Python 标准库交叉 414 个 code 与本项目 `CAbilityData.java`、
   `core/assets/abilityBehaviors/*.json`，算出互斥三分台账 112 / 205 / 97 与 36 个物品骨架子集，
   并按 29 个配置文件统计 205 个近似接线的唯一归属。
-- [x] 1.3 新建 `docs/explanation/openwar3-source-analysis.md` 与
-  `docs/explanation/ability-completeness-vs-openwar3.md`，更新 `docs/explanation/README.md`、
-  `docs/index.md` 与 `docs/explanation/feature-completeness.md` 的过时口径，跑 `check_doc_links.py`。
+- [x] 1.3 按同级项目 `rust_dazhang` 的知识库组织方式建立 `docs/references/UPSTREAM.md`
+  参考项目矩阵与 `docs/porting/` 推导层知识库，把两篇分析文档重组迁入
+  `docs/porting/openwar3/details/01-技能语义注册表与分派.md` 与
+  `docs/porting/comparison/01-技能完成度与openwar3对照.md`，同步 `CODEBUDDY.md`、
+  `docs/development/writing-docs.md`、`docs/explanation/README.md`、`docs/index.md`、
+  `docs/explanation/feature-completeness.md` 与本 change 的引用，跑 `check_doc_links.py`。
 
 ## 2. 里程碑制品
 
@@ -42,7 +45,9 @@
 
 以下为实现 change 的派生清单，**不属于本 change 的 tracked 任务**。每个 change 的 proposal 必须写
 `Milestone: 2026-12-27-ability-completion-milestone`，design 声明 code 集合与文件集合，
-tasks 沿用 D4 验收链，归档前把本清单对应条目标记为完成并填本地提交 hash（明确未推送）：
+按 `docs/references/UPSTREAM.md` 矩阵 T2 写「参考项目对照」小节并带 `openwar3/相对路径:行号` 锚，
+结论落回 `docs/porting/openwar3/` 对应篇目，tasks 沿用 D4 验收链，
+归档前把本清单对应条目标记为完成并填本地提交 hash（明确未推送）：
 
 - P1 `ability-skeleton-clearance` — 97 个骨架（含 36 个物品骨架），独占
   `precisionAlignedBatch4.json` / `precisionAlignedBatch5.json` 与两个批次单测，待创建。

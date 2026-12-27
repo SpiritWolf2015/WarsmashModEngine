@@ -1,0 +1,115 @@
+---
+title: 技能完成度与 openwar3 对照
+last_updated: 2026-12-27
+status: 在写
+owner: docs-owner
+token: comparison
+---
+
+# 技能完成度与 openwar3 对照
+
+## 1. 背景
+
+对应 `docs/references/UPSTREAM.md` 矩阵 **T2**：本项目要按参考项目的实现结构补齐
+完整技能功能，需要一份可复算的差距台账。输入是
+[`../openwar3/details/01-技能语义注册表与分派.md`](../openwar3/details/01-技能语义注册表与分派.md)
+的只读结论、`warsmash.py audit-abilities` 的实测输出，以及本项目的源码 / 配置锚。
+`[取舍]` 本目录只做并列比对与判断，不新开上游取证。
+
+## 2. 结论
+
+`[已核]` 两个项目处在**同一个 414 个 base `code` 的空间**：openwar3
+`docs/abilities-audit.md:1` 的 799 行能力数据去重出 414 个 code，与本项目
+`audit-abilities --asset-codes /tmp/alias_code.tsv` 的 `distinct_codes=414` 双向差集为空。
+但两边的 `todo=0` 含义不同：openwar3 的 done 是真实 handler / orb / 被动分派命中
+（alias 407、done/passive 391、retired 1），本项目 `tools/warsmash.py:1362-1365` 的
+`done` 只数 `CAbilityData.java` 的 Java 硬编码注册，`alias` 实为 JSON 配置。
+`[取舍]` **注册覆盖清零不等于业务逻辑与画面表现实现完毕**，
+这份台账是后续实现 change 的进度尺，不是完成声明。
+
+## 3. 关键类
+
+| 侧 | 锚 | 职责 |
+|---|---|---|
+| openwar3 | `openwar3/src/sim/spells.ts:1814` / `src/data/abilities.ts:680` / `src/sim/world.ts:22099` | 逐 code handler、`KNOWN_ABILITIES`、统一分派 |
+| 本项目 Java | `core/src/com/etheller/warsmash/viewer5/handlers/w3x/simulation/data/CAbilityData.java:79` 起 | `registerCodes()` 硬编码 113 个 code |
+| 本项目配置 | `core/assets/abilityBehaviors/*.json`（32 文件 / 161 条目 / 302 个 id） | abilitybuilder 声明式接线 |
+| 本项目底座 | `core/src/com/etheller/warsmash/viewer5/`（2228 文件 / 210413 行）、`abilities/skills` 包 119 类 7667 行 | 渲染与硬编码技能行为 |
+| 审计口径 | `tools/warsmash.py:1321-1375` | 只读统计三路注册与 asset code 清单 |
+
+## 4. 核心函数与调用链
+
+`[已核]` 本项目 `CAbilityData.getAbilityType(alias)` 从对象数据取 `readSLKTag("code")`，
+再用 `code` 查 `codeToAbilityTypeDefinition`；定义表由三条路径装配：Java 硬编码、
+`loadAbilityBuilderFiles()` 读 `abilityBehaviors`、JASS `RegisterAbilityStructType`。
+第三条因 `WarsmashConstants.java:56` 的 `JASS_FILE_LIST` 默认只有
+`common.j` / `Blizzard.j` / `war3map.j` 而不生效（`abilities_main` 线程不加载）。
+对照 openwar3：`applySpellEffect` 按 `code` 取 `SPELL_HANDLERS[code]` 后调 handler，
+同一入口被施法 / 投射物命中 / orb / 自动施法复用（`openwar3/src/sim/world.ts:22099`）。
+
+## 5. 算法语义
+
+`[已核]` 互斥三分台账（以 414 个资产 code 为唯一口径，分类优先级 Java 硬编码 → 骨架 → 近似接线）：
+
+| 分组 | code 数 | Java 硬编码 | 字段近似接线 | 限时状态骨架 |
+|---|---|---|---|---|
+| 四族英雄（H，human/orc/undead/nightelf） | 65 | 38 | 27 | 0 |
+| 酒馆 / 中立英雄（H，creeps/other/naga） | 58 | 31 | 24 | 3 |
+| 物品能力（I） | 129 | 24 | 69 | **36** |
+| 全部 414 | 414 | **112** | **205** | **97** |
+
+`[已核]` 36 个物品骨架是 97 的子集，不是额外一组；正确互斥口径为
+`112 + 205 + 97 = 414`。97 个骨架来自 `precisionAlignedBatch4.json` /
+`precisionAlignedBatch5.json`，只做 `createTimedBuff(getAbilityDuration)` + `addBuff`。
+`[已核]` openwar3 约 200 个 handler code 在本项目的对应：65 个 Java 硬编码、
+147 个 JSON 近似接线、26 个骨架、4 个无对应；`launchWave` / `morphToggle` 无等价物，
+`transformUnitInstant` 只覆盖 6 个 id。
+
+## 6. 为什么
+
+`[取舍]` 两边走的是不同实现思路：openwar3 是「逐 code TS 函数 + `SpellApi` 通用原语」，
+本项目是「abilitybuilder 声明式配置解释 + 三路注册」。
+因此不能用对方的 `done` 数换算本项目完成度，也不把「注册覆盖」当成「行为完成」。
+`[已核]` 本项目 361 个能力 Java 类与 217 个 action / 260 个 callback / 58 个 condition
+说明底座齐备，差距在**每个 code 是否接到这个底座的完整行为与表现**。
+
+## 7. 优点 / 局限 / 坑点
+
+- `[已核]` 画面表现：本项目基础设施齐备（`UberSplat.java`、`LightningEffectModel.java`、
+  `RenderSpellEffect.java`、`BuffBarIcon.java`、`AbilityDataUI.java`、`CEffectType`，
+  `CSimulation` 提供 `spawnSpellEffectOnPoint()` / `createLightning()`），
+  但 302 个配置 id 中只有 **45** 个带任意 FX / 表现类动作，
+  `createLightningEffect` 只 1 个 id，投射物动作 1–2 个 id，
+  `damageTarget` 32 个、`createUnit` 21 个，而 `createTimedBuff` 覆盖 136 个（含 97 骨架）。
+- `[已核]` 对照 openwar3 `docs/spell-fx.md:23,32,243,292,299` 的五套机制，
+  本项目缺的是能力到 art 数据行的绑定体系：buff 行 `Targetart` / `Effectart` / `Specialart`
+  三种语义、`Buffart` / `Bufftip` / `Buffubertip` 驱动的信息面板 Status 行、
+  `LightningEffect` 与 `UberSplatData.slk` 的分发，都没有逐能力落地。
+- `[已核]` 坑点：以配置文件全集而非 414 个资产 code 统计会得 207 个近似接线；
+  以审计表首行而非任一 `I` 行统计会得 34 个物品骨架。验收记录必须写明统计口径。
+- `【待确认】` 剩余精度边界（列表 / 枚举 / 收费 / AI / 传送 / 驱散等机制）属长期精度工作，
+  逐条登记在已归档各族 design，不据本对照声称与原版行为对齐。
+
+## 8. 迁移提示
+
+`[取舍]` 后续实现按机制族分多个 change 推进，统一挂靠
+`openspec/changes/2026-12-27-ability-completion-milestone/`：该里程碑固化三分台账、
+不相交分组 manifest 与统一验收链；派生 change 的验收记录必须报告三分计数变化与
+FX 绑定 id 数变化，不把「有渲染器」当作表现完成。本项目注册链路与分批接线过程见
+[单位技能的注册链路与覆盖现状](../../explanation/ability-registration.md)。
+
+## 9. 源码定位
+
+- `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`
+- `openwar3/src/sim/spells.ts:38,1814`、`openwar3/src/data/abilities.ts:680`、`openwar3/src/sim/world.ts:22099`
+- `core/src/com/etheller/warsmash/viewer5/handlers/w3x/simulation/data/CAbilityData.java:79`
+- `core/assets/abilityBehaviors/precisionAlignedBatch4.json`、`precisionAlignedBatch5.json`
+- `tools/warsmash.py:1321-1375`、`core/src/com/etheller/warsmash/util/WarsmashConstants.java:56`
+- `docs/explanation/ability-registration.md` 第五节、`docs/explanation/feature-completeness.md`
+
+## See also
+
+- Tutorial → [快速开始](../../getting-started/quickstart.md)
+- How-to → [加载测试地图](../../getting-started/run-a-map.md)
+- Reference → [只读参考项目清单与任务矩阵](../../references/UPSTREAM.md)
+- Explanation → [openwar3 技能语义注册表与分派](../openwar3/details/01-技能语义注册表与分派.md)

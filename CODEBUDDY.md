@@ -105,6 +105,31 @@ test { useJUnitPlatform() }
 - 支持 TFT 1.22–1.32.10；CASC 数据源仅在 1.32.10+ 可用（1.30/1.31 需手动解包为文件夹）；1.33+ 的模型格式不受支持，无法解析。
 - 1.32+ 纹理为 DDS（不再是 BLP），音频为 FLAC（运行时转 WAV，有损、声音可能发闷）；1.32+ 的音效数据表未完整支持，单位语音可能不加载。
 
+## 参考项目与只读参考知识库
+
+本小节是仓库内参考项目体系的**单一权威**说明，与 `docs/references/UPSTREAM.md`、
+`docs/porting/00-索引.md`、`docs/development/writing-docs.md` 和
+`openspec/changes/2026-12-27-ability-completion-milestone/` 同口径。
+
+- **参考项目列表**：`ConcordRTS`（GPLv3）、`vera20k`（GPLv3 + Section 7）、
+  `openwar3`（MIT）三个本地只读参考项目，固定定位、提交、许可证与「按任务类型的强制参考矩阵」
+  以 `docs/references/UPSTREAM.md` 为唯一权威。前两者是帧同步 / 确定性内核的参考，
+  `openwar3` 是**游戏业务逻辑功能实现**的主参考：当前用于完整技能功能实现，
+  后续还要用于局域网对战、电脑 AI 等业务逻辑功能。
+- **只读边界**：参考项目不是子模块，代码不进入本仓库；只借鉴行为描述、字段命名与数据纪律，
+  不复制其源码、不引入依赖、不改子模块配置。其 README / docs 的实测与自述结论一律
+  `[待核]`，不作本项目已验证事实，不得据其改写 20 Hz 锁步、可热更 Java 25 语法子集、
+  渲染线程状态所有权、AGPL 版权头与既有门禁。
+- **知识库组织**：`docs/porting/` 是推导层知识库，按上游 token 分目录
+  （`openwar3/` / `vera20k/` / `concordrts/`）、`00-索引.md` 为唯一入口、
+  `details/NN-主题.md` 承载单篇、`comparison/` 承载横向对照；写作约定（front matter、
+  九段结构、状态标记、`token/相对路径:行号` 锚、编号只增不重排）见 `docs/porting/00-索引.md`。
+- **工作流**：涉及矩阵 T1–T4 的 change，`design.md` MUST 有「参考项目对照」小节，
+  逐条带可核验锚；新增任务类型或参考项目 MUST 同步 `UPSTREAM.md` 矩阵、
+  本小节与 `docs/porting/00-索引.md` 的 token 映射，不允许只在会话里口头引用。
+- **本机路径**：只出现在 `UPSTREAM.md` 的本机记录中，不作为仓库内固定值写进代码、
+  构建脚本或门禁；资产仍由玩家自备正版客户端通过 ini 指向。
+
 ## Git 操作边界
 
 本小节是仓库内 Git 权限边界的**单一权威**说明，与 `docs/development/contributing.md`、`openspec/config.yaml`、`.codebuddy/settings.json`、`tools/guard_git_remote.py` 和 `tools/checks/check_git_boundary.py` 同口径。

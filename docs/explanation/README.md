@@ -30,8 +30,6 @@ last_updated: 2026-12-27
 - [快捷键分发链路源码分析](hotkey-source-analysis.md) — 按键到命令卡的调用链、热键数据来源与 B/A 失效案例
 - [自定义 RPG 地图支持](custom-maps.md) — Dota/3C 类地图的格式支持、JASS 兼容性限制与版本约束
 - [参考 RTS 项目的帧同步实现](reference-rts-sync.md) — ConcordRTS 悲观 barrier 与 vera20k 乐观 MaxAhead 对比
-- [参考项目 openwar3 源码的只读分析](openwar3-source-analysis.md) — 能力数据链、逐 code handler 分派与五套画面表现机制
-- [本项目与 openwar3 的技能完成度对比](ability-completeness-vs-openwar3.md) — 414 个 code 的落地形态台账与剩余缺口口径
 - [架构决策记录](decisions/README.md) — ADR
 
 ## See also
