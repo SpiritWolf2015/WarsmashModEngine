@@ -124,7 +124,15 @@ FX 绑定 id 数变化，不把「有渲染器」当作表现完成。本项目�
 候选来自资产字段行与配置 id 的交集，`Alit` / `Aspl` 等与无对应 art 行的骨架 id
 共享条目者按数据纪律不机械接线。两批均不改三分台账 `112 / 212 / 90 = 414`，
 只以配置 id 的 FX 绑定数与机制清单为进度尺；逐项实测与剩余边界见
-`openspec/changes/2026-12-27-ability-spell-presentation-binding/tasks.md` 第 5 节。
+`openspec/changes/archive/2026-12-27-ability-spell-presentation-binding/tasks.md` 第 5 节。
+
+`[已核]` 里程碑归档后的精度续作（2026-12-27）就地记一笔：
+`openspec/changes/2026-12-27-ability-precision-continuation` 沿用 414 口径与验收链，
+首批按 `useSpecific` 行给 `Atdg`（`Tdg1 每秒伤害`）接 `AURA` 周期伤害形状、
+给 `AIlp` / `Aprg`（`Prg6 魔法损失`）补 `subtractMp`，
+缺口清单由 124 个 code / 313 行收敛到 124 个 code / 310 行，
+三分台账与表现绑定计数均不变。无既有形状的语义字段按数据纪律登记边界，
+不据参考项目 handler 存在性反推列含义。
 
 ## 9. 源码定位
 

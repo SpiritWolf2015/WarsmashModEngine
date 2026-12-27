@@ -307,6 +307,24 @@ buff art / lightning / ubersplats / sound 四套机制与 buff 行
 共享骨架条目、`Effectart` / `Specialart` 槽位与 ubersplat 调用点仍按数据纪律
 登记为剩余边界，不凭技能名猜列、不发明数值。
 
+## 八、里程碑归档后的精度续作（2026-12-27）
+
+`openspec/changes/2026-12-27-ability-precision-continuation` 沿用已归档里程碑的
+414 口径与验收链，按「语义行字段 vs 配置已用 `dataField`」缺口清单继续接线。
+首批按 1.27a `Units\AbilityMetaData.csv` 的 `useSpecific` 行：`Atdg` 的
+`Tdg1`（每秒伤害，DataA）在 `hostileDotAuras.json` 由无动作的 `AURA` 模板补为
+同文件 `ANpi` / `Apig` 既有的 `createTimedTickingBuff` + `periodicExecute` +
+`damageTarget(getAbilityDataAsFloat A)` + `addBuff` 形状；
+`AIlp` 与 `Aprg` 的 `Prg6`（魔法损失，DataF）分别在
+`dataDrivenPassives.json` 的攻击后监听动作与 `unitStateAbilities.json` 的
+`periodicActions` 补 `subtractMp`，沿用既有形状与数据回调，不写成字面量。
+只读复算：三分台账 `112 + 212 + 90 = 414` 不变，
+`audit-abilities --asset-codes` 仍为 `hardcoded=113 behavior_ids=305 jass_ids=11 union=417`，
+缺口清单由 124 个 code / 313 行收敛到 124 个 code / 310 行；
+带表现类动作的配置 id 数 51 / 302 不变（本批为行为精度升级）。
+`Tdg3` / `Tdg5` 的范围衰减伤害、`Prg1` / `Prg2` 升级频率等无既有形状者
+逐条登记为形状缺口，不凭技能名猜列、不发明数值。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)
