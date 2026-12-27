@@ -143,7 +143,7 @@
 ### 缺口清单第四批：AIdi/Adch/Adis 与 Aadm（2026-12-27，本机与 VM 实测）
 
 - 本机提交 `52dc8040`（`precisionAlignedAbilities.json` 两个条目补 `subtractMp` +
-  `PrecisionAlignedAbilitiesConfigurationTest` 断言），**未推送**。
+  `PrecisionAlignedAbilitiesConfigurationTest` 断言），提交时**未推送**，后由程序员手动推送。
 - 语义来源行（1.27a `Units\AbilityMetaData.csv` 的 `useSpecific`）：`AIdi` 的 `Idim`
   （每个单位魔法损失，DataA），`Adch` / `Adis` / `Aadm` 共享的 `Adm1`（魔法损失，DataA）。
   `AIdi` / `Adch` / `Adis` 的共享 `NORMAL_POINTTARGET` 条目在
