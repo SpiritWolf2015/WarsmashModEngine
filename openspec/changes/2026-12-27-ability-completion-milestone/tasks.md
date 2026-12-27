@@ -60,11 +60,14 @@
   **已独立归档**：`openspec archive 2026-12-27-ability-skeleton-clearance` 同步新建主规格
   `ability-skeleton-clearance`（5 条契约 / 5 个 scenario），change 移入 `openspec/changes/archive/`。
 - P2 `ability-item-passive-precision` — 85 个近似接线，物品 / 被动 / 光环 / orb / 攻击修正组；
-  四件套已就绪（`2026-12-27-ability-item-passive-precision`），待实施。
+  四件套已就绪（`2026-12-27-ability-item-passive-precision`）。**首批已实施**：`AIda` 按
+  `Ihp2`/`Imp2` 补 `MAXHP`/`MAXMP`；本地提交 `90567f0d`，**未推送**；实测见该 change `tasks.md` 第 4 节。
 - P3 `ability-summon-morph-precision` — 55 个近似接线，召唤 / 变形 / 尸体 / 语义精度组；
-  四件套已就绪（`2026-12-27-ability-summon-morph-precision`），待实施。
+  四件套已就绪（`2026-12-27-ability-summon-morph-precision`）。**首批已实施**：`ANso` 按
+  `Nso1` 接周期伤害 `createTimedTickingBuff` 形状；本地提交 `b2693177`，**未推送**；实测见该 change `tasks.md` 第 4 节。
 - P4 `ability-channel-unit-precision` — 65 个近似接线，引导 / 区域 / 单位主动组；
-  四件套已就绪（`2026-12-27-ability-channel-unit-precision`），待实施。
+  四件套已就绪（`2026-12-27-ability-channel-unit-precision`）。**首批已实施**：`Afzy` 按
+  `Blo2` 补 `MVSPD` 与同文件 `Ablo` 对齐；本地提交 `1dafd251`，**未推送**；实测见该 change `tasks.md` 第 4 节。
 - P5 `ability-spell-presentation-binding` — 五套表现机制绑定，串行于 P2/P3/P4 之后；
   四件套已就绪（`2026-12-27-ability-spell-presentation-binding`），待实施。
 - P6 里程碑收尾 — 台账收敛复核、同步主规格、知识库同步、VM 复核、归档本里程碑，待执行。
@@ -108,3 +111,21 @@ VM 全量同步后三个定向单测 3 tests / 0 failures、真红真绿、`test
 57 个只能保持骨架。人拍板选择「继续 P1 可表达批次」：按 D3 继续升级 35 个中形状可表达者，
 57 个登记为边界；同时授权把 design D5 的归档条件从「台账不再有骨架」修订为
 「骨架收敛到数据纪律允许的最小集」。该修订属活动里程碑的规格解锁，已由人拍板后重走规格门。
+
+### P2/P3/P4 并行开工首批（2026-12-27，本机与 VM 实测）
+
+按 D3 的不相交文件集合并行开工：P2 独占 `itemAbilityActives.json` 与对应单测、
+P3 独占 `heroAbilityCompletion.json` 与对应单测、P4 独占 `unitStateAbilities.json` 与对应单测。
+前置只读核算确认 205 个近似接线中 191 个有 `useSpecific` 语义行，并生成
+「语义行字段 vs 配置已用 `dataField`」缺口清单作为后续批次输入；
+本批各选一个语义行明确且同文件既有形状可复用的确定性升级点（`AIda` / `ANso` / `Afzy`），
+不把字段近似接线冒充完整行为。台账 `112 / 212 / 90 = 414` 不变（精度升级不改 code 归属），
+`behavior_ids=305`、`todo=0`、FX 绑定 45 均不变。
+
+本机 16 checks / 0 issues、三个 `openspec validate <change> --strict` 均 valid、
+`validate --all --strict` 99 passed；三组各自本地提交 `90567f0d` / `b2693177` / `1dafd251`，**均未推送**。
+按 D3 的并行判据共享一次 VM 全量同步（归一化 5436 文件、基线 `a3ad576`）、
+三组定向单测 3 tests / 0 failures、共享真红（三处注入）BUILD FAILED 与还原后绿、
+一次整链（`test --lite` / `build` / `verify --skip-build`，覆盖率 25.65% 门禁通过）
+与一次 native 冒烟 `OK: playtest log assertions passed`；逐项实测分别记在三份 `tasks.md` 第 4 节。
+三组文件集合互不相交、无越界发现，16 项门禁 / 8 维度 / CI / AOT 元数据 / 依赖版本线均未改。

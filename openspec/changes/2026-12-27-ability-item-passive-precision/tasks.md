@@ -2,46 +2,75 @@
 
 ## 1. 前置固化
 
-- [ ] 1.1 按里程碑 D2 新建本 change 四件套：proposal 引用
+- [x] 1.1 按里程碑 D2 新建本 change 四件套：proposal 引用
   `Milestone: 2026-12-27-ability-completion-milestone`，design 声明 85 个 code 集合（按 8 个文件唯一归属）、
   P2 独占文件集合、语义来源与矩阵 T2 的「参考项目对照」小节（逐条带 `openwar3/相对路径:行号` 锚），
   tasks 沿用里程碑 D4 验收链。
-- [ ] 1.2 只读复算三分台账（`112 + 205 + 97 = 414`）、`warsmash.py audit-abilities --asset-codes` 输出、
+- [x] 1.2 只读复算三分台账（`112 + 205 + 97 = 414`）、`warsmash.py audit-abilities --asset-codes` 输出、
   8 个配置文件的 id 集合与 5 个单测的断言形状，确认与 P3/P4 文件集合无交集、
   `Bmil` / `ushd` 两个非资产 id 不计入本组，并把复核结果写进验收记录。
-- [ ] 1.3 逐 code 核对 1.27a `Units\AbilityMetaData.csv` 的 `useSpecific` 语义行与
+- [x] 1.3 逐 code 核对 1.27a `Units\AbilityMetaData.csv` 的 `useSpecific` 语义行与
   `AbilityData.csv` / `UI\WorldEditStrings.txt` 取值，形成首批语义表；按光环 / orb / 攻击修正 /
   物品主动 / 数据驱动被动的机制族归类，无语义行或模板形状不足者登记为剩余边界。
 
 ## 2. 精度批次
 
-- [ ] 2.1 按 D3 在同一配置文件内以确认语义驱动的行为替换既有近似条目，分批实施并更新对应
+- [x] 2.1 按 D3 在同一配置文件内以确认语义驱动的行为替换既有近似条目，分批实施并更新对应
   解析契约单测断言；每批只改 P2 独占文件集合，不重复注册 id。
-- [ ] 2.2 每批只读统计三分计数前后变化与 FX 绑定 id 数变化，
+- [x] 2.2 每批只读统计三分计数前后变化与 FX 绑定 id 数变化，
   跑 `python tools/warsmash.py audit-abilities --asset-codes <清单>` 确认 `behavior_ids` 与 `todo` 口径不变，
   并把本批 code 的语义来源行、接线形状与剩余边界写进验收记录。
-- [ ] 2.3 行为变化时同步 `docs/explanation/ability-registration.md`，并把对照结论就地刷新到
+- [x] 2.3 行为变化时同步 `docs/explanation/ability-registration.md`，并把对照结论就地刷新到
   `docs/porting/openwar3/details/01-技能语义注册表与分派.md` 与
   `docs/porting/comparison/01-技能完成度与openwar3对照.md`（编号只增不重排），保持四向 See also 与链接有效。
 
 ## 3. 集成验收
 
-- [ ] 3.1 本机跑 `python tools/checks/check_java_format.py --base origin/main`、
+- [x] 3.1 本机跑 `python tools/checks/check_java_format.py --base origin/main`、
   `python tools/checks/check_openspec.py`、`python tools/check_all.py`、
   `openspec validate 2026-12-27-ability-item-passive-precision --strict` 与
   `openspec validate --all --strict`，做本地提交并报告 hash（明确**未推送**）。
-- [ ] 3.2 按 VM 同步口径全量同步到 Debian 13 XFCE VM（`git archive HEAD` + 按 `git ls-files`
+- [x] 3.2 按 VM 同步口径全量同步到 Debian 13 XFCE VM（`git archive HEAD` + 按 `git ls-files`
   归一化 CRLF→LF + 最小 git 基线），跑 5 个定向单测与真红真绿、
   `warsmash.py test --lite` / `./gradlew build` / `warsmash.py verify --skip-build`，
   报告 16 项门禁、openspec 与覆盖率实测输出（重负载一律在 VM，不在 Windows 本机执行）。
-- [ ] 3.3 执行 native 冒烟：纯配置变化沿用现有 native binary，用
+- [x] 3.3 执行 native 冒烟：纯配置变化沿用现有 native binary，用
   `play --mode native --window --ini <临时 ini> --loadfile` 断言地图加载标记，记录日志与截图实测结果；
   日志与截图不入库，只报实测、不设数值阈值、不虚构通过结论。
 
 ## 4. 验收记录（本机与 VM 实测）
 
-<!-- 实施阶段填入：本机提交 hash 并明确未推送、三分计数前后、本批语义来源行、FX 绑定 id 数变化、
-16 项门禁 / openspec / 覆盖率 / 真红真绿 / native 冒烟实测、剩余边界与越界发现。 -->
+- 本机提交 `90567f0d`（`AIda` 补两个数据字段 + `ItemAbilityActivesConfigurationTest` 断言），**未推送**。
+- 本批语义来源行（1.27a `Units\AbilityMetaData.csv` 的 `useSpecific`）：
+  `AIda` 的 `Idef`（防御奖励，DataA）、`Ihp2`（生命值取得，DataB）、`Imp2`（魔法点取得，DataC）。
+  `itemAbilityActives.json` 的 `PASSIVE_STATS` 条目由 `DEF(A)` 补为
+  `DEF(A)` + `MAXHP(B)` + `MAXMP(C)`，数值全部经 `dataField` 读取、不写成字面量；
+  `StatBuffType.MAXHP` / `MAXMP` 为既有模板类型，`AbilityData.csv` 的 `AIda` 行有 B/C 列可取。
+
+- 台账（414 口径）：本批为**字段精度升级**，不改 code 归属，
+  `112 Java 硬编码 + 212 字段近似接线 + 90 限时状态骨架 = 414` 不变，
+  36 个物品骨架子集仍为 33；`behavior_ids=305`、`todo=0` 不变；
+  `audit-abilities --asset-codes` 为 `hardcoded=113 behavior_ids=305 jass_ids=11 union=417`、
+  `STATUS done=113 alias=304 partial=0 todo=0`。FX 绑定 id 数仍为 45（P5 范围）。
+- 本机：`check_java_format.py --base origin/main` 检查 3 个变更 Java 文件通过、
+  `python tools/check_all.py` 16 checks / 0 issues、`openspec validate <change> --strict` valid、
+  `openspec validate --all --strict` 99 passed；本地提交见上，**未推送**。
+- VM 全量同步：归一化 5436 个文件、无孤立删除，最小 git 基线 `a3ad576`；
+  `python3 tools/check_all.py` 16 checks / 0 issues、`openspec validate --all --strict` 99 passed。
+  三组按 D3 的不相交文件集合并行开工，共享一次 VM 全量同步、一次整链与一次 native 冒烟，如实记录。
+- 三组定向单测 `--rerun-tasks` → `3 tests / 0 failures`；共享真红同时注入三处
+  （P2 `MAXHP`→`MAXMP`、P3 `createTimedTickingBuff`→`createTimedBuff`、P4 `Afzy` 第二项 `MVSPD`→`HPGEN`）
+  → BUILD FAILED，从本机 scp 还原三文件后 `--rerun-tasks` BUILD SUCCESSFUL。
+- 整链：`test --lite` / `./gradlew build` / `verify --skip-build` 全通过，
+  覆盖率 TOTAL 25.65% `OK: coverage gate passed`，changed-line 门 0/0 SKIP。
+- native 冒烟：纯配置变化沿用现有 native binary（未重新 `nativeCompile`）；
+  `play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m" --wait 120 --steps 8 --out /tmp/native-smoke-p234-batch1`
+  → `OK: playtest log assertions passed`；两条脚本输入 WARN 与既有批次一致；日志与截图不入库。
+- 前置核算（只读）：205 个近似接线中 191 个有 `useSpecific` 语义行；已生成
+  「语义行字段 vs 配置已用 `dataField`」缺口清单作为后续批次输入。
+  本批只做语义行明确且同文件既有形状可复用的确定性升级点，其余逐 code 语义与形状核对属长期精度工作，
+  不把字段近似接线冒充完整行为、不凭技能名猜列、不发明数值。
+- 越界发现：无；共享行、其它派生文件集合与全部冻结边界均未改。
 
 ## 5. 回写里程碑与归档
 
