@@ -140,11 +140,51 @@
   逐条复核并登记为形状缺口，不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
 - 越界发现：无；共享行、其它派生文件集合与全部冻结边界均未改。
 
+### 缺口清单第四批：AIdi/Adch/Adis 与 Aadm（2026-12-27，本机与 VM 实测）
+
+- 本机提交 `52dc8040`（`precisionAlignedAbilities.json` 两个条目补 `subtractMp` +
+  `PrecisionAlignedAbilitiesConfigurationTest` 断言），**未推送**。
+- 语义来源行（1.27a `Units\AbilityMetaData.csv` 的 `useSpecific`）：`AIdi` 的 `Idim`
+  （每个单位魔法损失，DataA），`Adch` / `Adis` / `Aadm` 共享的 `Adm1`（魔法损失，DataA）。
+  `AIdi` / `Adch` / `Adis` 的共享 `NORMAL_POINTTARGET` 条目在
+  `iterateUnitsInRangeOfLocationMatchingCondition` 的 `iterationActions` 里由单个
+  `damageTarget(B)` 补为 `damageTarget(B)` +
+  `subtractMp(getEnumUnit, getAbilityDataAsFloat A)`；`Aadm` 的 `NORMAL_UNITTARGET` 条目
+  `onEndCasting` 由 1 个动作增至 2 个，第二项为
+  `subtractMp(getAbilityTargetedUnit, getAbilityDataAsFloat A)`。
+  `subtractMp` 沿用同文件 `ANmr` 与 P4 `Adtn` 的既有形状，数值一律经数据回调读取；
+  `Aadm` 的 `Adm1` 与 `AIdi` 组的 `Idim` 均为「魔法损失」语义，不凭技能名猜列、不发明数值。
+- 单测新增两条断言：`json` 中 `"type": "subtractMp"` 出现 3 次（既有 `ANmr` + 本批两处），
+  以及 `get(11)`（`Aadm`）的 `onEndCasting` 大小为 2；前者是真红注入点。
+
+- 台账（414 口径）：本批仍为字段精度升级，`112 / 212 / 90 = 414` 不变，
+  36 个物品骨架子集 33、`behavior_ids=305`、`todo=0`、FX 绑定 45 均不变；
+  `audit-abilities --asset-codes` 为 `hardcoded=113 behavior_ids=305 jass_ids=11 union=417`、
+  `ASSET rows_with_alias=410 distinct_codes=414`、`STATUS done=113 alias=304 partial=0 todo=0`。
+- 本机：`check_java_format.py --base origin/main` 检查 1 个变更 Java 文件通过（一次续行空格缩进
+  触发 `FMT_INDENT`，改为单行断言后通过）、`check_all.py` 16 checks / 0 issues、
+  三个 `openspec validate <change> --strict` 均 valid、`validate --all --strict` 99 passed。
+- VM 全量同步：归一化 5437 个文件、无孤立删除，最小 git 基线 `faa9ef8`；
+  `python3 tools/check_all.py` 16 checks / 0 issues、`openspec validate --all --strict` 99 passed。
+- 定向单测 `PrecisionAlignedAbilitiesConfigurationTest` → `1 test / 0 failures`；
+  真红把第 3 处 `"type": "subtractMp"` 注入为 `subtractMpX` → `--rerun-tasks` 报
+  `AssertionFailedError at ...java:30`、`1 test completed, 1 failed`、BUILD FAILED（1m32s）；
+  从本机 scp 还原单文件并归一化后 `--rerun-tasks` BUILD SUCCESSFUL（42s）、`1 test / 0 failures`。
+- 整链：`test --lite`（25s）/ `./gradlew build`（6s）/ `verify --skip-build`（12s）全通过，
+  覆盖率 TOTAL 25.65%（line 30735/119823）`OK: coverage gate passed`，changed-line 门 0/0 SKIP。
+- native 冒烟：纯配置变化沿用现有 native binary（未重新 `nativeCompile`）；
+  `play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m" --wait 120 --steps 8 --out /tmp/native-smoke-p234-batch4`
+  → `OK: playtest log assertions passed`；两条脚本输入 WARN 与既有批次一致；日志与截图不入库。
+- 剩余边界：本组 `precisionAlignedAbilities.json` 的 `AIta` / `Afla` / `Andt`（`Idet` / `Fla1`
+  侦察类型）、`AIwb` / `Aens` 族（`Ens1`~`Ens3` 空中单位参数）、`ANsa`（`Nsa1` 建造类型允许）
+  等仍无对应既有 action / stat buff 类型，按 D3 登记为形状缺口，不把字段近似接线冒充完整行为。
+- 越界发现：无；共享行、其它派生文件集合与全部冻结边界均未改。
+
 ## 5. 回写里程碑与归档
 
-- [ ] 5.1 归档前在 `openspec/changes/2026-12-27-ability-completion-milestone/tasks.md` 的派生清单把
+- [x] 5.1 归档前在 `openspec/changes/2026-12-27-ability-completion-milestone/tasks.md` 的派生清单把
   `P3 ability-summon-morph-precision` 条目标记为完成并填本地提交 hash（明确**未推送**），
   里程碑保持活动状态直到派生清单全部完成。
-- [ ] 5.2 复核 16 项门禁 / 8 评审维度 / CI 步骤 / AOT 元数据 / 依赖版本线 / 热更语法子集与
+- [x] 5.2 复核 16 项门禁 / 8 评审维度 / CI 步骤 / AOT 元数据 / 依赖版本线 / 热更语法子集与
   2000 与 200 有效行红线未改，无新增 `tools/checks/check_*.py`，共享行未越界；
   复核完成后独立归档本 change 并同步主规格。

@@ -59,15 +59,21 @@
   **均未推送**；逐项实测见该 change 的 `tasks.md` 第 4 节。
   **已独立归档**：`openspec archive 2026-12-27-ability-skeleton-clearance` 同步新建主规格
   `ability-skeleton-clearance`（5 条契约 / 5 个 scenario），change 移入 `openspec/changes/archive/`。
-- P2 `ability-item-passive-precision` — 85 个近似接线，物品 / 被动 / 光环 / orb / 攻击修正组；
-  四件套已就绪（`2026-12-27-ability-item-passive-precision`）。**首批已实施**：`AIda` 按
-  `Ihp2`/`Imp2` 补 `MAXHP`/`MAXMP`；本地提交 `90567f0d`，**未推送**；实测见该 change `tasks.md` 第 4 节。
-- P3 `ability-summon-morph-precision` — 55 个近似接线，召唤 / 变形 / 尸体 / 语义精度组；
-  四件套已就绪（`2026-12-27-ability-summon-morph-precision`）。**首批已实施**：`ANso` 按
-  `Nso1` 接周期伤害 `createTimedTickingBuff` 形状；本地提交 `b2693177`，**未推送**；实测见该 change `tasks.md` 第 4 节。
-- P4 `ability-channel-unit-precision` — 65 个近似接线，引导 / 区域 / 单位主动组；
-  四件套已就绪（`2026-12-27-ability-channel-unit-precision`）。**首批已实施**：`Afzy` 按
-  `Blo2` 补 `MVSPD` 与同文件 `Ablo` 对齐；本地提交 `1dafd251`，**未推送**；实测见该 change `tasks.md` 第 4 节。
+- P2 `ability-item-passive-precision` — 85 个近似接线，物品 / 被动 / 光环 / orb / 攻击修正组。
+  **已完成**：`AIda`、`AIpv`/`AUav`、`ANpi`/`Apig` 三批确定性精度升级与 `AurasConfigurationTest`
+  新增，剩余缺口逐条登记为形状缺口；本地提交 `90567f0d` / `bc9db5dd` / `b3f7f73d` /
+  `1ca31d58`，连同记录提交 `ae5ef580` / `60ef41b9` / `b56063c4`，**均未推送**（后由程序员手动推送）；
+  逐项实测见该 change `tasks.md` 第 4 节。已独立归档并同步主规格。
+- P3 `ability-summon-morph-precision` — 55 个近似接线，召唤 / 变形 / 尸体 / 语义精度组。
+  **已完成**：`ANso`、`AOhx`、`Acri`、`AIdi`/`Adch`/`Adis`/`Aadm` 四批确定性精度升级，
+  剩余缺口逐条登记为形状缺口；本地提交 `b2693177` / `bcff64c5` / `3d238d6d` / `52dc8040`，
+  连同记录提交 `ae5ef580` / `60ef41b9` / `b56063c4`，**均未推送**（前三批后由程序员手动推送，
+  `52dc8040` 尚未推送）；逐项实测见该 change `tasks.md` 第 4 节。已独立归档并同步主规格。
+- P4 `ability-channel-unit-precision` — 65 个近似接线，引导 / 区域 / 单位主动组。
+  **已完成**：`Afzy`、`Adtn` 两批确定性精度升级，`Achd` 与本批剩余缺口的形状缺口登记，
+  剩余缺口逐条登记为形状缺口；本地提交 `1dafd251` / `5b3b5230`，连同记录提交
+  `ae5ef580` / `60ef41b9` / `b56063c4`，**均未推送**（后由程序员手动推送）；
+  逐项实测见该 change `tasks.md` 第 4 节。已独立归档并同步主规格。
 - P5 `ability-spell-presentation-binding` — 五套表现机制绑定，串行于 P2/P3/P4 之后；
   四件套已就绪（`2026-12-27-ability-spell-presentation-binding`），待实施。
 - P6 里程碑收尾 — 台账收敛复核、同步主规格、知识库同步、VM 复核、归档本里程碑，待执行。
@@ -164,3 +170,25 @@ P2 `ANpi`/`Apig` 按 `Eim2`（每秒魔法消耗）在 `periodicExecute` 的 `pe
 三个定向单测 3 tests / 0 failures（`--rerun-tasks` 因 VM 负载 10.55 耗时 19m58s，如实记录）、
 两处真红 BUILD FAILED 与还原后绿、整链（覆盖率 25.65% 门禁通过）与
 native 冒烟 `OK: playtest log assertions passed` 全通过；逐项实测分别记在三份 `tasks.md` 第 4 节。
+
+### 缺口清单第四批与 P2/P3/P4 收尾（2026-12-27，本机与 VM 实测）
+
+按「语义行字段 vs 配置已用 `dataField`」清单继续推进，只挑语义行明确、既有形状可复用
+且同文件有先例的确定性升级点：P3 `AIdi`/`Adch`/`Adis` 按 `Idim` / `Adm1`（魔法损失）
+在区域 `iterationActions` 补 `subtractMp(getEnumUnit, getAbilityDataAsFloat A)`，
+`Aadm` 在 `onEndCasting` 补 `subtractMp(getAbilityTargetedUnit, getAbilityDataAsFloat A)`，
+沿用同文件 `ANmr` 与 P4 `Adtn` 的既有形状。P2 / P4 本批经只读复核判定剩余缺口
+（伤害奖励率、升级频率、速度因素、共享骨架条目等）无对应既有 action / stat buff 类型，
+逐条登记为形状缺口且**不改配置**。台账 `112 / 212 / 90 = 414` 不变，
+`behavior_ids=305`、`todo=0`、FX 绑定 45 不变。
+
+本地提交 `52dc8040`，**未推送**。本机 `check_java_format.py --base origin/main` 通过、
+16 checks / 0 issues、三个 `openspec validate <change> --strict` 均 valid、
+`validate --all --strict` 99 passed；VM 全量同步（归一化 5437 文件、无孤立删除、基线 `faa9ef8`）
+后定向单测 1 test / 0 failures、`subtractMp`→`subtractMpX` 真红 BUILD FAILED（1m32s）
+与还原后绿（42s）、整链（覆盖率 25.65% 门禁通过）与
+native 冒烟 `OK: playtest log assertions passed` 全通过；逐项实测分别记在三份 `tasks.md` 第 4 节。
+
+P2 / P3 / P4 的精度批次与边界登记至此完成，派生清单三条标记完成并独立归档，
+各自同步主规格；16 项门禁 / 8 维度 / CI / AOT 元数据 / 依赖版本线 / 热更语法子集
+与 2000/200 有效行红线均未改，无越界发现。P5 表现绑定按 D3 在三者完成后串行开工。

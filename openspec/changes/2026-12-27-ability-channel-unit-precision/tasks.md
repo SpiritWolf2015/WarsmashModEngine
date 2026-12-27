@@ -140,11 +140,48 @@
   逐条复核并登记为形状缺口，不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
 - 越界发现：无；共享行、其它派生文件集合与全部冻结边界均未改。
 
+### 缺口清单第四批：形状边界只读复核（2026-12-27，无配置改动）
+
+- 本批 P4 **无配置改动**：按「语义行字段 vs 配置已用 `dataField`」清单复核后，
+  剩余缺口均无确认的既有 action / stat buff 形状，按 D3 / D6 逐条登记为形状缺口，不接线。
+  复核点（语义来源均为 1.27a `Units\AbilityMetaData.csv` 的 `useSpecific` 行）：
+  `areaWaveAbilities.json` 的 `Advm`（`dvm1/dvm2 每个单位的生命值/魔法值`，该文件无
+  `heal` / `addMp` 形状）、`AOeq`（`Oeq1 效果延迟`、`Oeq3 单位降速(%)`、`Oeq4 最终区域`，
+  `periodicExecute.delaySeconds` 为 `rawFloat 1`，无对应形状）、
+  `ACbf`/`ACtc` 共享条目的 `Ucs2/Ucs3/Ucs4/Nbf5` 与 `Ctc2/Ctc3/Ctc4`（B/C/D/E 语义随
+  code 不同，同一条目不能按 code 分别接线）；
+  `channelAbilities.json` 的 `ANsu`/`Aams`/`Apsh`/`Auhf` 共享 `createTimedBuff` 骨架，
+  `Ams1~Ams4` / `Hbn1/Hbn2` / `Uhf1/Uhf2` 同样无法按 code 分别接线，
+  `Amfl` 的 `mfl5 伤害魔法施放时间间隔` 与既有 `getAbilityCastTime` 形状不对应；
+  `unitStateAbilities.json` 的 `Aprg`（`Prg2/Prg4/Prg5/Prg6`，无 `subtractMp` / 暂停形状）
+  与 `reactions.json` 的 `AIdd`（`Def3/Def4 移动/攻击速度因素`，无 stat buff 形状）、
+  `ANse`（`Nse1 护盾魔法施放时间间隔`）亦无对应形状。
+  `Achd` 的 `Chd2` 与 `ANmo` 的 `Esf3` 沿用上批的形状缺口登记。
+- 不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
+
+- 台账（414 口径）：本批无改动，`112 / 212 / 90 = 414` 不变，
+  36 个物品骨架子集 33、`behavior_ids=305`、`todo=0`、FX 绑定 45 均不变；
+  `audit-abilities --asset-codes` 为 `hardcoded=113 behavior_ids=305 jass_ids=11 union=417`。
+- 本机：`check_java_format.py --base origin/main` 检查 1 个变更 Java 文件通过（P3 单测）、
+  `check_all.py` 16 checks / 0 issues、三个 `openspec validate <change> --strict` 均 valid、
+  `validate --all --strict` 99 passed。
+- VM 全量同步：归一化 5437 个文件、无孤立删除，最小 git 基线 `faa9ef8`；
+  `python3 tools/check_all.py` 16 checks / 0 issues、`openspec validate --all --strict` 99 passed。
+- 定向单测与真红真绿：本批真红点来自 P3 的 `subtractMp`→`subtractMpX` 注入，
+  P4 无新增真红点；`PrecisionAlignedAbilitiesConfigurationTest` → `1 test / 0 failures`，
+  真红 `1 test completed, 1 failed`、BUILD FAILED（1m32s），还原后 BUILD SUCCESSFUL（42s）。
+- 整链：`test --lite`（25s）/ `./gradlew build`（6s）/ `verify --skip-build`（12s）全通过，
+  覆盖率 TOTAL 25.65%（line 30735/119823）`OK: coverage gate passed`，changed-line 门 0/0 SKIP。
+- native 冒烟：纯配置变化沿用现有 native binary（未重新 `nativeCompile`）；
+  `play --mode native --window --ini /tmp/warsmash-native-smoke.ini --loadfile "(4)Legends.w3m" --wait 120 --steps 8 --out /tmp/native-smoke-p234-batch4`
+  → `OK: playtest log assertions passed`；两条脚本输入 WARN 与既有批次一致；日志与截图不入库。
+- 越界发现：无；共享行、其它派生文件集合与全部冻结边界均未改。
+
 ## 5. 回写里程碑与归档
 
-- [ ] 5.1 归档前在 `openspec/changes/2026-12-27-ability-completion-milestone/tasks.md` 的派生清单把
+- [x] 5.1 归档前在 `openspec/changes/2026-12-27-ability-completion-milestone/tasks.md` 的派生清单把
   `P4 ability-channel-unit-precision` 条目标记为完成并填本地提交 hash（明确**未推送**），
   里程碑保持活动状态直到派生清单全部完成。
-- [ ] 5.2 复核 16 项门禁 / 8 评审维度 / CI 步骤 / AOT 元数据 / 依赖版本线 / 热更语法子集与
+- [x] 5.2 复核 16 项门禁 / 8 评审维度 / CI 步骤 / AOT 元数据 / 依赖版本线 / 热更语法子集与
   2000 与 200 有效行红线未改，无新增 `tools/checks/check_*.py`，共享行未越界；
   复核完成后独立归档本 change 并同步主规格。
