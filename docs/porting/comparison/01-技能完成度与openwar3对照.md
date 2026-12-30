@@ -1,6 +1,6 @@
 ---
 title: 技能完成度与 openwar3 对照
-last_updated: 2026-12-27
+last_updated: 2026-12-30
 status: 在写
 owner: docs-owner
 token: comparison
@@ -133,6 +133,18 @@ FX 绑定 id 数变化，不把「有渲染器」当作表现完成。本项目�
 缺口清单由 124 个 code / 313 行收敛到 124 个 code / 310 行，
 三分台账与表现绑定计数均不变。无既有形状的语义字段按数据纪律登记边界，
 不据参考项目 handler 存在性反推列含义。
+
+`[已核]` 距离分级续作（2026-12-30）就地记一笔：
+`openspec/changes/2026-12-30-ability-range-band-precision` 在 Debian 13 VM 上
+以 1.27a `Units\AbilityMetaData.slk` / `Units\AbilityData.slk` /
+`UI\WorldEditStrings.txt` 复核 `Tdg1`~`Tdg5`（`DataA`~`DataE`）与
+`Eim3`（`DataC`）后，确认 `hostileDotAuras.json` 的 7 条缺口可由
+`if` / `f<=` / `f>=` / `getDistanceBetweenLocations` / `getUnitLocation` /
+`getUnitCurrentMana` 等**既有注册形状**表达，更正精度续作第二批
+「需要按距离分发的条件形状」的判定；仅 `Apl3 灾祸守卫持续时间` 仍为边界。
+`[取舍]` 公开效果描述（龙卷风中心与周围建筑的每秒伤害）只作读法旁证，
+不据 openwar3 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
+不声明与原版逐帧一致；三分台账 `112 / 212 / 90 = 414` 不变。
 
 ## 9. 源码定位
 

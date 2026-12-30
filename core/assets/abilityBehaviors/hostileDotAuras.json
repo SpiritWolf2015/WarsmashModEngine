@@ -121,14 +121,33 @@
                     }
                   },
                   {
-                    "type": "subtractMp",
-                    "target": {
-                      "type": "getBuffCastingUnit"
+                    "type": "if",
+                    "condition": {
+                      "type": "f>=",
+                      "value1": {
+                        "type": "getUnitCurrentMana",
+                        "unit": {
+                          "type": "getBuffCastingUnit"
+                        }
+                      },
+                      "value2": {
+                        "type": "getAbilityDataAsFloat",
+                        "dataField": "C"
+                      }
                     },
-                    "amount": {
-                      "type": "getAbilityDataAsFloat",
-                      "dataField": "B"
-                    }
+                    "thenActions": [
+                      {
+                        "type": "subtractMp",
+                        "target": {
+                          "type": "getBuffCastingUnit"
+                        },
+                        "amount": {
+                          "type": "getAbilityDataAsFloat",
+                          "dataField": "B"
+                        }
+                      }
+                    ],
+                    "elseActions": []
                   }
                 ]
               }
@@ -177,24 +196,122 @@
                 },
                 "periodicActions": [
                   {
-                    "type": "damageTarget",
-                    "source": {
-                      "type": "getBuffCastingUnit"
-                    },
-                    "target": {
-                      "type": "getBuffedUnit"
-                    },
-                    "damageType": {
-                      "type": "getDamageTypeFromString",
-                      "id": {
-                        "type": "rawString",
-                        "value": "MAGIC"
+                    "type": "if",
+                    "condition": {
+                      "type": "f<=",
+                      "value1": {
+                        "type": "getDistanceBetweenLocations",
+                        "origin": {
+                          "type": "getUnitLocation",
+                          "unit": {
+                            "type": "getBuffCastingUnit"
+                          }
+                        },
+                        "target": {
+                          "type": "getUnitLocation",
+                          "unit": {
+                            "type": "getBuffedUnit"
+                          }
+                        }
+                      },
+                      "value2": {
+                        "type": "getAbilityDataAsFloat",
+                        "dataField": "B"
                       }
                     },
-                    "damage": {
-                      "type": "getAbilityDataAsFloat",
-                      "dataField": "A"
-                    }
+                    "thenActions": [
+                      {
+                        "type": "damageTarget",
+                        "source": {
+                          "type": "getBuffCastingUnit"
+                        },
+                        "target": {
+                          "type": "getBuffedUnit"
+                        },
+                        "damageType": {
+                          "type": "getDamageTypeFromString",
+                          "id": {
+                            "type": "rawString",
+                            "value": "MAGIC"
+                          }
+                        },
+                        "damage": {
+                          "type": "getAbilityDataAsFloat",
+                          "dataField": "C"
+                        }
+                      }
+                    ],
+                    "elseActions": [
+                      {
+                        "type": "if",
+                        "condition": {
+                          "type": "f<=",
+                          "value1": {
+                            "type": "getDistanceBetweenLocations",
+                            "origin": {
+                              "type": "getUnitLocation",
+                              "unit": {
+                                "type": "getBuffCastingUnit"
+                              }
+                            },
+                            "target": {
+                              "type": "getUnitLocation",
+                              "unit": {
+                                "type": "getBuffedUnit"
+                              }
+                            }
+                          },
+                          "value2": {
+                            "type": "getAbilityDataAsFloat",
+                            "dataField": "D"
+                          }
+                        },
+                        "thenActions": [
+                          {
+                            "type": "damageTarget",
+                            "source": {
+                              "type": "getBuffCastingUnit"
+                            },
+                            "target": {
+                              "type": "getBuffedUnit"
+                            },
+                            "damageType": {
+                              "type": "getDamageTypeFromString",
+                              "id": {
+                                "type": "rawString",
+                                "value": "MAGIC"
+                              }
+                            },
+                            "damage": {
+                              "type": "getAbilityDataAsFloat",
+                              "dataField": "E"
+                            }
+                          }
+                        ],
+                        "elseActions": [
+                          {
+                            "type": "damageTarget",
+                            "source": {
+                              "type": "getBuffCastingUnit"
+                            },
+                            "target": {
+                              "type": "getBuffedUnit"
+                            },
+                            "damageType": {
+                              "type": "getDamageTypeFromString",
+                              "id": {
+                                "type": "rawString",
+                                "value": "MAGIC"
+                              }
+                            },
+                            "damage": {
+                              "type": "getAbilityDataAsFloat",
+                              "dataField": "A"
+                            }
+                          }
+                        ]
+                      }
+                    ]
                   }
                 ]
               }

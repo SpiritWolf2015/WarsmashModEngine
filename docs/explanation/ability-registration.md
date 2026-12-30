@@ -1,6 +1,6 @@
 ---
 title: 单位技能的注册链路与覆盖现状
-last_updated: 2026-12-27
+last_updated: 2026-12-30
 ---
 
 # 单位技能的注册链路与覆盖现状
@@ -324,6 +324,29 @@ buff art / lightning / ubersplats / sound 四套机制与 buff 行
 带表现类动作的配置 id 数 51 / 302 不变（本批为行为精度升级）。
 `Tdg3` / `Tdg5` 的范围衰减伤害、`Prg1` / `Prg2` 升级频率等无既有形状者
 逐条登记为形状缺口，不凭技能名猜列、不发明数值。
+
+## 九、距离分级与魔法缓冲的既有形状接线（2026-12-30）
+
+`openspec/changes/2026-12-30-ability-range-band-precision` 沿用已归档里程碑的
+414 口径与验收链，在 Debian 13 VM 上以 1.27a 正版资产只读复核
+`Units\AbilityMetaData.slk`（表头 X1=`ID`、X6=`data`、X23=`useSpecific`）、
+`Units\AbilityData.slk` 与 `UI\WorldEditStrings.txt`：
+`Atdg` 的 `Tdg1`~`Tdg5` 依次对应 `DataA`~`DataE`，语义分别为每秒伤害、
+中等伤害范围、中等的每秒伤害值、小伤害范围、较小的每秒伤害值；
+`ANpi` / `Apig` 的 `Eim3`（`DataC`）为魔法缓冲要求。
+由此更正精度续作第二批的判定：这些缺口**不需要新增生产 Java 形状**，
+`AbilityBuilderGsonBuilder` 已注册 `if`、`f<=`、`f>=`、
+`getDistanceBetweenLocations`、`getUnitLocation`、`getUnitCurrentMana`。
+
+`hostileDotAuras.json` 中 `Atdg` 的周期伤害按
+`getDistanceBetweenLocations` 与 `getAbilityDataAsFloat B`（中等伤害范围）、
+`D`（小伤害范围）分级，分别取 `getAbilityDataAsFloat C`、`E` 与 `A`；
+`ANpi` / `Apig` 的 `subtractMp(getAbilityDataAsFloat B)` 先由
+`f>=` 比较 `getUnitCurrentMana(getBuffCastingUnit)` 与
+`getAbilityDataAsFloat C` 决定是否执行。数值一律经数据回调读取，
+不改 20 Hz 固定步长、随机数来源与渲染线程状态所有权；
+`Aapl` 的 `Apl3 灾祸守卫持续时间` 无对应既有形状，按数据纪律登记为剩余边界，
+不据字段名猜列、不发明数值，也不声称与原版逐帧一致。
 
 ## See also
 

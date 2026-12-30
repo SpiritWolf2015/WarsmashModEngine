@@ -14,7 +14,7 @@ import com.google.gson.Gson;
 
 import org.junit.jupiter.api.Test;
 
-/** 职责：验证敌对 dot 光环配置的 AURA 模板契约、id 集合与字段来源。 */
+/** 职责：验证敌对 dot 光环配置的 AURA 模板契约、id 集合、字段来源与距离分级 / 魔法缓冲形状。 */
 public class HostileDotAuraConfigurationTest {
 
 	@Test
@@ -27,6 +27,14 @@ public class HostileDotAuraConfigurationTest {
 		assertTrue(json.contains("getAbilityDataAsFloat"), "damage and duration must come from ability data");
 		assertTrue(json.contains("\"dataField\": \"A\""), "the aura duration field must be named");
 		assertTrue(json.contains("\"dataField\": \"B\""), "the damage per second field must be named");
+		assertTrue(json.contains("\"type\": \"if\""), "the distance band and mana buffer must use the existing if shape");
+		assertTrue(json.contains("\"type\": \"f<=\""), "the damage radius must use the existing f<= shape");
+		assertTrue(json.contains("\"type\": \"f>=\""), "the mana buffer must use the existing f>= shape");
+		assertTrue(json.contains("getDistanceBetweenLocations"), "the distance band must use the existing distance callback");
+		assertTrue(json.contains("getUnitCurrentMana"), "the mana buffer must use the existing mana callback");
+		assertTrue(json.contains("\"dataField\": \"C\""), "the medium damage and mana buffer fields must be named");
+		assertTrue(json.contains("\"dataField\": \"D\""), "the small damage radius field must be named");
+		assertTrue(json.contains("\"dataField\": \"E\""), "the smaller damage value field must be named");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
