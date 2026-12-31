@@ -120,9 +120,6 @@
           "id": "AIpb"
         },
         {
-          "id": "AIsb"
-        },
-        {
           "id": "Afak"
         }
       ],
@@ -137,6 +134,61 @@
                 "type": "getAbilityDataAsFloat",
                 "dataField": "A"
               }
+            }
+          ]
+        },
+        {
+          "type": "addAttackPreDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "priority": {
+            "type": "rawPriority",
+            "priority": "STACKING"
+          },
+          "listener": {
+            "type": "getLastCreatedAttackPreDamageListener"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "AIsb"
+        }
+      ],
+      "type": "PASSIVE",
+      "onAddAbility": [
+        {
+          "type": "createAttackPreDamageListener",
+          "actions": [
+            {
+              "type": "if",
+              "condition": {
+                "type": "f<",
+                "value1": {
+                  "type": "randomBoundedFloat",
+                  "bound": {
+                    "type": "rawFloat",
+                    "value": 100
+                  }
+                },
+                "value2": {
+                  "type": "getAbilityDataAsFloat",
+                  "dataField": "B"
+                }
+              },
+              "thenActions": [
+                {
+                  "type": "addBonusDamageDealt",
+                  "value": {
+                    "type": "getAbilityDataAsFloat",
+                    "dataField": "A"
+                  }
+                }
+              ],
+              "elseActions": []
             }
           ]
         },

@@ -26,14 +26,18 @@ public class UnitAttackModifierConfigurationTest {
 		assertTrue(json.contains("\"dataField\": \"A\""), "the confirmed DataA field must be named");
 		assertTrue(json.contains("getAbilityDuration"), "buff duration must come from the ability data");
 		assertTrue(json.contains("periodicExecute"), "poison must tick on the simulation clock");
+		assertTrue(json.contains("\"type\": \"f<\""), "the Iob2 hit chance must use the existing f< shape");
+		assertTrue(json.contains("randomBoundedFloat"), "the Iob2 hit chance must use the seeded random callback");
+		assertTrue(json.contains("\"dataField\": \"B\""), "the Iob2 hit chance field must be named");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
-		assertEquals(4, file.getAbilityList().size());
+		assertEquals(5, file.getAbilityList().size());
 		assertEquals(List.of("Apoi", "Apo2", "Aven", "Aspo"), idsOf(file.getAbilityList().get(0)));
-		assertEquals(List.of("AIpb", "AIsb", "Afak"), idsOf(file.getAbilityList().get(1)));
-		assertEquals(List.of("ANia", "ANic"), idsOf(file.getAbilityList().get(2)));
-		assertEquals(List.of("Afra", "Afrb"), idsOf(file.getAbilityList().get(3)));
+		assertEquals(List.of("AIpb", "Afak"), idsOf(file.getAbilityList().get(1)));
+		assertEquals(List.of("AIsb"), idsOf(file.getAbilityList().get(2)));
+		assertEquals(List.of("ANia", "ANic"), idsOf(file.getAbilityList().get(3)));
+		assertEquals(List.of("Afra", "Afrb"), idsOf(file.getAbilityList().get(4)));
 		for (final AbilityBuilderParser parser : file.getAbilityList()) {
 			assertEquals(AbilityBuilderType.PASSIVE, parser.getType());
 			assertNotNull(parser.getOnAddAbility());
@@ -42,7 +46,7 @@ public class UnitAttackModifierConfigurationTest {
 		assertEquals(3, file.getAbilityList().get(0).getOnAddAbility().size());
 		assertNotNull(file.getAbilityList().get(0).getOnRemoveAbility());
 		assertEquals(2, file.getAbilityList().get(1).getOnAddAbility().size());
-		assertNotNull(file.getAbilityList().get(3).getOnRemoveAbility());
+		assertNotNull(file.getAbilityList().get(4).getOnRemoveAbility());
 	}
 
 	private static List<String> idsOf(final AbilityBuilderParser parser) {

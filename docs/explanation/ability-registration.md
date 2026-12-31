@@ -487,6 +487,30 @@ buff art / lightning / ubersplats / sound 四套机制与 buff 行
 与表现绑定 51 / 302 不变；不凭技能名猜列、不发明数值，
 也不声称与原版作用对象与触发时机逐帧一致。
 
+## 十六、Orb of Spells 的共享条目拆分与击中几率（2026-12-31）
+
+`openspec/changes/2026-12-31-orb-spells-chance-threshold` 承接
+`2026-12-31-cloud-fog-chance-threshold`，按更准确的「已用 `dataField`」口径
+复算剩余 301 行 / 119 个 code，在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`AIsb`（Orb of Spells）的 `Idam`（伤害奖励，DataA=6）、
+`Iob2`（击中单位的几率(%)，DataB=15）、`Iob3`（击中英雄的几率(%)，DataC=5）、
+`Iob4`（击中召唤物的几率 (%)，DataD=35）、`Iob5`（允许攻击索引，DataE=2），
+`Iob2`~`Iob4` 的 `useSpecific=AIdf,AIll,AIsb`；
+同条目的 `AIpb`（Orb of Venom，`Idic(A,伤害奖励率)`）与
+`Afak`（Orb of Annihilation，`fak1`~`fak5`）同字母不同义。
+
+`unitAttackModifiers.json` 的 `['AIpb','AIsb','Afak']` 因此拆为
+`['AIpb','Afak']` 与 `['AIsb']` 两个同文件 `PASSIVE` 条目（共 5 个条目），
+前者动作不变；`AIsb` 的 `createAttackPreDamageListener.actions` 由平铺
+`addBonusDamageDealt(A)` 改为 `if` + `f<` 比较
+`randomBoundedFloat(rawFloat 100)` 与 `getAbilityDataAsFloat B`，
+命中才 `addBonusDamageDealt(A)`。随机源为 `simulation.getSeededRandom()`，
+20 Hz 锁步确定性不变。`Iob3` / `Iob4` 需英雄 / 召唤物目标分类条件而现有条件形状
+不支持，`Iob5` 无对应既有形状，按数据纪律登记为边界。
+拆分只改条目归属，三分台账 `112 + 212 + 90 = 414`、骨架计数 90
+与表现绑定 51 / 302 不变；不凭技能名猜列、不发明数值、
+也不声称与原版逐帧一致。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)
