@@ -18,7 +18,8 @@ import org.junit.jupiter.api.Test;
 /** 职责：验证英雄与召唤物分类条件的注册契约与空单位分支。 */
 public class UnitClassificationConditionContractTest {
 
-	private static final String UNIT = "{\"type\":\"getStoredUnitByKey\",\"key\":{\"type\":\"rawString\",\"value\":\"u\"}}";
+	private static final String UNIT = "{\"type\":\"getStoredUnitByKey\","
+			+ "\"key\":{\"type\":\"rawString\",\"value\":\"u\"}}";
 
 	@Test
 	public void classificationConditionsAreRegisteredAndHandleAbsentUnit() {
