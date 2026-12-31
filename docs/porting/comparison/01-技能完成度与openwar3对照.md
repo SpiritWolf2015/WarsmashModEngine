@@ -171,6 +171,20 @@ FX 绑定 id 数变化，不把「有渲染器」当作表现完成。本项目�
 不据参考项目 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
 不声明与原版逐帧一致；三分台账 `112 / 212 / 90 = 414` 不变。
 
+`[已核]` Replenish 同族阈值批次（2026-12-31）就地记一笔：
+`openspec/changes/2026-12-31-replenish-threshold-precision` 按 1.27a
+`Units\AbilityMetaData.slk` / `Units\AbilityData.slk` 复核
+`Rpb3`（`DataC`，最小生命要求，`useSpecific=Arpb,Arpl`）与
+`Rpb4`（`DataD`，最小魔法要求，`useSpecific=Arpb,Arpm`）后，
+给 `undeadUnitActives.json` 的 `Arpl` / `Arpm` 用既有
+`if` / `f>=` / `getUnitCurrentHp` / `getUnitCurrentMana` 门控
+`heal(A)` / `addMp(B)`；`Rpb5` 与 `Rpb6` 已由既有
+`bufferManaRequired` 与 `i<` 数量门槛表达，不重复接线。
+`[取舍]` 资产数据下 `DataC` / `DataD` 为 0 即不设门槛，
+不据参考项目 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
+不声明与原版逐帧一致；三分台账 `112 / 212 / 90 = 414` 不变，
+`undeadUnitActives.json` 语义行缺口清零。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`

@@ -391,6 +391,31 @@ buff art / lightning / ubersplats / sound 四套机制与 buff 行
 三分台账 `112 + 212 + 90 = 414`、表现绑定 51 / 302 不变；
 不凭技能名猜列、不发明数值、不声称与原版逐帧一致。
 
+## 十二、Replenish 同族的最小生命 / 魔法要求（2026-12-31）
+
+`openspec/changes/2026-12-31-replenish-threshold-precision` 承接
+`2026-12-31-channel-threshold-precision`，按更准确的「已用 `dataField`」口径
+复算剩余 307 行 / 122 个 code，在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`Rpb3`（最小生命要求，DataC）的 `useSpecific` 为 `Arpb,Arpl`，
+`Rpb4`（最小魔法要求，DataD）的 `useSpecific` 为 `Arpb,Arpm`；
+`Rpb5`（施法者所控制的最多单位数量，DataE）与
+`Rpb6`（最多可影响到的单位，Cast 列）同属三者且已被既有配置表达。
+`Units\AbilityData.slk` 中 `Arpl`（Replenish (Life)）为
+`DataA1=10` / `DataC1=0` / `DataE1=5`，
+`Arpm`（Replenish (Mana)）为 `DataB1=3` / `DataD1=0` / `DataE1=5`。
+
+`undeadUnitActives.json` 中 `Arpl` / `Arpm` 各为单 id `NORMAL_NOTARGET` 条目：
+`specialFields.bufferManaRequired` 已用 `getAbilityDataAsInteger E`（`Rpb5`），
+`iterationActions` 外层 `if` 的 `i<` + `getAbilityCastTimeAsInteger` 已表达
+`Rpb6 最多可影响到的单位`。本批把内层平铺的 `heal(A)` / `addMp(B)`
+分别改为 `if` + `f>=` 判据：`getUnitCurrentHp(getEnumUnit)` 与
+`getAbilityDataAsFloat C`、`getUnitCurrentMana(getEnumUnit)` 与
+`getAbilityDataAsFloat D` 比较后命中才执行；资产数据下 `DataC` / `DataD`
+均为 0，即不设门槛。新增 `UndeadUnitActivesConfigurationTest` 解析契约单测。
+`undeadUnitActives.json` 的语义行缺口清单由此清零；三分台账
+`112 + 212 + 90 = 414`、表现绑定 51 / 302 不变；
+不凭技能名猜列、不发明数值、不声称与原版逐帧一致。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)
