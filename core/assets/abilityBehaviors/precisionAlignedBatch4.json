@@ -223,17 +223,58 @@
                 {
                   "type": "if",
                   "condition": {
-                    "type": "f<",
-                    "value1": {
-                      "type": "randomBoundedFloat",
-                      "bound": {
-                        "type": "rawFloat",
-                        "value": 100
+                    "type": "and",
+                    "condition1": {
+                      "type": "f<",
+                      "value1": {
+                        "type": "randomBoundedFloat",
+                        "bound": {
+                          "type": "rawFloat",
+                          "value": 100
+                        }
+                      },
+                      "value2": {
+                        "type": "getAbilityDataAsFloat",
+                        "dataField": "A"
                       }
                     },
-                    "value2": {
-                      "type": "getAbilityDataAsFloat",
-                      "dataField": "A"
+                    "condition2": {
+                      "type": "or",
+                      "condition1": {
+                        "type": "and",
+                        "condition1": {
+                          "type": "bool",
+                          "bool": {
+                            "type": "isTriggeringDamageRanged"
+                          }
+                        },
+                        "condition2": {
+                          "type": "bool",
+                          "bool": {
+                            "type": "getAbilityDataAsBoolean",
+                            "dataField": "D"
+                          }
+                        }
+                      },
+                      "condition2": {
+                        "type": "and",
+                        "condition1": {
+                          "type": "not",
+                          "condition": {
+                            "type": "bool",
+                            "bool": {
+                              "type": "isTriggeringDamageRanged"
+                            }
+                          }
+                        },
+                        "condition2": {
+                          "type": "bool",
+                          "bool": {
+                            "type": "getAbilityDataAsBoolean",
+                            "dataField": "E"
+                          }
+                        }
+                      }
                     }
                   },
                   "thenActions": [

@@ -293,6 +293,18 @@ FX 绑定 id 数变化，不把「有渲染器」当作表现完成。本项目�
 不声明与原版逐帧一致；热更 Java 25 语法子集与 H1/H2/H3/H4 不变，
 三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
 
+`[已核]` 硬化皮肤远程近战分类批次（2026-12-31）就地记一笔：
+`openspec/changes/2026-12-31-hardened-skin-range-classification` 按 1.27a
+`Units\AbilityMetaData.slk` / `Units\AbilityData.slk` 确认
+`Assk` 的 `Ssk4` / `Ssk5` 与 `DataD1=1` / `DataE1=1` 后，
+用既有 `isTriggeringDamageRanged` / `getAbilityDataAsBoolean` /
+`bool` / `and` / `or` / `not` 组合接上两条分类列，
+不新增 Java 类型，数值一律经数据回调读取。
+`[取舍]` 用既有远程判定表达两类伤害属本项目可表达口径，
+不据参考项目 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
+不声明与原版逐帧一致；三分台账 `112 / 212 / 90 = 414`
+与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`

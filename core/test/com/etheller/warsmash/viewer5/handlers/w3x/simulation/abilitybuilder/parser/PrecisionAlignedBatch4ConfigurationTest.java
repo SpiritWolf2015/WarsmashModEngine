@@ -33,6 +33,11 @@ public class PrecisionAlignedBatch4ConfigurationTest {
 		assertTrue(json.contains("reduceDamageTaken"), "the hit must reduce damage by an amount");
 		assertTrue(json.contains("\"dataField\": \"B\""), "the Ssk2 minimum field must be named");
 		assertTrue(json.contains("\"dataField\": \"C\""), "the Ssk3 ignored damage field must be named");
+		assertTrue(json.contains("isTriggeringDamageRanged"), "ranged state must use existing callback");
+		assertTrue(json.contains("getAbilityDataAsBoolean"), "inclusion flags must read ability data");
+		assertTrue(json.contains("\"dataField\": \"D\""), "the Ssk4 ranged field must be named");
+		assertTrue(json.contains("\"dataField\": \"E\""), "the Ssk5 melee field must be named");
+		assertTrue(json.contains("\"type\": \"or\""), "the two inclusion branches must be combined");
 		assertTrue(json.contains("removeDamageTakenModificationListener"), "listener must be removed");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);

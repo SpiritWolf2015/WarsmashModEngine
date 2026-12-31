@@ -627,6 +627,34 @@ Requirement 由本批 MODIFIED delta 同步这一口径修正。
 不凭技能名猜列、不把字段近似接线冒充完整行为，
 也不声称与原版逐帧一致。
 
+## 二十一、Hardened Skin 的远程与近战分类（2026-12-31）
+
+`openspec/changes/2026-12-31-hardened-skin-range-classification` 承接
+`2026-12-31-hardened-skin-damage-shape`，按「配置已用 `dataField`」口径
+复算剩余 292 行 / 118 个 code，在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`Assk`（Hardened Skin）的 `Ssk4`（`data=4`，包括远程伤害，`DataD1=1`）与
+`Ssk5`（`data=5`，包括近战伤害，`DataE1=1`）。
+`ABDamageTakenModificationListener.onDamage` 已把
+`ABLocalStoreKeys.DAMAGEISRANGED+castId` 放进 localStore，
+`AbilityBuilderGsonBuilder` 已注册 `isTriggeringDamageRanged` /
+`getAbilityDataAsBoolean` / `bool` / `and` / `or` / `not`，
+因此本批不新增 Java 类型。
+
+`precisionAlignedBatch4.json` 的 `Assk` 命中条件由单一 `f<` 改为
+`and`：`condition1` 保持
+`f<(randomBoundedFloat(rawFloat 100), getAbilityDataAsFloat A)`（`Ssk1`），
+`condition2` 为 `or` 组合
+`and(bool(isTriggeringDamageRanged), bool(getAbilityDataAsBoolean D))`
+与 `and(not(bool(isTriggeringDamageRanged)), bool(getAbilityDataAsBoolean E))`；
+命中动作仍为 `reduceDamageTaken(amount=DataC, minimum=DataB)`，
+`elseActions` 显式为空表。`Ssk4` / `Ssk5` 经 `dataField D` / `E`
+的布尔回调读取，不写成字面量；`isTriggeringDamageRanged` 只读 localStore，
+随机源仍为 `simulation.getSeededRandom()`，20 Hz 锁步确定性不变。
+`[取舍]` 用既有远程判定表达两类伤害属本项目可表达口径，
+不声称与原版硬化皮肤的作用时机逐帧一致。
+三分台账 `112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 51 / 302 不变；
+不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)
