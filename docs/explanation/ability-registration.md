@@ -369,6 +369,28 @@ buff art / lightning / ubersplats / sound 四套机制与 buff 行
 不改 20 Hz 固定步长、随机数来源与渲染线程状态所有权，不新增枚举值、
 不新增生产 Java 顶层类型，也不声称与原版瘟疫云的触发时机逐帧一致。
 
+## 十一、Replenish 的最小生命 / 魔法要求（2026-12-31）
+
+`openspec/changes/2026-12-31-channel-threshold-precision` 沿用已归档里程碑的
+414 口径与验收链，按更准确的「配置已用 `dataField`」口径
+（`dataField` / `percentageBooleanField` / `flatBooleanField` /
+`targetMeleeField` / `targetRangeField` 均计入已用列）复算全量剩余
+309 行 / 122 个 code。在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`Arpb`（Replenish (Life & Mana)）的 `Rej1`（生命值取得，DataA）、
+`Rej2`（魔法点取得，DataB）、`Rpb3`（最小生命要求，DataC）、
+`Rpb4`（最小魔法要求，DataD）、`Rpb5`（施法者所控制的最多单位数量，DataE），
+`Units\AbilityData.slk` 行为 `Area1=700` / `DataA1=25` / `DataB1=25` /
+`DataC1=0` / `DataD1=0` / `DataE1=5`。
+
+`channelAbilities.json` 的 `Arpb` 两个 `iterationActions` 由平铺的
+`heal(A)` / `addMp(B)` 改为 `if` + `f>=` 判据：分别以
+`getUnitCurrentHp(getEnumUnit)` 与 `getAbilityDataAsFloat C`、
+`getUnitCurrentMana(getEnumUnit)` 与 `getAbilityDataAsFloat D` 比较后命中才执行。
+资产数据下 `DataC` / `DataD` 均为 0，即不设门槛；数值一律经数据回调读取。
+`Rpb5` 无对应既有计数 / 上限形状，按数据纪律登记为剩余边界。
+三分台账 `112 + 212 + 90 = 414`、表现绑定 51 / 302 不变；
+不凭技能名猜列、不发明数值、不声称与原版逐帧一致。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

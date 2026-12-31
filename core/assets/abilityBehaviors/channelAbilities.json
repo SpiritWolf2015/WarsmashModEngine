@@ -91,24 +91,62 @@
           },
           "iterationActions": [
             {
-              "type": "heal",
-              "target": {
-                "type": "getEnumUnit"
+              "type": "if",
+              "condition": {
+                "type": "f>=",
+                "value1": {
+                  "type": "getUnitCurrentHp",
+                  "unit": {
+                    "type": "getEnumUnit"
+                  }
+                },
+                "value2": {
+                  "type": "getAbilityDataAsFloat",
+                  "dataField": "C"
+                }
               },
-              "amount": {
-                "type": "getAbilityDataAsFloat",
-                "dataField": "A"
-              }
+              "thenActions": [
+                {
+                  "type": "heal",
+                  "target": {
+                    "type": "getEnumUnit"
+                  },
+                  "amount": {
+                    "type": "getAbilityDataAsFloat",
+                    "dataField": "A"
+                  }
+                }
+              ],
+              "elseActions": []
             },
             {
-              "type": "addMp",
-              "target": {
-                "type": "getEnumUnit"
+              "type": "if",
+              "condition": {
+                "type": "f>=",
+                "value1": {
+                  "type": "getUnitCurrentMana",
+                  "unit": {
+                    "type": "getEnumUnit"
+                  }
+                },
+                "value2": {
+                  "type": "getAbilityDataAsFloat",
+                  "dataField": "D"
+                }
               },
-              "amount": {
-                "type": "getAbilityDataAsFloat",
-                "dataField": "B"
-              }
+              "thenActions": [
+                {
+                  "type": "addMp",
+                  "target": {
+                    "type": "getEnumUnit"
+                  },
+                  "amount": {
+                    "type": "getAbilityDataAsFloat",
+                    "dataField": "B"
+                  }
+                }
+              ],
+              "elseActions": []
             }
           ]
         }

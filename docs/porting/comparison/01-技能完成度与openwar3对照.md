@@ -158,6 +158,19 @@ FX 绑定 id 数变化，不把「有渲染器」当作表现完成。本项目�
 不据参考项目 handler 存在性反推 `Data` 列含义、不声明与原版逐帧一致。
 三分台账 `112 / 212 / 90 = 414` 不变。
 
+`[已核]` 阈值接线续作（2026-12-31）就地记一笔：
+`openspec/changes/2026-12-31-channel-threshold-precision` 用更准确的
+「已用 `dataField`」口径复算剩余 309 行 / 122 个 code，并按 1.27a
+`Units\AbilityMetaData.slk` / `Units\AbilityData.slk` 复核
+`Rpb3`（`DataC`，最小生命要求）与 `Rpb4`（`DataD`，最小魔法要求）后，
+更正此前「阈值判定无既有条件形状」的判定：`if` / `f>=` /
+`getUnitCurrentHp` / `getUnitCurrentMana` 均已注册。
+`Arpb` 的 `heal(A)` / `addMp(B)` 由这两个判据门控，
+`Rpb5 施法者所控制的最多单位数量` 仍按数据纪律登记为边界。
+`[取舍]` 资产数据下 `DataC` / `DataD` 为 0 即不设门槛，
+不据参考项目 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
+不声明与原版逐帧一致；三分台账 `112 / 212 / 90 = 414` 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`

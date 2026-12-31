@@ -31,6 +31,11 @@ public class ChannelAbilitiesConfigurationTest {
 		assertTrue(json.contains("getAbilityCastTime"), "cast-time channels must use the confirmed Cast field");
 		assertTrue(json.contains("getFirstEffectId"), "effect models must come from the EfctID1 asset row");
 		assertTrue(json.contains("\"artType\": \"TARGET\""), "buff target art must use the TargetArt slot");
+		assertTrue(json.contains("\"type\": \"f>=\""), "the Rpb3/Rpb4 thresholds must use the existing f>= shape");
+		assertTrue(json.contains("getUnitCurrentHp"), "the minimum life requirement must read current hp");
+		assertTrue(json.contains("getUnitCurrentMana"), "the minimum mana requirement must read current mana");
+		assertTrue(json.contains("\"dataField\": \"C\""), "the Rpb3 minimum life field must be named");
+		assertTrue(json.contains("\"dataField\": \"D\""), "the Rpb4 minimum mana field must be named");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
