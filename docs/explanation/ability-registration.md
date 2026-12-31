@@ -463,6 +463,30 @@ buff art / lightning / ubersplats / sound 四套机制与 buff 行
 三分台账 `112 + 212 + 90 = 414`、表现绑定 51 / 302 不变；
 不凭技能名猜列、不把字段近似接线冒充完整行为，也不声称与原版逐帧一致。
 
+## 十五、Cloud of Fog 的共享条目拆分与失误几率（2026-12-31）
+
+`openspec/changes/2026-12-31-cloud-fog-chance-threshold` 承接
+`2026-12-31-pulverize-chance-threshold`，按更准确的「已用 `dataField`」口径
+复算剩余 302 行 / 119 个 code，在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`ANrc`（Rain of Chaos）的 `Nrc1`（创造单位技能，DataA=ANin）/
+`Nrc2`（创建单位数量，DataB=2）与 `Aclf`（Cloud of Fog）的
+`Nsi1`（攻击防止，DataA=2）/ `Nsi2`（失误几率 (%)，DataB=0）/
+`Nsi3`（移动速度调整，DataC=0）/ `Nsi4`（攻击速度调整，DataD=0）。
+同一 `Data` 字母对两个 code 含义不同，因此先把 `channelAbilities.json` 的
+`['ANrc','Aclf']` 拆成两个同文件独立条目，`ANrc` 动作不变。
+
+`Aclf` 的 `createTimedBuff` 用既有 `onAddActions` / `onRemoveActions`：
+`createAttackPreDamageListener` 内以 `if` + `f<` 比较
+`randomBoundedFloat(rawFloat 100)` 与 `getAbilityDataAsFloat B`
+（`Nsi2 失误几率 (%)`），命中才 `preDamageListenerSetMiss`；
+经 `addAttackPreDamageListener` / `removeAttackPreDamageListener` 挂到
+`getBuffedUnit`。`generalPassives.json` 是同口径几率阈值与 `preDamageListenerSetMiss`
+先例，随机源为 `simulation.getSeededRandom()`；资产数据下 `DataB=0` 即 0% 失误。
+`Nsi1` / `Nsi3` / `Nsi4` 与 `Nrc1` / `Nrc2` 无对应既有形状，登记为边界。
+拆分只改条目归属，三分台账 `112 + 212 + 90 = 414`、骨架计数 90
+与表现绑定 51 / 302 不变；不凭技能名猜列、不发明数值，
+也不声称与原版作用对象与触发时机逐帧一致。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

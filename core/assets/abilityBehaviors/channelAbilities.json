@@ -245,7 +245,62 @@
       "ids": [
         {
           "id": "ANrc"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onBeginCasting": [
+        {
+          "type": "beginChanneling"
         },
+        {
+          "type": "storeValueLocally",
+          "key": {
+            "type": "rawString",
+            "value": "targetLoc"
+          },
+          "valueToStore": {
+            "type": "getTargetedLocation"
+          }
+        }
+      ],
+      "onEndChannel": [
+        {
+          "type": "finishChanneling"
+        }
+      ],
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        },
+        {
+          "type": "createTemporarySpellEffectOnUnit",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "id": {
+            "type": "getFirstEffectId"
+          },
+          "effectType": "CASTER"
+        }
+      ]
+    },
+    {
+      "ids": [
         {
           "id": "Aclf"
         }
@@ -279,7 +334,69 @@
           },
           "duration": {
             "type": "getAbilityDuration"
-          }
+          },
+          "onAddActions": [
+            {
+              "type": "createAttackPreDamageListener",
+              "actions": [
+                {
+                  "type": "if",
+                  "condition": {
+                    "type": "f<",
+                    "value1": {
+                      "type": "randomBoundedFloat",
+                      "bound": {
+                        "type": "rawFloat",
+                        "value": 100
+                      }
+                    },
+                    "value2": {
+                      "type": "getAbilityDataAsFloat",
+                      "dataField": "B"
+                    }
+                  },
+                  "thenActions": [
+                    {
+                      "type": "preDamageListenerSetMiss",
+                      "miss": {
+                        "type": "rawBoolean",
+                        "value": "true"
+                      }
+                    }
+                  ],
+                  "elseActions": []
+                }
+              ]
+            },
+            {
+              "type": "addAttackPreDamageListener",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "priority": {
+                "type": "rawPriority",
+                "priority": "STACKING"
+              },
+              "listener": {
+                "type": "getLastCreatedAttackPreDamageListener"
+              }
+            }
+          ],
+          "onRemoveActions": [
+            {
+              "type": "removeAttackPreDamageListener",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "priority": {
+                "type": "rawPriority",
+                "priority": "STACKING"
+              },
+              "listener": {
+                "type": "getLastCreatedAttackPreDamageListener"
+              }
+            }
+          ]
         },
         {
           "type": "addBuff",

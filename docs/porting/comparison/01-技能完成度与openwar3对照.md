@@ -211,6 +211,18 @@ FX 绑定 id 数变化，不把「有渲染器」当作表现完成。本项目�
 不声明与原版逐帧一致；三分台账 `112 / 212 / 90 = 414` 不变，
 20 Hz 锁步确定性与渲染线程状态所有权不变。
 
+`[已核]` Cloud of Fog 共享条目批次（2026-12-31）就地记一笔：
+`openspec/changes/2026-12-31-cloud-fog-chance-threshold` 按 1.27a
+`Units\AbilityMetaData.slk` / `Units\AbilityData.slk` 确认
+`ANrc` 的 `Nrc1` / `Nrc2` 与 `Aclf` 的 `Nsi1`~`Nsi4` 同字母不同义后，
+把 `channelAbilities.json` 的 `['ANrc','Aclf']` 拆成两个独立条目，
+再给 `Aclf` 用既有 `if` / `f<` / `randomBoundedFloat(100)` /
+`getAbilityDataAsFloat B` / `preDamageListenerSetMiss` 接 `Nsi2 失误几率 (%)`。
+`[取舍]` 失误挂到 buff 持有者的 pre-damage listener 属本项目可表达口径，
+不据参考项目 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
+不声明与原版逐帧一致；随机源为 `simulation.getSeededRandom()`，
+三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`
