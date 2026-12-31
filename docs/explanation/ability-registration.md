@@ -655,6 +655,33 @@ Requirement 由本批 MODIFIED delta 同步这一口径修正。
 三分台账 `112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 51 / 302 不变；
 不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
 
+## 二十二、毒与减速法球的共享条目拆分（2026-12-31）
+
+`openspec/changes/2026-12-31-poison-slow-stat-buff-wiring` 承接
+`2026-12-31-hardened-skin-range-classification`，按「配置已用 `dataField`」口径
+复算剩余 290 行 / 117 个 code，在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`unitAttackModifiers.json` 的 `['Apoi','Apo2','Aven','Aspo']` 共享条目已用
+`dataField A` 做毒伤害，但 `Poi2(B,攻击速度因素)` / `Poi3(C,移动速度因素)`
+与 `Spo2(B,移动速度因素)` / `Spo3(C,攻击速度因素)` 同字母不同义
+（`Apoi` / `Apo2` / `Aven` 的 `DataB1=0` / `DataC1=0`，
+`Aspo` 的 `DataB1=0.5` / `DataC1=0.25`）。
+该条目因此拆为 `['Apoi','Apo2','Aven']` 与 `['Aspo']` 两个同文件
+`PASSIVE` 条目（共 6 个条目），毒伤害结构与 `onRemoveAbility` 不变。
+
+两组条目的 `createTimedTickingBuff` 补 `onAddActions` / `onRemoveActions`：
+前者用 `ATKSPD` + `negativeFloat(getAbilityDataAsFloat B)` 接 `Poi2`、
+`MVSPDPCT` + `negativeFloat(getAbilityDataAsFloat C)` 接 `Poi3`；
+后者用 `MVSPDPCT` + `negativeFloat(getAbilityDataAsFloat B)` 接 `Spo2`、
+`ATKSPD` + `negativeFloat(getAbilityDataAsFloat C)` 接 `Spo3`。
+每个 stat buff 经 `addNonStackingStatBuff(getBuffedUnit, ...)` 挂载、
+`storeValueLocally` 保存，并由 `removeNonStackingStatBuff` 配
+`getStoredNonStackingStatBuffByKey` 成对移除；`speed-stat-buff-wiring`
+给出同族先例，数值一律经数据回调读取，不写成字面量。
+`Poi4` / `Spo4` 的「叠加类型」无对应既有形状，按数据纪律登记为边界。
+拆分只改条目归属，三分台账 `112 + 212 + 90 = 414`、
+骨架计数 90 与表现绑定 51 / 302 不变；不凭技能名猜列、不发明数值、
+不把字段近似接线冒充完整行为，也不声称与原版逐帧一致。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

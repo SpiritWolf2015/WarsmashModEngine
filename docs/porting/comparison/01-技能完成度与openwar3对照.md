@@ -305,6 +305,21 @@ FX 绑定 id 数变化，不把「有渲染器」当作表现完成。本项目�
 不声明与原版逐帧一致；三分台账 `112 / 212 / 90 = 414`
 与骨架计数 90 不变。
 
+`[已核]` 毒与减速法球共享条目批次（2026-12-31）就地记一笔：
+`openspec/changes/2026-12-31-poison-slow-stat-buff-wiring` 按 1.27a
+`Units\AbilityMetaData.slk` / `Units\AbilityData.slk` 确认
+`Poi2` / `Poi3` 与 `Spo2` / `Spo3` 同字母不同义后，把
+`unitAttackModifiers.json` 的 `['Apoi','Apo2','Aven','Aspo']` 拆为
+`['Apoi','Apo2','Aven']` 与 `['Aspo']`，再用既有
+`createNonStackingStatBuff` / `addNonStackingStatBuff` /
+`removeNonStackingStatBuff` / `negativeFloat` / `getAbilityDataAsFloat`
+接上四条因素列，stat buff 随 buff 生命周期成对挂载与移除。
+`[取舍]` `negativeFloat` 把因素取负后作为 `ATKSPD` / `MVSPDPCT` 的
+值属本项目可表达口径，`Poi4` / `Spo4` 叠加类型登记为边界；
+不据参考项目 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
+不声明与原版逐帧一致；三分台账 `112 / 212 / 90 = 414`
+与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`

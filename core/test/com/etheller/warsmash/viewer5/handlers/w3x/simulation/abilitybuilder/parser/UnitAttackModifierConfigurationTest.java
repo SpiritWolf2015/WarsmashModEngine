@@ -34,15 +34,20 @@ public class UnitAttackModifierConfigurationTest {
 		assertTrue(json.contains("getStoredFloatByKey"), "the three chances must share one seeded roll");
 		assertTrue(json.contains("\"dataField\": \"C\""), "the Iob3 hero chance field must be named");
 		assertTrue(json.contains("\"dataField\": \"D\""), "the Iob4 summoned chance field must be named");
+		assertTrue(json.contains("createNonStackingStatBuff"), "slow factors must use existing stat buffs");
+		assertTrue(json.contains("removeNonStackingStatBuff"), "stat buffs must be removed in pairs");
+		assertTrue(json.contains("getStoredNonStackingStatBuffByKey"), "removal must read stored buffs");
+		assertTrue(json.contains("negativeFloat"), "slow factors must be negative float callbacks");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
-		assertEquals(5, file.getAbilityList().size());
-		assertEquals(List.of("Apoi", "Apo2", "Aven", "Aspo"), idsOf(file.getAbilityList().get(0)));
-		assertEquals(List.of("AIpb", "Afak"), idsOf(file.getAbilityList().get(1)));
-		assertEquals(List.of("AIsb"), idsOf(file.getAbilityList().get(2)));
-		assertEquals(List.of("ANia", "ANic"), idsOf(file.getAbilityList().get(3)));
-		assertEquals(List.of("Afra", "Afrb"), idsOf(file.getAbilityList().get(4)));
+		assertEquals(6, file.getAbilityList().size());
+		assertEquals(List.of("Apoi", "Apo2", "Aven"), idsOf(file.getAbilityList().get(0)));
+		assertEquals(List.of("Aspo"), idsOf(file.getAbilityList().get(1)));
+		assertEquals(List.of("AIpb", "Afak"), idsOf(file.getAbilityList().get(2)));
+		assertEquals(List.of("AIsb"), idsOf(file.getAbilityList().get(3)));
+		assertEquals(List.of("ANia", "ANic"), idsOf(file.getAbilityList().get(4)));
+		assertEquals(List.of("Afra", "Afrb"), idsOf(file.getAbilityList().get(5)));
 		for (final AbilityBuilderParser parser : file.getAbilityList()) {
 			assertEquals(AbilityBuilderType.PASSIVE, parser.getType());
 			assertNotNull(parser.getOnAddAbility());
@@ -50,8 +55,9 @@ public class UnitAttackModifierConfigurationTest {
 		}
 		assertEquals(3, file.getAbilityList().get(0).getOnAddAbility().size());
 		assertNotNull(file.getAbilityList().get(0).getOnRemoveAbility());
-		assertEquals(2, file.getAbilityList().get(1).getOnAddAbility().size());
-		assertNotNull(file.getAbilityList().get(4).getOnRemoveAbility());
+		assertEquals(3, file.getAbilityList().get(1).getOnAddAbility().size());
+		assertNotNull(file.getAbilityList().get(1).getOnRemoveAbility());
+		assertNotNull(file.getAbilityList().get(5).getOnRemoveAbility());
 	}
 
 	private static List<String> idsOf(final AbilityBuilderParser parser) {
