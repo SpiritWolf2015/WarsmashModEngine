@@ -252,6 +252,20 @@ FX 绑定 id 数变化，不把「有渲染器」当作表现完成。本项目�
 不搬运 TS 源码、不声明与原版逐帧一致；随机源为 `simulation.getSeededRandom()`，
 三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
 
+`[已核]` 速度属性共享引导条目批次（2026-12-31）就地记一笔：
+`openspec/changes/2026-12-31-speed-stat-buff-wiring` 按 1.27a
+`Units\AbilityMetaData.slk` / `Units\AbilityData.slk` 确认
+`Apsh` 的 `Hbn1` / `Hbn2` 与 `Auhf` 的 `Uhf1` / `Uhf2` 语义行后，
+把 `channelAbilities.json` 的 `['ANsu','Aams','Apsh','Auhf']` 拆为
+`['ANsu','Aams']` 与 `['Apsh']` / `['Auhf']`，再用既有
+`createNonStackingStatBuff` / `addNonStackingStatBuff` /
+`removeNonStackingStatBuff` / `negativeFloat` / `getAbilityDataAsFloat`
+接上三条速度字段，stat buff 随 buff 生命周期成对挂载与移除。
+`[取舍]` `MVSPDPCT` / `ATKSPD` 是既有枚举名，减少量取负极属本项目
+可表达口径；`Uhf2 每秒伤害` 需周期伤害与作用域判定，登记为边界；
+不据参考项目 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
+不声明与原版逐帧一致；三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`

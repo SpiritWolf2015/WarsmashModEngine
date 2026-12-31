@@ -539,6 +539,33 @@ buff art / lightning / ubersplats / sound 四套机制与 buff 行
 不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为，
 也不声称与原版逐帧一致。
 
+## 十八、共享引导条目拆分与速度属性接线（2026-12-31）
+
+`openspec/changes/2026-12-31-speed-stat-buff-wiring` 承接
+`2026-12-31-damage-reduction-chance-threshold`，按更准确的「已用 `dataField`」口径
+复算剩余 299 行 / 119 个 code，在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`channelAbilities.json` 的 `Apsh` 有 `Hbn1`（`data=1`，移动速度减少 (%)）/
+`Hbn2`（`data=2`，攻击速度减少 (%)），`Auhf` 有
+`Uhf1`（`data=1`，攻击速度奖励 (%)）/ `Uhf2`（`data=2`，每秒伤害）。
+`['ANsu','Aams','Apsh','Auhf']` 因此拆为 `['ANsu','Aams']`、
+`['Apsh']` 与 `['Auhf']` 三个同文件 `NORMAL_NOTARGET` 条目（共 8 个条目），
+前者动作不变。
+
+后两者的 `createTimedBuff` 补 `onAddActions` / `onRemoveActions`：
+`Apsh` 用 `MVSPDPCT` + `negativeFloat(getAbilityDataAsFloat A)` 接 `Hbn1`、
+`ATKSPD` + `negativeFloat(getAbilityDataAsFloat B)` 接 `Hbn2`；
+`Auhf` 用 `ATKSPD` + `getAbilityDataAsFloat A` 接 `Uhf1`。
+每个 `createNonStackingStatBuff` 经 `addNonStackingStatBuff` 挂到
+`getBuffedUnit`，用 `storeValueLocally` 保存，并由
+`removeNonStackingStatBuff` 配 `getStoredNonStackingStatBuffByKey` 成对移除。
+`generalPassives.json` 给出同族先例，`buffType` 字符串是既有
+`NonStackingStatBuffType` 枚举名，不新增枚举值、不改生产 Java；
+20 Hz 锁步确定性与渲染线程状态所有权不变。`Uhf2 每秒伤害` 需周期伤害与
+作用域判定，与 `Aams` / `ANsu` 的既有缺口按数据纪律登记为边界。
+拆分只改条目归属，三分台账 `112 + 212 + 90 = 414`、
+骨架计数 90 与表现绑定 51 / 302 不变；不凭技能名猜列、不发明数值、
+不把字段近似接线冒充完整行为，也不声称与原版逐帧一致。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

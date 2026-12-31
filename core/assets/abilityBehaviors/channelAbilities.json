@@ -426,10 +426,188 @@
         },
         {
           "id": "Aams"
+        }
+      ],
+      "type": "NORMAL_NOTARGET",
+      "onBeginCasting": [
+        {
+          "type": "beginChanneling"
+        }
+      ],
+      "onEndChannel": [
+        {
+          "type": "finishChanneling"
+        }
+      ],
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          }
         },
         {
+          "type": "addBuff",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
           "id": "Apsh"
+        }
+      ],
+      "type": "NORMAL_NOTARGET",
+      "onBeginCasting": [
+        {
+          "type": "beginChanneling"
+        }
+      ],
+      "onEndChannel": [
+        {
+          "type": "finishChanneling"
+        }
+      ],
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          },
+          "onAddActions": [
+            {
+              "type": "createNonStackingStatBuff",
+              "buffType": {
+                "type": "getNonStackingStatBuffTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "MVSPDPCT"
+                }
+              },
+              "stackingKey": {
+                "type": "getAllowStackingKey"
+              },
+              "value": {
+                "type": "negativeFloat",
+                "value": {
+                  "type": "getAbilityDataAsFloat",
+                  "dataField": "A"
+                }
+              }
+            },
+            {
+              "type": "addNonStackingStatBuff",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedNonStackingStatBuff"
+              }
+            },
+            {
+              "type": "storeValueLocally",
+              "key": {
+                "type": "rawString",
+                "value": "mspd"
+              },
+              "valueToStore": {
+                "type": "getLastCreatedNonStackingStatBuff"
+              }
+            },
+            {
+              "type": "createNonStackingStatBuff",
+              "buffType": {
+                "type": "getNonStackingStatBuffTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "ATKSPD"
+                }
+              },
+              "stackingKey": {
+                "type": "getAllowStackingKey"
+              },
+              "value": {
+                "type": "negativeFloat",
+                "value": {
+                  "type": "getAbilityDataAsFloat",
+                  "dataField": "B"
+                }
+              }
+            },
+            {
+              "type": "addNonStackingStatBuff",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedNonStackingStatBuff"
+              }
+            },
+            {
+              "type": "storeValueLocally",
+              "key": {
+                "type": "rawString",
+                "value": "aspd"
+              },
+              "valueToStore": {
+                "type": "getLastCreatedNonStackingStatBuff"
+              }
+            }
+          ],
+          "onRemoveActions": [
+            {
+              "type": "removeNonStackingStatBuff",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "buff": {
+                "type": "getStoredNonStackingStatBuffByKey",
+                "key": {
+                  "type": "rawString",
+                  "value": "mspd"
+                }
+              }
+            },
+            {
+              "type": "removeNonStackingStatBuff",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "buff": {
+                "type": "getStoredNonStackingStatBuffByKey",
+                "key": {
+                  "type": "rawString",
+                  "value": "aspd"
+                }
+              }
+            }
+          ]
         },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
         {
           "id": "Auhf"
         }
@@ -453,7 +631,60 @@
           },
           "duration": {
             "type": "getAbilityDuration"
-          }
+          },
+          "onAddActions": [
+            {
+              "type": "createNonStackingStatBuff",
+              "buffType": {
+                "type": "getNonStackingStatBuffTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "ATKSPD"
+                }
+              },
+              "stackingKey": {
+                "type": "getAllowStackingKey"
+              },
+              "value": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              }
+            },
+            {
+              "type": "addNonStackingStatBuff",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedNonStackingStatBuff"
+              }
+            },
+            {
+              "type": "storeValueLocally",
+              "key": {
+                "type": "rawString",
+                "value": "aspd"
+              },
+              "valueToStore": {
+                "type": "getLastCreatedNonStackingStatBuff"
+              }
+            }
+          ],
+          "onRemoveActions": [
+            {
+              "type": "removeNonStackingStatBuff",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "buff": {
+                "type": "getStoredNonStackingStatBuffByKey",
+                "key": {
+                  "type": "rawString",
+                  "value": "aspd"
+                }
+              }
+            }
+          ]
         },
         {
           "type": "addBuff",
