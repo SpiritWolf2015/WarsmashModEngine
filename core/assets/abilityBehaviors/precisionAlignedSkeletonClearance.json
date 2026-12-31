@@ -91,44 +91,106 @@
       "type": "NORMAL_NOTARGET",
       "onEndCasting": [
         {
-          "type": "iterateUnitsInRangeOfLocationMatchingCondition",
-          "location": {
-            "type": "getUnitLocation",
-            "unit": {
-              "type": "getCastingUnit"
-            }
+          "type": "createTimedTickingBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
           },
-          "range": {
-            "type": "getAbilityArea"
+          "duration": {
+            "type": "getAbilityDuration"
           },
-          "condition": {
-            "type": "isUnitValidTarget",
-            "target": {
-              "type": "getMatchingUnit"
-            }
-          },
-          "iterationActions": [
+          "onTickActions": [
             {
-              "type": "damageTarget",
-              "source": {
-                "type": "getCastingUnit"
+              "type": "periodicExecute",
+              "delaySeconds": {
+                "type": "rawFloat",
+                "value": "1"
               },
-              "target": {
-                "type": "getEnumUnit"
+              "unique": {
+                "type": "rawString",
+                "value": "cloakOfFlames"
               },
-              "damageType": {
-                "type": "getDamageTypeFromString",
-                "id": {
-                  "type": "rawString",
-                  "value": "MAGIC"
+              "periodicActions": [
+                {
+                  "type": "if",
+                  "condition": {
+                    "type": "f>=",
+                    "value1": {
+                      "type": "getUnitCurrentMana",
+                      "unit": {
+                        "type": "getBuffCastingUnit"
+                      }
+                    },
+                    "value2": {
+                      "type": "getAbilityDataAsFloat",
+                      "dataField": "C"
+                    }
+                  },
+                  "thenActions": [
+                    {
+                      "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+                      "location": {
+                        "type": "getUnitLocation",
+                        "unit": {
+                          "type": "getBuffCastingUnit"
+                        }
+                      },
+                      "range": {
+                        "type": "getAbilityArea"
+                      },
+                      "condition": {
+                        "type": "isUnitValidTarget",
+                        "target": {
+                          "type": "getMatchingUnit"
+                        }
+                      },
+                      "iterationActions": [
+                        {
+                          "type": "damageTarget",
+                          "source": {
+                            "type": "getBuffCastingUnit"
+                          },
+                          "target": {
+                            "type": "getEnumUnit"
+                          },
+                          "damageType": {
+                            "type": "getDamageTypeFromString",
+                            "id": {
+                              "type": "rawString",
+                              "value": "MAGIC"
+                            }
+                          },
+                          "damage": {
+                            "type": "getAbilityDataAsFloat",
+                            "dataField": "A"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "subtractMp",
+                      "target": {
+                        "type": "getBuffCastingUnit"
+                      },
+                      "amount": {
+                        "type": "getAbilityDataAsFloat",
+                        "dataField": "B"
+                      }
+                    }
+                  ],
+                  "elseActions": []
                 }
-              },
-              "damage": {
-                "type": "getAbilityDataAsFloat",
-                "dataField": "A"
-              }
+              ]
             }
           ]
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getCastingUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
         }
       ]
     },

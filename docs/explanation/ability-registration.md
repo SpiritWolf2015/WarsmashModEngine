@@ -416,6 +416,29 @@ buff art / lightning / ubersplats / sound 四套机制与 buff 行
 `112 + 212 + 90 = 414`、表现绑定 51 / 302 不变；
 不凭技能名猜列、不发明数值、不声称与原版逐帧一致。
 
+## 十三、Cloak of Flames 的魔法阈值与周期消耗（2026-12-31）
+
+`openspec/changes/2026-12-31-cloak-flames-threshold-precision` 承接
+`2026-12-31-replenish-threshold-precision`，按更准确的「已用 `dataField`」口径
+复算剩余 305 行 / 120 个 code，在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`AIcf`（ItemCloakOfFlames）的 `Icfd`（`data=1`，每个持续时间的伤害）、
+`Icfm`（`data=2`，每秒消耗魔法）、`Icfx`（`data=3`，额外魔法要求）；
+`Units\AbilityData.slk` 行为 `Area1=160` / `DataA1=10` / `DataB1=0` / `DataC1=0`。
+
+`precisionAlignedSkeletonClearance.json` 中 `AIcf` 是 P1 从骨架文件迁出的单 id 条目，
+此前 `onEndCasting` 只有一次性范围 `damageTarget(A)`，与 `Icfd` / `Icfm` 的
+周期语义不符。本批用既有 `createTimedTickingBuff` + `periodicExecute`
+在仿真时钟上周期执行，并以 `if` + `f>=` 比较
+`getUnitCurrentMana(getBuffCastingUnit)` 与 `getAbilityDataAsFloat C`
+（`Icfx 额外魔法要求`），命中才执行范围 `damageTarget(getAbilityDataAsFloat A)`
+与 `subtractMp(getBuffCastingUnit, getAbilityDataAsFloat B)`（`Icfm 每秒消耗魔法`），
+末尾 `addBuff(getCastingUnit, getLastCreatedBuff)`。
+资产数据下 `DataB=0` / `DataC=0` 即不设门槛也不扣魔；数值一律经数据回调读取。
+`precisionAlignedSkeletonClearance.json` 的语义行缺口清单由此清零，
+骨架计数与 P1 已迁出的 7 个 id 集合不变；三分台账
+`112 + 212 + 90 = 414`、表现绑定 51 / 302 不变；
+不凭技能名猜列、不发明数值、不声称与原版逐帧一致。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

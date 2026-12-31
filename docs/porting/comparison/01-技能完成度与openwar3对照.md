@@ -185,6 +185,18 @@ FX 绑定 id 数变化，不把「有渲染器」当作表现完成。本项目�
 不声明与原版逐帧一致；三分台账 `112 / 212 / 90 = 414` 不变，
 `undeadUnitActives.json` 语义行缺口清零。
 
+`[已核]` Cloak of Flames 阈值批次（2026-12-31）就地记一笔：
+`openspec/changes/2026-12-31-cloak-flames-threshold-precision` 按 1.27a
+`Units\AbilityMetaData.slk` / `Units\AbilityData.slk` 复核
+`Icfm`（`DataB`，每秒消耗魔法）与 `Icfx`（`DataC`，额外魔法要求）后，
+给 `precisionAlignedSkeletonClearance.json` 的 `AIcf` 用既有
+`createTimedTickingBuff` / `periodicExecute` / `if` / `f>=` /
+`getUnitCurrentMana` / `subtractMp` 接周期伤害与魔法阈值。
+`[取舍]` 资产数据下 `DataB` / `DataC` 为 0 即不设门槛也不扣魔，
+不据参考项目 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
+不声明与原版逐帧一致；不改 P1 骨架计数口径与已迁出的 7 个 id 集合，
+三分台账 `112 / 212 / 90 = 414` 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`

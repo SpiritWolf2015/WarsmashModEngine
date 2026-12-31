@@ -35,6 +35,12 @@ public class PrecisionAlignedSkeletonClearanceConfigurationTest {
 		assertTrue(json.contains("getAbilityArea"), "area must come from the ability data");
 		assertTrue(json.contains("getAbilityDataAsFloat"), "damage must come from a data field");
 		assertTrue(json.contains("getAbilityDuration"), "duration must come from the ability duration");
+		assertTrue(json.contains("createTimedTickingBuff"), "cloak of flames must tick on the simulation clock");
+		assertTrue(json.contains("\"type\": \"f>=\""), "the Icfx mana requirement must use the existing f>= shape");
+		assertTrue(json.contains("getUnitCurrentMana"), "the extra mana requirement must read current mana");
+		assertTrue(json.contains("subtractMp"), "the Icfm mana per second must be applied");
+		assertTrue(json.contains("\"dataField\": \"B\""), "the Icfm mana per second field must be named");
+		assertTrue(json.contains("\"dataField\": \"C\""), "the Icfx extra mana field must be named");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
