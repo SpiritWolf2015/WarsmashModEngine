@@ -29,6 +29,11 @@ public class UnitAttackModifierConfigurationTest {
 		assertTrue(json.contains("\"type\": \"f<\""), "the Iob2 hit chance must use the existing f< shape");
 		assertTrue(json.contains("randomBoundedFloat"), "the Iob2 hit chance must use the seeded random callback");
 		assertTrue(json.contains("\"dataField\": \"B\""), "the Iob2 hit chance field must be named");
+		assertTrue(json.contains("isUnitHero"), "the Iob3 hero chance must use the new classification shape");
+		assertTrue(json.contains("isUnitSummoned"), "the Iob4 summoned chance must use the new shape");
+		assertTrue(json.contains("getStoredFloatByKey"), "the three chances must share one seeded roll");
+		assertTrue(json.contains("\"dataField\": \"C\""), "the Iob3 hero chance field must be named");
+		assertTrue(json.contains("\"dataField\": \"D\""), "the Iob4 summoned chance field must be named");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());

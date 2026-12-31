@@ -566,6 +566,36 @@ buff art / lightning / ubersplats / sound 四套机制与 buff 行
 骨架计数 90 与表现绑定 51 / 302 不变；不凭技能名猜列、不发明数值、
 不把字段近似接线冒充完整行为，也不声称与原版逐帧一致。
 
+## 十九、英雄与召唤物目标分类条件（2026-12-31）
+
+`openspec/changes/2026-12-31-unit-classification-condition-shape` 承接
+`2026-12-31-speed-stat-buff-wiring`，按「配置已用 `dataField`」口径
+复算剩余 296 行 / 118 个 code，在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`AIsb`（Orb of Spells）的 `Iob3`（`data=3`，击中英雄的几率 (%)）与
+`Iob4`（`data=4`，击中召唤物的几率 (%)）此前被多批登记为边界。
+`registerConditions` 原有 `isUnitBuilding` / `isUnitEnemy` 等分类条件，
+但没有英雄与召唤物判定；`CUnit.isHero()` 与
+`CUnit.getClassifications()` 已存在，`CUnitClassification.SUMMONED` 由
+既有召唤类能力写入。本批因此只新增 `ABConditionIsUnitHero` /
+`ABConditionIsUnitSummoned` 两个顶层类型（各一个 `ABUnitCallback unit` 字段、
+`evaluate` 只读单位属性），并在 `AbilityBuilderGsonBuilder` 注册
+`isUnitHero` / `isUnitSummoned`；不新增顶层类型以外的成员、
+不新增 lambda / 方法引用 / switch，H1/H2/H3/H4 与 2000/200 有效行红线不变。
+触及的既有 Java 文件按增量 ratchet「改动到哪个文件就收敛哪个文件」做
+结构等价排版整改（通配符 import 展开、缩进与行尾收敛），不改语义。
+
+`unitAttackModifiers.json` 的 `AIsb` 改为先
+`storeValueLocally(rawString orbRoll, randomBoundedFloat(rawFloat 100))`
+只取一次播种随机数，再以三个 `if` + `and` / `not` / `f<` 组合
+按目标分类比较 `getStoredFloatByKey(orbRoll)` 与
+`getAbilityDataAsFloat B` / `C` / `D`，命中才
+`addBonusDamageDealt(getAbilityDataAsFloat A)`；三条分类互斥且共用一次随机数，
+随机源仍为 `simulation.getSeededRandom()`，20 Hz 锁步确定性不变。
+`Iob5 允许攻击索引` 与其余无既有形状的字段按数据纪律登记为边界。
+三分台账 `112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 51 / 302 不变；
+不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为，
+也不声称与原版逐帧一致。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

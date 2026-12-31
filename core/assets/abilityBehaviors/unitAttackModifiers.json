@@ -164,19 +164,129 @@
           "type": "createAttackPreDamageListener",
           "actions": [
             {
+              "type": "storeValueLocally",
+              "key": {
+                "type": "rawString",
+                "value": "orbRoll"
+              },
+              "valueToStore": {
+                "type": "randomBoundedFloat",
+                "bound": {
+                  "type": "rawFloat",
+                  "value": 100
+                }
+              }
+            },
+            {
               "type": "if",
               "condition": {
-                "type": "f<",
-                "value1": {
-                  "type": "randomBoundedFloat",
-                  "bound": {
-                    "type": "rawFloat",
-                    "value": 100
+                "type": "and",
+                "condition1": {
+                  "type": "and",
+                  "condition1": {
+                    "type": "not",
+                    "condition": {
+                      "type": "isUnitHero",
+                      "unit": {
+                        "type": "getAttackedUnit"
+                      }
+                    }
+                  },
+                  "condition2": {
+                    "type": "not",
+                    "condition": {
+                      "type": "isUnitSummoned",
+                      "unit": {
+                        "type": "getAttackedUnit"
+                      }
+                    }
                   }
                 },
-                "value2": {
-                  "type": "getAbilityDataAsFloat",
-                  "dataField": "B"
+                "condition2": {
+                  "type": "f<",
+                  "value1": {
+                    "type": "getStoredFloatByKey",
+                    "key": {
+                      "type": "rawString",
+                      "value": "orbRoll"
+                    }
+                  },
+                  "value2": {
+                    "type": "getAbilityDataAsFloat",
+                    "dataField": "B"
+                  }
+                }
+              },
+              "thenActions": [
+                {
+                  "type": "addBonusDamageDealt",
+                  "value": {
+                    "type": "getAbilityDataAsFloat",
+                    "dataField": "A"
+                  }
+                }
+              ],
+              "elseActions": []
+            },
+            {
+              "type": "if",
+              "condition": {
+                "type": "and",
+                "condition1": {
+                  "type": "isUnitHero",
+                  "unit": {
+                    "type": "getAttackedUnit"
+                  }
+                },
+                "condition2": {
+                  "type": "f<",
+                  "value1": {
+                    "type": "getStoredFloatByKey",
+                    "key": {
+                      "type": "rawString",
+                      "value": "orbRoll"
+                    }
+                  },
+                  "value2": {
+                    "type": "getAbilityDataAsFloat",
+                    "dataField": "C"
+                  }
+                }
+              },
+              "thenActions": [
+                {
+                  "type": "addBonusDamageDealt",
+                  "value": {
+                    "type": "getAbilityDataAsFloat",
+                    "dataField": "A"
+                  }
+                }
+              ],
+              "elseActions": []
+            },
+            {
+              "type": "if",
+              "condition": {
+                "type": "and",
+                "condition1": {
+                  "type": "isUnitSummoned",
+                  "unit": {
+                    "type": "getAttackedUnit"
+                  }
+                },
+                "condition2": {
+                  "type": "f<",
+                  "value1": {
+                    "type": "getStoredFloatByKey",
+                    "key": {
+                      "type": "rawString",
+                      "value": "orbRoll"
+                    }
+                  },
+                  "value2": {
+                    "type": "getAbilityDataAsFloat",
+                    "dataField": "D"
+                  }
                 }
               },
               "thenActions": [
