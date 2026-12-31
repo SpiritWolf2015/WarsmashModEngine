@@ -197,6 +197,20 @@ FX 绑定 id 数变化，不把「有渲染器」当作表现完成。本项目�
 不声明与原版逐帧一致；不改 P1 骨架计数口径与已迁出的 7 个 id 集合，
 三分台账 `112 / 212 / 90 = 414` 不变。
 
+`[已核]` Pulverize 几率阈值批次（2026-12-31）就地记一笔：
+`openspec/changes/2026-12-31-pulverize-chance-threshold` 按 1.27a
+`Units\AbilityMetaData.slk` / `Units\AbilityData.slk` 复核
+`War1`（`DataA`，践踏几率 (%)，取值 25）后，给
+`dataDrivenPassives.json` 的 `Awar` 用既有 `if` / `f<` /
+`randomBoundedFloat(100)` / `getAbilityDataAsFloat A` 门控
+`addBonusDamageDealt(B)`；`generalPassives.json` 的
+`AHbh` / `AOcr` / `ANdb` 组是同口径先例，随机源为
+`simulation.getSeededRandom()`。
+`[取舍]` `War3` / `War4` 缺「部分伤害值」列，按数据纪律登记边界，
+不据参考项目 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
+不声明与原版逐帧一致；三分台账 `112 / 212 / 90 = 414` 不变，
+20 Hz 锁步确定性与渲染线程状态所有权不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`

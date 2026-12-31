@@ -439,6 +439,30 @@ buff art / lightning / ubersplats / sound 四套机制与 buff 行
 `112 + 212 + 90 = 414`、表现绑定 51 / 302 不变；
 不凭技能名猜列、不发明数值、不声称与原版逐帧一致。
 
+## 十四、Pulverize 的播种随机几率阈值（2026-12-31）
+
+`openspec/changes/2026-12-31-pulverize-chance-threshold` 承接
+`2026-12-31-cloak-flames-threshold-precision`，按更准确的「已用 `dataField`」口径
+复算剩余 303 行 / 119 个 code，在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`Awar`（Pulverize）的 `War1`（`data=1`，践踏几率 (%)）、
+`War2`（`data=2`，施加伤害）、`War3`（`data=3`，全体伤害范围）、
+`War4`（`data=4`，部分伤害范围）；
+`Units\AbilityData.slk` 行为 `DataA1=25` / `DataB1=60` /
+`DataC1=250` / `DataD1=350`。
+
+`dataDrivenPassives.json` 中 `Awar` 是单 id `PASSIVE` 条目，
+`createAttackPreDamageListener.actions` 原本无条件
+`addBonusDamageDealt(B)`。`generalPassives.json` 的 `AHbh` / `AOcr` / `ANdb`
+组已给出 `if` + `f<` + `randomBoundedFloat(rawFloat 100)` +
+`getAbilityDataAsFloat A` 的几率阈值先例，且
+`ABCallbackRandomBoundedFloat` 经 `simulation.getSeededRandom()` 取数。
+本批据此把 `addBonusDamageDealt(B)` 门控为
+`randomBoundedFloat(100) < getAbilityDataAsFloat A`，
+保持 20 Hz 锁步确定性，不引入未播种 RNG / 墙钟时间 / 线程调度。
+`War3` / `War4` 缺「部分伤害值」列，按数据纪律登记为剩余边界，不发明数值。
+三分台账 `112 + 212 + 90 = 414`、表现绑定 51 / 302 不变；
+不凭技能名猜列、不把字段近似接线冒充完整行为，也不声称与原版逐帧一致。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

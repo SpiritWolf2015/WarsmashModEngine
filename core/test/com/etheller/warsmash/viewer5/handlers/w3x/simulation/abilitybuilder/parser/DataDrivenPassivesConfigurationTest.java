@@ -28,6 +28,9 @@ public class DataDrivenPassivesConfigurationTest {
 		assertTrue(json.contains("PASSIVE_STATS"), "the regen group must use the stat template");
 		assertTrue(json.contains("periodicExecute"), "the dot group must tick on the simulation clock");
 		assertTrue(json.contains("subtractMp"), "the Prg6 mana loss must use the existing subtractMp action");
+		assertTrue(json.contains("\"type\": \"f<\""), "the War1 chance must use the existing f< shape");
+		assertTrue(json.contains("randomBoundedFloat"), "the War1 chance must use the seeded random callback");
+		assertTrue(json.contains("\"dataField\": \"A\""), "the War1 chance field must be named");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());

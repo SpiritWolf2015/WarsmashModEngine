@@ -137,11 +137,31 @@
           "type": "createAttackPreDamageListener",
           "actions": [
             {
-              "type": "addBonusDamageDealt",
-              "value": {
-                "type": "getAbilityDataAsFloat",
-                "dataField": "B"
-              }
+              "type": "if",
+              "condition": {
+                "type": "f<",
+                "value1": {
+                  "type": "randomBoundedFloat",
+                  "bound": {
+                    "type": "rawFloat",
+                    "value": 100
+                  }
+                },
+                "value2": {
+                  "type": "getAbilityDataAsFloat",
+                  "dataField": "A"
+                }
+              },
+              "thenActions": [
+                {
+                  "type": "addBonusDamageDealt",
+                  "value": {
+                    "type": "getAbilityDataAsFloat",
+                    "dataField": "B"
+                  }
+                }
+              ],
+              "elseActions": []
             }
           ]
         },
