@@ -236,6 +236,22 @@ FX 绑定 id 数变化，不把「有渲染器」当作表现完成。本项目�
 不声明与原版逐帧一致；随机源为 `simulation.getSeededRandom()`，
 三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
 
+`[已核]` 减伤几率共享骨架条目批次（2026-12-31）就地记一笔：
+`openspec/changes/2026-12-31-damage-reduction-chance-threshold` 按 1.27a
+`Units\AbilityMetaData.slk` / `Units\AbilityData.slk` 确认
+`Assk` 的 `Ssk1`~`Ssk5` 语义行后，把
+`precisionAlignedBatch4.json` 的 9 id 共享条目拆为
+`['Assk']` 与其余 8 个 id，再用既有 `if` / `f<` /
+`randomBoundedFloat(100)` / `getAbilityDataAsFloat A` /
+`createDamageTakenModificationListener` / `setDamageTakenMultiplier`
+接上 `Ssk1 减少伤害几率 (%)`，监听器随 buff 的
+`onAddActions` / `onRemoveActions` 挂载与移除。
+`[取舍]` 命中后以形状常量倍率 0 表示忽略伤害属本项目可表达口径，
+`Ssk2` / `Ssk3` 缺伤害数量形状、`Ssk4` / `Ssk5` 需远程 / 近战
+目标分类条件，登记为边界；不据参考项目 handler 存在性反推 `Data` 列含义、
+不搬运 TS 源码、不声明与原版逐帧一致；随机源为 `simulation.getSeededRandom()`，
+三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`

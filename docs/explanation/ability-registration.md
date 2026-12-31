@@ -511,6 +511,34 @@ buff art / lightning / ubersplats / sound 四套机制与 buff 行
 与表现绑定 51 / 302 不变；不凭技能名猜列、不发明数值、
 也不声称与原版逐帧一致。
 
+## 十七、减伤几率的共享骨架条目拆分（2026-12-31）
+
+`openspec/changes/2026-12-31-damage-reduction-chance-threshold` 承接
+`2026-12-31-orb-spells-chance-threshold`，按更准确的「已用 `dataField`」口径
+复算剩余 300 行 / 119 个 code，在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`precisionAlignedBatch4.json` 的 `Assk` 有
+`Ssk1`（`data=1`，减少伤害几率 (%)）、`Ssk2`（`data=2`，最小伤害）、
+`Ssk3`（`data=3`，忽略伤害）、`Ssk4`（`data=4`，包括远程伤害）、
+`Ssk5`（`data=5`，包括近战伤害）五条确认语义行。
+该 9 id 共享骨架条目因此拆为 `['Assk']` 与其余 8 个 id 两个同文件
+`NORMAL_UNITTARGET` 条目（共 3 个条目），后者动作不变。
+
+`['Assk']` 沿用 `createTimedBuff(getFirstBuffId, getAbilityDuration)` +
+`addBuff`，并给 `createTimedBuff` 补 `onAddActions` / `onRemoveActions`：
+`createDamageTakenModificationListener` 的 `actions` 以 `if` + `f<` 比较
+`randomBoundedFloat(rawFloat 100)` 与 `getAbilityDataAsFloat A`，
+命中才 `setDamageTakenMultiplier(rawFloat 0)`（形状常量，表示忽略本次伤害）；
+监听器经 `addDamageTakenModificationListener` / `removeDamageTakenModificationListener`
+挂到 `getBuffedUnit` 并随 buff 生命周期移除。`cloud-fog` 批次的 `Aclf` 与
+`generalPassives.json` 给出同族先例，`randomBoundedFloat` 仍经
+`simulation.getSeededRandom()` 取数，20 Hz 锁步确定性不变。
+`Ssk2` / `Ssk3` 缺「最小伤害 / 忽略伤害数量」的既有形状，
+`Ssk4` / `Ssk5` 需远程 / 近战目标分类条件而现有条件形状不支持，
+按数据纪律登记为边界。拆分只改条目归属，三分台账
+`112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 51 / 302 不变；
+不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为，
+也不声称与原版逐帧一致。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

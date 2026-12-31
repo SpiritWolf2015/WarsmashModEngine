@@ -172,9 +172,6 @@
           "id": "Aspi"
         },
         {
-          "id": "Assk"
-        },
-        {
           "id": "Atlp"
         },
         {
@@ -191,6 +188,88 @@
           "duration": {
             "type": "getAbilityDuration"
           }
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Assk"
+        }
+      ],
+      "type": "NORMAL_UNITTARGET",
+      "onEndCasting": [
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDuration"
+          },
+          "onAddActions": [
+            {
+              "type": "createDamageTakenModificationListener",
+              "actions": [
+                {
+                  "type": "if",
+                  "condition": {
+                    "type": "f<",
+                    "value1": {
+                      "type": "randomBoundedFloat",
+                      "bound": {
+                        "type": "rawFloat",
+                        "value": 100
+                      }
+                    },
+                    "value2": {
+                      "type": "getAbilityDataAsFloat",
+                      "dataField": "A"
+                    }
+                  },
+                  "thenActions": [
+                    {
+                      "type": "setDamageTakenMultiplier",
+                      "multiplier": {
+                        "type": "rawFloat",
+                        "value": 0
+                      }
+                    }
+                  ],
+                  "elseActions": []
+                }
+              ]
+            },
+            {
+              "type": "addDamageTakenModificationListener",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "listener": {
+                "type": "getLastCreatedDamageTakenModificationListener"
+              }
+            }
+          ],
+          "onRemoveActions": [
+            {
+              "type": "removeDamageTakenModificationListener",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "listener": {
+                "type": "getLastCreatedDamageTakenModificationListener"
+              }
+            }
+          ]
         },
         {
           "type": "addBuff",
