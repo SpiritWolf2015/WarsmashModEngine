@@ -1,6 +1,6 @@
 ---
 title: 单位技能的注册链路与覆盖现状
-last_updated: 2026-12-30
+last_updated: 2026-12-31
 ---
 
 # 单位技能的注册链路与覆盖现状
@@ -347,6 +347,27 @@ buff art / lightning / ubersplats / sound 四套机制与 buff 行
 不改 20 Hz 固定步长、随机数来源与渲染线程状态所有权；
 `Aapl` 的 `Apl3 灾祸守卫持续时间` 无对应既有形状，按数据纪律登记为剩余边界，
 不据字段名猜列、不发明数值，也不声称与原版逐帧一致。
+
+## 十、AURA 一次性动作槽与 Apl3 守卫限时生命（2026-12-31）
+
+`openspec/changes/2026-12-31-ability-ward-duration-shape` 沿用已归档里程碑的
+414 口径与验收链，在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`Aapl` 专属 `Apl1`（光环持续时间，DataA）、`Apl2`（每秒伤害，DataB）、
+`Apl3`（灾祸守卫持续时间，DataC）与 `Aplu`（灾祸守卫单位类型，UnitID）；
+`Aura - Plague (Abomination)` 行为 `Data11=120` / `Data12=1` / `Data13=10`。
+`createUnit` / `getAbilityUnitId` / `createTimedLifeBuff` / `addBuff` 等形状已有
+`summonedWards.json` 先例，唯一缺口是 AURA 模板没有「能力加到单位时执行一次」的
+动作槽，故给 `AbilityBuilderParserTemplateFields`、`AbilityBuilderParser`、
+`CAbilityTypeAbilityTemplateBuilder` 与 `CAbilityAbilityBuilderAuraTemplate`
+补 `onAddActions`，在 `onAdd()` 里按既有 `ABAction` 顺序执行一次。
+
+`hostileDotAuras.json` 的 `Aapl` 用
+`createTimedLifeBuff(getFirstBuffId, getAbilityDataAsFloat C, rawBoolean false)` →
+`createUnit(getAbilityUnitId, getUnitLocation(getCastingUnit))` →
+`addBuff(getLastCreatedUnit, getLastCreatedBuff)` 接上守卫限时生命；
+`hostileDotAuras.json` 的语义行缺口清单由此清零。数值一律经数据回调读取，
+不改 20 Hz 固定步长、随机数来源与渲染线程状态所有权，不新增枚举值、
+不新增生产 Java 顶层类型，也不声称与原版瘟疫云的触发时机逐帧一致。
 
 ## See also
 

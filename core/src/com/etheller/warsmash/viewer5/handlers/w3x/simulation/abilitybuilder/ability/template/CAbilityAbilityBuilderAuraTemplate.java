@@ -37,6 +37,8 @@ public class CAbilityAbilityBuilderAuraTemplate extends AbilityGenericSingleIcon
 	private List<ABAction> addToAuraActions;
 	private List<ABAction> updateAuraLevelActions;
 	private List<ABAction> removeFromAuraActions;
+	// 光环模板能力加到单位时执行一次的动作槽
+	private List<ABAction> onAddActions;
 
 	private final int LEAVE_GROUP_TICKS = (int) (3 / WarsmashConstants.SIMULATION_STEP_TIME);
 	private final int ENTER_GROUP_TICKS = (int) (0.4 / WarsmashConstants.SIMULATION_STEP_TIME);
@@ -45,13 +47,14 @@ public class CAbilityAbilityBuilderAuraTemplate extends AbilityGenericSingleIcon
 	public CAbilityAbilityBuilderAuraTemplate(int handleId, War3ID code, War3ID alias,
 			List<CAbilityTypeAbilityBuilderLevelData> levelData, Map<String, Object> localStore,
 			List<ABAction> addToAuraActions, List<ABAction> updateAuraLevelActions,
-			List<ABAction> removeFromAuraActions) {
+			List<ABAction> removeFromAuraActions, List<ABAction> onAddActions) {
 		super(code, alias, handleId);
 		this.levelData = levelData;
 		this.localStore = localStore;
 		this.addToAuraActions = addToAuraActions;
 		this.updateAuraLevelActions = updateAuraLevelActions;
 		this.removeFromAuraActions = removeFromAuraActions;
+		this.onAddActions = onAddActions;
 	}
 
 	@Override
@@ -68,6 +71,11 @@ range = levelData.get(getLevel()).getArea();
 		auraGroup = new HashSet<>();
 		localStore.put(ABLocalStoreKeys.AURAGROUP, auraGroup);
 		lastSeenLevel = getLevel();
+		if (this.onAddActions != null) {
+			for (ABAction action : this.onAddActions) {
+				action.runAction(game, unit, localStore, 0);
+			}
+		}
 	}
 
 	@Override

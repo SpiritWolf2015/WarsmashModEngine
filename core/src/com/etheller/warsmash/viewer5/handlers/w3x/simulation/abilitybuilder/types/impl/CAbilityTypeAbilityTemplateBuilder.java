@@ -18,12 +18,13 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.abil
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.core.ABLocalStoreKeys;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.parser.AbilityBuilderParser;
 
-public class CAbilityTypeAbilityTemplateBuilder extends CAbilityType<CAbilityTypeAbilityBuilderLevelData>  {
+public class CAbilityTypeAbilityTemplateBuilder extends CAbilityType<CAbilityTypeAbilityBuilderLevelData> {
 
 	private AbilityBuilderParser parser;
 	private GameObject abilityEditorData;
-	
-	public CAbilityTypeAbilityTemplateBuilder(War3ID alias, War3ID code, GameObject abilityEditorData, List<CAbilityTypeAbilityBuilderLevelData> levelData, AbilityBuilderParser parser) {
+
+	public CAbilityTypeAbilityTemplateBuilder(War3ID alias, War3ID code, GameObject abilityEditorData,
+			List<CAbilityTypeAbilityBuilderLevelData> levelData, AbilityBuilderParser parser) {
 		super(alias, code, levelData);
 		this.parser = parser;
 		this.abilityEditorData = abilityEditorData;
@@ -36,34 +37,25 @@ public class CAbilityTypeAbilityTemplateBuilder extends CAbilityType<CAbilityTyp
 		localStore.put(ABLocalStoreKeys.LEVELDATA, getLevelData());
 		localStore.put(ABLocalStoreKeys.CURRENTLEVEL, 1);
 		localStore.put(ABLocalStoreKeys.ALIAS, getAlias());
-		
-				{
-			final Object _sw103 = parser.getTemplateType();
-				if ((((Enum<?>) _sw103).name().equals("PASSIVE_STATS"))) {
 
-								return new CAbilityAbilityBuilderStatPassiveTemplate(handleId, getCode(), getAlias(), getLevelData(), localStore, parser.getStatBuffsFromDataFields());
-
-				}
-				else if ((((Enum<?>) _sw103).name().equals("AURA_STATS"))) {
-
-								return new CAbilityAbilityBuilderStatAuraTemplate(handleId, getCode(), getAlias(), getLevelData(), localStore, parser.getStatBuffsFromDataFields(), parser.getMeleeRangeTargetOverride());
-
-				}
-				else if ((((Enum<?>) _sw103).name().equals("AURA_SIMPLE"))) {
-
-								return new CAbilityAbilityBuilderSimpleAuraTemplate(handleId, getCode(), getAlias(), getLevelData(), localStore, parser.getAbilityIdsToAddPerLevel(), parser.getLevellingAbilityIdsToAdd());
-
-				}
-				else if ((((Enum<?>) _sw103).name().equals("AURA"))) {
-
-								return new CAbilityAbilityBuilderAuraTemplate(handleId, getCode(), getAlias(), getLevelData(), localStore, parser.getAddToAuraActions(), parser.getUpdateAuraLevelActions(), parser.getRemoveFromAuraActions());
-
-				}
-				else {
-
-								return new CAbilityAbilityBuilderAuraTemplate(handleId, getCode(), getAlias(), getLevelData(), localStore, parser.getAddToAuraActions(), parser.getUpdateAuraLevelActions(), parser.getRemoveFromAuraActions());
-
-				}
+		final Object _sw103 = parser.getTemplateType();
+		if ((((Enum<?>) _sw103).name().equals("PASSIVE_STATS"))) {
+			return new CAbilityAbilityBuilderStatPassiveTemplate(handleId, getCode(), getAlias(), getLevelData(),
+					localStore, parser.getStatBuffsFromDataFields());
+		} else if ((((Enum<?>) _sw103).name().equals("AURA_STATS"))) {
+			return new CAbilityAbilityBuilderStatAuraTemplate(handleId, getCode(), getAlias(), getLevelData(),
+					localStore, parser.getStatBuffsFromDataFields(), parser.getMeleeRangeTargetOverride());
+		} else if ((((Enum<?>) _sw103).name().equals("AURA_SIMPLE"))) {
+			return new CAbilityAbilityBuilderSimpleAuraTemplate(handleId, getCode(), getAlias(), getLevelData(),
+					localStore, parser.getAbilityIdsToAddPerLevel(), parser.getLevellingAbilityIdsToAdd());
+		} else if ((((Enum<?>) _sw103).name().equals("AURA"))) {
+			return new CAbilityAbilityBuilderAuraTemplate(handleId, getCode(), getAlias(), getLevelData(), localStore,
+					parser.getAddToAuraActions(), parser.getUpdateAuraLevelActions(), parser.getRemoveFromAuraActions(),
+					parser.getOnAddActions());
+		} else {
+			return new CAbilityAbilityBuilderAuraTemplate(handleId, getCode(), getAlias(), getLevelData(), localStore,
+					parser.getAddToAuraActions(), parser.getUpdateAuraLevelActions(), parser.getRemoveFromAuraActions(),
+					parser.getOnAddActions());
 		}
 	}
 

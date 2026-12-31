@@ -39,7 +39,7 @@ public class AbilityBuilderParser {
 	private List<ABAction> onEndCasting;
 	private List<ABAction> onChannelTick;
 	private List<ABAction> onEndChannel;
-	
+
 	// 仅模板
 	private AbilityBuilderParserTemplateFields templateFields;
 
@@ -275,6 +275,14 @@ public class AbilityBuilderParser {
 
 	public void setRemoveFromAuraActions(List<ABAction> removeFromAuraActions) {
 		this.templateFields.setRemoveFromAuraActions(removeFromAuraActions);
+	}
+
+	public List<ABAction> getOnAddActions() {
+		return templateFields.getOnAddActions();
+	}
+
+	public void setOnAddActions(List<ABAction> onAddActions) {
+		this.templateFields.setOnAddActions(onAddActions);
 	}
 
 	public Map<Integer, List<War3ID>> getAbilityIdsToAddPerLevel() {

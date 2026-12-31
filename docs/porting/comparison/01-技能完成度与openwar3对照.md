@@ -1,6 +1,6 @@
 ---
 title: 技能完成度与 openwar3 对照
-last_updated: 2026-12-30
+last_updated: 2026-12-31
 status: 在写
 owner: docs-owner
 token: comparison
@@ -145,6 +145,18 @@ FX 绑定 id 数变化，不把「有渲染器」当作表现完成。本项目�
 `[取舍]` 公开效果描述（龙卷风中心与周围建筑的每秒伤害）只作读法旁证，
 不据 openwar3 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
 不声明与原版逐帧一致；三分台账 `112 / 212 / 90 = 414` 不变。
+
+`[已核]` 守卫限时生命形状（2026-12-31）就地记一笔：
+`openspec/changes/2026-12-31-ability-ward-duration-shape` 在 Debian 13 VM 上
+以 1.27a `Units\AbilityMetaData.slk` / `Units\AbilityData.slk` 复核
+`Apl3`（`DataC`，灾祸守卫持续时间）与 `Aplu`（`UnitID1`，灾祸守卫单位类型）后，
+确认既有 `createUnit` / `createTimedLifeBuff` / `addBuff` 形状齐备，
+真正的形状缺口是 AURA 模板没有一次性动作槽；补 `onAddActions` 后
+`hostileDotAuras.json` 的语义行缺口清零。
+`[取舍]` `onAdd()` 生成守卫是本项目能力生命周期内可表达的一次性挂钩，
+不是对 openwar3 handler 触发时机的复刻；不搬运 TS 源码、
+不据参考项目 handler 存在性反推 `Data` 列含义、不声明与原版逐帧一致。
+三分台账 `112 / 212 / 90 = 414` 不变。
 
 ## 9. 源码定位
 

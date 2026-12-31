@@ -15,6 +15,8 @@ public class AbilityBuilderParserTemplateFields {
 	private List<ABAction> addToAuraActions;
 	private List<ABAction> updateAuraLevelActions;
 	private List<ABAction> removeFromAuraActions;
+	// 光环模板能力加到单位时执行一次的动作槽
+	private List<ABAction> onAddActions;
 	// 简单光环模板
 	private Map<Integer,List<War3ID>> abilityIdsToAddPerLevel;
 	private List<War3ID> levellingAbilityIdsToAdd;
@@ -52,6 +54,14 @@ public class AbilityBuilderParserTemplateFields {
 
 	public void setRemoveFromAuraActions(List<ABAction> removeFromAuraActions) {
 		this.removeFromAuraActions = removeFromAuraActions;
+	}
+
+	public List<ABAction> getOnAddActions() {
+		return onAddActions;
+	}
+
+	public void setOnAddActions(List<ABAction> onAddActions) {
+		this.onAddActions = onAddActions;
 	}
 
 	public Map<Integer, List<War3ID>> getAbilityIdsToAddPerLevel() {

@@ -35,6 +35,10 @@ public class HostileDotAuraConfigurationTest {
 		assertTrue(json.contains("\"dataField\": \"C\""), "the medium damage and mana buffer fields must be named");
 		assertTrue(json.contains("\"dataField\": \"D\""), "the small damage radius field must be named");
 		assertTrue(json.contains("\"dataField\": \"E\""), "the smaller damage value field must be named");
+		assertTrue(json.contains("onAddActions"), "the Apl3 ward must use the AURA on-add action slot");
+		assertTrue(json.contains("createTimedLifeBuff"), "the ward lifetime must use the existing timed life buff");
+		assertTrue(json.contains("getAbilityUnitId"), "the ward unit type must come from the Aplu asset row");
+		assertTrue(json.contains("\"dataField\": \"C\""), "the ward lifetime must read the Apl3 data field");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
@@ -49,6 +53,7 @@ public class HostileDotAuraConfigurationTest {
 		assertEquals(2, file.getAbilityList().get(0).getAddToAuraActions().size());
 		assertEquals(2, file.getAbilityList().get(1).getAddToAuraActions().size());
 		assertEquals(2, file.getAbilityList().get(2).getAddToAuraActions().size());
+		assertEquals(3, file.getAbilityList().get(0).getOnAddActions().size());
 	}
 
 	private static List<String> idsOf(final AbilityBuilderParser parser) {

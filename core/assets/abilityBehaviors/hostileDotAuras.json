@@ -9,6 +9,43 @@
       "type": "TEMPLATE",
       "templateFields": {
         "templateType": "AURA",
+        "onAddActions": [
+          {
+            "type": "createTimedLifeBuff",
+            "buffId": {
+              "type": "getFirstBuffId"
+            },
+            "duration": {
+              "type": "getAbilityDataAsFloat",
+              "dataField": "C"
+            },
+            "explode": {
+              "type": "rawBoolean",
+              "value": "false"
+            }
+          },
+          {
+            "type": "createUnit",
+            "id": {
+              "type": "getAbilityUnitId"
+            },
+            "loc": {
+              "type": "getUnitLocation",
+              "unit": {
+                "type": "getCastingUnit"
+              }
+            }
+          },
+          {
+            "type": "addBuff",
+            "target": {
+              "type": "getLastCreatedUnit"
+            },
+            "buff": {
+              "type": "getLastCreatedBuff"
+            }
+          }
+        ],
         "addToAuraActions": [
           {
             "type": "createTimedTickingBuff",
