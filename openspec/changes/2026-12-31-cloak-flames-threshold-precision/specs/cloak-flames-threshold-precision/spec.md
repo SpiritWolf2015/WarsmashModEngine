@@ -34,7 +34,8 @@ code ownership, the three counts or the skeleton id set.
 #### Scenario: A batch is measured
 
 - **WHEN** the gap list is recomputed after the change
-- **THEN** the `precisionAlignedSkeletonClearance.json` gap list is empty and the record states the unchanged three counts
+- **THEN** the `AIcf` `Icfm` / `Icfx` gap lines are closed and the record states the unchanged three counts
+- **AND** the remaining `ANht` `Roa5` / `Roa6` / `Roa7` rows are recorded as shape boundaries
 - **AND** the seven cleared ids remain absent from `precisionAlignedBatch4.json` and `precisionAlignedBatch5.json`
 
 ### Requirement: The change owns an exclusive file set
