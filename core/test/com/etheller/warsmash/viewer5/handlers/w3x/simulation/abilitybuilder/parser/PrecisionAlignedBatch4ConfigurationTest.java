@@ -30,7 +30,9 @@ public class PrecisionAlignedBatch4ConfigurationTest {
 		assertTrue(json.contains("randomBoundedFloat"), "the Ssk1 chance must use the seeded random callback");
 		assertTrue(json.contains("\"dataField\": \"A\""), "the Ssk1 chance field must be named");
 		assertTrue(json.contains("createDamageTakenModificationListener"), "chance must gate a listener");
-		assertTrue(json.contains("setDamageTakenMultiplier"), "the hit must set the damage multiplier");
+		assertTrue(json.contains("reduceDamageTaken"), "the hit must reduce damage by an amount");
+		assertTrue(json.contains("\"dataField\": \"B\""), "the Ssk2 minimum field must be named");
+		assertTrue(json.contains("\"dataField\": \"C\""), "the Ssk3 ignored damage field must be named");
 		assertTrue(json.contains("removeDamageTakenModificationListener"), "listener must be removed");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);

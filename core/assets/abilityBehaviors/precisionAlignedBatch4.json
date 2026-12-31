@@ -238,10 +238,14 @@
                   },
                   "thenActions": [
                     {
-                      "type": "setDamageTakenMultiplier",
-                      "multiplier": {
-                        "type": "rawFloat",
-                        "value": 0
+                      "type": "reduceDamageTaken",
+                      "amount": {
+                        "type": "getAbilityDataAsFloat",
+                        "dataField": "C"
+                      },
+                      "minimum": {
+                        "type": "getAbilityDataAsFloat",
+                        "dataField": "B"
                       }
                     }
                   ],

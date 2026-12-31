@@ -280,6 +280,19 @@ FX 绑定 id 数变化，不把「有渲染器」当作表现完成。本项目�
 不声明与原版逐帧一致；热更 Java 25 语法子集与 H1/H2/H3/H4 不变，
 三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
 
+`[已核]` 硬化皮肤伤害数量批次（2026-12-31）就地记一笔：
+`openspec/changes/2026-12-31-hardened-skin-damage-shape` 按 1.27a
+`Units\AbilityMetaData.slk` / `Units\AbilityData.slk` 复核
+`Assk`（Hardened Skin）的 `DataA1=100` / `DataB1=3` / `DataC1=12` 后，
+新增 `ABActionDamageTakenModificationReduceDamage` 并注册
+`reduceDamageTaken`，把 `Ssk1` 门控的动作由「伤害倍率置 0」修正为
+「按 `Ssk3` 减少伤害且不低于 `Ssk2`」，数值一律经数据回调读取。
+`[取舍]` 用 `bonusDamage` 承载减少后的伤害值属本项目可表达口径，
+`Ssk4` / `Ssk5` 需远程 / 近战目标分类，登记为边界；
+不据参考项目 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
+不声明与原版逐帧一致；热更 Java 25 语法子集与 H1/H2/H3/H4 不变，
+三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`

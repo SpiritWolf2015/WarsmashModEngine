@@ -596,6 +596,37 @@ buff art / lightning / ubersplats / sound 四套机制与 buff 行
 不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为，
 也不声称与原版逐帧一致。
 
+## 二十、Hardened Skin 的最小伤害与忽略伤害（2026-12-31）
+
+`openspec/changes/2026-12-31-hardened-skin-damage-shape` 承接
+`2026-12-31-unit-classification-condition-shape`，按「配置已用 `dataField`」口径
+复算剩余 294 行 / 118 个 code，在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`Assk`（Hardened Skin，`Units\AbilityData.slk` 的 `comments`）行的
+`DataA1=100`（`Ssk1`，减少伤害几率 (%)）、`DataB1=3`（`Ssk2`，最小伤害）、
+`DataC1=12`（`Ssk3`，忽略伤害）、`DataD1=1` / `DataE1=1`（`Ssk4` / `Ssk5`）。
+`ABDamageTakenModificationListener` 把
+`CUnitAttackDamageTakenModificationListenerDamageModResult` 放进 localStore，
+既有内部动作只有伤害倍率型，无法表达「伤害减去 12 且不低于 3」。
+
+本批因此只新增 `ABActionDamageTakenModificationReduceDamage` 一个顶层动作
+（`amount` / `minimum` 两个 `ABFloatCallback` 字段），
+从 `DAMAGEMODRESULT` 取结果，以
+`max(minimum, computeFinalDamage() - amount)` 求目标伤害，
+再用既有 `addBonusDamage` 把差值补回 `bonusDamage`，
+不写 `baseDamage` / `damageMultiplier`、不破坏其它 listener 的乘法链；
+在 `AbilityBuilderGsonBuilder` 注册 `reduceDamageTaken`。
+`precisionAlignedBatch4.json` 的 `Assk` 命中动作由第十七节的
+`setDamageTakenMultiplier(rawFloat 0)`（完全忽略的近似口径）修正为
+`reduceDamageTaken(amount=getAbilityDataAsFloat C, minimum=getAbilityDataAsFloat B)`，
+`Ssk1` 的 `f<` 播种随机门控保持不变，数值一律经数据回调读取，
+不发明资产数值。主规格 `damage-reduction-chance-threshold` 的
+Requirement 由本批 MODIFIED delta 同步这一口径修正。
+`Ssk4` / `Ssk5` 需远程 / 近战目标分类，既有 `isTriggeringDamageRanged` +
+`bool` 只能近似，按数据纪律登记为边界，本批不接。
+三分台账 `112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 51 / 302 不变；
+不凭技能名猜列、不把字段近似接线冒充完整行为，
+也不声称与原版逐帧一致。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)
