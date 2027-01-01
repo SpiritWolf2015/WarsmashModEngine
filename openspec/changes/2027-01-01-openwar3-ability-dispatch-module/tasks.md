@@ -25,10 +25,11 @@
   分区：`generalPassives.json`（`Amim` / `Aeth`）。
   状态：已完成并归档同步主规格；本地提交 hash：`a2a7aa3e` /
   `3c2e09d5`，均未推送；缺口清单 255 行 / 109 code → 253 行 / 107 code。
-- [ ] 2.3 `2027-01-01-dispatch-damage-effect-primitives`
+- [x] 2.3 `2027-01-01-dispatch-damage-effect-primitives`
   —— 效果（`spellDamage` / 最大值）原语。
   分区：`channelAbilities.json` 与 `ChannelAbilitiesConfigurationTest`。
-  状态：待完成；本地提交 hash：待填。
+  状态：已完成并归档同步主规格；本地提交 hash：`a5da8815` /
+  `3fc3a50b`，均未推送；缺口清单 253 行 / 107 code → 250 行 / 107 code。
 - [ ] 2.4 `2027-01-01-dispatch-state-and-control-primitives`
   —— 状态 / 控制（`applyBuff` / stun / 范围）原语。
   分区：`summonedWards.json` 与 `SummonedWardsConfigurationTest`。
