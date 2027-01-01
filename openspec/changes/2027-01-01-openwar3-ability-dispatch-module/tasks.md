@@ -30,10 +30,12 @@
   分区：`channelAbilities.json` 与 `ChannelAbilitiesConfigurationTest`。
   状态：已完成并归档同步主规格；本地提交 hash：`a5da8815` /
   `3fc3a50b`，均未推送；缺口清单 253 行 / 107 code → 250 行 / 107 code。
-- [ ] 2.4 `2027-01-01-dispatch-state-and-control-primitives`
+- [x] 2.4 `2027-01-01-dispatch-state-and-control-primitives`
   —— 状态 / 控制（`applyBuff` / stun / 范围）原语。
   分区：`summonedWards.json` 与 `SummonedWardsConfigurationTest`。
-  状态：待完成；本地提交 hash：待填。
+  状态：已完成并归档同步主规格；本地提交 hash：`03488058` /
+  `14c33f41`（契约条目数 174→175）/ `4b2c32d9`，均未推送；
+  缺口清单 250 行 / 107 code → 247 行 / 107 code。
 - [ ] 2.5 `2027-01-01-dispatch-composite-and-summon-primitives`
   —— 复合机制（召唤 / 持续伤害）原语。
   分区：`complexSummons.json` 与 `ComplexSummonsConfigurationTest`。
