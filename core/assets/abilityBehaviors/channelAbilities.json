@@ -182,7 +182,8 @@
             {
               "type": "periodicExecute",
               "delaySeconds": {
-                "type": "getAbilityCastTime"
+                "type": "getAbilityDataAsFloat",
+                "dataField": "E"
               },
               "unique": {
                 "type": "rawString",
@@ -205,24 +206,71 @@
                   },
                   "iterationActions": [
                     {
-                      "type": "damageTarget",
-                      "source": {
-                        "type": "getBuffCastingUnit"
-                      },
-                      "target": {
-                        "type": "getEnumUnit"
-                      },
-                      "damageType": {
-                        "type": "getDamageTypeFromString",
-                        "id": {
-                          "type": "rawString",
-                          "value": "MAGIC"
+                      "type": "if",
+                      "condition": {
+                        "type": "isUnitHero",
+                        "unit": {
+                          "type": "getEnumUnit"
                         }
                       },
-                      "damage": {
-                        "type": "getAbilityDataAsFloat",
-                        "dataField": "A"
-                      }
+                      "thenActions": [
+                        {
+                          "type": "damageTarget",
+                          "source": {
+                            "type": "getBuffCastingUnit"
+                          },
+                          "target": {
+                            "type": "getEnumUnit"
+                          },
+                          "damageType": {
+                            "type": "getDamageTypeFromString",
+                            "id": {
+                              "type": "rawString",
+                              "value": "MAGIC"
+                            }
+                          },
+                          "damage": {
+                            "type": "fMin",
+                            "value1": {
+                              "type": "getAbilityDataAsFloat",
+                              "dataField": "A"
+                            },
+                            "value2": {
+                              "type": "getAbilityDataAsFloat",
+                              "dataField": "D"
+                            }
+                          }
+                        }
+                      ],
+                      "elseActions": [
+                        {
+                          "type": "damageTarget",
+                          "source": {
+                            "type": "getBuffCastingUnit"
+                          },
+                          "target": {
+                            "type": "getEnumUnit"
+                          },
+                          "damageType": {
+                            "type": "getDamageTypeFromString",
+                            "id": {
+                              "type": "rawString",
+                              "value": "MAGIC"
+                            }
+                          },
+                          "damage": {
+                            "type": "fMin",
+                            "value1": {
+                              "type": "getAbilityDataAsFloat",
+                              "dataField": "A"
+                            },
+                            "value2": {
+                              "type": "getAbilityDataAsFloat",
+                              "dataField": "C"
+                            }
+                          }
+                        }
+                      ]
                     }
                   ]
                 }

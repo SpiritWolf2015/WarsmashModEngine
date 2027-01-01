@@ -1004,6 +1004,27 @@ base `code` 查 `codeToAbilityTypeDefinition`。
 骨架计数 90 与表现绑定 52 / 302 不变；
 不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
 
+## 三十二、Mana Flare 的周期间隔与最大伤害（2027-01-01）
+
+`openspec/changes/2027-01-01-dispatch-damage-effect-primitives`
+是 `2027-01-01-openwar3-ability-dispatch-module` 派生清单第 3 项，
+把 openwar3 `SpellApi` 的效果原语映射到本项目
+`damageTarget` / `fMin` / `isUnitHero` / `getAbilityDataAsFloat` 形状。
+在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`Amfl`（Mana Flare）的 `mfl3(C,单位-最大伤害)=90`、
+`mfl4(D,英雄-最大伤害)=50`、`mfl5(E,伤害魔法施放时间间隔)=12`，
+`DataA1=3`（`mfl1`，既有配置已用）、`Area1=750`、`Dur1=30`。
+本批把 `periodicExecute.delaySeconds` 由 `getAbilityCastTime`
+换成 `getAbilityDataAsFloat E` 接 `mfl5`，并把
+`iterationActions` 的单个 `damageTarget` 改为
+`if(isUnitHero(getEnumUnit))` 分支：英雄分支
+`fMin(DataA, DataD)` 接 `mfl4`、单位分支 `fMin(DataA, DataC)`
+接 `mfl3`，伤害源 / 目标 / 类型不变。
+`[取舍]` `fMin` 把最大伤害上限夹到既有 `mfl1` 伤害值上，
+`mfl2` 与 `mfl6` 按数据纪律登记边界，不声称与原版逐帧一致。
+三分台账 `112 + 205 + 97 = 414`、骨架计数 90 与表现绑定 52 / 302 不变；
+不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

@@ -468,6 +468,17 @@ ticking buff 毒伤害、成对 stat buff 与
 存在性反推 `Data` 列含义、不搬运 TS 源码、不声明与原版逐帧一致；
 三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
 
+`[已核]` 效果原语子模块（2027-01-01）就地记一笔：
+`openspec/changes/2027-01-01-dispatch-damage-effect-primitives`
+按 1.27a 资产确认 `Amfl` 的 `mfl3=90` / `mfl4=50` / `mfl5=12` 后，
+把 `delaySeconds` 换成 `getAbilityDataAsFloat E`，并以
+`isUnitHero` + `fMin` 接上单位 / 英雄最大伤害上限，
+沿用既有形状、不新增 Java 形状。
+`[取舍]` `fMin` 夹到既有 `mfl1` 伤害值属本项目可表达口径，
+`mfl2` / `mfl6` 仍登记为边界；不据参考项目 handler 存在性
+反推 `Data` 列含义、不搬运 TS 源码、不声明与原版逐帧一致；
+三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`

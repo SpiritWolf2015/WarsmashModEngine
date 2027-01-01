@@ -51,8 +51,13 @@ public class ChannelAbilitiesConfigurationTest {
 		assertTrue(json.contains("unholyFrenzyDot"), "Uhf2 periodic damage must have its own unique key");
 		assertTrue(json.contains("getBuffCastingUnit"), "Uhf2 damage source must be the buff caster");
 		assertTrue(json.contains("clfMvspd"), "Nsi3 movement adjustment must be stored for removal");
-		assertTrue(json.contains("clfAtkspd"), "Nsi4 attack rate adjustment must be stored for removal");
-		final Gson gson = AbilityBuilderGsonBuilder.create();
+			assertTrue(json.contains("clfAtkspd"), "Nsi4 attack rate adjustment must be stored for removal");
+			assertTrue(json.contains("\"type\": \"fMin\""), "mfl3/mfl4 caps must use the existing fMin shape");
+			assertTrue(json.contains("isUnitHero"), "mfl4 hero cap must use the existing hero condition");
+			assertTrue(json.contains("\"dataField\": \"C\""), "mfl3 unit cap field must be named");
+			assertTrue(json.contains("\"dataField\": \"D\""), "mfl4 hero cap field must be named");
+			assertTrue(json.contains("\"dataField\": \"E\""), "mfl5 interval field must be named");
+			final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
 		assertEquals(8, file.getAbilityList().size());
@@ -87,9 +92,9 @@ public class ChannelAbilitiesConfigurationTest {
 		for (final String type : ranges) {
 			assertEquals("getAbilityArea", type, "radius must not be a literal");
 		}
-		for (final String type : damages) {
-			assertEquals("getAbilityDataAsFloat", type, "damage must not be a literal");
-		}
+			for (final String type : damages) {
+					assertTrue("getAbilityDataAsFloat".equals(type) || "fMin".equals(type), "damage not a literal");
+			}
 	}
 
 	private static void collectFieldTypes(final JsonElement element, final String field, final List<String> out) {
