@@ -30,6 +30,17 @@ public class HeroAbilityCompletionConfigurationTest {
 		assertTrue(json.contains("addDefenseBonus"), "frost armor must use the existing defense bonus action");
 		assertTrue(json.contains("createTimedTickingBuff"), "soul burn must use the confirmed ticking buff shape");
 		assertTrue(json.contains("soulBurn"), "soul burn periodic damage must have its own unique key");
+		assertTrue(json.contains("createNonStackingStatBuff"), "soul burn reductions must use existing stat buffs");
+		assertTrue(json.contains("removeNonStackingStatBuff"), "stat buffs must be removed in pairs");
+		assertTrue(json.contains("getStoredNonStackingStatBuffByKey"), "removal must read stored buffs");
+		assertTrue(json.contains("negativeFloat"), "reduction columns must be negative float callbacks");
+		assertTrue(json.contains("\"ALLATKPCT\""), "Nso3 must use the existing attack percentage buff type");
+		assertTrue(json.contains("\"MVSPDPCT\""), "Nso4 must use the existing move speed buff type");
+		assertTrue(json.contains("\"ATKSPD\""), "Nso5 must use the existing attack speed buff type");
+		assertTrue(json.contains("\"dataField\": \"B\""), "Nso2 tick interval field must be named");
+		assertTrue(json.contains("\"dataField\": \"C\""), "Nso3 attack reduction field must be named");
+		assertTrue(json.contains("\"dataField\": \"D\""), "Nso4 move speed reduction field must be named");
+		assertTrue(json.contains("\"dataField\": \"E\""), "Nso5 attack speed reduction field must be named");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
@@ -42,8 +53,10 @@ public class HeroAbilityCompletionConfigurationTest {
 		}
 		final List<String> durations = new ArrayList<>();
 		final List<String> defenses = new ArrayList<>();
+		final List<String> delays = new ArrayList<>();
 		collectFieldTypes(JsonParser.parseString(json), "duration", durations);
 		collectFieldTypes(JsonParser.parseString(json), "defenseValue", defenses);
+		collectFieldTypes(JsonParser.parseString(json), "delaySeconds", delays);
 		for (final String type : durations) {
 			final boolean dataField = "getAbilityDataAsFloat".equals(type);
 			final boolean abilityDuration = "getAbilityDuration".equals(type);
@@ -51,6 +64,10 @@ public class HeroAbilityCompletionConfigurationTest {
 		}
 		for (final String type : defenses) {
 			assertEquals("getAbilityDataAsFloat", type, "armor bonus must not be a literal");
+		}
+		assertEquals(1, delays.size(), "soul burn must declare one tick interval");
+		for (final String type : delays) {
+			assertEquals("getAbilityDataAsFloat", type, "tick interval must not be a literal");
 		}
 	}
 

@@ -682,6 +682,37 @@ Requirement 由本批 MODIFIED delta 同步这一口径修正。
 骨架计数 90 与表现绑定 51 / 302 不变；不凭技能名猜列、不发明数值、
 不把字段近似接线冒充完整行为，也不声称与原版逐帧一致。
 
+## 二十三、Soul Burn 的攻击间隔与三类属性削减（2027-01-01）
+
+`openspec/changes/2027-01-01-soul-burn-stat-buff-wiring` 承接
+`2026-12-31-poison-slow-stat-buff-wiring`，按「配置已用 `dataField`」口径
+复算剩余 282 行 / 117 个 code，在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`heroAbilityCompletion.json` 的 `ANso`（`Units\AbilityData.slk` 的
+`comments` 为 `Firelord - Soul Burn`）已用 `Nso1(A,攻击数量)` 做每秒毒伤害，
+但 `periodicExecute.delaySeconds` 仍是硬编码 `rawFloat 1`，
+`Nso2(B,攻击持续时间)` / `Nso3(C,攻击减少)` /
+`Nso4(D,移动速度减少 (%))` / `Nso5(E,攻击速度减少 (%))` 四条语义行未接；
+`DataB1=1` / `DataC1=0.5` / `DataD1=0` / `DataE1=0`，
+`DataB2`~`DataB4` 同为 1。
+
+本批不新增 Java 形状：把 `delaySeconds` 改为
+`getAbilityDataAsFloat B`，并给同一 `createTimedTickingBuff` 补
+`onAddActions` / `onRemoveActions`，用 `ALLATKPCT` +
+`negativeFloat(getAbilityDataAsFloat C)` 接 `Nso3`、
+`MVSPDPCT` + `negativeFloat(getAbilityDataAsFloat D)` 接 `Nso4`、
+`ATKSPD` + `negativeFloat(getAbilityDataAsFloat E)` 接 `Nso5`。
+每个 stat buff 经 `addNonStackingStatBuff(getBuffedUnit, ...)` 挂载、
+`storeValueLocally` 保存，并由 `removeNonStackingStatBuff` 配
+`getStoredNonStackingStatBuffByKey` 成对移除；`speed-stat-buff-wiring`
+给出 `ATKSPD` / `MVSPDPCT` 先例，`humanUnitActives.json` 的 Inner Fire
+给出 `ALLATKPCT` 先例，数值一律经数据回调读取，不写成字面量。
+`[取舍]` 用 `negativeFloat` 把削减值取负后作为百分比 / 速度 buff 的值
+属本项目可表达口径；`DataB` 与既有 `rawFloat 1` 同值只是巧合，
+不把巧合当作语义依据，也不声称与原版 Soul Burn 逐帧一致。
+`Poi4` / `Spo4` 的「叠加类型」与其余无既有形状的字段登记为边界。
+三分台账 `112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 51 / 302 不变；
+不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

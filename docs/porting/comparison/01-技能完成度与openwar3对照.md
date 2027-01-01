@@ -320,6 +320,24 @@ FX 绑定 id 数变化，不把「有渲染器」当作表现完成。本项目�
 不声明与原版逐帧一致；三分台账 `112 / 212 / 90 = 414`
 与骨架计数 90 不变。
 
+`[已核]` Soul Burn 攻击间隔与属性削减批次（2027-01-01）就地记一笔：
+`openspec/changes/2027-01-01-soul-burn-stat-buff-wiring` 按 1.27a
+`Units\AbilityMetaData.slk` / `Units\AbilityData.slk` 确认
+`ANso`（Firelord - Soul Burn）的 `Nso2`~`Nso5` 与
+`DataB1=1` / `DataC1=0.5` / `DataD1=0` / `DataE1=0` 后，
+把 `heroAbilityCompletion.json` 的 `periodicExecute.delaySeconds`
+由 `rawFloat 1` 改为 `getAbilityDataAsFloat B`，并用既有
+`createNonStackingStatBuff` / `removeNonStackingStatBuff` /
+`negativeFloat` / `getAbilityDataAsFloat` 配合 `ALLATKPCT` /
+`MVSPDPCT` / `ATKSPD` 接上三条削减列，stat buff 随 buff 生命周期
+成对挂载与移除，不新增 Java 形状。
+`[取舍]` `negativeFloat` 把削减值取负后作为百分比 / 速度 buff 的值
+属本项目可表达口径，`DataB` 与既有字面量同值不作为语义依据，
+`Poi4` / `Spo4` 叠加类型仍登记为边界；
+不据参考项目 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
+不声明与原版逐帧一致；热更 Java 25 语法子集与 H1/H2/H3/H4 不变，
+三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`
