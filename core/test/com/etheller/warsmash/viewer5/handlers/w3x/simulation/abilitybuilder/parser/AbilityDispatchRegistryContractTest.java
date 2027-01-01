@@ -41,7 +41,7 @@ public class AbilityDispatchRegistryContractTest {
 		assertEquals(33, configs.size(), "the registry must cover every ability behavior file");
 		int entries = 0;
 		final Set<String> allIds = new HashSet<>();
-		for (final Path config : configs {
+		for (final Path config : configs) {
 			final AbilityBuilderFile file = GSON.fromJson(Files.readString(config), AbilityBuilderFile.class);
 			assertNotNull(file.getAbilityList(), "configuration file must parse");
 			for (final AbilityBuilderParser parser : file.getAbilityList()) {
