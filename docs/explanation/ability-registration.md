@@ -960,6 +960,30 @@ damageType=MAGIC, damage=getAbilityDataAsFloat B)` 接 `Uhf2`。
 三分台账 `112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 52 / 302 不变；
 不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
 
+## 三十、openwar3 分派层总纲与注册表契约（2027-01-01）
+
+`openspec/changes/2027-01-01-openwar3-ability-dispatch-module` 作为总 change，
+把 openwar3 的「逐 code 语义注册表 + `SpellApi` 五组通用原语 +
+`applySpellEffect` 统一分派入口」映射到本项目：
+`Units\AbilityMetaData.slk` 的 `useSpecific` 语义列与
+`audit-abilities` 的 414 code 台账、abilitybuilder 的
+action / callback / condition 词汇、`CAbilityData.getAbilityType` 按
+base `code` 查 `codeToAbilityTypeDefinition`。
+不改三路注册语义、不复制 TS 源码、不引入新框架。
+总 change 派生 5 个按原语组划分、配置分区不相交的子 change，
+完成判据是分派层对齐（派生清单全部完成并同步主规格），
+不以语义行缺口清单行数清零为主判据。
+派生清单第 1 项 `2027-01-01-dispatch-registry-entry` 新增
+`AbilityDispatchRegistryContractTest`：遍历 33 个
+`abilityBehaviors` 文件经 `AbilityBuilderGsonBuilder.create()` 解析，
+断言 174 条目 / 302 个去重 id 且无重复 id，
+解析代表性 action / float callback / condition 形状验证通用原语已注册，
+并静态断言 `CAbilityData.java` 含 `readSLKTag("code")` 与
+`codeToAbilityTypeDefinition.get(code)`。
+`[取舍]` 静态文本断言只固化分派键形态，不改生产代码，
+不把注册覆盖当成行为完成、不声称与原版或 openwar3 逐帧一致。
+三分台账 `112 + 205 + 97 = 414`、骨架计数 90 与表现绑定 52 / 302 不变。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

@@ -442,6 +442,21 @@ ticking buff 毒伤害、成对 stat buff 与
 不声明与原版逐帧一致；热更 Java 25 语法子集与 H1/H2/H3/H4 不变，
 三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
 
+`[已核]` openwar3 分派层总纲与注册表契约（2027-01-01）就地记一笔：
+`openspec/changes/2027-01-01-openwar3-ability-dispatch-module` 把
+`KNOWN_ABILITIES` / `SPELL_HANDLERS` / `SpellApi` / `applySpellEffect`
+映射到本项目的 `useSpecific` 语义列、abilitybuilder 词汇与
+`CAbilityData.getAbilityType` 按 `code` 查表，不改三路注册语义、
+不复制 TS 源码；派生 5 个按原语组划分的子 change，
+完成判据为分派层对齐而非缺口行数清零。
+派生第 1 项 `2027-01-01-dispatch-registry-entry` 以
+`AbilityDispatchRegistryContractTest` 固化 33 文件 / 174 条目 /
+302 个去重 id、代表性原语注册与 `readSLKTag("code")` 分派键。
+`[取舍]` 静态文本断言只固化分派键形态，不把注册覆盖当成行为完成；
+不据参考项目 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
+不声明与原版逐帧一致；三分台账 `112 / 212 / 90 = 414`
+与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`
