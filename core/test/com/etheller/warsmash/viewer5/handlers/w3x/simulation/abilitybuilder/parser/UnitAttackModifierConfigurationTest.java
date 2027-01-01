@@ -38,6 +38,11 @@ public class UnitAttackModifierConfigurationTest {
 		assertTrue(json.contains("removeNonStackingStatBuff"), "stat buffs must be removed in pairs");
 		assertTrue(json.contains("getStoredNonStackingStatBuffByKey"), "removal must read stored buffs");
 		assertTrue(json.contains("negativeFloat"), "slow factors must be negative float callbacks");
+		assertTrue(json.contains("getStackingKeyFromAbilityData"), "stacking type must use the new key shape");
+		assertTrue(json.contains("\"dataField\": \"D\""), "Poi4/Spo4 stacking field must be named");
+		assertTrue(json.contains("\"flag\": \"MOVEMENT\""), "movement stacking flag must be named");
+		assertTrue(json.contains("\"flag\": \"ATTACKRATE\""), "attack rate stacking flag must be named");
+		assertTrue(json.contains("poisonMovement"), "non-stacking movement key must be named");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());

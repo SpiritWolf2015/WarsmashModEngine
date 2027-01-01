@@ -338,6 +338,22 @@ FX 绑定 id 数变化，不把「有渲染器」当作表现完成。本项目�
 不声明与原版逐帧一致；热更 Java 25 语法子集与 H1/H2/H3/H4 不变，
 三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
 
+`[已核]` 毒法球叠加类型批次（2027-01-01）就地记一笔：
+`openspec/changes/2027-01-01-poison-stacking-key-shape` 按 1.27a
+`Units\AbilityMetaData.slk` / `Units\AbilityData.slk` /
+`UI\WorldEditStrings.txt` 确认 `Poi4` / `Spo4` 为
+`type=stackFlags`、四个目标 code 的 `DataD1=1`
+与 `DAMAGE` / `MOVEMENT` / `ATTACKRATE` / `KILLUNIT` 四标签顺序后，
+新增 `ABCallbackGetStackingKeyFromAbilityData` 并注册
+`getStackingKeyFromAbilityData`，把两个毒球条目的四处
+`getAllowStackingKey` 换成按 `dataField D` 位判定叠加键的形状，
+不改动 `CUnit` 的既有 buff 合并链路。
+`[取舍]` 1 / 2 / 4 / 8 位序由四标签顺序与 `ANpa` 的 `DataD1=8`
+推定，`stackFlags` 的按攻击者叠加完整行为仍登记为边界；
+不据参考项目 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
+不声明与原版逐帧一致；热更 Java 25 语法子集与 H1/H2/H3/H4 不变，
+三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`

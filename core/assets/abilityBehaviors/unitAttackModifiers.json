@@ -74,7 +74,13 @@
                     }
                   },
                   "stackingKey": {
-                    "type": "getAllowStackingKey"
+                    "type": "getStackingKeyFromAbilityData",
+                    "dataField": "D",
+                    "flag": "ATTACKRATE",
+                    "nonStackingKey": {
+                      "type": "rawString",
+                      "value": "poisonAttackRate"
+                    }
                   },
                   "value": {
                     "type": "negativeFloat",
@@ -113,7 +119,13 @@
                     }
                   },
                   "stackingKey": {
-                    "type": "getAllowStackingKey"
+                    "type": "getStackingKeyFromAbilityData",
+                    "dataField": "D",
+                    "flag": "MOVEMENT",
+                    "nonStackingKey": {
+                      "type": "rawString",
+                      "value": "poisonMovement"
+                    }
                   },
                   "value": {
                     "type": "negativeFloat",
@@ -287,7 +299,13 @@
                     }
                   },
                   "stackingKey": {
-                    "type": "getAllowStackingKey"
+                    "type": "getStackingKeyFromAbilityData",
+                    "dataField": "D",
+                    "flag": "MOVEMENT",
+                    "nonStackingKey": {
+                      "type": "rawString",
+                      "value": "poisonMovement"
+                    }
                   },
                   "value": {
                     "type": "negativeFloat",
@@ -326,7 +344,13 @@
                     }
                   },
                   "stackingKey": {
-                    "type": "getAllowStackingKey"
+                    "type": "getStackingKeyFromAbilityData",
+                    "dataField": "D",
+                    "flag": "ATTACKRATE",
+                    "nonStackingKey": {
+                      "type": "rawString",
+                      "value": "poisonAttackRate"
+                    }
                   },
                   "value": {
                     "type": "negativeFloat",

@@ -713,6 +713,42 @@ Requirement 由本批 MODIFIED delta 同步这一口径修正。
 三分台账 `112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 51 / 302 不变；
 不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
 
+## 二十四、毒法球叠加类型与叠加键形状（2027-01-01）
+
+`openspec/changes/2027-01-01-poison-stacking-key-shape` 承接
+`2027-01-01-soul-burn-stat-buff-wiring`，按「配置已用 `dataField`」口径
+复算剩余 278 行 / 116 个 code，其中 `unitAttackModifiers.json` 的
+`Apoi` / `Apo2` / `Aven` / `Aspo` 各只剩 `Poi4` / `Spo4`（`data=4`，
+叠加类型）一条边界。在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`Poi4` / `Spo4` 的 `type=stackFlags`，`useSpecific` 为
+`Apoi,Apo2,Aven,ACvs,ANpa` 与 `Aspo`，四个目标 code 的 `DataD1=1`；
+`UI\WorldEditStrings.txt` 的 5653–5656 行依次给出
+`WESTRING_UE_STACKFLAGS_DAMAGE`（伤害）/ `MOVEMENT`（移动）/
+`ATTACKRATE`（攻击率）/ `KILLUNIT`（杀死单位）四个标签，
+对应 `stackFlags` 位序 1 / 2 / 4 / 8（`ANpa` 的 `DataD1=8`
+与杀死单位后召唤一致）。既有 `NonStackingStatBuff` 用
+`stackingKey` 决定是否叠加，`ALLOW_STACKING_KEY` 允许叠加，
+固定键让同类属性按既有 `CUnit` 合并口径不叠加。
+
+本批新增一个 `ABStringCallback` 顶层类型
+`ABCallbackGetStackingKeyFromAbilityData` 并注册
+`getStackingKeyFromAbilityData`：从 `LEVELDATA` / `CURRENTLEVEL`
+读 `dataField D` 的整数（`-` 视作 0），按 `flag` 的位判定后
+返回 `ALLOW_STACKING_KEY` 或 `nonStackingKey` 回调；
+不新增字段或方法到既有仿真类，不用 `switch`、lambda 与方法引用。
+`unitAttackModifiers.json` 两个毒球条目的四处
+`stackingKey(getAllowStackingKey)` 换成该形状，均带 `dataField D`，
+`MVSPDPCT` 用 `MOVEMENT` / `poisonMovement`，
+`ATKSPD` 用 `ATTACKRATE` / `poisonAttackRate`；
+毒伤害结构、`negativeFloat` 数值回调与成对移除动作不变。
+四个 code 的 `DataD1=1` 只有伤害位，因此减速属性改用固定键，
+伤害 dot 仍由既有 ticking buff 每层独立结算。
+`[取舍]` 位序由四个本地化标签顺序与 `ANpa` 的 `DataD1=8` 推定，
+属本项目可表达口径；`stackFlags` 的「按攻击者叠加」完整行为
+与 `ANpa` 的 `Poi4` 仍登记为边界，不声称与原版逐帧一致。
+三分台账 `112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 51 / 302 不变；
+不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)
