@@ -1123,6 +1123,31 @@ openwar3 只读取证（`openwar3/src/ai/plus/races.ts:41`、`:175`）
 三分台账 `112 + 205 + 97 = 414`、骨架计数 90 与表现绑定
 52 / 302 不变；不凭技能名猜列、不发明数值。
 
+## 三十七、三 pass 决策分层与瞄准层级（2027-01-01）
+
+`openspec/changes/2027-01-01-melee-ai-decision-layers` 是
+`2027-01-01-openwar3-melee-ai-module` 派生清单第 3 项。
+openwar3 只读取证：`openwar3/src/ai/casting.ts:44` 的
+`CAST_PERIOD=0.5` 给出施法 chooser 的独立半秒时钟
+（旁有 2s build pass 与 1s attack pass），`:75` 的
+`NEAR_DEATH=0.5` 与 AoE「至少 2 到 3 单位」门槛；
+`openwar3/src/ai/plus/targeting.ts` 给出「一条
+kill-priority ladder 两个 caller、难度决定瞄准质量、
+不追健康英雄」形态，`plus/profile.ts` 的
+`castTargeting`（naive/sound/expert）给出层级映射。
+本批新增 `CMeleeAIDecision` 只读顶层类型与契约单测：
+持有 `CMeleeAIDifficultyProfile`，用整数模运算给出
+build / army / cast 三 pass 的 20 Hz tick 周期门，
+按难度返回 naive / sound / expert 瞄准层级与
+AoE 保守门槛。`[取舍]` 本批只做周期门与层级读数、
+不下命令、不改 `CSimulation.update()`；
+`CAST_PERIOD=0.5` 由档位的 10 tick 承载，
+随机数仍用 `simulation.getSeededRandom()`，
+不复制 openwar3 的独立 Park–Miller 流，
+层级与门槛标 `[待核]`，不声称与原版逐帧一致。
+三分台账 `112 + 205 + 97 = 414`、骨架计数 90 与表现绑定
+52 / 302 不变；不凭技能名猜列、不发明数值。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

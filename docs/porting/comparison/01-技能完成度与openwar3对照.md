@@ -525,6 +525,18 @@ Insane 引擎项 / Normal 缺席形态，新增
 `Data` 列含义、不搬运 TS 源码、不声明与原版逐帧一致；
 三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
 
+`[已核]` 决策分层子模块（2027-01-01）就地记一笔：
+`openspec/changes/2027-01-01-melee-ai-decision-layers`
+按 `openwar3/src/ai/casting.ts:44`、`:75` 与
+`src/ai/plus/targeting.ts` 的形态，新增
+`CMeleeAIDecision` 只读三 pass 周期门与
+naive / sound / expert 瞄准层级、AoE 保守门槛，
+不改 `CSimulation.update()`、不引入独立随机流。
+`[取舍]` 层级与门槛为设计推断、标 `[待核]`；
+不据参考项目 handler 存在性反推 `Data` 列含义、
+不搬运 TS 源码、不声明与原版逐帧一致；
+三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`
