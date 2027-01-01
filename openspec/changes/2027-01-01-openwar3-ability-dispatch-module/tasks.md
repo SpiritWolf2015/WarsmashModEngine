@@ -20,10 +20,11 @@
   分区：新增 `AbilityDispatchRegistryContractTest.java`，不改配置。
   状态：已完成并归档同步主规格；本地提交 hash：`9d1506d2` /
   `830efa04` / `82bc0eab` / 归档提交 `d6ca0b0f`，均未推送。
-- [ ] 2.2 `2027-01-01-dispatch-numeric-and-effect-primitives`
+- [x] 2.2 `2027-01-01-dispatch-numeric-and-effect-primitives`
   —— 辅助数值 / 效果（伤害倍率）原语。
-  分区：`generalPassives.json`、`precisionAlignedAbilities.json`
-  与对应契约单测。状态：待完成；本地提交 hash：待填。
+  分区：`generalPassives.json`（`Amim` / `Aeth`）。
+  状态：已完成并归档同步主规格；本地提交 hash：`a2a7aa3e` /
+  `3c2e09d5`，均未推送；缺口清单 255 行 / 109 code → 253 行 / 107 code。
 - [ ] 2.3 `2027-01-01-dispatch-damage-effect-primitives`
   —— 效果（`spellDamage` / 最大值）原语。
   分区：`channelAbilities.json` 与 `ChannelAbilitiesConfigurationTest`。
