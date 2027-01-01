@@ -789,7 +789,11 @@ getAbilityCastTime)` 后按 `for(getAbilityDataAsInteger E)` 次
 毒 dot 的「非致命」与不可驱散仍登记为边界，
 不声称与原版逐帧一致；位序由四个本地化标签顺序与
 `ANpa` 的 `DataD1=8` 推定，属本项目可表达口径。
-三分台账 `112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 51 / 302 不变；
+三分台账 `112 + 212 + 90 = 414`、骨架计数 90 不变；表现绑定按
+里程碑宽口径（动作 type 含 `Effect` / `Lightning` / `Splat` / `Sound` / `Art`）
+由 51 / 302 变为 52 / 302，原因是 `createDeathReplacementEffect` /
+`removeDeathReplacementEffect` 的 type 名含 `Effect`，属文本命中，
+不是新增画面表现机制，不虚构对齐结论。
 不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
 
 ## See also
