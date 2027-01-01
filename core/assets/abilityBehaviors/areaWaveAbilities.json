@@ -4,9 +4,6 @@
       "ids": [
         {
           "id": "ACbf"
-        },
-        {
-          "id": "ACtc"
         }
       ],
       "type": "NORMAL_POINTTARGET",
@@ -44,6 +41,186 @@
               "damage": {
                 "type": "getAbilityDataAsFloat",
                 "dataField": "A"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "ACtc"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+          "location": {
+            "type": "getTargetedLocation"
+          },
+          "range": {
+            "type": "getAbilityArea"
+          },
+          "condition": {
+            "type": "isUnitValidTarget",
+            "target": {
+              "type": "getMatchingUnit"
+            }
+          },
+          "iterationActions": [
+            {
+              "type": "damageTarget",
+              "source": {
+                "type": "getCastingUnit"
+              },
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "damageType": {
+                "type": "getDamageTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "MAGIC"
+                }
+              },
+              "damage": {
+                "type": "f+",
+                "value1": {
+                  "type": "getAbilityDataAsFloat",
+                  "dataField": "A"
+                },
+                "value2": {
+                  "type": "getAbilityDataAsFloat",
+                  "dataField": "B"
+                }
+              }
+            },
+            {
+              "type": "createTimedBuff",
+              "buffId": {
+                "type": "getFirstBuffId"
+              },
+              "duration": {
+                "type": "getAbilityDuration"
+              },
+              "onAddActions": [
+                {
+                  "type": "createNonStackingStatBuff",
+                  "buffType": {
+                    "type": "getNonStackingStatBuffTypeFromString",
+                    "id": {
+                      "type": "rawString",
+                      "value": "MVSPDPCT"
+                    }
+                  },
+                  "stackingKey": {
+                    "type": "getAllowStackingKey"
+                  },
+                  "value": {
+                    "type": "negativeFloat",
+                    "value": {
+                      "type": "getAbilityDataAsFloat",
+                      "dataField": "C"
+                    }
+                  }
+                },
+                {
+                  "type": "addNonStackingStatBuff",
+                  "targetUnit": {
+                    "type": "getBuffedUnit"
+                  },
+                  "buff": {
+                    "type": "getLastCreatedNonStackingStatBuff"
+                  }
+                },
+                {
+                  "type": "storeValueLocally",
+                  "key": {
+                    "type": "rawString",
+                    "value": "ctctMvspd"
+                  },
+                  "valueToStore": {
+                    "type": "getLastCreatedNonStackingStatBuff"
+                  }
+                },
+                {
+                  "type": "createNonStackingStatBuff",
+                  "buffType": {
+                    "type": "getNonStackingStatBuffTypeFromString",
+                    "id": {
+                      "type": "rawString",
+                      "value": "ATKSPD"
+                    }
+                  },
+                  "stackingKey": {
+                    "type": "getAllowStackingKey"
+                  },
+                  "value": {
+                    "type": "negativeFloat",
+                    "value": {
+                      "type": "getAbilityDataAsFloat",
+                      "dataField": "D"
+                    }
+                  }
+                },
+                {
+                  "type": "addNonStackingStatBuff",
+                  "targetUnit": {
+                    "type": "getBuffedUnit"
+                  },
+                  "buff": {
+                    "type": "getLastCreatedNonStackingStatBuff"
+                  }
+                },
+                {
+                  "type": "storeValueLocally",
+                  "key": {
+                    "type": "rawString",
+                    "value": "ctctAtkspd"
+                  },
+                  "valueToStore": {
+                    "type": "getLastCreatedNonStackingStatBuff"
+                  }
+                }
+              ],
+              "onRemoveActions": [
+                {
+                  "type": "removeNonStackingStatBuff",
+                  "targetUnit": {
+                    "type": "getBuffedUnit"
+                  },
+                  "buff": {
+                    "type": "getStoredNonStackingStatBuffByKey",
+                    "key": {
+                      "type": "rawString",
+                      "value": "ctctMvspd"
+                    }
+                  }
+                },
+                {
+                  "type": "removeNonStackingStatBuff",
+                  "targetUnit": {
+                    "type": "getBuffedUnit"
+                  },
+                  "buff": {
+                    "type": "getStoredNonStackingStatBuffByKey",
+                    "key": {
+                      "type": "rawString",
+                      "value": "ctctAtkspd"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "addBuff",
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedBuff"
               }
             }
           ]

@@ -372,6 +372,23 @@ ticking buff 毒伤害、成对 stat buff 与
 不声明与原版逐帧一致；热更 Java 25 语法子集与 H1/H2/H3/H4 不变，
 三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
 
+`[已核]` 速度因素共享条目批次（2027-01-01）就地记一笔：
+`openspec/changes/2027-01-01-slow-factor-shared-entries` 按 1.27a
+`Units\AbilityMetaData.slk` / `Units\AbilityData.slk` 确认
+`ACtc` 的 `Ctc2`~`Ctc4` 与 `Aliq` 的 `liq2`~`liq4`、
+`Acor` 的 B / C 列为 `-` 后，把
+`areaWaveAbilities.json` 的 `['ACbf','ACtc']` 与
+`dataDrivenPassives.json` 的 `['Acor','Aliq']` 按 code 拆开，
+再用既有 `f+` / `createNonStackingStatBuff` /
+`removeNonStackingStatBuff` / `negativeFloat` /
+`getAbilityDataAsFloat` 接上五条列，stat buff 随 buff 生命周期
+成对挂载与移除，不新增 Java 形状。
+`[取舍]` `negativeFloat` 把因素取负后作为 `ATKSPD` / `MVSPDPCT`
+的值属本项目可表达口径，`liq4` 修理允许仍登记为边界；
+不据参考项目 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
+不声明与原版逐帧一致；热更 Java 25 语法子集与 H1/H2/H3/H4 不变，
+三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`

@@ -21,7 +21,109 @@
       "ids": [
         {
           "id": "Acor"
+        }
+      ],
+      "type": "PASSIVE",
+      "onAddAbility": [
+        {
+          "type": "createAttackPostDamageListener",
+          "actions": [
+            {
+              "type": "createTimedTickingBuff",
+              "buffId": {
+                "type": "getFirstBuffId"
+              },
+              "duration": {
+                "type": "getAbilityDuration",
+                "target": {
+                  "type": "getAttackedUnit"
+                }
+              },
+              "onTickActions": [
+                {
+                  "type": "periodicExecute",
+                  "delaySeconds": {
+                    "type": "rawFloat",
+                    "value": "1"
+                  },
+                  "unique": {
+                    "type": "rawString",
+                    "value": "passiveDot"
+                  },
+                  "periodicActions": [
+                    {
+                      "type": "damageTarget",
+                      "source": {
+                        "type": "getBuffCastingUnit"
+                      },
+                      "target": {
+                        "type": "getBuffedUnit"
+                      },
+                      "damageType": {
+                        "type": "getDamageTypeFromString",
+                        "id": {
+                          "type": "rawString",
+                          "value": "MAGIC"
+                        }
+                      },
+                      "damage": {
+                        "type": "getAbilityDataAsFloat",
+                        "dataField": "A"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "addBuff",
+              "target": {
+                "type": "getAttackedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedBuff"
+              }
+            }
+          ]
         },
+        {
+          "type": "storeValueLocally",
+          "key": {
+            "type": "rawString",
+            "value": "dotListener"
+          },
+          "valueToStore": {
+            "type": "getLastCreatedAttackPostDamageListener"
+          }
+        },
+        {
+          "type": "addAttackPostDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "listener": {
+            "type": "getLastCreatedAttackPostDamageListener"
+          }
+        }
+      ],
+      "onRemoveAbility": [
+        {
+          "type": "removeAttackPostDamageListener",
+          "targetUnit": {
+            "type": "getCastingUnit"
+          },
+          "listener": {
+            "type": "getStoredAttackPostDamageListenerByKey",
+            "key": {
+              "type": "rawString",
+              "value": "dotListener"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
         {
           "id": "Aliq"
         }
@@ -75,6 +177,114 @@
                       }
                     }
                   ]
+                }
+              ],
+              "onAddActions": [
+                {
+                  "type": "createNonStackingStatBuff",
+                  "buffType": {
+                    "type": "getNonStackingStatBuffTypeFromString",
+                    "id": {
+                      "type": "rawString",
+                      "value": "MVSPDPCT"
+                    }
+                  },
+                  "stackingKey": {
+                    "type": "getAllowStackingKey"
+                  },
+                  "value": {
+                    "type": "negativeFloat",
+                    "value": {
+                      "type": "getAbilityDataAsFloat",
+                      "dataField": "B"
+                    }
+                  }
+                },
+                {
+                  "type": "addNonStackingStatBuff",
+                  "targetUnit": {
+                    "type": "getBuffedUnit"
+                  },
+                  "buff": {
+                    "type": "getLastCreatedNonStackingStatBuff"
+                  }
+                },
+                {
+                  "type": "storeValueLocally",
+                  "key": {
+                    "type": "rawString",
+                    "value": "liqMvspd"
+                  },
+                  "valueToStore": {
+                    "type": "getLastCreatedNonStackingStatBuff"
+                  }
+                },
+                {
+                  "type": "createNonStackingStatBuff",
+                  "buffType": {
+                    "type": "getNonStackingStatBuffTypeFromString",
+                    "id": {
+                      "type": "rawString",
+                      "value": "ATKSPD"
+                    }
+                  },
+                  "stackingKey": {
+                    "type": "getAllowStackingKey"
+                  },
+                  "value": {
+                    "type": "negativeFloat",
+                    "value": {
+                      "type": "getAbilityDataAsFloat",
+                      "dataField": "C"
+                    }
+                  }
+                },
+                {
+                  "type": "addNonStackingStatBuff",
+                  "targetUnit": {
+                    "type": "getBuffedUnit"
+                  },
+                  "buff": {
+                    "type": "getLastCreatedNonStackingStatBuff"
+                  }
+                },
+                {
+                  "type": "storeValueLocally",
+                  "key": {
+                    "type": "rawString",
+                    "value": "liqAtkspd"
+                  },
+                  "valueToStore": {
+                    "type": "getLastCreatedNonStackingStatBuff"
+                  }
+                }
+              ],
+              "onRemoveActions": [
+                {
+                  "type": "removeNonStackingStatBuff",
+                  "targetUnit": {
+                    "type": "getBuffedUnit"
+                  },
+                  "buff": {
+                    "type": "getStoredNonStackingStatBuffByKey",
+                    "key": {
+                      "type": "rawString",
+                      "value": "liqMvspd"
+                    }
+                  }
+                },
+                {
+                  "type": "removeNonStackingStatBuff",
+                  "targetUnit": {
+                    "type": "getBuffedUnit"
+                  },
+                  "buff": {
+                    "type": "getStoredNonStackingStatBuffByKey",
+                    "key": {
+                      "type": "rawString",
+                      "value": "liqAtkspd"
+                    }
+                  }
                 }
               ]
             },

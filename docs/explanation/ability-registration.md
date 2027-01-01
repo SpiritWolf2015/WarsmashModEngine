@@ -796,6 +796,49 @@ getAbilityCastTime)` 后按 `for(getAbilityDataAsInteger E)` 次
 不是新增画面表现机制，不虚构对齐结论。
 不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
 
+## 二十六、速度因素共享条目的逐 code 分发（2027-01-01）
+
+`openspec/changes/2027-01-01-slow-factor-shared-entries` 承接
+`2027-01-01-parasite-killunit-behavior`，按「配置已用 `dataField`」口径
+复算剩余 270 行 / 111 个 code：两组「移动/攻击速度减少」语义行都落在
+共享条目里，且同字母对不同 code 不同义。在 Debian 13 VM 上以 1.27a
+正版资产只读复核：`areaWaveAbilities.json` 的 `ACtc`
+（Thunder Clap (Creep)）有 `Ctc2(B,对目标的额外伤害)` /
+`Ctc3(C,移动速度减少)` / `Ctc4(D,攻击速度减少)`，
+`DataA1=70` / `DataB1=0` / `DataC1=0.25` / `DataD1=0.25`，
+`Area1=250`，`BuffID1=BCtc`；`dataDrivenPassives.json` 的
+`Aliq`（Liquid Fire）有 `liq2(B,移动速度减少)` /
+`liq3(C,攻击速度减少)` / `liq4(D,修理允许)`，
+`DataA1=8` / `DataB1=0` / `DataC1=0.8` / `DataD1=0`，
+`BuffID1=Bliq`；`Acor` 只有 `Cor1(A,每秒伤害)`，其 `DataB1` /
+`DataC1` 为 `-`，不能在共享条目内按字母接线。
+
+本批不新增 Java 形状：两个共享条目各按 code 拆成两个同文件条目
+（`areaWaveAbilities.json` 共 7 个、`dataDrivenPassives.json` 共 13 个）。
+`['ACtc']` 保留 `iterateUnitsInRangeOfLocationMatchingCondition` 结构，
+把 `damageTarget.damage` 改为
+`f+(getAbilityDataAsFloat A, getAbilityDataAsFloat B)` 接 `Ctc2`，
+并给每个 `getEnumUnit` 挂
+`createTimedBuff(getFirstBuffId, getAbilityDuration)`：
+其 `onAddActions` / `onRemoveActions` 用 `MVSPDPCT` +
+`negativeFloat(getAbilityDataAsFloat C)` 接 `Ctc3`、
+`ATKSPD` + `negativeFloat(getAbilityDataAsFloat D)` 接 `Ctc4`。
+`['Aliq']` 的 `createTimedTickingBuff` 补 `onAddActions` /
+`onRemoveActions`，用 `MVSPDPCT` +
+`negativeFloat(getAbilityDataAsFloat B)` 接 `liq2`、
+`ATKSPD` + `negativeFloat(getAbilityDataAsFloat C)` 接 `liq3`。
+每个 stat buff 经 `addNonStackingStatBuff(getBuffedUnit, ...)` 挂载、
+`storeValueLocally` 保存，并由 `removeNonStackingStatBuff` 配
+`getStoredNonStackingStatBuffByKey` 成对移除；`stackingKey` 用
+`getAllowStackingKey`，数值一律经数据回调读取。
+`[取舍]` `negativeFloat` 把因素取负后作为 `ATKSPD` / `MVSPDPCT`
+的值属本项目可表达口径；同一施法对多个单位 iterate 时
+`storeValueLocally` 的键按 `castId` 组合，沿用既有批次口径，
+不声称与原版逐帧一致。`liq4 修理允许`、`ACbf` 的 `Ucs*` / `Nbf5`
+与其余无既有形状的字段登记为边界。
+三分台账 `112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 52 / 302 不变；
+不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

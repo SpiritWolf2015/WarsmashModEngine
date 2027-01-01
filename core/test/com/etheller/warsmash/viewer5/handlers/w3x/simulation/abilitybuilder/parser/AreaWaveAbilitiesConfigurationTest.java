@@ -31,39 +31,75 @@ public class AreaWaveAbilitiesConfigurationTest {
 		assertTrue(json.contains("createTimedTickingBuff"), "waves must use the existing ticking buff template");
 		assertTrue(json.contains("subtractMp"), "death and decay must apply the confirmed per-unit mana loss");
 		assertTrue(json.contains("getFirstEffectId"), "effect models must come from the EfctID1 asset row");
+		assertTrue(json.contains("\"type\": \"f+\""), "Ctc2 extra damage must use the existing f+ shape");
+		assertTrue(json.contains("createNonStackingStatBuff"), "Ctc3/Ctc4 must use existing stat buffs");
+		assertTrue(json.contains("removeNonStackingStatBuff"), "stat buffs must be removed in pairs");
+		assertTrue(json.contains("getStoredNonStackingStatBuffByKey"), "removal must read stored buffs");
+		assertTrue(json.contains("negativeFloat"), "slow factors must be negative float callbacks");
+		assertTrue(json.contains("\"dataField\": \"B\""), "Ctc2 extra damage field must be named");
+		assertTrue(json.contains("\"dataField\": \"C\""), "Ctc3 slow field must be named");
+		assertTrue(json.contains("\"dataField\": \"D\""), "Ctc4 slow field must be named");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
-		assertEquals(6, file.getAbilityList().size());
-		assertEquals(List.of("ACbf", "ACtc"), idsOf(file.getAbilityList().get(0)));
-		assertEquals(List.of("Adtn"), idsOf(file.getAbilityList().get(1)));
-		assertEquals(List.of("Advm"), idsOf(file.getAbilityList().get(2)));
-		assertEquals(List.of("AOeq"), idsOf(file.getAbilityList().get(3)));
-		assertEquals(List.of("Alsh"), idsOf(file.getAbilityList().get(4)));
-		assertEquals(List.of("ANmo"), idsOf(file.getAbilityList().get(5)));
+			assertEquals(7, file.getAbilityList().size());
+			assertEquals(List.of("ACbf"), idsOf(file.getAbilityList().get(0)));
+			assertEquals(List.of("ACtc"), idsOf(file.getAbilityList().get(1)));
+			assertEquals(List.of("Adtn"), idsOf(file.getAbilityList().get(2)));
+			assertEquals(List.of("Advm"), idsOf(file.getAbilityList().get(3)));
+			assertEquals(List.of("AOeq"), idsOf(file.getAbilityList().get(4)));
+			assertEquals(List.of("Alsh"), idsOf(file.getAbilityList().get(5)));
+			assertEquals(List.of("ANmo"), idsOf(file.getAbilityList().get(6)));
 		for (final AbilityBuilderParser parser : file.getAbilityList()) {
 			assertEquals(AbilityBuilderType.NORMAL_POINTTARGET, parser.getType());
 			assertNotNull(parser.getOnEndCasting());
 			assertTrue(!parser.getOnEndCasting().isEmpty());
 		}
-		assertEquals(3, file.getAbilityList().get(3).getOnEndCasting().size());
-		assertEquals(3, file.getAbilityList().get(5).getOnEndCasting().size());
-		final List<String> ranges = new ArrayList<>();
-		final List<String> damages = new ArrayList<>();
-		final List<String> durations = new ArrayList<>();
-		collectFieldTypes(JsonParser.parseString(json), "range", ranges);
-		collectFieldTypes(JsonParser.parseString(json), "damage", damages);
-		collectFieldTypes(JsonParser.parseString(json), "duration", durations);
-		assertTrue(!ranges.isEmpty(), "area iteration must be present");
-		assertTrue(!damages.isEmpty(), "damage actions must be present");
-		for (final String type : ranges) {
-			assertEquals("getAbilityArea", type, "radius must not be a literal");
-		}
-		for (final String type : damages) {
-			assertEquals("getAbilityDataAsFloat", type, "damage must not be a literal");
-		}
+			assertEquals(3, file.getAbilityList().get(4).getOnEndCasting().size());
+			assertEquals(3, file.getAbilityList().get(6).getOnEndCasting().size());
+			final List<String> ranges = new ArrayList<>();
+			final List<String> damages = new ArrayList<>();
+			final List<String> durations = new ArrayList<>();
+			final List<String> operands = new ArrayList<>();
+			collectFieldTypes(JsonParser.parseString(json), "range", ranges);
+			collectFieldTypes(JsonParser.parseString(json), "damage", damages);
+			collectFieldTypes(JsonParser.parseString(json), "duration", durations);
+			collectAddFloatOperandTypes(JsonParser.parseString(json), operands);
+			assertTrue(!ranges.isEmpty(), "area iteration must be present");
+			assertTrue(!damages.isEmpty(), "damage actions must be present");
+			for (final String type : ranges) {
+					assertEquals("getAbilityArea", type, "radius must not be a literal");
+			}
+			for (final String type : damages) {
+				assertTrue("getAbilityDataAsFloat".equals(type) || "f+".equals(type), "damage must not be a literal");
+			}
+			for (final String type : operands) {
+					assertEquals("getAbilityDataAsFloat", type, "f+ operands must come from data fields");
+			}
 		for (final String type : durations) {
 			assertEquals("getAbilityDuration", type, "duration must not be a literal");
+		}
+	}
+
+	private static void collectAddFloatOperandTypes(final JsonElement element, final List<String> out) {
+		if (element.isJsonObject()) {
+			final JsonObject object = element.getAsJsonObject();
+			final JsonElement type = object.get("type");
+			if ((type != null) && "f+".equals(type.getAsString())) {
+				for (final String operand : new String[] { "value1", "value2" }) {
+					final JsonElement value = object.get(operand);
+					if ((value != null) && value.isJsonObject()) {
+						out.add(value.getAsJsonObject().get("type").getAsString());
+					}
+				}
+			}
+			for (final String key : object.keySet()) {
+				collectAddFloatOperandTypes(object.get(key), out);
+			}
+		} else if (element.isJsonArray()) {
+			for (final JsonElement child : element.getAsJsonArray()) {
+				collectAddFloatOperandTypes(child, out);
+			}
 		}
 	}
 
