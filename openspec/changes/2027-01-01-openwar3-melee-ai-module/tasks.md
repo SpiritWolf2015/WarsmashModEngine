@@ -17,10 +17,11 @@
 
 ## 2. 派生清单（串行，完成后回写状态）
 
-- [ ] 2.1 `2027-01-01-melee-ai-difficulty-profile`
+- [x] 2.1 `2027-01-01-melee-ai-difficulty-profile`
   —— 三档难度档位与槽位注册表契约。
   分区：新增 `CMeleeAIDifficultyProfile` 与契约单测。
-  状态：待完成；本地提交 hash：待填。
+  状态：已完成并归档同步主规格；本地提交 hash：`c2f7df57` /
+  `dbcddf4b`，均未推送；新 Java 文件变更行覆盖 34/34 (100%)。
 - [ ] 2.2 `2027-01-01-melee-ai-race-ports`
   —— 四族 AI 端口与不作弊策略表。
   分区：新增端口类型与契约单测。状态：待完成；本地提交 hash：待填。
