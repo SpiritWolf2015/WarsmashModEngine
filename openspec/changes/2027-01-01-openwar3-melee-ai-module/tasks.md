@@ -32,10 +32,11 @@
   分区：新增 `CMeleeAIDecision` 与契约单测。
   状态：已完成并归档同步主规格；本地提交 hash：`a307d0e8` /
   `acf2da67`，均未推送；新 Java 文件变更行覆盖 15/15 (100%)。
-- [ ] 2.4 `2027-01-01-melee-ai-player-state`
+- [x] 2.4 `2027-01-01-melee-ai-player-state`
   —— AI 玩家状态与 20 Hz 步进接线。
   分区：新增 `CMeleeAIPlayer`、`JassAIEnvironment` 方法体与契约单测。
-  状态：待完成；本地提交 hash：待填。
+  状态：已完成并归档同步主规格；本地提交 hash：`eb068c43` /
+  `7aae5e7d`，均未推送；新 Java 文件变更行覆盖 18/18 (100%)。
 - [ ] 2.5 `2027-01-01-melee-ai-lan-slots`
   —— 联机槽位与共用可用性门契约。
   分区：新增槽位契约与契约单测。状态：待完成；本地提交 hash：待填。
