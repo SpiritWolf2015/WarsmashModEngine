@@ -9,9 +9,6 @@
           "id": "Ahwd"
         },
         {
-          "id": "Asta"
-        },
-        {
           "id": "ANto"
         }
       ],
@@ -43,6 +40,113 @@
           "type": "addBuff",
           "target": {
             "type": "getLastCreatedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "id": "Asta"
+        }
+      ],
+      "type": "NORMAL_POINTTARGET",
+      "onEndCasting": [
+        {
+          "type": "storeValueLocally",
+          "key": {
+            "type": "rawString",
+            "value": "trapLoc"
+          },
+          "valueToStore": {
+            "type": "getTargetedLocation"
+          }
+        },
+        {
+          "type": "createTimedBuff",
+          "buffId": {
+            "type": "getFirstBuffId"
+          },
+          "duration": {
+            "type": "getAbilityDataAsFloat",
+            "dataField": "A"
+          },
+          "onExpireActions": [
+            {
+              "type": "createTimedLifeBuff",
+              "buffId": {
+                "type": "getFirstBuffId"
+              },
+              "duration": {
+                "type": "getAbilityDuration"
+              },
+              "explode": {
+                "type": "rawBoolean",
+                "value": "false"
+              }
+            },
+            {
+              "type": "createUnit",
+              "id": {
+                "type": "getAbilityUnitId"
+              },
+              "loc": {
+                "type": "getTargetedLocation"
+              }
+            },
+            {
+              "type": "addBuff",
+              "target": {
+                "type": "getLastCreatedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedBuff"
+              }
+            },
+            {
+              "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+              "location": {
+                "type": "getStoredLocationByKey",
+                "key": {
+                  "type": "rawString",
+                  "value": "trapLoc"
+                }
+              },
+              "range": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "C"
+              },
+              "condition": {
+                "type": "isUnitValidTarget",
+                "target": {
+                  "type": "getMatchingUnit"
+                }
+              },
+              "iterationActions": [
+                {
+                  "type": "addStunBuff",
+                  "target": {
+                    "type": "getEnumUnit"
+                  },
+                  "buffId": {
+                    "type": "getFirstBuffId"
+                  },
+                  "duration": {
+                    "type": "getAbilityDataAsFloat",
+                    "dataField": "D"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getCastingUnit"
           },
           "buff": {
             "type": "getLastCreatedBuff"

@@ -1025,6 +1025,33 @@ base `code` 查 `codeToAbilityTypeDefinition`。
 三分台账 `112 + 205 + 97 = 414`、骨架计数 90 与表现绑定 52 / 302 不变；
 不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
 
+## 三十三、Stasis Trap 的激活延迟与范围眩晕（2027-01-01）
+
+`openspec/changes/2027-01-01-dispatch-state-and-control-primitives`
+是 `2027-01-01-openwar3-ability-dispatch-module` 派生清单第 4 项，
+把 openwar3 `SpellApi` 的 `applyBuff` / stun / `unitsInArea`
+原语映射到本项目 `createTimedBuff` 的 `onExpireActions`、
+`addStunBuff` 与范围迭代形状。
+在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`Asta`（Stasis Trap）的 `Sta1(A,激活延迟)=10`、
+`Sta2(B,侦察范围)=250`、`Sta3(C,爆炸范围)=400`、
+`Sta4(D,眩晕持续时间)=6`，`UnitID1=otot`、`BuffID1=Bsta`。
+`summonedWards.json` 的 `['Aeye','Ahwd','Asta','ANto']`
+按 code 分发拆为 `['Aeye','Ahwd','ANto']` 与 `['Asta']`，
+后者以 `storeValueLocally(trapLoc)` 保存位置，
+`createTimedBuff(duration=getAbilityDataAsFloat A)` 的
+`onExpireActions` 保留既有 `createTimedLifeBuff` /
+`createUnit` / `addBuff`，并追加
+`iterateUnitsInRangeOfLocationMatchingCondition(
+range=getAbilityDataAsFloat C)` 配
+`addStunBuff(duration=getAbilityDataAsFloat D)`。
+`[取舍]` 以施法者 timed buff 到期触发陷阱激活、
+`Bsta` 同时用于延迟与眩晕标记属本项目可表达口径；
+`Sta2(B,侦察范围)` 需视野修饰形状，登记边界，
+不声称与原版逐帧一致。
+三分台账 `112 + 205 + 97 = 414`、骨架计数 90 与表现绑定 52 / 302 不变；
+不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

@@ -479,6 +479,18 @@ ticking buff 毒伤害、成对 stat buff 与
 反推 `Data` 列含义、不搬运 TS 源码、不声明与原版逐帧一致；
 三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
 
+`[已核]` 状态与控制原语子模块（2027-01-01）就地记一笔：
+`openspec/changes/2027-01-01-dispatch-state-and-control-primitives`
+按 1.27a 资产确认 `Asta` 的 `Sta1=10` / `Sta3=400` / `Sta4=6` 后，
+把 4-id 共享守卫条目按 code 拆开，以 `createTimedBuff` 的
+`onExpireActions` + `addStunBuff` + 范围迭代接上三列，
+沿用既有形状、不新增 Java 形状。
+`[取舍]` 到期触发与 `Bsta` 复用属本项目可表达口径，
+`Sta2 侦察范围` 需视野修饰形状仍登记为边界；
+不据参考项目 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
+不声明与原版逐帧一致；三分台账 `112 / 212 / 90 = 414`
+与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`
