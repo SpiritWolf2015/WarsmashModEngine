@@ -1078,6 +1078,29 @@ location=getTargetedLocation, range=getAbilityArea)` 配
 三分台账 `112 + 205 + 97 = 414`、骨架计数 90 与表现绑定 52 / 302 不变；
 不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
 
+## 三十五、三档电脑 AI 的只读难度档位（2027-01-01）
+
+`openspec/changes/2027-01-01-melee-ai-difficulty-profile` 是
+`2027-01-01-openwar3-melee-ai-module` 派生清单第 1 项。
+openwar3 只读取证（`openwar3/docs/melee-ai.md:243`）给出三档
+电脑的难度分布：`MELEE_NEWBIE=1` / `NORMAL=2` / `INSANE=3`
+（Easy / Normal / Insane），Easy 全在脚本（rank>1 升级、
+第二/第三英雄、塔、tier-2/3 生产、开局 `Sleep(240)` 与
+波间 `Sleep(60)`），Insane 全在引擎（双倍采集在 deposit 结算、
+无视战争迷雾），Normal 是两者的缺席。
+本批新增 `CMeleeAIDifficultyProfile` 只读顶层类型与契约单测，
+按 `AIDifficulty` 给出 build / army / cast 周期 tick、
+升级与英雄上限、防御延迟、迷雾门与采集倍率，
+周期按 20 Hz 固定步长换算（`CAST_PERIOD=0.5` 为 10 tick）。
+`[取舍]` 除 `CAST_PERIOD` 与 common.ai sleep 形态外，
+档位数值按本项目口径与设计推断得出、登记 `[待核]`，
+借鉴 `openwar3/src/ai/plus/profile.ts` 自述
+「tuning 不是参考数据」的纪律；本批不改采集或迷雾结算，
+不引入独立随机流、墙钟时间或线程调度，
+不声称与 War3 三档电脑数值一致。
+三分台账 `112 + 205 + 97 = 414`、骨架计数 90 与表现绑定
+52 / 302 不变；不凭技能名猜列、不发明数值。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

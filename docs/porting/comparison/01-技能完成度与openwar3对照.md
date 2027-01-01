@@ -503,6 +503,17 @@ ticking buff 毒伤害、成对 stat buff 与
 不声明与原版逐帧一致；三分台账 `112 / 212 / 90 = 414`
 与骨架计数 90 不变。
 
+`[已核]` 三档难度档位子模块（2027-01-01）就地记一笔：
+`openspec/changes/2027-01-01-melee-ai-difficulty-profile`
+按 `openwar3/docs/melee-ai.md:243` 的 Easy 脚本守卫 /
+Insane 引擎项 / Normal 缺席形态，新增
+`CMeleeAIDifficultyProfile` 只读档位与契约单测，
+周期按 20 Hz 固定步长换算，不引入独立随机流或线程调度。
+`[取舍]` 档位数值为设计推断、标 `[待核]`，
+不改采集或迷雾结算；不据参考项目 handler 存在性反推
+`Data` 列含义、不搬运 TS 源码、不声明与原版逐帧一致；
+三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`
