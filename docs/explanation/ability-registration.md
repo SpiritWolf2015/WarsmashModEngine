@@ -1148,6 +1148,32 @@ AoE 保守门槛。`[取舍]` 本批只做周期门与层级读数、
 三分台账 `112 + 205 + 97 = 414`、骨架计数 90 与表现绑定
 52 / 302 不变；不凭技能名猜列、不发明数值。
 
+## 三十八、AI 玩家控制器与电脑槽位启动链（2027-01-01）
+
+`openspec/changes/2027-01-01-melee-ai-player-state` 是
+`2027-01-01-openwar3-melee-ai-module` 派生清单第 4 项。
+openwar3 只读取证（`openwar3/docs/melee-ai.md:548`、
+`openwar3/src/ai/aiPlayer.ts:246`、`:64`）给出
+authority 侧驱动、决策经与人类同一命令门、
+AI 不碰世界随机流的口径；本项目
+`JassAIEnvironment.startComputerPlayers()` / `startAI()`
+已有按槽位去重的 JASS AI 线程队列，
+`CSimulation.getSeededRandom()` 与 20 Hz `update()` 为确定性底座。
+本批新增 `CMeleeAIPlayer` 顶层类型（组合三档档位、
+四族端口与决策分层，`onTick` 按周期门累计决策计数、
+接受播种随机流但不抽取），并在 `JassAIEnvironment.startAI(...)`
+去重成功后按槽位登记控制器、提供只读诊断 getter。
+`CMeleeAIPlayerStartupContractTest` 覆盖电脑槽位登记、
+难度 / 端口 / 决策读数、去重、确定性序列与
+「播种随机流未被推进」断言。
+`[取舍]` 槽位种族由资产装配，本批按 human 端口兜底；
+Java 控制器与 JASS AI 线程共存、不下命令，
+完整 `Command` 门接入与 `CSimulation.update()` 驱动
+登记为后续边界；不引入独立随机流、墙钟或线程调度，
+不声称与 openwar3 或原版玩法一致。
+三分台账 `112 + 205 + 97 = 414`、骨架计数 90 与表现绑定
+52 / 302 不变；不凭技能名猜列、不发明数值。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

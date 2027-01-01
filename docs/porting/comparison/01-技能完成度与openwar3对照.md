@@ -537,6 +537,18 @@ naive / sound / expert 瞄准层级、AoE 保守门槛，
 不搬运 TS 源码、不声明与原版逐帧一致；
 三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
 
+`[已核]` AI 玩家控制器子模块（2027-01-01）就地记一笔：
+`openspec/changes/2027-01-01-melee-ai-player-state`
+按 `openwar3/docs/melee-ai.md:548` 与
+`src/ai/aiPlayer.ts:246` 的不作弊口径，新增
+`CMeleeAIPlayer` 并在 `JassAIEnvironment.startAI`
+按电脑槽位登记，周期门累计决策但不抽取播种随机流。
+`[取舍]` human 端口兜底、控制器不下命令，
+完整命令门与主循环驱动仍登记为边界；
+不据参考项目 handler 存在性反推 `Data` 列含义、
+不搬运 TS 源码、不声明与原版逐帧一致；
+三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`

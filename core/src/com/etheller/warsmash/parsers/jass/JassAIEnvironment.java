@@ -2,8 +2,10 @@ package com.etheller.warsmash.parsers.jass;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import com.etheller.interpreter.ast.debug.JassException;
@@ -13,6 +15,7 @@ import com.etheller.interpreter.ast.scope.TriggerExecutionScope;
 import com.etheller.interpreter.ast.util.InitializationDiagnostics;
 import com.etheller.interpreter.ast.util.JassProgram;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.ai.AIDifficulty;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.ai.CMeleeAIPlayer;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.config.CBasePlayer;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.config.War3MapConfig;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CMapControl;
@@ -25,6 +28,7 @@ public class JassAIEnvironment {
 	private final JassProgram jassProgramVisitor;
 	private final War3MapConfig mapConfig;
 	private final Set<Integer> startedPlayers = new HashSet<>();
+	private final Map<Integer, CMeleeAIPlayer> meleeAIPlayers = new HashMap<>();
 	private boolean aiMainThreadDeclared;
 
 	JassAIEnvironment(final JassProgram jassProgramVisitor, final War3MapConfig mapConfig) {
@@ -78,6 +82,7 @@ public class JassAIEnvironment {
 			return;
 		}
 		final AIDifficulty difficulty = getAIDifficulty(playerIndex);
+		this.meleeAIPlayers.put(playerIndex, new CMeleeAIPlayer(playerIndex, difficulty));
 		globals.queueThread(globals.createThread(AI_ENTRY_FUNCTION, Collections.emptyList(),
 				TriggerExecutionScope.EMPTY));
 		Jass2.LOGGER.info("Melee AI thread queued: player=" + playerIndex + " difficulty=" + difficulty
@@ -88,6 +93,11 @@ public class JassAIEnvironment {
 	public AIDifficulty getAIDifficulty(final int playerIndex) {
 		final AIDifficulty difficulty = this.mapConfig.getPlayer(playerIndex).getAIDifficulty();
 		return (difficulty == null) ? AIDifficulty.NORMAL : difficulty;
+	}
+
+	/** 返回按槽位登记的 Java AI 控制器，供诊断与确定性断言使用。 */
+	public Map<Integer, CMeleeAIPlayer> getMeleeAIPlayers() {
+		return Collections.unmodifiableMap(this.meleeAIPlayers);
 	}
 
 	/** 返回已排队 AI 线程的槽位索引，按升序，供诊断与确定性断言使用。 */
