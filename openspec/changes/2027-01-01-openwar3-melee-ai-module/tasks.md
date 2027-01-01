@@ -22,9 +22,11 @@
   分区：新增 `CMeleeAIDifficultyProfile` 与契约单测。
   状态：已完成并归档同步主规格；本地提交 hash：`c2f7df57` /
   `dbcddf4b`，均未推送；新 Java 文件变更行覆盖 34/34 (100%)。
-- [ ] 2.2 `2027-01-01-melee-ai-race-ports`
+- [x] 2.2 `2027-01-01-melee-ai-race-ports`
   —— 四族 AI 端口与不作弊策略表。
-  分区：新增端口类型与契约单测。状态：待完成；本地提交 hash：待填。
+  分区：新增 `CMeleeAIRacePort` 与契约单测。
+  状态：已完成并归档同步主规格；本地提交 hash：`38d6fa72` /
+  `28f21abd`，均未推送；新 Java 文件变更行覆盖 24/24 (100%)。
 - [ ] 2.3 `2027-01-01-melee-ai-decision-layers`
   —— 施法目标决策分层与周期门。
   分区：新增决策类型与契约单测。状态：待完成；本地提交 hash：待填。
