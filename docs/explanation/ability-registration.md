@@ -984,6 +984,26 @@ base `code` 查 `codeToAbilityTypeDefinition`。
 不把注册覆盖当成行为完成、不声称与原版或 openwar3 逐帧一致。
 三分台账 `112 + 205 + 97 = 414`、骨架计数 90 与表现绑定 52 / 302 不变。
 
+## 三十一、魔法免疫与变形免疫的数值门控（2027-01-01）
+
+`openspec/changes/2027-01-01-dispatch-numeric-and-effect-primitives`
+是 `2027-01-01-openwar3-ability-dispatch-module` 派生清单第 2 项，
+把 openwar3 `SpellApi` 的等级数值助手与效果原语映射到本项目
+`getAbilityDataAsFloat` / `getAbilityDataAsBoolean` /
+`multiplyDamageTakenMultiplier` 等既有形状。
+在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`Amim`（Magic Immunity）的 `mim1(A,魔法伤害因素)` `DataA1=0`，
+`Aeth`（Ghost (Visible)）的 `Eth1(A,变形免疫)` `bool` `DataA1=1`。
+`Amim` 补 `createDamageTakenModificationListener` +
+`multiplyDamageTakenMultiplier(getAbilityDataAsFloat A)` 的
+魔法 / 法术伤害倍率门控与成对移除；
+`Aeth` 的 `MORPH_IMMUNE` 挂载条件改为
+`and(bool(getAbilityDataAsBoolean A), bool(getAbilityDataAsBoolean B))`，
+保留 `Eth2` 既有口径。`[取舍]` `and` 组合属本项目可表达口径，
+不声称与原版逐帧一致。三分台账 `112 + 205 + 97 = 414`、
+骨架计数 90 与表现绑定 52 / 302 不变；
+不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

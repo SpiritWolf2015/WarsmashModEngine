@@ -457,6 +457,17 @@ ticking buff 毒伤害、成对 stat buff 与
 不声明与原版逐帧一致；三分台账 `112 / 212 / 90 = 414`
 与骨架计数 90 不变。
 
+`[已核]` 数值与效果原语子模块（2027-01-01）就地记一笔：
+`openspec/changes/2027-01-01-dispatch-numeric-and-effect-primitives`
+按 1.27a 资产确认 `Amim` 的 `mim1=0`、`Aeth` 的 `Eth1=1` 后，
+给 `Amim` 补魔法伤害倍率监听器与成对移除，
+把 `Aeth` 的 `MORPH_IMMUNE` 条件改为 `and(A,B)`，
+沿用 `getAbilityDataAsFloat` / `getAbilityDataAsBoolean` 既有形状，
+不新增 Java 形状。
+`[取舍]` `and` 组合保留 `Eth2` 口径，不据参考项目 handler
+存在性反推 `Data` 列含义、不搬运 TS 源码、不声明与原版逐帧一致；
+三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`
