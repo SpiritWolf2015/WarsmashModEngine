@@ -51,7 +51,7 @@ public class AbilityDispatchRegistryContractTest {
 				}
 			}
 		}
-		assertEquals(174, entries, "the semantic registry entry count must be reproducible");
+		assertEquals(175, entries, "the semantic registry entry count must be reproducible");
 		assertEquals(302, allIds.size(), "the configured id count must be reproducible");
 	}
 
