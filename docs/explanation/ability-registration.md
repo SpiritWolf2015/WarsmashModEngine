@@ -749,6 +749,49 @@ Requirement 由本批 MODIFIED delta 同步这一口径修正。
 三分台账 `112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 51 / 302 不变；
 不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
 
+## 二十五、Parasite 的 KILLUNIT 位与死亡召唤（2027-01-01）
+
+`openspec/changes/2027-01-01-parasite-killunit-behavior` 承接
+`2027-01-01-poison-stacking-key-shape`，按「配置已用 `dataField`」口径
+复算剩余 274 行 / 112 个 code：`complexSummons.json` 的 `ANpa` 只剩
+`Poi1(A,每秒伤害)` / `Poi2(B,攻击速度因素)` / `Poi3(C,移动速度因素)` /
+`Poi4(D,叠加类型)` 四条语义行，既有条目是「施法即召唤」的近似。
+在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`Units\AbilityData.slk` 的 `comments=Parasite`、`DataA1=5` /
+`DataB1=0` / `DataC1=0` / `DataD1=8` / `DataE1=1`
+（`Npa5` 召唤单位计算）、`UnitID1=ncfs`、
+`BuffID1=BNpa,BNpm`、`Dur1=30`、`Cast1=90`；
+`WESTRING_UE_STACKFLAGS_KILLUNIT`（杀死单位）对应位序 8，
+与 `ANpa` 的 `DataD1=8` 一致，说明该位的完整行为是
+「宿主死亡后召唤寄生虫」而非施法即召唤。
+
+本批新增一个 `ABCondition` 顶层类型 `ABConditionIsStackingFlagSet`
+并注册 `isStackingFlagSet`：`evaluate` 用
+`getAbilityDataAsInteger D` 读整数，按 `flag` 的位判定
+`(flags & bit) != 0`，位序与已归档叠加键形状同口径
+（1 / 2 / 4 / 8），不用 `switch`、lambda 与方法引用。
+`ANpa` 条目改为 `createTimedTickingBuff(getFirstBuffId,
+getAbilityDuration)`：`onTickActions` 用 `periodicExecute` +
+`damageTarget(getAbilityDataAsFloat A)` 接 `Poi1`；
+`onAddActions` 用 `ATKSPD` / `MVSPDPCT` 配
+`negativeFloat(getAbilityDataAsFloat B / C)` 接 `Poi2` / `Poi3`，
+`stackingKey` 沿用 `getStackingKeyFromAbilityData(dataField D)`，
+并挂 `createDeathReplacementEffect` / `addDeathReplacementEffect`：
+死亡动作以 `if(isStackingFlagSet(flags=getAbilityDataAsInteger D,
+flag KILLUNIT))` 门控，`createTimedLifeBuff(getSecondBuffId,
+getAbilityCastTime)` 后按 `for(getAbilityDataAsInteger E)` 次
+创建 `getAbilityUnitId` 单位（玩家取 `getBuffCastingUnit` 的所有者、
+位置取 `getDyingUnit`）；`onRemoveActions` 成对移除 stat buff
+与死亡替代监听器。
+`[取舍]` 按 `BuffID1` 顺序把第一 buff 给寄生毒、第二 buff 给
+召唤单位定时生命；`periodicExecute` 的每秒间隔是引擎固定 tick
+口径，不是资产时长。`stackFlags` 的「按攻击者叠加」、
+毒 dot 的「非致命」与不可驱散仍登记为边界，
+不声称与原版逐帧一致；位序由四个本地化标签顺序与
+`ANpa` 的 `DataD1=8` 推定，属本项目可表达口径。
+三分台账 `112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 51 / 302 不变；
+不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

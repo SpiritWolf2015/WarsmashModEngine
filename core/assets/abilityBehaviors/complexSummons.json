@@ -209,43 +209,288 @@
       "type": "NORMAL_UNITTARGET",
       "onEndCasting": [
         {
-          "type": "createTimedLifeBuff",
+          "type": "createTimedTickingBuff",
           "buffId": {
             "type": "getFirstBuffId"
           },
           "duration": {
-            "type": "getAbilityCastTime"
-          }
-        },
-        {
-          "type": "for",
-          "times": {
-            "type": "getAbilityDataAsInteger",
-            "dataField": "E"
+            "type": "getAbilityDuration"
           },
-          "actions": [
+          "onAddActions": [
             {
-              "type": "createUnit",
-              "id": {
-                "type": "getAbilityUnitId"
+              "type": "createNonStackingStatBuff",
+              "buffType": {
+                "type": "getNonStackingStatBuffTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "ATKSPD"
+                }
               },
-              "loc": {
-                "type": "getUnitLocation",
-                "unit": {
-                  "type": "getAbilityTargetedUnit"
+              "stackingKey": {
+                "type": "getStackingKeyFromAbilityData",
+                "dataField": "D",
+                "flag": "ATTACKRATE",
+                "nonStackingKey": {
+                  "type": "rawString",
+                  "value": "parasiteAtkspd"
+                }
+              },
+              "value": {
+                "type": "negativeFloat",
+                "value": {
+                  "type": "getAbilityDataAsFloat",
+                  "dataField": "B"
                 }
               }
             },
             {
-              "type": "addBuff",
-              "target": {
-                "type": "getLastCreatedUnit"
+              "type": "addNonStackingStatBuff",
+              "targetUnit": {
+                "type": "getBuffedUnit"
               },
               "buff": {
-                "type": "getLastCreatedBuff"
+                "type": "getLastCreatedNonStackingStatBuff"
+              }
+            },
+            {
+              "type": "storeValueLocally",
+              "key": {
+                "type": "rawString",
+                "value": "parasiteAtkspd"
+              },
+              "valueToStore": {
+                "type": "getLastCreatedNonStackingStatBuff"
+              }
+            },
+            {
+              "type": "createNonStackingStatBuff",
+              "buffType": {
+                "type": "getNonStackingStatBuffTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "MVSPDPCT"
+                }
+              },
+              "stackingKey": {
+                "type": "getStackingKeyFromAbilityData",
+                "dataField": "D",
+                "flag": "MOVEMENT",
+                "nonStackingKey": {
+                  "type": "rawString",
+                  "value": "parasiteMvspd"
+                }
+              },
+              "value": {
+                "type": "negativeFloat",
+                "value": {
+                  "type": "getAbilityDataAsFloat",
+                  "dataField": "C"
+                }
+              }
+            },
+            {
+              "type": "addNonStackingStatBuff",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedNonStackingStatBuff"
+              }
+            },
+            {
+              "type": "storeValueLocally",
+              "key": {
+                "type": "rawString",
+                "value": "parasiteMvspd"
+              },
+              "valueToStore": {
+                "type": "getLastCreatedNonStackingStatBuff"
+              }
+            },
+            {
+              "type": "createDeathReplacementEffect",
+              "actions": [
+                {
+                  "type": "if",
+                  "condition": {
+                    "type": "isStackingFlagSet",
+                    "flags": {
+                      "type": "getAbilityDataAsInteger",
+                      "dataField": "D"
+                    },
+                    "flag": "KILLUNIT"
+                  },
+                  "thenActions": [
+                    {
+                      "type": "createTimedLifeBuff",
+                      "buffId": {
+                        "type": "getSecondBuffId"
+                      },
+                      "duration": {
+                        "type": "getAbilityCastTime"
+                      },
+                      "explode": {
+                        "type": "rawBoolean",
+                        "value": "false"
+                      }
+                    },
+                    {
+                      "type": "for",
+                      "times": {
+                        "type": "getAbilityDataAsInteger",
+                        "dataField": "E"
+                      },
+                      "actions": [
+                        {
+                          "type": "createUnit",
+                          "id": {
+                            "type": "getAbilityUnitId"
+                          },
+                          "playerIndex": {
+                            "type": "getPlayerId",
+                            "player": {
+                              "type": "getOwnerOfUnit",
+                              "unit": {
+                                "type": "getBuffCastingUnit"
+                              }
+                            }
+                          },
+                          "loc": {
+                            "type": "getUnitLocation",
+                            "unit": {
+                              "type": "getDyingUnit"
+                            }
+                          }
+                        },
+                        {
+                          "type": "addBuff",
+                          "target": {
+                            "type": "getLastCreatedUnit"
+                          },
+                          "buff": {
+                            "type": "getLastCreatedBuff"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "elseActions": []
+                }
+              ]
+            },
+            {
+              "type": "storeValueLocally",
+              "key": {
+                "type": "rawString",
+                "value": "parasiteDre"
+              },
+              "valueToStore": {
+                "type": "getLastCreatedDeathReplacement"
+              }
+            },
+            {
+              "type": "addDeathReplacementEffect",
+              "target": {
+                "type": "getBuffedUnit"
+              },
+              "priority": {
+                "type": "rawPriority",
+                "priority": "GENERALONDEATHACTIONS"
+              },
+              "listener": {
+                "type": "getLastCreatedDeathReplacement"
               }
             }
+          ],
+          "onRemoveActions": [
+            {
+              "type": "removeNonStackingStatBuff",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "buff": {
+                "type": "getStoredNonStackingStatBuffByKey",
+                "key": {
+                  "type": "rawString",
+                  "value": "parasiteAtkspd"
+                }
+              }
+            },
+            {
+              "type": "removeNonStackingStatBuff",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "buff": {
+                "type": "getStoredNonStackingStatBuffByKey",
+                "key": {
+                  "type": "rawString",
+                  "value": "parasiteMvspd"
+                }
+              }
+            },
+            {
+              "type": "removeDeathReplacementEffect",
+              "target": {
+                "type": "getBuffedUnit"
+              },
+              "priority": {
+                "type": "rawPriority",
+                "priority": "GENERALONDEATHACTIONS"
+              },
+              "listener": {
+                "type": "getStoredDeathReplacementByKey",
+                "key": {
+                  "type": "rawString",
+                  "value": "parasiteDre"
+                }
+              }
+            }
+          ],
+          "onTickActions": [
+            {
+              "type": "periodicExecute",
+              "delaySeconds": {
+                "type": "rawFloat",
+                "value": "1"
+              },
+              "unique": {
+                "type": "rawString",
+                "value": "parasiteDot"
+              },
+              "periodicActions": [
+                {
+                  "type": "damageTarget",
+                  "source": {
+                    "type": "getBuffCastingUnit"
+                  },
+                  "target": {
+                    "type": "getBuffedUnit"
+                  },
+                  "damageType": {
+                    "type": "getDamageTypeFromString",
+                    "id": {
+                      "type": "rawString",
+                      "value": "MAGIC"
+                    }
+                  },
+                  "damage": {
+                    "type": "getAbilityDataAsFloat",
+                    "dataField": "A"
+                  }
+                }
+              ]
+            }
           ]
+        },
+        {
+          "type": "addBuff",
+          "target": {
+            "type": "getAbilityTargetedUnit"
+          },
+          "buff": {
+            "type": "getLastCreatedBuff"
+          }
         }
       ]
     },

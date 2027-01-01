@@ -422,6 +422,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.beha
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.callback.widget.ABWidgetCallback;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.condition.ABConditionIsDestructableValidTarget;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.condition.ABConditionIsPassAllAbilityTargetChecks;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.condition.ABConditionIsStackingFlagSet;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.condition.ABConditionIsUnitInGroup;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.condition.ABConditionIsUnitInRangeOfUnit;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.behavior.condition.ABConditionIsUnitPassAllAbilityTargetChecks;
@@ -894,6 +895,7 @@ public abstract class AbilityBuilderGsonBuilder {
 				.registerSubtype(ABConditionIntegerEq0.class, "i=0")
 				.registerSubtype(ABConditionIntegerIsOdd.class, "iOdd")
 				.registerSubtype(ABConditionIntegerIsEven.class, "iEven")
+				.registerSubtype(ABConditionIsStackingFlagSet.class, "isStackingFlagSet")
 
 				.registerSubtype(ABConditionSetCantUseReasonOnFailure.class, "setCantUseReasonOnFailure")
 

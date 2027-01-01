@@ -11,6 +11,9 @@ import java.util.List;
 
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.core.AbilityBuilderGsonBuilder;
 import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 import org.junit.jupiter.api.Test;
 
@@ -27,7 +30,22 @@ public class ComplexSummonsConfigurationTest {
 		assertTrue(json.contains("getAbilityArea"), "corpse search must use the confirmed Area field");
 		assertTrue(json.contains("resurrect"), "resurrection must use the existing resurrect action");
 		assertTrue(json.contains("beginChanneling"), "channeling must use the existing channel actions");
-		assertTrue(!json.contains("rawFloat"), "no hardcoded duration literal");
+		assertTrue(json.contains("isStackingFlagSet"), "parasite summon must be gated by the KILLUNIT bit");
+		assertTrue(json.contains("\"dataField\": \"D\""), "parasite Poi4 field must be named");
+		assertTrue(json.contains("\"flag\": \"KILLUNIT\""), "the KILLUNIT stacking flag must be named");
+		assertTrue(json.contains("createDeathReplacementEffect"), "parasite must use the death replacement shape");
+		assertTrue(json.contains("removeDeathReplacementEffect"), "death replacement must be removed in pairs");
+		assertTrue(json.contains("getStoredDeathReplacementByKey"), "removal must read the stored listener");
+		assertTrue(json.contains("createTimedTickingBuff"), "parasite poison must use the ticking buff shape");
+		assertTrue(json.contains("parasiteDot"), "parasite periodic damage must have its own unique key");
+		assertTrue(json.contains("createNonStackingStatBuff"), "parasite factors must use existing stat buffs");
+		assertTrue(json.contains("getSecondBuffId"), "summoned units must use the second buff id");
+		assertTrue(json.contains("getDyingUnit"), "summon location must come from the dying unit");
+		final List<String> durations = new ArrayList<>();
+		collectFieldTypes(JsonParser.parseString(json), "duration", durations);
+		for (final String type : durations) {
+			assertTrue(!"rawFloat".equals(type), "no hardcoded duration literal");
+		}
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
@@ -48,6 +66,26 @@ public class ComplexSummonsConfigurationTest {
 		for (int i = 2; i < 9; i++) {
 			assertNotNull(file.getAbilityList().get(i).getOnEndCasting());
 			assertTrue(!file.getAbilityList().get(i).getOnEndCasting().isEmpty());
+		}
+	}
+
+	private static void collectFieldTypes(final JsonElement element, final String field, final List<String> out) {
+		if (element.isJsonObject()) {
+			final JsonObject object = element.getAsJsonObject();
+			final JsonElement value = object.get(field);
+			if ((value != null) && value.isJsonObject()) {
+				final JsonElement type = value.getAsJsonObject().get("type");
+				if (type != null) {
+					out.add(type.getAsString());
+				}
+			}
+			for (final String key : object.keySet()) {
+				collectFieldTypes(object.get(key), field, out);
+			}
+		} else if (element.isJsonArray()) {
+			for (final JsonElement child : element.getAsJsonArray()) {
+				collectFieldTypes(child, field, out);
+			}
 		}
 	}
 
