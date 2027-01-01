@@ -1101,6 +1101,28 @@ openwar3 只读取证（`openwar3/docs/melee-ai.md:243`）给出三档
 三分台账 `112 + 205 + 97 = 414`、骨架计数 90 与表现绑定
 52 / 302 不变；不凭技能名猜列、不发明数值。
 
+## 三十六、四族 AI 端口与命名策略表（2027-01-01）
+
+`openspec/changes/2027-01-01-melee-ai-race-ports` 是
+`2027-01-01-openwar3-melee-ai-module` 派生清单第 2 项。
+openwar3 只读取证（`openwar3/src/ai/plus/races.ts:41`、`:175`）
+给出 Computer+ 四族端口形态：一族一张带权重的命名策略表，
+`PlusStrategy` 有 `tier` / `weight` / `expandAt` / `expandAgainAt`；
+`:52` 与 `:58` 说明 AMAI 的形态是「每条策略自带扩张时钟」，
+数值是 openwar3 自己的 tuning；`:794` 的 `rifles` 行给出
+`weight: 26, expandAt: 240, expandAgainAt: 660` 可核验示例。
+本项目 `CRace`（整数 id 与 `ordinal()`）由 `CRaceManager` 从资产装配。
+本批新增 `CMeleeAIRacePort` 只读顶层类型与契约单测，
+`forRace(CRace)` 按 `ordinal()` 用 `if-else` 返回四族端口
+（`rifles` / `raiders` / `fiends` / `lore`），
+扩张时钟按 20 Hz 固定步长换算，未知 ordinal 兜底为 human 端口。
+`[取舍]` 权重与时钟除可核验示例与 AMAI 形态叙述外
+按本项目 tuning 得出、标 `[待核]`，
+端口只读、不下命令、不改采集或结算，
+不引入独立随机流、墙钟时间或线程调度。
+三分台账 `112 + 205 + 97 = 414`、骨架计数 90 与表现绑定
+52 / 302 不变；不凭技能名猜列、不发明数值。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

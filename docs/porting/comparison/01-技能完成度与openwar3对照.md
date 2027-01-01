@@ -514,6 +514,17 @@ Insane 引擎项 / Normal 缺席形态，新增
 `Data` 列含义、不搬运 TS 源码、不声明与原版逐帧一致；
 三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
 
+`[已核]` 四族端口子模块（2027-01-01）就地记一笔：
+`openspec/changes/2027-01-01-melee-ai-race-ports`
+按 `openwar3/src/ai/plus/races.ts:41`、`:175`、`:794` 的
+`PlusStrategy` 形态与 `rifles` 可核验示例，新增
+`CMeleeAIRacePort` 只读四族端口与契约单测，
+扩张时钟按 20 Hz 换算、未知 ordinal 兜底。
+`[取舍]` 权重与时钟除示例外为 tuning、标 `[待核]`，
+端口不下命令、不改结算；不据参考项目 handler 存在性反推
+`Data` 列含义、不搬运 TS 源码、不声明与原版逐帧一致；
+三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`
