@@ -15,10 +15,11 @@
 
 ## 2. 派生清单（串行，完成后回写状态）
 
-- [ ] 2.1 `2027-01-01-dispatch-registry-entry`
+- [x] 2.1 `2027-01-01-dispatch-registry-entry`
   —— 统一分派入口与逐 code 注册表契约。
   分区：新增 `AbilityDispatchRegistryContractTest.java`，不改配置。
-  状态：待完成；本地提交 hash：待填。
+  状态：已完成并归档同步主规格；本地提交 hash：`9d1506d2` /
+  `830efa04` / `82bc0eab` / 归档提交（见下方归档记录），均未推送。
 - [ ] 2.2 `2027-01-01-dispatch-numeric-and-effect-primitives`
   —— 辅助数值 / 效果（伤害倍率）原语。
   分区：`generalPassives.json`、`precisionAlignedAbilities.json`
