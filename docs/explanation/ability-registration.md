@@ -839,6 +839,51 @@ getAbilityCastTime)` 后按 `for(getAbilityDataAsInteger E)` 次
 三分台账 `112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 52 / 302 不变；
 不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
 
+## 二十七、冰霜吐息的波与两条形状缺口（2027-01-01）
+
+`openspec/changes/2027-01-01-breath-of-frost-wave-and-repair-boundaries`
+承接 `2027-01-01-slow-factor-shared-entries`，按「配置已用 `dataField`」
+口径复算剩余 265 行 / 110 个 code。在 Debian 13 VM 上以 1.27a 正版资产
+只读复核：`ACbf`（Breath of Frost (Creep)）的
+`Ucs1(A,伤害)` / `Ucs2(B,最大伤害)` / `Ucs3(C,距离)` /
+`Ucs4(D,最终区域)` / `Nbf5(E,每秒伤害)`，
+`DataA1=50` / `DataB1=99999` / `DataC1=800` / `DataD1=150` /
+`DataE1=7`，`Area1=150`、`Rng1=700`、`Dur1=5` / `HeroDur1=5`、
+`BuffID1=BCbf`；`Aliq`（Liquid Fire）的 `liq4(D,修理允许)` 为
+`bool`、`DataD1=0`，`targs1=structure,enemy,neutral`。
+
+本批不新增 Java 形状：`['ACbf']` 保留第一段
+`iterateUnitsInRangeOfLocationMatchingCondition(getTargetedLocation,
+getAbilityArea)`，并补第二段以
+`createLocationFromOffset(origin=getTargetedLocation,
+dist=getAbilityDataAsFloat C, angle=getAngleBetweenLocations(
+origin=getUnitLocation(getCastingUnit), target=getTargetedLocation))`
+接 `Ucs3`、`range=getAbilityDataAsFloat D` 接 `Ucs4`；
+两段 `iterationActions` 都在既有
+`damageTarget(getAbilityDataAsFloat A)` 之后追加
+`createTimedTickingBuff(getFirstBuffId, getAbilityDuration)` +
+`addBuff(getEnumUnit, getLastCreatedBuff)`，其 `periodicExecute` 用
+`damageTarget(getAbilityDataAsFloat E)` 接 `Nbf5`。
+`[取舍]` 起点区域 + 偏移终点区域两段表达「波」属本项目可表达口径，
+不声称与原版锥形扩散逐帧一致。
+
+两条边界由此从笼统描述推进为精确形状缺口：
+`Ucs2(B,最大伤害)` 的 99999 是技能总伤害上限，既有
+`getTotalDamageDealt` 读的是 `ABAttackPreDamageListener` 的
+`TOTALDAMAGEDEALT+castId` 单次攻击伤害结果，不是技能级累计量，
+需要「按 `castId` 累计本次施法结算值并与 `DataB` 比较」的
+累计伤害上限形状；`liq4(D,修理允许)` 需要让被燃烧建筑不可被修理，
+既有 `disableWorkerAbilities` / `enableWorkerAbilities` 只作用于
+单位自身的采集 / 建造 / 修理能力（变形语义），
+`CAbilityRepair.innerCheckCanTarget` 只经
+`target.canBeTargetedBy(...)` 与 `isConstructing()` 判定，
+`addTargetAllowed` / `removeTargetAllowed` 改的是 level data 的
+全局目标允许列表，需要 `CAbilityRepair` 目标检查可读取的
+「禁止被修理」状态与对应 abilitybuilder 成对挂 / 移除动作。
+本批不把这两条冒充已接线、不把近似口径伪装成完整行为。
+三分台账 `112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 52 / 302 不变；
+不凭技能名猜列、不发明数值、不声称与原版逐帧一致。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

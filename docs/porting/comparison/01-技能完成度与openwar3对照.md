@@ -389,6 +389,26 @@ ticking buff 毒伤害、成对 stat buff 与
 不声明与原版逐帧一致；热更 Java 25 语法子集与 H1/H2/H3/H4 不变，
 三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
 
+`[已核]` 冰霜吐息波与修理边界批次（2027-01-01）就地记一笔：
+`openspec/changes/2027-01-01-breath-of-frost-wave-and-repair-boundaries`
+按 1.27a `Units\AbilityMetaData.slk` / `Units\AbilityData.slk` 确认
+`ACbf` 的 `DataC1=800` / `DataD1=150` / `DataE1=7`
+与 `Aliq` 的 `liq4=0` 后，用既有
+`createLocationFromOffset` / `getAngleBetweenLocations` /
+`iterateUnitsInRangeOfLocationMatchingCondition` /
+`createTimedTickingBuff` 接上 `Ucs3` / `Ucs4` / `Nbf5` 三条列，
+不新增 Java 形状。
+`[参考缺口]` `Ucs2 最大伤害` 需技能级累计伤害上限形状
+（既有 `getTotalDamageDealt` 是单次攻击伤害结果），
+`liq4 修理允许` 需 `CAbilityRepair` 目标检查可读取的
+禁止被修理状态与对应 abilitybuilder 动作；
+`disableWorkerAbilities` 是变形语义、`addTargetAllowed` 改 level data，
+都不能冒充这两条接缝。
+`[取舍]` 两段范围表达「波」属本项目可表达口径；
+不据参考项目 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
+不声明与原版逐帧一致；热更 Java 25 语法子集与 H1/H2/H3/H4 不变，
+三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`

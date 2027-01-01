@@ -42,6 +42,169 @@
                 "type": "getAbilityDataAsFloat",
                 "dataField": "A"
               }
+            },
+            {
+              "type": "createTimedTickingBuff",
+              "buffId": {
+                "type": "getFirstBuffId"
+              },
+              "duration": {
+                "type": "getAbilityDuration"
+              },
+              "onTickActions": [
+                {
+                  "type": "periodicExecute",
+                  "delaySeconds": {
+                    "type": "rawFloat",
+                    "value": "1"
+                  },
+                  "unique": {
+                    "type": "rawString",
+                    "value": "breathFrostDot"
+                  },
+                  "periodicActions": [
+                    {
+                      "type": "damageTarget",
+                      "source": {
+                        "type": "getBuffCastingUnit"
+                      },
+                      "target": {
+                        "type": "getBuffedUnit"
+                      },
+                      "damageType": {
+                        "type": "getDamageTypeFromString",
+                        "id": {
+                          "type": "rawString",
+                          "value": "MAGIC"
+                        }
+                      },
+                      "damage": {
+                        "type": "getAbilityDataAsFloat",
+                        "dataField": "E"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "addBuff",
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedBuff"
+              }
+            }
+          ]
+        },
+        {
+          "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+          "location": {
+            "type": "createLocationFromOffset",
+            "origin": {
+              "type": "getTargetedLocation"
+            },
+            "dist": {
+              "type": "getAbilityDataAsFloat",
+              "dataField": "C"
+            },
+            "angle": {
+              "type": "getAngleBetweenLocations",
+              "origin": {
+                "type": "getUnitLocation",
+                "unit": {
+                  "type": "getCastingUnit"
+                }
+              },
+              "target": {
+                "type": "getTargetedLocation"
+              }
+            }
+          },
+          "range": {
+            "type": "getAbilityDataAsFloat",
+            "dataField": "D"
+          },
+          "condition": {
+            "type": "isUnitValidTarget",
+            "target": {
+              "type": "getMatchingUnit"
+            }
+          },
+          "iterationActions": [
+            {
+              "type": "damageTarget",
+              "source": {
+                "type": "getCastingUnit"
+              },
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "damageType": {
+                "type": "getDamageTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "MAGIC"
+                }
+              },
+              "damage": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              }
+            },
+            {
+              "type": "createTimedTickingBuff",
+              "buffId": {
+                "type": "getFirstBuffId"
+              },
+              "duration": {
+                "type": "getAbilityDuration"
+              },
+              "onTickActions": [
+                {
+                  "type": "periodicExecute",
+                  "delaySeconds": {
+                    "type": "rawFloat",
+                    "value": "1"
+                  },
+                  "unique": {
+                    "type": "rawString",
+                    "value": "breathFrostDot"
+                  },
+                  "periodicActions": [
+                    {
+                      "type": "damageTarget",
+                      "source": {
+                        "type": "getBuffCastingUnit"
+                      },
+                      "target": {
+                        "type": "getBuffedUnit"
+                      },
+                      "damageType": {
+                        "type": "getDamageTypeFromString",
+                        "id": {
+                          "type": "rawString",
+                          "value": "MAGIC"
+                        }
+                      },
+                      "damage": {
+                        "type": "getAbilityDataAsFloat",
+                        "dataField": "E"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "addBuff",
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedBuff"
+              }
             }
           ]
         }

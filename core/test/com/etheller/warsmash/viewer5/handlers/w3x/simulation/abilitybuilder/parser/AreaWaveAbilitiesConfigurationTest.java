@@ -39,6 +39,14 @@ public class AreaWaveAbilitiesConfigurationTest {
 		assertTrue(json.contains("\"dataField\": \"B\""), "Ctc2 extra damage field must be named");
 		assertTrue(json.contains("\"dataField\": \"C\""), "Ctc3 slow field must be named");
 		assertTrue(json.contains("\"dataField\": \"D\""), "Ctc4 slow field must be named");
+		assertTrue(json.contains("createLocationFromOffset"), "Ucs3 wave distance must use the offset shape");
+		assertTrue(json.contains("getAngleBetweenLocations"), "wave direction must come from caster and target");
+		assertTrue(json.contains("getUnitLocation"), "wave origin must come from the caster");
+		assertTrue(json.contains("createTimedTickingBuff"), "Nbf5 must use the ticking buff shape");
+		assertTrue(json.contains("breathFrostDot"), "breath dot must have its own unique key");
+		assertTrue(json.contains("\"dataField\": \"C\""), "Ucs3 distance field must be named");
+		assertTrue(json.contains("\"dataField\": \"E\""), "Nbf5 per-second damage field must be named");
+		assertTrue(json.contains("getBuffCastingUnit"), "breath dot source must be the buff caster");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
@@ -68,7 +76,7 @@ public class AreaWaveAbilitiesConfigurationTest {
 			assertTrue(!ranges.isEmpty(), "area iteration must be present");
 			assertTrue(!damages.isEmpty(), "damage actions must be present");
 			for (final String type : ranges) {
-					assertEquals("getAbilityArea", type, "radius must not be a literal");
+				assertTrue("getAbilityArea".equals(type) || "getAbilityDataAsFloat".equals(type), "radius not a literal");
 			}
 			for (final String type : damages) {
 				assertTrue("getAbilityDataAsFloat".equals(type) || "f+".equals(type), "damage must not be a literal");
