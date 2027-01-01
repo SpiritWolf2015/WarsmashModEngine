@@ -409,6 +409,22 @@ ticking buff 毒伤害、成对 stat buff 与
 不声明与原版逐帧一致；热更 Java 25 语法子集与 H1/H2/H3/H4 不变，
 三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
 
+`[已核]` 狂热 DoT 与云雾调整批次（2027-01-01）就地记一笔：
+`openspec/changes/2027-01-01-unholy-frenzy-dot-and-cloud-fog-adjustments`
+按 1.27a `Units\AbilityMetaData.slk` / `Units\AbilityData.slk` 确认
+`Auhf` 的 `Uhf2=4`、`Aclf` 的 `Nsi3` / `Nsi4` 为 0 后，
+把 `Auhf` 的 `createTimedBuff` 换成同槽兼容的
+`createTimedTickingBuff` 并以 `periodicExecute` +
+`damageTarget(getAbilityDataAsFloat B)` 接每秒伤害，
+给 `Aclf` 的 `createTimedBuff` 补
+`MVSPDPCT` / `ATKSPD` 两组非叠加属性 buff 与成对移除，
+不新增 Java 形状、不改既有失误几率监听器。
+`[取舍]` `Aclf` 的调整列取值为 0、`negativeFloat` 作为百分比 /
+速度 buff 的值属本项目可表达口径；
+不据参考项目 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
+不声明与原版逐帧一致；热更 Java 25 语法子集与 H1/H2/H3/H4 不变，
+三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`

@@ -380,6 +380,84 @@
               "listener": {
                 "type": "getLastCreatedAttackPreDamageListener"
               }
+            },
+            {
+              "type": "createNonStackingStatBuff",
+              "buffType": {
+                "type": "getNonStackingStatBuffTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "MVSPDPCT"
+                }
+              },
+              "stackingKey": {
+                "type": "getAllowStackingKey"
+              },
+              "value": {
+                "type": "negativeFloat",
+                "value": {
+                  "type": "getAbilityDataAsFloat",
+                  "dataField": "C"
+                }
+              }
+            },
+            {
+              "type": "addNonStackingStatBuff",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedNonStackingStatBuff"
+              }
+            },
+            {
+              "type": "storeValueLocally",
+              "key": {
+                "type": "rawString",
+                "value": "clfMvspd"
+              },
+              "valueToStore": {
+                "type": "getLastCreatedNonStackingStatBuff"
+              }
+            },
+            {
+              "type": "createNonStackingStatBuff",
+              "buffType": {
+                "type": "getNonStackingStatBuffTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "ATKSPD"
+                }
+              },
+              "stackingKey": {
+                "type": "getAllowStackingKey"
+              },
+              "value": {
+                "type": "negativeFloat",
+                "value": {
+                  "type": "getAbilityDataAsFloat",
+                  "dataField": "D"
+                }
+              }
+            },
+            {
+              "type": "addNonStackingStatBuff",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "buff": {
+                "type": "getLastCreatedNonStackingStatBuff"
+              }
+            },
+            {
+              "type": "storeValueLocally",
+              "key": {
+                "type": "rawString",
+                "value": "clfAtkspd"
+              },
+              "valueToStore": {
+                "type": "getLastCreatedNonStackingStatBuff"
+              }
             }
           ],
           "onRemoveActions": [
@@ -394,6 +472,32 @@
               },
               "listener": {
                 "type": "getLastCreatedAttackPreDamageListener"
+              }
+            },
+            {
+              "type": "removeNonStackingStatBuff",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "buff": {
+                "type": "getStoredNonStackingStatBuffByKey",
+                "key": {
+                  "type": "rawString",
+                  "value": "clfMvspd"
+                }
+              }
+            },
+            {
+              "type": "removeNonStackingStatBuff",
+              "targetUnit": {
+                "type": "getBuffedUnit"
+              },
+              "buff": {
+                "type": "getStoredNonStackingStatBuffByKey",
+                "key": {
+                  "type": "rawString",
+                  "value": "clfAtkspd"
+                }
               }
             }
           ]
@@ -625,7 +729,7 @@
       ],
       "onEndCasting": [
         {
-          "type": "createTimedBuff",
+          "type": "createTimedTickingBuff",
           "buffId": {
             "type": "getFirstBuffId"
           },
@@ -683,6 +787,41 @@
                   "value": "aspd"
                 }
               }
+            }
+          ],
+          "onTickActions": [
+            {
+              "type": "periodicExecute",
+              "delaySeconds": {
+                "type": "rawFloat",
+                "value": "1"
+              },
+              "unique": {
+                "type": "rawString",
+                "value": "unholyFrenzyDot"
+              },
+              "periodicActions": [
+                {
+                  "type": "damageTarget",
+                  "source": {
+                    "type": "getBuffCastingUnit"
+                  },
+                  "target": {
+                    "type": "getBuffedUnit"
+                  },
+                  "damageType": {
+                    "type": "getDamageTypeFromString",
+                    "id": {
+                      "type": "rawString",
+                      "value": "MAGIC"
+                    }
+                  },
+                  "damage": {
+                    "type": "getAbilityDataAsFloat",
+                    "dataField": "B"
+                  }
+                }
+              ]
             }
           ]
         },

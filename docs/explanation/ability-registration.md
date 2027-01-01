@@ -884,6 +884,44 @@ origin=getUnitLocation(getCastingUnit), target=getTargetedLocation))`
 三分台账 `112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 52 / 302 不变；
 不凭技能名猜列、不发明数值、不声称与原版逐帧一致。
 
+## 二十八、狂热每秒伤害与云雾速度调整（2027-01-01）
+
+`openspec/changes/2027-01-01-unholy-frenzy-dot-and-cloud-fog-adjustments`
+承接 `2027-01-01-breath-of-frost-wave-and-repair-boundaries`，
+按「配置已用 `dataField`」口径复算剩余 262 行 / 110 个 code：
+`channelAbilities.json` 的 `Auhf`（Unholy Frenzy）只剩
+`Uhf2(B,每秒伤害)`、`Aclf`（Cloud of Fog）只剩
+`Nsi3(C,移动速度调整)` / `Nsi4(D,攻击速度调整)`。
+在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`Auhf` 的 `DataA1=0.75`（`Uhf1` 攻速奖励，已接）/ `DataB1=4`，
+`Dur1=45` / `HeroDur1=45`，`BuffID1=BUhf`；
+`Aclf` 的 `DataC1=0` / `DataD1=0`，`Dur1=30` / `HeroDur1=30`，
+`BuffID1=Bclf`。
+
+本批不新增 Java 形状：`Auhf` 的
+`createTimedBuff(getFirstBuffId, getAbilityDuration)` 换成同槽兼容的
+`createTimedTickingBuff`，保留 `onAddActions` 的 `ATKSPD` +
+`getAbilityDataAsFloat A` stat buff 组与 `onRemoveActions`，
+只补 `onTickActions`：`periodicExecute(delaySeconds=rawFloat 1,
+unique=unholyFrenzyDot)` 配
+`damageTarget(source=getBuffCastingUnit, target=getBuffedUnit,
+damageType=MAGIC, damage=getAbilityDataAsFloat B)` 接 `Uhf2`。
+`Aclf` 的既有失误几率 `createAttackPreDamageListener` /
+`addAttackPreDamageListener` 与 `onRemoveActions` 不变，
+在 `onAddActions` / `onRemoveActions` 补两组
+`createNonStackingStatBuff` + `addNonStackingStatBuff(getBuffedUnit, ...)` +
+`storeValueLocally` 与 `removeNonStackingStatBuff` 成对动作：
+`MVSPDPCT` + `negativeFloat(getAbilityDataAsFloat C)` 接 `Nsi3`、
+`ATKSPD` + `negativeFloat(getAbilityDataAsFloat D)` 接 `Nsi4`，
+`stackingKey` 用 `getAllowStackingKey`。
+`[取舍]` `Aclf` 的 `DataC1` / `DataD1` 均为 0，接线后该资产版本下
+无数值变化；`negativeFloat` 把调整值取负后作为 `ATKSPD` /
+`MVSPDPCT` 的值属本项目可表达口径；`periodicExecute` 的每秒间隔
+是引擎固定 tick 口径，不是资产时长，不声称与原版逐帧一致。
+`liq4` / `Ucs2` 的形状缺口与其余无既有形状的字段仍登记为边界。
+三分台账 `112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 52 / 302 不变；
+不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

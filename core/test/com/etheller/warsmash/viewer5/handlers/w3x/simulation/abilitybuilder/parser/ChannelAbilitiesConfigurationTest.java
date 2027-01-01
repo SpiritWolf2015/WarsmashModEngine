@@ -46,6 +46,12 @@ public class ChannelAbilitiesConfigurationTest {
 		assertTrue(json.contains("negativeFloat"), "slow values must be read as negative floats");
 		assertTrue(json.contains("\"dataField\": \"A\""), "the A speed field must be named");
 		assertTrue(json.contains("\"dataField\": \"B\""), "the B speed field must be named");
+		assertTrue(json.contains("createTimedTickingBuff"), "Uhf2 must use the existing ticking buff shape");
+		assertTrue(json.contains("periodicExecute"), "Uhf2 damage must tick on the simulation clock");
+		assertTrue(json.contains("unholyFrenzyDot"), "Uhf2 periodic damage must have its own unique key");
+		assertTrue(json.contains("getBuffCastingUnit"), "Uhf2 damage source must be the buff caster");
+		assertTrue(json.contains("clfMvspd"), "Nsi3 movement adjustment must be stored for removal");
+		assertTrue(json.contains("clfAtkspd"), "Nsi4 attack rate adjustment must be stored for removal");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
