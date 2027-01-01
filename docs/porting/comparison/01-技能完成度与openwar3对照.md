@@ -549,6 +549,17 @@ naive / sound / expert 瞄准层级、AoE 保守门槛，
 不搬运 TS 源码、不声明与原版逐帧一致；
 三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
 
+`[已核]` 联机槽位子模块（2027-01-01）就地记一笔：
+`openspec/changes/2027-01-01-melee-ai-lan-slots`
+按 `openwar3/docs/melee-ai.md:398`、`:243`、`:548` 的地图发牌、
+三档难度与不作弊共用门形态，新增 `CMeleeAILanSlot`
+只读槽位契约与 `COMPUTER && PLAYING` 判据、契约单测，
+不改 `shared` / `server` 协议、不下命令。
+`[取舍]` 完整命令门与主循环驱动仍登记为边界；
+不据参考项目 handler 存在性反推 `Data` 列含义、
+不搬运 TS 源码、不声明与原版逐帧一致；
+三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`

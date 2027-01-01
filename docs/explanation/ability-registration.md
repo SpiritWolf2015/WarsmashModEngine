@@ -1174,6 +1174,33 @@ Java 控制器与 JASS AI 线程共存、不下命令，
 三分台账 `112 + 205 + 97 = 414`、骨架计数 90 与表现绑定
 52 / 302 不变；不凭技能名猜列、不发明数值。
 
+## 三十九、联机电脑槽位与共用可用性门（2027-01-01）
+
+`openspec/changes/2027-01-01-melee-ai-lan-slots` 是
+`2027-01-01-openwar3-melee-ai-module` 派生清单第 5 项。
+openwar3 只读取证（`openwar3/docs/melee-ai.md:398`、
+`:243`、`:548`）给出：槽位由地图 `MeleeStartingAI` 发牌，
+只保留 `PLAYER_SLOT_STATE_PLAYING` 且 `MAP_CONTROL_COMPUTER`，
+大厅拥有三档难度与 match seed；AI 与人类共用
+ownership/cost/tech/food 判定门。
+本项目 `CMapControl` / `CPlayerSlotState` / `CBasePlayer` /
+`War3MapConfig` 与 `JassAIEnvironment.startComputerPlayers()`
+的 `COMPUTER && PLAYING` 判定正是同一形态。
+本批新增 `CMeleeAILanSlot` 只读顶层类型与契约单测：
+`fromConfig(War3MapConfig, int)` 读取槽位状态、
+难度未配置按 NORMAL 兜底，`isEligible()` 给出
+`COMPUTER && PLAYING` 的共用可用性门判据；
+`CMeleeAILanSlotContractTest` 覆盖三档 × 槽位矩阵、
+兜底、确定性与 USER / 非 PLAYING 槽位不可用。
+`[取舍]` 这是 openwar3 地图发牌与共用门形态的只读判据，
+不下命令、不改 `shared` / `server` 协议；
+完整 `Command` 门接入与 `CSimulation.update()` 驱动、
+Blizzard `.ai` 脚本策略与 Computer+ tuning 数值
+按总 change 判据登记为后续边界，
+不声称与 openwar3 或原版玩法逐帧一致。
+三分台账 `112 + 205 + 97 = 414`、骨架计数 90 与表现绑定
+52 / 302 不变；不凭技能名猜列、不发明数值。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)
