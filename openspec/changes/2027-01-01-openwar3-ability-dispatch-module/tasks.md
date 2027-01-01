@@ -36,10 +36,11 @@
   状态：已完成并归档同步主规格；本地提交 hash：`03488058` /
   `14c33f41`（契约条目数 174→175）/ `4b2c32d9`，均未推送；
   缺口清单 250 行 / 107 code → 247 行 / 107 code。
-- [ ] 2.5 `2027-01-01-dispatch-composite-and-summon-primitives`
+- [x] 2.5 `2027-01-01-dispatch-composite-and-summon-primitives`
   —— 复合机制（召唤 / 持续伤害）原语。
   分区：`complexSummons.json` 与 `ComplexSummonsConfigurationTest`。
-  状态：待完成；本地提交 hash：待填。
+  状态：已完成并归档同步主规格；本地提交 hash：`87fca227` /
+  `ac4da808`，均未推送；缺口清单 247 行 / 107 code → 245 行 / 107 code。
 
 ## 3. 归档条件
 
