@@ -40,7 +40,7 @@ public class ComplexSummonsConfigurationTest {
 		assertTrue(json.contains("parasiteDot"), "parasite periodic damage must have its own unique key");
 		assertTrue(json.contains("createNonStackingStatBuff"), "parasite factors must use existing stat buffs");
 		assertTrue(json.contains("getSecondBuffId"), "summoned units must use the second buff id");
-		assertTrue(json.contains("getDyingUnit"), "summon location must come from the dying unit");
+		assertTrue(json.contains("getDyingUnit"), "summon location must come from the dying unit");assertTrue(json.contains("iterateUnitsInRangeOfLocationMatchingCondition"), "inferno must use range iteration");assertTrue(json.contains("\"dataField\": \"A\""), "Uin1 damage field must be named");
 		final List<String> durations = new ArrayList<>();
 		collectFieldTypes(JsonParser.parseString(json), "duration", durations);
 		for (final String type : durations) {

@@ -197,6 +197,43 @@
           "buff": {
             "type": "getLastCreatedBuff"
           }
+        },
+        {
+          "type": "iterateUnitsInRangeOfLocationMatchingCondition",
+          "location": {
+            "type": "getTargetedLocation"
+          },
+          "range": {
+            "type": "getAbilityArea"
+          },
+          "condition": {
+            "type": "isUnitValidTarget",
+            "target": {
+              "type": "getMatchingUnit"
+            }
+          },
+          "iterationActions": [
+            {
+              "type": "damageTarget",
+              "source": {
+                "type": "getCastingUnit"
+              },
+              "target": {
+                "type": "getEnumUnit"
+              },
+              "damageType": {
+                "type": "getDamageTypeFromString",
+                "id": {
+                  "type": "rawString",
+                  "value": "MAGIC"
+                }
+              },
+              "damage": {
+                "type": "getAbilityDataAsFloat",
+                "dataField": "A"
+              }
+            }
+          ]
         }
       ]
     },

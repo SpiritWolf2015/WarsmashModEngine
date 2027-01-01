@@ -1052,6 +1052,32 @@ range=getAbilityDataAsFloat C)` 配
 三分台账 `112 + 205 + 97 = 414`、骨架计数 90 与表现绑定 52 / 302 不变；
 不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
 
+## 三十四、Inferno 的落地范围伤害（2027-01-01）
+
+`openspec/changes/2027-01-01-dispatch-composite-and-summon-primitives`
+是 `2027-01-01-openwar3-ability-dispatch-module` 派生清单第 5 项，
+把 openwar3 `SpellApi` 的 `requestSummon` / `unitsInArea` /
+`spellDamage` 复合机制原语映射到本项目
+`createTimedLifeBuff` + `createUnit` 召唤链与
+`iterateUnitsInRangeOfLocationMatchingCondition` + `damageTarget`。
+在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`ANin`（Inferno）/ `AUin`（Dreadlord - Inferno）的
+`Uin1(A,伤害)` `DataA1=50`，`Area1=250`、`Rng1=900`、
+`UnitID1=ninf`、`BuffID1=BNin`；两者同字母同义，
+可在共享条目内按字母接线。
+`complexSummons.json` 的 `['ANin','AUin']` 保留既有
+`createTimedLifeBuff` / `createUnit` / `addBuff` 三动作，
+在 `onEndCasting` 追加
+`iterateUnitsInRangeOfLocationMatchingCondition(
+location=getTargetedLocation, range=getAbilityArea)` 配
+`damageTarget(damage=getAbilityDataAsFloat A)`。
+`[取舍]` 以落地点范围伤害表达 `Uin1`、不引入碰撞延迟
+与召唤额外数值属本项目可表达口径；
+`ANdo Ndo1(A,每秒伤害)` 需持续伤害 tick 形状与单测口径放宽，
+登记边界，不声称与原版逐帧一致。
+三分台账 `112 + 205 + 97 = 414`、骨架计数 90 与表现绑定 52 / 302 不变；
+不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)
