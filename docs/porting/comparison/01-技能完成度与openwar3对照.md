@@ -425,6 +425,23 @@ ticking buff 毒伤害、成对 stat buff 与
 不声明与原版逐帧一致；热更 Java 25 语法子集与 H1/H2/H3/H4 不变，
 三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
 
+`[已核]` 地震与防御速度因素批次（2027-01-01）就地记一笔：
+`openspec/changes/2027-01-01-earthquake-and-defend-speed-factors`
+按 1.27a `Units\AbilityMetaData.slk` / `Units\AbilityData.slk` 确认
+`AOeq` 的 `Oeq1=0.5` / `Oeq3=0.75` 与 `AIdd` 的
+`Def3` / `Def4` 为 0 后，把 `AOeq` 的
+`periodicExecute.delaySeconds` 换成 `getAbilityDataAsFloat A`
+并以其 `createTimedBuff` 挂 `MVSPDPCT` 减速 buff，
+给 `AIdd` 的 `onAddAbility` / `onRemoveAbility` 补
+`MVSPDPCT` / `ATKSPD` 两组 stat buff 与成对移除，
+不新增 Java 形状、不改既有伤害修改 / 偏转监听器。
+`[取舍]` `AIdd` 调整列取值为 0、`negativeFloat` 作为百分比 /
+速度 buff 的值属本项目可表达口径；`Oeq4 最终区域` 需波机制接缝、
+`Ncr5` / `Ncr6` 仅限信息面板，仍登记为边界；
+不据参考项目 handler 存在性反推 `Data` 列含义、不搬运 TS 源码、
+不声明与原版逐帧一致；热更 Java 25 语法子集与 H1/H2/H3/H4 不变，
+三分台账 `112 / 212 / 90 = 414` 与骨架计数 90 不变。
+
 ## 9. 源码定位
 
 - `openwar3/docs/abilities-audit.md:1`、`openwar3/docs/spell-fx.md:23,32,243,292,299`

@@ -922,6 +922,44 @@ damageType=MAGIC, damage=getAbilityDataAsFloat B)` 接 `Uhf2`。
 三分台账 `112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 52 / 302 不变；
 不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
 
+## 二十九、地震与防御的速度因素（2027-01-01）
+
+`openspec/changes/2027-01-01-earthquake-and-defend-speed-factors`
+承接 `2027-01-01-unholy-frenzy-dot-and-cloud-fog-adjustments`，
+按「配置已用 `dataField`」口径复算剩余 259 行 / 109 个 code，
+在 Debian 13 VM 上以 1.27a 正版资产只读复核：
+`AOeq`（Farseer - Earthquake）的 `Oeq1(A,效果延迟)` /
+`Oeq2(B,每秒对建筑的伤害)` / `Oeq3(C,单位降速(%))` /
+`Oeq4(D,最终区域)`，`DataA1=0.5` / `DataB1=50` /
+`DataC1=0.75` / `DataD1=250`，`Area1=250`、`Rng1=1000`、
+`Dur1=25` / `HeroDur1=20`、`BuffID1=BOeq,BOea`、`EfctID1=XOeq`；
+`AIdd`（Defend (Item)）的 `Def3(C,移动速度因素)` /
+`Def4(D,攻击速度因素)`，`DataC1=0` / `DataD1=0`。
+
+本批不新增 Java 形状：`AOeq` 的 `periodicExecute.delaySeconds`
+由 `rawFloat 1` 换成 `getAbilityDataAsFloat A` 接 `Oeq1`，
+并在 `iterationActions` 的 `damageTarget(getAbilityDataAsFloat B)`
+之后追加 `createTimedBuff(getFirstBuffId, getAbilityDuration)` +
+`addBuff(getEnumUnit, getLastCreatedBuff)`，
+其 `onAddActions` / `onRemoveActions` 用 `MVSPDPCT` +
+`negativeFloat(getAbilityDataAsFloat C)` 接 `Oeq3`。
+`AIdd` 保持三个伤害修改 / 偏转监听器不变，按
+`generalPassives.json` 的 `AUts` 先例在 `onAddAbility` /
+`onRemoveAbility` 补两组 `createNonStackingStatBuff` +
+`addNonStackingStatBuff(getCastingUnit, ...)` + `storeValueLocally`
+与 `removeNonStackingStatBuff` 成对动作：
+`MVSPDPCT` + `negativeFloat(getAbilityDataAsFloat C)` 接 `Def3`、
+`ATKSPD` + `negativeFloat(getAbilityDataAsFloat D)` 接 `Def4`。
+`[取舍]` `AIdd` 的 `DataC1` / `DataD1` 均为 0，接线后该资产版本下
+无数值变化；`AOeq` 减速 buff 用 `getAbilityDuration` 作为时长、
+`negativeFloat` 把降速百分比取负后作为 `MVSPDPCT` 的值
+属本项目可表达口径，不声称与原版逐帧一致。
+`Oeq4(D,最终区域)` 缺对应「距离」列、需波机制接缝，
+`Ncr5` / `Ncr6` 标注「仅限信息面板」，
+`liq4` / `Ucs2` 的形状缺口与其余无既有形状的字段仍登记为边界。
+三分台账 `112 + 212 + 90 = 414`、骨架计数 90 与表现绑定 52 / 302 不变；
+不凭技能名猜列、不发明数值、不把字段近似接线冒充完整行为。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

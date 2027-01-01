@@ -47,6 +47,10 @@ public class AreaWaveAbilitiesConfigurationTest {
 		assertTrue(json.contains("\"dataField\": \"C\""), "Ucs3 distance field must be named");
 		assertTrue(json.contains("\"dataField\": \"E\""), "Nbf5 per-second damage field must be named");
 		assertTrue(json.contains("getBuffCastingUnit"), "breath dot source must be the buff caster");
+		assertTrue(json.contains("earthquakeWave"), "earthquake must keep its unique wave key");
+		assertTrue(json.contains("createTimedBuff"), "Oeq3 slow must use the existing timed buff shape");
+		assertTrue(json.contains("oeqMvspd"), "Oeq3 slow must be stored for removal");
+		assertTrue(json.contains("\"dataField\": \"A\""), "Oeq1 effect delay field must be named");
 		final Gson gson = AbilityBuilderGsonBuilder.create();
 		final AbilityBuilderFile file = gson.fromJson(json, AbilityBuilderFile.class);
 		assertNotNull(file.getAbilityList());
