@@ -42,6 +42,20 @@ token: comparison
 该异常此前多次记为「既有 VM / 地图问题」，本批首次给出根因与收敛口径，
 不把 `orderId=0` 的缺省容错冒充为与 openwar3 handler 或原版逐帧一致。
 
+`[已核]` 2027-01-02 就地记一笔：openwar3 **实现了**裁判位与观战
+（`src/net/lobbySetup.ts:92-97` / `:450`、`src/rules/hosted.ts:60`、
+`src/game/observerView.ts`、`src/net/protocol.ts:42`），也**实现了**
+AI 下命令（`src/ai/aiPlayer.ts:40-75` 的 `AiHost.execute` 经
+`RtsController.execute` 走与人类点击相同的门）。本项目上一轮
+把这两项登记为「既有边界」是不成立的：本轮按总 change 派生 5 个
+子 change 补齐 `OBSERVER` 槽位、观战 bench、两槽
+`COMPUTER_INSANE`、`CSimulation.update()` 的 20 Hz 驱动与
+`CMeleeAICommandPort` 共用门，army / cast pass 下真实命令并
+施放有 `castId` 的技能；`LobbyEndToEndTest` 端到端实证房主上
+观战位、两槽令人发狂与观战者开局消息。
+`[取舍]` 观战 HUD 与 `.ai` build array 未复制，
+GUI 地图列表滚动条既有 UI 限制已登记，不声称逐帧一致。
+
 ## 3. 关键类
 
 | 侧 | 锚 | 职责 |

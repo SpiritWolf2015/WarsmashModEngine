@@ -1241,6 +1241,41 @@ order 绑定逐条一致。三分台账 `112 + 212 + 90 = 414`、
 骨架计数 90、`audit-abilities` 的 `behavior_ids=305` /
 `todo=0` 与表现绑定 52 / 302 不变。
 
+## 四十一、局域网裁判位与 AI 命令门（2027-01-02）
+
+`openspec/changes/archive/2027-01-02-openwar3-lan-observer-melee-ai-module`
+的总 change 派生 5 个串行子 change，按
+`docs/references/UPSTREAM.md` 矩阵 T2 / T4 收口上一轮验收登记的
+三个功能缺口：
+
+- 裁判位 / 观战位：openwar3
+  `src/net/lobbySetup.ts:92-97` 的 `ObserverSlot` / Observers bench、
+  `:450` 的 `moveToObservers`、`src/rules/hosted.ts:60` 的
+  `observerBase` 已实现。本项目 proto 与两侧枚举追加
+  `OBSERVER = 6`，`PlayerSlotPane` 的 NameMenu 加第 6 项，
+  `HostedGame` 增 `observerSessions` bench 并在
+  `onStartGame` 给观战者发 `-1` 标记开局消息；
+  `MenuUIAnon1103` 让观战者不连回合服务器、本地 20 Hz 推进。
+- AI 下命令：openwar3 `src/ai/aiPlayer.ts:40-75` 的
+  `AiHost.execute` 经 `RtsController.execute` 走与人类点击相同的
+  ownership / cost / tech / food 门。本项目新增
+  `CMeleeAICommandPort` 收敛到 `CPlayerUnitOrderExecutor`，
+  `CSimulation.update()` 在 20 Hz 固定步长内驱动
+  `CMeleeAIPlayer.tick`，army pass 下 `attack` / `move`、
+  cast pass 对 `getBaseOrderId() != 0`（有 `castId` 取证结果）
+  的 abilitybuilder 主动能力下施法命令。
+- AI 用技能：119 个有 `castId` 的主动技能现在能被 AI 的
+  cast pass 选中并经 `checkBeforeQueue` / `checkCanUse` 走与人类
+  相同的门；98 个缺省能力本就无施法命令、不会被施放。
+- `[取舍]` openwar3 的观战 HUD、`.ai` 脚本 build array 与
+  `AiCaster` 属表现层与策略层，本批不复制；build pass 保持
+  决策计数、训练 / 升级命令登记边界；
+  `MapListContainer` 的滚动条既有 UI 限制导致 GUI 未能在地图列表
+  滚到 `(2)EchoIsles.w3x`，由内容副本冒烟与协议层端到端测试
+  补足证据，不虚构 GUI 槽位设置通过结论。
+  20 Hz 锁步、播种随机流、渲染线程状态所有权不变，
+  不凭技能名猜列、不发明数值。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)
