@@ -77,6 +77,10 @@
   20 Hz 锁步 / 门禁 / CI / AOT 元数据 / 共享行。
 
 
+- 后续更正：本归档先前「GUI 验收通过」结论仅证明菜单可点开，被程序员明确指出房主实际仍是人族玩家、
+  右键移动被 AI 覆盖且 AI 农民不采集；该结论作废。真正修订见
+  `2027-01-02-observer-command-gate-fix`（观战标记与空命令门、AI COMPUTER 门控）与
+  `2027-01-02-melee-ai-harvest-behavior`（采集射程碰撞半径与施法 pass 排除农民）。
 ## Workflow follow-up
 
 - 归档并同步 `openspec/specs/popup-menu-anchor-fix/spec.md`。

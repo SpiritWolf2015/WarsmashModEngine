@@ -30,6 +30,20 @@ pass and exclude gold mines and workers from enemy targeting.
 - **WHEN** a combat unit has a hostile target
 - **THEN** it receives an attack order through the command port
 
+### Requirement: Cast pass must not interrupt worker harvesting
+
+The change SHALL exclude `CAbilityHarvest` workers from the cast pass,
+so human militia conversion abilities cannot repeatedly reset peasant
+harvest behavior, and SHALL count the target building collision radius
+in `CBehaviorHarvest.isWithinRange` so miners can reach the mine.
+
+#### Scenario: A cast pass runs on a human worker with militia
+
+- **WHEN** a worker owns a `CAbilityAbilityBuilderGenericActive` ability
+  such as `militia` / `militiaconvert`
+- **THEN** the cast pass skips that worker
+- **AND** its active harvest / return-resource cycle continues uninterrupted
+
 ### Requirement: The D4 chain is applied
 
 The change SHALL record gates, openspec validation and the changed-line
