@@ -51,7 +51,7 @@ public class LobbyPlayerSlotTest {
 		assertEquals(5, slot.getTeamIndex());
 		assertEquals(6, slot.getColorIndex());
 		assertEquals(7, slot.getHandicapIndex());
-		assertEquals(2, LobbySlotType.values().length);
+		assertEquals(3, LobbySlotType.values().length);
 		assertEquals(5, LobbyRace.values().length);
 	}
 
