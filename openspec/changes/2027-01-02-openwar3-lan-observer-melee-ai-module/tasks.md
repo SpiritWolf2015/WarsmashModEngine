@@ -11,8 +11,8 @@
 
 | 序 | 子 change | 状态 |
 |---|---|---|
-| 1 | `2027-01-02-lan-observer-slot-type` | 进行中 |
-| 2 | `2027-01-02-lan-observer-host-and-two-insane` | 待开始 |
+| 1 | `2027-01-02-lan-observer-slot-type` | 已归档 |
+| 2 | `2027-01-02-lan-observer-host-and-two-insane` | 进行中 |
 | 3 | `2027-01-02-melee-ai-command-port` | 待开始 |
 | 4 | `2027-01-02-melee-ai-three-tier-behavior` | 待开始 |
 | 5 | `2027-01-02-lan-observer-ai-gui-acceptance` | 待开始 |
