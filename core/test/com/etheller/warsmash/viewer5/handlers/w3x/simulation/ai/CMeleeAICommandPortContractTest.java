@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Collections;
 import java.util.List;
 
@@ -45,5 +47,16 @@ public class CMeleeAICommandPortContractTest {
 		assertNull(aiPlayer.nearestEnemy(units, null), "an empty world has no enemy");
 		assertEquals(0f, aiPlayer.ownCenterX(units), "an empty world has a zero center");
 		assertEquals(0f, aiPlayer.ownCenterY(units), "an empty world has a zero center");
+	}
+
+	@Test
+	public void castPassMustNotInterruptWorkerHarvest() throws Exception {
+		final String sourcePath = "src/com/etheller/warsmash/viewer5/handlers/w3x/simulation/ai/CMeleeAIPlayer.java";
+		final String aiSource = Files.readString(Path.of(sourcePath));
+		final int castPassStart = aiSource.indexOf("void runCastPass(");
+		assertTrue(castPassStart >= 0, "the cast pass must exist");
+		final int armyPassStart = aiSource.indexOf("CUnit nearestEnemy(");
+		final String castPass = aiSource.substring(castPassStart, armyPassStart);
+		assertTrue(castPass.contains("findHarvestAbility(unit) != null"), "workers must not be spammed");
 	}
 }

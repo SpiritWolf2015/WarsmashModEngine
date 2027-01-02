@@ -142,7 +142,8 @@ public final class CMeleeAIPlayer {
 
 	void runCastPass(final List<CUnit> units, final CMeleeAICommandPort port) {
 		for (final CUnit unit : units) {
-			if ((unit.getPlayerIndex() != this.playerIndex) || unit.isDead()) {
+			if ((unit.getPlayerIndex() != this.playerIndex) || unit.isDead()
+					|| (findHarvestAbility(unit) != null)) {
 				continue;
 			}
 			for (final CAbility ability : unit.getAbilities()) {
