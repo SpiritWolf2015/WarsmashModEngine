@@ -179,13 +179,14 @@ public class ServerToClientWriterTest {
 				LobbyServerToClientEnvelope.PayloadCase.GAME_LOBBY_SET_PLAYER_RACE);
 		assertEquals(2, race.getGameLobbySetPlayerRace().getSlot());
 		assertEquals(5, race.getGameLobbySetPlayerRace().getRaceItemIndex());
-		writer.gameLobbyStartGame(new byte[] { 127, 0, 0, 1 }, (short) 6115, 6);
+		writer.gameLobbyStartGame(new byte[] { 127, 0, 0, 1 }, (short) 6115, 6, false);
 		final LobbyServerToClientEnvelope start = read(channel,
 				LobbyServerToClientEnvelope.PayloadCase.GAME_LOBBY_START_GAME);
 		assertArrayEquals(new byte[] { 127, 0, 0, 1 }, start.getGameLobbyStartGame().getHostIpAddress()
 				.toByteArray());
 		assertEquals(6115, start.getGameLobbyStartGame().getHostUdpPort());
 		assertEquals(6, start.getGameLobbyStartGame().getYourServerPlayerSlot());
+		assertFalse(start.getGameLobbyStartGame().getObserver());
 		channel.finishAndReleaseAll();
 	}
 
