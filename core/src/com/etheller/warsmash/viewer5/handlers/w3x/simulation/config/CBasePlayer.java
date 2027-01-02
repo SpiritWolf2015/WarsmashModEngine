@@ -28,6 +28,7 @@ public abstract class CBasePlayer implements CPlayerJass {
 	private CMapControl mapControl = CMapControl.NONE;
 	private CPlayerSlotState slotState = CPlayerSlotState.EMPTY;
 	private AIDifficulty aiDifficulty = null;
+	private boolean observer;
 
 	public CBasePlayer(final CBasePlayer other) {
 		this.id = other.id;
@@ -43,6 +44,7 @@ public abstract class CBasePlayer implements CPlayerJass {
 		this.raceSelectable = other.raceSelectable;
 		this.mapControl = other.mapControl;
 		this.slotState = other.slotState;
+		this.observer = other.observer;
 	}
 
 	public CBasePlayer(final int id) {
@@ -56,8 +58,7 @@ public abstract class CBasePlayer implements CPlayerJass {
 			if (i == id) {
 				// 玩家与自身完全结盟
 				this.alliances[i] = EnumSet.allOf(CAllianceType.class);
-			}
-			else {
+			} else {
 				this.alliances[i] = EnumSet.noneOf(CAllianceType.class);
 			}
 			this.taxRates[i] = new EnumMap<>(CPlayerState.class);
@@ -141,8 +142,7 @@ public abstract class CBasePlayer implements CPlayerJass {
 		final EnumSet<CAllianceType> alliancesWithOtherPlayer = this.alliances[otherPlayerIndex];
 		if (value) {
 			alliancesWithOtherPlayer.add(allianceType);
-		}
-		else {
+		} else {
 			alliancesWithOtherPlayer.remove(allianceType);
 		}
 	}
@@ -192,6 +192,15 @@ public abstract class CBasePlayer implements CPlayerJass {
 	@Override
 	public AIDifficulty getAIDifficulty() {
 		return this.aiDifficulty;
+	}
+
+	@Override
+	public boolean isObserver() {
+		return this.observer;
+	}
+
+	public void setObserver(final boolean observer) {
+		this.observer = observer;
 	}
 
 	@Override

@@ -63,6 +63,7 @@ enum LobbyPlayerType {
   COMPUTER_NORMAL = 3;
   COMPUTER_INSANE = 4;
   USER = 5;
+  OBSERVER = 6;
 }
 
 message GamesListItem {

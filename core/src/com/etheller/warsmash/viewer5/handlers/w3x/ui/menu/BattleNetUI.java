@@ -662,7 +662,8 @@ public class BattleNetUI {
 			final int mapSlot = this.gameChatroomServerSlotToMapSlot.get(slot, -1);
 			if (mapSlot != -1) {
 				LOGGER.error("mapSlot got mapping " + mapSlot + " for " + slot);
-				final CBasePlayer player = this.gameChatroomMapConfig.getPlayer(mapSlot); {
+				final CBasePlayer player = this.gameChatroomMapConfig.getPlayer(mapSlot);
+				player.setObserver(false); {
 					final Object _sw130 = playerType;
 						if ((((Enum<?>) _sw130).name().equals("OPEN"))) {
 
@@ -704,6 +705,15 @@ public class BattleNetUI {
 												player.setController(CMapControl.USER);
 												player.setSlotState(CPlayerSlotState.PLAYING);
 												player.setAIDifficulty(null);
+
+
+						}
+						} else if ((((Enum<?>) _sw130).name().equals("OBSERVER"))) {
+
+												player.setController(CMapControl.NONE);
+												player.setSlotState(CPlayerSlotState.EMPTY);
+												player.setAIDifficulty(null);
+												player.setObserver(true);
 
 
 						}

@@ -10,7 +10,6 @@ import com.etheller.warsmash.parsers.fdf.frames.BackdropFrame;
 import com.etheller.warsmash.parsers.fdf.frames.GlueButtonFrame;
 import com.etheller.warsmash.parsers.fdf.frames.GlueTextButtonFrame;
 import com.etheller.warsmash.parsers.fdf.frames.MenuFrame;
-import com.etheller.warsmash.parsers.fdf.frames.MenuFrameMenuClickListener;
 import com.etheller.warsmash.parsers.fdf.frames.PopupMenuFrame;
 import com.etheller.warsmash.parsers.fdf.frames.SimpleFrame;
 import com.etheller.warsmash.parsers.fdf.frames.StringFrame;
@@ -24,7 +23,6 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CRaceManage
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CRacePreference;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.trigger.enumtypes.CPlayerSlotState;
 
-import net.warsmash.uberserver.LobbyPlayerType;
 
 public class PlayerSlotPane {
 	private final SimpleFrame playerSlotFrame;
@@ -41,8 +39,8 @@ public class PlayerSlotPane {
 			final int index, PlayerSlotPaneListener playerSlotPaneListener) {
 		this.index = index;
 		this.playerSlotPaneListener = playerSlotPaneListener;
-		this.playerSlotFrame = (SimpleFrame) rootFrame.createFrameByType("SIMPLEFRAME", "PlayerSlot", container,
-				"WITHCHILDREN", index);
+		this.playerSlotFrame = (SimpleFrame) rootFrame.createFrameByType("SIMPLEFRAME", "PlayerSlot",
+				container, "WITHCHILDREN", index);
 		container.add(this.playerSlotFrame);
 
 		this.downloadValue = (StringFrame) rootFrame.getFrameByName("DownloadValue", index);
@@ -66,6 +64,7 @@ public class PlayerSlotPane {
 		nameMenuItems.add(new MenuItem(rootFrame.getTemplates().getDecoratedString("COMPUTER_NEWBIE"), -2));
 		nameMenuItems.add(new MenuItem(rootFrame.getTemplates().getDecoratedString("COMPUTER_NORMAL"), -2));
 		nameMenuItems.add(new MenuItem(rootFrame.getTemplates().getDecoratedString("COMPUTER_INSANE"), -2));
+		nameMenuItems.add(new MenuItem(rootFrame.getTemplates().getDecoratedString("OBSERVER"), -2));
 		setNameMenuTextByPlayer(rootFrame, player, nameMenuItems, fixedPlayerSettings);
 		rootFrame.setText(this.downloadValue, "");
 		this.downloadValue.setVisible(false);
@@ -90,54 +89,34 @@ public class PlayerSlotPane {
 		AIDifficulty aiDifficulty = player.getAIDifficulty();
 		this.nameMenu.setEnabled(true);
 		if (slotState == CPlayerSlotState.EMPTY) {
-			name = nameMenuItems.get(0).getText();
-		}
-		else if (slotState == CPlayerSlotState.PLAYING) {
+			if (player.isObserver()) {
+				name = nameMenuItems.get(5).getText();
+			} else {
+				name = nameMenuItems.get(0).getText();
+			}
+		} else if (slotState == CPlayerSlotState.PLAYING) {
 			if (controller == CMapControl.USER) {
 				nameMenuItems.add(new MenuItem(name, -2));
 				this.nameMenu.setEnabled(false);
-			}
-			else if (controller == CMapControl.NONE) {
+			} else if (controller == CMapControl.NONE) {
 				name = nameMenuItems.get(1).getText();
-			}
-			else if (controller == CMapControl.COMPUTER) {
+			} else if (controller == CMapControl.COMPUTER) {
 				if (aiDifficulty == null) {
 					aiDifficulty = AIDifficulty.NORMAL;
 				}
-								{
-					final Object _sw128 = aiDifficulty;
-					final boolean _swMatched128 = ((((Enum<?>) _sw128).name().equals("NEWBIE"))) || ((((Enum<?>) _sw128).name().equals("INSANE"))) || ((((Enum<?>) _sw128).name().equals("NORMAL")));
-					do {
-						if (((((Enum<?>) _sw128).name().equals("NEWBIE")))) {
-
-												name = nameMenuItems.get(2).getText();
-												break;
-
-						}
-						if (((((Enum<?>) _sw128).name().equals("NEWBIE"))) || ((((Enum<?>) _sw128).name().equals("INSANE")))) {
-
-												name = nameMenuItems.get(4).getText();
-												break;
-
-						}
-						if (((((Enum<?>) _sw128).name().equals("NEWBIE"))) || ((((Enum<?>) _sw128).name().equals("INSANE"))) || ((((Enum<?>) _sw128).name().equals("NORMAL")))) {
-
-												name = nameMenuItems.get(3).getText();
-
-						}
-						if (((((Enum<?>) _sw128).name().equals("NEWBIE"))) || ((((Enum<?>) _sw128).name().equals("INSANE"))) || ((((Enum<?>) _sw128).name().equals("NORMAL"))) || !_swMatched128) {
-
-												break;
-
-						}
-					} while (false);
+				final Object _sw128 = aiDifficulty;
+				if ((((Enum<?>) _sw128).name().equals("NEWBIE"))) {
+					name = nameMenuItems.get(2).getText();
+				} else if ((((Enum<?>) _sw128).name().equals("INSANE"))) {
+					name = nameMenuItems.get(4).getText();
+				} else if ((((Enum<?>) _sw128).name().equals("NORMAL"))) {
+					name = nameMenuItems.get(3).getText();
 				}
 				if (fixedPlayerSettings) {
 					this.nameMenu.setEnabled(false);
 				}
 			}
-		}
-		else {
+		} else {
 			name = rootFrame.getTemplates().getDecoratedString("UNKNOWN");
 		}
 		rootFrame.setText(((StringFrame) ((GlueTextButtonFrame) this.nameMenu.getPopupTitleFrame()).getButtonText()),
@@ -151,8 +130,7 @@ public class PlayerSlotPane {
 			rootFrame.setText(
 					((StringFrame) ((GlueTextButtonFrame) this.raceMenu.getPopupTitleFrame()).getButtonText()),
 					menuFrame.getMenuItem(0).getText());
-		}
-		else {
+		} else {
 			for (int i = 0; i < WarsmashConstants.RACE_MANAGER.getEntryCount(); i++) {
 				CRaceManagerEntry entry = WarsmashConstants.RACE_MANAGER.get(i);
 				CRacePreference racePreference = WarsmashConstants.RACE_MANAGER

@@ -62,4 +62,6 @@ public interface CPlayerJass {
 			final JassGameEventsWar3 eventType);
 
 	void removeEvent(CPlayerEvent playerEvent);
+
+	boolean isObserver();
 }
