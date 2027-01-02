@@ -48,7 +48,14 @@ public class CBehaviorHarvest extends CAbstractRangedBehavior
 
 	@Override
 	public boolean isWithinRange(final CSimulation simulation) {
-		return this.unit.canReach(this.target, this.abilityHarvest.getTreeAttack().getRange());
+		float range = this.abilityHarvest.getTreeAttack().getRange();
+		if (this.target instanceof CUnit) {
+			final CUnit targetUnit = (CUnit) this.target;
+			if (targetUnit.getUnitType() != null) {
+				range += targetUnit.getUnitType().getCollisionSize();
+			}
+		}
+		return this.unit.canReach(this.target, range);
 	}
 
 	@Override
@@ -83,8 +90,7 @@ public class CBehaviorHarvest extends CAbstractRangedBehavior
 						this.unit.setAcceptingOrders(false);
 						this.popoutFromMineTurnTick = this.simulation.getGameTurnTick()
 								+ (int) (abilityGoldMine.getMiningDuration() / WarsmashConstants.SIMULATION_STEP_TIME);
-					}
-					else {
+					} else {
 						// 目标诡异地无效且没有资源，视作采集完成
 						this.unit.getUnitAnimationListener().playAnimation(false, PrimaryTag.STAND, SequenceUtils.EMPTY,
 								1.0f, true);
@@ -95,12 +101,10 @@ public class CBehaviorHarvest extends CAbstractRangedBehavior
 			// 已有一些木材且无法再携带，该回去交资源了
 			if (this.abilityHarvest.getCarriedResourceAmount() == 0) {
 				return this.unit.pollNextOrderBehavior(this.simulation);
-			}
-			else {
+			} else {
 				return this.abilityHarvest.getBehaviorReturnResources().reset(this.simulation);
 			}
-		}
-		else {
+		} else {
 			// we have some GOLD and we're not in a mine (?) lets do a return resources
 			// order
 			return this.abilityHarvest.getBehaviorReturnResources().reset(this.simulation);
@@ -127,8 +131,7 @@ public class CBehaviorHarvest extends CAbstractRangedBehavior
 				|| (this.abilityHarvest.getCarriedResourceAmount() < this.abilityHarvest.getLumberCapacity())) {
 			return this.abilityHarvest.getBehaviorTreeAttack().reset(this.simulation, getHighlightOrderId(),
 					this.abilityHarvest.getTreeAttack(), target, false, this);
-		}
-		else {
+		} else {
 			// 待办：这里不返回 self 不合惯例
 			return this.abilityHarvest.getBehaviorReturnResources().reset(this.simulation);
 		}
@@ -221,29 +224,23 @@ public class CBehaviorHarvest extends CAbstractRangedBehavior
 		final ResourceType carriedResourceType = this.abilityHarvest.getCarriedResourceType();
 		if ((carriedResourceType != null) && (this.abilityHarvest.getCarriedResourceAmount() > 0)) {
 			SecondaryTag removedTag = null;
-						{
 				final Object _sw104 = carriedResourceType;
 					if ((((Enum<?>) _sw104).name().equals("GOLD"))) {
 
 										removedTag = SecondaryTag.GOLD;
 
 
-					}
-					else if ((((Enum<?>) _sw104).name().equals("LUMBER"))) {
+					} else if ((((Enum<?>) _sw104).name().equals("LUMBER"))) {
 
 										removedTag = SecondaryTag.LUMBER;
 
 
-					}
-					else {
-
-
+					} else {
 
 					}
-			}
 			if (removedTag == null) {
-				throw new IllegalStateException(
-						"Unit used Harvest skill to carry " + carriedResourceType + " resource!");
+				throw new IllegalStateException("Unit used Harvest skill to carry "
+						+ carriedResourceType + " resource!");
 			}
 			if (this.unit.getUnitAnimationListener().removeSecondaryTag(removedTag)) {
 				this.unit.getUnitAnimationListener().forceResetCurrentAnimation();
