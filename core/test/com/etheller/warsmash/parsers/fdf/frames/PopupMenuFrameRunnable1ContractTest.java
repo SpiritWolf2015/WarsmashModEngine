@@ -31,6 +31,10 @@ public class PopupMenuFrameRunnable1ContractTest {
 		assertEquals(2, assignments.size(), "the menu is anchored at both bottom corners");
 		assertTrue(assignments.containsKey(FramePoint.TOPLEFT), "the top-left corner is anchored");
 		assertTrue(assignments.containsKey(FramePoint.TOPRIGHT), "the top-right corner is anchored");
+		assertEquals(FramePoint.BOTTOMLEFT,
+				((FramePointAssignment) assignments.get(FramePoint.TOPLEFT)).getOtherPoint());
+		assertEquals(FramePoint.BOTTOMRIGHT,
+				((FramePointAssignment) assignments.get(FramePoint.TOPRIGHT)).getOtherPoint());
 
 		toggle.run();
 		assertFalse(menu.isVisible(), "the second toggle hides the menu");
