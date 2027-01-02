@@ -25,7 +25,7 @@ public class ObserverSlotTypeContractTest {
 
 	@Test
 	public void observerIsAUserSlotSetting() {
-		assertEquals(6, UserSlotSetting.OBSERVER.ordinal(), "observer must not renumber published slot settings");
+		assertEquals(5, UserSlotSetting.OBSERVER.ordinal(), "observer must not renumber published slot settings");
 		assertEquals(6, UserSlotSetting.values().length, "the slot setting count must be reproducible");
 	}
 
