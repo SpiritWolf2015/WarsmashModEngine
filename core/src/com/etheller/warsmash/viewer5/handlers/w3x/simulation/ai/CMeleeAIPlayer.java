@@ -6,9 +6,12 @@ import java.util.Random;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbility;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbilityAttack;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.harvest.CAbilityHarvest;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.mine.CAbilityGoldMine;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.ability.CAbilityAbilityBuilderGenericActive;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CAbstractRangedBehavior;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CBehavior;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIds;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CRace;
 
@@ -21,6 +24,7 @@ public final class CMeleeAIPlayer {
 	private final CMeleeAIDecision decision;
 	private final CMeleeAIWorkerManager workerManager;
 	private final CMeleeAIBuildPlanner buildPlanner;
+	private final CMeleeAIMidGamePlanner midGame;
 	private CMeleeAIBuildOrder buildOrder;
 	private int decisions;
 
@@ -31,6 +35,7 @@ public final class CMeleeAIPlayer {
 		this.decision = new CMeleeAIDecision(this.profile);
 		this.workerManager = new CMeleeAIWorkerManager();
 		this.buildPlanner = new CMeleeAIBuildPlanner(this.workerManager);
+		this.midGame = new CMeleeAIMidGamePlanner(this.buildPlanner, this.workerManager);
 		this.decisions = 0;
 	}
 
@@ -74,6 +79,7 @@ public final class CMeleeAIPlayer {
 			final CMeleeAIBuildOrder order = resolveBuildOrder(simulation);
 			this.workerManager.assignWorkers(simulation, units, this.playerIndex, order, port);
 			this.buildPlanner.runDevelopment(simulation, units, this.playerIndex, order, port, gameTurnTick);
+			this.midGame.runMidGame(simulation, units, this.playerIndex, order, port, gameTurnTick);
 		}
 		if (armyPass) {
 			runArmyPass(units, port);
@@ -95,26 +101,37 @@ public final class CMeleeAIPlayer {
 	}
 
 	void runArmyPass(final List<CUnit> units, final CMeleeAICommandPort port) {
-		int armyCount = 0;
-		for (final CUnit unit : units) {
-			if ((unit.getPlayerIndex() == this.playerIndex) && !unit.isDead() && !unit.isBuilding()
-					&& (this.workerManager.findHarvestAbility(unit) == null)) {
-				armyCount++;
-			}
-		}
-		if (armyCount < 3) {
-			return;
-		}
 		for (final CUnit unit : units) {
 			if ((unit.getPlayerIndex() != this.playerIndex) || unit.isDead() || unit.isBuilding()
 					|| (findHarvestAbility(unit) != null)) {
 				continue;
 			}
+			final int attackHandleId = findAttackAbilityHandle(unit);
+			if (attackHandleId == 0) {
+				continue;
+			}
 			final CUnit enemy = nearestEnemy(units, unit);
-			if (enemy != null) {
-				port.issueTargetOrder(unit, 0, OrderIds.attack, enemy);
+			if ((enemy != null) && !isAlreadyAttacking(unit, enemy)) {
+				port.issueTargetOrder(unit, attackHandleId, OrderIds.attack, enemy);
 			}
 		}
+	}
+
+	private int findAttackAbilityHandle(final CUnit unit) {
+		for (final CAbility ability : unit.getAbilities()) {
+			if (ability instanceof CAbilityAttack) {
+				return ability.getHandleId();
+			}
+		}
+		return 0;
+	}
+
+	private boolean isAlreadyAttacking(final CUnit unit, final CUnit target) {
+		final CBehavior behavior = unit.getCurrentBehavior();
+		if (behavior instanceof CAbstractRangedBehavior) {
+			return ((CAbstractRangedBehavior) behavior).getTarget() == target;
+		}
+		return false;
 	}
 
 	void runHarvestPass(final List<CUnit> units, final CMeleeAICommandPort port) {

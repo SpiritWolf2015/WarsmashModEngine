@@ -48,10 +48,11 @@ public class CAbilityHumanRepair extends AbstractGenericSingleIconActiveAbility 
 	@Override
 	protected void innerCheckCanTarget(final CSimulation game, final CUnit unit, final int orderId,
 			final CWidget target, final AbilityTargetCheckReceiver<CWidget> receiver) {
-		if(target.getLife() < target.getMaxLife()) {
+		final CUnit targetUnit = target.visit(AbilityTargetVisitor.UNIT);
+		final boolean constructing = (targetUnit != null) && targetUnit.isConstructing();
+		if ((target.getLife() < target.getMaxLife()) || constructing) {
 			if (target.canBeTargetedBy(game, unit, this.targetsAllowed, receiver)) {
-				final CUnit targetUnit = target.visit(AbilityTargetVisitor.UNIT);
-				if ((targetUnit != null) && targetUnit.isConstructing() && (this.powerBuildTimeRatio == 0 || !targetUnit.isConstructingPaused())) {
+				if ((targetUnit != null) && targetUnit.isConstructing() && ((targetUnit.getWorker() != null) || !targetUnit.isConstructingPaused()) && (this.powerBuildTimeRatio == 0 || !targetUnit.isConstructingPaused())) {
 					if(orderId == OrderIds.smart) {
 						receiver.orderIdNotAccepted();
 					} else {

@@ -88,7 +88,8 @@ public final class CMeleeAIBuildPlanner {
 			return false;
 		}
 		final CBehavior behavior = builder.getCurrentBehavior();
-		if (behavior instanceof CBehaviorHumanRepair) {
+		if ((behavior instanceof CBehaviorHumanRepair)
+				|| behavior.getClass().getSimpleName().contains("Build")) {
 			return true;
 		}
 		if (behavior instanceof CBehaviorMove) {
@@ -151,7 +152,7 @@ public final class CMeleeAIBuildPlanner {
 			tryPlaceStructure(simulation, units, playerIndex, order, port, hall, order.getAltar(), gameTurnTick);
 			return;
 		}
-		if ((countUnits(units, playerIndex, order.getSupply()) < 3)
+		if ((countUnits(units, playerIndex, order.getSupply()) < order.getMaxSupply())
 				&& ((player.getFoodUsed() + 5 >= player.getFoodCap())
 						|| ((countUnits(units, playerIndex, order.getSupply()) < 2) && (player.getFoodUsed() >= 8)))) {
 			tryPlaceStructure(simulation, units, playerIndex, order, port, hall, order.getSupply(), gameTurnTick);
@@ -220,7 +221,7 @@ public final class CMeleeAIBuildPlanner {
 		return issued;
 	}
 
-	private CUnit findBuilder(final List<CUnit> units, final int playerIndex, final War3ID type,
+	CUnit findBuilder(final List<CUnit> units, final int playerIndex, final War3ID type,
 			final CMeleeAIWorkerManager workerManager, final CUnit hall) {
 		CUnit idle = null;
 		CUnit wood = null;
@@ -260,7 +261,7 @@ public final class CMeleeAIBuildPlanner {
 		return wood == null ? gold : wood;
 	}
 
-	private AbstractCAbilityBuild findBuildAbility(final CUnit unit, final War3ID type) {
+	AbstractCAbilityBuild findBuildAbility(final CUnit unit, final War3ID type) {
 		for (final CAbility ability : unit.getAbilities()) {
 			if ((ability instanceof AbstractCAbilityBuild)
 					&& ((AbstractCAbilityBuild) ability).getStructuresBuilt().contains(type)) {
@@ -272,13 +273,18 @@ public final class CMeleeAIBuildPlanner {
 
 	public float[] findSite(final CSimulation simulation, final CUnit worker, final CUnitType unitType,
 			final CUnit hall) {
+		return findSite(simulation, worker, unitType, hall.getX(), hall.getY());
+	}
+
+	public float[] findSite(final CSimulation simulation, final CUnit worker, final CUnitType unitType,
+			final float centerX, final float centerY) {
 		final BuildOnBuildingIntersector intersector = new BuildOnBuildingIntersector();
 		final Vector2 point = new Vector2();
 		for (int radius = 192; radius <= 1280; radius += GRID) {
 			for (int step = 0; step < 12; step++) {
 				final double angle = (Math.PI * 2 * step) / 12;
-				point.set(hall.getX() + (float) (Math.cos(angle) * radius),
-						hall.getY() + (float) (Math.sin(angle) * radius));
+				point.set(centerX + (float) (Math.cos(angle) * radius),
+						centerY + (float) (Math.sin(angle) * radius));
 				AbstractCAbilityBuild.roundTargetPoint(point, unitType);
 				final boolean blocked = AbstractCAbilityBuild.isBuildLocationObstructed(simulation, unitType,
 						unitType.getBuildingPathingPixelMap(), unitType.isCanBeBuiltOnThem(), point.x, point.y,
@@ -291,7 +297,7 @@ public final class CMeleeAIBuildPlanner {
 		return null;
 	}
 
-	private boolean canAfford(final CSimulation simulation, final CUnit building, final War3ID type) {
+	boolean canAfford(final CSimulation simulation, final CUnit building, final War3ID type) {
 		final CUnitType unitType = simulation.getUnitData().getUnitType(type);
 		if (unitType == null) {
 			return false;
@@ -310,7 +316,7 @@ public final class CMeleeAIBuildPlanner {
 		}
 	}
 
-	private CAbilityQueue findQueueAbility(final CUnit building, final War3ID type) {
+	CAbilityQueue findQueueAbility(final CUnit building, final War3ID type) {
 		for (final CAbility ability : building.getAbilities()) {
 			if ((ability instanceof CAbilityQueue) && ((CAbilityQueue) ability).getUnitsTrained().contains(type)) {
 				return (CAbilityQueue) ability;
@@ -319,7 +325,7 @@ public final class CMeleeAIBuildPlanner {
 		return null;
 	}
 
-	private boolean isQueueActive(final CUnit building) {
+	boolean isQueueActive(final CUnit building) {
 		return (building.getBuildQueueTypes() != null) && (building.getBuildQueueTypes().length > 0)
 				&& (building.getBuildQueueTypes()[0] != null);
 	}

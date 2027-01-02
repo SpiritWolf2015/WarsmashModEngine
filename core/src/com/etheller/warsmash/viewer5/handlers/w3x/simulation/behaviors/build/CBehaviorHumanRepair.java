@@ -100,9 +100,10 @@ public class CBehaviorHumanRepair extends CAbstractRangedBehavior {
 	protected CBehavior update(final CSimulation simulation, final boolean withinFacingWindow) {
 		if (this.target instanceof CWidget) {
 			final CWidget targetWidget = (CWidget) this.target;
-			if (targetWidget.getLife() >= targetWidget.getMaxLife()) {
-				return this.unit.pollNextOrderBehavior(simulation);
-			}
+			if ((targetWidget.getLife() >= targetWidget.getMaxLife())
+						&& !((targetWidget instanceof CUnit) && ((CUnit) targetWidget).isConstructing())) {
+					return this.unit.pollNextOrderBehavior(simulation);
+				}
 		}
 		final CUnit targetUnit = this.target.visit(AbilityTargetVisitor.UNIT);
 		if (targetUnit == null || !targetUnit.isConstructing() || !targetUnit.isConstructingPaused()
@@ -142,8 +143,9 @@ public class CBehaviorHumanRepair extends CAbstractRangedBehavior {
 						return this.unit.pollNextOrderBehavior(simulation);
 					}
 				} else {
+					final float buildRatio = (targetUnit.getWorker() == null) ? 1.0f : this.ability.getPowerBuildTimeRatio();
 					targetUnit.setConstructionProgress(targetUnit.getConstructionProgress()
-							+ WarsmashConstants.SIMULATION_STEP_TIME * this.ability.getPowerBuildTimeRatio());
+							+ WarsmashConstants.SIMULATION_STEP_TIME * buildRatio);
 					final int buildTime = targetUnit.getUnitType().getBuildTime();
 					targetUnit.setLife(simulation,
 							Math.min(targetUnit.getLife() + this.hpPerUpdate, targetUnit.getMaximumLife()));

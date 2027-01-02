@@ -27,15 +27,22 @@ public class CMeleeAIBuildOrderContractTest {
 		assertEquals("Obla", orc.getHero().asStringValue(), "orc hero fourcc");
 		assertEquals("uaco", undead.getWorker().asStringValue(), "undead worker fourcc");
 		assertEquals("ewsp", elf.getWorker().asStringValue(), "night elf worker fourcc");
-		assertEquals(5, human.getGoldWorkers(), "five gold miners");
-		assertEquals(2, human.getWorkerTarget() - 6, "two extra workers on top of starting five");
+		assertEquals("hkee", human.getTier2Hall().asStringValue(), "human keep fourcc");
+		assertEquals("hcas", human.getTier3Hall().asStringValue(), "human castle fourcc");
+		assertEquals("Hamg", human.getSecondHero().asStringValue(), "human second hero fourcc");
+		assertEquals("hrif", human.getAdvancedSoldier().asStringValue(), "human tier two soldier fourcc");
+		assertEquals("ostr", orc.getTier2Hall().asStringValue(), "orc stronghold fourcc");
+		assertEquals("5", Integer.toString(human.getGoldWorkers()), "five gold miners");
+		assertEquals(10, human.getWorkerTarget(), "ten workers after expansion");
+		assertEquals(14, human.getSoldierTarget(), "fourteen soldiers");
+		assertEquals(8, human.getMaxSupply(), "eight supply structures");
 		assertNotNull(elf.getSoldier(), "every race has a basic soldier");
 	}
 
 	@Test
 	public void workerManagerKeepsMinimumWoodCrewAndProtectsBuilders() throws Exception {
 		final String source = readSource("src/com/etheller/warsmash/viewer5/handlers/w3x/simulation/ai/CMeleeAIWorkerManager.java");
-		assertTrue(source.contains("MIN_WOOD_WORKERS = 2"), "minimum wood crew is reserved");
+		assertTrue(source.contains("MIN_WOOD_WORKERS = 3"), "minimum wood crew is reserved");
 		assertTrue(source.contains("OrderIds.repair"), "walking to repair is not interrupted");
 	}
 
@@ -53,6 +60,19 @@ public class CMeleeAIBuildOrderContractTest {
 		final String orderPath = "src/com/etheller/warsmash/viewer5/handlers/w3x/simulation/orders/COrderNoTarget.java";
 		final String source = readSource(orderPath);
 		assertTrue(source.contains("targetReceiver.reset()"), "stale target errors must not poison queued training");
+	}
+
+	@Test
+	public void armyOrdersUseTheAttackAbilityAndMidGamePlannerIsWired() throws Exception {
+		final String aiPath = "src/com/etheller/warsmash/viewer5/handlers/w3x/simulation/ai/CMeleeAIPlayer.java";
+		final String aiSource = readSource(aiPath);
+		assertTrue(aiSource.contains("findAttackAbilityHandle"), "attack orders need the attack ability handle");
+		assertTrue(aiSource.contains("midGame.runMidGame"), "mid game planner must run each decision tick");
+		final String midPath = "src/com/etheller/warsmash/viewer5/handlers/w3x/simulation/ai/CMeleeAIMidGamePlanner.java";
+		final String midSource = readSource(midPath);
+		assertTrue(midSource.contains("runTierUpgrade"), "town hall upgrades are required");
+		assertTrue(midSource.contains("runExpansion"), "expansion town halls are required");
+		assertTrue(midSource.contains("selectHeroSkill"), "hero skill points must be spent");
 	}
 
 	private String readSource(final String relative) throws Exception {
