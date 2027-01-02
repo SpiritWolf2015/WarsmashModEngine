@@ -5,7 +5,11 @@ import java.util.Random;
 
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbility;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.harvest.CAbilityHarvest;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.mine.CAbilityGoldMine;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.ability.CAbilityAbilityBuilderGenericActive;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.harvest.CBehaviorHarvest;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.harvest.CBehaviorReturnResources;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIds;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CRace;
 
@@ -61,6 +65,9 @@ public final class CMeleeAIPlayer {
 		if (run) {
 			this.decisions++;
 		}
+		if (run) {
+			runHarvestPass(units, port);
+		}
 		if (armyPass) {
 			runArmyPass(units, port);
 		}
@@ -72,16 +79,72 @@ public final class CMeleeAIPlayer {
 
 	void runArmyPass(final List<CUnit> units, final CMeleeAICommandPort port) {
 		for (final CUnit unit : units) {
-			if ((unit.getPlayerIndex() != this.playerIndex) || unit.isDead() || unit.isBuilding()) {
+			if ((unit.getPlayerIndex() != this.playerIndex) || unit.isDead() || unit.isBuilding()
+					|| (findHarvestAbility(unit) != null)) {
 				continue;
 			}
 			final CUnit enemy = nearestEnemy(units, unit);
 			if (enemy != null) {
 				port.issueTargetOrder(unit, 0, OrderIds.attack, enemy);
-			} else {
-				port.issuePointOrder(unit, 0, OrderIds.move, ownCenterX(units), ownCenterY(units));
 			}
 		}
+	}
+
+	void runHarvestPass(final List<CUnit> units, final CMeleeAICommandPort port) {
+		final CUnit mine = nearestGoldMine(units);
+		if (mine == null) {
+			return;
+		}
+		for (final CUnit unit : units) {
+			if ((unit.getPlayerIndex() != this.playerIndex) || unit.isDead() || unit.isBuilding()) {
+				continue;
+			}
+			final CAbilityHarvest harvest = findHarvestAbility(unit);
+			if (harvest == null) {
+				continue;
+			}
+			if (harvest.getCarriedResourceAmount() > 0) {
+				if (!(unit.getCurrentBehavior() instanceof CBehaviorReturnResources)) {
+					port.issueImmediateOrder(unit, harvest.getHandleId(), harvest.getBaseOrderId());
+				}
+			} else if (!(unit.getCurrentBehavior() instanceof CBehaviorHarvest)) {
+				port.issueTargetOrder(unit, harvest.getHandleId(), harvest.getBaseOrderId(), mine);
+			}
+		}
+	}
+
+	CAbilityHarvest findHarvestAbility(final CUnit unit) {
+		for (final CAbility ability : unit.getAbilities()) {
+			if (ability instanceof CAbilityHarvest) {
+				return (CAbilityHarvest) ability;
+			}
+		}
+		return null;
+	}
+
+	CUnit nearestGoldMine(final List<CUnit> units) {
+		final float cx = ownCenterX(units);
+		final float cy = ownCenterY(units);
+		CUnit nearest = null;
+		double bestDistance = Double.MAX_VALUE;
+		for (final CUnit candidate : units) {
+			if (candidate.isDead()) {
+				continue;
+			}
+			for (final CAbility ability : candidate.getAbilities()) {
+				if ((ability instanceof CAbilityGoldMine) && (((CAbilityGoldMine) ability).getGold() > 0)) {
+					final double dx = candidate.getX() - cx;
+					final double dy = candidate.getY() - cy;
+					final double distance = (dx * dx) + (dy * dy);
+					if (distance < bestDistance) {
+						bestDistance = distance;
+						nearest = candidate;
+					}
+					break;
+				}
+			}
+		}
+		return nearest;
 	}
 
 	void runCastPass(final List<CUnit> units, final CMeleeAICommandPort port) {
@@ -112,7 +175,18 @@ public final class CMeleeAIPlayer {
 		CUnit nearest = null;
 		double bestDistance = Double.MAX_VALUE;
 		for (final CUnit candidate : units) {
-			if ((candidate.getPlayerIndex() == this.playerIndex) || candidate.isDead()) {
+			if ((candidate.getPlayerIndex() == this.playerIndex) || candidate.isDead()
+					|| (findHarvestAbility(candidate) != null)) {
+				continue;
+			}
+			boolean minable = false;
+			for (final CAbility ability : candidate.getAbilities()) {
+				if (ability instanceof CAbilityGoldMine) {
+					minable = true;
+					break;
+				}
+			}
+			if (minable) {
 				continue;
 			}
 			final double distance = from.distanceSquaredNoCollision(candidate.getX(), candidate.getY());
