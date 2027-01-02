@@ -3,7 +3,8 @@
     {
       "ids": [
         {
-          "id": "AUfa"
+          "id": "AUfa",
+          "castId": "frostarmor"
         },
         {
           "id": "AUfu"
@@ -67,7 +68,8 @@
     {
       "ids": [
         {
-          "id": "ANso"
+          "id": "ANso",
+          "castId": "soulburn"
         }
       ],
       "type": "NORMAL_UNITTARGET",

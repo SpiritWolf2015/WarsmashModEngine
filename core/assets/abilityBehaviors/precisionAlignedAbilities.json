@@ -145,7 +145,8 @@
     {
       "ids": [
         {
-          "id": "AIwb"
+          "id": "AIwb",
+          "castId": "itemweb"
         }
       ],
       "type": "NORMAL_UNITTARGET",
@@ -214,7 +215,8 @@
           "id": "AIta"
         },
         {
-          "id": "Afla"
+          "id": "Afla",
+          "castId": "flare"
         },
         {
           "id": "Andt"
@@ -255,7 +257,8 @@
     {
       "ids": [
         {
-          "id": "AIdi"
+          "id": "AIdi",
+          "castId": "itemdispelaoe"
         },
         {
           "id": "Adch"
@@ -318,7 +321,8 @@
     {
       "ids": [
         {
-          "id": "Auco"
+          "id": "Auco",
+          "castId": "unstableconcoction"
         }
       ],
       "type": "NORMAL_POINTTARGET",
@@ -366,7 +370,8 @@
     {
       "ids": [
         {
-          "id": "Acri"
+          "id": "Acri",
+          "castId": "cripple"
         }
       ],
       "type": "NORMAL_UNITTARGET",
@@ -486,7 +491,8 @@
     {
       "ids": [
         {
-          "id": "ANmr"
+          "id": "ANmr",
+          "castId": "mindrot"
         }
       ],
       "type": "NORMAL_UNITTARGET",
@@ -579,7 +585,8 @@
     {
       "ids": [
         {
-          "id": "Aesn"
+          "id": "Aesn",
+          "castId": "sentinel"
         }
       ],
       "type": "NORMAL_POINTTARGET",
@@ -618,7 +625,8 @@
     {
       "ids": [
         {
-          "id": "Acyc"
+          "id": "Acyc",
+          "castId": "cyclone"
         }
       ],
       "type": "NORMAL_UNITTARGET",

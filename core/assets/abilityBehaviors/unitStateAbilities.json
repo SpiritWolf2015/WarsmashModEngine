@@ -179,7 +179,8 @@
     {
       "ids": [
         {
-          "id": "Aprg"
+          "id": "Aprg",
+          "castId": "purge"
         }
       ],
       "type": "NORMAL_UNITTARGET",
@@ -252,10 +253,12 @@
     {
       "ids": [
         {
-          "id": "Aens"
+          "id": "Aens",
+          "castId": "ensnare"
         },
         {
-          "id": "Aweb"
+          "id": "Aweb",
+          "castId": "web"
         }
       ],
       "type": "NORMAL_UNITTARGET",

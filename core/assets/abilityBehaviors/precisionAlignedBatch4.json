@@ -36,10 +36,12 @@
           "id": "Aamk"
         },
         {
-          "id": "Aatk"
+          "id": "Aatk",
+          "castId": "attack"
         },
         {
-          "id": "Aawa"
+          "id": "Aawa",
+          "castId": "awaken"
         },
         {
           "id": "Achl"
@@ -81,7 +83,8 @@
           "id": "Amin"
         },
         {
-          "id": "Amov"
+          "id": "Amov",
+          "castId": "move"
         },
         {
           "id": "Amtc"
@@ -93,10 +96,12 @@
           "id": "Aret"
         },
         {
-          "id": "Arev"
+          "id": "Arev",
+          "castId": "revive"
         },
         {
-          "id": "Arng"
+          "id": "Arng",
+          "castId": "revenge"
         },
         {
           "id": "Asid"
@@ -157,13 +162,15 @@
           "id": "Aalr"
         },
         {
-          "id": "Afrz"
+          "id": "Afrz",
+          "castId": "freezingbreath"
         },
         {
           "id": "Asal"
         },
         {
-          "id": "Ashs"
+          "id": "Ashs",
+          "castId": "shadowsight"
         },
         {
           "id": "Aspa"

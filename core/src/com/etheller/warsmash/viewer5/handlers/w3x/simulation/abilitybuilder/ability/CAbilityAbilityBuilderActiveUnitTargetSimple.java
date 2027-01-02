@@ -42,7 +42,9 @@ public class CAbilityAbilityBuilderActiveUnitTargetSimple extends CAbilityTarget
 		this.levelData = levelData;
 		this.config = config;
 		this.localStore = localStore;
-		orderId = OrderIdUtils.getOrderId(config.getCastId());
+		if (config.getCastId() != null) {
+			orderId = OrderIdUtils.getOrderId(config.getCastId());
+		}
 		if (config.getAutoCastOnId() != null) {
 			autoCastOnId = OrderIdUtils.getOrderId(config.getAutoCastOnId());
 		}

@@ -3,10 +3,12 @@
     {
       "ids": [
         {
-          "id": "AIan"
+          "id": "AIan",
+          "castId": "animatedead"
         },
         {
-          "id": "AIrs"
+          "id": "AIrs",
+          "castId": "resurrection"
         },
         {
           "id": "ACad"
@@ -112,7 +114,8 @@
     {
       "ids": [
         {
-          "id": "ANdo"
+          "id": "ANdo",
+          "castId": "doom"
         }
       ],
       "type": "NORMAL_UNITTARGET",
@@ -162,10 +165,12 @@
     {
       "ids": [
         {
-          "id": "ANin"
+          "id": "ANin",
+          "castId": "inferno"
         },
         {
-          "id": "AUin"
+          "id": "AUin",
+          "castId": "inferno"
         }
       ],
       "type": "NORMAL_POINTTARGET",
@@ -240,7 +245,8 @@
     {
       "ids": [
         {
-          "id": "ANpa"
+          "id": "ANpa",
+          "castId": "parasite"
         }
       ],
       "type": "NORMAL_UNITTARGET",
@@ -534,7 +540,8 @@
     {
       "ids": [
         {
-          "id": "ANsl"
+          "id": "ANsl",
+          "castId": "soulpreservation"
         }
       ],
       "type": "NORMAL_UNITTARGET",
@@ -574,7 +581,8 @@
     {
       "ids": [
         {
-          "id": "ANwm"
+          "id": "ANwm",
+          "castId": "wateryminion"
         }
       ],
       "type": "NORMAL_POINTTARGET",
@@ -620,7 +628,8 @@
     {
       "ids": [
         {
-          "id": "Abtl"
+          "id": "Abtl",
+          "castId": "battlestations"
         }
       ],
       "type": "NORMAL_NOTARGET",

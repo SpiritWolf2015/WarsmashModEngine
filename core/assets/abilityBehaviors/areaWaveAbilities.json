@@ -393,7 +393,8 @@
     {
       "ids": [
         {
-          "id": "Adtn"
+          "id": "Adtn",
+          "castId": "detonate"
         }
       ],
       "type": "NORMAL_POINTTARGET",
@@ -450,7 +451,8 @@
     {
       "ids": [
         {
-          "id": "Advm"
+          "id": "Advm",
+          "castId": "devourmagic"
         }
       ],
       "type": "NORMAL_POINTTARGET",
@@ -497,7 +499,8 @@
     {
       "ids": [
         {
-          "id": "AOeq"
+          "id": "AOeq",
+          "castId": "earthquake"
         }
       ],
       "type": "NORMAL_POINTTARGET",
@@ -677,7 +680,8 @@
     {
       "ids": [
         {
-          "id": "Alsh"
+          "id": "Alsh",
+          "castId": "lightningshield"
         }
       ],
       "type": "NORMAL_POINTTARGET",
@@ -773,7 +777,8 @@
     {
       "ids": [
         {
-          "id": "ANmo"
+          "id": "ANmo",
+          "castId": "monsoon"
         }
       ],
       "type": "NORMAL_POINTTARGET",

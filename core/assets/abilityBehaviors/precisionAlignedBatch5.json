@@ -3,10 +3,12 @@
     {
       "ids": [
         {
-          "id": "AAns"
+          "id": "AAns",
+          "castId": "neutralspell"
         },
         {
-          "id": "AIdm"
+          "id": "AIdm",
+          "castId": "itemdamageaoe"
         },
         {
           "id": "AIfa"
@@ -36,13 +38,16 @@
           "id": "AIrb"
         },
         {
-          "id": "AIri"
+          "id": "AIri",
+          "castId": "itemrandomitem"
         },
         {
-          "id": "AIrv"
+          "id": "AIrv",
+          "castId": "itemrevealmap"
         },
         {
-          "id": "AItp"
+          "id": "AItp",
+          "castId": "itemtownportal"
         },
         {
           "id": "AIvi"
@@ -51,16 +56,19 @@
           "id": "AIvu"
         },
         {
-          "id": "ANdp"
+          "id": "ANdp",
+          "castId": "darkportal"
         },
         {
           "id": "Ablp"
         },
         {
-          "id": "Agra"
+          "id": "Agra",
+          "castId": "grabtree"
         },
         {
-          "id": "Amec"
+          "id": "Amec",
+          "castId": "mechanicalcritter"
         },
         {
           "id": "Amel"
@@ -109,40 +117,49 @@
           "id": "AIil"
         },
         {
-          "id": "AIrt"
+          "id": "AIrt",
+          "castId": "itemrecall"
         },
         {
           "id": "AIso"
         },
         {
-          "id": "ANpr"
+          "id": "ANpr",
+          "castId": "preservation"
         },
         {
-          "id": "AUds"
+          "id": "AUds",
+          "castId": "darksummoning"
         },
         {
           "id": "Aabs"
         },
         {
-          "id": "Acmg"
+          "id": "Acmg",
+          "castId": "controlmagic"
         },
         {
-          "id": "Adev"
+          "id": "Adev",
+          "castId": "devour"
         },
         {
-          "id": "Aspl"
+          "id": "Aspl",
+          "castId": "spiritlink"
         },
         {
-          "id": "Asps"
+          "id": "Asps",
+          "castId": "spellsteal"
         },
         {
           "id": "Aste"
         },
         {
-          "id": "Atau"
+          "id": "Atau",
+          "castId": "taunt"
         },
         {
-          "id": "Auns"
+          "id": "Auns",
+          "castId": "unsummon"
         }
       ],
       "type": "NORMAL_UNITTARGET",

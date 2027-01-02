@@ -1,19 +1,15 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.ability;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
-
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
+
 import com.etheller.warsmash.units.GameObject;
 import com.etheller.warsmash.util.War3ID;
 import com.etheller.warsmash.util.WarsmashConstants;
 import com.etheller.warsmash.viewer5.handlers.mdx.Sequence;
-import com.etheller.warsmash.viewer5.handlers.w3x.AnimationTokens;
-import com.etheller.warsmash.viewer5.handlers.w3x.SequenceUtils;
 import com.etheller.warsmash.viewer5.handlers.w3x.PrimaryTag;
 import com.etheller.warsmash.viewer5.handlers.w3x.SecondaryTag;
+import com.etheller.warsmash.viewer5.handlers.w3x.SequenceUtils;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CItem;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
@@ -46,6 +42,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityActivat
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.AbilityTargetCheckReceiver;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.CommandStringErrorKeys;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.util.MeleeUIAbilityActivationReceiver;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public abstract class CAbilityAbilityBuilderGenericActive extends AbstractGenericSingleIconNoSmartActiveAbility
 		implements AbilityBuilderActiveAbility {
@@ -95,8 +93,10 @@ public abstract class CAbilityAbilityBuilderGenericActive extends AbstractGeneri
 		this.config = config;
 		this.localStore = localStore;
 		localStore.put(ABLocalStoreKeys.ABILITY, this);
-		
-		orderId = OrderIdUtils.getOrderId(config.getCastId());
+
+		if (config.getCastId() != null) {
+			orderId = OrderIdUtils.getOrderId(config.getCastId());
+		}
 		if (config.getUncastId() != null) {
 			unorderId = OrderIdUtils.getOrderId(config.getUncastId());
 		}
@@ -124,7 +124,7 @@ public abstract class CAbilityAbilityBuilderGenericActive extends AbstractGeneri
 			this.castingSecondaryTags = SequenceUtils.SPELL;
 		}
 	}
-	
+
 	@Override
 	public int getAbilityIntField(String field) {
 		GameObject editorData = (GameObject) localStore.get(ABLocalStoreKeys.ABILITYEDITORDATA);
@@ -166,7 +166,7 @@ public abstract class CAbilityAbilityBuilderGenericActive extends AbstractGeneri
 				action.runAction(game, unit, localStore, castId);
 			}
 		}
-		
+
 		if (this.autocastType == AutocastType.ATTACKREPLACEMENT) {
 			//game.createProjectile(unit, offTooltipOverride, bufferMana, autoCastOnId, autoCastOffId, area, active, unit, null)
 		}
@@ -282,7 +282,8 @@ public abstract class CAbilityAbilityBuilderGenericActive extends AbstractGeneri
 		GameObject editorData = (GameObject) localStore.get(ABLocalStoreKeys.ABILITYEDITORDATA);
 		final int requiredLevel = editorData.getFieldAsInteger(AbilityFields.REQUIRED_LEVEL, 0);
 		this.targetsAllowed = levelDataLevel.getTargetsAllowed();
-		if ((requiredLevel < 6 || game.getGameplayConstants().isMagicImmuneResistsUltimates()) && !isPhysical() && !isUniversal()) {
+		if ((requiredLevel < 6 || game.getGameplayConstants().isMagicImmuneResistsUltimates())
+				&& !isPhysical() && !isUniversal()) {
 			this.targetsAllowed.add(CTargetType.NON_MAGIC_IMMUNE);
 		}
 		if (isPhysical() && !isUniversal()) {
@@ -339,7 +340,7 @@ public abstract class CAbilityAbilityBuilderGenericActive extends AbstractGeneri
 		this.localStore.put(ABLocalStoreKeys.ITEM, item);
 		this.localStore.put(ABLocalStoreKeys.ITEMSLOT, slot);
 	}
-	
+
 	@Override
 	public CItem getItem() {
 		return this.item;
@@ -741,7 +742,8 @@ public abstract class CAbilityAbilityBuilderGenericActive extends AbstractGeneri
 				|| ((this.active || this.separateOnAndOff) && orderId == getOffOrderId());
 	}
 
-	protected boolean innerCheckTargetTargetable(CSimulation game, CUnit unit, CWidget target, final AbilityTargetCheckReceiver<CWidget> receiver) {
+	protected boolean innerCheckTargetTargetable(CSimulation game, CUnit unit, CWidget target,
+			final AbilityTargetCheckReceiver<CWidget> receiver) {
 		return target.canBeTargetedBy(game, unit, targetsAllowed, receiver);
 	}
 
@@ -999,7 +1001,8 @@ public abstract class CAbilityAbilityBuilderGenericActive extends AbstractGeneri
 	@Override
 	public boolean checkBeforeQueue(final CSimulation game, final CUnit caster, final int orderId,
 			final AbilityTarget target) {
-//		System.err.println("Checking queue top level: " + active + " orderID : " + orderId + " offID: " + this.getOffOrderId());
+//		System.err.println("Checking queue top level: " + active + " orderID : "
+//				+ orderId + " offID: " + this.getOffOrderId());
 		if (this.allowCastlessDeactivate && this.toggleable && this.active && orderId == this.getOffOrderId()) {
 			this.deactivate(game, caster);
 			return false;

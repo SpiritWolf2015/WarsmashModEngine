@@ -42,7 +42,9 @@ public class CAbilityAbilityBuilderActiveToggle extends CAbilityAbilityBuilderGe
 			List<CAbilityTypeAbilityBuilderLevelData> levelData, AbilityBuilderConfiguration config,
 			Map<String, Object> localStore) {
 		super(handleId, code, alias, levelData, config, localStore);
-		unorderId = OrderIdUtils.getOrderId(config.getUncastId());
+		if (config.getUncastId() != null) {
+			unorderId = OrderIdUtils.getOrderId(config.getUncastId());
+		}
 		active = false;
 
 		CAbilityTypeAbilityBuilderLevelData levelDataLevel = levelData.get(this.getLevel() - 1);
@@ -59,7 +61,8 @@ public class CAbilityAbilityBuilderActiveToggle extends CAbilityAbilityBuilderGe
 				this.bufferMana = config.getSpecialFields().getBufferManaRequired().callback(game, unit, localStore, castId);
 			}
 			if (config.getSpecialFields().getManaDrainedPerSecond() != null) {
-				this.manaDrainedPerSecond = config.getSpecialFields().getManaDrainedPerSecond().callback(game, unit, localStore, castId);
+				this.manaDrainedPerSecond = config.getSpecialFields().getManaDrainedPerSecond()
+						.callback(game, unit, localStore, castId);
 			}
 		}
 		manaDrain.setValue((-1 * this.manaDrainedPerSecond / this.duration));
@@ -89,10 +92,12 @@ public class CAbilityAbilityBuilderActiveToggle extends CAbilityAbilityBuilderGe
 				this.bufferMana = config.getSpecialFields().getBufferManaRequired().callback(game, unit, localStore, castId);
 			}
 			if (config.getSpecialFields().getManaDrainedPerSecond() != null) {
-				this.manaDrainedPerSecond = config.getSpecialFields().getManaDrainedPerSecond().callback(game, unit, localStore, castId);
+				this.manaDrainedPerSecond = config.getSpecialFields().getManaDrainedPerSecond()
+						.callback(game, unit, localStore, castId);
 			}
 		}
-		manaDrain = new NonStackingStatBuff(NonStackingStatBuffType.MPGEN, NonStackingStatBuff.ALLOW_STACKING_KEY, (-1 * this.manaDrainedPerSecond / this.duration));
+		manaDrain = new NonStackingStatBuff(NonStackingStatBuffType.MPGEN,
+				NonStackingStatBuff.ALLOW_STACKING_KEY, (-1 * this.manaDrainedPerSecond / this.duration));
 		super.onAdd(game, unit);
 	}
 
@@ -128,7 +133,7 @@ public class CAbilityAbilityBuilderActiveToggle extends CAbilityAbilityBuilderGe
 		}
 		return super.checkBeforeQueue(game, caster, orderId, target);
 	}
-	
+
 	@Override
 	public void activate(final CSimulation game, final CUnit caster) {
 		this.castId++;

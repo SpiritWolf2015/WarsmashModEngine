@@ -3,7 +3,8 @@
     {
       "ids": [
         {
-          "id": "AOhw"
+          "id": "AOhw",
+          "castId": "healingwave"
         }
       ],
       "type": "NORMAL_POINTTARGET",

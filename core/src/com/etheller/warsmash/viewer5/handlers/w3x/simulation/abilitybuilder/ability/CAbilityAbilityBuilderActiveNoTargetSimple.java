@@ -28,7 +28,7 @@ public class CAbilityAbilityBuilderActiveNoTargetSimple extends CAbilityNoTarget
 	private int autoCastOffId = 0;
 	private boolean autocasting = false;
 	private boolean initialized;
-	
+
 	private int castId = 0;
 
 	public CAbilityAbilityBuilderActiveNoTargetSimple(int handleId, War3ID alias,
@@ -38,7 +38,9 @@ public class CAbilityAbilityBuilderActiveNoTargetSimple extends CAbilityNoTarget
 		this.levelData = levelData;
 		this.config = config;
 		this.localStore = localStore;
-		orderId = OrderIdUtils.getOrderId(config.getCastId());
+		if (config.getCastId() != null) {
+			orderId = OrderIdUtils.getOrderId(config.getCastId());
+		}
 		if (config.getAutoCastOnId() != null) {
 			autoCastOnId = OrderIdUtils.getOrderId(config.getAutoCastOnId());
 		}
@@ -52,7 +54,7 @@ public class CAbilityAbilityBuilderActiveNoTargetSimple extends CAbilityNoTarget
 		super.setLevel(game, unit, level);
 		localStore.put(ABLocalStoreKeys.CURRENTLEVEL, level);
 	}
-	
+
 	@Override
 	public void populateData(GameObject worldEditorAbility, int level) {
 		if (this.initialized) {
@@ -71,7 +73,7 @@ public class CAbilityAbilityBuilderActiveNoTargetSimple extends CAbilityNoTarget
 	public int getBaseOrderId() {
 		return orderId;
 	}
-	
+
 	@Override
 	public void onAdd(CSimulation game, CUnit unit) {
 		super.onAdd(game, unit);

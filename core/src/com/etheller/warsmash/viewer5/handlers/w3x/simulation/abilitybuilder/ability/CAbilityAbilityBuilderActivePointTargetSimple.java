@@ -38,7 +38,9 @@ public class CAbilityAbilityBuilderActivePointTargetSimple extends CAbilityPoint
 		this.levelData = levelData;
 		this.config = config;
 		this.localStore = localStore;
-		orderId = OrderIdUtils.getOrderId(config.getCastId());
+		if (config.getCastId() != null) {
+			orderId = OrderIdUtils.getOrderId(config.getCastId());
+		}
 	}
 
 	@Override

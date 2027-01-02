@@ -41,7 +41,7 @@ public class CAbilityAbilityBuilderActiveFlexTargetSimple extends CAbilitySpellB
 	private boolean initialized;
 
 	private int castId = 0;
-	
+
 	private boolean targetedSpell = false;
 	private boolean pointTarget = false;
 
@@ -52,7 +52,9 @@ public class CAbilityAbilityBuilderActiveFlexTargetSimple extends CAbilitySpellB
 		this.levelData = levelData;
 		this.config = config;
 		this.localStore = localStore;
-		orderId = OrderIdUtils.getOrderId(config.getCastId());
+		if (config.getCastId() != null) {
+			orderId = OrderIdUtils.getOrderId(config.getCastId());
+		}
 		if (config.getAutoCastOnId() != null) {
 			autoCastOnId = OrderIdUtils.getOrderId(config.getAutoCastOnId());
 		}
@@ -60,7 +62,7 @@ public class CAbilityAbilityBuilderActiveFlexTargetSimple extends CAbilitySpellB
 			autoCastOffId = OrderIdUtils.getOrderId(config.getAutoCastOffId());
 		}
 	}
-	
+
 	private void setTargeted(CSimulation game, CUnit unit) {
 		if (config.getSpecialFields() != null && config.getSpecialFields().getTargetedSpell() != null) {
 			boolean result = true;

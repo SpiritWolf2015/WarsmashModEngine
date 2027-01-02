@@ -27,7 +27,8 @@
     {
       "ids": [
         {
-          "id": "AIre"
+          "id": "AIre",
+          "castId": "itemrestore"
         }
       ],
       "type": "NORMAL_NOTARGET",
@@ -57,7 +58,8 @@
     {
       "ids": [
         {
-          "id": "AIha"
+          "id": "AIha",
+          "castId": "itemhealaoe"
         }
       ],
       "type": "NORMAL_POINTTARGET",
@@ -94,7 +96,8 @@
     {
       "ids": [
         {
-          "id": "AImr"
+          "id": "AImr",
+          "castId": "itemmanarestoreaoe"
         }
       ],
       "type": "NORMAL_POINTTARGET",
@@ -131,7 +134,8 @@
     {
       "ids": [
         {
-          "id": "AIra"
+          "id": "AIra",
+          "castId": "itemrestoreaoe"
         }
       ],
       "type": "NORMAL_POINTTARGET",
@@ -269,7 +273,8 @@
     {
       "ids": [
         {
-          "id": "AIpm"
+          "id": "AIpm",
+          "castId": "itemplacemine"
         }
       ],
       "type": "NORMAL_POINTTARGET",
@@ -288,7 +293,8 @@
     {
       "ids": [
         {
-          "id": "AImo"
+          "id": "AImo",
+          "castId": "itemmonsterlure"
         }
       ],
       "type": "NORMAL_POINTTARGET",

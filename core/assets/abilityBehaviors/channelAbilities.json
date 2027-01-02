@@ -3,7 +3,8 @@
     {
       "ids": [
         {
-          "id": "Apos"
+          "id": "Apos",
+          "castId": "possession"
         }
       ],
       "type": "NORMAL_UNITTARGET",
@@ -292,7 +293,8 @@
     {
       "ids": [
         {
-          "id": "ANrc"
+          "id": "ANrc",
+          "castId": "rainofchaos"
         }
       ],
       "type": "NORMAL_POINTTARGET",
@@ -350,7 +352,8 @@
     {
       "ids": [
         {
-          "id": "Aclf"
+          "id": "Aclf",
+          "castId": "cloudoffog"
         }
       ],
       "type": "NORMAL_POINTTARGET",
@@ -615,7 +618,8 @@
     {
       "ids": [
         {
-          "id": "Apsh"
+          "id": "Apsh",
+          "castId": "phaseshift"
         }
       ],
       "type": "NORMAL_NOTARGET",
@@ -761,7 +765,8 @@
     {
       "ids": [
         {
-          "id": "Auhf"
+          "id": "Auhf",
+          "castId": "unholyfrenzy"
         }
       ],
       "type": "NORMAL_NOTARGET",

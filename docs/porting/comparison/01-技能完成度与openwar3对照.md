@@ -27,6 +27,21 @@ token: comparison
 `[取舍]` **注册覆盖清零不等于业务逻辑与画面表现实现完毕**，
 这份台账是后续实现 change 的进度尺，不是完成声明。
 
+`[已核]` 2027-01-02 就地记一笔：VM 1.27a 局域网建房间冒烟
+（AITEST / `(2)EchoIsles.w3x` / `COMPUTER_INSANE`）命中
+`WarsmashGdxMapScreen - Loaded` 后，创建单位抛
+`NullPointerException: orderIdString is null`
+（`OrderIdUtils.java:37` ← `CAbilityAbilityBuilderGenericActive.java:99`）。
+根因是 `abilityBehaviors/*.json` 的 217 个 `NORMAL_*` ids 中
+167 个缺 `castId`。1.27a `Units\AbilityData.slk` 95 列无 order 列、
+`Units\AbilityMetaData.slk` 的 `aord` 系列 `orderString` 只定义字段不存取值，
+合法 order 名全集是本项目 `OrderIds.java` 的 421 个字段名；
+按 `comments` 尾部规范化精确匹配出 69 个唯一可核验取值
+（`openspec/changes/archive/2027-01-02-abilitybuilder-cast-id-evidence/`），
+其余 98 个（52 个仅模糊匹配、46 个无对应，多为占位 / 物品能力）登记边界。
+该异常此前多次记为「既有 VM / 地图问题」，本批首次给出根因与收敛口径，
+不把 `orderId=0` 的缺省容错冒充为与 openwar3 handler 或原版逐帧一致。
+
 ## 3. 关键类
 
 | 侧 | 锚 | 职责 |

@@ -6,10 +6,12 @@
           "id": "Aeye"
         },
         {
-          "id": "Ahwd"
+          "id": "Ahwd",
+          "castId": "healingward"
         },
         {
-          "id": "ANto"
+          "id": "ANto",
+          "castId": "tornado"
         }
       ],
       "type": "NORMAL_POINTTARGET",
@@ -50,7 +52,8 @@
     {
       "ids": [
         {
-          "id": "Asta"
+          "id": "Asta",
+          "castId": "stasistrap"
         }
       ],
       "type": "NORMAL_POINTTARGET",

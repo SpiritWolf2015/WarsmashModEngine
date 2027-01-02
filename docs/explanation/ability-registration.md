@@ -1201,6 +1201,46 @@ Blizzard `.ai` 脚本策略与 Computer+ tuning 数值
 三分台账 `112 + 205 + 97 = 414`、骨架计数 90 与表现绑定
 52 / 302 不变；不凭技能名猜列、不发明数值。
 
+## 四十、castId 取证与构造期缺省容错（2027-01-02）
+
+`openspec/changes/archive/2027-01-02-abilitybuilder-cast-id-evidence`
+给出 1.27a 资产的取证结论：`Units\AbilityData.slk` 的 95 列没有
+order / castId 列，`Units\AbilityMetaData.slk` 的
+`aord` / `aoru` / `aoro` / `aorf`（`type=orderString`，
+`slk=Profile`）只定义 World Editor 字段、不存每个 code 的取值；
+`Units\UnitAbilities.slk`、`Units\CommandStrings.txt`、
+`UI\SoundInfo\AbilitySounds.slk` 与 `UI\TriggerData.txt`
+均无 ability code → order 字符串映射表。
+合法 order 名全集是
+`core/src/.../simulation/orders/OrderIds.java` 的 421 个字段名
+（Wurst / WaterKnight 权威列表），`UI\WorldEditStrings.txt`
+的 289 个 `WESTRING_UNITORDER*_*` 键后缀是其 UI 提示子集。
+
+把 `AbilityData.slk` 的 `comments` 尾部规范化后与
+`OrderIds` 字段名精确匹配：167 个缺 `castId` 的 ids 中
+69 个唯一命中（如 `AOeq` `Farseer - Earthquake` → `earthquake`、
+`ANpa` `Parasite` → `parasite`、`Asta` `Stasis Trap` →
+`stasistrap`），已按此补齐；其余 98 个（52 个仅子串模糊匹配、
+46 个无对应，多为 `On Fire` / `Flag` / `Sell Item` 等占位或
+物品能力）按数据纪律保持缺省、登记边界。
+`CAbilityAbilityBuilderGenericActive` 与 4 个 `*Simple` 构造器
+改为 `if (config.getCastId() != null)` 后才调用
+`OrderIdUtils.getOrderId`，`CAbilityAbilityBuilderActiveToggle`
+的 `unorderId` 对齐既有 null 判断先例；
+`orderId` 是 `int` 字段，缺省时保持 Java 初值 0，
+即 `OrderIdUtils.getOrderId` 对未知字符串的既有返回值。
+`AbilityBuilderCastIdContractTest` 反射 `OrderIds` 字段名，
+钉住 421 / 119 / 98 三个计数、69 个取证取值、6 处构造器形状
+与未知 order 名返回 0。
+`[取舍]` `Aatk` → `attack` / `Amov` → `move` 属通用命令 order，
+其 `comments` 与字段名精确相等、可核验，但绑定后
+`innerCheckCastOrderId` 可能命中通用命令；
+98 个缺省能力不因此获得新的施法行为；
+不凭技能名猜列、不发明数值、不声称与 1.27a 客户端内部
+order 绑定逐条一致。三分台账 `112 + 212 + 90 = 414`、
+骨架计数 90、`audit-abilities` 的 `behavior_ids=305` /
+`todo=0` 与表现绑定 52 / 302 不变。
+
 ## See also
 
 - Tutorial → [快速开始](../getting-started/quickstart.md)

@@ -3,7 +3,8 @@
     {
       "ids": [
         {
-          "id": "ANcr"
+          "id": "ANcr",
+          "castId": "chemicalrage"
         },
         {
           "id": "ANrg"
@@ -95,7 +96,8 @@
     {
       "ids": [
         {
-          "id": "Aply"
+          "id": "Aply",
+          "castId": "polymorph"
         }
       ],
       "type": "NORMAL_UNITTARGET",
@@ -125,7 +127,8 @@
     {
       "ids": [
         {
-          "id": "AOhx"
+          "id": "AOhx",
+          "castId": "hex"
         }
       ],
       "type": "NORMAL_UNITTARGET",
