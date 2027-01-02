@@ -19,6 +19,8 @@ import java.util.Map;
 import com.etheller.warsmash.networking.WarsmashServer;
 import com.etheller.warsmash.networking.uberserver.users.User;
 import net.warsmash.map.NetMapDownloader;
+import net.warsmash.uberserver.ChannelServerMessageType;
+import net.warsmash.uberserver.GamingNetworkClientConnectionContext;
 import net.warsmash.uberserver.HostedGameVisibility;
 import net.warsmash.uberserver.LobbyGameSpeed;
 import net.warsmash.uberserver.LobbyPlayerType;

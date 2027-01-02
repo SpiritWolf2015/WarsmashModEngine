@@ -35,6 +35,8 @@ import com.etheller.warsmash.viewer5.handlers.w3x.environment.PathingGridRemovab
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbility;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting.AbilityPointTarget;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.targeting.AbilityTarget;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.ai.CMeleeAICommandPort;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.ai.CMeleeAIPlayer;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.CBehaviorMove;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUnitAttackInstant;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.attacks.CUnitAttackListener;
@@ -101,6 +103,8 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 	private final List<CItem> items;
 	private final List<CPlayer> players;
 	private final List<CPlayerUnitOrderExecutor> defaultPlayerUnitOrderExecutors;
+	private final List<CMeleeAIPlayer> meleeAIPlayers = new ArrayList<>();
+	private final List<CMeleeAICommandPort> meleeAICommandPorts = new ArrayList<>();
 	private final List<CEffect> projectiles;
 	private final List<CEffect> newProjectiles;
 	private final HandleIdAllocator handleIdAllocator;
@@ -593,6 +597,10 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 
 		this.globalScope.runThreads();
 
+		for (int i = 0; i < this.meleeAIPlayers.size(); i++) {
+			this.meleeAIPlayers.get(i).tick(this, this.meleeAICommandPorts.get(i), this.seededRandom);
+		}
+
 		this.runningPostUpdateCallbacks.clear();
 		this.runningPostUpdateCallbacks.addAll(this.postUpdateCallbacks);
 		this.postUpdateCallbacks.clear();
@@ -678,6 +686,15 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 
 	public Random getSeededRandom() {
 		return this.seededRandom;
+	}
+
+	public void addMeleeAIPlayer(final CMeleeAIPlayer aiPlayer) {
+		this.meleeAIPlayers.add(aiPlayer);
+		this.meleeAICommandPorts.add(new CMeleeAICommandPort(this, aiPlayer.getPlayerIndex()));
+	}
+
+	public List<CMeleeAIPlayer> getMeleeAIPlayers() {
+		return this.meleeAIPlayers;
 	}
 
 	public void unitDamageEvent(final CUnit damagedUnit, final String weaponSound, final String armorType) {

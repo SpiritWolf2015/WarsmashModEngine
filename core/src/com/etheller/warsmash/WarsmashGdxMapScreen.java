@@ -43,6 +43,7 @@ import com.etheller.warsmash.viewer5.handlers.mdx.MdxModel;
 import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
 import com.etheller.warsmash.viewer5.handlers.w3x.camera.CameraPreset;
 import com.etheller.warsmash.viewer5.handlers.w3x.camera.CameraRates;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.ai.CMeleeAIPlayer;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CPlayerUnitOrderListener;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.MeleeUI;
 import com.etheller.warsmash.viewer5.handlers.w3x.ui.WarsmashUI;
@@ -205,6 +206,9 @@ public class WarsmashGdxMapScreen implements InputProcessor, Screen {
 				this.viewer.getMapConfig(), WarsmashConstants.AI_FILE_LIST);
 		aiEnvironment.main();
 		aiEnvironment.startComputerPlayers();
+		for (final CMeleeAIPlayer aiPlayer : aiEnvironment.getMeleeAIPlayers().values()) {
+			this.viewer.simulation.addMeleeAIPlayer(aiPlayer);
+		}
 	}
 
 	public static DataSource parseDataSources(final DataTable warsmashIni) {
