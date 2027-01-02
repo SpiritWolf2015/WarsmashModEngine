@@ -54,9 +54,9 @@ public class MenuUIUpdatePart1 {
 									uiOrderListener = new WarsmashClientSendingOrderListener(warsmashClientWriter);
 								} else {
 									final War3MapViewer mapViewer = this.outer.loadingMap.viewer;
-									final CPlayerUnitOrderListener delayingListener;
+									final CPlayerUnitOrderListenerDelaying delayingListener;
 									if (this.outer.beginGameInformation.observer) {
-										delayingListener = new CPlayerUnitOrderListenerObserver();
+										delayingListener = new CPlayerUnitOrderListenerDelaying(new CPlayerUnitOrderListenerObserver());
 									} else {
 										final CPlayerUnitOrderExecutor executor = new CPlayerUnitOrderExecutor(
 												this.outer.loadingMap.viewer.simulation, localPlayerIndex);
