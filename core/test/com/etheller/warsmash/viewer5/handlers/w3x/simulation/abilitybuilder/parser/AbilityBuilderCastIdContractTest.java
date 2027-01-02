@@ -8,13 +8,26 @@ import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import com.etheller.warsmash.units.DataTable;
+import com.etheller.warsmash.units.Element;
+import com.etheller.warsmash.util.War3ID;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.ability.CAbilityAbilityBuilderActiveFlexTargetSimple;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.ability.CAbilityAbilityBuilderActiveNoTarget;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.ability.CAbilityAbilityBuilderActiveNoTargetSimple;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.ability.CAbilityAbilityBuilderActivePointTargetSimple;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.ability.CAbilityAbilityBuilderActiveToggle;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.ability.CAbilityAbilityBuilderActiveUnitTargetSimple;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.core.ABLocalStoreKeys;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.core.AbilityBuilderGsonBuilder;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.types.impl.CAbilityTypeAbilityBuilderLevelData;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.combat.CTargetType;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIdUtils;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIds;
 import com.google.gson.Gson;
@@ -128,6 +141,59 @@ public class AbilityBuilderCastIdContractTest {
 		assertTrue(Files.isRegularFile(toggle), "toggle source must exist");
 		assertTrue(Files.readString(toggle).contains("if (config.getUncastId() != null) {"),
 				toggle + " must guard a missing uncast id");
+	}
+
+	private static AbilityBuilderConfiguration configuration(final String castId, final String uncastId) {
+		final AbilityBuilderParser parser = new AbilityBuilderParser();
+		final AbilityBuilderDupe dupe = new AbilityBuilderDupe();
+		dupe.setId("Axxx");
+		dupe.setCastId(castId);
+		dupe.setUncastId(uncastId);
+		return new AbilityBuilderConfiguration(parser, dupe);
+	}
+
+	private static Map<String, Object> localStore() {
+		final Map<String, Object> localStore = new HashMap<>();
+		localStore.put(ABLocalStoreKeys.ABILITYEDITORDATA, new Element("Axxx", new DataTable(null)));
+		return localStore;
+	}
+
+	private static List<CAbilityTypeAbilityBuilderLevelData> levelData() {
+		final List<CAbilityTypeAbilityBuilderLevelData> levelData = new ArrayList<>();
+		levelData.add(new CAbilityTypeAbilityBuilderLevelData(EnumSet.noneOf(CTargetType.class), 0, 0, 0, 0, 0, 0,
+				List.of(), List.of(), 0, List.of(), null, List.of()));
+		return levelData;
+	}
+
+	@Test
+	public void constructorsResolveMissingAndPresentCastIds() {
+		final War3ID alias = War3ID.fromString("Axxx");
+		final AbilityBuilderConfiguration missing = configuration(null, null);
+		final AbilityBuilderConfiguration present = configuration("flamestrike", "unbearform");
+		assertEquals(0, new CAbilityAbilityBuilderActiveNoTarget(0, alias, alias, List.of(), missing,
+				localStore()).getBaseOrderId());
+		assertEquals(OrderIds.flamestrike, new CAbilityAbilityBuilderActiveNoTarget(0, alias, alias, List.of(),
+				present, localStore()).getBaseOrderId());
+		assertEquals(0, new CAbilityAbilityBuilderActiveNoTargetSimple(0, alias, List.of(), missing,
+				localStore()).getBaseOrderId());
+		assertEquals(OrderIds.flamestrike, new CAbilityAbilityBuilderActiveNoTargetSimple(0, alias, List.of(),
+				present, localStore()).getBaseOrderId());
+		assertEquals(0, new CAbilityAbilityBuilderActiveFlexTargetSimple(0, alias, List.of(), missing,
+				localStore()).getBaseOrderId());
+		assertEquals(OrderIds.flamestrike, new CAbilityAbilityBuilderActiveFlexTargetSimple(0, alias, List.of(),
+				present, localStore()).getBaseOrderId());
+		assertEquals(0, new CAbilityAbilityBuilderActivePointTargetSimple(0, alias, List.of(), missing,
+				localStore()).getBaseOrderId());
+		assertEquals(OrderIds.flamestrike, new CAbilityAbilityBuilderActivePointTargetSimple(0, alias, List.of(),
+				present, localStore()).getBaseOrderId());
+		assertEquals(0, new CAbilityAbilityBuilderActiveUnitTargetSimple(0, alias, List.of(), missing,
+				localStore()).getBaseOrderId());
+		assertEquals(OrderIds.flamestrike, new CAbilityAbilityBuilderActiveUnitTargetSimple(0, alias, List.of(),
+				present, localStore()).getBaseOrderId());
+		assertEquals(0, new CAbilityAbilityBuilderActiveToggle(0, alias, alias, levelData(), missing,
+				localStore()).getOffOrderId());
+		assertEquals(OrderIds.unbearform, new CAbilityAbilityBuilderActiveToggle(0, alias, alias, levelData(),
+				present, localStore()).getOffOrderId());
 	}
 
 	@Test
