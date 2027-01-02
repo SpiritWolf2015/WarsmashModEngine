@@ -3,6 +3,7 @@ package com.etheller.warsmash.viewer5.handlers.w3x.simulation.ai;
 import java.util.List;
 import java.util.Random;
 
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbility;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.harvest.CAbilityHarvest;
@@ -18,6 +19,9 @@ public final class CMeleeAIPlayer {
 	private final CMeleeAIDifficultyProfile profile;
 	private final CMeleeAIRacePort port;
 	private final CMeleeAIDecision decision;
+	private final CMeleeAIWorkerManager workerManager;
+	private final CMeleeAIBuildPlanner buildPlanner;
+	private CMeleeAIBuildOrder buildOrder;
 	private int decisions;
 
 	public CMeleeAIPlayer(final int playerIndex, final AIDifficulty difficulty) {
@@ -25,6 +29,8 @@ public final class CMeleeAIPlayer {
 		this.profile = new CMeleeAIDifficultyProfile(difficulty);
 		this.port = CMeleeAIRacePort.forRace(new CRace(1));
 		this.decision = new CMeleeAIDecision(this.profile);
+		this.workerManager = new CMeleeAIWorkerManager();
+		this.buildPlanner = new CMeleeAIBuildPlanner(this.workerManager);
 		this.decisions = 0;
 	}
 
@@ -64,7 +70,10 @@ public final class CMeleeAIPlayer {
 			this.decisions++;
 		}
 		if (run) {
-			runHarvestPass(units, port);
+			final CSimulation simulation = port.getGame();
+			final CMeleeAIBuildOrder order = resolveBuildOrder(simulation);
+			this.workerManager.assignWorkers(simulation, units, this.playerIndex, order, port);
+			this.buildPlanner.runDevelopment(simulation, units, this.playerIndex, order, port, gameTurnTick);
 		}
 		if (armyPass) {
 			runArmyPass(units, port);
@@ -75,7 +84,27 @@ public final class CMeleeAIPlayer {
 		return run;
 	}
 
+	private CMeleeAIBuildOrder resolveBuildOrder(final CSimulation simulation) {
+		if (this.buildOrder == null) {
+			if (simulation == null) {
+				return CMeleeAIBuildOrder.forRace(1);
+			}
+			this.buildOrder = CMeleeAIBuildOrder.forRace(simulation.getPlayer(this.playerIndex).getRace().getId());
+		}
+		return this.buildOrder;
+	}
+
 	void runArmyPass(final List<CUnit> units, final CMeleeAICommandPort port) {
+		int armyCount = 0;
+		for (final CUnit unit : units) {
+			if ((unit.getPlayerIndex() == this.playerIndex) && !unit.isDead() && !unit.isBuilding()
+					&& (this.workerManager.findHarvestAbility(unit) == null)) {
+				armyCount++;
+			}
+		}
+		if (armyCount < 3) {
+			return;
+		}
 		for (final CUnit unit : units) {
 			if ((unit.getPlayerIndex() != this.playerIndex) || unit.isDead() || unit.isBuilding()
 					|| (findHarvestAbility(unit) != null)) {
@@ -89,55 +118,16 @@ public final class CMeleeAIPlayer {
 	}
 
 	void runHarvestPass(final List<CUnit> units, final CMeleeAICommandPort port) {
-		final CUnit mine = nearestGoldMine(units);
-		if (mine == null) {
-			return;
-		}
-		for (final CUnit unit : units) {
-			if ((unit.getPlayerIndex() != this.playerIndex) || unit.isDead() || unit.isBuilding()) {
-				continue;
-			}
-			final CAbilityHarvest harvest = findHarvestAbility(unit);
-			if ((harvest == null) || (harvest.getCarriedResourceAmount() > 0)
-					|| (harvest.getLastHarvestTarget() != null)) {
-				continue;
-			}
-			port.issueTargetOrder(unit, harvest.getHandleId(), harvest.getBaseOrderId(), mine);
-		}
+		final CMeleeAIBuildOrder order = resolveBuildOrder(port.getGame());
+		this.workerManager.assignWorkers(port.getGame(), units, this.playerIndex, order, port);
 	}
 
 	CAbilityHarvest findHarvestAbility(final CUnit unit) {
-		for (final CAbility ability : unit.getAbilities()) {
-			if (ability instanceof CAbilityHarvest) {
-				return (CAbilityHarvest) ability;
-			}
-		}
-		return null;
+		return this.workerManager.findHarvestAbility(unit);
 	}
 
 	CUnit nearestGoldMine(final List<CUnit> units) {
-		final float cx = ownCenterX(units);
-		final float cy = ownCenterY(units);
-		CUnit nearest = null;
-		double bestDistance = Double.MAX_VALUE;
-		for (final CUnit candidate : units) {
-			if (candidate.isDead()) {
-				continue;
-			}
-			for (final CAbility ability : candidate.getAbilities()) {
-				if ((ability instanceof CAbilityGoldMine) && (((CAbilityGoldMine) ability).getGold() > 0)) {
-					final double dx = candidate.getX() - cx;
-					final double dy = candidate.getY() - cy;
-					final double distance = (dx * dx) + (dy * dy);
-					if (distance < bestDistance) {
-						bestDistance = distance;
-						nearest = candidate;
-					}
-					break;
-				}
-			}
-		}
-		return nearest;
+		return this.workerManager.nearestGoldMine(units, ownCenterX(units), ownCenterY(units));
 	}
 
 	void runCastPass(final List<CUnit> units, final CMeleeAICommandPort port) {
