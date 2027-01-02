@@ -9,6 +9,7 @@ import com.etheller.warsmash.networking.proto.lobby.HandshakeDeniedReason;
 import com.etheller.warsmash.networking.proto.lobby.LobbyChannelEmote;
 import com.etheller.warsmash.networking.proto.lobby.LobbyChannelMessage;
 import com.etheller.warsmash.networking.proto.lobby.LobbyChannelServerMessage;
+import com.etheller.warsmash.networking.proto.lobby.LobbyGameLobbySetObserver;
 import com.etheller.warsmash.networking.proto.lobby.LobbyGameLobbySetPlayer;
 import com.etheller.warsmash.networking.proto.lobby.LobbyGameLobbySetPlayerRace;
 import com.etheller.warsmash.networking.proto.lobby.LobbyGameLobbySetPlayerType;
@@ -127,6 +128,9 @@ public class LobbyClientHandler extends SimpleChannelInboundHandler<LobbyServerT
 			this.listener.gameLobbyStartGame(message.getHostIpAddress().toByteArray(),
 					(short) message.getHostUdpPort(), message.getYourServerPlayerSlot(),
 							message.getObserver());
+		} else if (envelope.hasGameLobbySetObserver()) {
+			final LobbyGameLobbySetObserver message = envelope.getGameLobbySetObserver();
+			this.listener.gameLobbySetObserver(message.getSlot(), message.getUserName());
 		} else {
 			LOGGER.error("unknown lobby server envelope payload");
 		}

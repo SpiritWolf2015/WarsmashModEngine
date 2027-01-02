@@ -117,7 +117,8 @@ UDP 数据报（NioDatagramChannel）
 | 23 | `game_lobby_set_player` | `LobbyGameLobbySetPlayer` | slot, user_name | 槽位玩家 |
 | 24 | `game_lobby_set_player_type` | `LobbyGameLobbySetPlayerType` | slot, player_type | 槽位类型 |
 | 25 | `game_lobby_set_player_race` | `LobbyGameLobbySetPlayerRace` | slot, race_item_index | 槽位种族 |
-| 30 | `game_lobby_start_game` | `LobbyGameLobbyStartGameNotice` | host_ip_address, host_udp_port, your_server_player_slot | 进入对局 |
+| 26 | `game_lobby_set_observer` | `LobbyGameLobbySetObserver` | slot, user_name | 裁判位席位 |
+| 30 | `game_lobby_start_game` | `LobbyGameLobbyStartGameNotice` | host_ip_address, host_udp_port, your_server_player_slot, observer | 进入对局 |
 
 ## 字段语义
 

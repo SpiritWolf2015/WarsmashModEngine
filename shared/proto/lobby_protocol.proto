@@ -38,7 +38,7 @@ message LobbyClientToServerEnvelope {
 }
 
 message LobbyServerToClientEnvelope {
-  reserved 26 to 29;
+  reserved 27 to 29;
   reserved 31 to 39;
   int32 protocol_version = 40;
 
@@ -69,6 +69,7 @@ message LobbyServerToClientEnvelope {
     LobbyGameLobbySetPlayerType game_lobby_set_player_type = 24;
     LobbyGameLobbySetPlayerRace game_lobby_set_player_race = 25;
     LobbyGameLobbyStartGameNotice game_lobby_start_game = 30;
+    LobbyGameLobbySetObserver game_lobby_set_observer = 26;
   }
 }
 
@@ -269,4 +270,8 @@ message LobbyGameLobbyStartGameNotice {
   int32 host_udp_port = 2;
   int32 your_server_player_slot = 3;
   bool observer = 4;
+}
+message LobbyGameLobbySetObserver {
+  int32 slot = 1;
+  string user_name = 2;
 }

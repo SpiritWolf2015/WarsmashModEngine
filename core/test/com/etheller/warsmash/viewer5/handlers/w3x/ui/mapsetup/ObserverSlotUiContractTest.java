@@ -39,6 +39,19 @@ public class ObserverSlotUiContractTest {
 	}
 
 	@Test
+	public void refereeSeatIsBroadcastAndRenderedInTheLobby() throws Exception {
+		final String pane = Files.readString(MAP_SETUP.resolve("PlayerSlotPane.java"));
+		assertTrue(pane.contains("setObserverSeatText"), "the observer seat row must render its own label");
+		final String team = Files.readString(MAP_SETUP.resolve("TeamSetupPane.java"));
+		assertTrue(team.contains("setObserverSeat"), "the team setup pane must create the observer seat row");
+		final String menu = Files.readString(UI_ROOT.resolve("menu/BattleNetUI.java"));
+		assertTrue(menu.contains("gameLobbySlotSetObserver"), "the networked lobby must receive observer seat updates");
+		final String proto = Files.readString(
+				Path.of("../shared/proto/lobby_protocol.proto"));
+		assertTrue(proto.contains("LobbyGameLobbySetObserver"), "the observer seat must be a protocol message");
+	}
+
+	@Test
 	public void configPlayerCarriesTheObserverFlag() throws Exception {
 		final String text = Files.readString(
 				Path.of("src/com/etheller/warsmash/viewer5/handlers/w3x/simulation/config/CBasePlayer.java"));

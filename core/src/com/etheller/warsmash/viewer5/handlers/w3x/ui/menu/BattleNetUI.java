@@ -746,6 +746,10 @@ public class BattleNetUI {
 		}
 	}
 
+	public void gameLobbySlotSetObserver(final int slot, final String userName) {
+		this.gameChatroomTeamSetupPane.setObserverSeat(this.rootFrame, this.uiViewport, slot, userName);
+	}
+
 	public void gameLobbySlotSetPlayerRace(final int slot, final int raceItemIndex) {
 		if (this.gameChatroomServerSlotToMapSlot != null) {
 			final int mapSlot = this.gameChatroomServerSlotToMapSlot.get(slot, -1);

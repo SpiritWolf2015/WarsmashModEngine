@@ -9,6 +9,7 @@ import com.etheller.warsmash.networking.proto.lobby.GameCreationFailureReason;
 import com.etheller.warsmash.networking.proto.lobby.GamesListItem;
 import com.etheller.warsmash.networking.proto.lobby.HandshakeDeniedReason;
 import com.etheller.warsmash.networking.proto.lobby.JoinGameFailureReason;
+import com.etheller.warsmash.networking.proto.lobby.LobbyGameLobbySetObserver;
 import com.etheller.warsmash.networking.proto.lobby.LobbyGameLobbySetPlayer;
 import com.etheller.warsmash.networking.proto.lobby.LobbyGameLobbySetPlayerRace;
 import com.etheller.warsmash.networking.proto.lobby.LobbyGameLobbySetPlayerType;
@@ -249,6 +250,15 @@ public class GamingNetworkServerToClientWriter implements GamingNetworkClientCon
 				LobbyGameLobbyStartGameNotice.newBuilder().setHostIpAddress(ByteString.copyFrom(hostIpAddressBytes))
 						.setHostUdpPort(hostUdpPort).setYourServerPlayerSlot(yourServerPlayerSlot)
 						.setObserver(observer)));
+	}
+
+	@Override
+	public void gameLobbySetObserver(final int slot, String userName) {
+		if (userName.length() > GamingNetwork.USERNAME_MAX_LENGTH) {
+			userName = userName.substring(0, GamingNetwork.USERNAME_MAX_LENGTH);
+		}
+		send(LobbyServerToClientEnvelope.newBuilder().setGameLobbySetObserver(
+				LobbyGameLobbySetObserver.newBuilder().setSlot(slot).setUserName(userName)));
 	}
 
 	@Override

@@ -110,6 +110,10 @@ import java.nio.ByteBuffer;
 		}
 
 		@Override
+		public void gameLobbySetObserver(int slot, String userName) {
+		}
+
+		@Override
 		public void gameLobbyStartGame(byte[] hostIpAddressBytes, short hostUdpPort,
 				int yourServerPlayerSlot, boolean observer) {
 		}

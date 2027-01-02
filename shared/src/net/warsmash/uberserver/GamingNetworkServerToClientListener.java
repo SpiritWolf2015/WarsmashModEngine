@@ -58,4 +58,6 @@ public interface GamingNetworkServerToClientListener extends DisconnectListener 
 	void gameLobbyStartGame(byte[] hostIpAddressBytes, short hostUdpPort, int yourServerPlayerSlot,
 			boolean observer);
 
+	void gameLobbySetObserver(int slot, String userName);
+
 }

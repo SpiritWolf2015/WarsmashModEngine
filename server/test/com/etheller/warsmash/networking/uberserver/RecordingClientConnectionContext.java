@@ -26,6 +26,8 @@ public class RecordingClientConnectionContext implements GamingNetworkClientConn
 	private byte[] startGameIpAddress;
 	private short startGameUdpPort;
 	private int startGamePlayerSlot = -1;
+private int observerSlot = -1;
+private String observerUserName = "";
 	private boolean disconnected;
 
 	public RecordingClientConnectionContext(final String addressString) {
@@ -217,8 +219,14 @@ public class RecordingClientConnectionContext implements GamingNetworkClientConn
 		this.startGameIpAddress = hostIpAddressBytes;
 		this.startGameUdpPort = hostUdpPort;
 		this.startGamePlayerSlot = yourServerPlayerSlot;
-		addEvent("gameLobbyStartGame(" + hostUdpPort + "," + yourServerPlayerSlot + ")");
-	}
+addEvent("gameLobbyStartGame(" + hostUdpPort + "," + yourServerPlayerSlot + ")");
+}
+
+@Override
+public void gameLobbySetObserver(final int slot, final String userName) {
+this.observerSlot = slot;
+this.observerUserName = userName;
+}
 
 	@Override
 	public void disconnected() {

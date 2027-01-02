@@ -81,6 +81,17 @@ public class PlayerSlotPane {
 		this.colorButtonFrame.setEnabled(player.isRaceSelectable());
 	}
 
+	public void setObserverSeatText(final GameUI rootFrame, final String userName) {
+		final GlueTextButtonFrame titleButton = (GlueTextButtonFrame) this.nameMenu.getPopupTitleFrame();
+		final StringFrame titleText = (StringFrame) titleButton.getButtonText();
+		rootFrame.setText(titleText, "裁判位：" + userName);
+		this.nameMenu.setEnabled(false);
+		this.raceMenu.setEnabled(false);
+		this.teamButtonFrame.setEnabled(false);
+		this.colorButtonFrame.setEnabled(false);
+		this.downloadValue.setVisible(false);
+	}
+
 	public void setNameMenuTextByPlayer(final GameUI rootFrame, final CPlayerJass player,
 			final List<MenuItem> nameMenuItems, boolean fixedPlayerSettings) {
 		String name = player.getName();

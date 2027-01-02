@@ -1,8 +1,4 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.ui.mapsetup;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,11 +20,14 @@ import com.etheller.warsmash.util.WarsmashConstants;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.config.CBasePlayer;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.config.War3MapConfig;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CMapControl;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class TeamSetupPane {
 	private static final Logger LOGGER = LogManager.getLogger(TeamSetupPane.class);
 
 	private final List<PlayerSlotPane> playerSlots = new ArrayList<>();
+	private PlayerSlotPane observerSlotPane;
 	private final List<GlueTextButtonFrame> forceLabels = new ArrayList<>();
 	private final IntMap<PlayerSlotPane> mapSlotToPlayerSlot = new IntMap<>();
 	private final SimpleFrame container;
@@ -47,9 +46,9 @@ public class TeamSetupPane {
 			for (final Force force : mapInfo.getForces()) {
 				final GlueTextButtonFrame glueTextButton = new GlueTextButtonFrame("SmashForce" + forceIndex + "Btn",
 						this.container);
-				final StringFrame forceLabelString = rootFrame.createStringFrame(
-						"SmashForce" + forceIndex + "NameLabel", glueTextButton, Color.YELLOW, Color.WHITE,
-						TextJustify.LEFT, TextJustify.MIDDLE, 0.01f);
+				final String forceLabelName = "SmashForce" + forceIndex + "NameLabel";
+				final StringFrame forceLabelString = rootFrame.createStringFrame(forceLabelName, glueTextButton,
+						Color.YELLOW, Color.WHITE, TextJustify.LEFT, TextJustify.MIDDLE, 0.01f);
 				forceLabelString.setSetAllPoints(true);
 				glueTextButton.setHighlightOnMouseOver(true);
 				glueTextButton.setHeight(GameUI.convertY(uiViewport, 0.01f));
@@ -65,8 +64,7 @@ public class TeamSetupPane {
 							.addSetPoint(new SetPoint(FramePoint.TOPLEFT, this.container, FramePoint.TOPLEFT, 0, 0));
 					glueTextButton
 							.addSetPoint(new SetPoint(FramePoint.TOPRIGHT, this.container, FramePoint.TOPRIGHT, 0, 0));
-				}
-				else {
+				} else {
 					glueTextButton
 							.addSetPoint(new SetPoint(FramePoint.TOPLEFT, lastFrame, FramePoint.BOTTOMLEFT, 0, 0));
 					glueTextButton
@@ -89,8 +87,7 @@ public class TeamSetupPane {
 						if (lastFrame == null) {
 							playerSlotPane.getPlayerSlotFrame().addSetPoint(
 									new SetPoint(FramePoint.TOPLEFT, this.container, FramePoint.TOPLEFT, 0, 0));
-						}
-						else {
+						} else {
 							playerSlotPane.getPlayerSlotFrame().addSetPoint(
 									new SetPoint(FramePoint.TOPLEFT, lastFrame, FramePoint.BOTTOMLEFT, 0, 0));
 						}
@@ -101,8 +98,7 @@ public class TeamSetupPane {
 				}
 				forceIndex++;
 			}
-		}
-		else {
+		} else {
 			for (int i = 0; (i < WarsmashConstants.MAX_PLAYERS) && (usedSlots < playerCount); i++) {
 				final CBasePlayer player = config.getPlayer(i);
 				if (player.getController() == CMapControl.NONE) {
@@ -115,8 +111,7 @@ public class TeamSetupPane {
 				if (usedSlots == 0) {
 					playerSlotPane.getPlayerSlotFrame()
 							.addSetPoint(new SetPoint(FramePoint.TOPLEFT, this.container, FramePoint.TOPLEFT, 0, 0));
-				}
-				else {
+				} else {
 					playerSlotPane.getPlayerSlotFrame().addSetPoint(new SetPoint(FramePoint.TOPLEFT,
 							this.playerSlots.get(usedSlots - 1).getPlayerSlotFrame(), FramePoint.BOTTOMLEFT, 0, 0));
 				}
@@ -134,13 +129,37 @@ public class TeamSetupPane {
 			final CBasePlayer player = config.getPlayer(mapPlayerSlot);
 			playerSlotPane.setForPlayer(rootFrame, uiViewport, player,
 					mapInfo.hasFlag(War3MapW3iFlags.FIXED_PLAYER_SETTINGS_FOR_CUSTOM_FORCES));
-		}
-		else {
+		} else {
 			LOGGER.error("notifyPlayerDataUpdated: doing nothing because there was no slot: " + mapPlayerSlot);
 		}
 	}
 
+	public void setObserverSeat(final GameUI rootFrame, final Viewport uiViewport, final int slot,
+			final String userName) {
+		if ((userName == null) || userName.isEmpty()) {
+			if (this.observerSlotPane != null) {
+				this.container.remove(this.observerSlotPane.getPlayerSlotFrame());
+				this.playerSlots.remove(this.observerSlotPane);
+				this.observerSlotPane = null;
+				this.container.positionBounds(rootFrame, uiViewport);
+			}
+			return;
+		}
+		if (this.observerSlotPane == null) {
+			this.observerSlotPane = new PlayerSlotPane(rootFrame, uiViewport, this.container, slot, null);
+			this.playerSlots.add(this.observerSlotPane);
+			final UIFrame lastFrame = this.playerSlots.size() > 1
+					? this.playerSlots.get(this.playerSlots.size() - 2).getPlayerSlotFrame() : null;
+			this.observerSlotPane.getPlayerSlotFrame().addSetPoint(new SetPoint(FramePoint.TOPLEFT,
+					lastFrame == null ? this.container : lastFrame,
+					lastFrame == null ? FramePoint.TOPLEFT : FramePoint.BOTTOMLEFT, 0, 0));
+		}
+		this.observerSlotPane.setObserverSeatText(rootFrame, userName);
+		this.container.positionBounds(rootFrame, uiViewport);
+	}
+
 	private void clear() {
+		this.observerSlotPane = null;
 		for (final PlayerSlotPane playerSlotPane : this.playerSlots) {
 			this.container.remove(playerSlotPane.getPlayerSlotFrame());
 		}

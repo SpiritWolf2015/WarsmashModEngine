@@ -194,6 +194,13 @@ import java.util.List;
 		}
 
 		@Override
+		public void gameLobbySetObserver(int slot, String userName) {
+			for (final GamingNetworkServerToClientListener listener : this.listeners) {
+				listener.gameLobbySetObserver(slot, userName);
+			}
+		}
+
+		@Override
 		public void gameLobbyStartGame(byte[] hostIpAddressBytes, short hostUdpPort,
 				int yourServerPlayerSlot, boolean observer) {
 			for (final GamingNetworkServerToClientListener listener : this.listeners) {

@@ -172,6 +172,11 @@ public class MenuUIAnon1103 implements GamingNetworkServerToClientListener {
 			}
 
 			@Override
+			public void gameLobbySetObserver(final int slot, final String userName) {
+				Gdx.app.postRunnable(new MenuUIObserverSeatRunnable(this.outer, slot, userName));
+			}
+
+			@Override
 			public void gameLobbySlotSetPlayerRace(final int slot, final int raceItemIndex) {
 				Gdx.app.postRunnable(new MenuUIAnon907(this.outer, raceItemIndex, slot));
 			}

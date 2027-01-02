@@ -121,7 +121,8 @@ import net.warsmash.uberserver.LobbyPlayerType;
 					}
 				}
 			}
-			this.observerSessions.remove(session);
+			final boolean wasObserver = this.observerSessions.remove(session);
+		broadcastObserverSeat(wasObserver);
 		this.userSessionsAwaitingMap.remove(session);
 		}
 
@@ -165,6 +166,10 @@ import net.warsmash.uberserver.LobbyPlayerType;
 				if (this.userSessionSlotsGameData[i].raceItemIndex != -1) {
 					connectionContext.gameLobbySlotSetPlayerRace(i, this.userSessionSlotsGameData[i].raceItemIndex);
 				}
+			}
+			if (!this.observerSessions.isEmpty()) {
+				connectionContext.gameLobbySetObserver(this.userSessionSlotsGameData.length,
+						this.observerSessions.get(0).getUser().getUsername());
 			}
 		}
 
@@ -241,6 +246,28 @@ import net.warsmash.uberserver.LobbyPlayerType;
 				this.userSessionSlotsGameData[slot].type = lobbyPlayerType;
 				this.userSessionSlots[slot] = null;
 				broadcastSlotType(slot, lobbyPlayerType);
+			broadcastObserverSeat();
+			}
+		}
+
+		private void broadcastObserverSeat() {
+			broadcastObserverSeat(false);
+		}
+
+		private void broadcastObserverSeat(final boolean force) {
+			if (this.observerSessions.isEmpty() && !force) {
+				return;
+			}
+			final int observerSlot = this.userSessionSlotsGameData.length;
+			final String observerName = this.observerSessions.isEmpty() ? ""
+					: this.observerSessions.get(0).getUser().getUsername();
+			for (final SessionImpl session : this.userSessionSlots) {
+				if (session != null) {
+					session.mostRecentConnectionContext.gameLobbySetObserver(observerSlot, observerName);
+				}
+			}
+			for (final SessionImpl observer : this.observerSessions) {
+				observer.mostRecentConnectionContext.gameLobbySetObserver(observerSlot, observerName);
 			}
 		}
 

@@ -683,6 +683,16 @@
     }
   },
   "shared/proto/lobby_protocol.proto|LobbyGameCreationOk": {},
+  "shared/proto/lobby_protocol.proto|LobbyGameLobbySetObserver": {
+    "slot": {
+      "number": 1,
+      "type": "int32"
+    },
+    "user_name": {
+      "number": 2,
+      "type": "string"
+    }
+  },
   "shared/proto/lobby_protocol.proto|LobbyGameLobbySetPlayer": {
     "slot": {
       "number": 1,
@@ -998,6 +1008,10 @@
     "server_error_message": {
       "number": 22,
       "type": "LobbyServerErrorMessage"
+    },
+    "game_lobby_set_observer": {
+      "number": 26,
+      "type": "LobbyGameLobbySetObserver"
     }
   },
   "shared/proto/lobby_protocol.proto|LobbyUploadMapData": {
