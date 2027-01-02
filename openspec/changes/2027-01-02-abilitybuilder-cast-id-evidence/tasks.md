@@ -15,7 +15,7 @@
   `UI\MiscData.txt` / `UI\SoundInfo\AbilitySounds.slk` /
   `UI\TriggerData.txt` / `UI\WorldEditStrings.txt`，
   确认无 ability code → order 字符串映射表；
-  以 `OrderIds.java` 的 421 个字段名为权威集合，
+  以 `OrderIds.java` 的 715 个字段名为权威集合，
   复算 167 个缺 `castId` 的 ids 中 69 个唯一精确命中、
   52 个模糊匹配、46 个无对应。
 - [x] 1.3 只读复算 JSON 全量 `NORMAL_*` ids（217）、

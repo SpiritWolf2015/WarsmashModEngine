@@ -1212,7 +1212,7 @@ order / castId 列，`Units\AbilityMetaData.slk` 的
 `UI\SoundInfo\AbilitySounds.slk` 与 `UI\TriggerData.txt`
 均无 ability code → order 字符串映射表。
 合法 order 名全集是
-`core/src/.../simulation/orders/OrderIds.java` 的 421 个字段名
+`core/src/.../simulation/orders/OrderIds.java` 的 715 个字段名
 （Wurst / WaterKnight 权威列表），`UI\WorldEditStrings.txt`
 的 289 个 `WESTRING_UNITORDER*_*` 键后缀是其 UI 提示子集。
 
@@ -1230,7 +1230,7 @@ order / castId 列，`Units\AbilityMetaData.slk` 的
 `orderId` 是 `int` 字段，缺省时保持 Java 初值 0，
 即 `OrderIdUtils.getOrderId` 对未知字符串的既有返回值。
 `AbilityBuilderCastIdContractTest` 反射 `OrderIds` 字段名，
-钉住 421 / 119 / 98 三个计数、69 个取证取值、6 处构造器形状
+钉住 715 / 119 / 98 三个计数、69 个取证取值、6 处构造器形状
 与未知 order 名返回 0。
 `[取舍]` `Aatk` → `attack` / `Amov` → `move` 属通用命令 order，
 其 `comments` 与字段名精确相等、可核验，但绑定后

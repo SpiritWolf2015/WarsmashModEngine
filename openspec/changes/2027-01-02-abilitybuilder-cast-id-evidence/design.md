@@ -5,7 +5,7 @@
 见 proposal.md 的 Why：VM 实战冒烟因 `castId` 缺省触发
 `OrderIdUtils.getOrderId(null)` 的 NPE，1.27a 资产复核确认
 没有 ability code → order 字符串映射表，合法 order 名全集是
-`OrderIds.java` 的 421 个字段名。既有 `GenericActive` 的
+`OrderIds.java` 的 715 个字段名。既有 `GenericActive` 的
 `unorderId` / `autoCastOnId` / `autoCastOffId` 均已用
 `if (... != null)` 保护，只有 `castId` 无条件解引用；
 4 个 `*Simple` 类复制了同一段构造器逻辑。
@@ -50,7 +50,12 @@
    167 个缺 `castId` 的 code 中 160 个有行。
 2. `UI\WorldEditStrings.txt` 的 289 个 `WESTRING_UNITORDER*_*`
    键后缀是 order 名的 UI 提示子集；`OrderIds.java` 的
-   421 个 `public static final int` 字段名是本项目权威全集。
+   715 个 `public static final int` 字段名是本项目权威全集，
+   其中 421 个为小写字母开头。既有 50 个 `castId` 全部取自
+   小写字母开头子集，故本批取证限定该 421 个字段名：
+   715 全集下 78 个唯一精确命中中，另 9 个落在
+   下划线开头的内部 order 名（如 `_plaguetoss` / `_exhume`），
+   按更严格口径与其余 89 个无命中 code 一同登记边界。
 3. 规范化规则：`comments` 去掉 `Race - ` 前缀取最后一段，
    小写化并去掉非 `[a-z0-9]` 字符，与 `OrderIds` 字段名的小写
    规范化形式做**精确相等**匹配；仅当候选唯一时采纳。
@@ -61,7 +66,7 @@
    `precisionAlignedBatch4.json` 7、`precisionAlignedBatch5.json` 17、
    `remainingAreaAbilities.json` 1、`summonedWards.json` 3、
    `unitStateAbilities.json` 3（合计 69）。
-   子串模糊匹配 52 个与完全无对应 46 个一律不采纳。
+   子串模糊匹配 52 个、完全无对应 46 个与 9 个下划线开头候选一律不采纳。
 
 `Units\AbilityMetaData.slk` 的 `aord`（`field=Order`, `slk=Profile`,
 `type=orderString`, `index=-1`）说明 World Editor 允许为自定义能力

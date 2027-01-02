@@ -94,7 +94,7 @@ public class AbilityBuilderCastIdContractTest {
 	public void everyCastIdBelongsToTheAuthoritativeOrderNames() throws Exception {
 		final Set<String> names = orderIdFieldNames();
 		final Map<String, String> castIds = configuredCastIds();
-		assertEquals(421, names.size(), "the order id name set must be reproducible");
+		assertEquals(715, names.size(), "the order id name set must be reproducible");
 		assertEquals(119, castIds.size(), "the configured cast id count must be reproducible");
 		assertEquals(98, 217 - castIds.size(), "the missing cast id count must be reproducible");
 		for (final Map.Entry<String, String> entry : castIds.entrySet()) {
@@ -111,6 +111,7 @@ public class AbilityBuilderCastIdContractTest {
 		for (int i = 0; i < pairs.length; i += 2) {
 			assertEquals(pairs[i + 1], castIds.get(pairs[i]), "cast id must match the asset anchor for code "
 					+ pairs[i]);
+			assertTrue(!pairs[i + 1].startsWith("_"), "evidence based cast id must be a lowercase order name");
 		}
 	}
 

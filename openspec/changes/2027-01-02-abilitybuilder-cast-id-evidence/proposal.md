@@ -33,15 +33,15 @@ Caused by: NullPointerException: Cannot invoke "String.toLowerCase()" because "o
 `UI\SoundInfo\AbilitySounds.slk`、`UI\TriggerData.txt`
 均无 ability code → order 字符串映射表。合法 order 名全集是
 `core/src/com/etheller/warsmash/viewer5/handlers/w3x/simulation/orders/OrderIds.java`
-的 421 个字段名（源自 Wurst / WaterKnight 权威 order id 列表），
+的 715 个字段名（源自 Wurst / WaterKnight 权威 order id 列表），其中 421 个为小写字母开头；既有 50 个 `castId` 全部取自该子集，
 `UI\WorldEditStrings.txt` 的 289 个 `WESTRING_UNITORDER*_*` 键后缀
 是其 UI 提示子集。
 
-把 `AbilityData.slk` 的 `comments` 尾部规范化后与 `OrderIds` 字段名
-精确匹配：167 个中 **69 个唯一命中且可核验**（如 `AOeq`
+把 `AbilityData.slk` 的 `comments` 尾部规范化后与这 421 个字段名精确匹配：167 个中 **69 个唯一命中且可核验**（如 `AOeq`
 `Farseer - Earthquake` → `earthquake`、`ANpa` `Parasite` →
 `parasite`、`Asta` `Stasis Trap` → `stasistrap`）；
-52 个只能子串模糊匹配，46 个完全无对应（多为
+715 全集下另有 9 个唯一命中落在下划线开头的内部 order 名，
+按更严格口径同样登记边界；52 个只能子串模糊匹配，46 个完全无对应（多为
 `On Fire` / `Flag` / `Sell Item` / `SightBonus` 等占位或物品能力，
 War3 本身无施法 order）。仓库历史中这些 `precisionAlignedBatch*`
 文件创建时就没有 `castId`，属既有缺口而非丢失。

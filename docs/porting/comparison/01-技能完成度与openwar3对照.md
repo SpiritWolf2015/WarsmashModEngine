@@ -35,7 +35,7 @@ token: comparison
 根因是 `abilityBehaviors/*.json` 的 217 个 `NORMAL_*` ids 中
 167 个缺 `castId`。1.27a `Units\AbilityData.slk` 95 列无 order 列、
 `Units\AbilityMetaData.slk` 的 `aord` 系列 `orderString` 只定义字段不存取值，
-合法 order 名全集是本项目 `OrderIds.java` 的 421 个字段名；
+合法 order 名全集是本项目 `OrderIds.java` 的 715 个字段名；
 按 `comments` 尾部规范化精确匹配出 69 个唯一可核验取值
 （`openspec/changes/archive/2027-01-02-abilitybuilder-cast-id-evidence/`），
 其余 98 个（52 个仅模糊匹配、46 个无对应，多为占位 / 物品能力）登记边界。

@@ -12,9 +12,11 @@ a missing `castId` without changing the dispatch or lockstep behavior.
 ### Requirement: Cast ids come from a verifiable asset anchor
 
 The change SHALL add `castId` only to ids whose `Units\AbilityData.slk`
-`comments` tail normalizes to exactly one `OrderIds.java` field name,
-and MUST use that field name verbatim. It MUST NOT add `castId` to the
-98 ids whose order string is not verifiable from the assets.
+`comments` tail normalizes to exactly one lowercase-starting `OrderIds.java`
+field name (the 421-name subset of the 715-name authoritative set, matching
+every pre-existing `castId`), and MUST use that field name verbatim.
+It MUST NOT add `castId` to the 98 ids whose order string is not verifiable
+under that evidence rule, including the 9 underscore-prefixed candidates.
 
 #### Scenario: The configuration files are parsed
 
