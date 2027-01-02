@@ -8,6 +8,7 @@ import java.lang.reflect.Field;
 import java.util.Map;
 
 import com.etheller.warsmash.parsers.fdf.datamodel.FramePoint;
+import com.etheller.warsmash.parsers.fdf.datamodel.FramePointAssignment;
 
 import org.junit.jupiter.api.Test;
 
