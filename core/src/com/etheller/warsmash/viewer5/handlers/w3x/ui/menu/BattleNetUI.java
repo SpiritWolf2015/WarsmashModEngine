@@ -707,7 +707,6 @@ public class BattleNetUI {
 												player.setAIDifficulty(null);
 
 
-						}
 						} else if ((((Enum<?>) _sw130).name().equals("OBSERVER"))) {
 
 												player.setController(CMapControl.NONE);
