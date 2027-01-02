@@ -203,6 +203,9 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 			final CPlayer newPlayer = new CPlayer(defaultRace, new float[] { startLoc.getX(), startLoc.getY() },
 					configPlayer, new CPlayerFogOfWar(pathingGrid));
 			newPlayer.setAIDifficulty(configPlayer.getAIDifficulty());
+						if (configPlayer.isObserver()) {
+							newPlayer.setPlayerState(this, CPlayerState.OBSERVER, 1);
+						}
 			this.players.add(newPlayer);
 			this.defaultPlayerUnitOrderExecutors.add(new CPlayerUnitOrderExecutor(this, i));
 			if ((newPlayer.getController() == CMapControl.NEUTRAL) && (i < (WarsmashConstants.MAX_PLAYERS - 4))) {
@@ -598,7 +601,10 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 		this.globalScope.runThreads();
 
 		for (int i = 0; i < this.meleeAIPlayers.size(); i++) {
-			this.meleeAIPlayers.get(i).tick(this.gameTurnTick, this.units, this.meleeAICommandPorts.get(i));
+			final CMeleeAIPlayer aiPlayer = this.meleeAIPlayers.get(i);
+			if (this.getPlayer(aiPlayer.getPlayerIndex()).getController() == CMapControl.COMPUTER) {
+				aiPlayer.tick(this.gameTurnTick, this.units, this.meleeAICommandPorts.get(i));
+			}
 		}
 
 		this.runningPostUpdateCallbacks.clear();

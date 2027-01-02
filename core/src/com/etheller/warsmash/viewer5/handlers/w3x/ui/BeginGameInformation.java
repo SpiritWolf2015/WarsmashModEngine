@@ -11,5 +11,6 @@ public class BeginGameInformation {
 	public int localPlayerIndex;
 	public IntIntMap serverSlotToMapSlot;
 	public IntIntMap mapSlotToServerSlot;
-	public boolean loadingStarted = false;
+	public boolean observer = false;
+public boolean loadingStarted = false;
 }

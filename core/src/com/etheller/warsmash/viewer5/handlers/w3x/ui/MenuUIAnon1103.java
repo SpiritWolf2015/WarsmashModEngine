@@ -181,10 +181,10 @@ public class MenuUIAnon1103 implements GamingNetworkServerToClientListener {
 					final int yourServerPlayerSlot, final boolean observer) {
 				if (observer) {
 					Gdx.app.postRunnable(new MenuUIAnon906(this.outer, currentNetGameMapLookup, null,
-							hostUdpPort, 0));
+							hostUdpPort, 0, true));
 				} else {
 					Gdx.app.postRunnable(new MenuUIAnon906(this.outer, currentNetGameMapLookup, hostIpAddressBytes,
-							hostUdpPort, yourServerPlayerSlot));
+							hostUdpPort, yourServerPlayerSlot, false));
 				}
 			}
 		}

@@ -13,6 +13,7 @@ import com.etheller.warsmash.viewer5.handlers.w3x.War3MapViewer;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CPlayerUnitOrderExecutor;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CPlayerUnitOrderListener;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CPlayerUnitOrderListenerDelaying;
+import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CPlayerUnitOrderListenerObserver;
 import org.apache.logging.log4j.Logger;
 
 public class MenuUIUpdatePart1 {
@@ -53,11 +54,15 @@ public class MenuUIUpdatePart1 {
 									uiOrderListener = new WarsmashClientSendingOrderListener(warsmashClientWriter);
 								} else {
 									final War3MapViewer mapViewer = this.outer.loadingMap.viewer;
-									final CPlayerUnitOrderExecutor executor = new CPlayerUnitOrderExecutor(
-											this.outer.loadingMap.viewer.simulation, localPlayerIndex);
-									final CPlayerUnitOrderListenerDelaying delayingListener = new CPlayerUnitOrderListenerDelaying(
-											executor);
-									uiOrderListener = delayingListener;
+									if (this.outer.beginGameInformation.observer) {
+										uiOrderListener = new CPlayerUnitOrderListenerObserver();
+									} else {
+										final CPlayerUnitOrderExecutor executor = new CPlayerUnitOrderExecutor(
+												this.outer.loadingMap.viewer.simulation, localPlayerIndex);
+										final CPlayerUnitOrderListenerDelaying delayingListener = new CPlayerUnitOrderListenerDelaying(
+												executor);
+										uiOrderListener = delayingListener;
+									}
 									warsmashClient = null;
 									mapViewer.setGameTurnManager(new MenuUIGameTurnManager(this.outer, delayingListener));
 								}
