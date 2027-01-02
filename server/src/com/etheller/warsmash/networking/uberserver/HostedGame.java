@@ -1,32 +1,27 @@
 package com.etheller.warsmash.networking.uberserver;
-import static com.etheller.warsmash.networking.uberserver.GamingNetworkServerBusinessLogicImpl.*;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import static com.etheller.warsmash.networking.uberserver.GamingNetworkServerBusinessLogicImpl.LOGGER;
+import static com.etheller.warsmash.networking.uberserver.GamingNetworkServerBusinessLogicImpl.getLocalHost;
+
 import java.io.File;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
-import java.net.NetworkInterface;
 import java.net.SocketException;
 import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
-import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
-import java.util.Random;
-import java.util.Set;
-import com.etheller.warsmash.networking.WarsmashServer;
-import com.etheller.warsmash.networking.uberserver.users.PasswordAuthentication;
-import com.etheller.warsmash.networking.uberserver.users.User;
-import com.etheller.warsmash.networking.uberserver.users.UserManager;
-import net.warsmash.map.NetMapDownloader;
-import net.warsmash.uberserver.*;
 
+import com.etheller.warsmash.networking.WarsmashServer;
+import com.etheller.warsmash.networking.uberserver.users.User;
+import net.warsmash.map.NetMapDownloader;
+import net.warsmash.uberserver.HostedGameVisibility;
+import net.warsmash.uberserver.LobbyGameSpeed;
+import net.warsmash.uberserver.LobbyPlayerType;
 	public  final class HostedGame {
 		final User hostUser;
 		final String gameName;
@@ -38,6 +33,7 @@ import net.warsmash.uberserver.*;
 		final SessionImpl[] userSessionSlots;
 		final HostedGamePlayerData[] userSessionSlotsGameData;
 		final List<SessionImpl> userSessionsAwaitingMap = new ArrayList<>();
+		final List<SessionImpl> observerSessions = new ArrayList<>();
 		NetMapDownloader mapDownloader;
 		File mapFile;
 		boolean mapFullyLoaded = false;
@@ -123,7 +119,8 @@ import net.warsmash.uberserver.*;
 					}
 				}
 			}
-			this.userSessionsAwaitingMap.remove(session);
+			this.observerSessions.remove(session);
+		this.userSessionsAwaitingMap.remove(session);
 		}
 
 		public int addUser(final SessionImpl session) {
@@ -235,14 +232,25 @@ import net.warsmash.uberserver.*;
 
 		public void setPlayerSlotType(int slot, LobbyPlayerType lobbyPlayerType) {
 			if (lobbyPlayerType != LobbyPlayerType.USER) {
+				if ((lobbyPlayerType == LobbyPlayerType.OBSERVER) && (this.userSessionSlots[slot] != null)
+						&& !this.observerSessions.contains(this.userSessionSlots[slot])) {
+					this.observerSessions.add(this.userSessionSlots[slot]);
+				}
 				this.userSessionSlotsGameData[slot].type = lobbyPlayerType;
 				this.userSessionSlots[slot] = null;
-				for (int i = 0; i < this.userSessionSlots.length; i++) {
-					if (this.userSessionSlots[i] != null) {
-						this.userSessionSlots[i].mostRecentConnectionContext.gameLobbySlotSetPlayerType(slot,
-								lobbyPlayerType);
-					}
+				broadcastSlotType(slot, lobbyPlayerType);
+			}
+		}
+
+		private void broadcastSlotType(int slot, LobbyPlayerType lobbyPlayerType) {
+			for (int i = 0; i < this.userSessionSlots.length; i++) {
+				if (this.userSessionSlots[i] != null) {
+					this.userSessionSlots[i].mostRecentConnectionContext.gameLobbySlotSetPlayerType(slot,
+							lobbyPlayerType);
 				}
+			}
+			for (final SessionImpl observer : this.observerSessions) {
+				observer.mostRecentConnectionContext.gameLobbySlotSetPlayerType(slot, lobbyPlayerType);
 			}
 		}
 
@@ -326,6 +334,9 @@ import net.warsmash.uberserver.*;
 			}
 			if (this.warsmashGameServer != null) {
 				this.warsmashGameServer.startThread();
+				if (sessionTokenToSlot.isEmpty()) {
+					this.warsmashGameServer.startGame();
+				}
 				final InetSocketAddress localAddress = this.warsmashGameServer.getLocalAddress();
 				if (localAddress != null) {
 					InetAddress localHost;
@@ -351,6 +362,14 @@ import net.warsmash.uberserver.*;
 							catch (final Exception exc) {
 								LOGGER.catching(exc);
 							}
+						}
+					}
+					for (final SessionImpl observer : this.observerSessions) {
+						try {
+							observer.mostRecentConnectionContext.gameLobbyStartGame(bytes, port, -1);
+						}
+						catch (final Exception exc) {
+							LOGGER.catching(exc);
 						}
 					}
 				}

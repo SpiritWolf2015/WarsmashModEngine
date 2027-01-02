@@ -179,7 +179,12 @@ public class MenuUIAnon1103 implements GamingNetworkServerToClientListener {
 			@Override
 			public void gameLobbyStartGame(final byte[] hostIpAddressBytes, final short hostUdpPort,
 					final int yourServerPlayerSlot) {
-				Gdx.app.postRunnable(new MenuUIAnon906(this.outer, currentNetGameMapLookup, hostIpAddressBytes,
-						hostUdpPort, yourServerPlayerSlot));
+				if (yourServerPlayerSlot == -1) {
+					Gdx.app.postRunnable(new MenuUIAnon906(this.outer, currentNetGameMapLookup, null,
+							hostUdpPort, 0));
+				} else {
+					Gdx.app.postRunnable(new MenuUIAnon906(this.outer, currentNetGameMapLookup, hostIpAddressBytes,
+							hostUdpPort, yourServerPlayerSlot));
+				}
 			}
 		}
