@@ -8,8 +8,6 @@ import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbility;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.harvest.CAbilityHarvest;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.mine.CAbilityGoldMine;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.ability.CAbilityAbilityBuilderGenericActive;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.harvest.CBehaviorHarvest;
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.behaviors.harvest.CBehaviorReturnResources;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.orders.OrderIds;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.players.CRace;
 
@@ -100,16 +98,11 @@ public final class CMeleeAIPlayer {
 				continue;
 			}
 			final CAbilityHarvest harvest = findHarvestAbility(unit);
-			if (harvest == null) {
+			if ((harvest == null) || (harvest.getCarriedResourceAmount() > 0)
+					|| (harvest.getLastHarvestTarget() != null)) {
 				continue;
 			}
-			if (harvest.getCarriedResourceAmount() > 0) {
-				if (!(unit.getCurrentBehavior() instanceof CBehaviorReturnResources)) {
-					port.issueImmediateOrder(unit, harvest.getHandleId(), harvest.getBaseOrderId());
-				}
-			} else if (!(unit.getCurrentBehavior() instanceof CBehaviorHarvest)) {
-				port.issueTargetOrder(unit, harvest.getHandleId(), harvest.getBaseOrderId(), mine);
-			}
+			port.issueTargetOrder(unit, harvest.getHandleId(), harvest.getBaseOrderId(), mine);
 		}
 	}
 
