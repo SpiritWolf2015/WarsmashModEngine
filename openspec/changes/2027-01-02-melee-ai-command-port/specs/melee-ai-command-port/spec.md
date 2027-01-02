@@ -34,3 +34,8 @@ introduce unseeded RNG, wall-clock time or thread scheduling.
 
 The change SHALL record the 16 gates, openspec validation and changed-line
 gate before archiving.
+
+#### Scenario: The chain runs
+
+- **WHEN** the host and VM checks run
+- **THEN** no remote synchronization command is executed

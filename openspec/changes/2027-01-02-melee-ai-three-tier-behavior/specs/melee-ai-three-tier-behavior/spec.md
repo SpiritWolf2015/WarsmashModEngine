@@ -40,3 +40,8 @@ scheduling. The build pass SHALL remain a decision count boundary.
 
 The change SHALL record gates, openspec validation and the changed-line gate
 before archiving.
+
+#### Scenario: The chain runs
+
+- **WHEN** the host and VM checks run
+- **THEN** no remote synchronization command is executed
