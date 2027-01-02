@@ -1,6 +1,7 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.ui;
 
 import com.badlogic.gdx.utils.IntIntMap;
+import com.etheller.warsmash.viewer5.handlers.w3x.ui.mapsetup.CurrentNetGameMapLookup;
 
 public class MenuUIAnon906 implements Runnable {
 	private final MenuUI outer;
