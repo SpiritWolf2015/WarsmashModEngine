@@ -1,8 +1,8 @@
 package com.etheller.warsmash.viewer5.handlers.w3x.simulation.ai;
 
+import java.util.List;
 import java.util.Random;
 
-import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CSimulation;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.CUnit;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilities.CAbility;
 import com.etheller.warsmash.viewer5.handlers.w3x.simulation.abilitybuilder.ability.CAbilityAbilityBuilderGenericActive;
@@ -53,8 +53,7 @@ public final class CMeleeAIPlayer {
 	}
 
 	/** 由 CSimulation.update() 在 20 Hz 固定步长内驱动，命令一律经共用命令门。 */
-	public boolean tick(final CSimulation game, final CMeleeAICommandPort port, final Random seededRandom) {
-		final int gameTurnTick = game.getGameTurnTick();
+	public boolean tick(final int gameTurnTick, final List<CUnit> units, final CMeleeAICommandPort port) {
 		final boolean buildPass = this.decision.shouldRunBuildPass(gameTurnTick);
 		final boolean armyPass = this.decision.shouldRunArmyPass(gameTurnTick);
 		final boolean castPass = this.decision.shouldRunCastPass(gameTurnTick);
@@ -63,30 +62,30 @@ public final class CMeleeAIPlayer {
 			this.decisions++;
 		}
 		if (armyPass) {
-			runArmyPass(game, port);
+			runArmyPass(units, port);
 		}
 		if (castPass) {
-			runCastPass(game, port);
+			runCastPass(units, port);
 		}
 		return run;
 	}
 
-	private void runArmyPass(final CSimulation game, final CMeleeAICommandPort port) {
-		for (final CUnit unit : game.getUnits()) {
+	void runArmyPass(final List<CUnit> units, final CMeleeAICommandPort port) {
+		for (final CUnit unit : units) {
 			if ((unit.getPlayerIndex() != this.playerIndex) || unit.isDead() || unit.isBuilding()) {
 				continue;
 			}
-			final CUnit enemy = nearestEnemy(game, unit);
+			final CUnit enemy = nearestEnemy(units, unit);
 			if (enemy != null) {
 				port.issueTargetOrder(unit, 0, OrderIds.attack, enemy);
 			} else {
-				port.issuePointOrder(unit, 0, OrderIds.move, ownCenterX(game), ownCenterY(game));
+				port.issuePointOrder(unit, 0, OrderIds.move, ownCenterX(units), ownCenterY(units));
 			}
 		}
 	}
 
-	private void runCastPass(final CSimulation game, final CMeleeAICommandPort port) {
-		for (final CUnit unit : game.getUnits()) {
+	void runCastPass(final List<CUnit> units, final CMeleeAICommandPort port) {
+		for (final CUnit unit : units) {
 			if ((unit.getPlayerIndex() != this.playerIndex) || unit.isDead()) {
 				continue;
 			}
@@ -98,7 +97,7 @@ public final class CMeleeAIPlayer {
 				if (orderId == 0) {
 					continue;
 				}
-				final CUnit enemy = nearestEnemy(game, unit);
+				final CUnit enemy = nearestEnemy(units, unit);
 				if (enemy != null) {
 					port.issueTargetOrder(unit, ability.getHandleId(), orderId, enemy);
 				} else {
@@ -109,10 +108,10 @@ public final class CMeleeAIPlayer {
 		}
 	}
 
-	private CUnit nearestEnemy(final CSimulation game, final CUnit from) {
+	CUnit nearestEnemy(final List<CUnit> units, final CUnit from) {
 		CUnit nearest = null;
 		double bestDistance = Double.MAX_VALUE;
-		for (final CUnit candidate : game.getUnits()) {
+		for (final CUnit candidate : units) {
 			if ((candidate.getPlayerIndex() == this.playerIndex) || candidate.isDead()) {
 				continue;
 			}
@@ -125,7 +124,7 @@ public final class CMeleeAIPlayer {
 		return nearest;
 	}
 
-	private float ownCenterX(final CSimulation game) {
+	float ownCenterX(final List<CUnit> units) {
 		float total = 0;
 		int count = 0;
 		for (final CUnit unit : game.getUnits()) {
@@ -137,7 +136,7 @@ public final class CMeleeAIPlayer {
 		return count == 0 ? 0 : total / count;
 	}
 
-	private float ownCenterY(final CSimulation game) {
+	float ownCenterY(final List<CUnit> units) {
 		float total = 0;
 		int count = 0;
 		for (final CUnit unit : game.getUnits()) {

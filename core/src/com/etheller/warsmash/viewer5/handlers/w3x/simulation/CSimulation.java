@@ -598,7 +598,7 @@ public class CSimulation implements CPlayerAPI, CFogMaskSettings {
 		this.globalScope.runThreads();
 
 		for (int i = 0; i < this.meleeAIPlayers.size(); i++) {
-			this.meleeAIPlayers.get(i).tick(this, this.meleeAICommandPorts.get(i), this.seededRandom);
+			this.meleeAIPlayers.get(i).tick(this.gameTurnTick, this.units, this.meleeAICommandPorts.get(i));
 		}
 
 		this.runningPostUpdateCallbacks.clear();

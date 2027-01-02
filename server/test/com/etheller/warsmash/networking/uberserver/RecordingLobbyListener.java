@@ -3,6 +3,7 @@ package com.etheller.warsmash.networking.uberserver;
 
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
 import net.warsmash.uberserver.GamingNetworkServerToClientListenerAdapter;
@@ -12,7 +13,9 @@ public class RecordingLobbyListener extends GamingNetworkServerToClientListenerA
 	private final CountDownLatch accountDone = new CountDownLatch(1);
 	private final CountDownLatch login = new CountDownLatch(1);
 	private final CountDownLatch joined = new CountDownLatch(1);
+	private final CountDownLatch startGame = new CountDownLatch(1);
 	private final AtomicLong sessionToken = new AtomicLong();
+	private final AtomicInteger startGameSlot = new AtomicInteger(Integer.MIN_VALUE);
 
 	@Override
 	public void handshakeAccepted() {
@@ -40,6 +43,13 @@ public class RecordingLobbyListener extends GamingNetworkServerToClientListenerA
 		this.joined.countDown();
 	}
 
+	@Override
+	public void gameLobbyStartGame(final byte[] hostIpAddressBytes, final short hostUdpPort,
+			final int yourServerPlayerSlot) {
+		this.startGameSlot.set(yourServerPlayerSlot);
+		this.startGame.countDown();
+	}
+
 	public boolean awaitHandshake() {
 		return await(this.handshake);
 	}
@@ -54,6 +64,14 @@ public class RecordingLobbyListener extends GamingNetworkServerToClientListenerA
 
 	public boolean awaitJoined() {
 		return await(this.joined);
+	}
+
+	public boolean awaitStartGame() {
+		return await(this.startGame);
+	}
+
+	public int getStartGameSlot() {
+		return this.startGameSlot.get();
 	}
 
 	public long getSessionToken() {
