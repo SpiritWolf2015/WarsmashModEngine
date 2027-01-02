@@ -49,8 +49,9 @@ public class UberserverConstantsTest {
 		assertSame(LobbyGameSpeed.FAST, LobbyGameSpeed.VALUES[2]);
 		assertEquals(2, HostedGameVisibility.VALUES.length);
 		assertSame(HostedGameVisibility.PRIVATE, HostedGameVisibility.VALUES[1]);
-		assertEquals(6, LobbyPlayerType.VALUES.length);
+		assertEquals(7, LobbyPlayerType.VALUES.length);
 		assertSame(LobbyPlayerType.USER, LobbyPlayerType.VALUES[5]);
+		assertSame(LobbyPlayerType.OBSERVER, LobbyPlayerType.VALUES[6]);
 	}
 
 	@Test
@@ -73,7 +74,8 @@ public class UberserverConstantsTest {
 		assertSame(LobbyRace.RANDOM, LobbyRace.values()[0]);
 		assertEquals(2, LobbySlotType.values().length);
 		assertSame(LobbySlotType.USER, LobbySlotType.values()[0]);
-		assertEquals(5, UserSlotSetting.values().length);
+		assertEquals(6, UserSlotSetting.values().length);
 		assertSame(UserSlotSetting.COMPUTER_INSANE, UserSlotSetting.values()[4]);
+		assertSame(UserSlotSetting.OBSERVER, UserSlotSetting.values()[5]);
 	}
 }
