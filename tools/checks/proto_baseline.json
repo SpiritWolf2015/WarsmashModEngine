@@ -742,6 +742,10 @@
       "number": 2,
       "type": "int32"
     },
+    "observer": {
+      "number": 4,
+      "type": "bool"
+    },
     "your_server_player_slot": {
       "number": 3,
       "type": "int32"

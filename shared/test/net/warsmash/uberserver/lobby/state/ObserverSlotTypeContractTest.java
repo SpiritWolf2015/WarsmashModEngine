@@ -1,7 +1,9 @@
 package net.warsmash.uberserver.lobby.state;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import net.warsmash.uberserver.LobbyPlayerType;
 import net.warsmash.uberserver.lobby.LobbyRace;
@@ -27,6 +29,38 @@ public class ObserverSlotTypeContractTest {
 	public void observerIsAUserSlotSetting() {
 		assertEquals(5, UserSlotSetting.OBSERVER.ordinal(), "observer must not renumber published slot settings");
 		assertEquals(6, UserSlotSetting.values().length, "the slot setting count must be reproducible");
+	}
+
+	@Test
+	public void observerIsTheLastLobbySlotType() {
+		assertEquals(3, LobbySlotType.values().length, "the lobby slot type count must be reproducible");
+		assertSame(LobbySlotType.OBSERVER, LobbySlotType.values()[2], "observer must not renumber slot types");
+	}
+
+	@Test
+	public void startGameNoticeHasAnExplicitObserverFlag() {
+		final com.google.protobuf.Descriptors.FieldDescriptor field = com.etheller.warsmash.networking.proto.lobby
+				.LobbyGameLobbyStartGameNotice.getDescriptor().findFieldByName("observer");
+		assertNotNull(field, "the start game notice must carry an observer flag");
+		assertEquals(4, field.getNumber(), "the observer flag must not renumber published fields");
+		assertEquals(com.google.protobuf.Descriptors.FieldDescriptor.Type.BOOL, field.getType());
+	}
+
+	@Test
+	public void observerSlotAcceptsObserverAndOpenSettings() {
+		final LobbyPlayerSlot[] slots = new LobbyPlayerSlot[1];
+		slots[0] = new LobbyPlayerSlot(true, LobbySlotType.OBSERVER, LobbyRace.RANDOM, false, 0, 0, 0);
+		final LobbyStateImpl state = new LobbyStateImpl(LobbyType.CUSTOM_FORCES, false, slots, new String[1]);
+		state.setUserSlotSetting(0, UserSlotSetting.OBSERVER);
+		state.setUserSlotSetting(0, UserSlotSetting.OPEN);
+		boolean rejected = false;
+		try {
+			state.setUserSlotSetting(0, UserSlotSetting.COMPUTER_INSANE);
+		}
+		catch (final LobbyActionException exc) {
+			rejected = true;
+		}
+		assertTrue(rejected, "an observer slot must reject computer settings");
 	}
 
 	@Test

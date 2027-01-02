@@ -355,11 +355,12 @@ import net.warsmash.uberserver.LobbyPlayerType;
 					}
 					final byte[] bytes = localHost.getAddress();
 					final short port = (short) localAddress.getPort();
+					final int observerBase = this.userSessionSlotsGameData.length;
 					for (int i = 0; i < this.userSessionSlots.length; i++) {
 						final SessionImpl session = this.userSessionSlots[i];
 						if (session != null) {
 							try {
-								session.mostRecentConnectionContext.gameLobbyStartGame(bytes, port, i);
+								session.mostRecentConnectionContext.gameLobbyStartGame(bytes, port, i, false);
 							}
 							catch (final Exception exc) {
 								LOGGER.catching(exc);
@@ -368,7 +369,7 @@ import net.warsmash.uberserver.LobbyPlayerType;
 					}
 					for (final SessionImpl observer : this.observerSessions) {
 						try {
-							observer.mostRecentConnectionContext.gameLobbyStartGame(bytes, port, -1);
+							observer.mostRecentConnectionContext.gameLobbyStartGame(bytes, port, observerBase, true);
 						}
 						catch (final Exception exc) {
 							LOGGER.catching(exc);

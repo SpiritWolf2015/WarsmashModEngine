@@ -1,8 +1,6 @@
 package net.warsmash.uberserver;
 
 import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
 
 import net.warsmash.nio.util.DisconnectListener;
 
@@ -57,11 +55,7 @@ public interface GamingNetworkServerToClientListener extends DisconnectListener 
 
 	void gameLobbySlotSetPlayerRace(int slot, int raceItemIndex);
 
-	void gameLobbyStartGame(byte[] hostIpAddressBytes, short hostUdpPort, int yourServerPlayerSlot);
-
-
-
-
-
+	void gameLobbyStartGame(byte[] hostIpAddressBytes, short hostUdpPort, int yourServerPlayerSlot,
+			boolean observer);
 
 }

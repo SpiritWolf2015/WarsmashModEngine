@@ -3,6 +3,7 @@ package com.etheller.warsmash.networking.uberserver;
 
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -16,6 +17,7 @@ public class RecordingLobbyListener extends GamingNetworkServerToClientListenerA
 	private final CountDownLatch startGame = new CountDownLatch(1);
 	private final AtomicLong sessionToken = new AtomicLong();
 	private final AtomicInteger startGameSlot = new AtomicInteger(Integer.MIN_VALUE);
+	private final AtomicBoolean startGameObserver = new AtomicBoolean();
 
 	@Override
 	public void handshakeAccepted() {
@@ -45,8 +47,9 @@ public class RecordingLobbyListener extends GamingNetworkServerToClientListenerA
 
 	@Override
 	public void gameLobbyStartGame(final byte[] hostIpAddressBytes, final short hostUdpPort,
-			final int yourServerPlayerSlot) {
+			final int yourServerPlayerSlot, final boolean observer) {
 		this.startGameSlot.set(yourServerPlayerSlot);
+		this.startGameObserver.set(observer);
 		this.startGame.countDown();
 	}
 
@@ -72,6 +75,10 @@ public class RecordingLobbyListener extends GamingNetworkServerToClientListenerA
 
 	public int getStartGameSlot() {
 		return this.startGameSlot.get();
+	}
+
+	public boolean isStartGameObserver() {
+		return this.startGameObserver.get();
 	}
 
 	public long getSessionToken() {

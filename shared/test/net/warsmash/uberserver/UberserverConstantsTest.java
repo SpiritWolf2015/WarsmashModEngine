@@ -72,8 +72,9 @@ public class UberserverConstantsTest {
 		assertSame(LobbyType.MELEE, LobbyType.values()[0]);
 		assertEquals(5, LobbyRace.values().length);
 		assertSame(LobbyRace.RANDOM, LobbyRace.values()[0]);
-		assertEquals(2, LobbySlotType.values().length);
+		assertEquals(3, LobbySlotType.values().length);
 		assertSame(LobbySlotType.USER, LobbySlotType.values()[0]);
+		assertSame(LobbySlotType.OBSERVER, LobbySlotType.values()[2]);
 		assertEquals(6, UserSlotSetting.values().length);
 		assertSame(UserSlotSetting.COMPUTER_INSANE, UserSlotSetting.values()[4]);
 		assertSame(UserSlotSetting.OBSERVER, UserSlotSetting.values()[5]);

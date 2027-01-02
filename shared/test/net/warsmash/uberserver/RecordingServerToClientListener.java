@@ -161,7 +161,7 @@ public class RecordingServerToClientListener extends GamingNetworkServerToClient
 
 	@Override
 	public void gameLobbyStartGame(final byte[] hostIpAddressBytes, final short hostUdpPort,
-			final int yourServerPlayerSlot) {
+			final int yourServerPlayerSlot, final boolean observer) {
 		record("gameLobbyStartGame", Arrays.toString(hostIpAddressBytes) + ":" + hostUdpPort + ":"
 				+ yourServerPlayerSlot);
 	}

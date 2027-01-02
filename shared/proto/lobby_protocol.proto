@@ -268,4 +268,5 @@ message LobbyGameLobbyStartGameNotice {
   bytes host_ip_address = 1;
   int32 host_udp_port = 2;
   int32 your_server_player_slot = 3;
+  bool observer = 4;
 }

@@ -94,7 +94,8 @@ public class LobbyEndToEndTest {
 			writer.gameLobbySetPlayerSlot(listener.getSessionToken(), 1, LobbyPlayerType.COMPUTER_INSANE);
 			writer.gameLobbyStartGame(listener.getSessionToken());
 			assertTrue(listener.awaitStartGame());
-			assertEquals(-1, listener.getStartGameSlot());
+			assertEquals(2, listener.getStartGameSlot());
+			assertTrue(listener.isStartGameObserver());
 		}
 		finally {
 			client.close().syncUninterruptibly();

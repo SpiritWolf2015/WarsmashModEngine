@@ -213,7 +213,7 @@ public class RecordingClientConnectionContext implements GamingNetworkClientConn
 
 	@Override
 	public void gameLobbyStartGame(final byte[] hostIpAddressBytes, final short hostUdpPort,
-			final int yourServerPlayerSlot) {
+			final int yourServerPlayerSlot, final boolean observer) {
 		this.startGameIpAddress = hostIpAddressBytes;
 		this.startGameUdpPort = hostUdpPort;
 		this.startGamePlayerSlot = yourServerPlayerSlot;

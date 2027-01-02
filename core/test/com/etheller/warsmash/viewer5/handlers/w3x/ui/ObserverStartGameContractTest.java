@@ -28,8 +28,8 @@ public class ObserverStartGameContractTest {
 	@Test
 	public void observersReceiveAStartGameMessage() throws Exception {
 		final String text = Files.readString(HOSTED_SOURCE);
-		final String marker = "gameLobbyStartGame(bytes, port, -1)";
-		assertTrue(text.contains(marker), "observers must receive the observer start marker");
+		final String marker = "gameLobbyStartGame(bytes, port, observerBase, true)";
+		assertTrue(text.contains(marker), "observers must receive the explicit observer flag");
 		assertTrue(text.contains("if (sessionTokenToSlot.isEmpty())"), "empty player sessions must start");
 		assertTrue(text.contains("this.warsmashGameServer.startGame()"), "the empty lobby game must start");
 	}
@@ -37,7 +37,7 @@ public class ObserverStartGameContractTest {
 	@Test
 	public void observerClientRunsTheMapLocally() throws Exception {
 		final String text = Files.readString(START_GAME);
-		assertTrue(text.contains("yourServerPlayerSlot == -1"), "the observer marker must be handled");
+		assertTrue(text.contains("if (observer)"), "the observer flag must be handled");
 		assertTrue(text.contains("currentNetGameMapLookup, null"), "the observer must not join turns");
 	}
 }

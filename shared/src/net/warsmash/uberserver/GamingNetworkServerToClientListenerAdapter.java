@@ -1,10 +1,6 @@
 package net.warsmash.uberserver;
-import static net.warsmash.uberserver.GamingNetworkServerToClientListener.*;
 
 import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
-import net.warsmash.nio.util.DisconnectListener;
 
 	public  abstract class GamingNetworkServerToClientListenerAdapter
 			implements GamingNetworkServerToClientListener {
@@ -114,6 +110,7 @@ import net.warsmash.nio.util.DisconnectListener;
 		}
 
 		@Override
-		public void gameLobbyStartGame(byte[] hostIpAddressBytes, short hostUdpPort, int yourServerPlayerSlot) {
+		public void gameLobbyStartGame(byte[] hostIpAddressBytes, short hostUdpPort,
+				int yourServerPlayerSlot, boolean observer) {
 		}
 	}

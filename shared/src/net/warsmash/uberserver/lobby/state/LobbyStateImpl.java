@@ -58,7 +58,12 @@ public class LobbyStateImpl implements LobbyListener, LobbyStateView {
 
 	@Override
 	public void setUserSlotSetting(final int slotIndex, final UserSlotSetting userSlotSetting) {
-		if (this.playerSlots[slotIndex].getSlotType() != LobbySlotType.USER) {
+		final LobbySlotType slotType = this.playerSlots[slotIndex].getSlotType();
+		if (slotType == LobbySlotType.OBSERVER) {
+			if ((userSlotSetting != UserSlotSetting.OBSERVER) && (userSlotSetting != UserSlotSetting.OPEN)) {
+				throw new LobbyActionException("Cannot change slot setting for observer " + slotIndex);
+			}
+		} else if (slotType != LobbySlotType.USER) {
 			throw new LobbyActionException("Cannot change slot setting for player " + slotIndex);
 		}
 		this.userSlotSettings[slotIndex] = userSlotSetting;
@@ -68,8 +73,7 @@ public class LobbyStateImpl implements LobbyListener, LobbyStateView {
 	public void setRace(final int slotIndex, final LobbyRace race) {
 		if (this.playerSlots[slotIndex].isRaceSelectable()) {
 			this.playerSlots[slotIndex].setRace(race);
-		}
-		else {
+		} else {
 			throw new LobbyActionException("Cannot set race for player " + slotIndex);
 		}
 	}
