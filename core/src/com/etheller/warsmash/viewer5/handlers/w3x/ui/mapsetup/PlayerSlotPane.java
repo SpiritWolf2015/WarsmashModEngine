@@ -97,7 +97,7 @@ public class PlayerSlotPane {
 		} else if (slotState == CPlayerSlotState.PLAYING) {
 			if (controller == CMapControl.USER) {
 				nameMenuItems.add(new MenuItem(name, -2));
-				this.nameMenu.setEnabled(false);
+				// 房主所在 USER 槽允许切换到观看者（裁判位），因此保留菜单可用
 			} else if (controller == CMapControl.NONE) {
 				name = nameMenuItems.get(1).getText();
 			} else if (controller == CMapControl.COMPUTER) {
