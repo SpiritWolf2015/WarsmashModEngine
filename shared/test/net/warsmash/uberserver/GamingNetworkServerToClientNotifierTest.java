@@ -68,7 +68,7 @@ public class GamingNetworkServerToClientNotifierTest {
 		assertEquals("3:COMPUTER_NORMAL", second.getLastDetail());
 		notifier.gameLobbySlotSetPlayerRace(3, 4);
 		assertEquals("3:4", first.getLastDetail());
-		notifier.gameLobbyStartGame(new byte[] { 127, 0, 0, 1 }, (short) 6115, 2);
+		notifier.gameLobbyStartGame(new byte[] { 127, 0, 0, 1 }, (short) 6115, 2, false);
 		assertEquals("[127, 0, 0, 1]:6115:2", first.getLastDetail());
 		assertEquals("[127, 0, 0, 1]:6115:2", second.getLastDetail());
 
