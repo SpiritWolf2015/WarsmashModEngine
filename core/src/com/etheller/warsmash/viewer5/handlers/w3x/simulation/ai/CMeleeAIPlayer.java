@@ -127,7 +127,7 @@ public final class CMeleeAIPlayer {
 	float ownCenterX(final List<CUnit> units) {
 		float total = 0;
 		int count = 0;
-		for (final CUnit unit : game.getUnits()) {
+		for (final CUnit unit : units) {
 			if (unit.getPlayerIndex() == this.playerIndex) {
 				total += unit.getX();
 				count++;
@@ -139,7 +139,7 @@ public final class CMeleeAIPlayer {
 	float ownCenterY(final List<CUnit> units) {
 		float total = 0;
 		int count = 0;
-		for (final CUnit unit : game.getUnits()) {
+		for (final CUnit unit : units) {
 			if (unit.getPlayerIndex() == this.playerIndex) {
 				total += unit.getY();
 				count++;
