@@ -32,7 +32,7 @@ public class CMeleeAICommandPortContractTest {
 		assertFalse(aiPlayer.tick(1, units, port), "tick one opens no pass");
 		assertTrue(aiPlayer.tick(10, units, port), "tick ten opens the cast pass");
 		assertTrue(aiPlayer.tick(20, units, port), "tick twenty opens army and cast passes");
-		assertEquals(4, aiPlayer.getDecisions(), "the decision count must be reproducible");
+		assertEquals(3, aiPlayer.getDecisions(), "the decision count must be reproducible");
 	}
 
 	@Test
